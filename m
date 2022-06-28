@@ -1,51 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.mkdocs-autorefs: init 0.4.1
-Date: Tue, 28 Jun 2022 18:38:08 +0000
-Message-ID: <179470.patch.d1e0dfd0f2bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.mkdocstrings: init at 0.19.0
+Date: Tue, 28 Jun 2022 18:38:09 +0000
+Message-ID: <179470.patch.d1261fa63545@nixpkgs.nixlore.dev>
 In-Reply-To: <179470@nixpkgs.nixlore.dev>
 References: <179470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179470/commits/d1e0dfd0f2bf80c5025a344da3ac1127cd24f213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179470/commits/d1261fa63545d08f8529f61657ac306cc2f3012e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mkdocs-autorefs/default.nix               | 53 +++++++++++++++++++
+ .../python-modules/mkdocstrings/default.nix   | 66 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/mkdocs-autorefs/default.nix
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mkdocstrings/default.nix
 
-diff --git a/pkgs/development/python-modules/mkdocs-autorefs/default.nix b/pkgs/development/python-modules/mkdocs-autorefs/default.nix
+diff --git a/pkgs/development/python-modules/mkdocstrings/default.nix b/pkgs/development/python-modules/mkdocstrings/default.nix
 new file mode 100644
-index 000000000000..ea1dffdf0db0
+index 000000000000..b151727a8fbd
 --- /dev/null
-+++ b/pkgs/development/python-modules/mkdocs-autorefs/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/mkdocstrings/default.nix
+@@ -0,0 +1,66 @@
 +{ lib
 +, buildPythonApplication
 +, fetchFromGitHub
++, jinja2
 +, markdown
++, markupsafe
 +, mkdocs
++, mkdocs-autorefs
++, pymdown-extensions
 +, pytestCheckHook
 +, pdm-pep517
 +, pythonOlder
 +}:
 +
 +buildPythonApplication rec {
-+  pname = "mkdocs-autorefs";
-+  version = "0.4.1";
++  pname = "mkdocstrings";
++  version = "0.19.0";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "mkdocstrings";
-+    repo = "autorefs";
++    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-kiHb/XSFw6yaUbLJHBvHaQAOVUM6UfyFeomgniDZqgU=";
++    sha256 = "sha256-7OF1CrRnE4MYHuYD/pasnZpLe9lrbieGp4agnWAaKVo=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -53,8 +57,12 @@ index 000000000000..ea1dffdf0db0
 +  ];
 +
 +  propagatedBuildInputs = [
++    jinja2
 +    markdown
++    markupsafe
 +    mkdocs
++    mkdocs-autorefs
++    pymdown-extensions
 +  ];
 +
 +  checkInputs = [
@@ -67,25 +75,30 @@ index 000000000000..ea1dffdf0db0
 +  '';
 +
 +  pythonImportsCheck = [
-+    "mkdocs_autorefs"
++    "mkdocstrings"
++  ];
++
++  disabledTestPaths = [
++    # Circular dependencies
++    "tests/test_extension.py"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Automatically link across pages in MkDocs";
-+    homepage = "https://github.com/mkdocstrings/autorefs/";
++    description = "Automatic documentation from sources for MkDocs";
++    homepage = "https://github.com/mkdocstrings/mkdocstrings";
 +    license = licenses.isc;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1a652fa48d6d..0acea21f3157 100644
+index 0acea21f3157..40042ed70529 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5438,6 +5438,7 @@ in {
-   mizani = callPackage ../development/python-modules/mizani { };
+@@ -5447,6 +5447,7 @@ in {
+   mkdocs-material-extensions = callPackage ../development/python-modules/mkdocs-material/mkdocs-material-extensions.nix { };
+   mkdocs-minify = callPackage ../development/python-modules/mkdocs-minify { };
+   mkdocs-redirects = callPackage ../development/python-modules/mkdocs-redirects { };
++  mkdocstrings = callPackage ../development/python-modules/mkdocstrings { };
  
-   mkdocs = callPackage ../development/python-modules/mkdocs { };
-+  mkdocs-autorefs = callPackage ../development/python-modules/mkdocs-autorefs { };
-   mkdocs-drawio-exporter = callPackage ../development/python-modules/mkdocs-drawio-exporter { };
-   mkdocs-exclude = callPackage ../development/python-modules/mkdocs-exclude { };
-   mkdocs-gitlab = callPackage ../development/python-modules/mkdocs-gitlab-plugin { };
+   mkl-service = callPackage ../development/python-modules/mkl-service { };
+ 
