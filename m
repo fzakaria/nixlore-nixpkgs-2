@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-gitlab: 3.5.0 -> 3.6.0
-Date: Tue, 28 Jun 2022 13:48:14 +0000
-Message-ID: <179445.merged.1656424094@nixpkgs.nixlore.dev>
-In-Reply-To: <179445@nixpkgs.nixlore.dev>
-References: <179445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] jenkins: 2.332.3 -> 2.346.1
+Date: Tue, 28 Jun 2022 13:48:33 +0000
+Message-ID: <179446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179445
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179446
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16d79ed408b0ac48ed8db028b064ae64ae7a5c75.
+Bot-based backport to `release-22.05`, triggered by a label in #178678.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179446
+base-commit: e41e56e817e5c7939d1025df02b4b6aaa19af642
