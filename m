@@ -1,23 +1,17 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordzy-icon-theme: unstable-2022-01-23 -> 1.5
-Date: Tue, 28 Jun 2022 19:46:46 +0000
-Message-ID: <179431.r1022312355@nixpkgs.nixlore.dev>
-In-Reply-To: <179431@nixpkgs.nixlore.dev>
-References: <179431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: 2.27 -> 2.28
+Date: Tue, 28 Jun 2022 19:50:18 +0000
+Message-ID: <179422.r1022316181@nixpkgs.nixlore.dev>
+In-Reply-To: <179422@nixpkgs.nixlore.dev>
+References: <179422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179431#pullrequestreview-1022312355
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179422#pullrequestreview-1022316181
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Reviewed points
+Approved.
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64-linux
-
-##### Comments
-
-Builds just fine. Haven't tested if the icon theme works as expected.
+Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>
