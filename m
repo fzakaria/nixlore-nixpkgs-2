@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.niapy: init at 2.0.2
-Date: Tue, 28 Jun 2022 15:34:56 +0000
-Message-ID: <179453.c1168880385@nixpkgs.nixlore.dev>
-In-Reply-To: <179453@nixpkgs.nixlore.dev>
-References: <179453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.25.18 -> 0.25.21
+Date: Tue, 28 Jun 2022 15:38:06 +0000
+Message-ID: <179404.c1168883944@nixpkgs.nixlore.dev>
+In-Reply-To: <179404@nixpkgs.nixlore.dev>
+References: <179404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179453#issuecomment-1168880385
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179404#issuecomment-1168883944
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179453` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Tests are failing in all platforms.
 
-  2 packages built:
-
-- python310Packages.niapy
-- python39Packages.niapy
+Gonna check it, seems that even with a version string in stdout, the test fails.
