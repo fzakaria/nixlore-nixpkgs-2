@@ -1,17 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] curl: run tests in passthru
-Date: Tue, 28 Jun 2022 12:05:19 +0000
-Message-ID: <178869.r1021616252@nixpkgs.nixlore.dev>
-In-Reply-To: <178869@nixpkgs.nixlore.dev>
-References: <178869@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia driver does not build on latest 22.05 channel release
+Date: Tue, 28 Jun 2022 12:51:08 +0000
+Message-ID: <178653.c1168681812@nixpkgs.nixlore.dev>
+In-Reply-To: <178653@nixpkgs.nixlore.dev>
+References: <178653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178869#pullrequestreview-1021616252
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178653#issuecomment-1168681812
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+does it work if you restart the build multiple times?
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+in my case that "fixes" this error
+
+> error: derivation '/nix/store/b1flxw069gkn3anj3q6wday7ahn2bvnd-linux-5.15.47-modules.drv' requires non-existent output 'bin' from input derivation '/nix/store/avxbrgbyf28950zq5vx5q615fic7rrmw-nvidia-x11-515.48.07-5.15.47.drv'
+
+nix bug &rarr; https://github.com/NixOS/nix/issues/6572
