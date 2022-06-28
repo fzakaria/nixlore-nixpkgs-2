@@ -1,36 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pycares: 4.2.0 -> 4.2.1
-Date: Tue, 28 Jun 2022 19:46:06 +0000
-Message-ID: <179479.patch.d97e91107499@nixpkgs.nixlore.dev>
-In-Reply-To: <179479@nixpkgs.nixlore.dev>
-References: <179479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/foliate: add ebook reader module
+Date: Tue, 28 Jun 2022 19:46:31 +0000
+Message-ID: <179387.rc908879865@nixpkgs.nixlore.dev>
+In-Reply-To: <179387.rc908213550@nixpkgs.nixlore.dev>
+References: <179387@nixpkgs.nixlore.dev> <179387.rc908213550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179479/commits/d97e911074994432b24edfd166178ac4efbdc32d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179387#discussion_r908879865
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycares/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/programs/foliate.nix b/nixos/modules/programs/foliate.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +        type = types.str;
+> +      };
+> +    };
+> +  };
+> +  config = lib.mkIf config.programs.foliate.enable {
+> +    environment.systemPackages = [ pkgs.foliate ];
+> +
+> +    programs.dconf.enable = true;
 
-diff --git a/pkgs/development/python-modules/pycares/default.nix b/pkgs/development/python-modules/pycares/default.nix
-index e0f145ca689a..c8e8fdb7b3d9 100644
---- a/pkgs/development/python-modules/pycares/default.nix
-+++ b/pkgs/development/python-modules/pycares/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "pycares";
--  version = "4.2.0";
-+  version = "4.2.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-soZklZd5HNUwcrLzODzDj8FKirAWt4ywS9yqbszjuM4=";
-+    sha256 = "sha256-c1tPdf0PWVxOkYTaGM2Hc39GvIGmTqQfTtzitraNRtI=";
-   };
- 
-   buildInputs = [
+oh well...
