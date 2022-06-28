@@ -1,38 +1,30 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] javacc: fix meta.maintainers
-Date: Tue, 28 Jun 2022 22:49:07 +0000
-Message-ID: <179497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] javacc: fix meta.maintainers
+Date: Tue, 28 Jun 2022 22:49:08 +0000
+Message-ID: <179497.patch.93abccdc05e8@nixpkgs.nixlore.dev>
+In-Reply-To: <179497@nixpkgs.nixlore.dev>
+References: <179497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179497/commits/93abccdc05e8de73665fa2d15f9a515033d5fc69
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179497
-base-commit: 8a8a0ad0aa31e09d129025be7b69525fbd7307b1
+ pkgs/development/tools/parsing/javacc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/parsing/javacc/default.nix b/pkgs/development/tools/parsing/javacc/default.nix
+index d074e3dda93e..a3adad076cf0 100644
+--- a/pkgs/development/tools/parsing/javacc/default.nix
++++ b/pkgs/development/tools/parsing/javacc/default.nix
+@@ -27,6 +27,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://javacc.github.io/javacc";
+     description = "A parser generator for building parsers from grammars";
+     license = licenses.bsd2;
+-    maintainers = [ teams.deshaw.members ];
++    maintainers = teams.deshaw.members;
+   };
+ }
