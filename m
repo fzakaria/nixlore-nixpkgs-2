@@ -1,40 +1,24 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vaultwarden: Insecure permissions of files in state directory
-Date: Tue, 28 Jun 2022 06:52:50 +0000
-Message-ID: <179415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] binserve: init at 0.2.0
+Date: Tue, 28 Jun 2022 06:53:08 +0000
+Message-ID: <179364.c1168305420@nixpkgs.nixlore.dev>
+In-Reply-To: <179364@nixpkgs.nixlore.dev>
+References: <179364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179415
-X-GitHub-Login: PhilippWoelfel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179364#issuecomment-1168305420
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The service vaultwarden creates a state directory `/var/lib/bitwarden_rs`. After creation, the state directory and all files in it (including the sqlite database) are world readable. Since the point of vaultwarden is to store sensitive information, this seems like a bad choice.
+Result of `nixpkgs-review pr 179364` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable the vaultwarden service (`services.vaultwarden`)
-2. Check permissions of  `/var/lib/bitwarden_rs`
+  1 package built:
 
-### Expected behavior
-All files in the directory `/var/lib/bitwarden_rs` (except for possibly `rsa_key.pub.pem` should have permissions 0600.
+- binserve
 
-### Notify maintainers
+Seems to work fine.
 
-@K900 @ncfavier @pennae @dywedir @alarsyo
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.43, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/179415
+Please check the editorconfig results (https://github.com/NixOS/nixpkgs/runs/7087250661?check_suite_focus=true) and make sure you squash your PR into two commits (one for adding the maintainer entry and one for adding the package).
+Otherwise 👍
