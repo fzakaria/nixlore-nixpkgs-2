@@ -1,15 +1,15 @@
-From: "michzappa" <michzappa@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iBus does not work in Firefox on 22.05
-Date: Mon, 27 Jun 2022 15:57:01 +0000
-Message-ID: <175802.c1167531524@nixpkgs.nixlore.dev>
-In-Reply-To: <175802@nixpkgs.nixlore.dev>
-References: <175802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] openrazer-daemon,linuxPackages.openrazer,python3.pkgs.openrazer: 3.1.0 -> 3.3.0
+Date: Tue, 28 Jun 2022 01:33:28 +0000
+Message-ID: <175666.c1168109138@nixpkgs.nixlore.dev>
+In-Reply-To: <175666@nixpkgs.nixlore.dev>
+References: <175666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175802#issuecomment-1167531524
-X-GitHub-Login: michzappa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175666#issuecomment-1168109138
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't need to re-open, but just going to weigh in that on a fresh install of 22.05 ibus works for me in X11 and Wayland, with both firefox and firefox-wayland, giving more weight to it being a weird stateful issue.
+small ping @alyssais , `openrazer` does not build with `linux 5.18` in 22.05, probably need this to be merged to fix the build
