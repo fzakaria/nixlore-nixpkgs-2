@@ -1,39 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jocelynthode" <jocelynthode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] gdal: 3.4.2 -> 3.5.2
-Date: Tue, 28 Jun 2022 04:28:48 +0000
-Message-ID: <179406.c1168206384@nixpkgs.nixlore.dev>
-In-Reply-To: <179406@nixpkgs.nixlore.dev>
-References: <179406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taxi: init at 6.1.1
+Date: Tue, 28 Jun 2022 04:36:11 +0000
+Message-ID: <179375.rc908021607@nixpkgs.nixlore.dev>
+In-Reply-To: <179375.rc907825964@nixpkgs.nixlore.dev>
+References: <179375@nixpkgs.nixlore.dev> <179375.rc907825964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179406#issuecomment-1168206384
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179375#discussion_r908021607
+X-GitHub-Login: jocelynthode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar You "recently" touched mysql-workbench. Do you have a suggestion how to fix it?
-```
-$ nix-build -A mysql-workbench
-error: attribute 'dev' missing
+> diff --git a/pkgs/development/python-modules/taxi/default.nix b/pkgs/development/python-modules/taxi/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    requests
+> +    click
+> +    setuptools
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/sephii/taxi/";
+> +    description = "Taxi: timesheeting made easy";
 
-       at pkgs/development/libraries/gdal/default.nix:89:28:
-
-           88|     "-DGEOTIFF_LIBRARY_RELEASE=${libgeotiff}/lib/libgeotiff${stdenv.hostPlatform.extensions.sharedLibrary}"
-           89|     "-DMYSQL_INCLUDE_DIR=${libmysqlclient.dev}/include/mysql"
-             |                            ^
-           90|     "-DMYSQL_LIBRARY=${libmysqlclient}/lib/mysql/libmysqlclient${stdenv.hostPlatform.extensions.sharedLibrary}"
-```
-The relevant code is in `pkgs/top-level/all-packages.nix`:
-```
-mysql-workbench = callPackage ../applications/misc/mysql-workbench (let mysql = mysql57; in {
-  gdal = gdal.override {
-    libmysqlclient = mysql // {
-      lib = { dev = mysql; }
-    ;}
-  ;};
-  mysql = mysql;
-  pcre = pcre-cpp;
-  jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-});
-```
+Thanks :)
