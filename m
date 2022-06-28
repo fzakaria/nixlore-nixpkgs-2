@@ -1,27 +1,27 @@
-From: "prehonor" <prehonor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How can I add plugin wf-info into wayfire?
-Date: Tue, 28 Jun 2022 06:20:39 +0000
-Message-ID: <179413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep{,-core}: init at 0.103.0
+Date: Tue, 28 Jun 2022 06:32:12 +0000
+Message-ID: <179335.rc908086967@nixpkgs.nixlore.dev>
+In-Reply-To: <179335.patch.6fcf2f68e2c9@nixpkgs.nixlore.dev>
+References: <179335@nixpkgs.nixlore.dev> <179335.patch.6fcf2f68e2c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179413
-X-GitHub-Login: prehonor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179335#discussion_r908086967
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-get app id in wayland
+> diff --git a/pkgs/tools/security/semgrep/default.nix b/pkgs/tools/security/semgrep/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +, callPackage
+> +, semgrep-core
+> +, buildPythonApplication
+> +, pythonPackages
+> +}:
+> +
+> +let
+> +  common = callPackage ./common.nix { };
 
-**Metadata**
-
-* homepage URL:https://github.com/soreau/wf-info
-* source URL:https://github.com/soreau/wf-info
-* license: 
-* platforms: linux
-
-This is my wf-info.nix https://github.com/prehonor/nixos/tree/master/nixpkgs-overlays/pkgs/applications/window-managers/wayfire
-but I got error "Wayfire desktop protocol not advertised by compositor. Is wf-info plugin enabled?"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/179413
+Could this be rephrased in a way that doesn't block overlays from overriding `common` or its attributes?
