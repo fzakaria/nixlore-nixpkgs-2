@@ -1,26 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] profiles/minimal: reduce size
-Date: Tue, 28 Jun 2022 10:11:38 +0000
-Message-ID: <173661.rc908300645@nixpkgs.nixlore.dev>
-In-Reply-To: <173661.rc908254627@nixpkgs.nixlore.dev>
-References: <173661@nixpkgs.nixlore.dev> <173661.rc908254627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitea: convert simple settings to freeform settings
+Date: Tue, 28 Jun 2022 13:58:42 +0000
+Message-ID: <173669.rc908517854@nixpkgs.nixlore.dev>
+In-Reply-To: <173669.rc904224019@nixpkgs.nixlore.dev>
+References: <173669@nixpkgs.nixlore.dev> <173669.rc904224019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173661#discussion_r908300645
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173669#discussion_r908517854
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/profiles/minimal.nix b/nixos/modules/profiles/minimal.nix
-> @@ -13,7 +13,17 @@ with lib;
->  
->    documentation.enable = mkDefault false;
->  
-> +  documentation.doc.enable = mkDefault false;
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -330,6 +286,68 @@ in
+> [...]
+> +                  The option is required to configure a service when the external visible port
+> +                  differs from the local listening port i.e. if port forwarding is used.
+> +                '';
+> +              };
+> +            };
 > +
-> +  documentation.info.enable = mkDefault false;
-> +
-> +  documentation.man.enable = mkDefault false;
+> +            service = {
+> +              disableRegistration = mkEnableOption "the registration lock" // {
 
-Added man to netboot minimal image.
+fixed
