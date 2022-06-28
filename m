@@ -1,27 +1,17 @@
-From: "jocelynthode" <jocelynthode@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] taxi: init at 6.1.1
-Date: Tue, 28 Jun 2022 04:36:11 +0000
-Message-ID: <179375.rc908021607@nixpkgs.nixlore.dev>
-In-Reply-To: <179375.rc907825964@nixpkgs.nixlore.dev>
-References: <179375@nixpkgs.nixlore.dev> <179375.rc907825964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] haskellPackages: update stackage and hackage
+Date: Tue, 28 Jun 2022 04:48:35 +0000
+Message-ID: <179211.c1168217366@nixpkgs.nixlore.dev>
+In-Reply-To: <179211@nixpkgs.nixlore.dev>
+References: <179211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179375#discussion_r908021607
-X-GitHub-Login: jocelynthode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179211#issuecomment-1168217366
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/taxi/default.nix b/pkgs/development/python-modules/taxi/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    requests
-> +    click
-> +    setuptools
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/sephii/taxi/";
-> +    description = "Taxi: timesheeting made easy";
+@turion I bumped the hackage package set again, so this should contain the new fixed rhine versions.
 
-Thanks :)
+Thanks for the quick fix!
