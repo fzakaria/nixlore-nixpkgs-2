@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefox: 101.0.1 -> 102.0; firefox-esr-102: init at 102.0; firefox-esr-91: 91.10.0esr -> 91.11.0esr, spidermonkey: 91.10.0 -> 91.11.0; and more
-Date: Tue, 28 Jun 2022 10:08:14 +0000
-Message-ID: <179322.c1168518448@nixpkgs.nixlore.dev>
-In-Reply-To: <179322@nixpkgs.nixlore.dev>
-References: <179322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] numix-icon-theme-{circle, square}: 22.03.01 -> 22.06.14
+Date: Tue, 28 Jun 2022 10:11:03 +0000
+Message-ID: <179435.c1168521331@nixpkgs.nixlore.dev>
+In-Reply-To: <179435@nixpkgs.nixlore.dev>
+References: <179435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179322#issuecomment-1168518448
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179435#issuecomment-1168521331
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🎉  video acceleration really started to work in my case ([without disabling the sandbox](https://bugzilla.mozilla.org/show_bug.cgi?id=1751363)).  Well not in a clean profile, but it's a definite improvement.
+Result of `nixpkgs-review pr 179435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- canta-theme
+- numix-icon-theme-circle
+- numix-icon-theme-square
+- zafiro-icons
