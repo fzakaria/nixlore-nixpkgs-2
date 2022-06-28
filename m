@@ -1,34 +1,27 @@
-From: "padhia" <padhia@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: materia-kde-theme to 20220607
-Date: Tue, 28 Jun 2022 11:57:33 +0000
-Message-ID: <179439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xfconf: init
+Date: Tue, 28 Jun 2022 11:58:50 +0000
+Message-ID: <179220.rc908392058@nixpkgs.nixlore.dev>
+In-Reply-To: <179220.rc906885080@nixpkgs.nixlore.dev>
+References: <179220@nixpkgs.nixlore.dev> <179220.rc906885080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179439
-X-GitHub-Login: padhia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179220#discussion_r908392058
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+> diff --git a/nixos/modules/programs/xfconf.nix b/nixos/modules/programs/xfconf.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +in {
+> +  meta = {
+> +    maintainers = teams.xfce.members;
+> +  };
+> +
+> +  options = {
+> +    programs.xfconf = {
 
-- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: materia-kde-theme
-
-current version: 20210814
-desired version: 20220607
-
-###### Notify maintainers
-
-maintainers: @Diffumist
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/179439
+Being used by many components of Xfce, it is sensible that an override of `xfconf`, if needed, would be better done system wide with overlays, for instance. So I would keep it simple and not add a `package` option.
