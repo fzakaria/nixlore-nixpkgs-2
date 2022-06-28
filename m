@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] jenkins: 2.332.3 -> 2.346.1
-Date: Tue, 28 Jun 2022 14:35:20 +0000
-Message-ID: <179446.merged.1656426920@nixpkgs.nixlore.dev>
-In-Reply-To: <179446@nixpkgs.nixlore.dev>
-References: <179446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phylactery: init at 0.1.1
+Date: Tue, 28 Jun 2022 14:35:47 +0000
+Message-ID: <179425.rc908563163@nixpkgs.nixlore.dev>
+In-Reply-To: <179425.patch.f5f338c8468a@nixpkgs.nixlore.dev>
+References: <179425@nixpkgs.nixlore.dev> <179425.patch.f5f338c8468a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179446
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179425#discussion_r908563163
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 7de6d47c6a85ad403e0f305e5ee43af9998b4b71.
+> diff --git a/nixos/modules/services/web-apps/phylactery.nix b/nixos/modules/services/web-apps/phylactery.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +let cfg = config.services.phylactery;
+> +in {
+> +  options.services.phylactery = {
+> +    enable = mkEnableOption "Whether to enable Phylactery server.";
+> +
+> +    host = mkOption {
+> +      type = types.str;
+> +      default = "";
+
+Either remove the default or make the type `types.nullOr types.str` and make the default null.
