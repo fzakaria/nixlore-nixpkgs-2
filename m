@@ -1,45 +1,93 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] davmail: 5.5.1 -> 6.0.1
-Date: Tue, 28 Jun 2022 06:05:52 +0000
-Message-ID: <179410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] davmail: 5.5.1 -> 6.0.1
+Date: Tue, 28 Jun 2022 06:05:53 +0000
+Message-ID: <179410.patch.78f355a11e16@nixpkgs.nixlore.dev>
+In-Reply-To: <179410@nixpkgs.nixlore.dev>
+References: <179410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179410/commits/78f355a11e163912ccab31079514aa3b55946599
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Also:
- - support GTK3
- - support using Zulu instead of OpenJDK
-
-Been running this here for quite a while.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179410
-base-commit: 803f40827f843329de531373b9e3c33f6b039afc
+ .../networking/davmail/default.nix            | 47 +++++++++++++++----
+ 1 file changed, 38 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/davmail/default.nix b/pkgs/applications/networking/davmail/default.nix
+index 9b4c56a0561f..68a14207e297 100644
+--- a/pkgs/applications/networking/davmail/default.nix
++++ b/pkgs/applications/networking/davmail/default.nix
+@@ -1,32 +1,61 @@
+-{ fetchurl, lib, stdenv, jre, glib, libXtst, gtk2, makeWrapper, unzip }:
++{ stdenv
++, fetchurl
++, lib
++, makeWrapper
++, unzip
++, glib
++, gtk2
++, gtk3
++, jre
++, libXtst
++, zulu
++, preferGtk3 ? true
++, preferZulu ? true
++}:
+ 
++let
++  rev = 3390;
++  jre' = if preferZulu then zulu else jre;
++  gtk' = if preferGtk3 then gtk3 else gtk2;
++
++  inherit (lib) makeLibraryPath versions;
++
++in
+ stdenv.mkDerivation rec {
+   pname = "davmail";
+-  version = "5.5.1";
++  version = "6.0.1";
++
+   src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${version}/${pname}-${version}-3299.zip";
+-    sha256 = "sha256-NN/TUOcUIifNzrJnZmtYhs6UVktjlfoOYJjYaMEQpI4=";
++    url = "mirror://sourceforge/${pname}/${version}/${pname}-${version}-${toString rev}.zip";
++    sha256 = "1i1z1kdglccg7pyidlfbagdhgs0wqvybl8dwxcpglh2hkvi0dba0";
+   };
+ 
++  postPatch = ''
++    sed -i -e '/^JAVA_OPTS/d' davmail
++  '';
++
+   sourceRoot = ".";
+ 
+   nativeBuildInputs = [ makeWrapper unzip ];
+ 
+   installPhase = ''
+     runHook preInstall
++
+     mkdir -p $out/share/davmail
+     cp -vR ./* $out/share/davmail
+     makeWrapper $out/share/davmail/davmail $out/bin/davmail \
+-      --prefix PATH : ${jre}/bin \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ glib gtk2 libXtst ]}
++      --set-default JAVA_OPTS "-Xmx512M -Dsun.net.inetaddr.ttl=60 -Djdk.gtk.version=${lib.versions.major gtk'.version}" \
++      --prefix PATH : ${jre'}/bin \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ glib gtk' libXtst ]}
++
+     runHook postInstall
+   '';
+ 
+   meta = with lib; {
+-    homepage = "http://davmail.sourceforge.net/";
+     description = "A Java application which presents a Microsoft Exchange server as local CALDAV, IMAP and SMTP servers";
+-    maintainers = [ ];
+-    platforms = platforms.all;
++    homepage = "http://davmail.sourceforge.net/";
+     license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ peterhoeg ];
++    platforms = platforms.all;
+   };
+ }
