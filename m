@@ -1,18 +1,18 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] formats.yaml: Handle secrets
-Date: Tue, 28 Jun 2022 18:42:20 +0000
-Message-ID: <179471.patch.d914d1947250@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] formats.toml: Handle secrets
+Date: Tue, 28 Jun 2022 18:42:21 +0000
+Message-ID: <179471.patch.df82c76be567@nixpkgs.nixlore.dev>
 In-Reply-To: <179471@nixpkgs.nixlore.dev>
 References: <179471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179471/commits/d914d19472500f231016e9a1d798e7609dd97624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179471/commits/df82c76be56752d76311b5d4dafcd80fa1304182
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a new function to the YAML format, `configWithSecrets`.
+Add a new function to the TOML format, `configWithSecrets`.
 
 `configWithSecrets` automates secret handling for services which use
 it. It takes the desired config output path and the Nix value to
@@ -29,21 +29,21 @@ therefore be run as part of a service's ExecStartPre or ExecStart.
  1 file changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index fc8cf5b6fa33..506fcf7691f6 100644
+index 506fcf7691f6..9ba933e6c890 100644
 --- a/pkgs/pkgs-lib/formats.nix
 +++ b/pkgs/pkgs-lib/formats.nix
-@@ -177,7 +177,7 @@ rec {
-       };
+@@ -329,7 +329,7 @@ rec {
+     generate = name: value: pkgs.writeText name (lib.generators.toGitINI value);
    };
  
--  yaml = {}: {
-+  yaml = {}@args: {
- 
-     generate = name: value: pkgs.callPackage ({ runCommand, remarshal }: runCommand name {
-       nativeBuildInputs = [ remarshal ];
-@@ -201,6 +201,23 @@ rec {
-       };
-     in valueType;
+-  toml = {}: json {} // {
++  toml = {}@args: json args // {
+     type = with lib.types; let
+       valueType = oneOf [
+         bool
+@@ -352,6 +352,23 @@ rec {
+       json2toml "$valuePath" "$out"
+     '') {};
  
 +    # Extract secrets from the settings and generate a script which
 +    # performs the secret replacements.
@@ -58,10 +58,10 @@ index fc8cf5b6fa33..506fcf7691f6 100644
 +
 +          umask u=rwx,g=,o=
 +          ${configWithSecretsJSON.creationScript}
-+          ${pkgs.remarshal}/bin/json2yaml ${lib.escapeShellArgs [ "${path}-tmp" path ]}
++          ${pkgs.remarshal}/bin/json2toml ${lib.escapeShellArgs [ "${path}-tmp" path ]}
 +          rm "${path}-tmp"
 +        '';
 +      };
    };
  
-   ini = {
+   /* For configurations of Elixir project, like config.exs or runtime.exs
