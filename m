@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadbeefPlugins.musical-spectrum: init at unstable-2020-07-01
-Date: Tue, 28 Jun 2022 12:41:38 +0000
-Message-ID: <178292.c1168671758@nixpkgs.nixlore.dev>
-In-Reply-To: <178292@nixpkgs.nixlore.dev>
-References: <178292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6: 6.3.0 -> 6.3.1
+Date: Tue, 28 Jun 2022 12:55:47 +0000
+Message-ID: <178171.rc908445961@nixpkgs.nixlore.dev>
+In-Reply-To: <178171.rc908410258@nixpkgs.nixlore.dev>
+References: <178171@nixpkgs.nixlore.dev> <178171.rc908410258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178292#issuecomment-1168671758
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178171#discussion_r908445961
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+> diff --git a/pkgs/development/libraries/qt-6/srcs.nix b/pkgs/development/libraries/qt-6/srcs.nix
+> @@ -1,262 +1,262 @@
+> [...]
+> +    version = "6.3.1";
+>      src = fetchurl {
+> -      url = "${mirror}/official_releases/qt/6.3/6.3.0/submodules/qtpositioning-everywhere-src-6.3.0.tar.xz";
+> -      sha256 = "0vi3123pa9pc4xqh6rgxwz40xvvl4w0x09fn6kdld8s5nbv51vg9";
+> -      name = "qtpositioning-everywhere-src-6.3.0.tar.xz";
+> +      url = "${mirror}/official_releases/qt/6.3/6.3.1/submodules/qtpositioning-everywhere-src-6.3.1.tar.xz";
+> +      sha256 = "0v78wamvdw02kf9rq7m5v24q2g6jmgq4ch0fnfa014p1r978wy06";
+> +      name = "qtpositioning-everywhere-src-6.3.1.tar.xz";
+
+aka https://github.com/NixOS/nix/issues/6572
