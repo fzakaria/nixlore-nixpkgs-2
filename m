@@ -1,31 +1,33 @@
-From: "Matthew Kenigsberg" <40775676+mkenigs@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typo
-Date: Tue, 28 Jun 2022 20:03:24 +0000
-Message-ID: <179481.patch.d51d2f549872@nixpkgs.nixlore.dev>
-In-Reply-To: <179481@nixpkgs.nixlore.dev>
-References: <179481@nixpkgs.nixlore.dev>
+Subject: Re: bitcoin: broken on aarch64-darwin
+Date: Tue, 28 Jun 2022 20:04:30 +0000
+Message-ID: <179474.c1169177553@nixpkgs.nixlore.dev>
+In-Reply-To: <179474@nixpkgs.nixlore.dev>
+References: <179474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179481/commits/d51d2f54987269251347c03ec0190ff0b9a311fc
-X-GitHub-Login: mkenigs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179474#issuecomment-1169177553
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/substitute/substitute-all.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+We can trivially workaround this by disabling the tests for aarch64-darwin:
 
-diff --git a/pkgs/build-support/substitute/substitute-all.nix b/pkgs/build-support/substitute/substitute-all.nix
-index 57b160bbe901..f49d56041f7e 100644
---- a/pkgs/build-support/substitute/substitute-all.nix
-+++ b/pkgs/build-support/substitute/substitute-all.nix
-@@ -2,7 +2,7 @@
+``` patch
+diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
+index 5ecbf4fc979..6cca61cd6f4 100644
+--- a/pkgs/applications/blockchains/bitcoin/default.nix
++++ b/pkgs/applications/blockchains/bitcoin/default.nix
+@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
  
- args:
+   checkInputs = [ python3 ];
  
--# see the substituteAll in the nixpkgs documentation for usage and constaints
-+# see the substituteAll in the nixpkgs documentation for usage and constraints
- stdenvNoCC.mkDerivation ({
-   name = if args ? name then args.name else baseNameOf (toString args.src);
-   builder = ./substitute-all.sh;
+-  doCheck = true;
++  doCheck = !(stdenv.isDarwin && stdenv.isAarch64);
+ 
+   checkFlags =
+     [ "LC_ALL=en_US.UTF-8" ]
+```
+
+but it would be much better to understand the underlying issue and fix that instead
