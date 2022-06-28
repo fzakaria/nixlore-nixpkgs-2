@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcsfuse: 0.41.1 -> 0.41.4
-Date: Sat, 25 Jun 2022 02:31:36 +0000
-Message-ID: <175599.merged.1656124296@nixpkgs.nixlore.dev>
-In-Reply-To: <175599@nixpkgs.nixlore.dev>
-References: <175599@nixpkgs.nixlore.dev>
+Subject: Re: Migrate modules docs to markdown
+Date: Tue, 28 Jun 2022 14:22:15 +0000
+Message-ID: <175586.c1168792166@nixpkgs.nixlore.dev>
+In-Reply-To: <175586@nixpkgs.nixlore.dev>
+References: <175586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175599
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175586#issuecomment-1168792166
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56c040049ad785bcd7cb10a728449117e8cc9960.
+@pennae, do you think the script you wrote in https://github.com/NixOS/nixpkgs/issues/175586#issuecomment-1144040425 is worth promoting to a `maintainers/` script, so people can use it as a helper?
+
+It may create a better first iteration than I would, because I still forget to add `mdDoc` when writing docs.
