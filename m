@@ -1,36 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cython: 0.29.28 -> 0.29.30
-Date: Tue, 28 Jun 2022 06:52:49 +0000
-Message-ID: <179414.patch.fa00678a2f07@nixpkgs.nixlore.dev>
-In-Reply-To: <179414@nixpkgs.nixlore.dev>
-References: <179414@nixpkgs.nixlore.dev>
+Subject: vaultwarden: Insecure permissions of files in state directory
+Date: Tue, 28 Jun 2022 06:52:50 +0000
+Message-ID: <179415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179414/commits/fa00678a2f073f5f6ef1a13927a4544ce9b7330c
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179415
+X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Cython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The service vaultwarden creates a state directory `/var/lib/bitwarden_rs`. After creation, the state directory and all files in it (including the sqlite database) are world readable. Since the point of vaultwarden is to store sensitive information, this seems like a bad choice.
 
-diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
-index 5ceabe766b86..f02a67a7a919 100644
---- a/pkgs/development/python-modules/Cython/default.nix
-+++ b/pkgs/development/python-modules/Cython/default.nix
-@@ -25,11 +25,11 @@ let
- 
- in buildPythonPackage rec {
-   pname = "Cython";
--  version = "0.29.28";
-+  version = "0.29.30";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-1vrCNCgCww5RQmgo/ghP9N6xszhzZ8+Yl2uy5ktvjkU=";
-+    sha256 = "sha256-IjW2Laj+b6i5lCLI5YPy+5XhQ4Z9M3tcdeS5oahl+eM=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable the vaultwarden service (`services.vaultwarden`)
+2. Check permissions of  `/var/lib/bitwarden_rs`
+
+### Expected behavior
+All files in the directory `/var/lib/bitwarden_rs` (except for possibly `rsa_key.pub.pem` should have permissions 0600.
+
+### Notify maintainers
+
+@K900 @ncfavier @pennae @dywedir @alarsyo
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.43, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/179415
