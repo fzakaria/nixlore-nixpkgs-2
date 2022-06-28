@@ -1,53 +1,31 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "Luke Worth" <luke.worth@bellroy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] awscli2: 2.7.3 -> 2.7.8
-Date: Tue, 28 Jun 2022 00:25:05 +0000
-Message-ID: <179393.patch.95878b7bb4c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] awscli2: fix python dependency versions
+Date: Tue, 28 Jun 2022 00:25:06 +0000
+Message-ID: <179393.patch.b15485ffda75@nixpkgs.nixlore.dev>
 In-Reply-To: <179393@nixpkgs.nixlore.dev>
 References: <179393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179393/commits/95878b7bb4c2bcbe2da2301afa4ddacde2f8b061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179393/commits/b15485ffda75e6e5b76e605f8b96c51f907dc96a
 X-GitHub-Login: colin-arnott-xero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a58388770eaceaf735d198c848302aa7088ad23f)
+(cherry picked from commit e47202775f2c794933c4a23406e6e569d5ccb1de)
 ---
- pkgs/tools/admin/awscli2/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/admin/awscli2/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index ca74704309d3..305a1e719f51 100644
+index 305a1e719f51..fa61df14173c 100644
 --- a/pkgs/tools/admin/awscli2/default.nix
 +++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -8,11 +8,11 @@ let
-   py = python3.override {
-     packageOverrides = self: super: {
-       awscrt = super.awscrt.overridePythonAttrs (oldAttrs: rec {
--        version = "0.13.5";
-+        version = "0.13.11";
-         src = self.fetchPypi {
-           inherit (oldAttrs) pname;
-           inherit version;
--          sha256 = "sha256-dUNljMKsbl6eByhEYivWgRJczTBw3N1RVl8r3e898mg=";
-+          sha256 = "sha256-Yx3I3RD57Nx6Cvm4moc5zmMbdsHeYiMghDfbQUor38E=";
-         };
-       });
-       jmespath = super.jmespath.overridePythonAttrs (oldAttrs: rec {
-@@ -29,13 +29,13 @@ let
- in
- with py.pkgs; buildPythonApplication rec {
-   pname = "awscli2";
--  version = "2.7.3"; # N.B: if you change this, check if overrides are still up-to-date
-+  version = "2.7.8"; # N.B: if you change this, check if overrides are still up-to-date
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cli";
-     rev = version;
--    sha256 = "sha256-CM20zBuby1X+XOiphDDtWHUB08Mw7IYf0aZUWIvEAqI=";
-+    sha256 = "sha256-6JlBgcHpR2ZfrljS+flxaog/KZQLvPUacJGLMQNsZ5Y=";
-   };
- 
-   propagatedBuildInputs = [
+@@ -67,6 +67,7 @@ with py.pkgs; buildPythonApplication rec {
+   postPatch = ''
+     substituteInPlace setup.cfg \
+       --replace "colorama>=0.2.5,<0.4.4" "colorama" \
++      --replace "cryptography>=3.3.2,<37.0.0" "cryptography" \
+       --replace "docutils>=0.10,<0.16" "docutils" \
+       --replace "ruamel.yaml>=0.15.0,<0.16.0" "ruamel.yaml" \
+       --replace "wcwidth<0.2.0" "wcwidth" \
