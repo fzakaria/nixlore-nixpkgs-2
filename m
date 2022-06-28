@@ -1,39 +1,111 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Reorder file managers
-Date: Tue, 28 Jun 2022 03:20:23 +0000
-Message-ID: <179400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] all-packages: reorder file-managers
+Date: Tue, 28 Jun 2022 03:20:24 +0000
+Message-ID: <179400.patch.3cefeee6a40c@nixpkgs.nixlore.dev>
+In-Reply-To: <179400@nixpkgs.nixlore.dev>
+References: <179400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179400/commits/3cefeee6a40c6b430d9abbf00759d82a631128d7
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+There are many file manager expressions scattered. Let's reunite them!
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179400
-base-commit: 2e03101f0166d24cd41e8ef38b7efea01d41159b
+ pkgs/top-level/all-packages.nix | 26 ++++++++++++--------------
+ 1 file changed, 12 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0ace5a916435..77a9dbcb6ac5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1590,12 +1590,18 @@ with pkgs;
+     inherit (darwin) autoSignDarwinBinariesHook;
+   };
+ 
++  mucommander = callPackage ../applications/file-managers/mucommander { };
++
+   nimmm = callPackage ../applications/file-managers/nimmm { };
+ 
+   nnn = callPackage ../applications/file-managers/nnn { };
+ 
+   noice = callPackage ../applications/file-managers/noice { };
+ 
++  pcmanfm = callPackage ../applications/file-managers/pcmanfm { };
++
++  portfolio-filemanager = callPackage ../applications/file-managers/portfolio-filemanager { };
++
+   ranger = callPackage ../applications/file-managers/ranger { };
+ 
+   sfm = callPackage ../applications/file-managers/sfm { };
+@@ -1611,6 +1617,12 @@ with pkgs;
+     inherit lib udisks2 python3;
+   };
+ 
++  worker = callPackage ../applications/file-managers/worker { };
++
++  xfe = callPackage ../applications/file-managers/xfe {
++    fox = fox_1_6;
++  };
++
+   ytree = callPackage ../applications/file-managers/ytree { };
+ 
+   ### APPLICATIONS/TERMINAL-EMULATORS
+@@ -26087,8 +26099,6 @@ with pkgs;
+ 
+   dfasma = libsForQt5.callPackage ../applications/audio/dfasma { };
+ 
+-  dfilemanager = libsForQt5.callPackage ../applications/file-managers/dfilemanager { };
+-
+   dht = callPackage ../applications/networking/p2p/dht { };
+ 
+   dia = callPackage ../applications/graphics/dia {
+@@ -28647,8 +28657,6 @@ with pkgs;
+ 
+   mu-repo = python3Packages.callPackage ../applications/misc/mu-repo { };
+ 
+-  mucommander = callPackage ../applications/file-managers/mucommander { };
+-
+   multimarkdown = callPackage ../tools/typesetting/multimarkdown { };
+ 
+   multimon-ng = callPackage ../applications/radio/multimon-ng { };
+@@ -28776,8 +28784,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) IOKit;
+   };
+ 
+-  pcmanfm = callPackage ../applications/file-managers/pcmanfm { };
+-
+   pcmanfm-qt = lxqt.pcmanfm-qt;
+ 
+   pcmanx-gtk2 = callPackage ../applications/misc/pcmanx-gtk2 { };
+@@ -29379,8 +29385,6 @@ with pkgs;
+ 
+   ponymix = callPackage ../applications/audio/ponymix { };
+ 
+-  portfolio-filemanager = callPackage ../applications/file-managers/portfolio-filemanager { };
+-
+   pothos = libsForQt5.callPackage ../applications/radio/pothos { };
+ 
+   potrace = callPackage ../applications/graphics/potrace {};
+@@ -30943,8 +30947,6 @@ with pkgs;
+ 
+   wordgrinder = callPackage ../applications/office/wordgrinder { };
+ 
+-  worker = callPackage ../applications/file-managers/worker { };
+-
+   workrave = callPackage ../applications/misc/workrave {
+     inherit (python27Packages) cheetah;
+     inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good;
+@@ -31102,10 +31104,6 @@ with pkgs;
+   win-pvdrivers = callPackage ../applications/virtualization/driver/win-pvdrivers { };
+   win-signed-gplpv-drivers = callPackage ../applications/virtualization/driver/win-signed-gplpv-drivers { };
+ 
+-  xfe = callPackage ../applications/file-managers/xfe {
+-    fox = fox_1_6;
+-  };
+-
+   xfig = callPackage ../applications/graphics/xfig { };
+ 
+   xfractint = callPackage ../applications/graphics/xfractint {};
