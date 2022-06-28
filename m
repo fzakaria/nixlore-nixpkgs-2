@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbaseencode: 1.0.12 -> 1.0.14
-Date: Tue, 28 Jun 2022 15:47:23 +0000
-Message-ID: <179250.merged.1656431243@nixpkgs.nixlore.dev>
-In-Reply-To: <179250@nixpkgs.nixlore.dev>
-References: <179250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ids: fix typo in comment
+Date: Tue, 28 Jun 2022 15:47:35 +0000
+Message-ID: <179440.merged.1656431255@nixpkgs.nixlore.dev>
+In-Reply-To: <179440@nixpkgs.nixlore.dev>
+References: <179440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179250
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179440
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fb1a27ad98588dfd70b62dadad77140111047df.
+Merged into master as fe62b1b20f70ea62fe218cdfc3e51a5c1483c9a8.
