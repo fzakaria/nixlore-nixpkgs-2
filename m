@@ -1,31 +1,32 @@
 From: "Luke Worth" <luke.worth@bellroy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] awscli2: fix python dependency versions
-Date: Tue, 28 Jun 2022 00:25:06 +0000
-Message-ID: <179393.patch.b15485ffda75@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] awscli2: 2.7.8 -> 2.7.9
+Date: Tue, 28 Jun 2022 00:25:07 +0000
+Message-ID: <179393.patch.2bd1a2604bb6@nixpkgs.nixlore.dev>
 In-Reply-To: <179393@nixpkgs.nixlore.dev>
 References: <179393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179393/commits/b15485ffda75e6e5b76e605f8b96c51f907dc96a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179393/commits/2bd1a2604bb61553fb639c3c2c14babcf819f85b
 X-GitHub-Login: colin-arnott-xero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e47202775f2c794933c4a23406e6e569d5ccb1de)
+(cherry picked from commit a25847ddaa967ef6f5ba39a4637f5501f508c0b6)
 ---
- pkgs/tools/admin/awscli2/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/admin/awscli2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index 305a1e719f51..fa61df14173c 100644
+index fa61df14173c..d772d1d16e4f 100644
 --- a/pkgs/tools/admin/awscli2/default.nix
 +++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -67,6 +67,7 @@ with py.pkgs; buildPythonApplication rec {
-   postPatch = ''
-     substituteInPlace setup.cfg \
-       --replace "colorama>=0.2.5,<0.4.4" "colorama" \
-+      --replace "cryptography>=3.3.2,<37.0.0" "cryptography" \
-       --replace "docutils>=0.10,<0.16" "docutils" \
-       --replace "ruamel.yaml>=0.15.0,<0.16.0" "ruamel.yaml" \
-       --replace "wcwidth<0.2.0" "wcwidth" \
+@@ -29,7 +29,7 @@ let
+ in
+ with py.pkgs; buildPythonApplication rec {
+   pname = "awscli2";
+-  version = "2.7.8"; # N.B: if you change this, check if overrides are still up-to-date
++  version = "2.7.9"; # N.B: if you change this, check if overrides are still up-to-date
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
