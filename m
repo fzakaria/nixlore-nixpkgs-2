@@ -1,19 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add changelogger package
-Date: Tue, 28 Jun 2022 18:46:01 +0000
-Message-ID: <179450.c1169096337@nixpkgs.nixlore.dev>
-In-Reply-To: <179450@nixpkgs.nixlore.dev>
-References: <179450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/foliate: add ebook reader module
+Date: Tue, 28 Jun 2022 18:46:55 +0000
+Message-ID: <179387.c1169097084@nixpkgs.nixlore.dev>
+In-Reply-To: <179387@nixpkgs.nixlore.dev>
+References: <179387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179450#issuecomment-1169096337
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179387#issuecomment-1169097084
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179450` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- changelogger
+@SuperSandro2000 Thanks for your time and for the review, I have made a few changes to the PR
