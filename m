@@ -1,8 +1,8 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libv4l: fix build for non-glibc platforms
-Date: Wed, 29 Jun 2022 15:28:14 +0000
-Message-ID: <179556.closed.1656516494@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jun 2022 15:28:26 +0000
+Message-ID: <179556.reopened.1656516506@nixpkgs.nixlore.dev>
 In-Reply-To: <179556@nixpkgs.nixlore.dev>
 References: <179556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
