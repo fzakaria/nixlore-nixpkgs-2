@@ -1,15 +1,29 @@
-From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
+From: "thornycrackers" <thornycrackers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qutebrowser needs the library tldextract in order for qute-pass to work
-Date: Wed, 29 Jun 2022 19:31:06 +0000
-Message-ID: <179361.reopened.1656531066@nixpkgs.nixlore.dev>
-In-Reply-To: <179361@nixpkgs.nixlore.dev>
-References: <179361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] doc/builders/fetchers: Add examples, reduce sentence complexity
+Date: Wed, 29 Jun 2022 19:37:40 +0000
+Message-ID: <179489.rc910332200@nixpkgs.nixlore.dev>
+In-Reply-To: <179489.rc909523265@nixpkgs.nixlore.dev>
+References: <179489@nixpkgs.nixlore.dev> <179489.rc909523265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179361
-X-GitHub-Login: JonathanReeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179489#discussion_r910332200
+X-GitHub-Login: thornycrackers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
+> @@ -1,12 +1,39 @@
+> [...]
+>  
+> -When using Nix, you will frequently need to download source code and other files from the internet. For this purpose, Nix provides the [_fixed output derivation_](https://nixos.org/manual/nix/stable/#fixed-output-drvs) feature and Nixpkgs provides various functions that implement the actual fetching from various protocols and services.
+> +Nixpkgs provides fetchers for different protocols and services. Fetcher's are functions that simplify downloading files.
+>  
+>  ## Caveats
+>  
+> -Because fixed output derivations are _identified_ by their hash, a common mistake is to update a fetcher's URL or a version parameter, without updating the hash. **This will cause the old contents to be used.** So remember to always invalidate the hash argument.
+> +Fetcher's store their output in the nix store, or cache, using Nix's [_fixed output derivation_](https://nixos.org/manual/nix/stable/#fixed-output-drvs). Later, Nix can reuse the downloaded contents via their hash. While the caching improves performance, it can lead to some confusion. For example, consider the following fetcher:
+
+What about:
+
+> Fetchers create fixed output derivations from downloaded files. Later, Nix can reuse the downloaded files via their hash.
