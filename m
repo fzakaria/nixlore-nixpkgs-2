@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] cachix-agent: properly handle not restarting the service
-Date: Wed, 29 Jun 2022 23:54:57 +0000
-Message-ID: <179638.merged.1656546897@nixpkgs.nixlore.dev>
-In-Reply-To: <179638@nixpkgs.nixlore.dev>
-References: <179638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: 12.2.1-41615 -> 17.1.4-51567
+Date: Wed, 29 Jun 2022 23:57:16 +0000
+Message-ID: <179582.r1024123020@nixpkgs.nixlore.dev>
+In-Reply-To: <179582@nixpkgs.nixlore.dev>
+References: <179582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179638
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179582#pullrequestreview-1024123020
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 7fb2acd492c96ea4a1a37ec060edb1e1774eeb5b.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
