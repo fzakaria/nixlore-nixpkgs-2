@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Advanced sound configuration doesn't work in Plasma
-Date: Wed, 29 Jun 2022 11:28:54 +0000
-Message-ID: <179515.c1169866661@nixpkgs.nixlore.dev>
-In-Reply-To: <179515@nixpkgs.nixlore.dev>
-References: <179515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncpamixer: 1.3.3.1 -> unstable-2021-10-17
+Date: Wed, 29 Jun 2022 11:33:02 +0000
+Message-ID: <179478.merged.1656502382@nixpkgs.nixlore.dev>
+In-Reply-To: <179478@nixpkgs.nixlore.dev>
+References: <179478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179515#issuecomment-1169866661
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179478
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you see anything in systemd journal when you click the checkbox?
+Merged into master as 254440d811ff65a56d67ad2d27e115bdbf30c998.
