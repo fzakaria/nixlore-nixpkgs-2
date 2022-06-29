@@ -1,26 +1,27 @@
-From: "thornycrackers" <thornycrackers@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] doc/builders/fetchers: Add examples, reduce sentence complexity
-Date: Wed, 29 Jun 2022 19:02:05 +0000
-Message-ID: <179489.rc910304755@nixpkgs.nixlore.dev>
-In-Reply-To: <179489.rc909328866@nixpkgs.nixlore.dev>
-References: <179489@nixpkgs.nixlore.dev> <179489.rc909328866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: init at 3.1.0
+Date: Wed, 29 Jun 2022 19:02:53 +0000
+Message-ID: <179467.rc910305488@nixpkgs.nixlore.dev>
+In-Reply-To: <179467.rc910232370@nixpkgs.nixlore.dev>
+References: <179467@nixpkgs.nixlore.dev> <179467.rc910232370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179489#discussion_r910304755
-X-GitHub-Login: thornycrackers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179467#discussion_r910305488
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
-> @@ -1,12 +1,39 @@
->  # Fetchers {#chap-pkgs-fetchers}
->  
-> -When using Nix, you will frequently need to download source code and other files from the internet. For this purpose, Nix provides the [_fixed output derivation_](https://nixos.org/manual/nix/stable/#fixed-output-drvs) feature and Nixpkgs provides various functions that implement the actual fetching from various protocols and services.
-> +Nixpkgs provides fetchers for different protocols and services. Fetcher's are functions that simplify downloading files.
+> diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/fastly/cli/pkg/revision.AppVersion=v${version}"
+> +    "-X github.com/fastly/cli/pkg/revision.Environment=release"
+> +  ];
+> +  preBuild = ''
+> +    ldflags+=" -X github.com/fastly/cli/pkg/revision.GitCommit=$(cat COMMIT)"
+> +    ldflags+=" -X 'github.com/fastly/cli/pkg/revision.GoVersion=$(go version)'"
 
-Good catch on the extra apostrophes. Updated.
-
-> Fetchers are functions that simplify downloading files.
-
-What is missing from this? Is it too simplistic?
+Yup, thanks @bdd!
