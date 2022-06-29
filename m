@@ -1,66 +1,56 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/85] buildRubyGem: fix bundix cross
-Date: Wed, 29 Jun 2022 07:49:16 +0000
-Message-ID: <179530.patch.a720bc44c23c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/85] buildRubyGem: inherit libobjc from darwin
+Date: Wed, 29 Jun 2022 07:49:17 +0000
+Message-ID: <179530.patch.6b8ce2acdf84@nixpkgs.nixlore.dev>
 In-Reply-To: <179530@nixpkgs.nixlore.dev>
 References: <179530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/a720bc44c23c80a49dab05c7907c2e58681b425d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/6b8ce2acdf842f17878c4f059ccede137eb9b199
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-allows building bundix but most ruby gems still fail with
-
-```
-++ gem install --local --force --http-proxy http://nodtd.invalid --ignore-dependencies --install-dir /nix/store/...-ruby-aarch64-unknown-linux-gnu2.7.6-nio4r-2.5.8-aarch64-unknown-linux-gnu/lib/ruby/gems/2.7.0
---build-root / --backtrace --no-env-shebang -N /nix/store/...-nio4r-2.5.8.gem --
-/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 8: require: command not found
-/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 9: require: command not found
-/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 10: require: command not found
-/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 12: required_version: command not found
-/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 14: unless: command not found
-/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 15: abort: command not found
-/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 16: end: command not found
-/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 18: args: command not found
-/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 20: begin: command not found
-/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 21: Gem::GemRunner.new.run: command not found
-/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 22: rescue: command not found
-/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 23: exit: e.exit_code: numeric argument required
-```
 ---
- pkgs/development/ruby-modules/gem/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/ruby-modules/gem/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix               | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
-index 7ba8c70a9805..649d33c46461 100644
+index 649d33c46461..e5f9d045a5b4 100644
 --- a/pkgs/development/ruby-modules/gem/default.nix
 +++ b/pkgs/development/ruby-modules/gem/default.nix
-@@ -35,6 +35,7 @@ lib.makeOverridable (
- , namePrefix ? (let
-     rubyName = builtins.parseDrvName ruby.name;
-   in "${rubyName.name}${rubyName.version}-")
-+, nativeBuildInputs ? []
- , buildInputs ? []
- , meta ? {}
- , patches ? []
-@@ -87,11 +88,15 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
-   inherit dontStrip;
-   inherit type;
+@@ -18,7 +18,7 @@
+ # Normal gem packages can be used outside of bundler; a binstub is created in
+ # $out/bin.
  
--  buildInputs = [
-+  nativeBuildInputs = [
-     ruby makeWrapper
-   ] ++ lib.optionals (type == "git") [ gitMinimal ]
-     ++ lib.optionals (type != "gem") [ bundler ]
--    ++ lib.optional stdenv.isDarwin darwin.libobjc
-+    ++ nativeBuildInputs;
-+
-+  buildInputs = [
-+    ruby
-+  ] ++ lib.optionals stdenv.isDarwin [ darwin.libobjc ]
+-{ lib, fetchurl, fetchgit, makeWrapper, gitMinimal, darwin
++{ lib, fetchurl, fetchgit, makeWrapper, gitMinimal, libobjc
+ , ruby, bundler
+ } @ defs:
+ 
+@@ -96,7 +96,7 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
+ 
+   buildInputs = [
+     ruby
+-  ] ++ lib.optionals stdenv.isDarwin [ darwin.libobjc ]
++  ] ++ lib.optionals stdenv.isDarwin [ libobjc ]
      ++ buildInputs;
  
    #name = builtins.trace (attrs.name or "no attr.name" ) "${namePrefix}${gemName}-${version}";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cad446e147fe..ec65625a41eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14584,7 +14584,9 @@ with pkgs;
+ 
+   inherit (ocamlPackages) reason;
+ 
+-  buildRubyGem = callPackage ../development/ruby-modules/gem { };
++  buildRubyGem = callPackage ../development/ruby-modules/gem {
++    inherit (darwin) libobjc;
++  };
+   defaultGemConfig = callPackage ../development/ruby-modules/gem-config {
+     inherit (darwin) DarwinTools cctools;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
