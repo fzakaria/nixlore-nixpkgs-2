@@ -1,29 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc865Binary: add powerpc64le bootstrap
-Date: Tue, 28 Jun 2022 21:57:55 +0000
-Message-ID: <168213.c1169322084@nixpkgs.nixlore.dev>
-In-Reply-To: <168213@nixpkgs.nixlore.dev>
-References: <168213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-agent: make systemd optional
+Date: Wed, 29 Jun 2022 00:09:57 +0000
+Message-ID: <168453.rc909093564@nixpkgs.nixlore.dev>
+In-Reply-To: <168453.rc907828844@nixpkgs.nixlore.dev>
+References: <168453@nixpkgs.nixlore.dev> <168453.rc907828844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168213#issuecomment-1169322084
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168453#discussion_r909093564
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How embarrassing: my last force-push was from the wrong branch on my end.  I have fixed this.
+> diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+> @@ -41,8 +41,9 @@ in buildGoModule rec {
+>        "-X ${goPackagePath}/pkg/collector/py.pythonHome=${python}"
+>        "-r ${python}/lib"
+>      ];
+> +    buildTags = extraTags ++ lib.optionals withSystemd ["systemd"];
+>    in ''
+> -    buildFlagsArray=( "-tags" "ec2 systemd cpython process log secrets ${lib.concatStringsSep " " extraTags}" "-ldflags" "${ldFlags}")
+> +    buildFlagsArray=( "-tags" "ec2 cpython process log secrets ${lib.concatStringsSep " " buildTags}" "-ldflags" "${ldFlags}")
 
-Is there any way to resolve merge conflicts on github without doing a force-push, and without having to use their text-editor-in-the-web-browser?  Force-pushes are so error-prone...
-
-With `git format-patch`/`git am`, thing being uploaded is a range of commit-hashes rather than just the tip.  I guess github must not have this, because if it did we wouldn't need to set the "base branch" manually via the web UI.
-
-I've started draftifying before each force-push to prevent mistakes from causing mass-pings.
-
-> Still waiting on #169378, right?
-
-~~It looks like that is no longer a prerequisite for this PR, when cherry-picked onto `master` -- probably due to version bumps in binutils or glibc since it was opened.
-
-I am re-verifying at `staging`.~~
-
-Sadly, #169378 is still required in order for `stdenv` to build on `powerpc64le-linux`.
+Right, thank you. Done both tags and ldflags since we're here.
