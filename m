@@ -1,22 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] update nginx
-Date: Wed, 29 Jun 2022 14:36:02 +0000
-Message-ID: <179055.rc909820380@nixpkgs.nixlore.dev>
-In-Reply-To: <179055.rc908872689@nixpkgs.nixlore.dev>
-References: <179055@nixpkgs.nixlore.dev> <179055.rc908872689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] curl: run tests in passthru
+Date: Wed, 29 Jun 2022 14:40:24 +0000
+Message-ID: <178869.rc909850762@nixpkgs.nixlore.dev>
+In-Reply-To: <178869.rc909317347@nixpkgs.nixlore.dev>
+References: <178869@nixpkgs.nixlore.dev> <178869.rc909317347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179055#discussion_r909820380
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178869#discussion_r909850762
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nginx-sandbox.nix b/nixos/tests/nginx-sandbox.nix
-> @@ -10,6 +10,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
->      nixpkgs.overlays = [
->        (self: super: {
->          nginx-lua = super.nginx.override {
-> +          pcre = pkgs.pcre;
+> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+> @@ -177,16 +182,23 @@ stdenv.mkDerivation rec {
+> [...]
+>      inherit opensslSupport openssl;
+>      tests = {
+> -      inherit curlpp coeurl;
+> -      haskell-curl = haskellPackages.curl;
+> -      ocaml-curly = ocamlPackages.curly;
+> -      php-curl = phpExtensions.curl;
+> -      pycurl = python3.pkgs.pycurl;
+> +      withCheck = finalAttrs.finalPackage.overrideAttrs (_: { doCheck = true; });
 
-Fixed. Updated PR.
+not sure i did it correctly
