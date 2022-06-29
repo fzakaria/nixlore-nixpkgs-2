@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway-contrib.grimshot: fix meta.maintainers
-Date: Wed, 29 Jun 2022 13:38:21 +0000
-Message-ID: <179498.merged.1656509901@nixpkgs.nixlore.dev>
-In-Reply-To: <179498@nixpkgs.nixlore.dev>
-References: <179498@nixpkgs.nixlore.dev>
+Subject: Re: `gitignoreSource` fails with `nix/master` with flakes due to "The path ~/.gitconfig can not be resolved in pure mode"
+Date: Wed, 29 Jun 2022 13:39:15 +0000
+Message-ID: <179172.c1169993851@nixpkgs.nixlore.dev>
+In-Reply-To: <179172@nixpkgs.nixlore.dev>
+References: <179172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179498
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179172#issuecomment-1169993851
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6aa901d2d9eca020580b4ea4e9e7e7c1c55e5bd.
+> Perhaps if there was a way to check whether or not we are in pure eval mode
+
+Technically `builtins ? currentSystem` will give you that (there's even a `inPureEvalMode` function in nixpkgs that does just that)
