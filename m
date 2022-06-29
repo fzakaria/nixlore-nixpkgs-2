@@ -1,15 +1,15 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
-Date: Wed, 29 Jun 2022 19:51:46 +0000
-Message-ID: <179522.c1170422751@nixpkgs.nixlore.dev>
-In-Reply-To: <179522@nixpkgs.nixlore.dev>
-References: <179522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.83.1 -> 7.84.0
+Date: Wed, 29 Jun 2022 20:01:51 +0000
+Message-ID: <179314.c1170437107@nixpkgs.nixlore.dev>
+In-Reply-To: <179314@nixpkgs.nixlore.dev>
+References: <179314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#issuecomment-1170422751
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179314#issuecomment-1170437107
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll apply the rest of the suggestions tomorrow👍🏼
+Then add `--allow-aliases` to the call.
