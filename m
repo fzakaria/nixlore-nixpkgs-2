@@ -1,10 +1,12 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libstrangle: use direct nix store path in layer json
-Date: Wed, 29 Jun 2022 22:44:43 +0000
-Message-ID: <179636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libstrangle: use direct nix store path in layer json
+Date: Wed, 29 Jun 2022 22:44:44 +0000
+Message-ID: <179636.patch.1a37a30af7f7@nixpkgs.nixlore.dev>
+In-Reply-To: <179636@nixpkgs.nixlore.dev>
+References: <179636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179636/commits/1a37a30af7f7141df8a52972cb80557342fe9bc5
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,33 +23,22 @@ Previously, you were required to run your VK app via the wrapper:
 Now you can control it via simple environment variables alone:
 
     ENABLE_VK_LAYER_TORKEL104_libstrangle=1 STRANGLE_FPS=30 vkcube
-
-cc @aske
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179636
-base-commit: 98472c0467e56d143b2f97a669eddefb7cf99b19
+ pkgs/tools/X11/libstrangle/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/tools/X11/libstrangle/default.nix b/pkgs/tools/X11/libstrangle/default.nix
+index 64992a9b5ee8..e0d28dfde329 100644
+--- a/pkgs/tools/X11/libstrangle/default.nix
++++ b/pkgs/tools/X11/libstrangle/default.nix
+@@ -23,6 +23,10 @@ stdenv.mkDerivation rec {
+     substituteAllInPlace src/strangle.sh
+     substituteAllInPlace src/stranglevk.sh
+   '';
++  postInstall = ''
++    substituteInPlace $out/share/vulkan/implicit_layer.d/libstrangle_vk.json \
++      --replace "libstrangle_vk.so" "$out/lib/libstrangle/lib64/libstrangle_vk.so"
++  '';
+ 
+   meta = with lib; {
+     homepage = "https://gitlab.com/torkel104/libstrangle";
