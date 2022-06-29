@@ -1,15 +1,27 @@
-From: "juanibiapina" <juanibiapina@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: Expose generic builder
-Date: Wed, 29 Jun 2022 12:20:51 +0000
-Message-ID: <173390.c1169912782@nixpkgs.nixlore.dev>
-In-Reply-To: <173390@nixpkgs.nixlore.dev>
-References: <173390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deadbeef 1.8.4 -> 1.9.1
+Date: Wed, 29 Jun 2022 12:26:08 +0000
+Message-ID: <173484.rc909566361@nixpkgs.nixlore.dev>
+In-Reply-To: <173484.rc909508719@nixpkgs.nixlore.dev>
+References: <173484@nixpkgs.nixlore.dev> <173484.rc909508719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173390#issuecomment-1169912782
-X-GitHub-Login: juanibiapina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173484#discussion_r909566361
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When we're ready to proceed, my understanding is that I should rebase against `master`, correct?
+> diff --git a/pkgs/applications/audio/deadbeef/plugins/playlist-manager.nix b/pkgs/applications/audio/deadbeef/plugins/playlist-manager.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  '';
+> +
+> +  buildFlags = [ "CFLAGS=-I${deadbeef}/include/deadbeef" "gtk3" ];
+> +
+> +  meta = with lib; {
+> +    description = "Removes duplicate and vanished files from the current playlist";
+> +    homepage = "https://github.com/kpcee/deadbeef-playlist-manager";
+> +    license = licenses.gpl2;
+
+“either version 2 of the License, or (at your option) any later version.” so `gpl2Plus`.
