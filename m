@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python310Packages.angr: 9.2.7 -> 9.2.8
-Date: Wed, 29 Jun 2022 08:00:07 +0000
-Message-ID: <179531.patch.85856baed353@nixpkgs.nixlore.dev>
-In-Reply-To: <179531@nixpkgs.nixlore.dev>
-References: <179531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: init at 3.1.0
+Date: Wed, 29 Jun 2022 08:00:18 +0000
+Message-ID: <179467.r1022888209@nixpkgs.nixlore.dev>
+In-Reply-To: <179467@nixpkgs.nixlore.dev>
+References: <179467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179531/commits/85856baed353fece78a21767dd2da33afbbb063b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179467#pullrequestreview-1022888209
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/angr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index 72481814f9d4..335708fb8472 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -46,7 +46,7 @@ in
- 
- buildPythonPackage rec {
-   pname = "angr";
--  version = "9.2.7";
-+  version = "9.2.8";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-77RLoSZnzggt8ZWQwRcvMhCYGupF2Kp+u2LFZ9ozXlw=";
-+    hash = "sha256-H2+2OS06oeW14Zzd7Twi13XVNaE6O0TJqTnZxxCNW+U=";
-   };
- 
-   propagatedBuildInputs = [
+You've forgot to specify `ldflags` which upstream [adds](https://github.com/fastly/cli/blob/main/.goreleaser.yml#L14-L18). You can take a look at [this](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/admin/boulder/default.nix#L22-L27) or [this](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/servers/trickster/trickster.nix#L22-L37) for the reference.
