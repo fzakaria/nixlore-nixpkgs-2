@@ -1,84 +1,61 @@
-From: "Kirill A. Korinsky" <kirill@korins.ky>
+From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wipefreespace: init at 2.5
-Date: Wed, 29 Jun 2022 18:00:10 +0000
-Message-ID: <179598.patch.cfd068cb76bc@nixpkgs.nixlore.dev>
-In-Reply-To: <179598@nixpkgs.nixlore.dev>
-References: <179598@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] openldap: change default ldapi directory
+Date: Wed, 29 Jun 2022 18:00:11 +0000
+Message-ID: <179597.patch.d1f55ce0a462@nixpkgs.nixlore.dev>
+In-Reply-To: <179597@nixpkgs.nixlore.dev>
+References: <179597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179598/commits/cfd068cb76bcb797f0909379cdc8828c3cd6e72f
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179597/commits/d1f55ce0a462a036f3d54631c24a8f344ad32902
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+By default, this is /run/ldapi, which is not compatible with systemd's
+runtime directories. Change it to /run/slapd/ldapi (in library and
+server). This makes `ldapi:///` work as a default socket again.
 ---
- .../filesystems/wipefreespace/default.nix     | 45 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/tools/filesystems/wipefreespace/default.nix
+ nixos/tests/openldap.nix                        | 1 +
+ pkgs/development/libraries/openldap/default.nix | 8 ++++----
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/wipefreespace/default.nix b/pkgs/tools/filesystems/wipefreespace/default.nix
-new file mode 100644
-index 000000000000..9472e9294962
---- /dev/null
-+++ b/pkgs/tools/filesystems/wipefreespace/default.nix
-@@ -0,0 +1,45 @@
-+{ stdenv
-+, lib
-+, fetchurl
-+, e2fsprogs
-+, ntfs3g
-+, xfsprogs
-+, reiserfsprogs
-+, reiser4progs
-+, jfsutils
-+, libuuid
-+, texinfo
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "wipefreespace";
-+  version = "2.5";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/project/wipefreespace/wipefreespace/${version}/wipefreespace-${version}.tar.gz";
-+    sha256 = "sha256-wymV6G4Et5TCoIztZfdb3xuzjdBHFyB5OmI4EcsJKwQ=";
-+  };
-+
-+  # missed: FAT12/16/32 MinixFS HFS+ OCFS
-+  buildInputs = [
-+    e2fsprogs
-+    ntfs3g
-+    xfsprogs
-+    reiserfsprogs
-+    reiser4progs
-+    jfsutils
-+    libuuid
-+  ];
-+
-+  nativeBuildInputs = [
-+    texinfo
-+  ];
-+
-+  meta = with lib; {
-+    description = "A program which will securely wipe the free space";
-+    homepage = "https://wipefreespace.sourceforge.io";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ catap ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41ed2debebab..4d65e11cc00d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11958,6 +11958,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Foundation IOBluetooth;
-   };
+diff --git a/nixos/tests/openldap.nix b/nixos/tests/openldap.nix
+index 1ef74fe30a2a..13afe166b9bf 100644
+--- a/nixos/tests/openldap.nix
++++ b/nixos/tests/openldap.nix
+@@ -29,6 +29,7 @@ in {
+       environment.etc."openldap/root_password".text = "notapassword";
+       services.openldap = {
+         enable = true;
++        urlList = [ "ldapi:///" "ldap://" ];
+         settings = {
+           children = {
+             "cn=schema".includes = [
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index 551a0827eee2..4198221e7983 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -93,18 +93,18 @@ stdenv.mkDerivation rec {
+     "ac_cv_func_memcmp_working=yes"
+   ] ++ lib.optional stdenv.isFreeBSD "--with-pic";
  
-+  wipefreespace = callPackage ../tools/filesystems/wipefreespace {};
+-  makeFlags = [
++  NIX_CFLAGS_COMPILE = [ "-DLDAPI_SOCK=\"/run/slapd/ldapi\"" ];
 +
-   woeusb = callPackage ../tools/misc/woeusb { };
++  makeFlags= [
+     "CC=${stdenv.cc.targetPrefix}cc"
+     "STRIP="  # Disable install stripping as it breaks cross-compiling. We strip binaries anyway in fixupPhase.
++    "STRIP_OPTS="
+     "prefix=${placeholder "out"}"
+     "sysconfdir=${placeholder "out"}/etc"
+     "systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+     # contrib modules require these
+     "moduledir=${placeholder "out"}/lib/modules"
+     "mandir=${placeholder "out"}/share/man"
+-  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+-    # Can be unconditional, doing it like this to prevent a mass rebuild.
+-    "STRIP_OPTS="
+   ];
  
-   woeusb-ng = callPackage ../tools/misc/woeusb-ng { };
+   extraContribModules = [
