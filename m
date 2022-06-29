@@ -1,17 +1,15 @@
-From: "abiosoft" <abiosoft@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lima: add wrapper and lima-unwrapped
-Date: Wed, 29 Jun 2022 20:34:15 +0000
-Message-ID: <179521.c1170467715@nixpkgs.nixlore.dev>
-In-Reply-To: <179521@nixpkgs.nixlore.dev>
-References: <179521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graph-cli: 0.1.7 -> 0.1.18
+Date: Wed, 29 Jun 2022 20:39:21 +0000
+Message-ID: <179428.merged.1656535161@nixpkgs.nixlore.dev>
+In-Reply-To: <179428@nixpkgs.nixlore.dev>
+References: <179428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179521#issuecomment-1170467715
-X-GitHub-Login: abiosoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179428
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This may not be needed anymore https://github.com/NixOS/nixpkgs/pull/179522#issuecomment-1170458522, except there are other benefits of this in the long run.
-
-Really appreciative of your efforts @aaschmid and @tricktron.
+Merged into master as 4ba1e0735368c864b3b261a4c887fe7c46f5abec.
