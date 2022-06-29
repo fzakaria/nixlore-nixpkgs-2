@@ -1,15 +1,27 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: init at 3.1.0
-Date: Wed, 29 Jun 2022 08:57:04 +0000
-Message-ID: <179467.c1169713958@nixpkgs.nixlore.dev>
-In-Reply-To: <179467@nixpkgs.nixlore.dev>
-References: <179467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
+Date: Wed, 29 Jun 2022 08:58:55 +0000
+Message-ID: <179522.rc909378968@nixpkgs.nixlore.dev>
+In-Reply-To: <179522.patch.bcf4d832b25b@nixpkgs.nixlore.dev>
+References: <179522@nixpkgs.nixlore.dev> <179522.patch.bcf4d832b25b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179467#issuecomment-1169713958
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r909378968
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please, don't merge yet
+> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
+> @@ -13,31 +17,39 @@ buildGo118Module rec {
+> [...]
+> +  CGO_ENABLED = 0;
+>  
+> -  doCheck = false;
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    make build VERSION=${version} REVISION=$(git rev-parse --short HEAD)
+> +    runHook postBuild
+> +  '';
+
+A custom build phase should only be used for `buildGoModule` when the `Makefile` is actually doing something different
