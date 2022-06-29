@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asciidoc: 9.1.0 -> 10.2.0
-Date: Wed, 29 Jun 2022 02:17:44 +0000
-Message-ID: <179254.c1169460032@nixpkgs.nixlore.dev>
-In-Reply-To: <179254@nixpkgs.nixlore.dev>
-References: <179254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phylactery: init at 0.1.1
+Date: Wed, 29 Jun 2022 02:22:47 +0000
+Message-ID: <179425.rc909140651@nixpkgs.nixlore.dev>
+In-Reply-To: <179425.rc908564319@nixpkgs.nixlore.dev>
+References: <179425@nixpkgs.nixlore.dev> <179425.rc908564319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179254#issuecomment-1169460032
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179425#discussion_r909140651
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I locally built asciidoc, asciidoc-full, and asciidoc-full-with-plugins. I think this is ready to go.
+> diff --git a/nixos/modules/services/web-apps/phylactery.nix b/nixos/modules/services/web-apps/phylactery.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +      };
+> +
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      serviceConfig = {
+> +        ConditionPathExists = cfg.library;
+> +        DynamicUser = true;
+> +        ExecStart = "${pkgs.phylactery}/bin/phylactery";
+
+Thanks, done!
