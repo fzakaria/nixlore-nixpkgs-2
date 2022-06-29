@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libv4l: fix build for non-glibc platforms
-Date: Wed, 29 Jun 2022 17:43:04 +0000
-Message-ID: <179556.c1170289903@nixpkgs.nixlore.dev>
-In-Reply-To: <179556@nixpkgs.nixlore.dev>
-References: <179556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] ldtk: init at 1.1.3
+Date: Wed, 29 Jun 2022 17:49:04 +0000
+Message-ID: <179591.closed.1656524944@nixpkgs.nixlore.dev>
+In-Reply-To: <179591@nixpkgs.nixlore.dev>
+References: <179591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179556#issuecomment-1170289903
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179591
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I guess this only fixes libv4l, not the full v4l-utils (because the full build uses non-Musl-compatible dependencies).
+Closed without merging.
