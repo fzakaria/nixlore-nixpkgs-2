@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.iptables: fix build with upstream patch
-Date: Wed, 29 Jun 2022 13:53:19 +0000
-Message-ID: <179570.r1023406822@nixpkgs.nixlore.dev>
-In-Reply-To: <179570@nixpkgs.nixlore.dev>
-References: <179570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libv4l: fix build for non-glibc platforms
+Date: Wed, 29 Jun 2022 13:54:33 +0000
+Message-ID: <179556.r1023409178@nixpkgs.nixlore.dev>
+In-Reply-To: <179556@nixpkgs.nixlore.dev>
+References: <179556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179570#pullrequestreview-1023406822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179556#pullrequestreview-1023409178
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
