@@ -1,15 +1,15 @@
-From: "aaschmid" <aaschmid@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
-Date: Wed, 29 Jun 2022 19:27:18 +0000
-Message-ID: <179522.c1170401297@nixpkgs.nixlore.dev>
-In-Reply-To: <179522@nixpkgs.nixlore.dev>
-References: <179522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.83.1 -> 7.84.0
+Date: Wed, 29 Jun 2022 19:27:47 +0000
+Message-ID: <179314.c1170401708@nixpkgs.nixlore.dev>
+In-Reply-To: <179314@nixpkgs.nixlore.dev>
+References: <179314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#issuecomment-1170401297
-X-GitHub-Login: aaschmid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179314#issuecomment-1170401708
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggestions of @06kellyjac seem reasonable. I just wanna mention that your changes work for me on x86_64-darwin (of course in conjunction with https://github.com/NixOS/nixpkgs/pull/179521) :-)
+Yeah, please try `nixpkgs-review pr 179314 --package curl`
