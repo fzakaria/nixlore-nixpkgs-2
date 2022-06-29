@@ -1,17 +1,20 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hash mismatch in downloaded file
-Date: Wed, 29 Jun 2022 18:27:11 +0000
-Message-ID: <179601.c1170345105@nixpkgs.nixlore.dev>
-In-Reply-To: <179601@nixpkgs.nixlore.dev>
-References: <179601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.json-schema-for-humans: 0.41.1 -> 0.41.3
+Date: Wed, 29 Jun 2022 18:31:23 +0000
+Message-ID: <179599.c1170350550@nixpkgs.nixlore.dev>
+In-Reply-To: <179599@nixpkgs.nixlore.dev>
+References: <179599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179601#issuecomment-1170345105
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179599#issuecomment-1170350550
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried the mentioned workarounds from https://github.com/NixOS/nix/issues/1885
-But without success.
-`nix-garbage-collect` and switching to another channel didn't help either.
+Result of `nixpkgs-review pr 179599` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- json-schema-for-humans (python310Packages.json-schema-for-humans)
+- python39Packages.json-schema-for-humans
