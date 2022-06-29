@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] curl: run tests in passthru
-Date: Wed, 29 Jun 2022 18:58:01 +0000
-Message-ID: <178869.rc910301665@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jun 2022 19:08:25 +0000
+Message-ID: <178869.rc910310253@nixpkgs.nixlore.dev>
 In-Reply-To: <178869.rc909877012@nixpkgs.nixlore.dev>
 References: <178869@nixpkgs.nixlore.dev> <178869.rc909877012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178869#discussion_r910301665
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178869#discussion_r910310253
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  passthru = let
 > +    useThisCurl = attr: attr.override { curl = finalAttrs.finalPackage; };
 
-How has this been around for over a year and I've only just learned of it??
+I merged the pr 1 month ago https://github.com/NixOS/nixpkgs/pull/119942
