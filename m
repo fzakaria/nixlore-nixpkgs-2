@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qremotecontrol-server: 2.4.1 -> unstable-2014-11-05, use Qt5
-Date: Wed, 29 Jun 2022 14:01:15 +0000
-Message-ID: <177662.rc909674723@nixpkgs.nixlore.dev>
-In-Reply-To: <177662.patch.a102efba924d@nixpkgs.nixlore.dev>
-References: <177662@nixpkgs.nixlore.dev> <177662.patch.a102efba924d@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jun 2022 14:20:44 +0000
+Message-ID: <177662.rc909713646@nixpkgs.nixlore.dev>
+In-Reply-To: <177662.rc909674723@nixpkgs.nixlore.dev>
+References: <177662@nixpkgs.nixlore.dev> <177662.rc909674723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177662#discussion_r909674723
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177662#discussion_r909713646
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rev = "8f1c55eac10ac8af974c3c20157d90ef57f7308a";
 > +    sha256 = "sha256-AfFScec5/emG/f+yc5Zn37USIEWzGP/sBifE6Kx8d0E=";
 
-I get
-```
-error: hash mismatch in fixed-output derivation '/nix/store/0c2dp4khkq58hpy350f4q2qqiaqmpznb-gitcode-8f1c55e.drv':
-         specified: sha256-AfFScec5/emG/f+yc5Zn37USIEWzGP/sBifE6Kx8d0E=
-            got:    sha256-fdUiuW5mdXWewvrJ2LKuEnB2qrPPALSg/cjOEBnc5YY=
-```
-:thinking:
+both me and ofborg got the other hash though
