@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scribus: 1.5.7 -> 1.5.8
-Date: Wed, 29 Jun 2022 14:20:14 +0000
-Message-ID: <179282.merged.1656512414@nixpkgs.nixlore.dev>
-In-Reply-To: <179282@nixpkgs.nixlore.dev>
-References: <179282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnunet: 0.16.3 -> 0.17.1
+Date: Wed, 29 Jun 2022 14:20:22 +0000
+Message-ID: <179133.c1170044960@nixpkgs.nixlore.dev>
+In-Reply-To: <179133@nixpkgs.nixlore.dev>
+References: <179133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179282
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179133#issuecomment-1170044960
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaa1cf94f9d83a8c75bcea76ef62b6fe8f1acf85.
+looks good. builds and runs without issues. no mentions of new dependency requirements in upstream changelog[0].
+
+[0] https://git.gnunet.org/gnunet.git/tree/ChangeLog
