@@ -1,21 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.homeconnect: 0.7.0 -> 0.7.1
-Date: Wed, 29 Jun 2022 08:46:37 +0000
-Message-ID: <179542.c1169703840@nixpkgs.nixlore.dev>
-In-Reply-To: <179542@nixpkgs.nixlore.dev>
-References: <179542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] thunderbird*: 91.10.0 -> 91.11.0
+Date: Wed, 29 Jun 2022 08:46:41 +0000
+Message-ID: <179503.r1022969184@nixpkgs.nixlore.dev>
+In-Reply-To: <179503@nixpkgs.nixlore.dev>
+References: <179503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179542#issuecomment-1169703840
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179503#pullrequestreview-1022969184
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179542` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Both of these also work for me so far.
 
-- home-assistant-component-tests.home_connect
-- python310Packages.homeconnect
-- python39Packages.homeconnect
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
