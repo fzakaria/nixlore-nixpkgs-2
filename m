@@ -1,56 +1,41 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] pinentry: replace mkFlag with lib.enableFeature and lib.withFeature
-Date: Wed, 29 Jun 2022 19:55:14 +0000
-Message-ID: <179611.patch.3d881da967f5@nixpkgs.nixlore.dev>
-In-Reply-To: <179611@nixpkgs.nixlore.dev>
-References: <179611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencpn: unalias epoxy
+Date: Wed, 29 Jun 2022 20:02:44 +0000
+Message-ID: <179612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179611/commits/3d881da967f5befe80d261b9af91e2c274e572f1
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179612
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pinentry/default.nix | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
-index 2de900483f09..68e72171eca4 100644
---- a/pkgs/tools/security/pinentry/default.nix
-+++ b/pkgs/tools/security/pinentry/default.nix
-@@ -16,18 +16,13 @@ let
-       then mkDerivation
-       else stdenv.mkDerivation;
- 
--  mkFlag = pfxTrue: pfxFalse: cond: name:
--    "--${if cond then pfxTrue else pfxFalse}-${name}";
--  mkEnable = mkFlag "enable" "disable";
--  mkWith = mkFlag "with" "without";
--
--  mkEnablePinentry = f:
-+  enableFeaturePinentry = f:
-     let
-       info = flavorInfo.${f};
-       flag = flavorInfo.${f}.flag or null;
-     in
-       optionalString (flag != null)
--        (mkEnable (elem f enabledFlavors) ("pinentry-" + flag));
-+        (enableFeature (elem f enabledFlavors) ("pinentry-" + flag));
- 
-   flavorInfo = {
-     curses = { bin = "curses"; flag = "curses"; buildInputs = [ ncurses ]; };
-@@ -68,9 +63,9 @@ pinentryMkDerivation rec {
-   ];
- 
-   configureFlags = [
--    (mkWith   (libcap != null)    "libcap")
--    (mkEnable (libsecret != null) "libsecret")
--  ] ++ (map mkEnablePinentry (attrNames flavorInfo));
-+    (withFeature   (libcap != null)    "libcap")
-+    (enableFeature (libsecret != null) "libsecret")
-+  ] ++ (map enableFeaturePinentry (attrNames flavorInfo));
- 
-   postInstall =
-     concatStrings (flip map enabledFlavors (f:
+https://github.com/NixOS/nixpkgs/pull/179314#issuecomment-1170412626
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179612
+base-commit: 15e41e3edfaa82c4a3aa2d1527fd142d59bdba7f
