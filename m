@@ -1,27 +1,29 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: init at 3.1.0
-Date: Wed, 29 Jun 2022 07:48:37 +0000
-Message-ID: <179467.rc909308642@nixpkgs.nixlore.dev>
-In-Reply-To: <179467.patch.9d7932e34994@nixpkgs.nixlore.dev>
-References: <179467@nixpkgs.nixlore.dev> <179467.patch.9d7932e34994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert GHC pyopenssl workarounds
+Date: Wed, 29 Jun 2022 07:48:54 +0000
+Message-ID: <179506.c1169648659@nixpkgs.nixlore.dev>
+In-Reply-To: <179506@nixpkgs.nixlore.dev>
+References: <179506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179467#discussion_r909308642
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179506#issuecomment-1169648659
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-ZztaJM87O7T8dl4NMQqVHBqJPdSf18hrh4tYJissVkM=";
-> +  };
-> +
-> +  subPackages = [ "cmd/fastly" ];
-> +
-> +  vendorSha256 = "sha256-5MvJS10f7YLvO+wCmUJleU27hCJbsNrOIfUZnniGw+E=";
-> +  doCheck = true;
+> ~This needs to wait until master is merged into staging~ Maybe this happened while doing the PR? I am surprised it works now.
 
-Could you please add a comment on why the check phase is disabled.
+I don't understand. What do you mean?
+
+These commits can be reverted when ghc evaluates and builds on aarch64-darwin with a normal `sphinx` build.
+
+```
+$ gh pr checkout 179506
+[...]
+
+$ nix-instantiate -A ghc --argstr system aarch64-darwin
+error: Package ‘python3.10-pyopenssl-22.0.0’ in /home/user/h/nixpkgs/pkgs/development/python-modules/pyopenssl/default.nix:73 is marked as broken, refusing to evaluate.
+
+[...]
+```
