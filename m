@@ -1,21 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: detects parallels virtualization
-Date: Wed, 29 Jun 2022 09:55:45 +0000
-Message-ID: <179487.c1169779345@nixpkgs.nixlore.dev>
-In-Reply-To: <179487@nixpkgs.nixlore.dev>
-References: <179487@nixpkgs.nixlore.dev>
+Subject: Re: zfs 2.15 fails to build with kernel 5.18.6
+Date: Wed, 29 Jun 2022 09:56:19 +0000
+Message-ID: <179551.c1169779945@nixpkgs.nixlore.dev>
+In-Reply-To: <179551@nixpkgs.nixlore.dev>
+References: <179551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179487#issuecomment-1169779345
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179551#issuecomment-1169779945
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not trivial anymore:
-
-https://github.com/NixOS/nixpkgs/pull/179487/files#diff-a284772b505bd573f834b58591d380128545257d9e02601dbe112548526c8710R183
-
-We tend to not backport systemd patches, but try to track systemd-stable.
-
-Can you open a PR to systemd-stable to backport this?
+I can reproduce this, but there is something fishy going on. The ZFS kernel module should be built on Hydra and substituted. Why is this not happening?
