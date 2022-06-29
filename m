@@ -1,15 +1,19 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: detects parallels virtualization
-Date: Wed, 29 Jun 2022 13:20:10 +0000
-Message-ID: <179487.c1169972010@nixpkgs.nixlore.dev>
-In-Reply-To: <179487@nixpkgs.nixlore.dev>
-References: <179487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway-contrib.grimshot: fix meta.maintainers
+Date: Wed, 29 Jun 2022 13:24:06 +0000
+Message-ID: <179498.r1023356587@nixpkgs.nixlore.dev>
+In-Reply-To: <179498@nixpkgs.nixlore.dev>
+References: <179498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179487#issuecomment-1169972010
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179498#pullrequestreview-1023356587
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli I see that you mean. An attempt to use it triggers rebuild near of all packages.
+Approved.
+
+thanks!
+
+Reviewed-by: evils <evils@users.noreply.github.com>
