@@ -1,26 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx: recommended-proxy-headers.conf is included both globally and when using proxy_pass
-Date: Tue, 28 Jun 2022 23:15:36 +0000
-Message-ID: <156956.c1169377643@nixpkgs.nixlore.dev>
-In-Reply-To: <156956@nixpkgs.nixlore.dev>
-References: <156956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] segno: init at 1.4.1; sphinx_paramlinks: init at 0.5.2
+Date: Wed, 29 Jun 2022 23:36:40 +0000
+Message-ID: <156923.c1170595593@nixpkgs.nixlore.dev>
+In-Reply-To: <156923@nixpkgs.nixlore.dev>
+References: <156923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156956#issuecomment-1169377643
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156923#issuecomment-1170595593
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The workaround to opt-out is something like this:
-
-```nix
-locations."/" = {
-	recommendedProxySettings = false;
-	extraConfig = ''
-		proxy_set_header X-Forwarded-For "";
-	'';
-};
-```
-
-Of course be sure to revert every setting that you care about.
+@0x4A6F `segno` is now packaged as of #175919, so I believe this PR can be closed?
