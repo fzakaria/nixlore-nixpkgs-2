@@ -1,15 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] ldtk: init at 1.1.3
-Date: Wed, 29 Jun 2022 17:49:04 +0000
-Message-ID: <179591.closed.1656524944@nixpkgs.nixlore.dev>
-In-Reply-To: <179591@nixpkgs.nixlore.dev>
-References: <179591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.drumstick: 2.5.1 -> 2.6.1
+Date: Wed, 29 Jun 2022 17:56:41 +0000
+Message-ID: <179594.merged.1656525401@nixpkgs.nixlore.dev>
+In-Reply-To: <179594@nixpkgs.nixlore.dev>
+References: <179594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179591
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179594
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as dc5316c53467739a8d7d55c8dd90a461f8436a96.
