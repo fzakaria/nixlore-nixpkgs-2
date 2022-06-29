@@ -1,57 +1,44 @@
-From: "Philipp Woelfel" <woelfel@ucalgary.ca>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfstudio / pdfstudioviewer: 2021.1.3 -> 2021.2.0
-Date: Wed, 29 Jun 2022 21:48:48 +0000
-Message-ID: <179629.patch.66d2e2c33e4b@nixpkgs.nixlore.dev>
-In-Reply-To: <179629@nixpkgs.nixlore.dev>
-References: <179629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildDotnetModule: fetch-deps - run for all supported platforms
+Date: Wed, 29 Jun 2022 21:57:03 +0000
+Message-ID: <179630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179629/commits/66d2e2c33e4bb9142cf6040b2794926d1e0a29ff
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179630
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f136e63c1b1a985be9ea67d2f38735422dc804f8)
----
- pkgs/applications/misc/pdfstudio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/pdfstudio/default.nix b/pkgs/applications/misc/pdfstudio/default.nix
-index e27519da2cd7..1dc1f1e557ca 100644
---- a/pkgs/applications/misc/pdfstudio/default.nix
-+++ b/pkgs/applications/misc/pdfstudio/default.nix
-@@ -12,7 +12,7 @@ in
-   pdfstudio = callPackage ./common.nix rec {
-     pname = program;
-     year = "2021";
--    version = "${year}.1.3";
-+    version = "${year}.2.0";
-     desktopName = "PDF Studio";
-     longDescription = ''
-       PDF Studio is an easy to use, full-featured PDF editing software. This is the standard/pro edition, which requires a license. For the free PDF Studio Viewer see the package pdfstudioviewer.
-@@ -22,21 +22,21 @@ in
-     ];
-     src = fetchurl {
-       url = makeurl { inherit pname year version; };
--      sha256 = "sha256-2az8/slWeLY7l7dCwyTaT18KFfvsO71vJFDZEvbDHGM=";
-+      sha256 = "sha256-wQgVWz2kS+XkrqvCAUishizfDrCwGyVDAAU4Yzj4uYU=";
-     };
-   };
- 
-   pdfstudioviewer = callPackage ./common.nix rec {
-     pname = program;
-     year = "2021";
--    version = "${year}.1.3";
-+    version = "${year}.2.0";
-     desktopName = "PDF Studio Viewer";
-     longDescription = ''
-       PDF Studio Viewer is an easy to use, full-featured PDF editing software. This is the free edition. For the standard/pro edition, see the package pdfstudio.
-     '';
-     src = fetchurl {
-       url = makeurl { inherit pname year version; };
--      sha256 = "sha256-kd+rQruBL0fudmc30agRO/XV97l/6unqU0GK25yhOzI=";
-+      sha256 = "sha256-RjVfl3wRK4bqNwSZr2R0CNx4urHTL0QLmKdogEnySWU=";
-     };
-   };
- }.${program}
+This generates a deps.nix that contains dependencies for all platforms,
+making sure the package builds properly on all platforms.
+
+Previously I wanted to merge it in https://github.com/NixOS/nixpkgs/pull/179187 and used these changes to generate `eventstore`'s `deps.nix`, but since this change affects many packages, I split it out into a separate PR.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179630
+base-commit: 2e37f787c9d8fc954d9e490835bf32b5a0f0c034
