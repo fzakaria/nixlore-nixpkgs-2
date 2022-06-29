@@ -1,73 +1,33 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/85] lsof: 4.94.0 -> 4.95.0
-Date: Wed, 29 Jun 2022 07:49:25 +0000
-Message-ID: <179530.patch.3d13fbab0570@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/85] Revert "stdenv: label the ephemeral coreutils-stage4 package"
+Date: Wed, 29 Jun 2022 07:49:26 +0000
+Message-ID: <179530.patch.dc5bdd685252@nixpkgs.nixlore.dev>
 In-Reply-To: <179530@nixpkgs.nixlore.dev>
 References: <179530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/3d13fbab0570d2ca6b685ff9c53e32921cca837f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/dc5bdd685252c2be9432f274186283e00bd23ac9
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 23ea8b35dacd9152c9e0e21577d5afe3e39b6255.
 ---
- pkgs/development/tools/misc/lsof/default.nix         | 12 ++----------
- pkgs/development/tools/misc/lsof/no-build-info.patch |  9 +++------
- 2 files changed, 5 insertions(+), 16 deletions(-)
+ pkgs/stdenv/linux/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
-index f3f29cc1acd6..4c632667c229 100644
---- a/pkgs/development/tools/misc/lsof/default.nix
-+++ b/pkgs/development/tools/misc/lsof/default.nix
-@@ -4,7 +4,7 @@ let dialect = with lib; last (splitString "-" stdenv.hostPlatform.system); in
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 880286bbcd2f..3b4588a70f9c 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -355,9 +355,6 @@ in
+       #   stage5.gcc -> stage4.coreutils -> stage3.glibc -> bootstrap
+       gmp = lib.makeOverridable (super.gmp.override { stdenv = self.stdenv; }).overrideAttrs (a: { pname = "${a.pname}-stage4"; });
  
- stdenv.mkDerivation rec {
-   pname = "lsof";
--  version = "4.94.0";
-+  version = "4.95.0";
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   buildInputs = [ ncurses ];
-@@ -13,19 +13,11 @@ stdenv.mkDerivation rec {
-     owner = "lsof-org";
-     repo = "lsof";
-     rev = version;
--    sha256 = "0yxv2jg6rnzys49lyrz9yjb4knamah4xvlqj596y6ix3vm4k3chp";
-+    sha256 = "sha256-HgU7/HxLdUOfLU2E/dpusko6gBOoEKeWPJIFbBQGzFU=";
-   };
- 
-   patches = [
-     ./no-build-info.patch
+-      # coreutils gets rebuilt both here and also in the final stage; we rename this one to avoid confusion
+-      coreutils = super.coreutils.overrideAttrs (a: { pname = "${a.pname}-stage4"; });
 -
--    # Pull upstream fix for -fno-common toolchains:
--    #   https://github.com/lsof-org/lsof/pull/221
--    (fetchpatch {
--      name = "fno-common.patch";
--      url = "https://github.com/lsof-org/lsof/commit/80e7c890585deec02c527dbcf42bc0e5d8d7c534.patch";
--      sha256 = "17xshi7j7af9nli1zjk1m5f4il2ajvvhw7lii8g8d27rkkgyb8g6";
--    })
-   ];
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
-diff --git a/pkgs/development/tools/misc/lsof/no-build-info.patch b/pkgs/development/tools/misc/lsof/no-build-info.patch
-index cf785e248f2a..c433fd6e08f8 100644
---- a/pkgs/development/tools/misc/lsof/no-build-info.patch
-+++ b/pkgs/development/tools/misc/lsof/no-build-info.patch
-@@ -1,12 +1,9 @@
--diff -ru -x '*~' lsof_4.91_src-orig/usage.c lsof_4.91_src/usage.c
----- lsof_4.91_src-orig/usage.c	2018-02-14 15:20:32.000000000 +0100
--+++ lsof_4.91_src/usage.c	2018-10-08 21:57:45.718560869 +0200
--@@ -930,26 +930,6 @@
-+--- a/usage.c	2018-02-14 15:20:32.000000000 +0100
-++++ b/usage.c	2018-10-08 21:57:45.718560869 +0200
-+@@ -930,24 +930,6 @@
-  		(void) fprintf(stderr, "    configuration info: %s\n", cp);
-  #endif	/* defined(LSOF_CINFO) */
-  
---	    if ((cp = isnullstr(LSOF_CCDATE)))
---		(void) fprintf(stderr, "    constructed: %s\n", cp);
- -	    cp = isnullstr(LSOF_HOST);
- -	    if (!(cp1 = isnullstr(LSOF_LOGNAME)))
- -		cp1 = isnullstr(LSOF_USER);
+       gcc = lib.makeOverridable (import ../../build-support/cc-wrapper) {
+         nativeTools = false;
+         nativeLibc = false;
