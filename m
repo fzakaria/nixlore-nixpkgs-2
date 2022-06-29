@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: init at 3.1.0
-Date: Wed, 29 Jun 2022 17:54:47 +0000
-Message-ID: <179467.merged.1656525287@nixpkgs.nixlore.dev>
-In-Reply-To: <179467@nixpkgs.nixlore.dev>
-References: <179467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
+Date: Wed, 29 Jun 2022 18:02:06 +0000
+Message-ID: <179522.rc910256793@nixpkgs.nixlore.dev>
+In-Reply-To: <179522.rc909385304@nixpkgs.nixlore.dev>
+References: <179522@nixpkgs.nixlore.dev> <179522.rc909385304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179467
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r910256793
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a2a6974ab9760017b66b199997dabc44f3e1a58.
+> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
+> @@ -13,31 +17,39 @@ buildGo118Module rec {
+> [...]
+> +    make install INSTALL_DIR=$out/bin
+> +    runHook postInstall
+>    '';
+>  
+>    postInstall = ''
+>      wrapProgram $out/bin/colima \
+> -      --prefix PATH : ${lib.makeBinPath [ lima ]}
+> +      --prefix PATH : ${lib.makeBinPath [ lima-unwrapped qemu ]}
+
+@06kellyjac Thank you for the detailed answer:
+What I don't yet fully understand is this line:
+`--prefix PATH : ${lib.makeBinPath ([ lima.passthru.lima-unwrapped ] ++ lima.passthru.wrapperPackages)}`
+Where are ` lima.passthru.lima-unwrapped` and `lima.passthru.wrapperPackages` packages defined?
