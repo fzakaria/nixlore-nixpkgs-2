@@ -1,17 +1,29 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: detects parallels virtualization
-Date: Wed, 29 Jun 2022 14:01:38 +0000
-Message-ID: <179487.c1170020340@nixpkgs.nixlore.dev>
-In-Reply-To: <179487@nixpkgs.nixlore.dev>
-References: <179487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phylactery: init at 0.1.1
+Date: Wed, 29 Jun 2022 14:02:08 +0000
+Message-ID: <179425.rc909675723@nixpkgs.nixlore.dev>
+In-Reply-To: <179425.patch.f5f338c8468a@nixpkgs.nixlore.dev>
+References: <179425@nixpkgs.nixlore.dev> <179425.patch.f5f338c8468a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179487#issuecomment-1170020340
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179425#discussion_r909675723
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli here it is. Yes, I agree that fixing and waiting it inside upstream is the right way.
+> diff --git a/nixos/modules/services/web-apps/phylactery.nix b/nixos/modules/services/web-apps/phylactery.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +    port = mkOption {
+> +      type = types.port;
+> +      description = "Listen port for Phylactery.";
+> +    };
+> +
+> +    library = mkOption {
+> +      type = types.str;
 
-Anyway, an overlay still triggers rebuild of the world (or only part?) => anyway, I can live with that.
+```suggestion
+      type = types.path;
+```
