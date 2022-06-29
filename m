@@ -1,31 +1,17 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libstrangle: support 32bit via implicit layer
-Date: Wed, 29 Jun 2022 22:44:45 +0000
-Message-ID: <179636.patch.5194de18eed2@nixpkgs.nixlore.dev>
-In-Reply-To: <179636@nixpkgs.nixlore.dev>
-References: <179636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] haskell.compiler: ghc922 -> ghc923
+Date: Wed, 29 Jun 2022 22:47:13 +0000
+Message-ID: <179625.c1170567971@nixpkgs.nixlore.dev>
+In-Reply-To: <179625@nixpkgs.nixlore.dev>
+References: <179625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179636/commits/5194de18eed275df9cec6635cf2435ffe0940b37
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179625#issuecomment-1170567971
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/libstrangle/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Oooh, I thought it was the default compiler. I apologize. Then no staging of course.
 
-diff --git a/pkgs/tools/X11/libstrangle/default.nix b/pkgs/tools/X11/libstrangle/default.nix
-index e0d28dfde329..037c878bd12e 100644
---- a/pkgs/tools/X11/libstrangle/default.nix
-+++ b/pkgs/tools/X11/libstrangle/default.nix
-@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
-     substituteAllInPlace src/stranglevk.sh
-   '';
-   postInstall = ''
-+    substitute $out/share/vulkan/implicit_layer.d/libstrangle_vk.json $out/share/vulkan/implicit_layer.d/libstrangle_vk.x86.json \
-+      --replace "libstrangle_vk.so" "$out/lib/libstrangle/lib32/libstrangle_vk.so"
-     substituteInPlace $out/share/vulkan/implicit_layer.d/libstrangle_vk.json \
-       --replace "libstrangle_vk.so" "$out/lib/libstrangle/lib64/libstrangle_vk.so"
-   '';
+On the other hand: This will break people‘s configuration when they use this compiler because the attribute will be renamed. I don‘t think that’s wise.
