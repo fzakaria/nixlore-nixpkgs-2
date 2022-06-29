@@ -1,60 +1,79 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hash mismatch in downloaded file
-Date: Wed, 29 Jun 2022 18:20:08 +0000
-Message-ID: <179601@nixpkgs.nixlore.dev>
+Subject: genericUpdater fails if nix-command isn't enabled
+Date: Wed, 29 Jun 2022 18:20:55 +0000
+Message-ID: <179602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179601
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179602
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-A clear and concise description of what the bug is.
-Due to case insensitivity of darwins filesystem a pretty similar bug ended up in unstable:
-https://github.com/NixOS/nixpkgs/pull/178509
+Trying to update my package `furnace` fails because `genericUpdater` assumes that `nix edit` just works.
 
-However, in this case I don't understand why this happens. I'm not on unstable-channel, but maybe it's because of the same reason?
-```
-error: hash mismatch in file downloaded from 'https://api.github.com/repos/nixos/nixpkgs/tarball/f2537a505d45c31fe5d9c27ea9829b6f4c4e6ac5':
-         specified: sha256:1z28a3gqbv62sxahlssc5a722kh46f26f5ss3arbxpv7a1272vf1
-         got:       sha256:1n2z95321nccy3y9h8zw3gsgzwkaigypkybqjva31qd6xb4dl3d1
+```console
+bt1cn@NixTop:~/devel/nixpkgs
+↪ nix-shell maintainers/scripts/update.nix --argstr package furnace
 
+Going to be running update for following packages:
+ - furnace-0.5.8
+
+Press Enter key to continue...
+
+Running update for:
+ - furnace-0.5.8: UPDATING ...
+ - furnace-0.5.8: ERROR
+
+--- SHOWING ERROR LOG FOR furnace-0.5.8 ----------------------
+
+[...]
+
++ '[' -n 0.6pre1 ']'
++ '[' 0.5.8 '!=' 0.6pre1 ']'
+++ EDITOR=echo
+++ /nix/store/1psw6gi16i6188ww3clbnxaqr3mp9hqy-nix-2.9.1/bin/nix edit -f. furnace
+error: experimental Nix feature 'nix-command' is disabled; use '--extra-experimental-features nix-command' to override
++ pfile=
+
+
+--- SHOWING ERROR LOG FOR furnace-0.5.8 ----------------------
 ```
-This commit isn't part of the 22.05 darwin release.
 
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. use any recent channel, e.g. https://nixos.org/channels/nixpkgs-unstable or https://nixos.org/channels/nixpkgs-22.05-darwin or even nixpkgs-22.05-nixos (it happens on all of them)
-2. sudo -i nix-channel --update
-3. darwin-rebuild switch
+1. Don't have `nix-command` enabled? :shrug: 
+2. `nix-shell maintainers/scripts/update.nix --argstr package furnace` or another package that uses `genericUpdater` / `gitUpdater`
+
+### Expected behavior
+I should be able to run the updateScript without having to worry about experimental features & whether or not they're enabled.
+
+### Screenshots
+n/a
 
 ### Additional context
-sudo -i nix-channel --list
-```
-darwin https://github.com/LnL7/nix-darwin/archive/master.tar.gz
-home-manager https://github.com/nix-community/home-manager/archive/release-22.05.tar.gz
-nixpkgs https://nixos.org/channels/nixpkgs-22.05-darwin
-```
-### Notify maintainers
+https://github.com/NixOS/nixpkgs/blob/78f79c21e92eccda2edd66fe106f5b7e6881f9b9/pkgs/common-updater/generic-updater.nix#L95
 
-@NixOS/darwin-maintainers
+I don't mess with experimental stuff (`nix-command` or `flakes`) and Nix versions aside from the default one. Would adding `--extra-experimental-features nix-command` be enough here without breaking stuff for everyone else?
+
+### Notify maintainers
+@romildo 
 
 ### Metadata
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
 ```console
 [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.5.0, macOS 12.4`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.40-xanmod1, NixOS, 22.05 (Quokka), 22.05.342.a634c8f6c1f`
  - multi-user?: `yes`
- - sandbox: `no`
+ - sandbox: `yes`
  - version: `nix-env (Nix) 2.8.1`
- - channels(lockejan): `""`
- - channels(root): `"darwin, home-manager-22.05.tar.gz, nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
+ - channels(bt1cn): `"unstable"`
+ - channels(root): `"nixos-22.05.342.a634c8f6c1f"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/179601
+GitHub: https://github.com/NixOS/nixpkgs/issues/179602
