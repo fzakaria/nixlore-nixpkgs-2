@@ -1,12 +1,12 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/61] sshgit: pin to go 1.17
-Date: Wed, 29 Jun 2022 21:16:26 +0000
-Message-ID: <179622.patch.1f283b0532b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/61] gobetween: pin to go 1.17
+Date: Wed, 29 Jun 2022 21:16:27 +0000
+Message-ID: <179622.patch.081f6e28a033@nixpkgs.nixlore.dev>
 In-Reply-To: <179622@nixpkgs.nixlore.dev>
 References: <179622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179622/commits/1f283b0532b0f5b09a9ec51d0bd515308c1a0d13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179622/commits/081f6e28a0339d7776e68af7bd5117bb17a4629c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c793ac043cc2..d390a6ed05c8 100644
+index d390a6ed05c8..6bce293fa625 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20893,7 +20893,9 @@ with pkgs;
+@@ -22192,7 +22192,9 @@ with pkgs;
  
-   sfsexp = callPackage ../development/libraries/sfsexp {};
+   gerbera = callPackage ../servers/gerbera {};
  
--  shhgit = callPackage ../tools/security/shhgit { };
-+  shhgit = callPackage ../tools/security/shhgit {
+-  gobetween = callPackage ../servers/gobetween { };
++  gobetween = callPackage ../servers/gobetween {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   shhmsg = callPackage ../development/libraries/shhmsg { };
+   gobgpd = callPackage ../servers/misc/gobgpd { };
  
