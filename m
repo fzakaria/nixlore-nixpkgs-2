@@ -1,41 +1,56 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ytfzf: 2.3 -> 2.4.0
-Date: Wed, 29 Jun 2022 05:45:48 +0000
-Message-ID: <179517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ytfzf: 2.3 -> 2.4.0
+Date: Wed, 29 Jun 2022 05:45:49 +0000
+Message-ID: <179517.patch.a133caa46b36@nixpkgs.nixlore.dev>
+In-Reply-To: <179517@nixpkgs.nixlore.dev>
+References: <179517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179517/commits/a133caa46b364b85ce8c4e800da12726d2ecbb55
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 https://github.com/pystardust/ytfzf/releases/tag/v2.4.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179517
-base-commit: cf3ab54b4afe2b7477faa1dd0b65bf74c055d70c
+ pkgs/tools/misc/ytfzf/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/ytfzf/default.nix b/pkgs/tools/misc/ytfzf/default.nix
+index 9bcc0712c354..1dddd4b64ce4 100644
+--- a/pkgs/tools/misc/ytfzf/default.nix
++++ b/pkgs/tools/misc/ytfzf/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , fetchFromGitHub
+ , makeWrapper
+-, chafa
+ , coreutils
+ , curl
+ , dmenu
+@@ -16,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ytfzf";
+-  version = "2.3";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pystardust";
+     repo = "ytfzf";
+     rev = "v${version}";
+-    hash = "sha256-zfoICi1VChmrRHZ3dSHGTcXkVf/zirQTycFz98xj+QY=";
++    hash = "sha256-IQ6YIHcFriqLAGoB8QhvWiYkI7Aq4RL12TL3c/N+YqE=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -39,7 +38,7 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     wrapProgram "$out/bin/ytfzf" \
+       --prefix PATH : ${lib.makeBinPath [
+-        chafa coreutils curl dmenu fzf gnused jq mpv ueberzug yt-dlp
++        coreutils curl dmenu fzf gnused jq mpv ueberzug yt-dlp
+       ]} \
+       --set YTFZF_SYSTEM_ADDON_DIR "$out/share/ytfzf/addons"
+   '';
