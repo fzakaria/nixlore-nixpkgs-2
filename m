@@ -1,13 +1,13 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/99] Fix broken CMake-generated pkg-config files
-Date: Wed, 29 Jun 2022 19:23:57 +0000
-Message-ID: <172150.rc910322088@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jun 2022 20:50:28 +0000
+Message-ID: <172150.rc910401796@nixpkgs.nixlore.dev>
 In-Reply-To: <172150.rc877011611@nixpkgs.nixlore.dev>
 References: <172150@nixpkgs.nixlore.dev> <172150.rc877011611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150#discussion_r910322088
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172150#discussion_r910401796
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
 > +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
 
-> I don't use NixOS myself, but I am a developer of the package we are talking about. I have no plans of packaging my projects for all and every Linux distro out there.
+> I don't know if the new version with the old patch that is still being applied works, but any way you are risking that the patch don't apply in a future release.
 
-You don't have to. That's the job of packagers. If users want a package for a specific distro, let them request it to the distro maintainers
+That can always happen and then the patch needs to be adjusted in the next update. Not a problem and pretty normal.
