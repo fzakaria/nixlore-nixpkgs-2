@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pngloss: init at unstable-2020-11-25
-Date: Wed, 29 Jun 2022 23:48:36 +0000
-Message-ID: <179345.rc910494675@nixpkgs.nixlore.dev>
-In-Reply-To: <179345.patch.64eb5ec86305@nixpkgs.nixlore.dev>
-References: <179345@nixpkgs.nixlore.dev> <179345.patch.64eb5ec86305@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jun 2022 23:50:43 +0000
+Message-ID: <179345.rc910495445@nixpkgs.nixlore.dev>
+In-Reply-To: <179345.rc910494675@nixpkgs.nixlore.dev>
+References: <179345@nixpkgs.nixlore.dev> <179345.rc910494675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179345#discussion_r910494675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179345#discussion_r910495445
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    };
 > +  _2gn = {
 
-This file should be in a separate commit, with the title
-
-`maintainers: add myself`
+Also, put `pngloss: init at unstable-2020-11-25` on the other commit (removing everything else).
