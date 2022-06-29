@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "catap" <catap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] gdal: 3.4.2 -> 3.5.2
-Date: Wed, 29 Jun 2022 22:31:25 +0000
-Message-ID: <179406.c1170559349@nixpkgs.nixlore.dev>
-In-Reply-To: <179406@nixpkgs.nixlore.dev>
-References: <179406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: detects parallels virtualization
+Date: Wed, 29 Jun 2022 22:44:58 +0000
+Message-ID: <179487.c1170566773@nixpkgs.nixlore.dev>
+In-Reply-To: <179487@nixpkgs.nixlore.dev>
+References: <179487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179406#issuecomment-1170559349
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179487#issuecomment-1170566773
+X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rasterio failure is probably due to https://github.com/OSGeo/gdal/issues/6004.
-The fiona failure is tracked upstream: https://github.com/Toblerity/Fiona/issues/1099.
+@SuperSandro2000, may I ask you to review one more PR which is related to parallels guest?
