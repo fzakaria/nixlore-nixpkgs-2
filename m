@@ -1,35 +1,15 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cachix-agent: properly handle not restarting the service
-Date: Wed, 29 Jun 2022 22:18:10 +0000
-Message-ID: <179634.patch.c7b135ac8ebf@nixpkgs.nixlore.dev>
-In-Reply-To: <179634@nixpkgs.nixlore.dev>
-References: <179634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] haskell.compiler: ghc922 -> ghc923
+Date: Wed, 29 Jun 2022 22:19:49 +0000
+Message-ID: <179625.c1170552648@nixpkgs.nixlore.dev>
+In-Reply-To: <179625@nixpkgs.nixlore.dev>
+References: <179625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179634/commits/c7b135ac8ebf53e4e2c94cc9340f6199801d42e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179625#issuecomment-1170552648
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/system/cachix-agent/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/system/cachix-agent/default.nix b/nixos/modules/services/system/cachix-agent/default.nix
-index f11d80d244d2..30c0b1809679 100644
---- a/nixos/modules/services/system/cachix-agent/default.nix
-+++ b/nixos/modules/services/system/cachix-agent/default.nix
-@@ -45,8 +45,11 @@ in {
-       after = ["network-online.target"];
-       path = [ config.nix.package ];
-       wantedBy = [ "multi-user.target" ];
-+
-       # don't restart while changing
--      reloadIfChanged = true;
-+      restartIfChanged = false;
-+      unitConfig.X-StopOnRemoval = false;
-+
-       environment.USER = "root";
-       serviceConfig = {
-         Restart = "on-failure";
+I'd like to be able to use stackage LTS nightly on release-22.11
