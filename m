@@ -1,31 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/61] pigeon: fix vendor hash
-Date: Wed, 29 Jun 2022 21:16:04 +0000
-Message-ID: <179622.patch.1ed70b8b1bee@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/61] vgo2nix: remove myself from maintainers
+Date: Wed, 29 Jun 2022 21:16:05 +0000
+Message-ID: <179622.patch.ad6fd85316cc@nixpkgs.nixlore.dev>
 In-Reply-To: <179622@nixpkgs.nixlore.dev>
 References: <179622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179622/commits/1ed70b8b1beee4819b9e76e1ea224eaccc607f1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179622/commits/ad6fd85316cce5c15fc9b72474b0cf824787f919
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/pigeon/default.nix | 2 +-
+ pkgs/development/tools/vgo2nix/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/pigeon/default.nix b/pkgs/development/tools/pigeon/default.nix
-index b94a9f4bfc36..31d668eb853b 100644
---- a/pkgs/development/tools/pigeon/default.nix
-+++ b/pkgs/development/tools/pigeon/default.nix
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     sha256 = "sha256-0Cp/OnFvVZj9UZgl3F5MCzemBaHI4smGWU46VQnhLOg=";
+diff --git a/pkgs/development/tools/vgo2nix/default.nix b/pkgs/development/tools/vgo2nix/default.nix
+index 365bb920e4ac..ef8f536a06b6 100644
+--- a/pkgs/development/tools/vgo2nix/default.nix
++++ b/pkgs/development/tools/vgo2nix/default.nix
+@@ -34,7 +34,7 @@ buildGoModule {
+     description = "Convert go.mod files to nixpkgs buildGoPackage compatible deps.nix files";
+     homepage = "https://github.com/nix-community/vgo2nix";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ adisbladis SuperSandro2000 ];
++    maintainers = with maintainers; [ adisbladis ];
+     mainProgram = "vgo2nix";
    };
- 
--  vendorSha256 = "sha256-07zoQL4mLPSERBkZ3sz35Av7zdZsjTyGR8zbA86EEjU=";
-+  vendorSha256 = "sha256-JbBXRkxnB7LeeWdBLIQvyjvWo0zZ1EOuEUPXxHWiq+E=";
- 
-   proxyVendor = true;
- 
+ }
