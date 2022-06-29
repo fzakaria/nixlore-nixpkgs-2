@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] unrar: 6.1.6 -> 6.1.7
-Date: Wed, 29 Jun 2022 16:23:24 +0000
-Message-ID: <179572.merged.1656519804@nixpkgs.nixlore.dev>
-In-Reply-To: <179572@nixpkgs.nixlore.dev>
-References: <179572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 2.7.1 -> 2.7.2
+Date: Wed, 29 Jun 2022 16:35:37 +0000
+Message-ID: <179563.merged.1656520537@nixpkgs.nixlore.dev>
+In-Reply-To: <179563@nixpkgs.nixlore.dev>
+References: <179563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179572
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179563
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 93950edf017d6a64479069fbf271aa92b7e44d7f.
+Merged into master as 90cac097cd5d27f23c29abe944ee600614dc78dd.
