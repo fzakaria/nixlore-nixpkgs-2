@@ -1,41 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/85] git: 2.36.1 -> 2.37.0
-Date: Wed, 29 Jun 2022 07:49:43 +0000
-Message-ID: <179530.patch.e7cd9046cac6@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/85] Merge staging-next into staging
+Date: Wed, 29 Jun 2022 07:49:44 +0000
+Message-ID: <179530.patch.a2c59bc13f4b@nixpkgs.nixlore.dev>
 In-Reply-To: <179530@nixpkgs.nixlore.dev>
 References: <179530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/e7cd9046cac64ab6ff84d1fae8d5355af74c3e1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/a2c59bc13f4b42e9da0ed7dd71b45ad8c0d6d315
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lore.kernel.org/git/xmqqy1xinf00.fsf@gitster.g/T/#u
----
- .../version-management/git-and-tools/git/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 6e33c013dc92..afd960f0364f 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -26,7 +26,7 @@ assert sendEmailSupport -> perlSupport;
- assert svnSupport -> perlSupport;
- 
- let
--  version = "2.36.1";
-+  version = "2.37.0";
-   svn = subversionClient.override { perlBindings = perlSupport; };
-   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
- in
-@@ -39,7 +39,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "0w43a35mhc2qf2gjkxjlnkf2lq8g0snf34iy5gqx2678yq7llpa0";
-+    sha256 = "sha256-n3+hcRvQDE7D3eL+REB9wT8S5HcrXjxypY20wHSVQR8=";
-   };
- 
-   outputs = [ "out" ] ++ lib.optional withManual "doc";
+[nixlore: commit a2c59bc13f4b42e9da0ed7dd71b45ad8c0d6d315 is a merge and has no patch of its own.]
