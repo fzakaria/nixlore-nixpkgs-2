@@ -1,56 +1,115 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/85] python3Packages.pillow: 9.1.1 -> 9.2.0
-Date: Wed, 29 Jun 2022 07:49:40 +0000
-Message-ID: <179530.patch.d8e8062839a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/85] wayland: 1.20.0 -> 1.21.0
+Date: Wed, 29 Jun 2022 07:49:41 +0000
+Message-ID: <179530.patch.257a8075681b@nixpkgs.nixlore.dev>
 In-Reply-To: <179530@nixpkgs.nixlore.dev>
 References: <179530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/d8e8062839a06cf2e368c814f2f3a62d74686ebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/257a8075681b514e4e4821509672de34bd5267f7
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pillow/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+Release announcements:
+- Alpha: https://lists.freedesktop.org/archives/wayland-devel/2022-May/042194.html
+- Beta: https://lists.freedesktop.org/archives/wayland-devel/2022-June/042228.html
+- RC1: https://lists.freedesktop.org/archives/wayland-devel/2022-June/042261.html
+- 1.21: https://lists.freedesktop.org/archives/wayland-devel/2022-June/042268.html
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index a061f53b6ca3..017069a7dd2d 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -1,6 +1,5 @@
+The URLs of the release tarballs did change as can be seen on the
+website [0] (the old URL scheme doesn't work anymore).
+
+[0]: https://wayland.freedesktop.org/releases.html
+---
+ .../wayland/0001-add-placeholder-for-nm.patch | 25 -------------------
+ .../wayland/add-placeholder-for-nm.patch      | 13 ++++++++++
+ .../development/libraries/wayland/default.nix |  9 +++----
+ 3 files changed, 17 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/development/libraries/wayland/0001-add-placeholder-for-nm.patch
+ create mode 100644 pkgs/development/libraries/wayland/add-placeholder-for-nm.patch
+
+diff --git a/pkgs/development/libraries/wayland/0001-add-placeholder-for-nm.patch b/pkgs/development/libraries/wayland/0001-add-placeholder-for-nm.patch
+deleted file mode 100644
+index f6745e6f9433..000000000000
+--- a/pkgs/development/libraries/wayland/0001-add-placeholder-for-nm.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-From 378623b0e39b12bb04d3a3a1e08e64b31bd7d99d Mon Sep 17 00:00:00 2001
+-From: Florian Klink <flokli@flokli.de>
+-Date: Fri, 27 Nov 2020 10:22:20 +0100
+-Subject: [PATCH] add placeholder for @nm@
+-
+----
+- egl/meson.build | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/egl/meson.build b/egl/meson.build
+-index dee9b1d..e477546 100644
+---- a/egl/meson.build
+-+++ b/egl/meson.build
+-@@ -11,7 +11,7 @@ wayland_egl = library(
+- 
+- executable('wayland-egl-abi-check', 'wayland-egl-abi-check.c')
+- 
+--nm_path = find_program('nm').path()
+-+nm_path = find_program('@nm@').path()
+- 
+- test(
+- 	'wayland-egl symbols check',
+--- 
+-2.29.2
+-
+diff --git a/pkgs/development/libraries/wayland/add-placeholder-for-nm.patch b/pkgs/development/libraries/wayland/add-placeholder-for-nm.patch
+new file mode 100644
+index 000000000000..dbc63028b45b
+--- /dev/null
++++ b/pkgs/development/libraries/wayland/add-placeholder-for-nm.patch
+@@ -0,0 +1,13 @@
++diff --git a/egl/meson.build b/egl/meson.build
++index b3cbdf3..cdc15ca 100644
++--- a/egl/meson.build
+++++ b/egl/meson.build
++@@ -11,7 +11,7 @@ wayland_egl = library(
++
++ executable('wayland-egl-abi-check', 'wayland-egl-abi-check.c')
++
++-nm_path = find_program('nm').full_path()
+++nm_path = find_program('@nm@').full_path()
++
++ test(
++        'wayland-egl symbols check',
+diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+index ee897d64142c..ac434b795aef 100644
+--- a/pkgs/development/libraries/wayland/default.nix
++++ b/pkgs/development/libraries/wayland/default.nix
+@@ -1,7 +1,6 @@
  { lib
  , stdenv
+ , fetchurl
 -, fetchpatch
- , buildPythonPackage
- , pythonOlder
- , fetchPypi
-@@ -13,24 +12,16 @@
+ , substituteAll
+ , meson
+ , pkg-config
+@@ -30,16 +29,16 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "wayland";
+-  version = "1.20.0";
++  version = "1.21.0";
  
- import ./generic.nix (rec {
-   pname = "pillow";
--  version = "9.1.1";
-+  version = "9.2.0";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "Pillow";
-     inherit version;
--    sha256 = "sha256-dQJTmTm1PXVl89Edh8eOfskA08cpRdTuDi8lDVmDCaA=";
-+    sha256 = "sha256-deY2/T4PuHJpPyPMuKX/LNV4gBJR86T2hUxqXUN9PAQ=";
+   src = fetchurl {
+-    url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "09c7rpbwavjg4y16mrfa57gk5ix6rnzpvlnv1wp7fnbh9hak985q";
++    url = "https://gitlab.freedesktop.org/wayland/wayland/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
++    sha256 = "1b0ixya9bfw5c9jx8mzlr7yqnlyvd3jv5z8wln9scdv8q5zlvikd";
    };
  
--  patches = [
--    # Fix failing test with libtiff 4.4.0
--    (fetchpatch {
--      url = "https://github.com/python-pillow/Pillow/commit/40a918d274182b7d7c063d7797fb77d967982c4a.patch";
--      sha256 = "sha256-f8m3Xt3V3pHggK1JEc2tnPmrTVPFjfV4YJqwE1KM1pA=";
--    })
--  ];
--
-   passthru.tests = {
-     inherit imageio matplotlib pilkit pydicom reportlab;
-   };
+   patches = [
+     (substituteAll {
+-      src = ./0001-add-placeholder-for-nm.patch;
++      src = ./add-placeholder-for-nm.patch;
+       nm = "${stdenv.cc.targetPrefix}nm";
+     })
+   ];
