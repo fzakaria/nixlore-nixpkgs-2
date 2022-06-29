@@ -1,12 +1,12 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/61] prometheus-nginxlog-exporter: pin to go 1.17
-Date: Wed, 29 Jun 2022 21:16:28 +0000
-Message-ID: <179622.patch.c5f8c9bd8cc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/61] pg_featureserv: pin to go 1.17
+Date: Wed, 29 Jun 2022 21:16:29 +0000
+Message-ID: <179622.patch.7a93c88e8058@nixpkgs.nixlore.dev>
 In-Reply-To: <179622@nixpkgs.nixlore.dev>
 References: <179622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179622/commits/c5f8c9bd8cc130e24431cde441cb4742d815211f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179622/commits/7a93c88e805869fef5b7f27c41c486d07b6ef98f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6bce293fa625..2b03d58f9723 100644
+index 2b03d58f9723..1841236d015b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22831,7 +22831,9 @@ with pkgs;
-   };
-   prometheus-nextcloud-exporter = callPackage ../servers/monitoring/prometheus/nextcloud-exporter.nix { };
-   prometheus-nginx-exporter = callPackage ../servers/monitoring/prometheus/nginx-exporter.nix { };
--  prometheus-nginxlog-exporter = callPackage ../servers/monitoring/prometheus/nginxlog-exporter.nix { };
-+  prometheus-nginxlog-exporter = callPackage ../servers/monitoring/prometheus/nginxlog-exporter.nix {
+@@ -23181,7 +23181,9 @@ with pkgs;
+ 
+   mbtileserver = callPackage ../servers/geospatial/mbtileserver { };
+ 
+-  pg_featureserv = callPackage ../servers/geospatial/pg_featureserv { };
++  pg_featureserv = callPackage ../servers/geospatial/pg_featureserv {
 +    buildGoModule = buildGo117Module;
 +  };
-   prometheus-node-exporter = callPackage ../servers/monitoring/prometheus/node-exporter.nix {
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
-   };
+ 
+   pg_tileserv = callPackage ../servers/geospatial/pg_tileserv { };
+ 
