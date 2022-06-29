@@ -1,17 +1,15 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: 6.0.8 -> 6.0.9
-Date: Wed, 29 Jun 2022 16:32:59 +0000
-Message-ID: <179545.r1023680071@nixpkgs.nixlore.dev>
-In-Reply-To: <179545@nixpkgs.nixlore.dev>
-References: <179545@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sile:_0.13.1_=E2=86=92_0.13.2?=
+Date: Wed, 29 Jun 2022 16:34:03 +0000
+Message-ID: <179553.merged.1656520443@nixpkgs.nixlore.dev>
+In-Reply-To: <179553@nixpkgs.nixlore.dev>
+References: <179553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179545#pullrequestreview-1023680071
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179553
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: i077 <i077@users.noreply.github.com>
+Merged into master as 40c9e905b9d2761404dfaf3e78b42e4baa4ba7d8.
