@@ -1,16 +1,16 @@
-From: "Informatic" <Informatic@users.noreply.github.com>
+From: "Piotr Dobrowolski" <admin@tastycode.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/plymouth: fix theme dependency resolution in systemd stage 1
-Date: Wed, 29 Jun 2022 20:47:02 +0000
-Message-ID: <179619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plymouth: fix theme dependency resolution in systemd stage 1
+Date: Wed, 29 Jun 2022 20:47:03 +0000
+Message-ID: <179619.patch.348b88545c26@nixpkgs.nixlore.dev>
+In-Reply-To: <179619@nixpkgs.nixlore.dev>
+References: <179619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179619/commits/348b88545c26245701d3f8b5ff33ac19310a7c46
 X-GitHub-Login: Informatic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 Some plymouth themes use assets of others, like is the case with our
 default bgrt depending on spinner. Missing assets would cause the
@@ -20,29 +20,29 @@ Preliminary dependency resolution code seemed to be broken, and this
 should fix it.
 
 Only direct dependencies of selected theme are pulled in.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179619
-base-commit: efe337790d20e9426dc3067cbc280ae3b22c534a
+ nixos/modules/system/boot/plymouth.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+index 59037d4e6b4d..132b073112f9 100644
+--- a/nixos/modules/system/boot/plymouth.nix
++++ b/nixos/modules/system/boot/plymouth.nix
+@@ -184,9 +184,14 @@ in
+           mkdir $out
+           cp -r ${themesEnv}/share/plymouth/themes/${cfg.theme} $out
+           # Copy more themes if the theme depends on others
+-          for theme in $(grep -hRo '/etc/plymouth/themes/.*$' ${themesEnv} | xargs -n1 basename); do
+-              if [[ -d "${themesEnv}/theme" ]]; then
+-                  cp -r "${themesEnv}/theme" $out
++          for theme in $(grep -hRo '/etc/plymouth/themes/.*$' $out | xargs -n1 basename); do
++              if [[ -d "${themesEnv}/share/plymouth/themes/$theme" ]]; then
++                  if [[ ! -d "$out/$theme" ]]; then
++                    echo "Adding dependent theme: $theme"
++                    cp -r "${themesEnv}/share/plymouth/themes/$theme" $out
++                  fi
++              else
++                echo "Missing theme dependency: $theme"
+               fi
+           done
+         '';
