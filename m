@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Electrum Personal Server
-Date: Tue, 28 Jun 2022 19:06:31 +0000
-Message-ID: <150927.reopened.1656443191@nixpkgs.nixlore.dev>
-In-Reply-To: <150927@nixpkgs.nixlore.dev>
-References: <150927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/gnome: make it possible to remove core packages
+Date: Wed, 29 Jun 2022 16:08:20 +0000
+Message-ID: <151005.c1170180473@nixpkgs.nixlore.dev>
+In-Reply-To: <151005@nixpkgs.nixlore.dev>
+References: <151005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150927
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151005#issuecomment-1170180473
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-gnome-remove-xterm-tour-and-manual/20027/2
