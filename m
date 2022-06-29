@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] update nginx
-Date: Wed, 29 Jun 2022 17:43:11 +0000
-Message-ID: <179055.c1170290026@nixpkgs.nixlore.dev>
-In-Reply-To: <179055@nixpkgs.nixlore.dev>
-References: <179055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sov: fix default config location
+Date: Wed, 29 Jun 2022 17:57:15 +0000
+Message-ID: <178882.c1170310215@nixpkgs.nixlore.dev>
+In-Reply-To: <178882@nixpkgs.nixlore.dev>
+References: <178882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179055#issuecomment-1170290026
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178882#issuecomment-1170310215
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange. On my server, tests passed successfully.
+You don't need to rebase on master.
