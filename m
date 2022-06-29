@@ -1,108 +1,66 @@
-From: "ajs124" <git@ajs124.de>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/85] libwebp: 1.2.1 -> 1.2.2
-Date: Wed, 29 Jun 2022 07:49:15 +0000
-Message-ID: <179530.patch.51619a501fc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/85] buildRubyGem: fix bundix cross
+Date: Wed, 29 Jun 2022 07:49:16 +0000
+Message-ID: <179530.patch.a720bc44c23c@nixpkgs.nixlore.dev>
 In-Reply-To: <179530@nixpkgs.nixlore.dev>
 References: <179530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/51619a501fc9736283932fe020388ff876946a05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/a720bc44c23c80a49dab05c7907c2e58681b425d
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also clean up and take up maintainership
----
- .../development/libraries/libwebp/default.nix | 49 ++++++++-----------
- 1 file changed, 21 insertions(+), 28 deletions(-)
+allows building bundix but most ruby gems still fail with
 
-diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
-index da75d3a91504..f90de7fc6eff 100644
---- a/pkgs/development/libraries/libwebp/default.nix
-+++ b/pkgs/development/libraries/libwebp/default.nix
-@@ -5,7 +5,6 @@
- , jpegSupport ? true, libjpeg # JPEG image format
- , tiffSupport ? true, libtiff # TIFF image format
- , gifSupport ? true, giflib # GIF image format
--#, wicSupport ? true # Windows Imaging Component
- , alignedSupport ? false # Force aligned memory operations
- , swap16bitcspSupport ? false # Byte swap for 16bit color spaces
- , experimentalSupport ? false # Experimental code
-@@ -14,55 +13,49 @@
- , libwebpdecoderSupport ? true # Build libwebpdecoder
- }:
+```
+++ gem install --local --force --http-proxy http://nodtd.invalid --ignore-dependencies --install-dir /nix/store/...-ruby-aarch64-unknown-linux-gnu2.7.6-nio4r-2.5.8-aarch64-unknown-linux-gnu/lib/ruby/gems/2.7.0
+--build-root / --backtrace --no-env-shebang -N /nix/store/...-nio4r-2.5.8.gem --
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 8: require: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 9: require: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 10: require: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 12: required_version: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 14: unless: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 15: abort: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 16: end: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 18: args: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 20: begin: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 21: Gem::GemRunner.new.run: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 22: rescue: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 23: exit: e.exit_code: numeric argument required
+```
+---
+ pkgs/development/ruby-modules/gem/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
+index 7ba8c70a9805..649d33c46461 100644
+--- a/pkgs/development/ruby-modules/gem/default.nix
++++ b/pkgs/development/ruby-modules/gem/default.nix
+@@ -35,6 +35,7 @@ lib.makeOverridable (
+ , namePrefix ? (let
+     rubyName = builtins.parseDrvName ruby.name;
+   in "${rubyName.name}${rubyName.version}-")
++, nativeBuildInputs ? []
+ , buildInputs ? []
+ , meta ? {}
+ , patches ? []
+@@ -87,11 +88,15 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
+   inherit dontStrip;
+   inherit type;
  
--let
--  mkFlag = optSet: flag: if optSet then "--enable-${flag}" else "--disable-${flag}";
--in
--
--with lib;
- stdenv.mkDerivation rec {
-   pname = "libwebp";
--  version = "1.2.1";
-+  version = "1.2.2";
+-  buildInputs = [
++  nativeBuildInputs = [
+     ruby makeWrapper
+   ] ++ lib.optionals (type == "git") [ gitMinimal ]
+     ++ lib.optionals (type != "gem") [ bundler ]
+-    ++ lib.optional stdenv.isDarwin darwin.libobjc
++    ++ nativeBuildInputs;
++
++  buildInputs = [
++    ruby
++  ] ++ lib.optionals stdenv.isDarwin [ darwin.libobjc ]
+     ++ buildInputs;
  
-   src = fetchFromGitHub {
-     owner  = "webmproject";
-     repo   = pname;
-     rev    = "v${version}";
--    hash   = "sha256-KrvB5d3KNmujbfekWaevz2JZrWtK3PjEG9NEzRBYIDw=";
-+    hash   = "sha256-WF2HZPS7mbotk+d1oLM/JC5l/FWfkrk+T3Z6EW9oYEI=";
-   };
- 
-   prePatch = "patchShebangs .";
- 
-   configureFlags = [
--    (mkFlag threadingSupport "threading")
--    (mkFlag openglSupport "gl")
--    (mkFlag pngSupport "png")
--    (mkFlag jpegSupport "jpeg")
--    (mkFlag tiffSupport "tiff")
--    (mkFlag gifSupport "gif")
--    #(mkFlag (wicSupport && stdenv.isCygwin) "wic")
--    (mkFlag alignedSupport "aligned")
--    (mkFlag swap16bitcspSupport "swap-16bit-csp")
--    (mkFlag experimentalSupport "experimental")
--    (mkFlag libwebpmuxSupport "libwebpmux")
--    (mkFlag libwebpdemuxSupport "libwebpdemux")
--    (mkFlag libwebpdecoderSupport "libwebpdecoder")
-+    (lib.enableFeature threadingSupport "threading")
-+    (lib.enableFeature openglSupport "gl")
-+    (lib.enableFeature pngSupport "png")
-+    (lib.enableFeature jpegSupport "jpeg")
-+    (lib.enableFeature tiffSupport "tiff")
-+    (lib.enableFeature gifSupport "gif")
-+    (lib.enableFeature alignedSupport "aligned")
-+    (lib.enableFeature swap16bitcspSupport "swap-16bit-csp")
-+    (lib.enableFeature experimentalSupport "experimental")
-+    (lib.enableFeature libwebpmuxSupport "libwebpmux")
-+    (lib.enableFeature libwebpdemuxSupport "libwebpdemux")
-+    (lib.enableFeature libwebpdecoderSupport "libwebpdecoder")
-   ];
- 
-   nativeBuildInputs = [ autoreconfHook libtool ];
-   buildInputs = [ ]
--    ++ optionals openglSupport [ freeglut libGL libGLU ]
--    ++ optional pngSupport libpng
--    ++ optional jpegSupport libjpeg
--    ++ optional tiffSupport libtiff
--    ++ optional gifSupport giflib;
-+    ++ lib.optionals openglSupport [ freeglut libGL libGLU ]
-+    ++ lib.optionals pngSupport [ libpng ]
-+    ++ lib.optionals jpegSupport [ libjpeg ]
-+    ++ lib.optionals tiffSupport [ libtiff ]
-+    ++ lib.optionals gifSupport [ giflib ];
- 
-   enableParallelBuilding = true;
- 
--  meta = {
-+  meta = with lib; {
-     description = "Tools and library for the WebP image format";
-     homepage = "https://developers.google.com/speed/webp/";
-     license = licenses.bsd3;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ codyopel ];
-+    maintainers = with maintainers; [ ajs124 ];
-   };
- }
+   #name = builtins.trace (attrs.name or "no attr.name" ) "${namePrefix}${gemName}-${version}";
