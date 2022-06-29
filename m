@@ -1,41 +1,60 @@
-From: "MorrisonWill" <MorrisonWill@users.noreply.github.com>
+From: "Will Morrison" <34083697+MorrisonWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supabase-cli: init at 0.28.0
-Date: Wed, 29 Jun 2022 21:22:19 +0000
-Message-ID: <179624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supabase-cli: init at 0.28.0
+Date: Wed, 29 Jun 2022 21:22:20 +0000
+Message-ID: <179624.patch.4bfaa7ef566f@nixpkgs.nixlore.dev>
+In-Reply-To: <179624@nixpkgs.nixlore.dev>
+References: <179624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179624/commits/4bfaa7ef566fb5402e20b2bad7e13046babb0357
 X-GitHub-Login: MorrisonWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-New package from https://github.com/supabase/cli/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179624
-base-commit: 97d398eb2a768fca806d56a978aa09573e3bf40b
+ .../tools/supabase-cli/default.nix            | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/development/tools/supabase-cli/default.nix
+
+diff --git a/pkgs/development/tools/supabase-cli/default.nix b/pkgs/development/tools/supabase-cli/default.nix
+new file mode 100644
+index 000000000000..0b387917b20a
+--- /dev/null
++++ b/pkgs/development/tools/supabase-cli/default.nix
+@@ -0,0 +1,35 @@
++{ lib, buildGo118Module, fetchFromGitHub }:
++
++buildGo118Module rec {
++  pname = "supabase-cli";
++  version = "0.28.0";
++
++  src = fetchFromGitHub {
++    owner = "supabase";
++    repo = "cli";
++    rev = "v${version}";
++    sha256 = "kY4QTtmgi/uU2e86oQrLI9In3A0JykMr5Q4Glc96H6Q=";
++  };
++
++  vendorSha256 = "uV0pAK9TDrDplUJ0NkhG0mtAFhgBQmUI8seizDRxohA=";
++  subPackages = [ "." ];
++
++  postInstall = ''
++    mv $out/bin/cli $out/bin/supabase;
++  '';
++
++  meta = with lib; {
++    description = "Supabase CLI";
++    homepage = "https://github.com/supabase/cli";
++    license = licenses.mit;
++    maintainers = with maintainers; [ morrisonwill ];
++
++    longDescription = ''
++      The Supabase CLI interacts with Supabase projects. Currently, it can do the following:
++       - Run Supabase locally
++       - Manage database migrations
++       - Create and developing Edge Functions
++       - Push your local changes to production
++    '';
++  };
++}
