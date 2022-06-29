@@ -1,32 +1,20 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] make-bootstrap-tools-cross: enable Hydra builds of mips32el bootstrap-files
-Date: Wed, 29 Jun 2022 21:48:46 +0000
-Message-ID: <179628.patch.ea32f3e523af@nixpkgs.nixlore.dev>
-In-Reply-To: <179628@nixpkgs.nixlore.dev>
-References: <179628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] pdfstudio / pdfstudioviewer: 2021.1.3 -> 2021.2.0
+Date: Wed, 29 Jun 2022 21:48:47 +0000
+Message-ID: <179629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179628/commits/ea32f3e523af2f82d8ca9c9878ac79e09c87d47b
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179629
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one-line commit will cause Hydra to build a bootstrap-files
-tarball for 32-bit little-endian MIPS.
----
- pkgs/stdenv/linux/make-bootstrap-tools-cross.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-22.05`, triggered by a label in #179495.
 
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-index 2665330206e1..d9105c8c4499 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-@@ -23,6 +23,7 @@ in lib.mapAttrs (n: make) (with lib.systems.examples; {
-   riscv64 = riscv64;
-   mips64el-linux-gnuabin32 = mips64el-linux-gnuabin32;
-   mips64el-linux-gnuabi64  = mips64el-linux-gnuabi64;
-+  mipsel-linux-gnu         = mipsel-linux-gnu;
-   powerpc64 = ppc64;
-   powerpc64-musl = ppc64-musl;
-   powerpc64le = powernv;
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179629
+base-commit: 93950edf017d6a64479069fbf271aa92b7e44d7f
