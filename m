@@ -1,54 +1,29 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] surf: enable audio & video support
-Date: Wed, 29 Jun 2022 18:11:16 +0000
-Message-ID: <179600.patch.70daeea1c01e@nixpkgs.nixlore.dev>
-In-Reply-To: <179600@nixpkgs.nixlore.dev>
-References: <179600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: 12.2.1-41615 -> 17.1.4-51567
+Date: Wed, 29 Jun 2022 18:13:52 +0000
+Message-ID: <179582.rc910266377@nixpkgs.nixlore.dev>
+In-Reply-To: <179582.patch.f41fc22111e9@nixpkgs.nixlore.dev>
+References: <179582@nixpkgs.nixlore.dev> <179582.patch.f41fc22111e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179600/commits/70daeea1c01e1531135db8cab53dc2dbee376e8c
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179582#discussion_r910266377
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/surf/default.nix       | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/prl-tools/default.nix b/pkgs/os-specific/linux/prl-tools/default.nix
+> @@ -57,112 +63,64 @@ stdenv.mkDerivation rec {
+> [...]
+> -  dontStrip = true;
+> -  dontPatchELF = true;
+> -
+>    meta = with lib; {
+>      description = "Parallels Tools for Linux guests";
+>      homepage = "https://parallels.com";
+> -    platforms = [ "i686-linux" "x86_64-linux" ];
+> +    platforms = lib.platforms.linux;
 
-diff --git a/pkgs/applications/networking/browsers/surf/default.nix b/pkgs/applications/networking/browsers/surf/default.nix
-index c79aa1d6f1d6..6573821d0598 100644
---- a/pkgs/applications/networking/browsers/surf/default.nix
-+++ b/pkgs/applications/networking/browsers/surf/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchgit
- , pkg-config, wrapGAppsHook
- , glib, gcr, glib-networking, gsettings-desktop-schemas, gtk, libsoup, webkitgtk
--, xorg, dmenu, findutils, gnused, coreutils
-+, xorg, dmenu, findutils, gnused, coreutils, gst_all_1
- , patches ? null
- }:
- 
-@@ -17,7 +17,21 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook ];
--  buildInputs = [ glib gcr glib-networking gsettings-desktop-schemas gtk libsoup webkitgtk ];
-+  buildInputs = [
-+    glib
-+    gcr
-+    glib-networking
-+    gsettings-desktop-schemas
-+    gtk
-+    libsoup
-+    webkitgtk
-+  ] ++ (with gst_all_1; [
-+    # Audio & video support for webkitgtk WebView
-+    gstreamer
-+    gst-plugins-base
-+    gst-plugins-good
-+    gst-plugins-bad
-+  ]);
- 
-   inherit patches;
- 
+```suggestion
+    platforms = platforms.linux;
+```
