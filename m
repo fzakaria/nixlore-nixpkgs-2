@@ -1,31 +1,20 @@
-From: "Kier Davis" <me@kierdavis.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freesweep: enable parallel build
-Date: Wed, 29 Jun 2022 13:43:42 +0000
-Message-ID: <179571.patch.b1b7d683c602@nixpkgs.nixlore.dev>
-In-Reply-To: <179571@nixpkgs.nixlore.dev>
-References: <179571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] unrar: 6.1.6 -> 6.1.7
+Date: Wed, 29 Jun 2022 13:44:31 +0000
+Message-ID: <179572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179571/commits/b1b7d683c602af1cefa71c7fb60c05376c0539d9
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179572
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/freesweep/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-22.05`, triggered by a label in #179265.
 
-diff --git a/pkgs/games/freesweep/default.nix b/pkgs/games/freesweep/default.nix
-index b94b1fda062b..7fe48d1baf00 100644
---- a/pkgs/games/freesweep/default.nix
-+++ b/pkgs/games/freesweep/default.nix
-@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
-     configureFlags="$configureFlags --with-prefsdir=$out/share"
-   '';
- 
-+  enableParallelBuilding = true;
-+
-   installPhase = ''
-     runHook preInstall
-     install -D -m 0555 freesweep $out/bin/freesweep
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179572
+base-commit: be6da3774db3746e6ae94bf412dd3707e35b2800
