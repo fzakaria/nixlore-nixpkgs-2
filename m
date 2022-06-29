@@ -1,17 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: detects parallels virtualization
-Date: Wed, 29 Jun 2022 13:34:52 +0000
-Message-ID: <179487.c1169988791@nixpkgs.nixlore.dev>
-In-Reply-To: <179487@nixpkgs.nixlore.dev>
-References: <179487@nixpkgs.nixlore.dev>
+Subject: Re: `gitignoreSource` fails with `nix/master` with flakes due to "The path ~/.gitconfig can not be resolved in pure mode"
+Date: Wed, 29 Jun 2022 13:35:17 +0000
+Message-ID: <179172.c1169989269@nixpkgs.nixlore.dev>
+In-Reply-To: <179172@nixpkgs.nixlore.dev>
+References: <179172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179487#issuecomment-1169988791
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179172#issuecomment-1169989269
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@catap you might be able to set `systemd.package` with a custom override, and not rebuild the world, while nixpkgs waits for a new (point) release containing this.
+> Which would result in yet another error message, which might even harder to explain.
 
-Can you drop the systemd changes from this PR, and add a comment to the perl script, stating this detection is pending on systemd PR `<link>` ?
+I wouldn't expect so. I would assume that `gitignoreSource` does something like `if builtins.pathExists ~/.gitignore then builtins.readFile ~/.gitignore else ""` (to account for a missing `~/.gitignore`). And that would work just right in pure eval mode because the `pathExists` call would simply return `false`
