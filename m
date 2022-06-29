@@ -1,128 +1,171 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] moc: replace mkFlag with lib.withFeature
-Date: Wed, 29 Jun 2022 19:55:10 +0000
-Message-ID: <179611.patch.4646c62ecbb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] rsyslog: replace mkFlag with lib.enableFeature
+Date: Wed, 29 Jun 2022 19:55:11 +0000
+Message-ID: <179611.patch.daa8d8b42ca6@nixpkgs.nixlore.dev>
 In-Reply-To: <179611@nixpkgs.nixlore.dev>
 References: <179611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179611/commits/4646c62ecbb8ef81ba273fee48caef6b3e4e4ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179611/commits/daa8d8b42ca676df16783d263bac3e3045869975
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/moc/default.nix | 78 ++++++++++++-------------
- 1 file changed, 37 insertions(+), 41 deletions(-)
+ pkgs/tools/system/rsyslog/default.nix | 135 +++++++++++++-------------
+ 1 file changed, 66 insertions(+), 69 deletions(-)
 
-diff --git a/pkgs/applications/audio/moc/default.nix b/pkgs/applications/audio/moc/default.nix
-index 4abf799d0155..bd524b6d9317 100644
---- a/pkgs/applications/audio/moc/default.nix
-+++ b/pkgs/applications/audio/moc/default.nix
-@@ -24,11 +24,7 @@
- , withDebug ? false
+diff --git a/pkgs/tools/system/rsyslog/default.nix b/pkgs/tools/system/rsyslog/default.nix
+index c0894f31a012..6876d441c52e 100644
+--- a/pkgs/tools/system/rsyslog/default.nix
++++ b/pkgs/tools/system/rsyslog/default.nix
+@@ -9,9 +9,6 @@
  }:
  
+ with lib;
 -let
--  opt = lib.optional;
--  mkFlag = c: f: if c then "--with-${f}" else "--without-${f}";
--
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
+-  mkFlag = cond: name: if cond then "--enable-${name}" else "--disable-${name}";
+-in
+ stdenv.mkDerivation rec {
+   pname = "rsyslog";
+   version = "8.2204.1";
+@@ -36,72 +33,72 @@ stdenv.mkDerivation rec {
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+     "--with-systemdsystemunitdir=\${out}/etc/systemd/system"
+-    (mkFlag true                      "largefile")
+-    (mkFlag true                      "regexp")
+-    (mkFlag (libkrb5 != null)         "gssapi-krb5")
+-    (mkFlag true                      "klog")
+-    (mkFlag true                      "kmsg")
+-    (mkFlag (systemd != null)         "imjournal")
+-    (mkFlag true                      "inet")
+-    (mkFlag (jemalloc != null)        "jemalloc")
+-    (mkFlag true                      "unlimited-select")
+-    (mkFlag false                     "debug")
+-    (mkFlag false                     "debug-symbols")
+-    (mkFlag true                      "debugless")
+-    (mkFlag false                     "valgrind")
+-    (mkFlag false                     "diagtools")
+-    (mkFlag true                      "usertools")
+-    (mkFlag (libmysqlclient != null)  "mysql")
+-    (mkFlag (postgresql != null)      "pgsql")
+-    (mkFlag (libdbi != null)          "libdbi")
+-    (mkFlag (net-snmp != null)        "snmp")
+-    (mkFlag (libuuid != null)         "uuid")
+-    (mkFlag (curl != null)            "elasticsearch")
+-    (mkFlag (gnutls != null)          "gnutls")
+-    (mkFlag (libgcrypt != null)       "libgcrypt")
+-    (mkFlag true                      "rsyslogrt")
+-    (mkFlag true                      "rsyslogd")
+-    (mkFlag true                      "mail")
+-    (mkFlag (liblognorm != null)      "mmnormalize")
+-    (mkFlag (libmaxminddb != null)    "mmdblookup")
+-    (mkFlag true                      "mmjsonparse")
+-    (mkFlag true                      "mmaudit")
+-    (mkFlag true                      "mmanon")
+-    (mkFlag true                      "mmutf8fix")
+-    (mkFlag true                      "mmcount")
+-    (mkFlag true                      "mmsequence")
+-    (mkFlag true                      "mmfields")
+-    (mkFlag true                      "mmpstrucdata")
+-    (mkFlag (openssl != null)         "mmrfc5424addhmac")
+-    (mkFlag (librelp != null)         "relp")
+-    (mkFlag (libksi != null)          "ksi-ls12")
+-    (mkFlag (liblogging != null)      "liblogging-stdlog")
+-    (mkFlag (liblogging != null)      "rfc3195")
+-    (mkFlag true                      "imfile")
+-    (mkFlag false                     "imsolaris")
+-    (mkFlag true                      "imptcp")
+-    (mkFlag true                      "impstats")
+-    (mkFlag true                      "omprog")
+-    (mkFlag (libnet != null)          "omudpspoof")
+-    (mkFlag true                      "omstdout")
+-    (mkFlag (systemd != null)         "omjournal")
+-    (mkFlag true                      "pmlastmsg")
+-    (mkFlag true                      "pmcisconames")
+-    (mkFlag true                      "pmciscoios")
+-    (mkFlag true                      "pmaixforwardedfrom")
+-    (mkFlag true                      "pmsnare")
+-    (mkFlag true                      "omruleset")
+-    (mkFlag true                      "omuxsock")
+-    (mkFlag true                      "mmsnmptrapd")
+-    (mkFlag (hadoop != null)          "omhdfs")
+-    (mkFlag (rdkafka != null)         "omkafka")
+-    (mkFlag (libmongo-client != null) "ommongodb")
+-    (mkFlag (czmq != null)            "imczmq")
+-    (mkFlag (czmq != null)            "omczmq")
+-    (mkFlag (rabbitmq-c != null)      "omrabbitmq")
+-    (mkFlag (hiredis != null)         "omhiredis")
+-    (mkFlag (curl != null)            "omhttpfs")
+-    (mkFlag true                      "generate-man-pages")
++    (enableFeature true                      "largefile")
++    (enableFeature true                      "regexp")
++    (enableFeature (libkrb5 != null)         "gssapi-krb5")
++    (enableFeature true                      "klog")
++    (enableFeature true                      "kmsg")
++    (enableFeature (systemd != null)         "imjournal")
++    (enableFeature true                      "inet")
++    (enableFeature (jemalloc != null)        "jemalloc")
++    (enableFeature true                      "unlimited-select")
++    (enableFeature false                     "debug")
++    (enableFeature false                     "debug-symbols")
++    (enableFeature true                      "debugless")
++    (enableFeature false                     "valgrind")
++    (enableFeature false                     "diagtools")
++    (enableFeature true                      "usertools")
++    (enableFeature (libmysqlclient != null)  "mysql")
++    (enableFeature (postgresql != null)      "pgsql")
++    (enableFeature (libdbi != null)          "libdbi")
++    (enableFeature (net-snmp != null)        "snmp")
++    (enableFeature (libuuid != null)         "uuid")
++    (enableFeature (curl != null)            "elasticsearch")
++    (enableFeature (gnutls != null)          "gnutls")
++    (enableFeature (libgcrypt != null)       "libgcrypt")
++    (enableFeature true                      "rsyslogrt")
++    (enableFeature true                      "rsyslogd")
++    (enableFeature true                      "mail")
++    (enableFeature (liblognorm != null)      "mmnormalize")
++    (enableFeature (libmaxminddb != null)    "mmdblookup")
++    (enableFeature true                      "mmjsonparse")
++    (enableFeature true                      "mmaudit")
++    (enableFeature true                      "mmanon")
++    (enableFeature true                      "mmutf8fix")
++    (enableFeature true                      "mmcount")
++    (enableFeature true                      "mmsequence")
++    (enableFeature true                      "mmfields")
++    (enableFeature true                      "mmpstrucdata")
++    (enableFeature (openssl != null)         "mmrfc5424addhmac")
++    (enableFeature (librelp != null)         "relp")
++    (enableFeature (libksi != null)          "ksi-ls12")
++    (enableFeature (liblogging != null)      "liblogging-stdlog")
++    (enableFeature (liblogging != null)      "rfc3195")
++    (enableFeature true                      "imfile")
++    (enableFeature false                     "imsolaris")
++    (enableFeature true                      "imptcp")
++    (enableFeature true                      "impstats")
++    (enableFeature true                      "omprog")
++    (enableFeature (libnet != null)          "omudpspoof")
++    (enableFeature true                      "omstdout")
++    (enableFeature (systemd != null)         "omjournal")
++    (enableFeature true                      "pmlastmsg")
++    (enableFeature true                      "pmcisconames")
++    (enableFeature true                      "pmciscoios")
++    (enableFeature true                      "pmaixforwardedfrom")
++    (enableFeature true                      "pmsnare")
++    (enableFeature true                      "omruleset")
++    (enableFeature true                      "omuxsock")
++    (enableFeature true                      "mmsnmptrapd")
++    (enableFeature (hadoop != null)          "omhdfs")
++    (enableFeature (rdkafka != null)         "omkafka")
++    (enableFeature (libmongo-client != null) "ommongodb")
++    (enableFeature (czmq != null)            "imczmq")
++    (enableFeature (czmq != null)            "omczmq")
++    (enableFeature (rabbitmq-c != null)      "omrabbitmq")
++    (enableFeature (hiredis != null)         "omhiredis")
++    (enableFeature (curl != null)            "omhttpfs")
++    (enableFeature true                      "generate-man-pages")
+   ];
  
-   pname = "moc";
-   version = "2.5.2";
-@@ -39,56 +35,56 @@ in stdenv.mkDerivation rec {
-   };
- 
-   patches = []
--    ++ opt ffmpegSupport ./moc-ffmpeg4.patch
--    ++ opt pulseSupport ./pulseaudio.patch;
-+    ++ lib.optional ffmpegSupport ./moc-ffmpeg4.patch
-+    ++ lib.optional pulseSupport ./pulseaudio.patch;
- 
-   nativeBuildInputs = [ pkg-config ]
--    ++ opt pulseSupport autoreconfHook;
-+    ++ lib.optional pulseSupport autoreconfHook;
- 
-   buildInputs = [ ncurses db popt libtool ]
-     # Sound sub-systems
--    ++ opt alsaSupport alsa-lib
--    ++ opt pulseSupport libpulseaudio
--    ++ opt jackSupport libjack2
-+    ++ lib.optional alsaSupport alsa-lib
-+    ++ lib.optional pulseSupport libpulseaudio
-+    ++ lib.optional jackSupport libjack2
-     # Audio formats
--    ++ opt (aacSupport || mp3Support) libid3tag
--    ++ opt aacSupport faad2
--    ++ opt flacSupport flac
--    ++ opt midiSupport timidity
--    ++ opt modplugSupport libmodplug
--    ++ opt mp3Support libmad
-+    ++ lib.optional (aacSupport || mp3Support) libid3tag
-+    ++ lib.optional aacSupport faad2
-+    ++ lib.optional flacSupport flac
-+    ++ lib.optional midiSupport timidity
-+    ++ lib.optional modplugSupport libmodplug
-+    ++ lib.optional mp3Support libmad
-     ++ lib.optionals musepackSupport [ libmpc libmpcdec taglib ]
--    ++ opt vorbisSupport libvorbis
--    ++ opt speexSupport speex
--    ++ opt ffmpegSupport ffmpeg
--    ++ opt sndfileSupport libsndfile
--    ++ opt wavpackSupport wavpack
-+    ++ lib.optional vorbisSupport libvorbis
-+    ++ lib.optional speexSupport speex
-+    ++ lib.optional ffmpegSupport ffmpeg
-+    ++ lib.optional sndfileSupport libsndfile
-+    ++ lib.optional wavpackSupport wavpack
-     # Misc
--    ++ opt curlSupport curl
--    ++ opt samplerateSupport libsamplerate
-+    ++ lib.optional curlSupport curl
-+    ++ lib.optional samplerateSupport libsamplerate
-     ++ lib.optionals stdenv.isDarwin [ libiconv CoreServices ];
- 
-   configureFlags = [
-     # Sound sub-systems
--    (mkFlag alsaSupport "alsa")
--    (mkFlag pulseSupport "pulse")
--    (mkFlag jackSupport "jack")
--    (mkFlag ossSupport "oss")
-+    (lib.withFeature alsaSupport "alsa")
-+    (lib.withFeature pulseSupport "pulse")
-+    (lib.withFeature jackSupport "jack")
-+    (lib.withFeature ossSupport "oss")
-     # Audio formats
--    (mkFlag aacSupport "aac")
--    (mkFlag flacSupport "flac")
--    (mkFlag midiSupport "timidity")
--    (mkFlag modplugSupport "modplug")
--    (mkFlag mp3Support "mp3")
--    (mkFlag musepackSupport "musepack")
--    (mkFlag vorbisSupport "vorbis")
--    (mkFlag speexSupport "speex")
--    (mkFlag ffmpegSupport "ffmpeg")
--    (mkFlag sndfileSupport "sndfile")
--    (mkFlag wavpackSupport "wavpack")
-+    (lib.withFeature aacSupport "aac")
-+    (lib.withFeature flacSupport "flac")
-+    (lib.withFeature midiSupport "timidity")
-+    (lib.withFeature modplugSupport "modplug")
-+    (lib.withFeature mp3Support "mp3")
-+    (lib.withFeature musepackSupport "musepack")
-+    (lib.withFeature vorbisSupport "vorbis")
-+    (lib.withFeature speexSupport "speex")
-+    (lib.withFeature ffmpegSupport "ffmpeg")
-+    (lib.withFeature sndfileSupport "sndfile")
-+    (lib.withFeature wavpackSupport "wavpack")
-     # Misc
--    (mkFlag curlSupport "curl")
--    (mkFlag samplerateSupport "samplerate")
-+    (lib.withFeature curlSupport "curl")
-+    (lib.withFeature samplerateSupport "samplerate")
-     ("--enable-debug=" + (if withDebug then "yes" else "no"))
-     "--disable-cache"
-     "--without-rcc"
+   passthru.tests = {
