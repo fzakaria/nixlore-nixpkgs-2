@@ -1,77 +1,46 @@
 From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] openldap: test starting with empty DB
-Date: Wed, 29 Jun 2022 18:00:17 +0000
-Message-ID: <179597.patch.334d622ec72c@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] openldap: change runtime directory
+Date: Wed, 29 Jun 2022 18:00:18 +0000
+Message-ID: <179597.patch.60d1c1d9ad37@nixpkgs.nixlore.dev>
 In-Reply-To: <179597@nixpkgs.nixlore.dev>
 References: <179597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179597/commits/334d622ec72c79a23bc5102f424ca535685e3dfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179597/commits/60d1c1d9ad3717150fc38bd2b1b974b511cd17b4
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This addresses the original concern behind #92544
+Use `openldap` for consistency between `/var/lib` and `/run`.
 ---
- nixos/modules/services/databases/openldap.nix |  5 ++++-
- nixos/tests/openldap.nix                      | 18 ++++++++++++++----
- 2 files changed, 18 insertions(+), 5 deletions(-)
+ nixos/modules/services/databases/openldap.nix   | 2 +-
+ pkgs/development/libraries/openldap/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
-index 167eba16b99d..608e88938b43 100644
+index 608e88938b43..5006a3065e94 100644
 --- a/nixos/modules/services/databases/openldap.nix
 +++ b/nixos/modules/services/databases/openldap.nix
-@@ -236,7 +236,10 @@ in {
-     writeConfig = pkgs.writeShellScript "openldap-config" ''
-       set -euo pipefail
+@@ -319,7 +319,7 @@ in {
+         # outside the main process:
+         #   Got notification message from PID 6378, but reception only permitted for main PID 6377
+         NotifyAccess = "all";
+-        RuntimeDirectory = "slapd"; # TODO: openldap, for consistency
++        RuntimeDirectory = "openldap";
+         StateDirectory = ["openldap"]
+           ++ (map ({olcDbDirectory, ... }: removePrefix "/var/lib/" olcDbDirectory) (attrValues dbSettings));
+         StateDirectoryMode = "700";
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index 4198221e7983..80c226a1058f 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -93,7 +93,7 @@ stdenv.mkDerivation rec {
+     "ac_cv_func_memcmp_working=yes"
+   ] ++ lib.optional stdenv.isFreeBSD "--with-pic";
  
--      ${lib.optionalString (!cfg.mutableConfig) "rm -rf ${configDir}/*"}
-+      ${lib.optionalString (!cfg.mutableConfig) ''
-+        chmod -R u+w ${configDir}
-+        rm -rf ${configDir}/*
-+      ''}
-       if [ ! -e "${configDir}/cn=config.ldif" ]; then
-         ${openldap}/bin/slapadd -F ${configDir} -bcn=config -l ${settingsFile}
-       fi
-diff --git a/nixos/tests/openldap.nix b/nixos/tests/openldap.nix
-index b31df594a36d..04e2650e3808 100644
---- a/nixos/tests/openldap.nix
-+++ b/nixos/tests/openldap.nix
-@@ -81,12 +81,17 @@ in {
-           };
-         };
-       };
--      declarativeContents."dc=example" = dbContents;
-     };
+-  NIX_CFLAGS_COMPILE = [ "-DLDAPI_SOCK=\"/run/slapd/ldapi\"" ];
++  NIX_CFLAGS_COMPILE = [ "-DLDAPI_SOCK=\"/run/openldap/ldapi\"" ];
  
-     specialisation = {
-+      declarativeContents.configuration = { ... }: {
-+        services.openldap.declarativeContents."dc=example" = dbContents;
-+      };
-       mutableConfig.configuration = { ... }: {
--        services.openldap.mutableConfig = true;
-+        services.openldap = {
-+          declarativeContents."dc=example" = dbContents;
-+          mutableConfig = true;
-+        };
-       };
-       manualConfigDir = {
-         inheritParentConfig = false;
-@@ -108,9 +113,14 @@ in {
-       olcRootPW: foobar
-     '';
-   in ''
-+    # Test startup with empty DB
-     machine.wait_for_unit("openldap.service")
--    machine.succeed('ldapsearch -LLL -D "cn=root,dc=example" -w notapassword -b "dc=example"')
--    machine.fail('ldapmodify -D cn=root,cn=config -w configpassword -f ${pkgs.writeText "rootpw.ldif" changeRootPw}')
-+
-+    with subtest("declarative contents"):
-+      machine.succeed('${specializations}/declarativeContents/bin/switch-to-configuration test')
-+      machine.wait_for_unit("openldap.service")
-+      machine.succeed('ldapsearch -LLL -D "cn=root,dc=example" -w notapassword -b "dc=example"')
-+      machine.fail('ldapmodify -D cn=root,cn=config -w configpassword -f ${pkgs.writeText "rootpw.ldif" changeRootPw}')
- 
-     with subtest("mutable config"):
-       machine.succeed('${specializations}/mutableConfig/bin/switch-to-configuration test')
+   makeFlags= [
+     "CC=${stdenv.cc.targetPrefix}cc"
