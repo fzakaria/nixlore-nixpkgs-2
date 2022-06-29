@@ -1,13 +1,13 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fastly: init at 3.1.0
-Date: Wed, 29 Jun 2022 11:41:55 +0000
-Message-ID: <179467.rc909526081@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jun 2022 11:43:16 +0000
+Message-ID: <179467.rc909527177@nixpkgs.nixlore.dev>
 In-Reply-To: <179467.rc909416315@nixpkgs.nixlore.dev>
 References: <179467@nixpkgs.nixlore.dev> <179467.rc909416315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179467#discussion_r909526081
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179467#discussion_r909527177
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      GitCommit = builtins.substring 0 7 src.rev;
 > +      GoVersion = lib.getVersion go;
 
-I think it would be desirable that the derivation is able to refer to the "go used to build it". If that changes on the caller (something like what you posted in all-packages), it's transparent to the fastly derivation.
-
-I see that zabbbix agent2 has something similar, but is only able to access `GOOS` and `GOARCH`.
+trickster (upstream - added an issue https://github.com/trickstercache/trickster/issues/606) should just be grabbing `GOARCH` from the `runtime` package since it looks like the target's arch rather than the builder's arch
