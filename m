@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "0xd61" <0xd61@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird*: 91.11.0 -> 102.0
-Date: Wed, 29 Jun 2022 12:23:40 +0000
-Message-ID: <179510.c1169915316@nixpkgs.nixlore.dev>
-In-Reply-To: <179510@nixpkgs.nixlore.dev>
-References: <179510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gf: init at unstable-2022-06-22
+Date: Wed, 29 Jun 2022 12:24:38 +0000
+Message-ID: <179500.rc909564934@nixpkgs.nixlore.dev>
+In-Reply-To: <179500.rc909133687@nixpkgs.nixlore.dev>
+References: <179500@nixpkgs.nixlore.dev> <179500.rc909133687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179510#issuecomment-1169915316
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179500#discussion_r909564934
+X-GitHub-Login: 0xd61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we should temporarily have both versions in nixpkgs, similarly to firefox ESR.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -85,6 +85,12 @@
+>      githubId = 56617252;
+>      matrix = "@oxc45:matrix.org";
+>    };
+> +  _0xd61 = {
+
+done
