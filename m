@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "snapdgn" <snapdgn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncpamixer: 1.3.3.1 -> unstable-2021-10-17
-Date: Wed, 29 Jun 2022 11:33:02 +0000
-Message-ID: <179478.merged.1656502382@nixpkgs.nixlore.dev>
-In-Reply-To: <179478@nixpkgs.nixlore.dev>
-References: <179478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] binserve: init at 0.2.0
+Date: Wed, 29 Jun 2022 11:34:42 +0000
+Message-ID: <179364.rc909520264@nixpkgs.nixlore.dev>
+In-Reply-To: <179364.rc909370810@nixpkgs.nixlore.dev>
+References: <179364@nixpkgs.nixlore.dev> <179364.rc909370810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179478
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179364#discussion_r909520264
+X-GitHub-Login: snapdgn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 254440d811ff65a56d67ad2d27e115bdbf30c998.
+> diff --git a/pkgs/servers/binserve/default.nix b/pkgs/servers/binserve/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  buildInputs = lib.optionals stdenv.isDarwin [
+> +    CoreServices
+> +  ];
+> +
+> +  cargoLock.lockFile = ./Cargo.lock;
+> +  postPatch = ''
+> +    cp ${./Cargo.lock} Cargo.lock
+
+The package is not present on crates.io, so i guess we can't go along with that.
