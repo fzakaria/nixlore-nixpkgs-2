@@ -1,40 +1,99 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "Thibault Gagnaux" <tgagnaux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
-Date: Wed, 29 Jun 2022 06:23:04 +0000
-Message-ID: <179522@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] colima: use updated Makefile in build and install phases
+Date: Wed, 29 Jun 2022 06:23:05 +0000
+Message-ID: <179522.patch.491d84f08d5b@nixpkgs.nixlore.dev>
+In-Reply-To: <179522@nixpkgs.nixlore.dev>
+References: <179522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522/commits/491d84f08d5b20c764c15c925716e954e1d095ab
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Edit: ~~The colima derivation needs direct access to the lima binary When the pr https://github.com/NixOS/nixpkgs/pull/179521 is merged,~~ then this pr fixes the no internet in vm issue from here: https://github.com/abiosoft/colima/issues/344.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179522
-base-commit: e5290b41378a68caf734ff3c0fd9586493e5ab58
+ .../virtualization/colima/default.nix         | 45 ++++++++++++-------
+ 1 file changed, 29 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
+index 4b756bb720a0..26df87bd5f11 100644
+--- a/pkgs/applications/virtualization/colima/default.nix
++++ b/pkgs/applications/virtualization/colima/default.nix
+@@ -4,6 +4,11 @@
+ , installShellFiles
+ , lima
+ , makeWrapper
++, git
++, perl
++, qemu
++, gvproxy
++, openssl
+ }:
+ 
+ buildGo118Module rec {
+@@ -11,33 +16,41 @@ buildGo118Module rec {
+   version = "0.4.2";
+ 
+   src = fetchFromGitHub {
+-    owner = "abiosoft";
++    owner = "tricktron";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-66nKH5jxTzLB9bg2lH1E8Cc0GZ6C/N/+yPYhCVEKOBY=";
+-
++    rev = "28099f15bb701ada2a0eecfc195b5b1638a50491";
++    sha256 = "BOb0aqSdW7LWCaJA/PVAjNtvqCRbLwdOgWOM1G5jX6k=";
+     # We need the git revision
+     leaveDotGit = true;
+-    postFetch = ''
+-      git -C $out rev-parse HEAD > $out/.git-revision
+-      rm -rf $out/.git
+-    '';
+   };
+ 
+-  nativeBuildInputs = [ installShellFiles makeWrapper ];
++  nativeBuildInputs = [ installShellFiles makeWrapper git openssl ];
++
++  vendorSha256 = "jDzDwK7qA9lKP8CfkKzfooPDrHuHI4OpiLXmX9vOpOg=";
+ 
+-  vendorSha256 = "sha256-91Ex3RPWxOHyZcR3Bo+bRdDAFw2mEGiC/uNKjdX2kuw=";
++  CGO_ENABLED = 0;
+ 
+-  doCheck = false;
++  buildPhase = ''
++    runHook preBuild
++    make build VERSION=0.4.2 REVISION=$(git rev-parse --short HEAD)
++    runHook postBuild
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++    make test
++    runHook postCheck
++  '';
+ 
+-  preConfigure = ''
+-    ldflags="-X github.com/abiosoft/colima/config.appVersion=${version}
+-              -X github.com/abiosoft/colima/config.revision=$(cat .git-revision)"
++  installPhase = ''
++    runHook preInstall
++    make install INSTALL_DIR=$out/bin
++    runHook postInstall
+   '';
+ 
+   postInstall = ''
+     wrapProgram $out/bin/colima \
+-      --prefix PATH : ${lib.makeBinPath [ lima ]}
++      --prefix PATH : ${lib.makeBinPath [ lima qemu gvproxy ]}
+ 
+     installShellCompletion --cmd colima \
+       --bash <($out/bin/colima completion bash) \
+@@ -49,6 +62,6 @@ buildGo118Module rec {
+     description = "Container runtimes on MacOS with minimal setup";
+     homepage = "https://github.com/abiosoft/colima";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ aaschmid ];
++    maintainers = with maintainers; [ aaschmid tricktron ];
+   };
+ }
