@@ -1,27 +1,17 @@
-From: "0xd61" <0xd61@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gf: init at unstable-2022-06-22
-Date: Wed, 29 Jun 2022 12:24:58 +0000
-Message-ID: <179500.rc909565292@nixpkgs.nixlore.dev>
-In-Reply-To: <179500.rc909134530@nixpkgs.nixlore.dev>
-References: <179500@nixpkgs.nixlore.dev> <179500.rc909134530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: detects parallels virtualization
+Date: Wed, 29 Jun 2022 12:25:00 +0000
+Message-ID: <179487.c1169916593@nixpkgs.nixlore.dev>
+In-Reply-To: <179487@nixpkgs.nixlore.dev>
+References: <179487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179500#discussion_r909565292
-X-GitHub-Login: 0xd61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179487#issuecomment-1169916593
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/gf/default.nix b/pkgs/development/tools/misc/gf/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "gf";
-> +  version = "2+${builtins.substring 0 7 revision}";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/nakst/gf.git";
-> +    rev = "${revision}";
+@catap systemd rebuilds are a pretty hefty mass-rebuild on our side, so would need to go through the nixpkgs staging cycle.
 
-done
+Please poke upstream to cherry-pick this into a point release. They did this before. We only apply nixos-specific patches.
