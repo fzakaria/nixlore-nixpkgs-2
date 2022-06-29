@@ -1,27 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: init at 3.1.0
-Date: Wed, 29 Jun 2022 08:04:16 +0000
-Message-ID: <179467.rc909323752@nixpkgs.nixlore.dev>
-In-Reply-To: <179467.rc909308642@nixpkgs.nixlore.dev>
-References: <179467@nixpkgs.nixlore.dev> <179467.rc909308642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.weconnect: 0.41.0 -> 0.44.1
+Date: Wed, 29 Jun 2022 08:04:45 +0000
+Message-ID: <179466.c1169663131@nixpkgs.nixlore.dev>
+In-Reply-To: <179466@nixpkgs.nixlore.dev>
+References: <179466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179467#discussion_r909323752
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179466#issuecomment-1169663131
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-ZztaJM87O7T8dl4NMQqVHBqJPdSf18hrh4tYJissVkM=";
-> +  };
-> +
-> +  subPackages = [ "cmd/fastly" ];
-> +
-> +  vendorSha256 = "sha256-5MvJS10f7YLvO+wCmUJleU27hCJbsNrOIfUZnniGw+E=";
-> +  doCheck = true;
-
-I'm updating the ldflags, thanks for that. What do you mean that the check phase is disabled?
+Superseded by #179533
