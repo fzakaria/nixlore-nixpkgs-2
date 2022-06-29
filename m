@@ -1,16 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird*: 91.11.0 -> 102.0
-Date: Wed, 29 Jun 2022 12:09:22 +0000
-Message-ID: <179510.c1169902439@nixpkgs.nixlore.dev>
-In-Reply-To: <179510@nixpkgs.nixlore.dev>
-References: <179510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update kinfocenter.nix
+Date: Wed, 29 Jun 2022 12:10:47 +0000
+Message-ID: <179543.c1169903680@nixpkgs.nixlore.dev>
+In-Reply-To: <179543@nixpkgs.nixlore.dev>
+References: <179543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179510#issuecomment-1169902439
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179543#issuecomment-1169903680
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thoughts after using it for half a day:
-I love the new icon design, but otherwise not that much exciting.
+`kinfocenter` is a symlink that was pointing to `systemsettings5` in a path that doesn't exist (and overwritten to a path that exists), then `systemsettings5` checks that argv0 ends with `kinfocenter` (more info on #178883). It's not a binary.
+I tested your changes, and it still doesn't work (it still opens the system settings).
