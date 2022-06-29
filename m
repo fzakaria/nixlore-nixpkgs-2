@@ -1,38 +1,20 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] linux: 4.9.319 -> 4.9.320
+Subject: [PATCH 00/13] [Backport release-22.05] Linux kernel updates 2022-06-28
 Date: Wed, 29 Jun 2022 08:51:42 +0000
-Message-ID: <179546.patch.2068a7086ed7@nixpkgs.nixlore.dev>
-In-Reply-To: <179546@nixpkgs.nixlore.dev>
-References: <179546@nixpkgs.nixlore.dev>
+Message-ID: <179547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179546/commits/2068a7086ed75cb5e806e0914af5b002d649d67e
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179547
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 21c39a09698ce94f0be180027520c3b5169fb68d)
----
- pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #179477.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index 3c6aed36f398..d13b1a81e45d 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-@@ -1,12 +1,12 @@
- { buildPackages, fetchurl, perl, buildLinux, nixosTests, stdenv, ... } @ args:
- 
- buildLinux (args // rec {
--  version = "4.9.319";
-+  version = "4.9.320";
-   extraMeta.branch = "4.9";
-   extraMeta.broken = stdenv.isAarch64;
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "11242bn95k51knm9da7xk7r10vk7iji06wix1cq4g5nzldrfp9sp";
-+    sha256 = "16wq86i8ch488372v94r88xr9anda477d46xq43wkpmbj912gn9h";
-   };
- } // (args.argsOverride or {}))
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179547
+base-commit: 5e2ca9f15b5959bbd91da744abdfba30b1126d11
