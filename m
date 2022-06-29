@@ -1,43 +1,59 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "Kier Davis" <me@kierdavis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] freesweep: 1.0.1 -> 1.0.2
-Date: Wed, 29 Jun 2022 13:43:40 +0000
-Message-ID: <179571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] freesweep: 1.0.1 -> 1.0.2
+Date: Wed, 29 Jun 2022 13:43:41 +0000
+Message-ID: <179571.patch.cddb7a9d3b7b@nixpkgs.nixlore.dev>
+In-Reply-To: <179571@nixpkgs.nixlore.dev>
+References: <179571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179571/commits/cddb7a9d3b7b5de1f101ab859ed86a06c8ffc5c4
 X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelog: https://github.com/rwestlund/freesweep/compare/v1.0.1...v1.0.2
-
-The only changes are landing the two outstanding patches for fixing the build.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179571
-base-commit: 1db6fe6ad61cb37a5a34db3bfd69828187329a31
+ pkgs/games/freesweep/default.nix | 23 ++---------------------
+ 1 file changed, 2 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/games/freesweep/default.nix b/pkgs/games/freesweep/default.nix
+index b0d556914fa7..b94b1fda062b 100644
+--- a/pkgs/games/freesweep/default.nix
++++ b/pkgs/games/freesweep/default.nix
+@@ -3,34 +3,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "freesweep";
+-  version = "1.0.1";
++  version = "1.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "rwestlund";
+     repo = "freesweep";
+     rev = "v${version}";
+-    sha256 = "0grkwmz9whg1vlnk6gbr0vv9i2zgbd036182pk0xj4cavaj9rpjb";
++    hash = "sha256-iuu81yHbNrjdPsimBrPK58PJ0d8i3ySM7rFUG/d8NJM";
+   };
+ 
+-  patches = [
+-    # Pull fix pending upstream inclusion for -fno-common toolchains
+-    # like upstream gcc-10+ or clang-13:
+-    #  https://github.com/rwestlund/freesweep/pull/8
+-    (fetchpatch {
+-      name = "fno-common.patch";
+-      url = "https://github.com/rwestlund/freesweep/commit/a86245df4f3ff276a393f799d737d28a5cb0a5a8.patch";
+-      sha256 = "13gs3bjb68ixyn9micza7gjd489rd2f5pdrv6sip9fsa6ya29xky";
+-    })
+-
+-    # Pull fix pending upstream inclusion for ncurses-6.3:
+-    #  https://github.com/rwestlund/freesweep/pull/10
+-    (fetchpatch {
+-      name = "ncurses-6.3.patch";
+-      url = "https://github.com/rwestlund/freesweep/commit/b0aef2bd0b2409d1e859af7d29bf2d86fc7bcea7.patch";
+-      sha256 = "1nzvmvxhjxgm8228h1zz16w62iy6lak5sibif1s1f6p1ssn659jp";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
+   buildInputs = [ ncurses ];
+ 
