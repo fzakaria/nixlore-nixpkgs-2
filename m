@@ -1,42 +1,85 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.safety: 1.10.3 -> 2.0.0
-Date: Wed, 29 Jun 2022 01:47:12 +0000
-Message-ID: <179509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.safety: 1.10.3 -> 2.0.0
+Date: Wed, 29 Jun 2022 01:47:13 +0000
+Message-ID: <179509.patch.92bde872f7ce@nixpkgs.nixlore.dev>
+In-Reply-To: <179509@nixpkgs.nixlore.dev>
+References: <179509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179509/commits/92bde872f7ceb1e85139b18eccb8ff0766fc2b72
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is disabling telemetry by default something we want to do?
-
-###### Description of changes
 https://github.com/pyupio/safety/blob/2.0.0/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179509
-base-commit: cf3ab54b4afe2b7477faa1dd0b65bf74c055d70c
+ .../python-modules/safety/default.nix         | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/safety/default.nix b/pkgs/development/python-modules/safety/default.nix
+index 60c23e3c6a2b..b897d6ced4a3 100644
+--- a/pkgs/development/python-modules/safety/default.nix
++++ b/pkgs/development/python-modules/safety/default.nix
+@@ -7,28 +7,41 @@
+ , requests
+ , packaging
+ , dparse
++, ruamel-yaml
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "safety";
+-  version = "1.10.3";
++  version = "2.0.0";
+ 
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.6";
+ 
+-  format = "setuptools";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-MOOU0CogrEm39lKS0Z04+pJ6j5WCzf060a27xmxkGtU=";
++    sha256 = "d739d00a9e4203cfaba34540c822a73ca1d327159ed7776b3dce09391f81c35d";
+   };
+ 
++  postPatch = ''
++    substituteInPlace safety/safety.py \
++      --replace "telemetry=True" "telemetry=False"
++    substituteInPlace safety/cli.py \
++      --replace "telemetry', default=True" "telemetry', default=False"
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     setuptools
+     click
+     requests
+     packaging
+     dparse
++    ruamel-yaml
+   ];
+ 
+   checkInputs = [
+@@ -37,6 +50,7 @@ buildPythonPackage rec {
+ 
+   # Disable tests depending on online services
+   disabledTests = [
++    "test_announcements_if_is_not_tty"
+     "test_check_live"
+     "test_check_live_cached"
+   ];
+@@ -48,6 +62,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Checks installed dependencies for known vulnerabilities";
+     homepage = "https://github.com/pyupio/safety";
++    changelog = "https://github.com/pyupio/safety/blob/${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ thomasdesr dotlambda ];
+   };
