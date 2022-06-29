@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Linux kernel updates 2022-06-28
-Date: Wed, 29 Jun 2022 08:51:57 +0000
-Message-ID: <179477.c1169709068@nixpkgs.nixlore.dev>
-In-Reply-To: <179477@nixpkgs.nixlore.dev>
-References: <179477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lima: add wrapper and lima-unwrapped
+Date: Wed, 29 Jun 2022 08:53:02 +0000
+Message-ID: <179521.c1169710110@nixpkgs.nixlore.dev>
+In-Reply-To: <179521@nixpkgs.nixlore.dev>
+References: <179521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179477#issuecomment-1169709068
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179521#issuecomment-1169710110
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-21.11 Backport is in #179546.
+@ofborg build lima
