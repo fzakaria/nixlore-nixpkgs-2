@@ -1,31 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustc: mark broken for dynamic Musl target
-Date: Wed, 29 Jun 2022 10:24:14 +0000
-Message-ID: <179554.patch.9e103d03dcd3@nixpkgs.nixlore.dev>
-In-Reply-To: <179554@nixpkgs.nixlore.dev>
-References: <179554@nixpkgs.nixlore.dev>
+Subject: Re: Rustc broken on musl
+Date: Wed, 29 Jun 2022 10:24:30 +0000
+Message-ID: <179242.c1169808391@nixpkgs.nixlore.dev>
+In-Reply-To: <179242@nixpkgs.nixlore.dev>
+References: <179242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179554/commits/9e103d03dcd3db6b26ea67da04a9fc1c62aa0787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179242#issuecomment-1169808391
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/rust/rustc.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index d167cf91c361..a996f987bed6 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -188,5 +188,8 @@ in stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ madjar cstrahan globin havvy ];
-     license = [ licenses.mit licenses.asl20 ];
-     platforms = platforms.linux ++ platforms.darwin;
-+    # rustc can't generate binaries for dynamically linked Musl.
-+    # https://github.com/NixOS/nixpkgs/issues/179242
-+    broken = stdenv.targetPlatform.isMusl && !stdenv.targetPlatform.isStatic;
-   };
- }
+I've opened #179554 to mark rustc broken in this case, until we can get a fix.
