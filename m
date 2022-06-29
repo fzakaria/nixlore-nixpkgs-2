@@ -1,54 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencpn: unalias epoxy
-Date: Wed, 29 Jun 2022 20:02:45 +0000
-Message-ID: <179612.patch.1419d299069d@nixpkgs.nixlore.dev>
-In-Reply-To: <179612@nixpkgs.nixlore.dev>
-References: <179612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wipefreespace: new package
+Date: Wed, 29 Jun 2022 20:04:17 +0000
+Message-ID: <179598.rc910367770@nixpkgs.nixlore.dev>
+In-Reply-To: <179598.patch.cfd068cb76bc@nixpkgs.nixlore.dev>
+References: <179598@nixpkgs.nixlore.dev> <179598.patch.cfd068cb76bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179612/commits/1419d299069dfcdc1c34871128456b774b5db5b8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179598#discussion_r910367770
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/opencpn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/filesystems/wipefreespace/default.nix b/pkgs/tools/filesystems/wipefreespace/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    e2fsprogs
+> +    ntfs3g
+> +    xfsprogs
+> +    reiserfsprogs
+> +    reiser4progs
+> +    ntfs3g
+> +    xfsprogs
+> +    reiserfsprogs
 
-diff --git a/pkgs/applications/misc/opencpn/default.nix b/pkgs/applications/misc/opencpn/default.nix
-index 1e726f81bfb1..17553c6121ea 100644
---- a/pkgs/applications/misc/opencpn/default.nix
-+++ b/pkgs/applications/misc/opencpn/default.nix
-@@ -4,7 +4,6 @@
- , cmake
- , curl
- , dbus
--, epoxy
- , fetchFromGitHub
- , flac
- , gtk3
-@@ -13,6 +12,7 @@
- , libarchive
- , libdatrie
- , libelf
-+, libepoxy
- , libexif
- , libogg
- , libopus
-@@ -54,7 +54,6 @@ stdenv.mkDerivation rec {
-     at-spi2-core
-     curl
-     dbus
--    epoxy
-     flac
-     gtk3
-     jasper
-@@ -62,6 +61,7 @@ stdenv.mkDerivation rec {
-     libarchive
-     libdatrie
-     libelf
-+    libepoxy
-     libexif
-     libogg
-     libopus
+```suggestion
+```
+duplicates
