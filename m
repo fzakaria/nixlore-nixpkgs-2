@@ -1,106 +1,41 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/85] curl: 7.83.1 -> 7.84.0
-Date: Wed, 29 Jun 2022 07:49:42 +0000
-Message-ID: <179530.patch.eb9d6edb5abf@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/85] git: 2.36.1 -> 2.37.0
+Date: Wed, 29 Jun 2022 07:49:43 +0000
+Message-ID: <179530.patch.e7cd9046cac6@nixpkgs.nixlore.dev>
 In-Reply-To: <179530@nixpkgs.nixlore.dev>
 References: <179530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/eb9d6edb5abf509813eeabf1d3d8ab3c08287e30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/e7cd9046cac64ab6ff84d1fae8d5355af74c3e1b
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://curl.se/changes.html#7_84_0
+https://lore.kernel.org/git/xmqqy1xinf00.fsf@gitster.g/T/#u
 ---
- .../7.83.1-quiche-support-ca-fallback.patch   | 51 -------------------
- pkgs/tools/networking/curl/default.nix        |  7 +--
- 2 files changed, 2 insertions(+), 56 deletions(-)
- delete mode 100644 pkgs/tools/networking/curl/7.83.1-quiche-support-ca-fallback.patch
+ .../version-management/git-and-tools/git/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/curl/7.83.1-quiche-support-ca-fallback.patch b/pkgs/tools/networking/curl/7.83.1-quiche-support-ca-fallback.patch
-deleted file mode 100644
-index c68f9f1d84df..000000000000
---- a/pkgs/tools/networking/curl/7.83.1-quiche-support-ca-fallback.patch
-+++ /dev/null
-@@ -1,51 +0,0 @@
--diff --git a/lib/vquic/quiche.c b/lib/vquic/quiche.c
--index bfdc966a85ea..e4bea4d677be 100644
----- a/lib/vquic/quiche.c
--+++ b/lib/vquic/quiche.c
--@@ -201,23 +201,31 @@ static SSL_CTX *quic_ssl_ctx(struct Curl_easy *data)
-- 
--   {
--     struct connectdata *conn = data->conn;
---    const char * const ssl_cafile = conn->ssl_config.CAfile;
---    const char * const ssl_capath = conn->ssl_config.CApath;
---
--     if(conn->ssl_config.verifypeer) {
---      SSL_CTX_set_verify(ssl_ctx, SSL_VERIFY_PEER, NULL);
---      /* tell OpenSSL where to find CA certificates that are used to verify
---         the server's certificate. */
---      if(!SSL_CTX_load_verify_locations(ssl_ctx, ssl_cafile, ssl_capath)) {
---        /* Fail if we insist on successfully verifying the server. */
---        failf(data, "error setting certificate verify locations:"
---              "  CAfile: %s CApath: %s",
---              ssl_cafile ? ssl_cafile : "none",
---              ssl_capath ? ssl_capath : "none");
---        return NULL;
--+      const char * const ssl_cafile = conn->ssl_config.CAfile;
--+      const char * const ssl_capath = conn->ssl_config.CApath;
--+      if(ssl_cafile || ssl_capath) {
--+        SSL_CTX_set_verify(ssl_ctx, SSL_VERIFY_PEER, NULL);
--+        /* tell OpenSSL where to find CA certificates that are used to verify
--+           the server's certificate. */
--+        if(!SSL_CTX_load_verify_locations(ssl_ctx, ssl_cafile, ssl_capath)) {
--+          /* Fail if we insist on successfully verifying the server. */
--+          failf(data, "error setting certificate verify locations:"
--+                "  CAfile: %s CApath: %s",
--+                ssl_cafile ? ssl_cafile : "none",
--+                ssl_capath ? ssl_capath : "none");
--+          return NULL;
--+        }
--+        infof(data, " CAfile: %s", ssl_cafile ? ssl_cafile : "none");
--+        infof(data, " CApath: %s", ssl_capath ? ssl_capath : "none");
--       }
---      infof(data, " CAfile: %s", ssl_cafile ? ssl_cafile : "none");
---      infof(data, " CApath: %s", ssl_capath ? ssl_capath : "none");
--+#ifdef CURL_CA_FALLBACK
--+      else {
--+        /* verifying the peer without any CA certificates won't work so
--+           use openssl's built-in default as fallback */
--+        SSL_CTX_set_default_verify_paths(ssl_ctx);
--+      }
--+#endif
--     }
--   }
--   return ssl_ctx;
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index d0e3e7a61a64..05e59029f133 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -63,21 +63,18 @@ assert zstdSupport -> zstd != null;
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 6e33c013dc92..afd960f0364f 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -26,7 +26,7 @@ assert sendEmailSupport -> perlSupport;
+ assert svnSupport -> perlSupport;
  
- stdenv.mkDerivation rec {
-   pname = "curl";
--  version = "7.83.1";
-+  version = "7.84.0";
+ let
+-  version = "2.36.1";
++  version = "2.37.0";
+   svn = subversionClient.override { perlBindings = perlSupport; };
+   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
+ in
+@@ -39,7 +39,7 @@ stdenv.mkDerivation {
  
    src = fetchurl {
-     urls = [
-       "https://curl.haxx.se/download/${pname}-${version}.tar.bz2"
-       "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] pname}-${version}/${pname}-${version}.tar.bz2"
-     ];
--    sha256 = "sha256-9Tmjb7RKgmDsXZd+Tg290u7intkPztqpvDyfeKETv/A=";
-+    sha256 = "sha256-cC+ybnMZCjvXcHGqFG9Qe5gXzE384hjSq4fwDNO8BZ0=";
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "0w43a35mhc2qf2gjkxjlnkf2lq8g0snf34iy5gqx2678yq7llpa0";
++    sha256 = "sha256-n3+hcRvQDE7D3eL+REB9wT8S5HcrXjxypY20wHSVQR8=";
    };
  
-   patches = [
-     ./7.79.1-darwin-no-systemconfiguration.patch
--    # quiche: support ca-fallback
--    # https://github.com/curl/curl/commit/fdb5e21b4dd171a96cf7c002ee77bb08f8e58021
--    ./7.83.1-quiche-support-ca-fallback.patch
-   ] ++ lib.optional patchNetrcRegression ./netrc-regression.patch;
- 
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+   outputs = [ "out" ] ++ lib.optional withManual "doc";
