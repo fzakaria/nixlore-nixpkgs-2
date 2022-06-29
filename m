@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfstudio / pdfstudioviewer: 2021.1.3 -> 2021.2.0
-Date: Wed, 29 Jun 2022 21:43:41 +0000
-Message-ID: <179495.merged.1656539021@nixpkgs.nixlore.dev>
-In-Reply-To: <179495@nixpkgs.nixlore.dev>
-References: <179495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu-utils: remove qemu dependency
+Date: Wed, 29 Jun 2022 21:44:48 +0000
+Message-ID: <179138.rc910437975@nixpkgs.nixlore.dev>
+In-Reply-To: <179138.rc909236395@nixpkgs.nixlore.dev>
+References: <179138@nixpkgs.nixlore.dev> <179138.rc909236395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179495
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179138#discussion_r910437975
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d0e4267717c0259d96bb1adc3ae8c1de195b3fb.
+> diff --git a/pkgs/applications/virtualization/qemu/utils.nix b/pkgs/applications/virtualization/qemu/utils.nix
+> @@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
+>      cp "${qemu}/bin/qemu-img" "$out/bin/qemu-img"
+
+Interesting. Then I think this is ok, hoping that someone will weigh in, will merge when you ping in a few days otherwise 🙂
