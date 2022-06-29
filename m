@@ -1,43 +1,100 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "Thibault Gagnaux" <tgagnaux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lima: add wrapper and lima-unwrapped
-Date: Wed, 29 Jun 2022 06:15:26 +0000
-Message-ID: <179521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lima: add wrapper and lima-unwrapped
+Date: Wed, 29 Jun 2022 06:15:27 +0000
+Message-ID: <179521.patch.ccf63507158e@nixpkgs.nixlore.dev>
+In-Reply-To: <179521@nixpkgs.nixlore.dev>
+References: <179521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179521/commits/ccf63507158ea75a46b44adbfffed2835d9224a8
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-colima `0.4.1` on master is currently broken because the vm has no internet access: https://github.com/abiosoft/colima/issues/344
-
-colima needs direct access to the unwrapped lima binary to fix it. This pr adds the lima-unwrapped derivation for it.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179521
-base-commit: e15f328d2f83c0e5ca8f3b6227604897522e4cd8
+ .../virtualization/lima/default.nix           |  3 --
+ .../virtualization/lima/wrapper.nix           | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 3 files changed, 40 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/applications/virtualization/lima/wrapper.nix
+
+diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
+index c6b9b4149fea..3640ea195a11 100644
+--- a/pkgs/applications/virtualization/lima/default.nix
++++ b/pkgs/applications/virtualization/lima/default.nix
+@@ -2,7 +2,6 @@
+ , buildGoModule
+ , fetchFromGitHub
+ , installShellFiles
+-, qemu
+ , makeWrapper
+ }:
+ 
+@@ -36,8 +35,6 @@ buildGoModule rec {
+     runHook preInstall
+     mkdir -p $out
+     cp -r _output/* $out
+-    wrapProgram $out/bin/limactl \
+-      --prefix PATH : ${lib.makeBinPath [ qemu ]}
+     installShellCompletion --cmd limactl \
+       --bash <($out/bin/limactl completion bash) \
+       --fish <($out/bin/limactl completion fish) \
+diff --git a/pkgs/applications/virtualization/lima/wrapper.nix b/pkgs/applications/virtualization/lima/wrapper.nix
+new file mode 100644
+index 000000000000..16608157fa1e
+--- /dev/null
++++ b/pkgs/applications/virtualization/lima/wrapper.nix
+@@ -0,0 +1,37 @@
++{ lib
++, runCommand
++, makeWrapper
++, lima-unwrapped
++, qemu
++, extraPackages ? [ ]
++}:
++
++let
++  lima = lima-unwrapped;
++
++  binPath = lib.makeBinPath (
++    [
++      qemu
++    ]
++    ++ extraPackages
++  );
++
++in
++runCommand lima.name
++{
++  name = "${lima.pname}-wrapper-${lima.version}";
++
++  inherit (lima) pname version passthru;
++
++  preferLocalBuild = true;
++
++  meta = builtins.removeAttrs lima.meta [ "outputsToInstall" ];
++
++  nativeBuildInputs = [ makeWrapper ];
++}
++  ''
++    mkdir -p $out/bin
++    ln -s ${lima-unwrapped}/share $out/share
++    makeWrapper ${lima-unwrapped}/bin/limactl $out/bin/limactl \
++      --prefix PATH : ${binPath}
++  ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 59fa09232af8..1e85fea156aa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34441,7 +34441,9 @@ with pkgs;
+ 
+   colima = callPackage ../applications/virtualization/colima { };
+ 
+-  lima = callPackage ../applications/virtualization/lima { };
++  lima = callPackage ../applications/virtualization/lima/wrapper.nix { };
++
++  lima-unwrapped = callPackage ../applications/virtualization/lima { };
+ 
+   logtop = callPackage ../tools/misc/logtop { };
+ 
