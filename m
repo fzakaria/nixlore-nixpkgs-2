@@ -1,17 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 12.2.1-41615 -> 17.1.4-51567
-Date: Wed, 29 Jun 2022 15:40:15 +0000
-Message-ID: <179582.r1023605665@nixpkgs.nixlore.dev>
-In-Reply-To: <179582@nixpkgs.nixlore.dev>
-References: <179582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] Update modsecurity packages
+Date: Wed, 29 Jun 2022 15:43:30 +0000
+Message-ID: <179583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179582#pullrequestreview-1023605665
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179583
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #177685.
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179583
+base-commit: be6da3774db3746e6ae94bf412dd3707e35b2800
