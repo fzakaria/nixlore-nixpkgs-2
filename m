@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deadbeef 1.8.4 -> 1.9.1
-Date: Wed, 29 Jun 2022 12:26:08 +0000
-Message-ID: <173484.rc909566361@nixpkgs.nixlore.dev>
-In-Reply-To: <173484.rc909508719@nixpkgs.nixlore.dev>
-References: <173484@nixpkgs.nixlore.dev> <173484.rc909508719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iptables: 1.8.7 -> 1.8.8
+Date: Wed, 29 Jun 2022 13:39:34 +0000
+Message-ID: <173114.c1169994245@nixpkgs.nixlore.dev>
+In-Reply-To: <173114@nixpkgs.nixlore.dev>
+References: <173114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173484#discussion_r909566361
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173114#issuecomment-1169994245
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/deadbeef/plugins/playlist-manager.nix b/pkgs/applications/audio/deadbeef/plugins/playlist-manager.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  '';
-> +
-> +  buildFlags = [ "CFLAGS=-I${deadbeef}/include/deadbeef" "gtk3" ];
-> +
-> +  meta = with lib; {
-> +    description = "Removes duplicate and vanished files from the current playlist";
-> +    homepage = "https://github.com/kpcee/deadbeef-playlist-manager";
-> +    license = licenses.gpl2;
-
-“either version 2 of the License, or (at your option) any later version.” so `gpl2Plus`.
+This broke the iptables build on Musl.  Fix is #179570.
