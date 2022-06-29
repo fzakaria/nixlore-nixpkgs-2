@@ -1,15 +1,43 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/85] Merge staging-next into staging
-Date: Wed, 29 Jun 2022 07:49:35 +0000
-Message-ID: <179530.patch.cc670b5c955f@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/85] python3Packages.django_4: 4.0.5 -> 4.0.6
+Date: Wed, 29 Jun 2022 07:49:36 +0000
+Message-ID: <179530.patch.3086451764df@nixpkgs.nixlore.dev>
 In-Reply-To: <179530@nixpkgs.nixlore.dev>
 References: <179530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/cc670b5c955f2fe905612455eb21af5aeb5718df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/3086451764dfed1e5fc5d6721c013c62d632a6dd
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cc670b5c955f2fe905612455eb21af5aeb5718df is a merge and has no patch of its own.]
+https://www.djangoproject.com/weblog/2022/jul/04/security-releases/
+https://docs.djangoproject.com/en/dev/releases/4.0.6/
+
+Fixes: CVE-2022-34265
+---
+ pkgs/development/python-modules/django/4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
+index 8dc627b68790..db81511da99d 100644
+--- a/pkgs/development/python-modules/django/4.nix
++++ b/pkgs/development/python-modules/django/4.nix
+@@ -39,14 +39,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "Django";
+-  version = "4.0.5";
++  version = "4.0.6";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-90MaXecneWbzeFVXw5KEMzR9mYweZFkyRQE3iikeWqs=";
++    hash = "sha256-pnp5P/aCf9NzVVU33KDaKTpjoxb+NMt/Nn+JjMyjw64=";
+   };
+ 
+   patches = lib.optional withGdal
