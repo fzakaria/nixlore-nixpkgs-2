@@ -1,38 +1,41 @@
 From: "Thibault Gagnaux" <tgagnaux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] colima: 0.4.3 -> 0.4.4
-Date: Wed, 29 Jun 2022 06:23:14 +0000
-Message-ID: <179522.patch.87a06b51842f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] colima: define all ldflags in preConfigure
+Date: Wed, 29 Jun 2022 06:23:15 +0000
+Message-ID: <179522.patch.192db97d60ce@nixpkgs.nixlore.dev>
 In-Reply-To: <179522@nixpkgs.nixlore.dev>
 References: <179522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522/commits/87a06b51842f54d3d903eb96fad0e18290ac1e33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522/commits/192db97d60ce62c475b75dcd35b442def4f3933a
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Atemu <Atemu@users.noreply.github.com>
 ---
- pkgs/applications/virtualization/colima/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/colima/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
-index c93c93db3c28..7213e60f5ca9 100644
+index 7213e60f5ca9..7f4fd63dcfab 100644
 --- a/pkgs/applications/virtualization/colima/default.nix
 +++ b/pkgs/applications/virtualization/colima/default.nix
-@@ -9,13 +9,13 @@
+@@ -30,14 +30,9 @@ buildGoModule rec {
  
- buildGoModule rec {
-   pname = "colima";
--  version = "0.4.3";
-+  version = "0.4.4";
+   CGO_ENABLED = 1;
  
-   src = fetchFromGitHub {
-     owner = "abiosoft";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "tieQOqcbTT6ODUEcLLwWUD7tDOAb6mklbUecjeVjhRc=";
-+    sha256 = "bSBaSS+rVkFqTSdyegdE/F0X5u7yvF/nHslAO3xgD6I=";
-     # We need the git revision
-     leaveDotGit = true;
-     postFetch = ''
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/abiosoft/colima/config.appVersion=${version}"
+-  ];
+-
+-  preBuild = ''
+-    ldflags+=" -X github.com/abiosoft/colima/config.revision=$(cat .git-revision)"
++  preConfigure = ''
++    ldflags="-s -w -X github.com/abiosoft/colima/config.appVersion=${version} \
++    -X github.com/abiosoft/colima/config.revision=$(cat .git-revision)"
+   '';
+ 
+   subPackages = [ "cmd/colima" ];
