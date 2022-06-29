@@ -1,30 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] deadbeef 1.8.4 -> 1.9.1
-Date: Wed, 29 Jun 2022 11:25:51 +0000
-Message-ID: <173484.rc909513293@nixpkgs.nixlore.dev>
-In-Reply-To: <173484.patch.b0f641840bfb@nixpkgs.nixlore.dev>
-References: <173484@nixpkgs.nixlore.dev> <173484.patch.b0f641840bfb@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jun 2022 11:38:10 +0000
+Message-ID: <173484.rc909522983@nixpkgs.nixlore.dev>
+In-Reply-To: <173484.rc909508719@nixpkgs.nixlore.dev>
+References: <173484@nixpkgs.nixlore.dev> <173484.rc909508719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173484#discussion_r909513293
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173484#discussion_r909522983
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/deadbeef/default.nix b/pkgs/applications/audio/deadbeef/default.nix
-> @@ -36,18 +37,21 @@
->  
->  assert gtk2Support || gtk3Support;
->  
-> -stdenv.mkDerivation rec {
-> +let
-> +  version = "1.9.1";
+> diff --git a/pkgs/applications/audio/deadbeef/plugins/playlist-manager.nix b/pkgs/applications/audio/deadbeef/plugins/playlist-manager.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  '';
+> +
+> +  buildFlags = [ "CFLAGS=-I${deadbeef}/include/deadbeef" "gtk3" ];
+> +
+> +  meta = with lib; {
+> +    description = "Removes duplicate and vanished files from the current playlist";
+> +    homepage = "https://github.com/kpcee/deadbeef-playlist-manager";
+> +    license = licenses.gpl2;
 
-And maybe also get rid of the `with` statement below:
-
-```suggestion
-  version = "1.9.1";
-
-  inherit (lib) optionals;
-```
+frankly I don't know which specific GPL version this is supposed to correspond to since no specific version is mentioned: https://github.com/kpcee/deadbeef-playlist-manager/blob/b1393022b2d9ea0a19b845420146e0fc56cd9c0a/main.c#L4 , GPL2 is a guess :/
