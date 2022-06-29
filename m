@@ -1,55 +1,108 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/85] curl: put tests in tests.withCheck
-Date: Wed, 29 Jun 2022 07:49:14 +0000
-Message-ID: <179530.patch.47b58ff43eba@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/85] libwebp: 1.2.1 -> 1.2.2
+Date: Wed, 29 Jun 2022 07:49:15 +0000
+Message-ID: <179530.patch.51619a501fc9@nixpkgs.nixlore.dev>
 In-Reply-To: <179530@nixpkgs.nixlore.dev>
 References: <179530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/47b58ff43ebaef0307f4ef2de4e760ced3066cbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530/commits/51619a501fc9736283932fe020388ff876946a05
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-curl is built many times during a stdenv rebuild
-
-they are a bottleneck
+also clean up and take up maintainership
 ---
- pkgs/tools/networking/curl/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../development/libraries/libwebp/default.nix | 49 ++++++++-----------
+ 1 file changed, 21 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index f07789cd730f..60b324d716c7 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -33,6 +33,8 @@
- , ocamlPackages
- , phpExtensions
- , python3
-+, tests
-+, fetchpatch
+diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
+index da75d3a91504..f90de7fc6eff 100644
+--- a/pkgs/development/libraries/libwebp/default.nix
++++ b/pkgs/development/libraries/libwebp/default.nix
+@@ -5,7 +5,6 @@
+ , jpegSupport ? true, libjpeg # JPEG image format
+ , tiffSupport ? true, libtiff # TIFF image format
+ , gifSupport ? true, giflib # GIF image format
+-#, wicSupport ? true # Windows Imaging Component
+ , alignedSupport ? false # Force aligned memory operations
+ , swap16bitcspSupport ? false # Byte swap for 16bit color spaces
+ , experimentalSupport ? false # Experimental code
+@@ -14,55 +13,49 @@
+ , libwebpdecoderSupport ? true # Build libwebpdecoder
  }:
  
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -152,7 +154,10 @@ stdenv.mkDerivation (finalAttrs: {
-   CXX = "${stdenv.cc.targetPrefix}c++";
-   CXXCPP = "${stdenv.cc.targetPrefix}c++ -E";
+-let
+-  mkFlag = optSet: flag: if optSet then "--enable-${flag}" else "--disable-${flag}";
+-in
+-
+-with lib;
+ stdenv.mkDerivation rec {
+   pname = "libwebp";
+-  version = "1.2.1";
++  version = "1.2.2";
  
--  doCheck = true;
-+  # takes 14 minutes on a 24 core and because many other packages depend on curl
-+  # they cannot be run concurrently and are a bottleneck
-+  # tests are available in passthru.tests.withCheck
-+  doCheck = false;
-   preCheck = ''
-     patchShebangs tests/
-   '' + lib.optionalString stdenv.isDarwin ''
-@@ -182,6 +187,8 @@ stdenv.mkDerivation (finalAttrs: {
-   in {
-     inherit opensslSupport openssl;
-     tests = {
-+      withCheck = finalAttrs.finalPackage.overrideAttrs (_: { doCheck = true; });
-+      fetchpatch = tests.fetchpatch.simple.override { fetchpatch = fetchpatch.override { fetchurl = useThisCurl fetchurl; }; };
-       curlpp = useThisCurl curlpp;
-       coeurl = useThisCurl coeurl;
-       haskell-curl = useThisCurl haskellPackages.curl;
+   src = fetchFromGitHub {
+     owner  = "webmproject";
+     repo   = pname;
+     rev    = "v${version}";
+-    hash   = "sha256-KrvB5d3KNmujbfekWaevz2JZrWtK3PjEG9NEzRBYIDw=";
++    hash   = "sha256-WF2HZPS7mbotk+d1oLM/JC5l/FWfkrk+T3Z6EW9oYEI=";
+   };
+ 
+   prePatch = "patchShebangs .";
+ 
+   configureFlags = [
+-    (mkFlag threadingSupport "threading")
+-    (mkFlag openglSupport "gl")
+-    (mkFlag pngSupport "png")
+-    (mkFlag jpegSupport "jpeg")
+-    (mkFlag tiffSupport "tiff")
+-    (mkFlag gifSupport "gif")
+-    #(mkFlag (wicSupport && stdenv.isCygwin) "wic")
+-    (mkFlag alignedSupport "aligned")
+-    (mkFlag swap16bitcspSupport "swap-16bit-csp")
+-    (mkFlag experimentalSupport "experimental")
+-    (mkFlag libwebpmuxSupport "libwebpmux")
+-    (mkFlag libwebpdemuxSupport "libwebpdemux")
+-    (mkFlag libwebpdecoderSupport "libwebpdecoder")
++    (lib.enableFeature threadingSupport "threading")
++    (lib.enableFeature openglSupport "gl")
++    (lib.enableFeature pngSupport "png")
++    (lib.enableFeature jpegSupport "jpeg")
++    (lib.enableFeature tiffSupport "tiff")
++    (lib.enableFeature gifSupport "gif")
++    (lib.enableFeature alignedSupport "aligned")
++    (lib.enableFeature swap16bitcspSupport "swap-16bit-csp")
++    (lib.enableFeature experimentalSupport "experimental")
++    (lib.enableFeature libwebpmuxSupport "libwebpmux")
++    (lib.enableFeature libwebpdemuxSupport "libwebpdemux")
++    (lib.enableFeature libwebpdecoderSupport "libwebpdecoder")
+   ];
+ 
+   nativeBuildInputs = [ autoreconfHook libtool ];
+   buildInputs = [ ]
+-    ++ optionals openglSupport [ freeglut libGL libGLU ]
+-    ++ optional pngSupport libpng
+-    ++ optional jpegSupport libjpeg
+-    ++ optional tiffSupport libtiff
+-    ++ optional gifSupport giflib;
++    ++ lib.optionals openglSupport [ freeglut libGL libGLU ]
++    ++ lib.optionals pngSupport [ libpng ]
++    ++ lib.optionals jpegSupport [ libjpeg ]
++    ++ lib.optionals tiffSupport [ libtiff ]
++    ++ lib.optionals gifSupport [ giflib ];
+ 
+   enableParallelBuilding = true;
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Tools and library for the WebP image format";
+     homepage = "https://developers.google.com/speed/webp/";
+     license = licenses.bsd3;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ codyopel ];
++    maintainers = with maintainers; [ ajs124 ];
+   };
+ }
