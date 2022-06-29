@@ -1,91 +1,24 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] furnace: 0.5.8 -> 0.6pre1
-Date: Wed, 29 Jun 2022 18:40:52 +0000
-Message-ID: <179604.patch.29fbd4254be8@nixpkgs.nixlore.dev>
-In-Reply-To: <179604@nixpkgs.nixlore.dev>
-References: <179604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cartopy: 0.20.2 -> 0.20.3
+Date: Wed, 29 Jun 2022 18:43:45 +0000
+Message-ID: <179565.r1023834259@nixpkgs.nixlore.dev>
+In-Reply-To: <179565@nixpkgs.nixlore.dev>
+References: <179565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179604/commits/29fbd4254be89487a2174771f149586696e2222d
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179565#pullrequestreview-1023834259
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/furnace/default.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/audio/furnace/default.nix b/pkgs/applications/audio/furnace/default.nix
-index 115c5b7767d2..cbd15248fee6 100644
---- a/pkgs/applications/audio/furnace/default.nix
-+++ b/pkgs/applications/audio/furnace/default.nix
-@@ -7,8 +7,10 @@
- , cmake
- , pkg-config
- , makeWrapper
-+, fftw
- , fmt_8
- , libsndfile
-+, rtmidi
- , SDL2
- , zlib
- , withJACK ? stdenv.hostPlatform.isUnix
-@@ -19,21 +21,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "furnace";
--  version = "0.5.8";
-+  version = "0.6pre1";
- 
-   src = fetchFromGitHub {
-     owner = "tildearrow";
-     repo = "furnace";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "103ymd3wa1sfsr6qg15vpcs53j350i7zidv3azlf7cynk6k28xim";
-+    sha256 = "sha256-7MrzSC8PYQ4X8fyX1hB8mOoSCtLpY+o1x42v9HLdoao=";
-   };
- 
--  postPatch = ''
--    # rtmidi is not used yet
--    sed -i -e '/add_subdirectory(extern\/rtmidi/d' -e '/DEPENDENCIES_LIBRARIES rtmidi/d' CMakeLists.txt
--  '';
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -42,8 +39,10 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
-+    fftw
-     fmt_8
-     libsndfile
-+    rtmidi
-     SDL2
-     zlib
-   ] ++ lib.optionals withJACK [
-@@ -54,10 +53,12 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DBUILD_GUI=${if withGUI then "ON" else "OFF"}"
-+    "-DSYSTEM_FFTW=ON"
-     "-DSYSTEM_FMT=ON"
-     "-DSYSTEM_LIBSNDFILE=ON"
--    "-DSYSTEM_ZLIB=ON"
-+    "-DSYSTEM_RTMIDI=ON"
-     "-DSYSTEM_SDL2=ON"
-+    "-DSYSTEM_ZLIB=ON"
-     "-DWITH_JACK=${if withJACK then "ON" else "OFF"}"
-     "-DWARNINGS_ARE_ERRORS=ON"
-   ];
-@@ -85,8 +86,6 @@ stdenv.mkDerivation rec {
-     };
-     tests.version = testers.testVersion {
-       package = furnace;
--      # The command always exits with code 1
--      command = "(furnace --version || [ $? -eq 1 ])";
-     };
-   };
- 
+LGTM
+
+Result of nixpkgs-review pr 179565 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.cartopy
+- python39Packages.cartopy
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
