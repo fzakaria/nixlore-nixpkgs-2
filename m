@@ -1,12 +1,12 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/61] gophernotes: pin to go 1.17
-Date: Wed, 29 Jun 2022 21:15:49 +0000
-Message-ID: <179622.patch.6404ddae042a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/61] livedl: pin to go 1.17
+Date: Wed, 29 Jun 2022 21:15:50 +0000
+Message-ID: <179622.patch.1dc954e93a14@nixpkgs.nixlore.dev>
 In-Reply-To: <179622@nixpkgs.nixlore.dev>
 References: <179622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179622/commits/6404ddae042acfe2ec47458bc9ade94c7cbee83e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179622/commits/1dc954e93a1485a514b83d25af9c4e405e1a5f23
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 76d60d736b34..56574c60d5ff 100644
+index 56574c60d5ff..f44e40c7f3b6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26811,7 +26811,9 @@ with pkgs;
+@@ -31648,7 +31648,9 @@ with pkgs;
+   };
+   litecoind = litecoin.override { withGui = false; };
  
-   gopher = callPackage ../applications/networking/gopher/gopher { };
- 
--  gophernotes = callPackage ../applications/editors/gophernotes { };
-+  gophernotes = callPackage ../applications/editors/gophernotes {
+-  livedl = callPackage ../tools/misc/livedl { };
++  livedl = callPackage ../tools/misc/livedl {
 +    buildGoModule = buildGo117Module;
 +  };
  
-   goxel = callPackage ../applications/graphics/goxel { };
+   lnd = callPackage ../applications/blockchains/lnd { };
  
