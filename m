@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qutebrowser needs the library tldextract in order for qute-pass to work
-Date: Wed, 29 Jun 2022 17:54:24 +0000
-Message-ID: <179361.closed.1656525264@nixpkgs.nixlore.dev>
-In-Reply-To: <179361@nixpkgs.nixlore.dev>
-References: <179361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: init at 3.1.0
+Date: Wed, 29 Jun 2022 17:54:35 +0000
+Message-ID: <179467.rc910250399@nixpkgs.nixlore.dev>
+In-Reply-To: <179467.rc910030144@nixpkgs.nixlore.dev>
+References: <179467@nixpkgs.nixlore.dev> <179467.rc910030144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179361
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179467#discussion_r910250399
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/fastly/cli/pkg/revision.AppVersion=v${version}"
+> +    "-X github.com/fastly/cli/pkg/revision.Environment=release"
+> +  ];
+> +  preBuild = ''
+> +    ldflags+=" -X github.com/fastly/cli/pkg/revision.GitCommit=$(cat COMMIT)"
+
+oh, yeah
