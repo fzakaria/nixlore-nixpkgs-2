@@ -1,39 +1,113 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyrfxtrx: 0.29.0 -> 0.29.2
-Date: Wed, 29 Jun 2022 18:45:41 +0000
-Message-ID: <179606.patch.bf8e3f43fe84@nixpkgs.nixlore.dev>
-In-Reply-To: <179606@nixpkgs.nixlore.dev>
-References: <179606@nixpkgs.nixlore.dev>
+Subject: Setting locale to "eo" causes NixOS to fail to build, citing "unknown keysym 'left_double_quotation_mark'"
+Date: Wed, 29 Jun 2022 18:49:42 +0000
+Message-ID: <179607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179606/commits/bf8e3f43fe84c3baf73deaf559de37fa5c86950c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179607
+X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyrfxtrx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/pyrfxtrx/default.nix b/pkgs/development/python-modules/pyrfxtrx/default.nix
-index 663440965fd3..a2660a1127eb 100644
---- a/pkgs/development/python-modules/pyrfxtrx/default.nix
-+++ b/pkgs/development/python-modules/pyrfxtrx/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "pyrfxtrx";
--  version = "0.29.0";
-+  version = "0.29.2";
- 
-   src = fetchFromGitHub {
-     owner = "Danielhiversen";
-     repo = "pyRFXtrx";
--    rev = version;
--    hash = "sha256-0tdT7UIT9F2z9+ufnzaACVxRybWxFjZObYQCd3hcXTk=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-Kns/L3zStf/ex5q+/MOQVrynAyfAvjpI2uAxeW/hIHo=";
-   };
- 
-   propagatedBuildInputs = [
+NixOS fails to rebuild, with this error: 
+
+```
+error: builder for '/nix/store/gx95y8gjkkb8bi4j5zmvqqgav3qhwgn3-keymap.drv' failed with exit code 1;                                                         
+       last 10 log lines:
+       > unknown keysym 'left_double_quotation_mark'
+       > unknown keysym 'leftquote'
+       > unknown keysym 'left_double_quotation_mark'
+       > unknown keysym 'leftquote'
+       > unknown keysym 'left_double_quotation_mark'
+       > unknown keysym 'leftquote'
+       > unknown keysym 'left_double_quotation_mark'
+       > unknown keysym 'leftquote'
+       > unknown keysym 'left_double_quotation_mark'
+       > lk_add_key called with bad keycode -1
+       For full logs, run 'nix log /nix/store/gx95y8gjkkb8bi4j5zmvqqgav3qhwgn3-keymap.drv'.                   
+error: 1 dependencies of derivation '/nix/store/wyrvqdjnw5zaic47g134m681fljc187q-stage-1-init.sh.drv' failed to build   
+error: 1 dependencies of derivation '/nix/store/fgnbma8sl3vf0yihy7l7kzcsjg6q1gqz-initrd-linux-5.18.6.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/pfhqx1q7n28bkc45l4mn2vhy1vwfalds-nixos-system-jon-laptop-22.11.20220627.020c740.drv' failed to build
+```
+
+Here's the full log, as provided by `nix log`:
+
+```
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+unknown keysym 'leftquote'
+unknown keysym 'left_double_quotation_mark'
+lk_add_key called with bad keycode -1
+```
+
+
+I'm not doing anything differently. It just started throwing this error. I'm not setting key symbols anywhere. 
+
+[My config is here](https://github.com/JonathanReeve/dotfiles/blob/master/dotfiles/flake.nix) and in the files in that directory. 
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Build Nixos from my config.
+```nix
+  i18n.defaultLocale = "eo";
+  console.useXkbConfig = true;
+  services.xserver.xkb = {
+    layout = "us";
+    variant = "colemak";
+  };
+```
+2. Notice that it all breaks with the error above. 
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+I expect it not to throw the error above, but to build. 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.4, NixOS, 22.11 (Raccoon)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(jon): `"nixos"`
+ - channels(root): `"nixos-21.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/179607
