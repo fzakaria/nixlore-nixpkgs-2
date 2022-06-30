@@ -1,27 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
-Date: Thu, 30 Jun 2022 12:41:58 +0000
-Message-ID: <179522.rc910979728@nixpkgs.nixlore.dev>
-In-Reply-To: <179522.rc909375771@nixpkgs.nixlore.dev>
-References: <179522@nixpkgs.nixlore.dev> <179522.rc909375771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phylactery: init at 0.1.1
+Date: Thu, 30 Jun 2022 13:24:29 +0000
+Message-ID: <179425.rc911023505@nixpkgs.nixlore.dev>
+In-Reply-To: <179425.rc909679982@nixpkgs.nixlore.dev>
+References: <179425@nixpkgs.nixlore.dev> <179425.rc909679982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r910979728
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179425#discussion_r911023505
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
-> @@ -13,31 +17,39 @@ buildGo118Module rec {
+> diff --git a/pkgs/servers/web-apps/phylactery/default.nix b/pkgs/servers/web-apps/phylactery/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> -
-> +    rev = "1cfe5f21ed3769f3248945cb886b73ed3f3f816d";
-> +    sha256 = "kKLqapQbmwmuJ4Vfgjd9HjCVtFIdHpTORI4FSixJGaw=";
->      # We need the git revision
->      leaveDotGit = true;
-> -    postFetch = ''
-> -      git -C $out rev-parse HEAD > $out/.git-revision
-> -      rm -rf $out/.git
+> +  src = fetchFromSourcehut {
+> +    owner = "~cnx";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "sha256-HcpdPQ1WOMFNdfsZb//GvUVBCbmS3jARbcXjchlv2oE=";
+> +  };
+> +
+> +  goDeps = null;
 
-this comment was made several force pushes ago
+I'm incredibly literal and impersonal in code review usually, wasn't flexing.
