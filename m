@@ -1,56 +1,41 @@
-From: "Revilotom" <Revilotom@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: coc-styled-components
-Date: Thu, 30 Jun 2022 22:45:13 +0000
-Message-ID: <179758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pikepdf: 5.1.5.post1 -> 5.2.0
+Date: Thu, 30 Jun 2022 22:45:47 +0000
+Message-ID: <179759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179758
-X-GitHub-Login: Revilotom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179759
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-This is a coc plugin for css syntax error checking for use with the styled-components react library.
 
-I have tried to sort of do this by myself but I have not been successful.
-It seems that the plugin is installed and I can find it in the nix store, but for some reason coc does not detect it at all. (When I do `:CocList extensions` it doesn't show up)
-I have tried this method with other non coc neovim plugins and it has worked fine so I am assuming some kind of extra configuration is required for coc plugins to work...
+###### Description of changes
+https://github.com/pikepdf/pikepdf/blob/v5.2.0/docs/releasenotes/version5.rst
 
-Any help would be greatly appreciated.
+###### Things done
 
-What I have tried:
-```
-    let
-  styledComponents = pkgs.vimUtils.buildVimPlugin {
-    name = "coc-styled-components";
-    src = pkgs.fetchFromGitHub {
-      owner = "fannheyward";
-      repo = "coc-styled-components";
-      rev = "917f21a63fedc2c38d1737d727c1dd197aae8a55";
-      sha256 = "0rx021lmcb7lm5qp13h8lpiyib50m8sy9swn4yqvhcvbci64byyf";
-    };
-  };
-...
-  programs.neovim = {
-    enable = true;
-    coc = {
-      enable = true;
-    };
-    plugins = with pkgs.vimPlugins; [
-      styledComponents
-...
-```
-
-
-
-
-**Metadata**
-
-* homepage URL: https://github.com/fannheyward/coc-styled-components
-* source URL:https://github.com/fannheyward/coc-styled-components
-* license: mit
-* platforms: unix, linux, darwin, ...
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/179758
+GitHub: https://github.com/NixOS/nixpkgs/pull/179759
+base-commit: e47f1d2527f6109ea74940f01fcfe168a00bc5f7
