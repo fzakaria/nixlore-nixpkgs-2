@@ -1,17 +1,26 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovide: 0.8 -> 0.9
-Date: Thu, 30 Jun 2022 16:43:53 +0000
-Message-ID: <179706.c1171449810@nixpkgs.nixlore.dev>
-In-Reply-To: <179706@nixpkgs.nixlore.dev>
-References: <179706@nixpkgs.nixlore.dev>
+Subject: [NixOS only] Option for Hyprland
+Date: Thu, 30 Jun 2022 16:45:16 +0000
+Message-ID: <179726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179706#issuecomment-1171449810
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179726
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The error is the same, OpenGL can not be initialized. Does neovide-0.8 from master branch show the same error?
+**Project description**
+_describe the project a little_
+Hyprland, a new Wayland compositor, recently got added to Nixpkgs. However, there is no option to enable it in configuration.nix, unlike Sway, another Wayland compositor. Is there any way for Hyprland to get its own option in configuration.nix?
 
-Yes, same error. I might not be the best person to review this update then. ;)
+**Metadata**
+
+Note: Hyprland is already in the repos
+* homepage URL: https://github.com/hyprwm/Hyprland
+* source URL: https://github.com/hyprwm/Hyprland
+* license: BSD 3-Clause "New" or "Revised" License
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/179726
