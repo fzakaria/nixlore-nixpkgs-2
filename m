@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luiswirth" <luiswirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cron-descriptor: 1.2.24 -> 1.2.27
-Date: Thu, 30 Jun 2022 14:05:33 +0000
-Message-ID: <179712.patch.56c5f3f36672@nixpkgs.nixlore.dev>
-In-Reply-To: <179712@nixpkgs.nixlore.dev>
-References: <179712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openocd-rp2040: init at version 0.12.0
+Date: Thu, 30 Jun 2022 14:09:50 +0000
+Message-ID: <179713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179712/commits/56c5f3f36672a71a00dc498cfbd90f1d9ff47ad2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179713
+X-GitHub-Login: luiswirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cron-descriptor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/cron-descriptor/default.nix b/pkgs/development/python-modules/cron-descriptor/default.nix
-index 582ef48199f9..ecabfc44b015 100644
---- a/pkgs/development/python-modules/cron-descriptor/default.nix
-+++ b/pkgs/development/python-modules/cron-descriptor/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "cron_descriptor";
--  version = "1.2.24";
-+  version = "1.2.27";
- 
-   src = fetchFromGitHub {
-     owner = "Salamek";
-     repo = "cron-descriptor";
--    rev = version;
--    sha256 = "sha256-Gf7n8OiFuaN+8MqsXSg9RBPh2gXfPgjJ4xeuinGYKMw=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-ycpBbXVUl7mIPx6p4DoVq51T86Im9bkF6LQFSYUL4uk=";
-   };
- 
-   # remove tests_require, as we don't do linting anyways
+- add maintainer lu15w1r7h
+- add new package openocd-rp2040 v0.12.0
+
+openocd-rp2040 is a Raspberry Pi fork of openocd which supports the rp2040 chip.
+It can be found on GitHub [raspberrypi/openocd](https://github.com/raspberrypi/openocd).
+
+This derivation was made based on the standard openocd derivation.
+
+This is my first ever nixos derivation and my first nix related PR.
+Thanks for letting me know if anything is not as it should be and for helping
+me figure things out.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179713
+base-commit: 14db6b64d397589153fa49d4e043166a81c40cba
