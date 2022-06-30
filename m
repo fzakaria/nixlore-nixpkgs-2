@@ -1,38 +1,29 @@
-From: "squalus" <squalus@squalus.net>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.zipp: fix cross compile
-Date: Thu, 30 Jun 2022 02:21:11 +0000
-Message-ID: <179661.patch.50ce201b16ae@nixpkgs.nixlore.dev>
-In-Reply-To: <179661@nixpkgs.nixlore.dev>
-References: <179661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aegisub: add support for aarch64 platforms
+Date: Thu, 30 Jun 2022 02:22:44 +0000
+Message-ID: <179649.rc910548723@nixpkgs.nixlore.dev>
+In-Reply-To: <179649.rc910524225@nixpkgs.nixlore.dev>
+References: <179649@nixpkgs.nixlore.dev> <179649.rc910524225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179661/commits/50ce201b16aec49c333335d5dbacd5a61c81ad69
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179649#discussion_r910548723
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zipp/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
+> @@ -60,58 +70,84 @@ stdenv.mkDerivation rec {
+> [...]
+> +  configurePhase = ''
+> +    export FORCE_GIT_VERSION=${version}
+> +    mkdir build-dir
+> +    cd build-dir
+> +    cmake -DCMAKE_INSTALL_PREFIX=$out ..
+> +  '';
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/development/python-modules/zipp/default.nix b/pkgs/development/python-modules/zipp/default.nix
-index ba3ea107ea02..c58c42abf9f6 100644
---- a/pkgs/development/python-modules/zipp/default.nix
-+++ b/pkgs/development/python-modules/zipp/default.nix
-@@ -4,6 +4,7 @@
- , func-timeout
- , jaraco_itertools
- , pythonOlder
-+, setuptools
- , setuptools-scm
- }:
- 
-@@ -20,6 +21,7 @@ let zipp = buildPythonPackage rec {
-   };
- 
-   nativeBuildInputs = [
-+    setuptools
-     setuptools-scm
-   ];
- 
+Indeed, tests are disabled by default, sorry.
+
+Besides, enabling the tests would require at least `-DWITH_TEST=1` passed as flags and `nodePackages.uuid` added in nixpkgs, and they would even fail due to Unicode issues.
