@@ -1,40 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.hahomematic: 1.9.0 -> 1.9.1
-Date: Thu, 30 Jun 2022 12:21:32 +0000
-Message-ID: <179704.patch.e7f35074a204@nixpkgs.nixlore.dev>
-In-Reply-To: <179704@nixpkgs.nixlore.dev>
-References: <179704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.1.16 -> 2.1.20
+Date: Thu, 30 Jun 2022 12:23:08 +0000
+Message-ID: <179703.c1171153045@nixpkgs.nixlore.dev>
+In-Reply-To: <179703@nixpkgs.nixlore.dev>
+References: <179703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179704/commits/e7f35074a20441009cc4b2301107e76a82b6c91a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179703#issuecomment-1171153045
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 179703` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index 587931af03ec..ab00e1f05539 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "1.9.0";
-+  version = "1.9.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "danielperna84";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-BmFJuugU6SsKxSB60O5dtODmgApClRT/AAzzTWAMXKI=";
-+    sha256 = "sha256-HenIglv9aOVjniFunPcHq7Ktx6g0e7NYy0zgdVknDWI=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- checkov
