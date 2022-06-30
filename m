@@ -1,23 +1,25 @@
 From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/61] go,goBuildModules: bump default go version to 1.18
-Date: Thu, 30 Jun 2022 06:00:29 +0000
-Message-ID: <179622.rc910636894@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jun 2022 06:01:38 +0000
+Message-ID: <179622.rc910637540@nixpkgs.nixlore.dev>
 In-Reply-To: <179622.patch.bd2d654f81f2@nixpkgs.nixlore.dev>
 References: <179622@nixpkgs.nixlore.dev> <179622.patch.bd2d654f81f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179622#discussion_r910636894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179622#discussion_r910637540
 X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1007,7 +1007,9 @@ with pkgs;
+> @@ -23838,7 +23838,9 @@ with pkgs;
 >  
->    addic7ed-cli = callPackage ../tools/misc/addic7ed-cli { };
+>    gomodifytags = callPackage ../development/tools/gomodifytags { };
 >  
-> -  addlicense = callPackage ../tools/misc/addlicense { };
-> +  addlicense = callPackage ../tools/misc/addlicense {
+> -  go-langserver = callPackage ../development/tools/go-langserver { };
+> +  go-langserver = callPackage ../development/tools/go-langserver {
 
-fixed by https://github.com/NixOS/nixpkgs/pull/179666
+
+
+go-langserver is "deprioritised" in favour of gopls. Given that it will likely never work with go1.18 and generics, maybe it should just be removed in nixpkgs, see https://github.com/sourcegraph/go-langserver
