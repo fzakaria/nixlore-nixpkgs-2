@@ -1,27 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktunnel: init at 1.4.8
-Date: Thu, 30 Jun 2022 14:03:02 +0000
-Message-ID: <179416.rc911067857@nixpkgs.nixlore.dev>
-In-Reply-To: <179416.rc908135096@nixpkgs.nixlore.dev>
-References: <179416@nixpkgs.nixlore.dev> <179416.rc908135096@nixpkgs.nixlore.dev>
+Subject: Re: `gitignoreSource` fails with `nix/master` with flakes due to "The path ~/.gitconfig can not be resolved in pure mode"
+Date: Thu, 30 Jun 2022 14:30:29 +0000
+Message-ID: <179172.c1171293781@nixpkgs.nixlore.dev>
+In-Reply-To: <179172@nixpkgs.nixlore.dev>
+References: <179172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179416#discussion_r911067857
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179172#issuecomment-1171293781
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/ktunnel/default.nix b/pkgs/applications/networking/cluster/ktunnel/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  ];
-> +
-> +  vendorSha256 = "sha256-p9AYZWNO2oqLich0qzZYuAk55HqB6ttS66ORuNZ4rJg=";
-> +
-> +  preCheck = "export HOME=$(mktemp -d)";
-> +
-> +  # # TODO investigate why some tests are failing
-> +  doCheck = false;
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thank you!
+https://discourse.nixos.org/t/tweag-nix-dev-update-33/20048/1
