@@ -1,38 +1,24 @@
-From: "squalus" <squalus@squalus.net>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.importlib-resources: fix cross compile
-Date: Thu, 30 Jun 2022 02:24:18 +0000
-Message-ID: <179662.patch.bb656141ddd3@nixpkgs.nixlore.dev>
-In-Reply-To: <179662@nixpkgs.nixlore.dev>
-References: <179662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aegisub: add support for aarch64 platforms
+Date: Thu, 30 Jun 2022 02:24:21 +0000
+Message-ID: <179649.rc910549405@nixpkgs.nixlore.dev>
+In-Reply-To: <179649.rc910522751@nixpkgs.nixlore.dev>
+References: <179649@nixpkgs.nixlore.dev> <179649.rc910522751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179662/commits/bb656141ddd3103cbb08d7668064483e5b250042
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179649#discussion_r910549405
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/importlib-resources/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
+> @@ -60,58 +70,84 @@ stdenv.mkDerivation rec {
+>    src = fetchFromGitHub {
+>      owner = "wangqr";
+>      repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "sha256-Er0g8fJyx7zjNVpKw7zUHE40hU10BdYlZohlqJq2LE0=";
+> +    rev = "91f8b5f91eb960bad19899c10af08aca34f9b697";
 
-diff --git a/pkgs/development/python-modules/importlib-resources/default.nix b/pkgs/development/python-modules/importlib-resources/default.nix
-index 61fb5be068d3..eaa1c3ac0e51 100644
---- a/pkgs/development/python-modules/importlib-resources/default.nix
-+++ b/pkgs/development/python-modules/importlib-resources/default.nix
-@@ -2,6 +2,7 @@
- , isPy27
- , buildPythonPackage
- , fetchPypi
-+, setuptools
- , setuptools-scm
- , importlib-metadata
- , typing ? null
-@@ -22,6 +23,7 @@ buildPythonPackage rec {
-   };
- 
-   nativeBuildInputs = [
-+    setuptools
-     setuptools-scm
-   ];
- 
+Changed to 3.3.2-20220612.
