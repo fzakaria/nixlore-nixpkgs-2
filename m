@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python310Packages.colorama: 0.4.4 -> 0.4.5
-Date: Thu, 30 Jun 2022 21:29:28 +0000
-Message-ID: <178780.c1171696973@nixpkgs.nixlore.dev>
-In-Reply-To: <178780@nixpkgs.nixlore.dev>
-References: <178780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jprofiler: new package
+Date: Thu, 30 Jun 2022 21:30:09 +0000
+Message-ID: <178813.rc911459243@nixpkgs.nixlore.dev>
+In-Reply-To: <178813.patch.84a29ac20803@nixpkgs.nixlore.dev>
+References: <178813@nixpkgs.nixlore.dev> <178813.patch.84a29ac20803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178780#issuecomment-1171696973
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178813#discussion_r911459243
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/development/tools/java/jprofiler/default.nix b/pkgs/development/tools/java/jprofiler/default.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +  };
+> +
+> +  linux = stdenv.mkDerivation {
+> +    inherit pname version src;
+> +
+> +    nativeBuildInputs = [ makeWrapper ];
+> +
+> +    installPhase = ''
+
+Please add `runHook`s.
