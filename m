@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.qiskit-optimization: 0.3.2 -> 0.4.0
-Date: Thu, 30 Jun 2022 20:14:36 +0000
-Message-ID: <179748.patch.0546a28b5336@nixpkgs.nixlore.dev>
-In-Reply-To: <179748@nixpkgs.nixlore.dev>
-References: <179748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mattermost: allow to use another host for pgsql
+Date: Thu, 30 Jun 2022 20:16:53 +0000
+Message-ID: <179745.c1171635739@nixpkgs.nixlore.dev>
+In-Reply-To: <179745@nixpkgs.nixlore.dev>
+References: <179745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179748/commits/0546a28b533612d5b788d0d165e552b2ea43e05b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179745#issuecomment-1171635739
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qiskit-optimization/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/qiskit-optimization/default.nix b/pkgs/development/python-modules/qiskit-optimization/default.nix
-index edebad4db6f4..9a98cf29576b 100644
---- a/pkgs/development/python-modules/qiskit-optimization/default.nix
-+++ b/pkgs/development/python-modules/qiskit-optimization/default.nix
-@@ -18,15 +18,15 @@
- 
- buildPythonPackage rec {
-   pname = "qiskit-optimization";
--  version = "0.3.2";
-+  version = "0.4.0";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "qiskit";
-     repo = pname;
--    rev = version;
--    sha256 = "sha256-SWrHNHZjynpWcwwrWzRPpbNWz8EhVujMoY8uIJQeT6U=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-7MksgbCID4x1qW06BCBzcbiS/eNHjZiDKIvKYTPx6cc=";
-   };
- 
-   postPatch = ''
+I am currently on a mac and the build of the manual is disabled on such a system so I cannot troubleshoot the problem.
