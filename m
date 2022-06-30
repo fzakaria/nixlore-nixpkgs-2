@@ -1,39 +1,78 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] geant4: adjust dependency handling, use callPackage for geant4.data
-Date: Thu, 30 Jun 2022 15:28:31 +0000
-Message-ID: <179719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] geant4: remove configuration for optional non-toolkit dependencies
+Date: Thu, 30 Jun 2022 15:28:32 +0000
+Message-ID: <179719.patch.cbf77c4a1e99@nixpkgs.nixlore.dev>
+In-Reply-To: <179719@nixpkgs.nixlore.dev>
+References: <179719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179719/commits/cbf77c4a1e99b771648bceee024c0c99b8a79681
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Configuring such small details is not practical because of long build times.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179719
-base-commit: a8c2879f43db911e91ee74d8efe3a11a06e7e839
+ .../libraries/physics/geant4/default.nix       | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
+index 5fb220580655..b23f0812ba1e 100644
+--- a/pkgs/development/libraries/physics/geant4/default.nix
++++ b/pkgs/development/libraries/physics/geant4/default.nix
+@@ -1,7 +1,5 @@
+ { enableMultiThreading ? true
+-, enableG3toG4         ? false
+ , enableInventor       ? false
+-, enableGDML           ? false
+ , enableQT             ? false
+ , enableXM             ? false
+ , enableOpenGLX11      ? true
+@@ -11,13 +9,10 @@
+ # Standard build environment with cmake.
+ , lib, stdenv, fetchurl, fetchpatch, cmake
+ 
+-# Optional system packages, otherwise internal GEANT4 packages are used.
+ , clhep ? null # not packaged currently
+ , expat
+-, zlib
+-
+-# For enableGDML.
+ , xercesc
++, zlib
+ 
+ # For enableQT.
+ , qtbase
+@@ -59,8 +54,8 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [
+     "-DGEANT4_INSTALL_DATA=OFF"
+-    "-DGEANT4_USE_GDML=${if enableGDML then "ON" else "OFF"}"
+-    "-DGEANT4_USE_G3TOG4=${if enableG3toG4 then "ON" else "OFF"}"
++    "-DGEANT4_USE_GDML=ON"
++    "-DGEANT4_USE_G3TOG4=ON"
+     "-DGEANT4_USE_QT=${if enableQT then "ON" else "OFF"}"
+     "-DGEANT4_USE_XM=${if enableXM then "ON" else "OFF"}"
+     "-DGEANT4_USE_OPENGL_X11=${if enableOpenGLX11 then "ON" else "OFF"}"
+@@ -68,8 +63,8 @@ stdenv.mkDerivation rec {
+     "-DGEANT4_USE_PYTHON=${if enablePython then "ON" else "OFF"}"
+     "-DGEANT4_USE_RAYTRACER_X11=${if enableRaytracerX11 then "ON" else "OFF"}"
+     "-DGEANT4_USE_SYSTEM_CLHEP=${if clhep != null then "ON" else "OFF"}"
+-    "-DGEANT4_USE_SYSTEM_EXPAT=${if expat != null then "ON" else "OFF"}"
+-    "-DGEANT4_USE_SYSTEM_ZLIB=${if zlib != null then "ON" else "OFF"}"
++    "-DGEANT4_USE_SYSTEM_EXPAT=ON"
++    "-DGEANT4_USE_SYSTEM_ZLIB=ON"
+     "-DGEANT4_BUILD_MULTITHREADED=${if enableMultiThreading then "ON" else "OFF"}"
+   ] ++ lib.optionals stdenv.isDarwin [
+     "-DXQuartzGL_INCLUDE_DIR=${libGL.dev}/include"
+@@ -93,8 +88,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals enableInventor [ libXpm coin3d soxt motif ]
+     ++ lib.optionals enablePython [ boost_python python3 ];
+ 
+-  propagatedBuildInputs = [ clhep expat zlib libGL ]
+-    ++ lib.optionals enableGDML [ xercesc ]
++  propagatedBuildInputs = [ clhep expat xercesc zlib libGL ]
+     ++ lib.optionals enableXM [ motif ]
+     ++ lib.optionals enableQT [ qtbase ];
+ 
