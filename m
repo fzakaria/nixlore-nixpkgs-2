@@ -1,15 +1,15 @@
-From: "johnalotoski" <johnalotoski@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 2.6.3 -> 2.7.1
-Date: Wed, 29 Jun 2022 13:36:09 +0000
-Message-ID: <176079.c1169990232@nixpkgs.nixlore.dev>
-In-Reply-To: <176079@nixpkgs.nixlore.dev>
-References: <176079@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-22.05]_wpscan:_3.8.20_?= =?utf-8?q?=E2=86=92_3.8.22?=
+Date: Thu, 30 Jun 2022 15:05:39 +0000
+Message-ID: <176123.merged.1656601539@nixpkgs.nixlore.dev>
+In-Reply-To: <176123@nixpkgs.nixlore.dev>
+References: <176123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176079#issuecomment-1169990232
-X-GitHub-Login: johnalotoski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176123
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Merged into release-22.05 as 23c5f25ee605f1235d9b0ebfa85e592c4818f32d.
