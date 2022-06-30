@@ -1,31 +1,36 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "gardspirito" <guardspirit@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] nixos/neo4j: use full systemd unit name
-Date: Thu, 30 Jun 2022 13:29:14 +0000
-Message-ID: <179710.patch.ecc65aacbc11@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] neo4j: 4.3.3 -> 4.4.8
+Date: Thu, 30 Jun 2022 13:29:15 +0000
+Message-ID: <179710.patch.ffb5afe0ba16@nixpkgs.nixlore.dev>
 In-Reply-To: <179710@nixpkgs.nixlore.dev>
 References: <179710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179710/commits/ecc65aacbc118f0d66816df6c543fbcc1ca94a8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179710/commits/ffb5afe0ba16b102001603143bcc73e8b16e072a
 X-GitHub-Login: luna-spirito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/neo4j.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/nosql/neo4j/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/neo4j.nix b/nixos/tests/neo4j.nix
-index 1eef7b545b7e..1386e6a48a4d 100644
---- a/nixos/tests/neo4j.nix
-+++ b/nixos/tests/neo4j.nix
-@@ -19,7 +19,7 @@ import ./make-test-python.nix {
-   testScript = ''
-     start_all()
+diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
+index 85c859de2f0b..9f354fae8218 100644
+--- a/pkgs/servers/nosql/neo4j/default.nix
++++ b/pkgs/servers/nosql/neo4j/default.nix
+@@ -2,11 +2,11 @@
  
--    server.wait_for_unit("neo4j")
-+    server.wait_for_unit("neo4j.service")
-     server.wait_for_open_port(7474)
-     server.succeed("curl -f http://localhost:7474/")
-   '';
+ stdenv.mkDerivation rec {
+   pname = "neo4j";
+-  version = "4.3.3";
++  version = "4.4.8";
+ 
+   src = fetchurl {
+     url = "https://neo4j.com/artifact.php?name=neo4j-community-${version}-unix.tar.gz";
+-    sha256 = "sha256-uzllwY5hPuc48Hrxx8jamFujyoAlBUzmYmY3bG1PcGU=";
++    sha256 = "34c8ce7edc2ab9f63a204f74f37621cac3427f12b0aef4c6ef47eaf4c2b90d66";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
