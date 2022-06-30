@@ -1,15 +1,15 @@
-From: "dpausp" <dpausp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] Update modsecurity packages
-Date: Thu, 30 Jun 2022 20:39:05 +0000
-Message-ID: <179583.c1171654543@nixpkgs.nixlore.dev>
-In-Reply-To: <179583@nixpkgs.nixlore.dev>
-References: <179583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.1.16 -> 2.1.20
+Date: Thu, 30 Jun 2022 20:52:48 +0000
+Message-ID: <179703.merged.1656622368@nixpkgs.nixlore.dev>
+In-Reply-To: <179703@nixpkgs.nixlore.dev>
+References: <179703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179583#issuecomment-1171654543
-X-GitHub-Login: dpausp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179703
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes nginx build with `modsecurity-nginx` module.  Broken on 22.05 since nginx was switched to pcre2 in 488f5502e6b3c2e303b2912799296bec8dd235a7
+Merged into master as cd6654fead9bfad0e5408a587ba2af77a091730a.
