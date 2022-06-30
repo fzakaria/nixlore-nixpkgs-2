@@ -1,56 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python310Packages.zigpy-cc: disable failing test
-Date: Thu, 30 Jun 2022 22:12:45 +0000
-Message-ID: <179755.patch.31fb813a073b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python310Packages.zigpy-znp: 0.7.0 -> 0.8.0
+Date: Thu, 30 Jun 2022 22:12:46 +0000
+Message-ID: <179755.patch.46d66bd76b4d@nixpkgs.nixlore.dev>
 In-Reply-To: <179755@nixpkgs.nixlore.dev>
 References: <179755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179755/commits/31fb813a073b490c62e4dc5fa9ca0f57308cca6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179755/commits/46d66bd76b4d0324f1903eb11eb764d83b6f523c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/zigpy-cc/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zigpy-znp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy-cc/default.nix b/pkgs/development/python-modules/zigpy-cc/default.nix
-index 376b74c266cb..a89ad26ae78f 100644
---- a/pkgs/development/python-modules/zigpy-cc/default.nix
-+++ b/pkgs/development/python-modules/zigpy-cc/default.nix
-@@ -7,11 +7,14 @@
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
--, zigpy }:
-+, zigpy
-+}:
+diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
+index 31a45ab64477..a37f22a386a3 100644
+--- a/pkgs/development/python-modules/zigpy-znp/default.nix
++++ b/pkgs/development/python-modules/zigpy-znp/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "zigpy-cc";
-   version = "0.5.2";
-+  format = "setuptools";
-+
-   # https://github.com/Martiusweb/asynctest/issues/152
-   # broken by upstream python bug with asynctest and
-   # is used exclusively by home-assistant with python 3.8
-@@ -39,10 +42,16 @@ buildPythonPackage rec {
-     "test_incoming_msg"
-     "test_incoming_msg2"
-     "test_deser"
-+    # Fails in sandbox
-+    "tests/test_application.py "
-+  ];
-+
-+  pythonImportsCheck = [
-+    "zigpy_cc"
+   pname = "zigpy-znp";
+-  version = "0.7.0";
++  version = "0.8.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0h6dclz4q4lvmapzpslh8kb0aihdjddbkxc4zc981glbip89li5w";
++    sha256 = "sha256-sGwZL2AOCEWO9xl3HPHBGEFQ5NVk6CeuX9lt8ez8MFE=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -45,7 +45,7 @@ buildPythonPackage rec {
+     pytest-mock
+     pytest-timeout
+     pytestCheckHook
+-  ]  ++ lib.optionals (pythonOlder "3.8") [
++  ] ++ lib.optionals (pythonOlder "3.8") [
+     asynctest
+   ];
+ 
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
    ];
  
    meta = with lib; {
--    description = "A library which communicates with Texas Instruments CC2531 radios for zigpy";
-+    description = "Library which communicates with Texas Instruments CC2531 radios for zigpy";
-     homepage = "https://github.com/zigpy/zigpy-cc";
+-    description = "Python library for zigpy which communicates with TI ZNP radios";
++    description = "Library for zigpy which communicates with TI ZNP radios";
+     homepage = "https://github.com/zigpy/zigpy-znp";
      license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ etu mvnetbiz ];
+     maintainers = with maintainers; [ mvnetbiz ];
