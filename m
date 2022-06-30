@@ -1,15 +1,15 @@
-From: "mpasternacki" <mpasternacki@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs 2.15 fails to build with kernel 5.18.6
-Date: Thu, 30 Jun 2022 09:09:16 +0000
-Message-ID: <179551.c1170965586@nixpkgs.nixlore.dev>
-In-Reply-To: <179551@nixpkgs.nixlore.dev>
-References: <179551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.7 -> 9.2.8
+Date: Thu, 30 Jun 2022 09:14:25 +0000
+Message-ID: <179531.merged.1656580465@nixpkgs.nixlore.dev>
+In-Reply-To: <179531@nixpkgs.nixlore.dev>
+References: <179531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179551#issuecomment-1170965586
-X-GitHub-Login: mpasternacki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179531
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commits fixing https://github.com/openzfs/zfs/pull/13575 don't apply cleanly to 2.1.5 release, but I managed to cherry-pick the ones that fix NixOS build. I'm typing this comment from NixOS ZFS root on 5.18 now. Here's the overlay: https://gist.github.com/mpasternacki/819b7ff33c0df3f37b5687cfdeabf954
+Merged into master as 0e523087a5c1744fc8a4fbd2ac5d61537f579059.
