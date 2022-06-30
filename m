@@ -1,27 +1,17 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
-Date: Thu, 30 Jun 2022 19:48:13 +0000
-Message-ID: <179522.rc911392918@nixpkgs.nixlore.dev>
-In-Reply-To: <179522.rc909385304@nixpkgs.nixlore.dev>
-References: <179522@nixpkgs.nixlore.dev> <179522.rc909385304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.25.18 -> 0.25.21
+Date: Thu, 30 Jun 2022 20:27:20 +0000
+Message-ID: <179404.c1171644623@nixpkgs.nixlore.dev>
+In-Reply-To: <179404@nixpkgs.nixlore.dev>
+References: <179404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r911392918
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179404#issuecomment-1171644623
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
-> @@ -13,31 +17,39 @@ buildGo118Module rec {
-> [...]
-> +    make install INSTALL_DIR=$out/bin
-> +    runHook postInstall
->    '';
->  
->    postInstall = ''
->      wrapProgram $out/bin/colima \
-> -      --prefix PATH : ${lib.makeBinPath [ lima ]}
-> +      --prefix PATH : ${lib.makeBinPath [ lima-unwrapped qemu ]}
+> Testes seems to be still failing.
 
-@06kellyjac This is not needed anymore since we fixed it upstream😃.
+*Now* should be ready :P
