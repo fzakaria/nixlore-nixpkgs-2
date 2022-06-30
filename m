@@ -1,27 +1,45 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "celestefox" <celestefox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] init labplot, cantor and supporting libraries
-Date: Thu, 30 Jun 2022 21:07:48 +0000
-Message-ID: <179752.rc911446044@nixpkgs.nixlore.dev>
-In-Reply-To: <179752.patch.abf66be4b208@nixpkgs.nixlore.dev>
-References: <179752@nixpkgs.nixlore.dev> <179752.patch.abf66be4b208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] (craftos-pc): 2.4.5 -> 2.6.6
+Date: Thu, 30 Jun 2022 21:14:21 +0000
+Message-ID: <179753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179752#discussion_r911446044
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179753
+X-GitHub-Login: celestefox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/cantor.nix b/pkgs/applications/kde/cantor.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +  # optional
-> +  # analitza,
-> +  # julia_17-bin,
-> +  # libqalculate,
-> +  # luajit,
-> +  # python3,
-> +  # R,
-> +  # sage,
+###### Description of changes
 
-I was unsure if there was a better way to provide the backends since I think it links them in the output hence causing total output to grow
+Update to the newest version.
+Also:
+* Adds in most optional dependencies (besides `libharu`)
+* Bundles the rom files (under ComputerCraft Public License, so `free`)
+* packages the headers
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179753
+base-commit: 843db8a0efcdb7f66183c423a4f7bd9a1fe68cb6
