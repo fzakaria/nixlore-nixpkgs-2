@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scala-cli: 0.1.8 -> 0.1.9
-Date: Thu, 30 Jun 2022 20:03:31 +0000
-Message-ID: <179738.c1171624869@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jun 2022 20:04:37 +0000
+Message-ID: <179738.c1171625749@nixpkgs.nixlore.dev>
 In-Reply-To: <179738@nixpkgs.nixlore.dev>
 References: <179738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179738#issuecomment-1171624869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179738#issuecomment-1171625749
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
