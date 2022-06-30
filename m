@@ -1,84 +1,41 @@
-From: "Jan Solanti" <jhs@psonet.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pipewire: 0.3.53 -> 0.3.54
-Date: Thu, 30 Jun 2022 18:49:43 +0000
-Message-ID: <179736.patch.844f03a9dd7e@nixpkgs.nixlore.dev>
-In-Reply-To: <179736@nixpkgs.nixlore.dev>
-References: <179736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solo2-cli: 0.1.1 -> 0.2.0
+Date: Thu, 30 Jun 2022 18:53:34 +0000
+Message-ID: <179737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179736/commits/844f03a9dd7ef3e4f1bd3e15d2fac74cafaccac4
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179737
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/pipewire/daemon/minimal.conf.json      |  2 ++
- pkgs/development/libraries/pipewire/default.nix     | 13 ++-----------
- 2 files changed, 4 insertions(+), 11 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/desktops/pipewire/daemon/minimal.conf.json b/nixos/modules/services/desktops/pipewire/daemon/minimal.conf.json
-index c7f58fd5799a..0f1ebe5749c6 100644
---- a/nixos/modules/services/desktops/pipewire/daemon/minimal.conf.json
-+++ b/nixos/modules/services/desktops/pipewire/daemon/minimal.conf.json
-@@ -91,6 +91,7 @@
-         "adapter.auto-port-config": {
-           "mode": "dsp",
-           "monitor": false,
-+          "control": false,
-           "position": "unknown"
-         }
-       }
-@@ -109,6 +110,7 @@
-         "adapter.auto-port-config": {
-           "mode": "dsp",
-           "monitor": false,
-+          "control": false,
-           "position": "unknown"
-         }
-       }
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 316e412e497e..1f7790294dd1 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -2,7 +2,6 @@
- , lib
- , buildPackages
- , fetchFromGitLab
--, fetchpatch
- , removeReferencesTo
- , python3
- , meson
-@@ -70,7 +69,7 @@ let
- 
-   self = stdenv.mkDerivation rec {
-     pname = "pipewire";
--    version = "0.3.53";
-+    version = "0.3.54";
- 
-     outputs = [
-       "out"
-@@ -88,7 +87,7 @@ let
-       owner = "pipewire";
-       repo = "pipewire";
-       rev = version;
--      sha256 = "sha256-mIrBuJ+Lf5kw7xQ6TQ2mRVrdlhyzG0mw0hK9Y7kR1a4=";
-+      sha256 = "sha256-EFkx/K5v4f7clFguiU1xFt9VacSHeVksRye73rOjPPI=";
-     };
- 
-     patches = [
-@@ -104,14 +103,6 @@ let
-       ./0090-pipewire-config-template-paths.patch
-       # Place SPA data files in lib output to avoid dependency cycles
-       ./0095-spa-data-dir.patch
--
--      # audioconvert: ensure temp buffers are large enough
--      # Fixes a segfault in mpv
--      # Remove when updating past 0.3.53
--      (fetchpatch {
--        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/9af94508886b19bb398f4e2a777447ca42907c2f.patch";
--        sha256 = "sha256-kmtEAWfA1FrmzSwCcGqvoOreY59kmLRQeByxyrSr8tA=";
--      })
-     ];
- 
-     nativeBuildInputs = [
+https://github.com/solokeys/solo2-cli/releases/tag/v0.2.0
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179737
+base-commit: 245e681f105fa7e56a40a0646a01c16b66a736f5
