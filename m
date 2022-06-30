@@ -1,13 +1,13 @@
-From: "tcitworld" <tcitworld@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Thu, 30 Jun 2022 16:11:42 +0000
-Message-ID: <119132.rc911213868@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jun 2022 17:25:27 +0000
+Message-ID: <119132.rc911282489@nixpkgs.nixlore.dev>
 In-Reply-To: <119132.rc780846116@nixpkgs.nixlore.dev>
 References: <119132@nixpkgs.nixlore.dev> <119132.rc780846116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r911213868
-X-GitHub-Login: tcitworld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r911282489
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +        cp -r "${deps}/deps/${pname}/node_modules" "deps/${pname}/node_modules"
 > +        chmod -R +w "deps/${pname}/node_modules"
 
-I plan to give `pluralsh-absinthe-socket-apollo-link` - which is [given in this issue](https://github.com/absinthe-graphql/absinthe-socket/pull/58) - a try, which may partly help here.
+@tcitworld That would be of huge help!
