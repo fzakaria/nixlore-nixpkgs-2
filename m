@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] healthchecks: init at 2.2.1
-Date: Wed, 29 Jun 2022 21:15:35 +0000
-Message-ID: <175919.merged.1656537335@nixpkgs.nixlore.dev>
-In-Reply-To: <175919@nixpkgs.nixlore.dev>
-References: <175919@nixpkgs.nixlore.dev>
+Subject: Re: pyopenssl fails to build on aarch64-darwin
+Date: Thu, 30 Jun 2022 19:43:59 +0000
+Message-ID: <175875.c1171609419@nixpkgs.nixlore.dev>
+In-Reply-To: <175875@nixpkgs.nixlore.dev>
+References: <175875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175919
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175875#issuecomment-1171609419
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a59be4f6c8e77d496039225791fad52ce427a374.
+Not sure how it would be done, but it would be nice if there was some standard workaround for this since so many packages have `pyopenssl` as a dependency, including things like Kitty which is one of the most popular terminal emulators. I've implemented a manual workaround in my own config, but it would be nice if folks less familiar with Nix don't end up updating their channels and running into issues with important packages like Kitty.
