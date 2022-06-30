@@ -1,44 +1,74 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "Philipp Middendorf" <philipp.middendorf@desy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fcppt: 3.5.0 -> 4.2.1
-Date: Thu, 30 Jun 2022 13:39:37 +0000
-Message-ID: <179711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fcppt: 3.5.0 -> 4.2.1
+Date: Thu, 30 Jun 2022 13:39:38 +0000
+Message-ID: <179711.patch.3492b73572c3@nixpkgs.nixlore.dev>
+In-Reply-To: <179711@nixpkgs.nixlore.dev>
+References: <179711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179711/commits/3492b73572c3acde3c8b70d0d9f3852097a53f02
 X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Regular update of fcppt.
-- Remove `metal` which was added for fcppt and is not needed for it anymore.
-- Add mingwW64 as a platform where fcppt builds succesfully. This cascades to "catch2" as well.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] x86_64-windows
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179711
-base-commit: 773140e96dc2d9b29a1ae01d51b2f8f581a1193d
+ pkgs/development/libraries/catch2/default.nix |  2 +-
+ pkgs/development/libraries/fcppt/default.nix  | 18 ++++++++++++------
+ 2 files changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/catch2/default.nix b/pkgs/development/libraries/catch2/default.nix
+index bbbf08c6f070..111f1054f368 100644
+--- a/pkgs/development/libraries/catch2/default.nix
++++ b/pkgs/development/libraries/catch2/default.nix
+@@ -20,6 +20,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://catch-lib.net";
+     license = licenses.boost;
+     maintainers = with maintainers; [ edwtjo knedlsepp ];
+-    platforms = with platforms; unix;
++    platforms = platforms.unix ++ [ "x86_64-windows" ];
+   };
+ }
+diff --git a/pkgs/development/libraries/fcppt/default.nix b/pkgs/development/libraries/fcppt/default.nix
+index 380fdcce29f3..f9259e23c2b6 100644
+--- a/pkgs/development/libraries/fcppt/default.nix
++++ b/pkgs/development/libraries/fcppt/default.nix
+@@ -1,19 +1,25 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, boost, catch2, metal }:
++{ lib, stdenv, fetchFromGitHub, cmake, boost, catch2 }:
+ stdenv.mkDerivation rec {
+   pname = "fcppt";
+-  version = "3.5.0";
++  version = "4.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "freundlich";
+     repo = "fcppt";
+     rev = version;
+-    sha256 = "045cmn4sym6ria96l4fsc1vrs8l4xrl1gzkmja82f4ddj8qkji2f";
++    sha256 = "1pcmi2ck12nanw1rnwf8lmyx85iq20897k6daxx3hw5f23j1kxv6";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ boost catch2 metal ];
++  buildInputs = [ boost catch2 ];
+ 
+-  cmakeFlags = [ "-DCMAKE_SKIP_BUILD_RPATH=false" "-DENABLE_BOOST=true" "-DENABLE_EXAMPLES=true" "-DENABLE_CATCH=true" "-DENABLE_TEST=true" ];
++  cmakeFlags = [
++    "-DCMAKE_SKIP_BUILD_RPATH=false"
++    "-DENABLE_BOOST=true"
++    "-DENABLE_EXAMPLES=true"
++    "-DENABLE_CATCH=true"
++    "-DENABLE_TEST=true"
++  ];
+ 
+   meta = with lib; {
+     description = "Freundlich's C++ toolkit";
+@@ -27,6 +33,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://fcppt.org";
+     license = licenses.boost;
+     maintainers = with maintainers; [ pmiddend ];
+-    platforms = platforms.linux;
++    platforms = [ "x86_64-linux" "x86_64-windows" ];
+   };
+ }
