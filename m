@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.resampy: 0.2.2 -> 0.3.0
-Date: Thu, 30 Jun 2022 21:57:41 +0000
-Message-ID: <179746.merged.1656626261@nixpkgs.nixlore.dev>
-In-Reply-To: <179746@nixpkgs.nixlore.dev>
-References: <179746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonvpn-gui: add glib-networking dependency
+Date: Thu, 30 Jun 2022 22:00:50 +0000
+Message-ID: <179730.c1171720590@nixpkgs.nixlore.dev>
+In-Reply-To: <179730@nixpkgs.nixlore.dev>
+References: <179730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179746
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179730#issuecomment-1171720590
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d91af447511045056eb2936f66c943b34774e0f.
+Result of `nixpkgs-review pr 179730` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- protonvpn-gui
