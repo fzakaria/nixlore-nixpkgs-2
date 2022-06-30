@@ -1,40 +1,44 @@
-From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wandb: 0.12.19 -> 0.12.20
-Date: Thu, 30 Jun 2022 00:24:38 +0000
-Message-ID: <179647.patch.669ae1600ecc@nixpkgs.nixlore.dev>
-In-Reply-To: <179647@nixpkgs.nixlore.dev>
-References: <179647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] java-packages.nix: detect i686 using stdenv.hostPlatform
+Date: Thu, 30 Jun 2022 00:41:01 +0000
+Message-ID: <179648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179647/commits/669ae1600eccb9bf6da057239b652df77524e744
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179648
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wandb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### The problem
 
-diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-index 747f60bc21f8..5bfade16e5c5 100644
---- a/pkgs/development/python-modules/wandb/default.nix
-+++ b/pkgs/development/python-modules/wandb/default.nix
-@@ -39,7 +39,7 @@
- 
- buildPythonPackage rec {
-   pname = "wandb";
--  version = "0.12.19";
-+  version = "0.12.20";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "client";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-eH65vk3Pnm6d4vDiaWbs1tXD0lCRkfOB2hqD9MGxuXY=";
-+    hash = "sha256-zS3DA06uLfUApe0kDAbqPA+2is70bnb9EifgFWqcuRg=";
-   };
- 
-   patches = [
+`java-packages.nix` attempts to automatically decide which java to use for bootstrapping.  When this works, it works well.  However when it fails due to the user setting `config.allowNonSource=false` on a non-x86 platform, the reported failure is extremely confusing and does not mention the `NIXPKGS_ALLOW_NONSOURCE=1` option to proceed, or that `allowNonSource` had anything to do with the eval failure.
+
+###### Why the problem is happening
+
+Currently, `java-packages.nix` makes its detection choice based on `adoptopenjdk.jdk-hotspot.meta.available`.  If the user has set `config.allowNonSource=false` then the `adoptopenjdk-bin` packages will all report `_.meta.available==false`.  If `adoptopenjdk.jdk-hotspot.meta.available==false` then the detection code will proceed to use `callPackage path args`, *even if that package is **also** `meta.unavailable`* for end-user-unfixable reasons.
+
+In the case of `openjdk8`, the `path` passed is a `nix` expression that only works on x86.  The user has two options for continuing the build: buy an x86 machine or add an `allowNonSource` exception for the bootstrap jdk.  The second option is generally preferred, but the user is only offered the first option.
+
+###### The fix for the problem
+
+The following comment appears above the line in `java-packages.nix` which does the automatic selection:
+
+```
+/* adoptopenjdk not available for i686, so fall back to our old builds for bootstrapping */
+```
+
+Since the intent here was to decide based on "i686-ness", let's query the authoritative source for i686ness in nixpkgs: `stdenv.hostPlatform`.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] powerpc64le-linux
+  - [X] x86_64-linux
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179648
+base-commit: 0a471a0b94864675629effcd73e4b62b60cc4bdf
