@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-printers: 2.1.10 -> 2.2.0
-Date: Thu, 30 Jun 2022 01:24:46 +0000
-Message-ID: <179653.c1170650357@nixpkgs.nixlore.dev>
-In-Reply-To: <179653@nixpkgs.nixlore.dev>
-References: <179653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aegisub: add support for aarch64 platforms
+Date: Thu, 30 Jun 2022 01:27:53 +0000
+Message-ID: <179649.rc910529213@nixpkgs.nixlore.dev>
+In-Reply-To: <179649.rc910524072@nixpkgs.nixlore.dev>
+References: <179649@nixpkgs.nixlore.dev> <179649.rc910524072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179653#issuecomment-1170650357
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179649#discussion_r910529213
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pantheon
+> diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
+> @@ -60,58 +70,84 @@ stdenv.mkDerivation rec {
+> [...]
+> +    sed -i '17ilink_directories(${luajit}/lib)' CMakeLists.txt
+> +  '';
+> +
+> +  configurePhase = ''
+> +    export FORCE_GIT_VERSION=${version}
+> +    mkdir build-dir
+> +    cd build-dir
+> +    cmake -DCMAKE_INSTALL_PREFIX=$out ..
+
+I'm doing this because the package doesn't build in either the root or the `build` folder, which is not empty in the repo. #170697 should be relevant.
