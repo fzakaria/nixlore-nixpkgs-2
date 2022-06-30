@@ -1,41 +1,59 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fonttools: fix for darwin
-Date: Thu, 30 Jun 2022 22:56:42 +0000
-Message-ID: <179760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fonttools: fix for aarch64-darwin
+Date: Thu, 30 Jun 2022 22:56:43 +0000
+Message-ID: <179760.patch.8e7f3ac8f6f1@nixpkgs.nixlore.dev>
+In-Reply-To: <179760@nixpkgs.nixlore.dev>
+References: <179760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179760/commits/8e7f3ac8f6f1032f38b53ec7730eea13c919efec
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-matplotlib was broken for darwin in d11da8c226563d50fd2670f2bd5921705fd746b4
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+skia-pathops is broken on aarch64-darwin
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179760
-base-commit: cfc65cc39be0ec25366648620edbc130fa89cbb7
+ pkgs/development/python-modules/fonttools/default.nix    | 8 +++++---
+ pkgs/development/python-modules/skia-pathops/default.nix | 2 ++
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
+index ba9929caacce..88789f6b57f3 100644
+--- a/pkgs/development/python-modules/fonttools/default.nix
++++ b/pkgs/development/python-modules/fonttools/default.nix
+@@ -57,12 +57,14 @@ buildPythonPackage rec {
+ 
+   checkInputs = [
+     pytestCheckHook
+-  ] ++ lib.concatLists (lib.attrVals [
++  ] ++ lib.concatLists (lib.attrVals ([
+     "woff"
+     "interpolatable"
+-    "pathops"
++  ] ++ lib.optionals (!skia-pathops.meta.broken) [
++    "pathops" # broken
++  ] ++ [
+     "repacker"
+-  ] passthru.optional-dependencies);
++  ]) passthru.optional-dependencies);
+ 
+   pythonImportsCheck = [ "fontTools" ];
+ 
+diff --git a/pkgs/development/python-modules/skia-pathops/default.nix b/pkgs/development/python-modules/skia-pathops/default.nix
+index 53d1fb1227d7..28a67e67d91a 100644
+--- a/pkgs/development/python-modules/skia-pathops/default.nix
++++ b/pkgs/development/python-modules/skia-pathops/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , buildPythonPackage
+ , cython
+ , ninja
+@@ -39,5 +40,6 @@ buildPythonPackage rec {
+     homepage = "https://skia.org/dev/present/pathops";
+     license = lib.licenses.bsd3;
+     maintainers = [ lib.maintainers.BarinovMaxim ];
++    broken = stdenv.isDarwin && stdenv.isAarch64; # clang-11: error: the clang compiler does not support '-march=armv7-a'
+   };
+ }
