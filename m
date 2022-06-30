@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [21.11] Linux kernel updates 2022-06-28
-Date: Thu, 30 Jun 2022 16:56:58 +0000
-Message-ID: <179546.merged.1656608218@nixpkgs.nixlore.dev>
-In-Reply-To: <179546@nixpkgs.nixlore.dev>
-References: <179546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hcloud: 1.16.0 -> 1.17.0
+Date: Thu, 30 Jun 2022 17:02:10 +0000
+Message-ID: <179540.c1171468049@nixpkgs.nixlore.dev>
+In-Reply-To: <179540@nixpkgs.nixlore.dev>
+References: <179540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179546
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179540#issuecomment-1171468049
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as f57154d58dbd6d35012fcbf51ced5cfb794141b5.
+#179725
