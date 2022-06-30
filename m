@@ -1,19 +1,15 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-du: 0.5.1 -> 0.6.0
-Date: Thu, 30 Jun 2022 11:01:19 +0000
-Message-ID: <179697.c1171078025@nixpkgs.nixlore.dev>
-In-Reply-To: <179697@nixpkgs.nixlore.dev>
-References: <179697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lagrange: 1.13.6 -> 1.13.7
+Date: Thu, 30 Jun 2022 11:13:06 +0000
+Message-ID: <179674.merged.1656587586@nixpkgs.nixlore.dev>
+In-Reply-To: <179674@nixpkgs.nixlore.dev>
+References: <179674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179697#issuecomment-1171078025
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179674
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179697` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- nix-du
+Merged into master as 926d7dcaf3cd8b19885b0106f7c2c5c1d70026b8.
