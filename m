@@ -1,12 +1,12 @@
 From: "catap" <catap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jprofiler: new package
-Date: Thu, 30 Jun 2022 23:08:19 +0000
-Message-ID: <178813.rc911504036@nixpkgs.nixlore.dev>
-In-Reply-To: <178813.rc911468396@nixpkgs.nixlore.dev>
-References: <178813@nixpkgs.nixlore.dev> <178813.rc911468396@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jun 2022 23:27:20 +0000
+Message-ID: <178813.rc911510822@nixpkgs.nixlore.dev>
+In-Reply-To: <178813.rc911463626@nixpkgs.nixlore.dev>
+References: <178813@nixpkgs.nixlore.dev> <178813.rc911463626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178813#discussion_r911504036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178813#discussion_r911510822
 X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,17 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,100 @@
 > [...]
 > +
-> +let
-> +  inherit (stdenv.hostPlatform) system;
-> +  pname = "jprofiler";
+> +  linux = stdenv.mkDerivation {
+> +    inherit pname version src;
 > +
-> +  # 11.1.4 is the last version which can be unpacked by undmg
-> +  # See: https://github.com/matthewbauer/undmg/issues/9
-> +  version = if stdenv.isLinux then "13.0.2" else "11.1.4";
+> +    nativeBuildInputs = [ makeWrapper ];
+> +
+> +    installPhase = ''
+> +      cp -r . $out
 
-@azahi see example here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/science/math/mkl/default.nix
+The only things that I can remove is a few libraries for unsupported by nixos architectures. It saves something like 10%-15% of diskspace — nothing from my point of view.
+
+"samples" are available via UI
+https://user-images.githubusercontent.com/37775/176794742-e2bc85c7-d489-43f7-ad7e-b58fbc1c2250.png
+ of JProfiler => I really don't think that it is a good idea to remove them:
+https://user-images.githubusercontent.com/37775/176794761-298babdd-0dd7-4d2f-bf81-e20f157a3241.png
