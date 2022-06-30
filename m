@@ -1,38 +1,27 @@
-From: "Enrico Tassi" <Enrico.Tassi@Inria.fr>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mathcomp: 1.14.0 -> 1.15.0
-Date: Thu, 30 Jun 2022 11:41:38 +0000
-Message-ID: <179700.patch.dacf33b2c4e8@nixpkgs.nixlore.dev>
-In-Reply-To: <179700@nixpkgs.nixlore.dev>
-References: <179700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsMusl.colord: fix build
+Date: Thu, 30 Jun 2022 11:46:00 +0000
+Message-ID: <179682.rc910925805@nixpkgs.nixlore.dev>
+In-Reply-To: <179682.rc910909408@nixpkgs.nixlore.dev>
+References: <179682@nixpkgs.nixlore.dev> <179682.rc910909408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179700/commits/dacf33b2c4e811284f2500bd183a02bd2ab128cb
-X-GitHub-Login: gares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179682#discussion_r910925805
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/mathcomp/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
+> @@ -18,14 +18,15 @@
+> [...]
+>  , shared-mime-info
+>  , sane-backends
+>  , docbook_xsl
+>  , docbook_xsl_ns
+>  , docbook_xml_dtd_412
+>  , gtk-doc
+>  , libxslt
+> +, enableDaemon ? !stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isStatic
 
-diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
-index a5cef76a6d7a..50c44103063c 100644
---- a/pkgs/development/coq-modules/mathcomp/default.nix
-+++ b/pkgs/development/coq-modules/mathcomp/default.nix
-@@ -19,6 +19,7 @@ let
-   owner = "math-comp";
-   withDoc = single && (args.withDoc or false);
-   defaultVersion = with versions; switch coq.coq-version [
-+      { case = range "8.13" "8.16"; out = "1.15.0"; }
-       { case = range "8.11" "8.15"; out = "1.14.0"; }
-       { case = range "8.11" "8.15"; out = "1.13.0"; }
-       { case = range "8.10" "8.13"; out = "1.12.0"; }
-@@ -30,6 +31,7 @@ let
-       { case = range "8.5" "8.7";   out = "1.6.4";  }
-     ] null;
-   release = {
-+    "1.15.0".sha256 = "1bp0jxl35ms54s0mdqky15w9af03f3i0n06qk12k4gw1xzvwqv21";
-     "1.14.0".sha256 = "07yamlp1c0g5nahkd2gpfhammcca74ga2s6qr7a3wm6y6j5pivk9";
-     "1.13.0".sha256 = "0j4cz2y1r1aw79snkcf1pmicgzf8swbaf9ippz0vg99a572zqzri";
-     "1.12.0".sha256 = "1ccfny1vwgmdl91kz5xlmhq4wz078xm4z5wpd0jy5rn890dx03wp";
+It works on static — in fact the problem is that rustc assumes that "musl" always means static, and that's why it doesn't work with dynamic musl.
