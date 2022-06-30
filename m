@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sanic-testing: 22.3.0 -> 22.3.1
-Date: Thu, 30 Jun 2022 09:44:57 +0000
-Message-ID: <179645.merged.1656582297@nixpkgs.nixlore.dev>
-In-Reply-To: <179645@nixpkgs.nixlore.dev>
-References: <179645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lagrange: 1.13.6 -> 1.13.7
+Date: Thu, 30 Jun 2022 09:51:21 +0000
+Message-ID: <179674.c1171007922@nixpkgs.nixlore.dev>
+In-Reply-To: <179674@nixpkgs.nixlore.dev>
+References: <179674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179645
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179674#issuecomment-1171007922
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 604ec5b732737dece1151608e00c721454fafc2d.
+Result of `nixpkgs-review pr 179674` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- lagrange
+- lagrange-tui
