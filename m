@@ -1,62 +1,17 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] geant4.data: refactor to use callPackage
-Date: Thu, 30 Jun 2022 15:28:36 +0000
-Message-ID: <179719.patch.6489c1e2a643@nixpkgs.nixlore.dev>
-In-Reply-To: <179719@nixpkgs.nixlore.dev>
-References: <179719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trackma: init at 0.8.4
+Date: Thu, 30 Jun 2022 15:31:33 +0000
+Message-ID: <179715.c1171365693@nixpkgs.nixlore.dev>
+In-Reply-To: <179715@nixpkgs.nixlore.dev>
+References: <179715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179719/commits/6489c1e2a643c4cf7115eacabd31c0cfc898b1de
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179715#issuecomment-1171365693
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should enable some overriding capability.
----
- pkgs/development/libraries/physics/geant4/datasets.nix | 6 +++---
- pkgs/development/libraries/physics/geant4/default.nix  | 5 +----
- 2 files changed, 4 insertions(+), 7 deletions(-)
+> Note that trackma-qt doesn't show anime cover image, and trackma-qt4 is broken.
 
-diff --git a/pkgs/development/libraries/physics/geant4/datasets.nix b/pkgs/development/libraries/physics/geant4/datasets.nix
-index 18809654c467..b1df2875fab7 100644
---- a/pkgs/development/libraries/physics/geant4/datasets.nix
-+++ b/pkgs/development/libraries/physics/geant4/datasets.nix
-@@ -1,10 +1,10 @@
--{ lib, stdenv, fetchurl, geant_version }:
-+{ lib, stdenv, fetchurl, geant4 }:
- 
- let
-   mkDataset = { pname, version, sha256, envvar }:
-     stdenv.mkDerivation {
-       inherit pname version;
--      inherit geant_version;
-+      geant_version = geant4.version;
- 
-       src = fetchurl {
-         url = "https://cern.ch/geant4-data/datasets/${pname}.${version}.tar.gz";
-@@ -15,7 +15,7 @@ let
-       dontBuild = true;
-       dontConfigure = true;
- 
--      datadir = "${placeholder "out"}/share/Geant4-${geant_version}/data/${pname}${version}";
-+      datadir = "${placeholder "out"}/share/Geant4-${geant4.version}/data/${pname}${version}";
-       installPhase = ''
-         mkdir -p $datadir
-         mv ./* $datadir
-diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
-index 8f724e21a0c5..3a23d25d8751 100644
---- a/pkgs/development/libraries/physics/geant4/default.nix
-+++ b/pkgs/development/libraries/physics/geant4/default.nix
-@@ -106,10 +106,7 @@ stdenv.mkDerivation rec {
-   setupHook = ./geant4-hook.sh;
- 
-   passthru = {
--    data = import ./datasets.nix {
--          inherit lib stdenv fetchurl;
--          geant_version = version;
--      };
-+    data = callPackage ./datasets.nix {};
- 
-     tests = callPackage ./tests.nix {};
- 
+Yeah... I'm really having trouble packaging QT stuff (had a similar problem with https://github.com/NixOS/nixpkgs/pull/176331#discussion_r890616151). Should we not expose `trackma-qt` on `all-packages.nix` for now?
