@@ -1,27 +1,31 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phylactery: init at 0.1.1
-Date: Thu, 30 Jun 2022 08:33:33 +0000
-Message-ID: <179425.rc910757257@nixpkgs.nixlore.dev>
-In-Reply-To: <179425.rc909679143@nixpkgs.nixlore.dev>
-References: <179425@nixpkgs.nixlore.dev> <179425.rc909679143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird*: 91.11.0 -> 102.0
+Date: Thu, 30 Jun 2022 08:58:22 +0000
+Message-ID: <179510.rc910781849@nixpkgs.nixlore.dev>
+In-Reply-To: <179510.patch.d5720b7be76f@nixpkgs.nixlore.dev>
+References: <179510@nixpkgs.nixlore.dev> <179510.patch.d5720b7be76f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179425#discussion_r910757257
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179510#discussion_r910781849
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-apps/phylactery.nix b/nixos/tests/web-apps/phylactery.nix
-> @@ -0,0 +1,19 @@
+> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+> @@ -16,6 +16,40 @@ rec {
 > [...]
-> +      library = "/tmp";
 > +    };
-> +  };
+> +  }).override {
+> +    geolocationSupport = false;
+> +    webrtcSupport = false;
 > +
-> +  testScript = ''
-> +    start_all()
-> +    machine.wait_for_unit("phylactery")
-> +    machine.wait_for_open_port(8080)
+> +    pgoSupport = false; # console.warn: feeds: "downloadFeed: network connection unavailable"
+> +  };
+> +  thunderbird = (buildMozillaMach rec {
 
-I added `/` fetching, and HTTP is beyond TCP I suppose, but not much meaningful stuff can really be done here.  I'll add tests to upstream in later releases.
+```suggestion
+  thunderbird-102 = (buildMozillaMach rec {
+```
+
+So that it can be selected by version as well. The primary attribute `thunderbird` can then be an alias that we move when needed.
