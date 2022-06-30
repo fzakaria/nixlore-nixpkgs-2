@@ -1,33 +1,33 @@
 From: "Kylie McClain" <kylie@somas.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] s6-linux-init: 1.0.7.3 -> 1.0.8.0
-Date: Thu, 30 Jun 2022 05:30:00 +0000
-Message-ID: <179668.patch.7429e2ca2f4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] s6-portable-utils: 2.2.4.0 -> 2.2.5.0
+Date: Thu, 30 Jun 2022 05:30:01 +0000
+Message-ID: <179668.patch.d6b430dfd336@nixpkgs.nixlore.dev>
 In-Reply-To: <179668@nixpkgs.nixlore.dev>
 References: <179668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179668/commits/7429e2ca2f4fe1329deb0f03ad03ced4b26c8bf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179668/commits/d6b430dfd33643a5f50d7cf007c25559ea5af72c
 X-GitHub-Login: somasis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/s6-linux-init/default.nix | 4 ++--
+ pkgs/tools/misc/s6-portable-utils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/s6-linux-init/default.nix b/pkgs/os-specific/linux/s6-linux-init/default.nix
-index 199442b65daa..27773a90e283 100644
---- a/pkgs/os-specific/linux/s6-linux-init/default.nix
-+++ b/pkgs/os-specific/linux/s6-linux-init/default.nix
+diff --git a/pkgs/tools/misc/s6-portable-utils/default.nix b/pkgs/tools/misc/s6-portable-utils/default.nix
+index fe6fbf8717c7..490a38e1031b 100644
+--- a/pkgs/tools/misc/s6-portable-utils/default.nix
++++ b/pkgs/tools/misc/s6-portable-utils/default.nix
 @@ -4,8 +4,8 @@ with skawarePackages;
  
  buildPackage {
-   pname = "s6-linux-init";
--  version = "1.0.7.3";
--  sha256 = "sha256-yQblfr/jANwXz7+5wlSvWZaHYt/RYr/gZLTOK9aVp3Y=";
-+  version = "1.0.8.0";
-+  sha256 = "sha256-kgVaeWTPZmBAZq2WSiwjku58XmSCG+AxRsE0Hg2MPcY=";
+   pname = "s6-portable-utils";
+-  version = "2.2.4.0";
+-  sha256 = "sha256-yx7qifAxEAbwEyqkUyT/lvp3VtEaX0Nmxo0ISDnlpW8=";
++  version = "2.2.5.0";
++  sha256 = "sha256-67OfiTT9NvJdMTUuYbvZTcArHp8EQRhQ0v2WWL2RbjY=";
  
-   description = "A set of minimalistic tools used to create a s6-based init system, including a /sbin/init binary, on a Linux kernel";
-   platforms = lib.platforms.linux;
+   description = "A set of tiny general Unix utilities optimized for simplicity and small size";
+ 
