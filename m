@@ -1,16 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [22.05] python3Packages: fix vulnerabilities or mark insecure
-Date: Thu, 30 Jun 2022 15:53:26 +0000
-Message-ID: <178621.c1171389994@nixpkgs.nixlore.dev>
-In-Reply-To: <178621@nixpkgs.nixlore.dev>
-References: <178621@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mirage-vnetif:_0.5.0_=E2=86=92_0.?= =?utf-8?q?6.0?=
+Date: Thu, 30 Jun 2022 15:57:19 +0000
+Message-ID: <178790.merged.1656604639@nixpkgs.nixlore.dev>
+In-Reply-To: <178790@nixpkgs.nixlore.dev>
+References: <178790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178621#issuecomment-1171389994
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178790
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, good question. I assume there probably would be, but I'm not aware of any.
-It's just that I'm hesitant to break people's eval on stable. Although I'm obviously in favor of fixing security issues or marking packages as insecure, if necessary.
+Merged into master as 6724234f2821eafed028c98501edb5a4bfdb9aa3.
