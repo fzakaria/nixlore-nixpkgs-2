@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.gruvbox: unstable-2019-05-05 -> unstable-2022-04-19
-Date: Thu, 30 Jun 2022 13:11:41 +0000
-Message-ID: <176711.merged.1656594701@nixpkgs.nixlore.dev>
-In-Reply-To: <176711@nixpkgs.nixlore.dev>
-References: <176711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: 3.11.6 -> 4.0.1
+Date: Thu, 30 Jun 2022 20:03:02 +0000
+Message-ID: <177052.c1171624450@nixpkgs.nixlore.dev>
+In-Reply-To: <177052@nixpkgs.nixlore.dev>
+References: <177052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176711
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177052#issuecomment-1171624450
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1625f646104a9b87406186df589ecc8a90903b26.
+Can you give me more details please, I can't run the module currently as I am running a mac and aarch64-linux (where apparently nixosTests are just failing)
