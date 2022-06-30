@@ -1,44 +1,58 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pipewire: 0.3.52 -> 0.3.54
-Date: Thu, 30 Jun 2022 18:49:41 +0000
-Message-ID: <179736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pipewire: 0.3.52 -> 0.3.53
+Date: Thu, 30 Jun 2022 18:49:42 +0000
+Message-ID: <179736.patch.a11073eef8f9@nixpkgs.nixlore.dev>
+In-Reply-To: <179736@nixpkgs.nixlore.dev>
+References: <179736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179736/commits/a11073eef8f98d1245266299a21d283ff69bc270
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/0.3.53
-https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/0.3.54
-
-###### Things done
-
-Built pipewire itself & tried running the results, didn't try a full system rebuild.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179736
-base-commit: 9b45da9a60de2962841923ccdb44c2da7ac89e75
+ pkgs/development/libraries/pipewire/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index c60787d5b622..316e412e497e 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -70,7 +70,7 @@ let
+ 
+   self = stdenv.mkDerivation rec {
+     pname = "pipewire";
+-    version = "0.3.52";
++    version = "0.3.53";
+ 
+     outputs = [
+       "out"
+@@ -88,7 +88,7 @@ let
+       owner = "pipewire";
+       repo = "pipewire";
+       rev = version;
+-      sha256 = "sha256-JWmO36+OF2O9sLB+Z0znwm3TH+O+pEv3cXnuwP6Wy1E=";
++      sha256 = "sha256-mIrBuJ+Lf5kw7xQ6TQ2mRVrdlhyzG0mw0hK9Y7kR1a4=";
+     };
+ 
+     patches = [
+@@ -104,11 +104,13 @@ let
+       ./0090-pipewire-config-template-paths.patch
+       # Place SPA data files in lib output to avoid dependency cycles
+       ./0095-spa-data-dir.patch
+-      # Remove 44.1KHz from allowed rates (multiple regressions reported)
+-      # To be removed when 0.3.53 is released
++
++      # audioconvert: ensure temp buffers are large enough
++      # Fixes a segfault in mpv
++      # Remove when updating past 0.3.53
+       (fetchpatch {
+-        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/16a7c274989f47b0c0d8ba192a30316b545bd26a.patch";
+-        sha256 = "sha256-VZ7ChjcR/PGfmH2DmLxfIhd3mj9668l9zLO4k2KBoqg=";
++        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/9af94508886b19bb398f4e2a777447ca42907c2f.patch";
++        sha256 = "sha256-kmtEAWfA1FrmzSwCcGqvoOreY59kmLRQeByxyrSr8tA=";
+       })
+     ];
+ 
