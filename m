@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pikepdf: 5.1.5 -> 5.1.5.post1
-Date: Thu, 30 Jun 2022 22:11:57 +0000
-Message-ID: <179153.merged.1656627117@nixpkgs.nixlore.dev>
-In-Reply-To: <179153@nixpkgs.nixlore.dev>
-References: <179153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [22.05] awscli2: 2.5.6 -> 2.7.9
+Date: Thu, 30 Jun 2022 22:20:14 +0000
+Message-ID: <179393.rc911484520@nixpkgs.nixlore.dev>
+In-Reply-To: <179393.patch.2bd1a2604bb6@nixpkgs.nixlore.dev>
+References: <179393@nixpkgs.nixlore.dev> <179393.patch.2bd1a2604bb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179153
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179393#discussion_r911484520
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51b2b750524b3f99e3a9a96a6950956f5b0e98ed.
+> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+> @@ -67,6 +67,7 @@ with py.pkgs; buildPythonApplication rec {
+>    postPatch = ''
+>      substituteInPlace setup.cfg \
+
+This looks like a good use case for `pythonRelaxDeps`. Maybe in the next bump on `master`.
