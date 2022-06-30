@@ -1,15 +1,42 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mirage-vnetif:_0.5.0_=E2=86=92_0.?= =?utf-8?q?6.0?=
-Date: Thu, 30 Jun 2022 15:57:19 +0000
-Message-ID: <178790.merged.1656604639@nixpkgs.nixlore.dev>
-In-Reply-To: <178790@nixpkgs.nixlore.dev>
-References: <178790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] curl: run tests in passthru
+Date: Thu, 30 Jun 2022 18:36:59 +0000
+Message-ID: <178869.rc911341401@nixpkgs.nixlore.dev>
+In-Reply-To: <178869.rc910452838@nixpkgs.nixlore.dev>
+References: <178869@nixpkgs.nixlore.dev> <178869.rc910452838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178790
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178869#discussion_r911341401
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6724234f2821eafed028c98501edb5a4bfdb9aa3.
+> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+> @@ -177,16 +182,23 @@ stdenv.mkDerivation rec {
+> [...]
+> +      ocaml-curly = useThisCurl ocamlPackages.curly;
+> +      pycurl = useThisCurl python3.pkgs.pycurl;
+> +      php-curl = useThisCurl phpExtensions.curl;
+> +      # error: attribute 'override' missing
+>        # Additional checking with support http3 protocol.
+> -      inherit (nixosTests) nginx-http3;
+> +      # nginx-http3 = useThisCurl nixosTests.nginx-http3;
+> +      nginx-http3 = nixosTests.nginx-http3;
+
+It fails on 2 machines that I tried on and it fails on ofborg
+
+
+```
+client #   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+client #                                  Dload  Upload   Total   Spent    Left  Speed
+client #   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 192.168.2.101:443...
+client # * Connect socket 5 over QUIC to 192.168.2.101:443
+server # [    5.526163] dhcpcd[679]: eth0: soliciting an IPv6 router
+client # * ngtcp2: recvfrom() unexpectedly returned -1
+client # * connect to 192.168.2.101 port 443 failed: Failure when receiving data from the peer
+client # * Failed to connect to acme.test port 443 after 174 ms: Failure when receiving data from the peer
+client #   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+client # * Closing connection 0
+client # curl: (56) ngtcp2: recvfrom() unexpectedly returned -1
+```
