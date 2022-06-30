@@ -1,24 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tcitworld" <tcitworld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpak can't access system fonts and icons
-Date: Fri, 10 Jun 2022 15:57:32 +0000
-Message-ID: <119433.c1152508875@nixpkgs.nixlore.dev>
-In-Reply-To: <119433@nixpkgs.nixlore.dev>
-References: <119433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init Mobilizon
+Date: Thu, 30 Jun 2022 16:11:42 +0000
+Message-ID: <119132.rc911213868@nixpkgs.nixlore.dev>
+In-Reply-To: <119132.rc780846116@nixpkgs.nixlore.dev>
+References: <119132@nixpkgs.nixlore.dev> <119132.rc780846116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119433#issuecomment-1152508875
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r911213868
+X-GitHub-Login: tcitworld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you have home manager, you could try something like the following (untested):
+> diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+> @@ -318,7 +318,8 @@ in rec {
+>          mv $NIX_BUILD_TOP/temp "$PWD/deps/${pname}"
+>          cd $PWD
+>  
+> -        ln -s ${deps}/deps/${pname}/node_modules "deps/${pname}/node_modules"
+> +        cp -r "${deps}/deps/${pname}/node_modules" "deps/${pname}/node_modules"
+> +        chmod -R +w "deps/${pname}/node_modules"
 
-```nix
-home.file.".local/share/flatpak/overrides/global".text = ''
-  [Context]
-  filesystems=/run/current-system/sw/share/X11/fonts:ro;/nix/store:ro
-'';
-```
-
-Or just add those in Flatseal. Or edit the `~/.local/share/flatpak/overrides/global` file manually. That should be slightly safer.
+I plan to give `pluralsh-absinthe-socket-apollo-link` - which is [given in this issue](https://github.com/absinthe-graphql/absinthe-socket/pull/58) - a try, which may partly help here.
