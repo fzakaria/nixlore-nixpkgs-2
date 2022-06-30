@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.karton-mwdb-reporter: unstable-2022-02-22 -> 1.1.0
-Date: Thu, 30 Jun 2022 09:15:24 +0000
-Message-ID: <179589.merged.1656580524@nixpkgs.nixlore.dev>
-In-Reply-To: <179589@nixpkgs.nixlore.dev>
-References: <179589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lagrange: 1.13.6 -> 1.13.7
+Date: Thu, 30 Jun 2022 09:24:08 +0000
+Message-ID: <179674.r1024553879@nixpkgs.nixlore.dev>
+In-Reply-To: <179674@nixpkgs.nixlore.dev>
+References: <179674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179589
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179674#pullrequestreview-1024553879
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 576bc65c5ac542d2b9f17e9332fd778e31cc583c.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
