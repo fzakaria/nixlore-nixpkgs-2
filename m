@@ -1,57 +1,44 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] discord: add openasar option
-Date: Thu, 30 Jun 2022 20:08:55 +0000
-Message-ID: <178507.c1171629376@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jun 2022 21:02:21 +0000
+Message-ID: <178507.c1171672469@nixpkgs.nixlore.dev>
 In-Reply-To: <178507@nixpkgs.nixlore.dev>
 References: <178507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178507#issuecomment-1171629376
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178507#issuecomment-1171672469
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using Discord with OpenASAR is broken:
-```sh
-nix-shell › Discord      
+> Using Discord with OpenASAR is broken:
+
+Interesting, I'm on NixOS unstable (x86-64) locked at `0c4852c7bc40747e734a84a0d234105a4d5c146f` - x86_64. I have  `discord` in the `environment.systemPackages`; I have `discord = super.discord.override { withOpenASAR = true; };` in a `nixpkgs.overlays`; I do have `unzip` in `systemPackages` since that's what I use for extracting zips from CLI.
+
+It does fail to download "the update", but that does not stop it from working.
+
+```
+╭─pedrohlc at laptop in /home/pedrohlc
+╰─λ nowl discord
 [OpenAsar > Init] OpenAsar unstable-2022-06-10
-[OpenAsar > Settings] /home/mihai/.config/discord/settings.json {}
-[OpenAsar > BuildInfo] { releaseChannel: 'stable', version: '0.0.18' }
-[OpenAsar > Modules] Checking
-[OpenAsar > Modules] Update: discord_desktop_core 0 -> 1
-[OpenAsar > Modules] Update: discord_utils 0 -> 1
-[OpenAsar > Modules] Failed install discord_desktop_core Error: spawn unzip ENOENT
-    at Process.ChildProcess._handle.onexit (internal/child_process.js:269:19)
-    at onErrorNT (internal/child_process.js:465:16)
-    at processTicksAndRejections (internal/process/task_queues.js:80:21) {
-  errno: -2,
-  code: 'ENOENT',
-  syscall: 'spawn unzip',
-  path: 'unzip',
-  spawnargs: [
-    '-o',
-    '/home/mihai/.config/discord/0.0.18/modules/pending/discord_desktop_core-1.zip',
-    '-d',
-    '/home/mihai/.config/discord/0.0.18/modules/discord_desktop_core'
-  ]
+[OpenAsar > Settings] /home/pedrohlc/.config/discord/settings.json {
+  BACKGROUND_COLOR: '#202225',
+  OPEN_ON_STARTUP: false,
+  IS_MAXIMIZED: true,
+  IS_MINIMIZED: false,
+  openasar: { setup: true, quickstart: true, cmdPreset: 'perf' }
 }
-[OpenAsar > Modules] Finished discord_desktop_core@1
-```
-
-Reading up on the error message, I decided to `nix shell nixpkgs#unzip` and try again:
-```sh
-nix-shell › Discord
-[OpenAsar > Init] OpenAsar unstable-2022-06-10
-[OpenAsar > Settings] /home/mihai/.config/discord/settings.json {}
 [OpenAsar > BuildInfo] { releaseChannel: 'stable', version: '0.0.18' }
 [OpenAsar > Modules] Checking
-[OpenAsar > Modules] Update: discord_desktop_core 0 -> 1
-[OpenAsar > Modules] Update: discord_utils 0 -> 1
-[OpenAsar > Modules] Finished discord_desktop_core@1
-[OpenAsar > Modules] Failed install discord_utils lchmod (file attributes) error: Operation not supported
-lchmod (file attributes) error: Operation not supported
+Module ./ElectronTestRpc was not included.
+[OpenAsar > AsarUpdate] Updating...
+[Error: EROFS: read-only file system, open '/nix/store/iljc9q2f2k5y7an0ddhcwqd0zcsr288i-discord-0.0.18/opt/Discord/resources/app.asar.download'] {
+  errno: -30,
+  code: 'EROFS',
+  syscall: 'open',
+  path: '/nix/store/iljc9q2f2k5y7an0ddhcwqd0zcsr288i-discord-0.0.18/opt/Discord/resources/app.asar.download'
+} uncaughtException
 ```
-and it keeps doing this over and over.
 
-#### Nixpkgs rev: `16de63fcc54e88b9a106a603038dd5dd2feb21eb`
+Tested on my desktop too, but the configuration is VERY similar. Is that a fresh install where `~/.config/discord` was empty before?
