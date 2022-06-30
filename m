@@ -1,37 +1,19 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos rpi bootloader: install files for raspberry pi 4 (rpi4)
-Date: Thu, 30 Jun 2022 14:52:35 +0000
-Message-ID: <112677.c1171321299@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jun 2022 18:04:46 +0000
+Message-ID: <112677.c1171522652@nixpkgs.nixlore.dev>
 In-Reply-To: <112677@nixpkgs.nixlore.dev>
 References: <112677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112677#issuecomment-1171321299
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112677#issuecomment-1171522652
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I just don't want to merge stuff and then wind up ripping it back
-out after the next release given Samuel's hopes and my agreement.
+> We need this for our network booted Pi 4s.
 
-But also, I've been trying to push this through for a while and life
-complications keep arising, so I understand wanting it merged (or carrying
-it but again, I get it).
+The `boot.loader.raspberrypi` options have *never been needed*, and are more harmful than beneficial. Since way before the introduction of the Raspberry Pi 4 those options have not actually been working as expected. They are present for *legacy* use of *really old* NixOS installs. The main change that matters here was [done in by mid 2019](https://github.com/NixOS/nixpkgs/pull/62462).
 
-So slight "ehhh" from me but not in a "you shouldn't merge this" way.
-
-On Thu, Jun 30, 2022, 7:50 AM Sandro ***@***.***> wrote:
-
-> We need this for our network booted Pi 4s. Tow boot/UEFI is not done by
-> tomorrow and I don't see a reason to block this PR on that.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/112677#issuecomment-1171244934>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AACP25BDWS2NDWRD3HC3SEDVRWQZLANCNFSM4XNVD4JQ>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+Anyway, if they're network booted, then the `boot.loader` options shouldn't apply, no?
