@@ -1,18 +1,22 @@
-From: "Melkor333" <Melkor333@users.noreply.github.com>
+From: "rgo3" <rgo3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rtw89 kernel module broken on current default kernel 5.15
-Date: Thu, 30 Jun 2022 10:03:41 +0000
-Message-ID: <177844.c1171020537@nixpkgs.nixlore.dev>
-In-Reply-To: <177844@nixpkgs.nixlore.dev>
-References: <177844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-buildx: pass version to ldflags
+Date: Thu, 30 Jun 2022 13:23:07 +0000
+Message-ID: <177560.rc911022022@nixpkgs.nixlore.dev>
+In-Reply-To: <177560.rc896088387@nixpkgs.nixlore.dev>
+References: <177560@nixpkgs.nixlore.dev> <177560.rc896088387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177844#issuecomment-1171020537
-X-GitHub-Login: Melkor333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177560#discussion_r911022022
+X-GitHub-Login: rgo3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GlassGhost That is correct, but the current default Kernel is 5.15 (which is also LTS).
-On Kernel 5.16+ you only need `hardware.firmware = [ pkgs.rtw89-firmware ];` which works (i created a [PR in nixos-hardware](https://github.com/NixOS/nixos-hardware/pull/430/files)  to circumvent the broken kernel module by using the latest kernel).
+> diff --git a/pkgs/applications/virtualization/docker/buildx.nix b/pkgs/applications/virtualization/docker/buildx.nix
+> @@ -3,6 +3,7 @@
+>  buildGoModule rec {
+>    pname = "docker-buildx";
+>    version = "0.8.2";
+> +  gitCommit = "6224def4dd2c3d347eee19db595348c50d7cb491";
 
-It's just that the Kernel module does not work anymore. Even if the default kernel is bumped to 5.16+ this will persist for anyone manually setting an older kernel and including the module.
+I removed the hardcoded `gitCommit` field, just showing the release version would already be an improvement for me (and hopefully others). This way there shouldn't be any issues with automatic upgrades.
