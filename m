@@ -1,21 +1,18 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ninja: disable line-clearing with TERM=dumb
-Date: Thu, 30 Jun 2022 11:10:08 +0000
-Message-ID: <179027.c1171085882@nixpkgs.nixlore.dev>
-In-Reply-To: <179027@nixpkgs.nixlore.dev>
-References: <179027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mynewt-newt: 1.7.0 -> 1.10.0
+Date: Thu, 30 Jun 2022 11:26:58 +0000
+Message-ID: <178664.c1171100711@nixpkgs.nixlore.dev>
+In-Reply-To: <178664@nixpkgs.nixlore.dev>
+References: <178664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179027#issuecomment-1171085882
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178664#issuecomment-1171100711
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lets set `TERM=dumb` as default?
+Looks like the darwin build has a regression :eyes: 
+https://hydra.nixos.org/job/nixpkgs/trunk/mynewt-newt.x86_64-darwin
 
-for example, this ninja gives no output
-
-https://github.com/NixOS/nixpkgs/blob/f72be3af76fb7dc45e2088d8cb9aba1e6767a930/pkgs/development/tools/build-managers/gn/generic.nix#L41-L45
-
-or lets patch ninja to detect nix-build's "dumb" terminal
+It will also be nice to remove the unused `fetchpatch` from args (line 1)
