@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revive: init at 1.2.1
-Date: Thu, 30 Jun 2022 07:30:28 +0000
-Message-ID: <176812.r1024399132@nixpkgs.nixlore.dev>
-In-Reply-To: <176812@nixpkgs.nixlore.dev>
-References: <176812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnupg: 2.3.4 -> 2.3.6, patch for CVE-2022-34903
+Date: Thu, 30 Jun 2022 10:06:50 +0000
+Message-ID: <176598.c1171024047@nixpkgs.nixlore.dev>
+In-Reply-To: <176598@nixpkgs.nixlore.dev>
+References: <176598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176812#pullrequestreview-1024399132
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176598#issuecomment-1171024047
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+What's the status here?  A GnuPG vulnerability has [just been disclosed](https://seclists.org/oss-sec/2022/q2/216), and the patch doesn't apply cleanly to 2.3.4, so it would be great to get this in.
