@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
-Date: Thu, 30 Jun 2022 06:00:07 +0000
-Message-ID: <179522.rc910636680@nixpkgs.nixlore.dev>
-In-Reply-To: <179522.rc909375771@nixpkgs.nixlore.dev>
-References: <179522@nixpkgs.nixlore.dev> <179522.rc909375771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add changelogger package
+Date: Thu, 30 Jun 2022 06:32:38 +0000
+Message-ID: <179450.c1170822267@nixpkgs.nixlore.dev>
+In-Reply-To: <179450@nixpkgs.nixlore.dev>
+References: <179450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r910636680
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179450#issuecomment-1170822267
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
-> @@ -13,31 +17,39 @@ buildGo118Module rec {
-> [...]
-> -
-> +    rev = "1cfe5f21ed3769f3248945cb886b73ed3f3f816d";
-> +    sha256 = "kKLqapQbmwmuJ4Vfgjd9HjCVtFIdHpTORI4FSixJGaw=";
->      # We need the git revision
->      leaveDotGit = true;
-> -    postFetch = ''
-> -      git -C $out rev-parse HEAD > $out/.git-revision
-> -      rm -rf $out/.git
-
-WDYM? .git is still being deleted just like before.
+Successfully created backport PR #179677 for `release-22.05`.
