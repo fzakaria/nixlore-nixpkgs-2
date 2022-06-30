@@ -1,15 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] builders/writeHaskell: build with threaded GHC runtime
-Date: Thu, 30 Jun 2022 07:23:43 +0000
-Message-ID: <179586.c1170862139@nixpkgs.nixlore.dev>
-In-Reply-To: <179586@nixpkgs.nixlore.dev>
-References: <179586@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit hash is not deterministic anymore
+Date: Thu, 30 Jun 2022 07:37:57 +0000
+Message-ID: <179623.c1170874839@nixpkgs.nixlore.dev>
+In-Reply-To: <179623@nixpkgs.nixlore.dev>
+References: <179623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179586#issuecomment-1170862139
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179623#issuecomment-1170874839
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also GHC is moving in the direction of making threaded the default: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/538
+> The second bug is that specifying `leaveDotGit=true` produces non deterministic results. Evidence for this is provided by the following experiment:
+
+This is a [known and longstanding issue](https://github.com/NixOS/nixpkgs/issues/8567).
