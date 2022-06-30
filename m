@@ -1,39 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python310Packages.bellows: 0.30.0 -> 0.31.0
-Date: Thu, 30 Jun 2022 22:12:44 +0000
-Message-ID: <179755.patch.d7b2c48af797@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python310Packages.zigpy-cc: disable failing test
+Date: Thu, 30 Jun 2022 22:12:45 +0000
+Message-ID: <179755.patch.31fb813a073b@nixpkgs.nixlore.dev>
 In-Reply-To: <179755@nixpkgs.nixlore.dev>
 References: <179755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179755/commits/d7b2c48af797e6c1ee864fd045fe6cfbb8b74a63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179755/commits/31fb813a073b490c62e4dc5fa9ca0f57308cca6a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bellows/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/zigpy-cc/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index 531f05844f54..d2ba3e77ee62 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/zigpy-cc/default.nix b/pkgs/development/python-modules/zigpy-cc/default.nix
+index 376b74c266cb..a89ad26ae78f 100644
+--- a/pkgs/development/python-modules/zigpy-cc/default.nix
++++ b/pkgs/development/python-modules/zigpy-cc/default.nix
+@@ -7,11 +7,14 @@
+ , pytest-asyncio
+ , pytestCheckHook
+ , pythonOlder
+-, zigpy }:
++, zigpy
++}:
  
  buildPythonPackage rec {
-   pname = "bellows";
--  version = "0.30.0";
-+  version = "0.31.0";
-   format = "setuptools";
+   pname = "zigpy-cc";
+   version = "0.5.2";
++  format = "setuptools";
++
+   # https://github.com/Martiusweb/asynctest/issues/152
+   # broken by upstream python bug with asynctest and
+   # is used exclusively by home-assistant with python 3.8
+@@ -39,10 +42,16 @@ buildPythonPackage rec {
+     "test_incoming_msg"
+     "test_incoming_msg2"
+     "test_deser"
++    # Fails in sandbox
++    "tests/test_application.py "
++  ];
++
++  pythonImportsCheck = [
++    "zigpy_cc"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "bellows";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-epsE/VKK6LwMVbkx5PWgAxZ62PO4udCFr3jYi0MrUpI=";
-+    sha256 = "sha256-8pw139TNY7LE7x13JfgxcUVWFIXVj4FiEvqdUh+xcl8=";
-   };
- 
-   propagatedBuildInputs = [
+   meta = with lib; {
+-    description = "A library which communicates with Texas Instruments CC2531 radios for zigpy";
++    description = "Library which communicates with Texas Instruments CC2531 radios for zigpy";
+     homepage = "https://github.com/zigpy/zigpy-cc";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ etu mvnetbiz ];
