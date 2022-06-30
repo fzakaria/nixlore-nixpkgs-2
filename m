@@ -1,58 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python310Packages.zigpy-znp: 0.7.0 -> 0.8.0
-Date: Thu, 30 Jun 2022 22:12:46 +0000
-Message-ID: <179755.patch.46d66bd76b4d@nixpkgs.nixlore.dev>
-In-Reply-To: <179755@nixpkgs.nixlore.dev>
-References: <179755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.resampy: 0.2.2 -> 0.3.0
+Date: Thu, 30 Jun 2022 22:16:00 +0000
+Message-ID: <179746.r1025544578@nixpkgs.nixlore.dev>
+In-Reply-To: <179746@nixpkgs.nixlore.dev>
+References: <179746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179755/commits/46d66bd76b4d0324f1903eb11eb764d83b6f523c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179746#pullrequestreview-1025544578
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zigpy-znp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
-index 31a45ab64477..a37f22a386a3 100644
---- a/pkgs/development/python-modules/zigpy-znp/default.nix
-+++ b/pkgs/development/python-modules/zigpy-znp/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "zigpy-znp";
--  version = "0.7.0";
-+  version = "0.8.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0h6dclz4q4lvmapzpslh8kb0aihdjddbkxc4zc981glbip89li5w";
-+    sha256 = "sha256-sGwZL2AOCEWO9xl3HPHBGEFQ5NVk6CeuX9lt8ez8MFE=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
-     pytest-mock
-     pytest-timeout
-     pytestCheckHook
--  ]  ++ lib.optionals (pythonOlder "3.8") [
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-     asynctest
-   ];
- 
-@@ -54,7 +54,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    description = "Python library for zigpy which communicates with TI ZNP radios";
-+    description = "Library for zigpy which communicates with TI ZNP radios";
-     homepage = "https://github.com/zigpy/zigpy-znp";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ mvnetbiz ];
+LGTM
+
+Result of nixpkgs-review pr 179746 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+
+- python310Packages.librosa
+- python310Packages.resampy
+- python39Packages.librosa
+- python39Packages.resampy
+- tts
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
