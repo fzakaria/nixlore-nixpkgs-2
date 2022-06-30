@@ -1,19 +1,17 @@
 From: "sinuscosinustan" <sinuscosinustan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-22.05] Add changelogger package
-Date: Thu, 30 Jun 2022 09:44:13 +0000
-Message-ID: <179677.c1171000787@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jun 2022 09:44:36 +0000
+Message-ID: <179677.r1024581651@nixpkgs.nixlore.dev>
 In-Reply-To: <179677@nixpkgs.nixlore.dev>
 References: <179677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179677#issuecomment-1171000787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179677#pullrequestreview-1024581651
 X-GitHub-Login: sinuscosinustan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179677` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- changelogger
+Reviewed-by: sinuscosinustan <sinuscosinustan@users.noreply.github.com>
