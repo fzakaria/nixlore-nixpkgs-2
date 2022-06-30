@@ -1,96 +1,45 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nearcore: 1.27.0 -> 1.28.0
-Date: Thu, 30 Jun 2022 08:50:49 +0000
-Message-ID: <179685.patch.ac9b3799d2f7@nixpkgs.nixlore.dev>
-In-Reply-To: <179685@nixpkgs.nixlore.dev>
-References: <179685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] top-level/linux-kernels.nix: add vendor kernels note
+Date: Thu, 30 Jun 2022 08:51:39 +0000
+Message-ID: <179686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179685/commits/ac9b3799d2f7b43cb59072f87594a322b26c195d
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179686
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...01-make-near-test-contracts-optional.patch | 42 +++++++++++++++++++
- .../blockchains/nearcore/default.nix          |  8 ++--
- 2 files changed, 47 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/blockchains/nearcore/0001-make-near-test-contracts-optional.patch
+###### Description of changes
 
-diff --git a/pkgs/applications/blockchains/nearcore/0001-make-near-test-contracts-optional.patch b/pkgs/applications/blockchains/nearcore/0001-make-near-test-contracts-optional.patch
-new file mode 100644
-index 000000000000..38292349f88e
---- /dev/null
-+++ b/pkgs/applications/blockchains/nearcore/0001-make-near-test-contracts-optional.patch
-@@ -0,0 +1,42 @@
-+From 14635f8a87423f7682e22c4d4bc34551cfe1d10d Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
-+Date: Thu, 30 Jun 2022 07:33:44 +0000
-+Subject: [PATCH] make near-test-contracts optional
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
-+---
-+ Cargo.lock                    | 1 -
-+ tools/state-viewer/Cargo.toml | 2 +-
-+ 2 files changed, 1 insertion(+), 2 deletions(-)
-+
-+diff --git a/Cargo.lock b/Cargo.lock
-+index e1d8b2a83..3317587f5 100644
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -5253,7 +5253,6 @@ dependencies = [
-+  "near-primitives",
-+  "near-primitives-core",
-+  "near-store",
-+- "near-test-contracts",
-+  "nearcore",
-+  "node-runtime",
-+  "once_cell",
-+diff --git a/tools/state-viewer/Cargo.toml b/tools/state-viewer/Cargo.toml
-+index 02346bf71..51cfc4cb5 100644
-+--- a/tools/state-viewer/Cargo.toml
-++++ b/tools/state-viewer/Cargo.toml
-+@@ -30,7 +30,7 @@ near-network = { path = "../../chain/network" }
-+ near-primitives = { path = "../../core/primitives" }
-+ near-primitives-core = { path = "../../core/primitives-core" }
-+ near-store = { path = "../../core/store" }
-+-near-test-contracts = { path = "../../runtime/near-test-contracts" }
-++#near-test-contracts = { path = "../../runtime/near-test-contracts" }
-+ nearcore = { path = "../../nearcore" }
-+ node-runtime = { path = "../../runtime/runtime" }
-+ 
-+-- 
-+2.36.1
-+
-diff --git a/pkgs/applications/blockchains/nearcore/default.nix b/pkgs/applications/blockchains/nearcore/default.nix
-index 2c5f97c9c78e..c0c2e186770d 100644
---- a/pkgs/applications/blockchains/nearcore/default.nix
-+++ b/pkgs/applications/blockchains/nearcore/default.nix
-@@ -4,7 +4,7 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "nearcore";
--  version = "1.27.0";
-+  version = "1.28.0";
- 
-   # https://github.com/near/nearcore/tags
-   src = fetchFromGitHub {
-@@ -12,10 +12,12 @@ rustPlatform.buildRustPackage rec {
-     repo = "nearcore";
-     # there is also a branch for this version number, so we need to be explicit
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-B9HqUa0mBSvsCPzxPt4NqpV99rV4lmQ9Q/z9lxob9oM=";
-+
-+    sha256 = "sha256-DRVlD74XTYgy3GeUd/7OIl2aie8nEJLmrmmkwPRkrA8=";
-   };
- 
--  cargoSha256 = "sha256-6GIt3J6y/O8XaHQJKRSPRgK2XbghMLif4e2Btdww9Ng=";
-+  cargoSha256 = "sha256-hTqje17EdVkgqReuLnizaK3cBJuqXJXC6x5NuoKJLbs=";
-+  cargoPatches = [ ./0001-make-near-test-contracts-optional.patch ];
- 
-   postPatch = ''
-     substituteInPlace neard/build.rs \
+This codifies existing practice of avoiding adding new vendor kernels
+to Nixpkgs.
+
+Hopefully I've put this comment at the place in the file somebody
+hoping to add a new vendor kernel would be most likely to look.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179686
+base-commit: b44f6df49725d9d968dc14e97cfcb0d21f8368d3
