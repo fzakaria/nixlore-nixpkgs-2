@@ -1,45 +1,38 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cachix-agent: expose verbose option
-Date: Thu, 30 Jun 2022 15:28:34 +0000
-Message-ID: <179720.patch.728605f042de@nixpkgs.nixlore.dev>
-In-Reply-To: <179720@nixpkgs.nixlore.dev>
-References: <179720@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] geant4: propagate wrapQtAppsHook if enableQt
+Date: Thu, 30 Jun 2022 15:28:35 +0000
+Message-ID: <179719.patch.714b6a7665d8@nixpkgs.nixlore.dev>
+In-Reply-To: <179719@nixpkgs.nixlore.dev>
+References: <179719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179720/commits/728605f042deceb41eaf514b6f1b7511c9719804
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179719/commits/714b6a7665d86acecea99e52e3e2af19bdb5712b
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 989565d67661918799c6190a43db60590600dd01)
 ---
- nixos/modules/services/system/cachix-agent/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/physics/geant4/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/system/cachix-agent/default.nix b/nixos/modules/services/system/cachix-agent/default.nix
-index 30c0b1809679..3d2e9bc374ba 100644
---- a/nixos/modules/services/system/cachix-agent/default.nix
-+++ b/nixos/modules/services/system/cachix-agent/default.nix
-@@ -17,6 +17,12 @@ in {
-       defaultText = "config.networking.hostName";
-     };
+diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
+index 6c143de91a19..8f724e21a0c5 100644
+--- a/pkgs/development/libraries/physics/geant4/default.nix
++++ b/pkgs/development/libraries/physics/geant4/default.nix
+@@ -81,11 +81,12 @@ stdenv.mkDerivation rec {
  
-+    verbose = mkOption {
-+      type = types.bool;
-+      description = "Enable verbose output";
-+      default = false;
-+    };
-+
-     profile = mkOption {
-       type = types.nullOr types.str;
-       default = null;
-@@ -54,7 +60,7 @@ in {
-       serviceConfig = {
-         Restart = "on-failure";
-         EnvironmentFile = cfg.credentialsFile;
--        ExecStart = "${cfg.package}/bin/cachix deploy agent ${cfg.name} ${if cfg.profile != null then profile else ""}";
-+        ExecStart = "${cfg.package}/bin/cachix ${lib.optionalString cfg.verbose "--verbose"} deploy agent ${cfg.name} ${if cfg.profile != null then profile else ""}";
-       };
-     };
-   };
+   nativeBuildInputs =  [
+     cmake
+-  ] ++ lib.optionals enableQt [
+-    wrapQtAppsHook
+   ];
+ 
+-  dontWrapQtApps = !enableQt;
++  propagatedNativeBuildInputs = lib.optionals enableQt [
++    wrapQtAppsHook
++  ];
++  dontWrapQtApps = true; # no binaries
+ 
+   buildInputs = [ libGLU xlibsWrapper libXmu ]
+     ++ lib.optionals enableInventor [ libXpm coin3d soxt motif ]
