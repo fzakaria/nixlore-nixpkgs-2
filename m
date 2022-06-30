@@ -1,43 +1,32 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] generic-updater: fix nix edit command line
-Date: Thu, 30 Jun 2022 19:05:00 +0000
-Message-ID: <179740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] generic-updater: fix nix edit command line
+Date: Thu, 30 Jun 2022 19:05:01 +0000
+Message-ID: <179740.patch.cb9a33497fb9@nixpkgs.nixlore.dev>
+In-Reply-To: <179740@nixpkgs.nixlore.dev>
+References: <179740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179740/commits/cb9a33497fb96262973c4c64ca767cb09e568dbc
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes nix edit command line. Recently `nix edit` works only with `--extra-experimental-features nix-command`.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/179602
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Recently `nix edit` works only with `--extra-experimental-features nix-command`
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179740
-base-commit: bb0b02cc71995ce9764d75a8240e5bbc1b813353
+ pkgs/common-updater/generic-updater.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/common-updater/generic-updater.nix b/pkgs/common-updater/generic-updater.nix
+index df47df14b85b..7a919ff5845e 100644
+--- a/pkgs/common-updater/generic-updater.nix
++++ b/pkgs/common-updater/generic-updater.nix
+@@ -92,7 +92,7 @@ let
+     if [ -n "$latest_tag" ]; then
+       # print commands to commit the changes
+       if [ "$version" != "$latest_tag" ]; then
+-        pfile=$(EDITOR=echo ${nix}/bin/nix edit -f. "$attr_path")
++        pfile=$(EDITOR=echo ${nix}/bin/nix edit --extra-experimental-features nix-command -f. "$attr_path")
+         echo "   git add $pfile " >> ${fileForGitCommands}
+         echo "   git commit -m '$attr_path: $version -> $latest_tag'" >> ${fileForGitCommands}
+       fi
