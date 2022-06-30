@@ -1,20 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lagrange: 1.13.6 -> 1.13.7
-Date: Thu, 30 Jun 2022 09:51:21 +0000
-Message-ID: <179674.c1171007922@nixpkgs.nixlore.dev>
-In-Reply-To: <179674@nixpkgs.nixlore.dev>
-References: <179674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sagemaker: 2.96.0 -> 2.97.0
+Date: Thu, 30 Jun 2022 09:58:13 +0000
+Message-ID: <179642.r1024599605@nixpkgs.nixlore.dev>
+In-Reply-To: <179642@nixpkgs.nixlore.dev>
+References: <179642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179674#issuecomment-1171007922
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179642#pullrequestreview-1024599605
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179674` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- lagrange
-- lagrange-tui
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
