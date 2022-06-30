@@ -1,41 +1,91 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nicotine-plus: 3.2.1 -> 3.2.2
-Date: Thu, 30 Jun 2022 19:04:19 +0000
-Message-ID: <179739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nicotine-plus: 3.2.1 -> 3.2.2
+Date: Thu, 30 Jun 2022 19:04:20 +0000
+Message-ID: <179739.patch.7c150316214d@nixpkgs.nixlore.dev>
+In-Reply-To: <179739@nixpkgs.nixlore.dev>
+References: <179739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179739/commits/7c150316214da82f44442acd2ccba59bf2548727
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes: #179349
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179739
-base-commit: ff3d914ad786bf484e04dfaf3990e5d6efaea12b
+ .../soulseek/nicotine-plus/default.nix        | 39 ++++++++++++-------
+ 1 file changed, 25 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/networking/soulseek/nicotine-plus/default.nix b/pkgs/applications/networking/soulseek/nicotine-plus/default.nix
+index 0c614f43f850..4daf11595efa 100644
+--- a/pkgs/applications/networking/soulseek/nicotine-plus/default.nix
++++ b/pkgs/applications/networking/soulseek/nicotine-plus/default.nix
+@@ -1,29 +1,36 @@
+-{ stdenv, lib, fetchFromGitHub, python3Packages, gettext, gdk-pixbuf
+-, gobject-introspection, gtk3, wrapGAppsHook }:
+-
+-with lib;
++{ lib
++, stdenv
++, fetchFromGitHub
++, wrapGAppsHook
++, gdk-pixbuf
++, gettext
++, gobject-introspection
++, gtk3
++, python3Packages
++}:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "nicotine-plus";
+-  version = "3.2.1";
++  version = "3.2.2";
+ 
+   src = fetchFromGitHub {
+-    owner = "Nicotine-Plus";
++    owner = "nicotine-plus";
+     repo = "nicotine-plus";
+     rev = version;
+-    hash = "sha256-3NXlNd3Zy++efnvcnfIOUP83mdJ5h8BmE4a2uWn5CPQ=";
++    sha256 = "sha256-aD5LQ0l6bet/iQKiu1mta4fUeijfip9IdzbGnTkCNdQ=";
+   };
+ 
+   nativeBuildInputs = [ gettext wrapGAppsHook ];
+ 
+-  propagatedBuildInputs = [ gtk3 gdk-pixbuf gobject-introspection ]
+-    ++ (with python3Packages; [ pygobject3 ]);
+-
++  propagatedBuildInputs = [
++    gdk-pixbuf
++    gobject-introspection
++    gtk3
++    python3Packages.pygobject3
++  ];
+ 
+   postInstall = ''
+     ln -s $out/bin/nicotine $out/bin/nicotine-plus
+-    test -e $out/share/applications/org.nicotine_plus.Nicotine.desktop && exit 1
+-    install -D data/org.nicotine_plus.Nicotine.desktop -t $out/share/applications
+   '';
+ 
+   preFixup = ''
+@@ -34,12 +41,16 @@ python3Packages.buildPythonApplication rec {
+ 
+   doCheck = false;
+ 
+-  meta = {
++  meta = with lib; {
+     broken = stdenv.isDarwin;
+     description = "A graphical client for the SoulSeek peer-to-peer system";
++    longDescription = ''
++      Nicotine+ aims to be a pleasant, free and open source (FOSS) alternative
++      to the official Soulseek client, providing additional functionality while
++      keeping current with the Soulseek protocol.
++    '';
+     homepage = "https://www.nicotine-plus.org";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ ehmry klntsky ];
+-    platforms = platforms.unix;
+   };
+ }
