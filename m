@@ -1,17 +1,24 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rare: cleanup
-Date: Thu, 30 Jun 2022 22:08:06 +0000
-Message-ID: <179639.r1025539741@nixpkgs.nixlore.dev>
-In-Reply-To: <179639@nixpkgs.nixlore.dev>
-References: <179639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] u001-font: init at unstable-2016-08-01
+Date: Thu, 30 Jun 2022 22:08:12 +0000
+Message-ID: <179732.rc911479225@nixpkgs.nixlore.dev>
+In-Reply-To: <179732.patch.bcd503e7fc94@nixpkgs.nixlore.dev>
+References: <179732@nixpkgs.nixlore.dev> <179732.patch.bcd503e7fc94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179639#pullrequestreview-1025539741
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179732#discussion_r911479225
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/data/fonts/u001/default.nix b/pkgs/data/fonts/u001/default.nix
+> @@ -0,0 +1,52 @@
+> +{ lib, stdenv, fetchurl, unzip }:
+> +
+> +stdenv.mkDerivation rec {
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+Not sure about this, but wouldn't it be better to use `stdenvNoCC`?
+```suggestion
+stdenvNoCC.mkDerivation rec {
+```
