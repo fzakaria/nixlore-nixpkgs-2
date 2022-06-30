@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.7.0 -> 0.7.2
-Date: Thu, 30 Jun 2022 12:55:47 +0000
-Message-ID: <179688.merged.1656593747@nixpkgs.nixlore.dev>
-In-Reply-To: <179688@nixpkgs.nixlore.dev>
-References: <179688@nixpkgs.nixlore.dev>
+Subject: Re: Cargo doesnt identify rust-toolchain.toml
+Date: Thu, 30 Jun 2022 12:56:39 +0000
+Message-ID: <179575.c1171186725@nixpkgs.nixlore.dev>
+In-Reply-To: <179575@nixpkgs.nixlore.dev>
+References: <179575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179688
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179575#issuecomment-1171186725
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1316546506ad0b591a0e782172abdbc12af349a5.
+Just do whatever you would do on other distributions? Guess there's a bunch of nice tutorials out there.
+
+Also I checked that there was support for custom rust targets in nixpkgs, but broken now for some reason. I would investigate into that later.
