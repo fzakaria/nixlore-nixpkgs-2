@@ -1,58 +1,39 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] colord: make the daemon disablable
-Date: Thu, 30 Jun 2022 07:49:31 +0000
-Message-ID: <179682.patch.46339db687cb@nixpkgs.nixlore.dev>
-In-Reply-To: <179682@nixpkgs.nixlore.dev>
-References: <179682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-update: 0.5.1 -> 0.6.0
+Date: Thu, 30 Jun 2022 07:50:16 +0000
+Message-ID: <179683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179682/commits/46339db687cb7daf92af20db1c14152ade29c4a1
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179683
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can't build the daemon in pkgsMusl, because rustc does not support
-dynamic Musl targets[1].  But it still makes sense to support the rest
-of colord, because an application should still be able to link against
-it to talk to a colord daemon built in some other way (e.g. provided
-by a different distro).
+###### Description of changes
 
-[1]: https://github.com/NixOS/nixpkgs/issues/179242
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/colord/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
-index 079f75c4ca86..77d06a6848ac 100644
---- a/pkgs/tools/misc/colord/default.nix
-+++ b/pkgs/tools/misc/colord/default.nix
-@@ -26,6 +26,7 @@
- , docbook_xml_dtd_412
- , gtk-doc
- , libxslt
-+, enableDaemon ? !stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isStatic
- }:
- 
- stdenv.mkDerivation rec {
-@@ -56,6 +57,7 @@ stdenv.mkDerivation rec {
-     "-Dlibcolordcompat=true"
-     "-Dsane=true"
-     "-Dvapi=true"
-+    "-Ddaemon=${lib.boolToString enableDaemon}"
-     "-Ddaemon_user=colord"
-   ];
- 
-@@ -83,10 +85,11 @@ stdenv.mkDerivation rec {
-     gusb
-     lcms2
-     libgudev
--    polkit
-     sane-backends
-     sqlite
-     systemd
-+  ] ++ lib.optionals enableDaemon [
-+    polkit
-   ];
- 
-   postInstall = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/179683
+base-commit: 7f3cdfd2ba5a05a2d413c2cd9c421a4b0a28ac94
