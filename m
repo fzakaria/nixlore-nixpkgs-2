@@ -1,45 +1,38 @@
 From: "hqurve" <hqurve@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] cantor: init at 23.04.0
-Date: Thu, 30 Jun 2022 21:04:09 +0000
-Message-ID: <179752.patch.abf66be4b208@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] labplot: init at 2.10.0
+Date: Thu, 30 Jun 2022 21:04:10 +0000
+Message-ID: <179752.patch.842704c7cf14@nixpkgs.nixlore.dev>
 In-Reply-To: <179752@nixpkgs.nixlore.dev>
 References: <179752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179752/commits/abf66be4b2088fbd9cd15df81c3e37405f38c7a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179752/commits/842704c7cf148022d3769a824ee24af0e6ea7a40
 X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/cantor.nix  | 109 ++++++++++++++++++++++++++++++
- pkgs/applications/kde/default.nix |   1 +
- pkgs/top-level/all-packages.nix   |   2 +
- 3 files changed, 112 insertions(+)
- create mode 100644 pkgs/applications/kde/cantor.nix
+ .../science/math/labplot/default.nix          | 106 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 108 insertions(+)
+ create mode 100644 pkgs/applications/science/math/labplot/default.nix
 
-diff --git a/pkgs/applications/kde/cantor.nix b/pkgs/applications/kde/cantor.nix
+diff --git a/pkgs/applications/science/math/labplot/default.nix b/pkgs/applications/science/math/labplot/default.nix
 new file mode 100644
-index 000000000000..1c9a9f718a76
+index 000000000000..11309392259d
 --- /dev/null
-+++ b/pkgs/applications/kde/cantor.nix
-@@ -0,0 +1,109 @@
++++ b/pkgs/applications/science/math/labplot/default.nix
+@@ -0,0 +1,106 @@
 +{ lib
-+, mkDerivation
-+
++, stdenv
++, fetchurl
 +, cmake
 +, extra-cmake-modules
-+, makeWrapper
 +, shared-mime-info
++, wrapQtAppsHook
 +
 +, qtbase
-+, qtsvg
-+, qttools
-+, qtwebengine
-+, qtxmlpatterns
-+
-+, poppler
 +
 +, karchive
 +, kcompletion
@@ -52,42 +45,50 @@ index 000000000000..1c9a9f718a76
 +, kio
 +, knewstuff
 +, kparts
-+, kpty
-+, ktexteditor
 +, ktextwidgets
 +, kxmlgui
 +, syntax-highlighting
 +
-+, libspectre
++, gsl
 +
-+# Backends. Set to null if you want to omit from the build
-+, withAnalitza ? true, analitza
-+, wtihJulia ? true, julia
-+, withQalculate ? true, libqalculate
-+, withLua ? true, luajit
-+, withPython ? true, python3
-+, withR ? true, R
-+, withSage ? true, sage, sage-with-env ? sage.with-env
++, poppler
++, fftw
++, hdf5
++, netcdf
++, cfitsio
++, libcerf
++, cantor
++, zlib
++, lz4
++, readstat
++, matio
++, qtserialport
++, discount
 +}:
 +
-+mkDerivation {
-+  pname = "cantor";
++stdenv.mkDerivation rec {
++  pname = "labplot";
++  version = "2.10.0";
++
++  src = fetchurl {
++    url = "https://download.kde.org/stable/labplot/labplot-${version}.tar.xz";
++    sha256 = "sha256-XfxnQxCQSkOHXWnj4mCh/t2WjmwbHs2rp1WrGqOMupA=";
++  };
++
++  cmakeFlags = [
++    # Disable Vector BLF since it depends on DBC parser which fails to be detected
++    "-DENABLE_VECTOR_BLF=OFF"
++  ];
 +
 +  nativeBuildInputs = [
 +    cmake
 +    extra-cmake-modules
-+    makeWrapper
 +    shared-mime-info
-+    qttools
++    wrapQtAppsHook
 +  ];
 +
 +  buildInputs = [
 +    qtbase
-+    qtsvg
-+    qtwebengine
-+    qtxmlpatterns
-+
-+    poppler
 +
 +    karchive
 +    kcompletion
@@ -100,62 +101,45 @@ index 000000000000..1c9a9f718a76
 +    kio
 +    knewstuff
 +    kparts
-+    kpty
-+    ktexteditor
 +    ktextwidgets
 +    kxmlgui
++
 +    syntax-highlighting
++    gsl
 +
-+    libspectre
-+  ]
-+  # backends
-+  ++ lib.optional withAnalitza analitza
-+  ++ lib.optional wtihJulia julia
-+  ++ lib.optional withQalculate libqalculate
-+  ++ lib.optional withLua luajit
-+  ++ lib.optional withPython python3
-+  ++ lib.optional withR R
-+  ++ lib.optional withSage sage-with-env
-+  ;
-+
-+  qtWrapperArgs = [
-+    "--prefix PATH : ${placeholder "out"}/bin"
++    poppler
++    fftw
++    hdf5
++    netcdf
++    cfitsio
++    libcerf
++    cantor
++    zlib
++    lz4
++    readstat
++    matio
++    qtserialport
++    discount
 +  ];
 +
-+  postInstall = lib.optionalString withSage ''
-+    wrapProgram $out/share/cantor/sagebackend/cantor-execsage \
-+      --prefix PATH : ${sage-with-env}/bin
-+  '';
-+
 +  meta = with lib; {
-+    description = "Front end to powerful mathematics and statistics packages";
-+    homepage = "https://cantor.kde.org/";
-+    license = with licenses; [ bsd3 cc0 gpl2Only gpl2Plus gpl3Only ];
++    description = "LabPlot is a FREE, open source and cross-platform Data Visualization and Analysis software accessible to everyone";
++    homepage = "https://labplot.kde.org";
++    license = with licenses; [ asl20 bsd3 cc-by-30 cc0 gpl2Only gpl2Plus gpl3Only gpl3Plus lgpl3Plus mit ];
 +    maintainers = with maintainers; [ hqurve ];
++    platforms = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 87356823572a..f6988f9831df 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -79,6 +79,7 @@ let
-       bovo = callPackage ./bovo.nix {};
-       calendarsupport = callPackage ./calendarsupport.nix {};
-       colord-kde = callPackage ./colord-kde.nix {};
-+      cantor = callPackage ./cantor.nix {};
-       dolphin = callPackage ./dolphin.nix {};
-       dolphin-plugins = callPackage ./dolphin-plugins.nix {};
-       dragon = callPackage ./dragon.nix {};
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f8b6ffab9979..4c11bacfe3db 100644
+index 4c11bacfe3db..cfa9813b1db9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -37513,6 +37513,8 @@ with pkgs;
+@@ -37533,6 +37533,8 @@ with pkgs;
  
-   brial = callPackage ../development/libraries/science/math/brial { };
+   jags = callPackage ../applications/science/math/jags { };
  
-+  cantor = libsForQt5.cantor;
++  labplot = libsForQt5.callPackage ../applications/science/math/labplot { };
 +
-   clblas = callPackage ../development/libraries/science/math/clblas {
-     inherit (darwin.apple_sdk.frameworks) Accelerate CoreGraphics CoreVideo OpenCL;
-   };
+   lapack = callPackage ../build-support/alternatives/lapack { };
+ 
+   lapack-ilp64 = lapack.override { isILP64 = true; };
