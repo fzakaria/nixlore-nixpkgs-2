@@ -1,33 +1,58 @@
 From: "Kylie McClain" <kylie@somas.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] s6-rc: 0.5.3.1 -> 0.5.3.2
-Date: Thu, 30 Jun 2022 05:30:04 +0000
-Message-ID: <179668.patch.7888993fddb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] s6-portable-utils-man-pages: init at 2.2.5.0.1
+Date: Thu, 30 Jun 2022 05:30:05 +0000
+Message-ID: <179668.patch.04c157c4b6cf@nixpkgs.nixlore.dev>
 In-Reply-To: <179668@nixpkgs.nixlore.dev>
 References: <179668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179668/commits/7888993fddb3f53df1671558d89b5060e2b1db18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179668/commits/04c157c4b6cf68ab2c984c57541e2ef3cb883e7f
 X-GitHub-Login: somasis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/s6-rc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../s6-portable-utils-man-pages/default.nix              | 9 +++++++++
+ pkgs/top-level/all-packages.nix                          | 5 +++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/data/documentation/s6-portable-utils-man-pages/default.nix
 
-diff --git a/pkgs/tools/system/s6-rc/default.nix b/pkgs/tools/system/s6-rc/default.nix
-index 5a1a4b0929cd..0f2662fd7240 100644
---- a/pkgs/tools/system/s6-rc/default.nix
-+++ b/pkgs/tools/system/s6-rc/default.nix
-@@ -4,8 +4,8 @@ with skawarePackages;
+diff --git a/pkgs/data/documentation/s6-portable-utils-man-pages/default.nix b/pkgs/data/documentation/s6-portable-utils-man-pages/default.nix
+new file mode 100644
+index 000000000000..6380071d7629
+--- /dev/null
++++ b/pkgs/data/documentation/s6-portable-utils-man-pages/default.nix
+@@ -0,0 +1,9 @@
++{ lib, buildManPages }:
++
++buildManPages {
++  pname = "s6-portable-utils-man-pages";
++  version = "2.2.5.0.1";
++  sha256 = "sha256-pIh+PKqKJTkaHyYrbWEEzdGDSzEO9E+ekTovu4SVSs4=";
++  description = "Port of the documentation for the s6-portable-utils suite to mdoc";
++  maintainers = [ lib.maintainers.somasis ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 67288bd653a9..bc3db44f54d4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20883,6 +20883,9 @@ with pkgs;
+     s6-networking-man-pages = callPackage ../data/documentation/s6-networking-man-pages {
+       inherit buildManPages;
+     };
++    s6-portable-utils-man-pages = callPackage ../data/documentation/s6-portable-utils-man-pages {
++      inherit buildManPages;
++    };
  
- buildPackage {
-   pname = "s6-rc";
--  version = "0.5.3.1";
--  sha256 = "sha256-BYxu25KLvihOyUtc1xObrPNEcszF/5YDo65qGNU7PBI=";
-+  version = "0.5.3.2";
-+  sha256 = "sha256-TySklmpKo1PSvRqK/Km4jHt70pxGs6Gn9TBWhrnW4Dg=";
+     mdevd = callPackage ../os-specific/linux/mdevd { };
+     nsss = callPackage ../development/libraries/nsss { };
+@@ -25241,6 +25244,8 @@ with pkgs;
  
-   description = "A service manager for s6-based systems";
-   platforms = lib.platforms.unix;
+   s6-networking-man-pages = skawarePackages.s6-networking-man-pages;
+ 
++  s6-portable-utils-man-pages = skawarePackages.s6-portable-utils-man-pages;
++
+   scientifica = callPackage ../data/fonts/scientifica { };
+ 
+   siji = callPackage ../data/fonts/siji
