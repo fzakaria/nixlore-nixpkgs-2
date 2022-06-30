@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
-Date: Thu, 30 Jun 2022 19:02:24 +0000
-Message-ID: <179522.rc911361190@nixpkgs.nixlore.dev>
-In-Reply-To: <179522.rc909375771@nixpkgs.nixlore.dev>
-References: <179522@nixpkgs.nixlore.dev> <179522.rc909375771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktunnel: init at 1.4.8
+Date: Thu, 30 Jun 2022 19:38:02 +0000
+Message-ID: <179416.c1171604810@nixpkgs.nixlore.dev>
+In-Reply-To: <179416@nixpkgs.nixlore.dev>
+References: <179416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r911361190
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179416#issuecomment-1171604810
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
-> @@ -13,31 +17,39 @@ buildGo118Module rec {
-> [...]
-> -
-> +    rev = "1cfe5f21ed3769f3248945cb886b73ed3f3f816d";
-> +    sha256 = "kKLqapQbmwmuJ4Vfgjd9HjCVtFIdHpTORI4FSixJGaw=";
->      # We need the git revision
->      leaveDotGit = true;
-> -    postFetch = ''
-> -      git -C $out rev-parse HEAD > $out/.git-revision
-> -      rm -rf $out/.git
-
-Oh, odd that GitHub didn't label it as outdated.
+I'll merge this from now, but happy to take case of other comments if you have any.
