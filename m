@@ -1,180 +1,279 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] build-support: add src-inspector tools
-Date: Fri, 01 Jul 2022 21:31:36 +0000
-Message-ID: <179845.patch.7af18a869666@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nodePackages: add inspected source provenance information
+Date: Fri, 01 Jul 2022 21:31:37 +0000
+Message-ID: <179845.patch.680cb3c6d9f6@nixpkgs.nixlore.dev>
 In-Reply-To: <179845@nixpkgs.nixlore.dev>
 References: <179845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179845/commits/7af18a869666eae5c472b1ec46ab7896d806620f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179845/commits/680cb3c6d9f6bcb0810d84f8fceaf0e1cd35f752
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-these are tools to firstly inspect the contents of source archives
-for likely binary code and generate a report json structure for an
-attrset of packages.
+generated with:
 
-an inspectedSrcTypesJSONExtension function can then be used to apply
-these inspected sourceTypes to an attrset of packages using the
-mkExtension mechanism
+NIXPKGS_ALLOW_UNFREE=1 NIXPKGS_ALLOW_NONSOURCE=1 nix-build -E 'let pkgs = (import ./. {}); in pkgs.mkInspectedSrcTypesJSON (builtins.removeAttrs pkgs.nodePackages [ "@antora/cli" "coc-sumneko-lua" "eas-cli" "joplin" "thelounge-theme-midnight" ])'
+
+skipping several packages which have dependencies archives that gnu tar
+is unable to extract (also may need some tweaks to work around file
+descriptor limits)
 ---
- pkgs/build-support/src-inspector.nix | 134 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |   2 +
- 2 files changed, 136 insertions(+)
- create mode 100644 pkgs/build-support/src-inspector.nix
+ pkgs/development/node-packages/default.nix    |   3 +-
+ .../inspected-src-types.generated.json        | 228 ++++++++++++++++++
+ 2 files changed, 230 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/node-packages/inspected-src-types.generated.json
 
-diff --git a/pkgs/build-support/src-inspector.nix b/pkgs/build-support/src-inspector.nix
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index 506dc8a525ca..83857a846eb2 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -1,4 +1,4 @@
+-{ config, pkgs, lib, nodejs, stdenv }:
++{ config, pkgs, lib, nodejs, stdenv, inspectedSrcTypesJSONExtension }:
+ 
+ let
+   inherit (lib) composeManyExtensions extends makeExtensible mapAttrs;
+@@ -21,6 +21,7 @@ let
+ 
+   extensions = composeManyExtensions [
+     aliases
++    (inspectedSrcTypesJSONExtension ./inspected-src-types.generated.json)
+     mainProgramOverrides
+     (import ./overrides.nix { inherit pkgs nodejs; })
+   ];
+diff --git a/pkgs/development/node-packages/inspected-src-types.generated.json b/pkgs/development/node-packages/inspected-src-types.generated.json
 new file mode 100644
-index 000000000000..fb0a02cc314a
+index 000000000000..a41b73bf2583
 --- /dev/null
-+++ b/pkgs/build-support/src-inspector.nix
-@@ -0,0 +1,134 @@
-+{ lib
-+, stdenv
-+, unzip
-+, runCommand
-+, writeText
-+, jq
-+}:
-+
-+let
-+  mkSrcInspection = src: stdenv.mkDerivation {
-+    name = "${src.name or "unknown"}-inspection";
-+    inherit src;
-+    sourceRoot = ".";
-+
-+    preUnpack = ''
-+      # a wheel is just a zip file
-+      if [[ "$src" = *.whl ]] ; then
-+        origSrc="$src"
-+        src="$(mktemp -d)/src.zip"
-+        ln -s "$origSrc" "$src"
-+      fi
-+    '';
-+
-+    nativeBuildInputs = [ unzip ];
-+
-+    dontPatch = true;
-+    dontConfigure = true;
-+    dontBuild = true;
-+    dontFixup = true;
-+
-+    installPhase = ''
-+      mkdir -p $out
-+      find . \
-+        -type f \
-+        -size +0c \
-+        -name '*.jar' > $out/binaryBytecode || true
-+      # detect ELF, Mach-O (+multi-arch), PE executables
-+      find . \
-+        -type f \
-+        -size +0c \
-+        -exec sed -e '1b p ; Q1 ; :p ; /^\x7fELF/Q0 ; /^[\xce\xcf]\xfa\xed\xfe/Q0 ; /^\xca\xfe\xba\xbe/Q0 ; /^MZ/Q0 ; Q1' '{}' ';' \
-+        -print > $out/binaryNativeCode || true
-+    '';
-+  };
-+
-+  inspectAllSrcs = allSourceFiles: builtins.mapAttrs (_: mkSrcInspection) allSourceFiles;
-+
-+in rec {
-+  /* Generate a json structure of suspected non-source file contents used by
-+     packages in attrs pkgsForInspection.
-+
-+     Results of the form:
-+
-+     {
-+       "package-attr": {
-+         "src-name": {
-+           "source-type-name": [
-+             "./file/path/in/src"
-+           ]
-+         }
-+       }
-+     }
-+
-+     Packages are expected to have a passthru named `allSourceFiles`, exposing
-+     all upstream source files used by the package as an attrset.
-+  */
-+  mkSrcInspectionReportJSON = pkgsForInspection: runCommand "src-inspection-report.json" {
-+    nativeBuildInputs = [ jq ];
-+    pkgsInspectionsJson = writeText "pkgs-inspections.json" (
-+      builtins.toJSON (builtins.mapAttrs (name: drv:
-+        if (builtins.tryEval (drv.drvPath or null)).success && lib.isDerivation drv && drv ? allSourceFiles
-+        then (inspectAllSrcs drv.allSourceFiles)
-+        else {}
-+      ) pkgsForInspection)
-+    );
-+  } ''
-+    suspectedFilesJsonL="$(mktemp)"
-+
-+    # generate a separate object for each suspected file seen
-+    jq -cr 'to_entries | .[] | . as $pkg | .value
-+      | to_entries | .[] | . as $src | .value
-+      | @sh "export pkgKey=\($pkg.key) srcKey=\($src.key) inspDir=\(.)"' "$pkgsInspectionsJson" | while read -r varDefs ; do
-+      eval "$varDefs"  # unpack variables
-+
-+      find "$inspDir" -type f -size +0c | while read -r inspectionFile ; do
-+        while read -r suspectedFile ; do
-+          export suspectedFile suspectedSrcType="$(basename $inspectionFile)"
-+
-+          jq -cn '{(env.pkgKey): {(env.srcKey): {(env.suspectedSrcType): {(env.suspectedFile): true}}}}' \
-+            >> $suspectedFilesJsonL
-+        done < $inspectionFile
-+      done
-+    done
-+
-+    # merge json-lines to a single final report object
-+    jq 'reduce .[] as $item ({}; . * $item) | .[][][] |= keys' -s $suspectedFilesJsonL > $out
-+  '';
-+
-+  /* Generate an aggregated structure of suspected sourceTypes for packages in
-+     pkgsForInspection based on the contents of their source files.
-+
-+     Results of the form:
-+
-+     {
-+       "package-attr": [
-+         "source-type-name"
-+       ]
-+     }
-+
-+     suitable for use with `applyInspectedSrcTypesJSON`. See mkSrcInspectionReportJSON
-+     for more details.
-+  */
-+  mkInspectedSrcTypesJSON = pkgsForInspection: runCommand "inspected-src-types.json" {
-+    nativeBuildInputs = [ jq ];
-+    reportJSON = mkSrcInspectionReportJSON pkgsForInspection;
-+  } ''
-+    jq '.[] |= ([.[] | keys] | flatten | unique)' "$reportJSON" > "$out"
-+  '';
-+
-+  /* Supplied with the path of a json file containing suspected sourceTypes
-+     (as generated by mkInspectedSrcTypesJSON), returns an extension-function
-+     suitable for applying to an attrset of packages.
-+  */
-+  inspectedSrcTypesJSONExtension = jsonPath: self: super: builtins.mapAttrs (key: value: let
-+      inspectedSrcTypes = builtins.fromJSON (builtins.readFile jsonPath);
-+    in
-+      (if inspectedSrcTypes ? ${key} then value.overrideAttrs (oldAttrs: {
-+        meta = {
-+          sourceProvenance = (oldAttrs.meta.sourceProvenance or [])
-+            ++ (builtins.map (s: lib.sourceTypes.${s}) inspectedSrcTypes.${key});
-+        } // (oldAttrs.meta or {});
-+      }) else value)
-+  ) super;
++++ b/pkgs/development/node-packages/inspected-src-types.generated.json
+@@ -0,0 +1,228 @@
++{
++  "@angular/cli": [
++    "binaryNativeCode"
++  ],
++  "@electron-forge/cli": [
++    "binaryNativeCode"
++  ],
++  "@shopify/cli": [
++    "binaryNativeCode"
++  ],
++  "@tailwindcss/aspect-ratio": [
++    "binaryNativeCode"
++  ],
++  "@tailwindcss/forms": [
++    "binaryNativeCode"
++  ],
++  "@tailwindcss/language-server": [
++    "binaryNativeCode"
++  ],
++  "@tailwindcss/line-clamp": [
++    "binaryNativeCode"
++  ],
++  "@tailwindcss/typography": [
++    "binaryNativeCode"
++  ],
++  "@uppy/companion": [
++    "binaryNativeCode"
++  ],
++  "@vue/cli": [
++    "binaryNativeCode"
++  ],
++  "@withgraphite/graphite-cli": [
++    "binaryNativeCode"
++  ],
++  "@zwave-js/server": [
++    "binaryNativeCode"
++  ],
++  "aws-cdk": [
++    "binaryNativeCode"
++  ],
++  "browser-sync": [
++    "binaryNativeCode"
++  ],
++  "cdktf-cli": [
++    "binaryNativeCode"
++  ],
++  "clipboard-cli": [
++    "binaryNativeCode"
++  ],
++  "coc-explorer": [
++    "binaryNativeCode"
++  ],
++  "coc-java": [
++    "binaryBytecode",
++    "binaryNativeCode"
++  ],
++  "coc-metals": [
++    "binaryNativeCode"
++  ],
++  "coc-pyright": [
++    "binaryNativeCode"
++  ],
++  "diff2html-cli": [
++    "binaryNativeCode"
++  ],
++  "emoj": [
++    "binaryNativeCode"
++  ],
++  "esy": [
++    "binaryNativeCode"
++  ],
++  "expo-cli": [
++    "binaryNativeCode"
++  ],
++  "fast-cli": [
++    "binaryNativeCode"
++  ],
++  "fkill-cli": [
++    "binaryNativeCode"
++  ],
++  "ganache": [
++    "binaryNativeCode"
++  ],
++  "gatsby-cli": [
++    "binaryNativeCode"
++  ],
++  "graphite-cli": [
++    "binaryNativeCode"
++  ],
++  "graphql-cli": [
++    "binaryNativeCode"
++  ],
++  "graphql-language-service-cli": [
++    "binaryNativeCode"
++  ],
++  "ijavascript": [
++    "binaryNativeCode"
++  ],
++  "insect": [
++    "binaryNativeCode"
++  ],
++  "jsonlint": [
++    "binaryBytecode"
++  ],
++  "keyoxide": [
++    "binaryNativeCode"
++  ],
++  "lerna": [
++    "binaryNativeCode"
++  ],
++  "livedown": [
++    "binaryNativeCode"
++  ],
++  "makam": [
++    "binaryNativeCode"
++  ],
++  "mastodon-bot": [
++    "binaryNativeCode"
++  ],
++  "meshcommander": [
++    "binaryNativeCode"
++  ],
++  "mocha": [
++    "binaryNativeCode"
++  ],
++  "node-red": [
++    "binaryNativeCode"
++  ],
++  "nodemon": [
++    "binaryNativeCode"
++  ],
++  "orval": [
++    "binaryNativeCode"
++  ],
++  "parcel": [
++    "binaryNativeCode"
++  ],
++  "parcel-bundler": [
++    "binaryNativeCode"
++  ],
++  "peerflix-server": [
++    "binaryNativeCode"
++  ],
++  "pgrok-build-deps-../../tools/networking/pgrok/build-deps": [
++    "binaryNativeCode"
++  ],
++  "pkg": [
++    "binaryNativeCode"
++  ],
++  "pm2": [
++    "binaryNativeCode"
++  ],
++  "pnpm": [
++    "binaryNativeCode"
++  ],
++  "postcss-cli": [
++    "binaryNativeCode"
++  ],
++  "purty": [
++    "binaryNativeCode"
++  ],
++  "pyright": [
++    "binaryNativeCode"
++  ],
++  "rollup": [
++    "binaryNativeCode"
++  ],
++  "sass": [
++    "binaryNativeCode"
++  ],
++  "serve": [
++    "binaryNativeCode"
++  ],
++  "serverless": [
++    "binaryNativeCode"
++  ],
++  "socket.io": [
++    "binaryNativeCode"
++  ],
++  "svelte-check": [
++    "binaryNativeCode"
++  ],
++  "svelte-language-server": [
++    "binaryNativeCode"
++  ],
++  "tailwindcss": [
++    "binaryNativeCode"
++  ],
++  "teck-programmer": [
++    "binaryNativeCode"
++  ],
++  "textlint-rule-alex": [
++    "binaryNativeCode"
++  ],
++  "thelounge-plugin-closepms": [
++    "binaryNativeCode"
++  ],
++  "thelounge-plugin-giphy": [
++    "binaryNativeCode"
++  ],
++  "thelounge-theme-flat-blue": [
++    "binaryNativeCode"
++  ],
++  "thelounge-theme-flat-dark": [
++    "binaryNativeCode"
++  ],
++  "uppy-companion": [
++    "binaryNativeCode"
++  ],
++  "vercel": [
++    "binaryNativeCode"
++  ],
++  "vue-cli": [
++    "binaryNativeCode"
++  ],
++  "wavedrom-cli": [
++    "binaryNativeCode"
++  ],
++  "webpack-dev-server": [
++    "binaryNativeCode"
++  ],
++  "webtorrent-cli": [
++    "binaryNativeCode"
++  ],
++  "wrangler": [
++    "binaryNativeCode"
++  ]
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23059a6c9b37..e55e1893214e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16812,6 +16812,8 @@ with pkgs;
- 
-   monoDLLFixer = callPackage ../build-support/mono-dll-fixer { };
- 
-+  inherit (callPackage ../build-support/src-inspector.nix {}) mkSrcInspectionReportJSON mkInspectedSrcTypesJSON inspectedSrcTypesJSONExtension;
-+
-   roslyn = callPackage ../development/compilers/roslyn { };
- 
-   msbuild = callPackage ../development/tools/build-managers/msbuild { };
