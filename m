@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ginac: 1.8.2 -> 1.8.3
-Date: Sun, 26 Jun 2022 08:47:17 +0000
-Message-ID: <165866.merged.1656233237@nixpkgs.nixlore.dev>
-In-Reply-To: <165866@nixpkgs.nixlore.dev>
-References: <165866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [Backport release-21.11] keycloak: add support for plugins
+Date: Fri, 01 Jul 2022 21:44:54 +0000
+Message-ID: <165776.c1172733056@nixpkgs.nixlore.dev>
+In-Reply-To: <165776@nixpkgs.nixlore.dev>
+References: <165776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165866
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165776#issuecomment-1172733056
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5837cc7d69a492cf87890b015a61f94682494702.
+Unfortunately NixOS 21.11 has reached its end-of-life status on 2022-07-01, one
+month after the release of NixOS 22.05.
+
+Since we do not accept any changes to its branches anymore, I'm closing this pull
+request.
