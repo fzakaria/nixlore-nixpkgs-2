@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.safety: 1.10.3 -> 2.0.0
-Date: Fri, 01 Jul 2022 07:25:09 +0000
-Message-ID: <179509.c1172028385@nixpkgs.nixlore.dev>
-In-Reply-To: <179509@nixpkgs.nixlore.dev>
-References: <179509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitleaks: 8.8.8 -> 8.8.10
+Date: Fri, 01 Jul 2022 07:57:49 +0000
+Message-ID: <179419.c1172053957@nixpkgs.nixlore.dev>
+In-Reply-To: <179419@nixpkgs.nixlore.dev>
+References: <179419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179509#issuecomment-1172028385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179419#issuecomment-1172053957
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179509` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Should it be installed?
 
-  2 packages built:
+<s>No, it should not.</s>
 
-- safety-cli (python310Packages.safety)
-- python39Packages.safety
+I was wrong. `config` could be needed to deal with the configuration files/templates.
