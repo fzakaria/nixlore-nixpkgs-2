@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.certifi: 2022.05.18.1 -> 2022.06.15
-Date: Fri, 01 Jul 2022 19:07:14 +0000
-Message-ID: <178778.merged.1656702434@nixpkgs.nixlore.dev>
-In-Reply-To: <178778@nixpkgs.nixlore.dev>
-References: <178778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-blackbox-exporter: 0.21.0 -> 0.21.1
+Date: Fri, 01 Jul 2022 19:08:20 +0000
+Message-ID: <179049.merged.1656702500@nixpkgs.nixlore.dev>
+In-Reply-To: <179049@nixpkgs.nixlore.dev>
+References: <179049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178778
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179049
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 68ad68aef246cc6ce7ff80e8014c932af5670014.
+Merged into master as 977a9b915e15514e009e36f14e18590243635daf.
