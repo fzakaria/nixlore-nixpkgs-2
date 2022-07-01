@@ -1,38 +1,19 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Veloren Vulkan launch error
-Date: Fri, 01 Jul 2022 15:37:49 +0000
-Message-ID: <166101.c1172472088@nixpkgs.nixlore.dev>
-In-Reply-To: <166101@nixpkgs.nixlore.dev>
-References: <166101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] nheko: 0.9.2 -> 0.9.3
+Date: Fri, 01 Jul 2022 21:45:03 +0000
+Message-ID: <166068.c1172733124@nixpkgs.nixlore.dev>
+In-Reply-To: <166068@nixpkgs.nixlore.dev>
+References: <166068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166101#issuecomment-1172472088
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166068#issuecomment-1172733124
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems Airshipper & Veloren works fine for me (although Veloren doesn't launch with Wayland, which is weird). The configuration related to graphics I have are:
-> 
-> ```nix
-> {
->   boot.initrd.kernelModules = ["amdgpu"];
->   hardware = {
->     opengl = {
->       driSupport = true;
->       driSupport32Bit = true;
->       enable = true;
->       extraPackages = with pkgs; [amdvlk libvdpau-va-gl vaapiVdpau libva vulkan-loader];
->       extraPackages32 = with pkgs.pkgsi686Linux;
->         [libvdpau-va-gl vaapiVdpau libva vulkan-loader] ++ [pkgs.driversi686Linux.amdvlk];
->     };
->   };
->   services.xserver.videoDrivers = ["amdgpu"];
-> }
-> ```
-> 
-> I have a Ryzen 3 2200g APU so my GPU is just a Vega 8. Could you also post your config related to these, and maybe try mine? FYI this never broke for me, and I never changed my GPU configuration, so I'm not sure how it would regress from 21.11 to 22.05.
-> 
-> vulkaninfo output
+Unfortunately NixOS 21.11 has reached its end-of-life status on 2022-07-01, one
+month after the release of NixOS 22.05.
 
-I tried your configuration. It didn't fix the error.
+Since we do not accept any changes to its branches anymore, I'm closing this pull
+request.
