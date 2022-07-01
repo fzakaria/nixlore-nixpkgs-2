@@ -1,32 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openasar: add unzip; remove autoupdater; unstable-2022-06-10 -> unstable-2022-06-27
-Date: Fri, 01 Jul 2022 19:51:57 +0000
-Message-ID: <179808.rc912219620@nixpkgs.nixlore.dev>
-In-Reply-To: <179808.rc912207025@nixpkgs.nixlore.dev>
-References: <179808@nixpkgs.nixlore.dev> <179808.rc912207025@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jul 2022 19:52:50 +0000
+Message-ID: <179808.rc912220001@nixpkgs.nixlore.dev>
+In-Reply-To: <179808.patch.78abe603afef@nixpkgs.nixlore.dev>
+References: <179808@nixpkgs.nixlore.dev> <179808.patch.78abe603afef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179808#discussion_r912219620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179808#discussion_r912220001
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-> @@ -62,10 +62,17 @@ let
->    };
->    package = if stdenv.isLinux then ./linux.nix else ./darwin.nix;
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
+> @@ -16,7 +16,9 @@ stdenv.mkDerivation {
+> [...]
+>    '';
 >  
-> -  openasar = if withOpenASAR then callPackage ./openasar.nix { } else null;
-> +  # OpenAsar fails with default unzip, throwing  "lchmod (file attributes) error: Operation not supported"
-> +  unzipFix =
-> +    if stdenv.isLinux then
-> +      unzip.overrideAttrs (oldAttrs: {buildFlags = oldAttrs.buildFlags ++ ["LOCAL_UNZIP=-DNO_LCHMOD"];})
+> -  postInstall = lib.strings.optionalString (openasar != null) ''
+> +  postInstall = lib.strings.optionalString withOpenASAR ''
+>      cp -f ${openasar} $out/Applications/${desktopName}.app/Contents/Resources/app.asar
+>    '';
+> +
+> +  buildInputs = lib.optionals withOpenASAR [ unzip ];
 
-```suggestion
-      unzip.overrideAttrs (oldAttrs: {
-        buildFlags = oldAttrs.buildFlags ++ [ "LOCAL_UNZIP=-DNO_LCHMOD" ];
-      })
-```
-
-Also we should maybe change this in unzip for all packages but that should be done in a different PR.
+that should probably be nativeBuildInputs
