@@ -1,16 +1,15 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixes: systemd: Add missing sliceToUnit
-Date: Fri, 01 Jul 2022 20:15:36 +0000
-Message-ID: <179838.c1172683900@nixpkgs.nixlore.dev>
-In-Reply-To: <179838@nixpkgs.nixlore.dev>
-References: <179838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ratman: 0.3.1 -> 0.4.0
+Date: Fri, 01 Jul 2022 20:19:00 +0000
+Message-ID: <179814.merged.1656706740@nixpkgs.nixlore.dev>
+In-Reply-To: <179814@nixpkgs.nixlore.dev>
+References: <179814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179838#issuecomment-1172683900
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179814
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oops I amended a grafted commit 😓 and it did rewrite all the history. I try to restore original PR.
-It seem I can't reopen pull request because of the force push.
+Merged into master as 8b00147f1d20a3d3c4b7dc2a88cdc6c2d648abaf.
