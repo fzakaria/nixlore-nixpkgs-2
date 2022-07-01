@@ -1,40 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python310Packages.certifi: 2022.05.18.1 -> 2022.06.15
-Date: Fri, 01 Jul 2022 21:11:44 +0000
-Message-ID: <179844.patch.f93234530f93@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] Merge staging-next into staging
+Date: Fri, 01 Jul 2022 21:11:45 +0000
+Message-ID: <179844.patch.add6a3b7dc1d@nixpkgs.nixlore.dev>
 In-Reply-To: <179844@nixpkgs.nixlore.dev>
 References: <179844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/f93234530f930393a50bf8341b2e0b5184982937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/add6a3b7dc1d693654e2973456a0d4992cd38911
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/certifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
-index bef7c64ea132..674fc1183d8e 100644
---- a/pkgs/development/python-modules/certifi/default.nix
-+++ b/pkgs/development/python-modules/certifi/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "certifi";
--  version = "2022.05.18.1";
-+  version = "2022.06.15";
- 
-   disabled = pythonOlder "3.5";
- 
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "python-certifi";
-     rev = version;
--    sha256 = "sha256-uDNVzKcT45mz0zXBwPkttKV21fEcgbRamE3+QutNLjA=";
-+    sha256 = "sha256-CKO8wF5FMGLIZbTd7YrKE9OWV9MbfQ2+BMc5IPk1FFU=";
-   };
- 
-   checkInputs = [
+[nixlore: commit add6a3b7dc1d693654e2973456a0d4992cd38911 is a merge and has no patch of its own.]
