@@ -1,15 +1,15 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swaysettings: init at 0.3.0
-Date: Fri, 01 Jul 2022 05:28:30 +0000
-Message-ID: <175197.c1171951125@nixpkgs.nixlore.dev>
-In-Reply-To: <175197@nixpkgs.nixlore.dev>
-References: <175197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lokinet: init at 0.9.9
+Date: Fri, 01 Jul 2022 09:54:38 +0000
+Message-ID: <175335.merged.1656669278@nixpkgs.nixlore.dev>
+In-Reply-To: <175335@nixpkgs.nixlore.dev>
+References: <175335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175197#issuecomment-1171951125
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175335
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased on upstream
+Merged into master as 911a73340c75ac9b6fb0d92aec2c0bff3c9d19a0.
