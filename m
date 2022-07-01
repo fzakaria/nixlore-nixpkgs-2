@@ -1,15 +1,24 @@
-From: "viperML" <viperML@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 0.6.1beta -> 0.8.1beta
-Date: Fri, 01 Jul 2022 20:38:19 +0000
-Message-ID: <179650.c1172697476@nixpkgs.nixlore.dev>
-In-Reply-To: <179650@nixpkgs.nixlore.dev>
-References: <179650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.klein: don't mark as broken
+Date: Fri, 01 Jul 2022 20:43:15 +0000
+Message-ID: <179843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179650#issuecomment-1172697476
-X-GitHub-Login: viperML
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179843
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI uses meson, and the Arch packages too
+#### Copy of commit msg
+The package was fixed for all systems in da4f4e183c1dde9c8481d4719df2c518ea9fa34a.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179843
+base-commit: a8c71a477fa3337c5cde8e5ac8b862c807c0385d
