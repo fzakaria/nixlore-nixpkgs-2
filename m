@@ -1,41 +1,64 @@
 From: "Berk D. Demir" <bdd@mindcast.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] gucci: Disable integration tests.
-Date: Fri, 01 Jul 2022 21:11:02 +0000
-Message-ID: <179844.patch.17672c8de185@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] skeema: Disable tests requiring network & fix deps
+Date: Fri, 01 Jul 2022 21:11:03 +0000
+Message-ID: <179844.patch.1b748f081ad7@nixpkgs.nixlore.dev>
 In-Reply-To: <179844@nixpkgs.nixlore.dev>
 References: <179844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/17672c8de18503137817b66fe9cd640d652f7f8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/1b748f081ad7ef034ce6c7438305d9957e771aec
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version of Ginkgo it relies on might be the problem.
+- Disable the tests requiring access to gitlab.com.
+- Add coreutils to `nativeBuildInputs` for printf and echo binaries.
+- Fix hard coded paths to coreutils binaries.
 
 Bug fixed by #173702 runs the previously skipped tests for this
 package.
 ---
- pkgs/tools/text/gucci/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/tools/system/skeema/default.nix | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/text/gucci/default.nix b/pkgs/tools/text/gucci/default.nix
-index 3e87b7cb79c1..8d9bd5279af0 100644
---- a/pkgs/tools/text/gucci/default.nix
-+++ b/pkgs/tools/text/gucci/default.nix
-@@ -21,6 +21,14 @@ buildGoModule rec {
+diff --git a/pkgs/tools/system/skeema/default.nix b/pkgs/tools/system/skeema/default.nix
+index bf1bacede8d0..4d39e47da591 100644
+--- a/pkgs/tools/system/skeema/default.nix
++++ b/pkgs/tools/system/skeema/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, coreutils }:
  
-   checkFlags = [ "-short" ];
+ buildGoModule rec {
+   pname = "skeema";
+@@ -17,6 +17,29 @@ buildGoModule rec {
  
-+  # Integration tests rely on Ginkgo but fail.
-+  # Related: https://github.com/onsi/ginkgo/issues/602
-+  #
-+  # Disable integration tests.
+   ldflags = [ "-s" "-w" ];
+ 
 +  preCheck = ''
-+    buildFlagsArray+=("-run" "[^(TestIntegration)]")
++    # Disable tests requiring network access to gitlab.com
++    buildFlagsArray+=("-run" "[^(Test(ParseDir(Symlinks|))|DirRelPath)]")
++
++    # Fix tests expecting /usr/bin/printf and /bin/echo
++    substituteInPlace skeema_cmd_test.go \
++      --replace /usr/bin/printf "${coreutils}/bin/printf"
++
++    substituteInPlace internal/fs/dir_test.go \
++      --replace /bin/echo "${coreutils}/bin/echo" \
++      --replace /usr/bin/printf "${coreutils}/bin/printf"
++
++    substituteInPlace internal/applier/ddlstatement_test.go \
++      --replace /bin/echo "${coreutils}/bin/echo"
++
++    substituteInPlace internal/util/shellout_unix_test.go \
++      --replace /bin/echo "${coreutils}/bin/echo" \
++      --replace /usr/bin/printf "${coreutils}/bin/printf"
++
++    substituteInPlace internal/util/shellout_unix_test.go \
++      --replace /bin/echo "${coreutils}/bin/echo"
 +  '';
 +
+   checkFlags = [ "-short" ];
+ 
    meta = with lib; {
-     description = "A simple CLI templating tool written in golang";
-     homepage = "https://github.com/noqcks/gucci";
