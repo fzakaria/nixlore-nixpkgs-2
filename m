@@ -1,58 +1,42 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "alias-dev" <alias-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] systemd: Wrap in LUKS2 tokens
-Date: Fri, 01 Jul 2022 17:05:44 +0000
-Message-ID: <179823.patch.9b3eb998b9d8@nixpkgs.nixlore.dev>
-In-Reply-To: <179823@nixpkgs.nixlore.dev>
-References: <179823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minikube: 1.25.2 -> 1.26.0
+Date: Fri, 01 Jul 2022 17:08:56 +0000
+Message-ID: <179824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179823/commits/9b3eb998b9d85de7d7a11fe6284d10d48bb831af
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179824
+X-GitHub-Login: alias-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pkgs/os-specific/linux/systemd/default.nix
+###### Description of changes
+Updates minikube to 1.26.0 (see [release notes](https://github.com/kubernetes/minikube/releases/tag/v1.26.0)).
 
-Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
+There is a known issue with use of the cri-o runtime in rootless mode in this release, but this can be worked around with containerd (see https://github.com/kubernetes/minikube/issues/14400#issuecomment-1171758619) - is this acceptable or should the update be held off until the cri-o issue is resolved?
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/systemd/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 5007895c006d..ef80fef3ed01 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -7,6 +7,7 @@
- , fetchpatch
- , fetchzip
- , buildPackages
-+, makeBinaryWrapper
- , ninja
- , meson
- , m4
-@@ -353,6 +354,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs =
-     [
-       pkg-config
-+      makeBinaryWrapper
-       gperf
-       ninja
-       meson
-@@ -671,7 +673,15 @@ stdenv.mkDerivation {
-   preFixup = lib.optionalString withEfi ''
-     mv $out/lib/systemd/boot/efi $out/dont-strip-me
-   '';
--  postFixup = lib.optionalString withEfi ''
-+
-+  # Wrap in the correct path for LUKS2 tokens. Must be after the fixup phase
-+  # or the rpath cleanup removes the directories again.
-+  postFixup = lib.optionalString withCryptsetup ''
-+    for f in lib/systemd/systemd-cryptsetup bin/systemd-cryptenroll; do
-+      # This needs to be in LD_LIBRARY_PATH because rpath on a binary is not propagated to libraries using dlopen, in this case `libcryptsetup.so`
-+      wrapProgram $out/$f --prefix LD_LIBRARY_PATH : ${placeholder "out"}/lib/cryptsetup
-+    done
-+  '' + lib.optionalString withEfi ''
-     mv $out/dont-strip-me $out/lib/systemd/boot/efi
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/179824
+base-commit: 567cee83e0e8b61705209661c963eac23d7b9f22
