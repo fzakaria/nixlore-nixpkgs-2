@@ -1,15 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 2.2.5 -> 2.2.6
-Date: Fri, 01 Jul 2022 17:14:02 +0000
-Message-ID: <179820.c1172556939@nixpkgs.nixlore.dev>
-In-Reply-To: <179820@nixpkgs.nixlore.dev>
-References: <179820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arandr: refactor derivation
+Date: Fri, 01 Jul 2022 17:14:15 +0000
+Message-ID: <179747.rc912127883@nixpkgs.nixlore.dev>
+In-Reply-To: <179747.rc911577316@nixpkgs.nixlore.dev>
+References: <179747@nixpkgs.nixlore.dev> <179747.rc911577316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179820#issuecomment-1172556939
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179747#discussion_r912127883
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/tools/X11/arandr/default.nix b/pkgs/tools/X11/arandr/default.nix
+> @@ -1,22 +1,26 @@
+> [...]
+>    inherit (python3Packages) buildPythonApplication docutils pygobject3;
+> +in
+> +buildPythonApplication rec {
+>    pname = "arandr";
+>    version = "0.1.10";
+> -  name = "${pname}-${version}";
+> -in buildPythonApplication rec {
+> -  inherit pname version;
+
+the advantage would just be dropping rec. If keeping it works better in cases of override then it's not worth removing it
