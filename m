@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/85] vscode-extensions.ms-python.python: 2022.0.1814523869 -> 2022.9.11791004
-Date: Fri, 01 Jul 2022 13:55:05 +0000
-Message-ID: <179530.rc911986264@nixpkgs.nixlore.dev>
-In-Reply-To: <179530.patch.ac3fd049456b@nixpkgs.nixlore.dev>
-References: <179530@nixpkgs.nixlore.dev> <179530.patch.ac3fd049456b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 1.86.0 -> 1.87.0
+Date: Fri, 01 Jul 2022 13:55:35 +0000
+Message-ID: <179285.merged.1656683735@nixpkgs.nixlore.dev>
+In-Reply-To: <179285@nixpkgs.nixlore.dev>
+References: <179285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530#discussion_r911986264
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179285
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/requests-toolbelt/default.nix b/pkgs/development/python-modules/requests-toolbelt/default.nix
-> @@ -26,8 +27,9 @@ buildPythonPackage rec {
->    checkInputs = [
->      betamax
->      mock
-> -    pyopenssl
->      pytestCheckHook
-> +  ] ++ lib.optionals (!stdenv.isDarwin || !stdenv.isAarch64) [
-> +    pyopenssl
-
-```suggestion
-```
+Merged into master as fc8b57d850b83a964a2c81c32f9f29d3c5bbf964.
