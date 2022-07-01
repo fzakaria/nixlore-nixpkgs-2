@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc10: 10.3.0 -> 10.4.0
-Date: Fri, 01 Jul 2022 17:42:50 +0000
-Message-ID: <179534.r1026494607@nixpkgs.nixlore.dev>
-In-Reply-To: <179534@nixpkgs.nixlore.dev>
-References: <179534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exim: 4.95 -> 4.96
+Date: Fri, 01 Jul 2022 17:52:31 +0000
+Message-ID: <179328.merged.1656697951@nixpkgs.nixlore.dev>
+In-Reply-To: <179328@nixpkgs.nixlore.dev>
+References: <179328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179534#pullrequestreview-1026494607
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179328
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Merged into master as 8e4b4ec677008cdcdf4f091aaf1f6a75231bc0ec.
