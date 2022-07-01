@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.setuptools-scm: fix cross compile of dependents
-Date: Fri, 01 Jul 2022 13:30:33 +0000
-Message-ID: <179728.merged.1656682233@nixpkgs.nixlore.dev>
-In-Reply-To: <179728@nixpkgs.nixlore.dev>
-References: <179728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metabase: only require jdk11_headless to reduce closure size
+Date: Fri, 01 Jul 2022 13:35:34 +0000
+Message-ID: <179744.r1026230359@nixpkgs.nixlore.dev>
+In-Reply-To: <179744@nixpkgs.nixlore.dev>
+References: <179744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179728
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179744#pullrequestreview-1026230359
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8890d83ecf95ac1d9f16d0c95b84aa05342f81e7.
+Approved.
+
+Yeah! Looks good
+
+Reviewed-by: edude03 <edude03@users.noreply.github.com>
