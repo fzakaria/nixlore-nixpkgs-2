@@ -1,27 +1,27 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lesspipe: 1.85 -> 2.05
-Date: Fri, 01 Jul 2022 07:35:09 +0000
-Message-ID: <178581.rc911695299@nixpkgs.nixlore.dev>
-In-Reply-To: <178581.rc910932566@nixpkgs.nixlore.dev>
-References: <178581@nixpkgs.nixlore.dev> <178581.rc910932566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jprofiler: new package
+Date: Fri, 01 Jul 2022 08:13:12 +0000
+Message-ID: <178813.rc911727066@nixpkgs.nixlore.dev>
+In-Reply-To: <178813.rc911468396@nixpkgs.nixlore.dev>
+References: <178813@nixpkgs.nixlore.dev> <178813.rc911468396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178581#discussion_r911695299
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178813#discussion_r911727066
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lesspipe/default.nix b/pkgs/tools/misc/lesspipe/default.nix
-> @@ -1,35 +1,35 @@
+> diff --git a/pkgs/development/tools/java/jprofiler/default.nix b/pkgs/development/tools/java/jprofiler/default.nix
+> @@ -0,0 +1,100 @@
 > [...]
 > +
-> +  postInstall = ''
-> +    for f in lesspipe.sh lesscomplete; do
-> +      wrapProgram "$out/bin/$f" --prefix-each PATH : "${lib.makeBinPath [ file gnused procps ]}"
-> +    done
-> +  '';
+> +let
+> +  inherit (stdenv.hostPlatform) system;
+> +  pname = "jprofiler";
 > +
->    src = fetchFromGitHub {
+> +  # 11.1.4 is the last version which can be unpacked by undmg
+> +  # See: https://github.com/matthewbauer/undmg/issues/9
+> +  version = if stdenv.isLinux then "13.0.2" else "11.1.4";
 
-Done.
+OK, I guess it's alright then.
