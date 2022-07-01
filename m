@@ -1,32 +1,15 @@
-From: "ajs124" <git@ajs124.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] nss_latest: 3.79 -> 3.80
-Date: Fri, 01 Jul 2022 21:11:40 +0000
-Message-ID: <179844.patch.2999d0186fe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] Merge staging-next into staging
+Date: Fri, 01 Jul 2022 21:11:41 +0000
+Message-ID: <179844.patch.7832edeaf09a@nixpkgs.nixlore.dev>
 In-Reply-To: <179844@nixpkgs.nixlore.dev>
 References: <179844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/2999d0186fe8cbbca282ee1964fbcbbf2073c59d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/7832edeaf09a5693dea6a4814be793e3a3203451
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_80.rst
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index fa99543eb37a..40f88afed29f 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,6 +5,6 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.79";
--  hash = "sha256-698tapZhO2/nCtV56fmD4OlOARAXHPspmdtjPTOUpRQ=";
-+  version = "3.80";
-+  hash = "sha256-wL8f0sfimmsCswliK6r8RD7skMiTS7FV2ku5iYh4S2o=";
- }
+[nixlore: commit 7832edeaf09a5693dea6a4814be793e3a3203451 is a merge and has no patch of its own.]
