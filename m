@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Jupyter kernel: link extra paths and fix missing docs in sagemath jupyter
-Date: Fri, 01 Jul 2022 17:42:04 +0000
-Message-ID: <164048.rc912147222@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jul 2022 17:45:16 +0000
+Message-ID: <164048.rc912149122@nixpkgs.nixlore.dev>
 In-Reply-To: <164048.rc912144964@nixpkgs.nixlore.dev>
 References: <164048@nixpkgs.nixlore.dev> <164048.rc912144964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164048#discussion_r912147222
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164048#discussion_r912149122
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > +  } // lib.optionalAttrs withDoc { extraPaths = { "doc" = "${sagedoc}/share/doc/sage/html/en"; }; };
 
-#179828
+Thanks! For some reason ofBorg didn't catch this when I reviewed the patch back in March.
