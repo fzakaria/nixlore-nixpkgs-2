@@ -1,27 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
-Date: Fri, 01 Jul 2022 20:39:40 +0000
-Message-ID: <179522.rc912239436@nixpkgs.nixlore.dev>
-In-Reply-To: <179522.rc912121241@nixpkgs.nixlore.dev>
-References: <179522@nixpkgs.nixlore.dev> <179522.rc912121241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: reintroduce patch disabling `SEEK_HOLE` in `cp` for darwin x86_64
+Date: Fri, 01 Jul 2022 21:04:51 +0000
+Message-ID: <179109.merged.1656709491@nixpkgs.nixlore.dev>
+In-Reply-To: <179109@nixpkgs.nixlore.dev>
+References: <179109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r912239436
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179109
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
-> @@ -1,54 +1,65 @@
-> [...]
-> -  doCheck = false;
-> +  CGO_ENABLED = 1;
->  
->    preConfigure = ''
-> -    ldflags="-X github.com/abiosoft/colima/config.appVersion=${version}
-> -              -X github.com/abiosoft/colima/config.revision=$(cat .git-revision)"
-> +    ldflags="-s -w -X github.com/abiosoft/colima/config.appVersion=${version} \
-> +    -X github.com/abiosoft/colima/config.revision=$(cat .git-revision)"
-
-I prefer static where possible and the extra stuff in prebuild but thats just me 🤷
+Merged into staging as abcd5002f835e691299fe0959b4cfa86f0028559.
