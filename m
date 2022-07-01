@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dictd: make dict use local server
-Date: Fri, 01 Jul 2022 16:52:54 +0000
-Message-ID: <179442.merged.1656694374@nixpkgs.nixlore.dev>
-In-Reply-To: <179442@nixpkgs.nixlore.dev>
-References: <179442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
+Date: Fri, 01 Jul 2022 17:02:16 +0000
+Message-ID: <179522.rc912121241@nixpkgs.nixlore.dev>
+In-Reply-To: <179522.patch.bcf4d832b25b@nixpkgs.nixlore.dev>
+References: <179522@nixpkgs.nixlore.dev> <179522.patch.bcf4d832b25b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179442
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r912121241
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d002d4a47e706b9e14135e862c6cb9bb71ccf6b.
+> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
+> @@ -1,54 +1,65 @@
+> [...]
+> -  doCheck = false;
+> +  CGO_ENABLED = 1;
+>  
+>    preConfigure = ''
+> -    ldflags="-X github.com/abiosoft/colima/config.appVersion=${version}
+> -              -X github.com/abiosoft/colima/config.revision=$(cat .git-revision)"
+> +    ldflags="-s -w -X github.com/abiosoft/colima/config.appVersion=${version} \
+> +    -X github.com/abiosoft/colima/config.revision=$(cat .git-revision)"
+
+Please set everything static in ldflags attribute.
