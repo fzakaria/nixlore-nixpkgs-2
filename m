@@ -1,29 +1,30 @@
 From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pika: init at 0.0.12
-Date: Fri, 01 Jul 2022 11:37:24 +0000
-Message-ID: <179763.rc911884311@nixpkgs.nixlore.dev>
-In-Reply-To: <179763@nixpkgs.nixlore.dev>
-References: <179763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outils: init at 0.10
+Date: Fri, 01 Jul 2022 11:45:43 +0000
+Message-ID: <179665.rc911889479@nixpkgs.nixlore.dev>
+In-Reply-To: <179665.patch.e5af5577c32c@nixpkgs.nixlore.dev>
+References: <179665@nixpkgs.nixlore.dev> <179665.patch.e5af5577c32c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179763#discussion_r911884311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179665#discussion_r911889479
 X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pika/default.nix b/pkgs/tools/misc/pika/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/tools/misc/outils/default.nix b/pkgs/tools/misc/outils/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +  installPhase = ''
-> +    mkdir -p "$out/Applications/Pika.app"
-> +    cp -R . "$out/Applications/Pika.app"
-> +  '';
 > +
-> +  meta = with lib; {
-> +    homepage = "https://superhighfives.com/pika";
-> +    description = "The modern media player for macOS";
+> +stdenv.mkDerivation rec {
+> +  pname = "outils";
+> +  version = "0.10";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "leahneukirchen";
+> +    repo = "${pname}";
 
-> Pika (pronounced pi·kuh, like picker) is an easy to use, open-source, native colour picker for macOS.
-
-The GitHub page and homepage have a very different description. Am I missing something here?
+```suggestion
+    repo = pname;
+```
+`pname` is already a string. See the [nixpkgs-manual](https://nixos.org/manual/nixpkgs/stable/#sec-syntax)
