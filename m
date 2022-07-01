@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpg_query: not just for x86_64!
-Date: Fri, 01 Jul 2022 05:12:56 +0000
-Message-ID: <179749.merged.1656652376@nixpkgs.nixlore.dev>
-In-Reply-To: <179749@nixpkgs.nixlore.dev>
-References: <179749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arti: init at 0.5.0
+Date: Fri, 01 Jul 2022 05:14:03 +0000
+Message-ID: <179580.merged.1656652443@nixpkgs.nixlore.dev>
+In-Reply-To: <179580@nixpkgs.nixlore.dev>
+References: <179580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179580
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fecbf99480bce55717f48728b2a8a461093b07bf.
+Merged into master as c8b742e518e93a0f99874e3712a455518b363388.
