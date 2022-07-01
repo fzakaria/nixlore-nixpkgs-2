@@ -1,40 +1,38 @@
 From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] ell: 0.50 -> 0.51
-Date: Fri, 01 Jul 2022 21:11:17 +0000
-Message-ID: <179844.patch.d276229d7c86@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] iwd: 1.27 -> 1.28
+Date: Fri, 01 Jul 2022 21:11:18 +0000
+Message-ID: <179844.patch.518f3eab1754@nixpkgs.nixlore.dev>
 In-Reply-To: <179844@nixpkgs.nixlore.dev>
 References: <179844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/d276229d7c868c3a58bbe7b1cfd39ab8849cf632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/518f3eab1754f305101200f57fd00f254250256f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=0.51
+https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/ChangeLog?h=1.28
 ---
- pkgs/os-specific/linux/ell/default.nix | 4 ++--
+ pkgs/os-specific/linux/iwd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ell/default.nix b/pkgs/os-specific/linux/ell/default.nix
-index 43b65f5ae7be..da2488bd75da 100644
---- a/pkgs/os-specific/linux/ell/default.nix
-+++ b/pkgs/os-specific/linux/ell/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
+index 424a1d1a50e5..f83d96d787cf 100644
+--- a/pkgs/os-specific/linux/iwd/default.nix
++++ b/pkgs/os-specific/linux/iwd/default.nix
+@@ -12,12 +12,12 @@
  
  stdenv.mkDerivation rec {
-   pname = "ell";
--  version = "0.50";
-+  version = "0.51";
- 
-   outputs = [ "out" "dev" ];
+   pname = "iwd";
+-  version = "1.27";
++  version = "1.28";
  
    src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/libs/ell/ell.git";
+     url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
      rev = version;
--    sha256 = "sha256-LQAbE/pAKjVFsn9FjIbvY6sTBcVBdi4LCOnDVZ/WGV0=";
-+    sha256 = "sha256-UGc6msj+V3U7IzquD4+KDLWt1vUxdV2Qm9Y0FOmsqtc=";
+-    sha256 = "sha256-gN9+9Cc6zjZBXDhcHBH5wyucO5/vL7bKSLWM5laFqaA=";
++    sha256 = "sha256-UAhgmXTbCgxja8nniexr6+jkzHIOMn9k1Cp8oMuskk0=";
    };
  
-   nativeBuildInputs = [
+   outputs = [ "out" "man" "doc" ]
