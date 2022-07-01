@@ -1,17 +1,45 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kexec-tools fails to cross-compile for powerpc64
-Date: Fri, 01 Jul 2022 08:22:15 +0000
-Message-ID: <179714.c1172078308@nixpkgs.nixlore.dev>
-In-Reply-To: <179714@nixpkgs.nixlore.dev>
-References: <179714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] datree: 0.15.22 -> 1.5.25
+Date: Fri, 01 Jul 2022 08:27:41 +0000
+Message-ID: <179781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179714#issuecomment-1172078308
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179781
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other note: it seems that the nettle library only supports ELFv1 for ppc64be. From the [README](https://git.lysator.liu.se/nettle/nettle/-/blob/cbb93c3d1121feb40c2642d3b9b920a3e71b2e69/powerpc64/README):
+###### Description of changes
 
-> Big-endian systems only support ELFv1 ABI
+Bump version.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I tested the main functionality, `datree test`, and it worked without issues for me.
+
+Deprecates https://github.com/NixOS/nixpkgs/pull/172311
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179781
+base-commit: 63ada1dc42705505d136625bd75dbdfca3d7df17
