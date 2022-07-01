@@ -1,39 +1,52 @@
-From: "smasher164" <smasher164@users.noreply.github.com>
+From: "Akhil Indurti" <aindurti@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go-tools: 2021.1.2 -> 2022.1.2
-Date: Fri, 01 Jul 2022 17:36:35 +0000
-Message-ID: <179827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go-tools: 2021.1.2 -> 2022.1.2
+Date: Fri, 01 Jul 2022 17:36:36 +0000
+Message-ID: <179827.patch.fea475123be4@nixpkgs.nixlore.dev>
+In-Reply-To: <179827@nixpkgs.nixlore.dev>
+References: <179827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179827/commits/fea475123be432acb40773dcd5ac4c99c195a159
 X-GitHub-Login: smasher164
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179827
-base-commit: 94cc879da0ffad9d56a25096357ebe5fe4234799
+ pkgs/development/tools/go-tools/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/go-tools/default.nix b/pkgs/development/tools/go-tools/default.nix
+index 0812c949e37e..24100461c8e3 100644
+--- a/pkgs/development/tools/go-tools/default.nix
++++ b/pkgs/development/tools/go-tools/default.nix
+@@ -5,16 +5,18 @@
+ 
+ buildGoModule rec {
+   pname = "go-tools";
+-  version = "2021.1.2";
++  version = "2022.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "dominikh";
+     repo = "go-tools";
+     rev = version;
+-    sha256 = "sha256-C6ekgrc+zvm8ZLvw1uYR3ZiMLCNSUw1ANEuM4bT4C/o=";
++    sha256 = "sha256-pfZv/GZxb7weD+JFGCOknhRCsx8g5puQfpY9lZ4v6Rs=";
+   };
+ 
+-  vendorSha256 = "sha256-EjCOMdeJ0whp2pHZvm4VV2K78UNKzl98Z/cQvGhWSyY=";
++  vendorSha256 = "sha256-9SZmLe9yrr5Dig0uGHulxnng6Or7il+/Jjq3I2inc2w=";
++
++  excludedPackages = [ "website" ];
+ 
+   doCheck = false;
+ 
+@@ -22,6 +24,6 @@ buildGoModule rec {
+     description = "A collection of tools and libraries for working with Go code, including linters and static analysis";
+     homepage = "https://staticcheck.io";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ rvolosatovs kalbasit ];
++    maintainers = with maintainers; [ rvolosatovs kalbasit smasher164 ];
+   };
+ }
