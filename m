@@ -1,32 +1,30 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: fix missing tray icon
-Date: Fri, 01 Jul 2022 09:58:20 +0000
-Message-ID: <179787.patch.280b1aa6375e@nixpkgs.nixlore.dev>
-In-Reply-To: <179787@nixpkgs.nixlore.dev>
-References: <179787@nixpkgs.nixlore.dev>
+Subject: fetchgit ignore deepClone and does a shallow clone anyway
+Date: Fri, 01 Jul 2022 10:05:29 +0000
+Message-ID: <179788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179787/commits/280b1aa6375ead392cb6bd44017b9a6977f1ff21
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179788
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #178892
-(cherry picked from commit c22a517b752dd7e8c059c5f92b9cc467d246c5d6)
----
- .../networking/instant-messengers/signal-desktop/default.nix     | 1 +
- 1 file changed, 1 insertion(+)
+Since #130040 `deepClone = true;` (for `fetchgit` and `fetchFromGitHub`) and `nix-prefetch-git --deepClone` don't work anymore.
+ie, when running
+```sh
+cat $(nix-prefetch-git --quiet --deepClone --leave-dotGit https://github.com/NixOS/rfcs 220af8e4f171425d168334f07163ea3db2eb8161 | jq -r .path)/.git/shallow
+```
+Actual result : 
+```
+220af8e4f171425d168334f07163ea3db2eb8161
+```
+Expected:
+```
+cat: /nix/store/h1rfypna3gfbxnkhza30yjd792wr0id5-rfcs-220af8e/.git/shallow: No such file or directory
+```
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 4bf0aa078883..cf30841ac9e7 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -82,6 +82,7 @@ in stdenv.mkDerivation rec {
- 
-   runtimeDependencies = [
-     (lib.getLib systemd)
-+    libappindicator-gtk3
-     libnotify
-     libdbusmenu
-     xdg-utils
+Reverting #130040 fix the issue, but the optimization should be kept when `deepClone` is not used.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/179788
