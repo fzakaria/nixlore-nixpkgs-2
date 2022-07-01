@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsMusl.colord: fix build
-Date: Fri, 01 Jul 2022 01:01:25 +0000
-Message-ID: <179682.rc911540480@nixpkgs.nixlore.dev>
-In-Reply-To: <179682.patch.46339db687cb@nixpkgs.nixlore.dev>
-References: <179682@nixpkgs.nixlore.dev> <179682.patch.46339db687cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] communi: 3.5.0 -> 3.6.0
+Date: Fri, 01 Jul 2022 01:08:03 +0000
+Message-ID: <179757.merged.1656637683@nixpkgs.nixlore.dev>
+In-Reply-To: <179757@nixpkgs.nixlore.dev>
+References: <179757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179682#discussion_r911540480
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179757
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
-> @@ -72,7 +74,7 @@ stdenv.mkDerivation rec {
->      pkg-config
->      shared-mime-info
->      vala
-> -    wrapGAppsHook
-> +    wrapGAppsNoGuiHook
-
-Diff of wrappers looks good.
+Merged into release-22.05 as adc1ed6c83a173d2ddd98dfa135ad86973c95c4c.
