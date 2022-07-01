@@ -1,41 +1,35 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_xanmod: bump stable and edge to latest version
-Date: Fri, 01 Jul 2022 18:21:02 +0000
-Message-ID: <179691.c1172603617@nixpkgs.nixlore.dev>
-In-Reply-To: <179691@nixpkgs.nixlore.dev>
-References: <179691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.wandb: 0.12.19 -> 0.12.20
+Date: Fri, 01 Jul 2022 18:21:23 +0000
+Message-ID: <179769.r1026533369@nixpkgs.nixlore.dev>
+In-Reply-To: <179769@nixpkgs.nixlore.dev>
+References: <179769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179691#issuecomment-1172603617
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179769#pullrequestreview-1026533369
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Atemu I'm not sure what you're referring to. The commits for xanmod have different commit message formats. Perhaps you can spell out what you want.
-> 
-> ```
-> ❯ git log -15 --oneline --grep xanmod --no-merges
-> 5163a2ccf64 (HEAD -> xanmod, origin/xanmod) pkgs.linuxPackages_xanmod: bump stable to 5.15.51 and edge to 5.18.8
-> 58b3f669315 linuxKernels.kernels.linux_xanmod: don't set `-Werror` by default
-> 83171a1dba1 linuxKernels.kernels.linux_xanmod: apply patch from review
-> d688ec7d80b linuxKernels.kernels.linux_xanmod: import helpers
-> ecaaba491d4 linuxKernels.kernels.linux_xanmod: adjust config for 5.18
-> 61b37a0a204 linuxKernel.kernels.linux_xanmod_latest: 5.17.8 -> 5.18.1
-> 3fd61ac55ec linuxKernels.kernels.linux_xanmod: 5.15.40 -> 5.15.43
-> 336ee6b108e xanmod-kernels: make myself a maintainer
-> fe151054ff8 linux_xanmod_latest: 5.17.4 -> 5.17.8
-> 3133e29fcef linux_xanmod: 5.15.35 -> 5.15.40
-> 573127a0f20 linux_xanmod_latest: 5.17.2 -> 5.17.4
-> 97164719dc1 linux_xanmod: 5.15.34 -> 5.15.35
-> 62f67382393 linux_xanmod: 5.15.33 -> 5.15.34
-> 7e318349811 linux_xanmod: 5.15.32 -> 5.15.33
-> 77e6d15276e linux_xanmod_latest: 5.17.1 -> 5.17.2
-> ```
+Approved.
 
-Ideally the commits should be:
+LGTM
 
-`linux_xanmod: 5.15.43 -> 5.15.51`
-`linux_xanmod_latest: 5.18.1 -> 5.18.8`
+Result of nixpkgs-review pr 179769 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  13 packages built:
 
-with their respective changes.
+- openai (python310Packages.openai)
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-transformers
+- python310Packages.textacy
+- python310Packages.wandb
+- python39Packages.dalle-mini
+- python39Packages.openai
+- python39Packages.spacy
+- python39Packages.spacy-loggers
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+- python39Packages.wandb
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
