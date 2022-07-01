@@ -1,17 +1,19 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runner: systemd service hardening
-Date: Wed, 29 Jun 2022 15:08:41 +0000
-Message-ID: <163030.c1170100827@nixpkgs.nixlore.dev>
-In-Reply-To: <163030@nixpkgs.nixlore.dev>
-References: <163030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] python310Packages.treq: 21.5.0 -> 22.1.0
+Date: Fri, 01 Jul 2022 21:44:42 +0000
+Message-ID: <162631.c1172732935@nixpkgs.nixlore.dev>
+In-Reply-To: <162631@nixpkgs.nixlore.dev>
+References: <162631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163030#issuecomment-1170100827
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162631#issuecomment-1172732935
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, I use this on several projects without docker; but nothing that uses the make build system.
+Unfortunately NixOS 21.11 has reached its end-of-life status on 2022-07-01, one
+month after the release of NixOS 22.05.
 
-Is this an open source project, or do you have an open source minimal reproduction?  Happy to help debug and change the defaults for the service accordingly.  There should be a less-permissive `SystemCallFilter` value that still works.
+Since we do not accept any changes to its branches anymore, I'm closing this pull
+request.
