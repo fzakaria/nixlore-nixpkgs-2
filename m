@@ -1,34 +1,25 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitcoin: fix broken build on aarch64-darwin
-Date: Fri, 01 Jul 2022 12:27:40 +0000
-Message-ID: <179795.patch.28385978bc9c@nixpkgs.nixlore.dev>
-In-Reply-To: <179795@nixpkgs.nixlore.dev>
-References: <179795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 250.4 -> 251.3
+Date: Fri, 01 Jul 2022 12:30:08 +0000
+Message-ID: <179681.rc911919456@nixpkgs.nixlore.dev>
+In-Reply-To: <179681.patch.a14d1a2e7e8c@nixpkgs.nixlore.dev>
+References: <179681@nixpkgs.nixlore.dev> <179681.patch.a14d1a2e7e8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179795/commits/28385978bc9c827d642091e5e39aa1ff1c478eb7
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179681#discussion_r911919456
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by disabling stackprotector which kills the tests
----
- pkgs/applications/blockchains/bitcoin/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -591,7 +581,7 @@ stdenv.mkDerivation {
+>          ''
+>            if [[ $(grep -r '${search}' | grep -v "${replacement}" | grep -Ev 'NEWS|^test/' | wc -l) -gt 0 ]]; then
+>              echo "Not all references to '${search}' have been replaced. Found the following matches:"
+> -            grep '${search}' -r | grep -v "${replacement}" | grep -Ev 'NEWS|^test/'
+> +            grep '${search}' -r | grep -v "${replacement}" | grep -Ev 'NEWS|^test/' | grep -Ev "${}"
 
-diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
-index 5ecbf4fc9790..cb7355aac17a 100644
---- a/pkgs/applications/blockchains/bitcoin/default.nix
-+++ b/pkgs/applications/blockchains/bitcoin/default.nix
-@@ -74,6 +74,10 @@ stdenv.mkDerivation rec {
-     "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
-   ];
- 
-+  # fix "Killed: 9  test/test_bitcoin"
-+  # https://github.com/NixOS/nixpkgs/issues/179474
-+  hardeningDisable = lib.optionals (stdenv.isAarch64 && stdenv.isDarwin) [ "stackprotector" ];
-+
-   checkInputs = [ python3 ];
- 
-   doCheck = true;
+I guess you meant to add `ignore` support here. I think we shouldn't ignore these files, because `tar` strings in them refer to `systemd-pull tar` argument, which is already replaced with Nix store path in `src/import/pull-tar.c` and others.
+
+Overall `systemd-pull` seems to be broken currently and I think we should fix this in a separate PR.
