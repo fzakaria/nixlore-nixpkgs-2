@@ -1,15 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moodle: 3.11.6 -> 4.0.1
-Date: Fri, 01 Jul 2022 07:46:33 +0000
-Message-ID: <177052.c1172045229@nixpkgs.nixlore.dev>
-In-Reply-To: <177052@nixpkgs.nixlore.dev>
-References: <177052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audible-cli: 0.1.3 -> 0.2.0
+Date: Fri, 01 Jul 2022 10:07:42 +0000
+Message-ID: <176868.c1172178357@nixpkgs.nixlore.dev>
+In-Reply-To: <176868@nixpkgs.nixlore.dev>
+References: <176868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177052#issuecomment-1172045229
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176868#issuecomment-1172178357
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I understand, if moodle is still not compatible for 22.10, we'll have to mark the app broken I guess (better than ship an outdated language)
+@jonringer @FRidh @SuperSandro2000 is this ready to merge?
