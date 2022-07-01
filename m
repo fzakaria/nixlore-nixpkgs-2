@@ -1,15 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/desktop-manager: Use literal newline to fix shell syntax
-Date: Fri, 01 Jul 2022 18:32:00 +0000
-Message-ID: <179796.merged.1656700320@nixpkgs.nixlore.dev>
-In-Reply-To: <179796@nixpkgs.nixlore.dev>
-References: <179796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: 2.2.5 -> 2.2.6
+Date: Fri, 01 Jul 2022 18:34:36 +0000
+Message-ID: <179820.rc912180131@nixpkgs.nixlore.dev>
+In-Reply-To: <179820.rc912162188@nixpkgs.nixlore.dev>
+References: <179820@nixpkgs.nixlore.dev> <179820.rc912162188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179796
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179820#discussion_r912180131
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b68a413da1dfb8053a91fb1f2873bc11554ee59.
+> diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
+> @@ -14,6 +14,7 @@
+>  , imapSupport  ? true
+>  , withSidebar  ? true
+>  , gssSupport   ? true
+> +, writeScript
+>  }:
+>  
+>  assert headerCache  -> gdbm       != null;
+
+Dropped the asserts and removed top level `with lib;`.
