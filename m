@@ -1,39 +1,71 @@
-From: "arkivm" <arkivm@users.noreply.github.com>
+From: "Vikram Narayanan" <vikram186@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pika: init at 0.0.12
-Date: Fri, 01 Jul 2022 02:10:48 +0000
-Message-ID: <179763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pika: init at 0.0.12
+Date: Fri, 01 Jul 2022 02:10:49 +0000
+Message-ID: <179763.patch.c4dfae243b70@nixpkgs.nixlore.dev>
+In-Reply-To: <179763@nixpkgs.nixlore.dev>
+References: <179763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179763/commits/c4dfae243b7075edeb7908830f161d8e4e412047
 X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179763
-base-commit: bd87e0b8abb3f04af2667c86e077056184fda455
+ pkgs/applications/graphics/pika/default.nix | 32 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/graphics/pika/default.nix
+
+diff --git a/pkgs/applications/graphics/pika/default.nix b/pkgs/applications/graphics/pika/default.nix
+new file mode 100644
+index 000000000000..b9cbf142a21f
+--- /dev/null
++++ b/pkgs/applications/graphics/pika/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, fetchurl
++, stdenv
++, undmg
++}:
++
++stdenv.mkDerivation rec {
++  pname = "pika";
++  version = "0.0.12";
++
++  src = fetchurl {
++    url = "https://github.com/superhighfives/${pname}/releases/download/${version}/Pika-${version}.dmg";
++    sha256 = "sha256-hcP2bETEx9RQW43I9nvdRPi9lbWwKW6mhRx5H6RxhjM=";
++  };
++
++  nativeBuildInputs = [ undmg ];
++
++  sourceRoot = "Pika.app";
++
++  installPhase = ''
++    mkdir -p "$out/Applications/Pika.app"
++    cp -R . "$out/Applications/Pika.app"
++  '';
++
++  meta = with lib; {
++    homepage = "https://superhighfives.com/pika";
++    description = "An open-source colour picker app for macOS";
++    platforms = platforms.darwin;
++    license = licenses.mit;
++    maintainers = with maintainers; [ arkivm ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 653945e43dfe..0b20ebe75441 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4379,6 +4379,8 @@ with pkgs;
+ 
+   piglit = callPackage ../tools/graphics/piglit { };
+ 
++  pika = callPackage ../applications/graphics/pika { };
++
+   playerctl = callPackage ../tools/audio/playerctl { };
+ 
+   pn = callPackage ../tools/text/pn { };
