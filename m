@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.gnome-software: 42.2 -> 42.3
-Date: Fri, 01 Jul 2022 04:13:03 +0000
-Message-ID: <179770.patch.22379a971cf2@nixpkgs.nixlore.dev>
-In-Reply-To: <179770@nixpkgs.nixlore.dev>
-References: <179770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gourou: init at 0.7.2
+Date: Fri, 01 Jul 2022 04:13:26 +0000
+Message-ID: <179678.rc911600496@nixpkgs.nixlore.dev>
+In-Reply-To: <179678.patch.b774a842d490@nixpkgs.nixlore.dev>
+References: <179678@nixpkgs.nixlore.dev> <179678.patch.b774a842d490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179770/commits/22379a971cf22f8596ce2b97d7df5f9b32db3f17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179678#discussion_r911600496
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/core/gnome-software/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/gourou/base64.patch b/pkgs/development/libraries/gourou/base64.patch
+> @@ -0,0 +1,143 @@
+> +diff --git a/include/base64.h b/include/base64.h
+> +new file mode 100644
+> +index 000000000000..cdfdc04d0bb1
+> +--- /dev/null
+> ++++ b/include/base64.h
 
-diff --git a/pkgs/desktops/gnome/core/gnome-software/default.nix b/pkgs/desktops/gnome/core/gnome-software/default.nix
-index aa45ce2f5517..8fdc16ca74e3 100644
---- a/pkgs/desktops/gnome/core/gnome-software/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-software/default.nix
-@@ -42,11 +42,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-software";
--  version = "42.2";
-+  version = "42.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-software/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "6ENJYyp/XQhmzlwMVi5f6oQRoF8ickRBzZqCQgRiMiQ=";
-+    sha256 = "OM9whWmj12TU0NLt7KqG9Og57CK5ZvQf2tVleKDdM8A=";
-   };
- 
-   patches = [
+This is not a patch, it is a file inclusion disguised as patch.
+
+Why?
