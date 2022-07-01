@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.formats.keyValue: init
-Date: Fri, 01 Jul 2022 09:36:50 +0000
-Message-ID: <178365.c1172148633@nixpkgs.nixlore.dev>
-In-Reply-To: <178365@nixpkgs.nixlore.dev>
-References: <178365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.lv_font_conv: init at 1.5.2
+Date: Fri, 01 Jul 2022 10:08:43 +0000
+Message-ID: <178465.c1172179380@nixpkgs.nixlore.dev>
+In-Reply-To: <178465@nixpkgs.nixlore.dev>
+References: <178465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178365#issuecomment-1172148633
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178465#issuecomment-1172179380
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #179785 for `release-22.05`.
+@Luflosi @midchildan @winterqt can this be merged?
