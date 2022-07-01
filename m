@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xonotic: 0.8.2 -> 0.8.5
-Date: Fri, 01 Jul 2022 18:13:03 +0000
-Message-ID: <179829.rc912164693@nixpkgs.nixlore.dev>
-In-Reply-To: <179829.patch.c1a59f40e04b@nixpkgs.nixlore.dev>
-References: <179829@nixpkgs.nixlore.dev> <179829.patch.c1a59f40e04b@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jul 2022 18:14:23 +0000
+Message-ID: <179829.rc912165401@nixpkgs.nixlore.dev>
+In-Reply-To: <179829.rc912164693@nixpkgs.nixlore.dev>
+References: <179829@nixpkgs.nixlore.dev> <179829.rc912164693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179829#discussion_r912164693
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179829#discussion_r912165401
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      # Fix to make darkplaces compile under GCC 11
 > -      (fetchpatch {
 
-Please remove the unused fetchpatch from inputs.
+good catch, dropped
