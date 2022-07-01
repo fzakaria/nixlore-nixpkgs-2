@@ -1,30 +1,27 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: "luiswirth" <luiswirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackneyed: init at 0.8.2
-Date: Fri, 01 Jul 2022 11:59:21 +0000
-Message-ID: <179664.rc911898163@nixpkgs.nixlore.dev>
-In-Reply-To: <179664.patch.b3eb3a35edbb@nixpkgs.nixlore.dev>
-References: <179664@nixpkgs.nixlore.dev> <179664.patch.b3eb3a35edbb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openocd-rp2040: init at version 0.12.0
+Date: Fri, 01 Jul 2022 12:20:43 +0000
+Message-ID: <179713.rc911912922@nixpkgs.nixlore.dev>
+In-Reply-To: <179713.rc911894529@nixpkgs.nixlore.dev>
+References: <179713@nixpkgs.nixlore.dev> <179713.rc911894529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179664#discussion_r911898163
-X-GitHub-Login: MoritzBoehme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179713#discussion_r911912922
+X-GitHub-Login: luiswirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/hackneyed/default.nix b/pkgs/data/icons/hackneyed/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/development/embedded/openocd-rp2040/default.nix b/pkgs/development/embedded/openocd-rp2040/default.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "hackneyed";
-> +  version = "0.8.2";
-> +
-> +  src = fetchFromGitLab {
-> +    owner = "Enthymeme";
-> +    repo = "hackneyed-x11-cursors";
-> +    rev = "${version}";
+> +, texinfo
+> +, libtool
+> +, pkg-config
+> +, hidapi
+> +, libftdi1
+> +, libusb1
+> +, libgpiod
+> +}:
 
-```suggestion
-    rev = version;
-```
-pname is already a string. See the [nixpkgs-manual](https://nixos.org/manual/nixpkgs/stable/#sec-syntax)
+thanks
