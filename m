@@ -1,85 +1,86 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/29] python310Packages.safety: 1.10.3 -> 2.0.0
-Date: Fri, 01 Jul 2022 16:55:52 +0000
-Message-ID: <179819.patch.92bde872f7ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/29] gosca: drop
+Date: Fri, 01 Jul 2022 16:55:53 +0000
+Message-ID: <179819.patch.37b1b4ec6a48@nixpkgs.nixlore.dev>
 In-Reply-To: <179819@nixpkgs.nixlore.dev>
 References: <179819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179819/commits/92bde872f7ceb1e85139b18eccb8ff0766fc2b72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179819/commits/37b1b4ec6a48d17807e06e054a9d70b5b5449045
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pyupio/safety/blob/2.0.0/CHANGELOG.md
 ---
- .../python-modules/safety/default.nix         | 23 +++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+ pkgs/development/tools/gosca/default.nix | 34 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ pkgs/top-level/all-packages.nix          |  2 --
+ 3 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/development/tools/gosca/default.nix
 
-diff --git a/pkgs/development/python-modules/safety/default.nix b/pkgs/development/python-modules/safety/default.nix
-index 60c23e3c6a2b..b897d6ced4a3 100644
---- a/pkgs/development/python-modules/safety/default.nix
-+++ b/pkgs/development/python-modules/safety/default.nix
-@@ -7,28 +7,41 @@
- , requests
- , packaging
- , dparse
-+, ruamel-yaml
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "safety";
--  version = "1.10.3";
-+  version = "2.0.0";
- 
--  disabled = pythonOlder "3.5";
-+  disabled = pythonOlder "3.6";
- 
--  format = "setuptools";
-+  format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-MOOU0CogrEm39lKS0Z04+pJ6j5WCzf060a27xmxkGtU=";
-+    sha256 = "d739d00a9e4203cfaba34540c822a73ca1d327159ed7776b3dce09391f81c35d";
+diff --git a/pkgs/development/tools/gosca/default.nix b/pkgs/development/tools/gosca/default.nix
+deleted file mode 100644
+index 18459ec94322..000000000000
+--- a/pkgs/development/tools/gosca/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, gosca
+-, testers
+-}:
+-
+-buildGoModule rec {
+-  pname = "gosca";
+-  version = "0.4.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "TARI0510";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-mjQSYkcLl9X3IPv0liX26hvystsQOSVXvovKp4VekAY=";
+-  };
+-
+-  vendorSha256 = "sha256-0EqMW4aNYPZEuk+mxmLTuenGdam56YneEad8lodVeBo=";
+-
+-  passthru.tests.version = testers.testVersion {
+-    package = gosca;
+-    command = "gosca -v";
+-    version = "GoSCA_v${version}";
+-  };
+-
+-  meta = with lib; {
+-    description = "Golang dependence security checker";
+-    homepage = "https://github.com/TARI0510/gosca";
+-    changelog = "https://github.com/TARI0510/gosca/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1e59dbddefc5..85c4f7e42058 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -530,6 +530,7 @@ mapAliases ({
+   google-gflags = gflags; # Added 2019-07-25
+   google-musicmanager = throw "google-musicmanager has been removed because Google Play Music was discontinued"; # Added 2021-03-07
+   google-music-scripts = throw "google-music-scripts has been removed because Google Play Music was discontinued"; # Added 2021-03-07
++  gosca = throw "gosca has been dropped due to the lack of maintanence from upstream since 2018"; # Added 2022-06-30
+   gotags = throw "gotags has been dropped due to the lack of maintenance from upstream since 2018"; # Added 2022-06-03
+   google-play-music-desktop-player = throw "GPMDP shows a black screen, upstream homepage is dead, use 'ytmdesktop' instead"; # Added 2022-06-16
+   go-mk = throw "go-mk has been dropped due to the lack of maintanence from upstream since 2015"; # Added 2022-06-02
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2d5472383b0..7859f54a692b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2576,8 +2576,6 @@ with pkgs;
+     buildGoModule = buildGo118Module;
    };
  
-+  postPatch = ''
-+    substituteInPlace safety/safety.py \
-+      --replace "telemetry=True" "telemetry=False"
-+    substituteInPlace safety/cli.py \
-+      --replace "telemetry', default=True" "telemetry', default=False"
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     setuptools
-     click
-     requests
-     packaging
-     dparse
-+    ruamel-yaml
-   ];
+-  gosca = callPackage ../development/tools/gosca { };
+-
+   gosh = callPackage ../tools/security/gosh { };
  
-   checkInputs = [
-@@ -37,6 +50,7 @@ buildPythonPackage rec {
- 
-   # Disable tests depending on online services
-   disabledTests = [
-+    "test_announcements_if_is_not_tty"
-     "test_check_live"
-     "test_check_live_cached"
-   ];
-@@ -48,6 +62,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Checks installed dependencies for known vulnerabilities";
-     homepage = "https://github.com/pyupio/safety";
-+    changelog = "https://github.com/pyupio/safety/blob/${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ thomasdesr dotlambda ];
-   };
+   gospider = callPackage ../tools/security/gospider { };
