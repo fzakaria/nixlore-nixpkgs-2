@@ -1,79 +1,75 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.formats.keyValue: init
-Date: Fri, 01 Jul 2022 09:36:48 +0000
-Message-ID: <179785.patch.b5fa8e479bc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] formats.keyValue: add tests
+Date: Fri, 01 Jul 2022 09:36:49 +0000
+Message-ID: <179785.patch.5f85d74552ad@nixpkgs.nixlore.dev>
 In-Reply-To: <179785@nixpkgs.nixlore.dev>
 References: <179785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179785/commits/b5fa8e479bc7a95c3ecddd8b77ac44abcdb9461c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179785/commits/5f85d74552ad2761672fdc950cc711118d6b14b7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ff9245301a38b3e2cd344e3296e724b9dc95e40)
+(cherry picked from commit 0d2842a4353f55eb2fc79ec7ad6490c1f5a2b88e)
 ---
- pkgs/pkgs-lib/formats.nix | 49 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
+ pkgs/pkgs-lib/tests/formats.nix | 45 +++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index cb46b63dd0c4..7b23cfd7ff29 100644
---- a/pkgs/pkgs-lib/formats.nix
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -135,6 +135,55 @@ rec {
- 
+diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
+index dba7f981cbd9..80df247f7b6a 100644
+--- a/pkgs/pkgs-lib/tests/formats.nix
++++ b/pkgs/pkgs-lib/tests/formats.nix
+@@ -147,6 +147,51 @@ in runBuildTests {
+     '';
    };
  
-+  keyValue = {
-+    # Represents lists as duplicate keys
-+    listsAsDuplicateKeys ? false,
-+    # Alternative to listsAsDuplicateKeys, converts list to non-list
-+    # listToValue :: [Atom] -> Atom
-+    listToValue ? null,
-+    ...
-+    }@args:
-+    assert !listsAsDuplicateKeys || listToValue == null;
-+    {
-+
-+    type = with lib.types; let
-+
-+      singleAtom = nullOr (oneOf [
-+        bool
-+        int
-+        float
-+        str
-+      ]) // {
-+        description = "atom (null, bool, int, float or string)";
-+      };
-+
-+      atom =
-+        if listsAsDuplicateKeys then
-+          coercedTo singleAtom lib.singleton (listOf singleAtom) // {
-+            description = singleAtom.description + " or a list of them for duplicate keys";
-+          }
-+        else if listToValue != null then
-+          coercedTo singleAtom lib.singleton (nonEmptyListOf singleAtom) // {
-+            description = singleAtom.description + " or a non-empty list of them";
-+          }
-+        else
-+          singleAtom;
-+
-+    in attrsOf atom;
-+
-+    generate = name: value:
-+      let
-+        transformedValue =
-+          if listToValue != null
-+          then
-+            lib.mapAttrs (key: val:
-+              if lib.isList val then listToValue val else val
-+            ) value
-+          else value;
-+      in pkgs.writeText name (lib.generators.toKeyValue (removeAttrs args ["listToValue"]) transformedValue);
-+
++  testKeyValueAtoms = {
++    drv = evalFormat formats.keyValue {} {
++      bool = true;
++      int = 10;
++      float = 3.141;
++      str = "string";
++    };
++    expected = ''
++      bool=true
++      float=3.141000
++      int=10
++      str=string
++    '';
 +  };
 +
-   gitIni = { listsAsDuplicateKeys ? false, ... }@args: {
- 
-     type = with lib.types; let
++  testKeyValueDuplicateKeys = {
++    drv = evalFormat formats.keyValue { listsAsDuplicateKeys = true; } {
++      bar = [ null true "test" 1.2 10 ];
++      baz = false;
++      qux = "qux";
++    };
++    expected = ''
++      bar=null
++      bar=true
++      bar=test
++      bar=1.200000
++      bar=10
++      baz=false
++      qux=qux
++    '';
++  };
++
++  testKeyValueListToValue = {
++    drv = evalFormat formats.keyValue { listToValue = concatMapStringsSep ", " (generators.mkValueStringDefault {}); } {
++      bar = [ null true "test" 1.2 10 ];
++      baz = false;
++      qux = "qux";
++    };
++    expected = ''
++      bar=null, true, test, 1.200000, 10
++      baz=false
++      qux=qux
++    '';
++  };
++
+   testTomlAtoms = {
+     drv = evalFormat formats.toml {} {
+       false = false;
