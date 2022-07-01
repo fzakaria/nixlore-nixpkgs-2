@@ -1,27 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] u001-font: init at unstable-2016-08-01
-Date: Fri, 01 Jul 2022 04:55:10 +0000
-Message-ID: <179732.rc911613346@nixpkgs.nixlore.dev>
-In-Reply-To: <179732.rc911479839@nixpkgs.nixlore.dev>
-References: <179732@nixpkgs.nixlore.dev> <179732.rc911479839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] haskell.compiler: ghc922 -> ghc923
+Date: Fri, 01 Jul 2022 04:57:11 +0000
+Message-ID: <179625.closed.1656651431@nixpkgs.nixlore.dev>
+In-Reply-To: <179625@nixpkgs.nixlore.dev>
+References: <179625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179732#discussion_r911613346
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179625
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/u001/default.nix b/pkgs/data/fonts/u001/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    cp u001con-bolita.ttf $TTF/U001Condensed-BoldItalic.ttf
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A Univers-like typeface that comes with GhostPDL made by URW++";
-> +    license = licenses.aladdin;
-
-Moved to the https://fontlibrary.org/en/font/u001 option
+Closed without merging.
