@@ -1,66 +1,89 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python310Packages.skia-pathops: fix build on darwin
-Date: Fri, 01 Jul 2022 05:28:05 +0000
-Message-ID: <179773.patch.9d144953c4f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python310Packages.jupyter-cache: init at 0.5.0
+Date: Fri, 01 Jul 2022 05:28:06 +0000
+Message-ID: <179773.patch.dbdee6040ec3@nixpkgs.nixlore.dev>
 In-Reply-To: <179773@nixpkgs.nixlore.dev>
 References: <179773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179773/commits/9d144953c4f77c3b83c08eaf47bc3a51067e1134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179773/commits/dbdee6040ec38a93cb8bfd43f2fbd674fda2a659
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/skia-pathops/default.nix | 9 ++++++++-
- pkgs/top-level/python-packages.nix                       | 4 +++-
- 2 files changed, 11 insertions(+), 2 deletions(-)
+ .../python-modules/jupyter-cache/default.nix  | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jupyter-cache/default.nix
 
-diff --git a/pkgs/development/python-modules/skia-pathops/default.nix b/pkgs/development/python-modules/skia-pathops/default.nix
-index 53d1fb1227d7..82f13876ac0e 100644
---- a/pkgs/development/python-modules/skia-pathops/default.nix
-+++ b/pkgs/development/python-modules/skia-pathops/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , cython
- , ninja
-@@ -7,6 +8,9 @@
- , fetchPypi
- , gn
- , pytestCheckHook
-+, xcodebuild
-+, ApplicationServices
-+, OpenGL
- }:
- 
- buildPythonPackage rec {
-@@ -26,7 +30,10 @@ buildPythonPackage rec {
-         'build_cmd = [sys.executable, build_skia_py, "--no-fetch-gn", "--no-virtualenv", "--gn-path", "${gn}/bin/gn", build_dir]'
-   '';
- 
--  nativeBuildInputs = [ cython ninja setuptools-scm ];
-+  nativeBuildInputs = [ cython ninja setuptools-scm ]
-+    ++ lib.optionals stdenv.isDarwin [ xcodebuild ];
+diff --git a/pkgs/development/python-modules/jupyter-cache/default.nix b/pkgs/development/python-modules/jupyter-cache/default.nix
+new file mode 100644
+index 000000000000..7cf7fab7889d
+--- /dev/null
++++ b/pkgs/development/python-modules/jupyter-cache/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, attrs
++, click
++, importlib-metadata
++, nbclient
++, nbformat
++, pyyaml
++, sqlalchemy
++, tabulate
++, pythonOlder
++}:
 +
-+  buildInputs = lib.optionals stdenv.isDarwin [ ApplicationServices OpenGL ];
- 
-   propagatedBuildInputs = [ setuptools ];
- 
++buildPythonPackage rec {
++  pname = "jupyter-cache";
++  version = "0.5.0";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "87408030a4c8c14fe3f8fe62e6ceeb24c84e544c7ced20bfee45968053d07801";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "nbclient>=0.2,<0.6" "nbclient"
++  '';
++
++  propagatedBuildInputs = [
++    attrs
++    click
++    importlib-metadata
++    nbclient
++    nbformat
++    pyyaml
++    sqlalchemy
++    tabulate
++  ];
++
++  pythonImportsCheck = [ "jupyter_cache" ];
++
++  meta = with lib; {
++    description = "A defined interface for working with a cache of jupyter notebooks";
++    homepage = "https://github.com/executablebooks/jupyter-cache";
++    license = licenses.mit;
++    maintainers = with maintainers; [ marsam ];
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index beca93e79715..43dc7df9fb22 100644
+index 43dc7df9fb22..59c7de561518 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3262,7 +3262,9 @@ in {
+@@ -4611,6 +4611,8 @@ in {
  
-   fontmake = callPackage ../development/python-modules/fontmake { };
+   jupyter-c-kernel = callPackage ../development/python-modules/jupyter-c-kernel { };
  
--  skia-pathops = callPackage ../development/python-modules/skia-pathops { };
-+  skia-pathops = callPackage ../development/python-modules/skia-pathops {
-+    inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices OpenGL;
-+  };
++  jupyter-cache = callPackage ../development/python-modules/jupyter-cache { };
++
+   jupyter-client = callPackage ../development/python-modules/jupyter-client { };
  
-   openstep-plist = callPackage ../development/python-modules/openstep-plist { };
- 
+   jupyter_console = callPackage ../development/python-modules/jupyter_console { };
