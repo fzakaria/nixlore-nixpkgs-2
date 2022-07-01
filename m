@@ -1,15 +1,40 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] Merge staging-next into staging
-Date: Fri, 01 Jul 2022 21:11:45 +0000
-Message-ID: <179844.patch.add6a3b7dc1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] cacert: 3.77 -> 3.80
+Date: Fri, 01 Jul 2022 21:11:46 +0000
+Message-ID: <179844.patch.04be37dead64@nixpkgs.nixlore.dev>
 In-Reply-To: <179844@nixpkgs.nixlore.dev>
 References: <179844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/add6a3b7dc1d693654e2973456a0d4992cd38911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/04be37dead641c3d08cc179428e106e01352c907
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit add6a3b7dc1d693654e2973456a0d4992cd38911 is a merge and has no patch of its own.]
+---
+ pkgs/data/misc/cacert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
+index ecd8a1c3dfd3..0ed4f95f8cf0 100644
+--- a/pkgs/data/misc/cacert/default.nix
++++ b/pkgs/data/misc/cacert/default.nix
+@@ -20,7 +20,7 @@ let
+   blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" blacklist);
+   extraCertificatesBundle = writeText "cacert-extra-certificates-bundle.crt" (lib.concatStringsSep "\n\n" extraCertificateStrings);
+ 
+-  srcVersion = "3.77";
++  srcVersion = "3.80";
+   version = if nssOverride != null then nssOverride.version else srcVersion;
+   meta = with lib; {
+     homepage = "https://curl.haxx.se/docs/caextract.html";
+@@ -35,7 +35,7 @@ let
+ 
+     src = if nssOverride != null then nssOverride.src else fetchurl {
+       url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings ["."] ["_"] version}_RTM/src/nss-${version}.tar.gz";
+-      sha256 = "1pfy33b51914sivqyaxdwfd930hzb77gm07z4f57hnyk5xddypl2";
++      sha256 = "sha256-wL8f0sfimmsCswliK6r8RD7skMiTS7FV2ku5iYh4S2o=";
+     };
+ 
+     dontBuild = true;
