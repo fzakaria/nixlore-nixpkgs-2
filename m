@@ -1,15 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amtk: 5.4.1 -> 5.5.1
-Date: Fri, 01 Jul 2022 13:56:48 +0000
-Message-ID: <179125.merged.1656683808@nixpkgs.nixlore.dev>
-In-Reply-To: <179125@nixpkgs.nixlore.dev>
-References: <179125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/85] vscode-extensions.ms-python.python: 2022.0.1814523869 -> 2022.9.11791004
+Date: Fri, 01 Jul 2022 13:57:58 +0000
+Message-ID: <179530.rc911988710@nixpkgs.nixlore.dev>
+In-Reply-To: <179530.patch.88e4c516773c@nixpkgs.nixlore.dev>
+References: <179530@nixpkgs.nixlore.dev> <179530.patch.88e4c516773c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179125
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530#discussion_r911988710
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 415492eb719197cf436909ad01e4ac02f71f166e.
+> diff --git a/pkgs/development/python-modules/cherrypy/default.nix b/pkgs/development/python-modules/cherrypy/default.nix
+> @@ -92,7 +92,7 @@ buildPythonPackage rec {
+>      json = [ simplejson ];
+>      memcached_session = [ python-memcached ];
+>      routes_dispatcher = [ routes ];
+> -    ssl = [ pyopenssl ];
+> +    ssl = lib.optionals (!stdenv.isDarwin || !stdenv.isAarch64) [ pyopenssl ];
+
+```suggestion
+    ssl = [ pyopenssl ];
+```
+This will cause silent breakages in aarch64
