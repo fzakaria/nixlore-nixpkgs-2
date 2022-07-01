@@ -1,59 +1,86 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] sqlite: 3.38.5 -> 3.39.0
-Date: Fri, 01 Jul 2022 21:12:04 +0000
-Message-ID: <179844.patch.7d5108c5dc6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] coreutils: reintroduce patch disabling SEEK_HOLE in cp for darwin x86_64
+Date: Fri, 01 Jul 2022 21:12:05 +0000
+Message-ID: <179844.patch.c9afe80ba58e@nixpkgs.nixlore.dev>
 In-Reply-To: <179844@nixpkgs.nixlore.dev>
 References: <179844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/7d5108c5dc6bf1f3479c0f859922ba1b09fa6dc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/c9afe80ba58ec9ea31e154572633b084fdbcbcd7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sqlite.org/releaselog/3_39_0.html
+partial revert of a891659902512a66d7faf4c424c8c360de304720
 ---
- pkgs/development/libraries/sqlite/default.nix | 4 ++--
- pkgs/development/libraries/sqlite/tools.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/coreutils/default.nix         |  5 +++
+ .../misc/coreutils/disable-seek-hole.patch    | 43 +++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/tools/misc/coreutils/disable-seek-hole.patch
 
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 7677406874a5..b0333a094074 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -12,13 +12,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "sqlite${optionalString interactive "-interactive"}";
--  version = "3.38.5";
-+  version = "3.39.0";
- 
-   # nixpkgs-update: no auto update
-   # NB! Make sure to update ./tools.nix src (in the same directory).
-   src = fetchurl {
-     url = "https://sqlite.org/2022/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    sha256 = "sha256-WvB96YK6ZY/ZGgMXDJRfmclx9pVbx53zJmVENz45hpw=";
-+    sha256 = "sha256-6QvK723VgT/N7k6Gf2tl88m/0K7A8QF/nzu84eTtCeI=";
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index f6d2591716e1..5b8c1c38c505 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -39,6 +39,11 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-YaH0ENeLp+fzelpPUObRMgrKMzdUhKMlXt3xejhYBCM=";
    };
  
-   outputs = [ "bin" "dev" "out" ];
-diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
-index b804fcbfd658..e3aaf4499534 100644
---- a/pkgs/development/libraries/sqlite/tools.nix
-+++ b/pkgs/development/libraries/sqlite/tools.nix
-@@ -4,12 +4,12 @@ let
-   archiveVersion = import ./archive-version.nix lib;
-   mkTool = { pname, makeTarget, description, homepage, mainProgram }: stdenv.mkDerivation rec {
-     inherit pname;
--    version = "3.38.5";
-+    version = "3.39.0";
- 
-     # nixpkgs-update: no auto update
-     src = assert version == sqlite.version; fetchurl {
-       url = "https://sqlite.org/2022/sqlite-src-${archiveVersion version}.zip";
--      sha256 = "sha256-ZQO7WeOeyGYwg2lpQOyBjNVVUZbmylQ9QClEDMp7ANk=";
-+      sha256 = "sha256-s1hfN90Qbbs9RsjBei0nX5pLh9+MRQm9LWpbQAMkJuY=";
-     };
- 
-     nativeBuildInputs = [ unzip ];
++  patches = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
++    # Workaround for https://debbugs.gnu.org/cgi/bugreport.cgi?bug=51433
++    ./disable-seek-hole.patch
++  ];
++
+   postPatch = ''
+     # The test tends to fail on btrfs, f2fs and maybe other unusual filesystems.
+     sed '2i echo Skipping dd sparse test && exit 77' -i ./tests/dd/sparse.sh
+diff --git a/pkgs/tools/misc/coreutils/disable-seek-hole.patch b/pkgs/tools/misc/coreutils/disable-seek-hole.patch
+new file mode 100644
+index 000000000000..89503287980d
+--- /dev/null
++++ b/pkgs/tools/misc/coreutils/disable-seek-hole.patch
+@@ -0,0 +1,43 @@
++diff --git a/src/copy.c b/src/copy.c
++index cb9018f93..2a4ccc061 100644
++--- a/src/copy.c
+++++ b/src/copy.c
++@@ -502,7 +502,7 @@ write_zeros (int fd, off_t n_bytes)
++   return true;
++ }
++
++-#ifdef SEEK_HOLE
+++#if 0
++ /* Perform an efficient extent copy, if possible.  This avoids
++    the overhead of detecting holes in hole-introducing/preserving
++    copy, and thus makes copying sparse files much more efficient.
++@@ -1095,7 +1095,7 @@ infer_scantype (int fd, struct stat const *sb,
++          && ST_NBLOCKS (*sb) < sb->st_size / ST_NBLOCKSIZE))
++     return PLAIN_SCANTYPE;
++
++-#ifdef SEEK_HOLE
+++#if 0
++   scan_inference->ext_start = lseek (fd, 0, SEEK_DATA);
++   if (0 <= scan_inference->ext_start)
++     return LSEEK_SCANTYPE;
++@@ -1377,7 +1377,7 @@ copy_reg (char const *src_name, char const *dst_name,
++       off_t n_read;
++       bool wrote_hole_at_eof = false;
++       if (! (
++-#ifdef SEEK_HOLE
+++#if 0
++              scantype == LSEEK_SCANTYPE
++              ? lseek_copy (source_desc, dest_desc, buf, buf_size, hole_size,
++                            scan_inference.ext_start, src_open_sb.st_size,
++diff --git a/tests/seek-data-capable b/tests/seek-data-capable
++index cc6372214..6e7a9ec1e 100644
++--- a/tests/seek-data-capable
+++++ b/tests/seek-data-capable
++@@ -1,5 +1,7 @@
++ import sys, os, errno, platform
++
+++sys.exit(1)
+++
++ # Pass an _empty_ file
++ if len(sys.argv) != 2:
++     sys.exit(1)
