@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] baserow: init at 1.10.1
-Date: Fri, 01 Jul 2022 20:02:40 +0000
-Message-ID: <177735.rc912224018@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jul 2022 20:02:56 +0000
+Message-ID: <177735.rc912224137@nixpkgs.nixlore.dev>
 In-Reply-To: <177735.patch.65931d629f9f@nixpkgs.nixlore.dev>
 References: <177735@nixpkgs.nixlore.dev> <177735.patch.65931d629f9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177735#discussion_r912224018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177735#discussion_r912224137
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/baserow/default.nix b/pkgs/servers/baserow/default.nix
 > @@ -0,0 +1,112 @@
 > [...]
-> +    cached-property
 > +    importlib-resources
 > +  ];
 > +
@@ -23,7 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +    boto3
 > +    zope_interface # FIXME
 > +    flake8
+> +    pytest
 
-```suggestion
-```
-we don't want to check linting
+Can we use pytestCheckHook?
