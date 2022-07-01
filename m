@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
-Date: Fri, 01 Jul 2022 17:02:16 +0000
-Message-ID: <179522.rc912121241@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jul 2022 17:02:29 +0000
+Message-ID: <179522.rc912121365@nixpkgs.nixlore.dev>
 In-Reply-To: <179522.patch.bcf4d832b25b@nixpkgs.nixlore.dev>
 References: <179522@nixpkgs.nixlore.dev> <179522.patch.bcf4d832b25b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r912121241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r912121365
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
 > @@ -1,54 +1,65 @@
 > [...]
-> -  doCheck = false;
-> +  CGO_ENABLED = 1;
->  
->    preConfigure = ''
-> -    ldflags="-X github.com/abiosoft/colima/config.appVersion=${version}
-> -              -X github.com/abiosoft/colima/config.revision=$(cat .git-revision)"
-> +    ldflags="-s -w -X github.com/abiosoft/colima/config.appVersion=${version} \
-> +    -X github.com/abiosoft/colima/config.revision=$(cat .git-revision)"
+> +  passthru.tests.version = testers.testVersion {
+> +    package = colima;
+> +    command = "HOME=$(mktemp -d) colima version";
+> +  };
+> +
+>    meta = with lib; {
+> -    description = "Container runtimes on MacOS with minimal setup";
+> +    description = "Container runtimes on MacOS (and Linux) with minimal setup";
 
-Please set everything static in ldflags attribute.
+```suggestion
+    description = "Container runtimes with minimal setup";
+```
