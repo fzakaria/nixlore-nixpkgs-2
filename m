@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mu: 1.8.1 -> 1.8.2
-Date: Fri, 01 Jul 2022 02:15:41 +0000
-Message-ID: <179519.merged.1656641741@nixpkgs.nixlore.dev>
-In-Reply-To: <179519@nixpkgs.nixlore.dev>
-References: <179519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/85] vscode-extensions.ms-python.python: 2022.0.1814523869 -> 2022.9.11791004
+Date: Fri, 01 Jul 2022 02:31:31 +0000
+Message-ID: <179530.rc911568763@nixpkgs.nixlore.dev>
+In-Reply-To: <179530.rc911472380@nixpkgs.nixlore.dev>
+References: <179530@nixpkgs.nixlore.dev> <179530.rc911472380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179519
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530#discussion_r911568763
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 808b08df16b7745809a87df423dd67b68f22b393.
+> diff --git a/pkgs/applications/editors/vscode/extensions/python/default.nix b/pkgs/applications/editors/vscode/extensions/python/default.nix
+> @@ -1,134 +1,48 @@
+> [...]
+>    ];
+>  
+> -  pythonPath = with python3.pkgs; [
+> -    setuptools
+> +  propagatedBuildInputs = with python3.pkgs; [
+> +    debugpy
+> +    isort
+> +    jedi-language-server
+
+Does it break the jedi function? If the jedit still works we can use a overlay, else we should mark it broken.
