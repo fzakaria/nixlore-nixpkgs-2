@@ -1,27 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arandr: refactor derivation
-Date: Fri, 01 Jul 2022 09:15:14 +0000
-Message-ID: <179747.rc911778979@nixpkgs.nixlore.dev>
-In-Reply-To: <179747.rc911577316@nixpkgs.nixlore.dev>
-References: <179747@nixpkgs.nixlore.dev> <179747.rc911577316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_tmpdir: init at 0.09
+Date: Fri, 01 Jul 2022 09:19:08 +0000
+Message-ID: <179775.rc911782507@nixpkgs.nixlore.dev>
+In-Reply-To: <179775.patch.7bfe1ae1d370@nixpkgs.nixlore.dev>
+References: <179775@nixpkgs.nixlore.dev> <179775.patch.7bfe1ae1d370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179747#discussion_r911778979
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179775#discussion_r911782507
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/arandr/default.nix b/pkgs/tools/X11/arandr/default.nix
-> @@ -1,22 +1,26 @@
+> diff --git a/pkgs/os-specific/linux/pam_tmpdir/default.nix b/pkgs/os-specific/linux/pam_tmpdir/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
->    inherit (python3Packages) buildPythonApplication docutils pygobject3;
-> +in
-> +buildPythonApplication rec {
->    pname = "arandr";
->    version = "0.1.10";
-> -  name = "${pname}-${version}";
-> -in buildPythonApplication rec {
-> -  inherit pname version;
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://tracker.debian.org/pkg/pam-tmpdir";
+> +    description = "PAM module for creating safe per-user temporary directories";
+> +    license = licenses.gpl2Only;
+> +    maintainer = with maintainers; [ peterhoeg ];
 
-What is the advantage in this case though? `rec` is doing exactly the same thing, and I think the only real reason that `rec` is polemic is because during `overrideAttrs` it doesn't work as many people expect it. However keeping the `inherit` wouldn't work either.
+```suggestion
+    maintainers = with maintainers; [ peterhoeg ];
+```
