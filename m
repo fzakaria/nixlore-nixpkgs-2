@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: don't use utillinux alias
-Date: Fri, 01 Jul 2022 19:54:48 +0000
-Message-ID: <179291.c1172670113@nixpkgs.nixlore.dev>
-In-Reply-To: <179291@nixpkgs.nixlore.dev>
-References: <179291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
+Date: Fri, 01 Jul 2022 20:39:40 +0000
+Message-ID: <179522.rc912239436@nixpkgs.nixlore.dev>
+In-Reply-To: <179522.rc912121241@nixpkgs.nixlore.dev>
+References: <179522@nixpkgs.nixlore.dev> <179522.rc912121241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179291#issuecomment-1172670113
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r912239436
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we remove the alias completely?
+> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
+> @@ -1,54 +1,65 @@
+> [...]
+> -  doCheck = false;
+> +  CGO_ENABLED = 1;
+>  
+>    preConfigure = ''
+> -    ldflags="-X github.com/abiosoft/colima/config.appVersion=${version}
+> -              -X github.com/abiosoft/colima/config.revision=$(cat .git-revision)"
+> +    ldflags="-s -w -X github.com/abiosoft/colima/config.appVersion=${version} \
+> +    -X github.com/abiosoft/colima/config.revision=$(cat .git-revision)"
 
-Depends how long ago it was introduced
+I prefer static where possible and the extra stuff in prebuild but thats just me 🤷
