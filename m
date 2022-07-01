@@ -1,31 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "0xd61" <0xd61@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
-Date: Fri, 01 Jul 2022 11:23:48 +0000
-Message-ID: <179522.rc911875853@nixpkgs.nixlore.dev>
-In-Reply-To: <179522.patch.bcf4d832b25b@nixpkgs.nixlore.dev>
-References: <179522@nixpkgs.nixlore.dev> <179522.patch.bcf4d832b25b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gf: init at unstable-2022-06-22
+Date: Fri, 01 Jul 2022 11:36:35 +0000
+Message-ID: <179500.rc911883824@nixpkgs.nixlore.dev>
+In-Reply-To: <179500.rc909134985@nixpkgs.nixlore.dev>
+References: <179500@nixpkgs.nixlore.dev> <179500.rc909134985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r911875853
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179500#discussion_r911883824
+X-GitHub-Login: 0xd61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
-> @@ -1,54 +1,66 @@
+> diff --git a/pkgs/development/tools/misc/gf/default.nix b/pkgs/development/tools/misc/gf/default.nix
+> @@ -0,0 +1,66 @@
 > [...]
->    meta = with lib; {
-> -    description = "Container runtimes on MacOS with minimal setup";
-> +    description = "Container runtimes on MacOS (and Linux) with minimal setup";
->      homepage = "https://github.com/abiosoft/colima";
->      license = licenses.mit;
-> -    maintainers = with maintainers; [ aaschmid ];
-> +    mainProgram = "colima";
-> +    platforms = [ "aarch64-linux" "aarch64-darwin" "x86_64-linux" "x86_64-darwin" ];
+> +    sha256 = "1b9iggz50l9aksblg1lj64daf2l5kjnkixdw8qjjblp63xz668r7";
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper pkg-config ];
+> +  buildInputs = [ libX11 gdb ]
+> +    ++ lib.optional freetypeSupport freetype;
+> +
+> +  inherit extensionFolder;
 
-```suggestion
-    platforms = with platforms; linux ++ darwin;
-```
-
-or something like that
+The files are detected directly in the source. https://github.com/nakst/gf/blob/e0d6d2f59344f853a4a204d5313db6b6a5e5de7d/gf2.cpp#L1246-L1252
