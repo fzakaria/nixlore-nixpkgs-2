@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge master into staging-next
-Date: Fri, 01 Jul 2022 21:12:40 +0000
-Message-ID: <179844.patch.44c9bff70d4f@nixpkgs.nixlore.dev>
-In-Reply-To: <179844@nixpkgs.nixlore.dev>
-References: <179844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.52 -> 0.3.54
+Date: Fri, 01 Jul 2022 21:19:09 +0000
+Message-ID: <179736.c1172720131@nixpkgs.nixlore.dev>
+In-Reply-To: <179736@nixpkgs.nixlore.dev>
+References: <179736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/44c9bff70d4f7f6b48cee2d6c56c5b676bd83e0d
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179736#issuecomment-1172720131
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 44c9bff70d4f7f6b48cee2d6c56c5b676bd83e0d is a merge and has no patch of its own.]
+Rebased because eval was broken.
