@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.gnome-control-center: 42.2 -> 42.3
-Date: Fri, 01 Jul 2022 03:51:02 +0000
-Message-ID: <179768.patch.7ef5f770c5a4@nixpkgs.nixlore.dev>
-In-Reply-To: <179768@nixpkgs.nixlore.dev>
-References: <179768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arandr: refactor derivation
+Date: Fri, 01 Jul 2022 03:55:31 +0000
+Message-ID: <179747.merged.1656647731@nixpkgs.nixlore.dev>
+In-Reply-To: <179747@nixpkgs.nixlore.dev>
+References: <179747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179768/commits/7ef5f770c5a464e5396a2d9af3b55a6ee116a187
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179747
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/core/gnome-control-center/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/core/gnome-control-center/default.nix b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-index b8cf3765714c..f0db2b984922 100644
---- a/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-@@ -63,11 +63,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-control-center";
--  version = "42.2";
-+  version = "42.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-eLolewn73cBYh5F00Tg3p5zVnpWoSQEX5Myi5SLJ6wA=";
-+    sha256 = "sha256-zgrjZQ3ir368sKfh/JkS7dtu/40lfz/lD/iynBk0HH4=";
-   };
- 
-   patches = [
+Merged into master as 26070ed5d5a45255050ec031591f4b94f8f26316.
