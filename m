@@ -1,79 +1,58 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cryptsetup:Allow reading tokens from relative path
-Date: Fri, 01 Jul 2022 17:05:43 +0000
-Message-ID: <179823.patch.1c661285d08c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] systemd: Wrap in LUKS2 tokens
+Date: Fri, 01 Jul 2022 17:05:44 +0000
+Message-ID: <179823.patch.9b3eb998b9d8@nixpkgs.nixlore.dev>
 In-Reply-To: <179823@nixpkgs.nixlore.dev>
 References: <179823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179823/commits/1c661285d08c09664b0f2f029450013d8dc342b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179823/commits/9b3eb998b9d85de7d7a11fe6284d10d48bb831af
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/cryptsetup/default.nix | 20 +++++++++++++++----
- .../cryptsetup/relative-token-path.patch      | 18 +++++++++++++++++
- 2 files changed, 34 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/os-specific/linux/cryptsetup/relative-token-path.patch
+Update pkgs/os-specific/linux/systemd/default.nix
 
-diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
-index be819802394e..7f90f5021ed5 100644
---- a/pkgs/os-specific/linux/cryptsetup/default.nix
-+++ b/pkgs/os-specific/linux/cryptsetup/default.nix
-@@ -1,5 +1,13 @@
--{ lib, stdenv, fetchurl, lvm2, json_c
--, openssl, libuuid, pkg-config, popt }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, lvm2
-+, json_c
-+, openssl
-+, libuuid
-+, pkg-config
-+, popt
-+}:
+Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
+---
+ pkgs/os-specific/linux/systemd/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 5007895c006d..ef80fef3ed01 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -7,6 +7,7 @@
+ , fetchpatch
+ , fetchzip
+ , buildPackages
++, makeBinaryWrapper
+ , ninja
+ , meson
+ , m4
+@@ -353,6 +354,7 @@ stdenv.mkDerivation {
+   nativeBuildInputs =
+     [
+       pkg-config
++      makeBinaryWrapper
+       gperf
+       ninja
+       meson
+@@ -671,7 +673,15 @@ stdenv.mkDerivation {
+   preFixup = lib.optionalString withEfi ''
+     mv $out/lib/systemd/boot/efi $out/dont-strip-me
+   '';
+-  postFixup = lib.optionalString withEfi ''
++
++  # Wrap in the correct path for LUKS2 tokens. Must be after the fixup phase
++  # or the rpath cleanup removes the directories again.
++  postFixup = lib.optionalString withCryptsetup ''
++    for f in lib/systemd/systemd-cryptsetup bin/systemd-cryptenroll; do
++      # This needs to be in LD_LIBRARY_PATH because rpath on a binary is not propagated to libraries using dlopen, in this case `libcryptsetup.so`
++      wrapProgram $out/$f --prefix LD_LIBRARY_PATH : ${placeholder "out"}/lib/cryptsetup
++    done
++  '' + lib.optionalString withEfi ''
+     mv $out/dont-strip-me $out/lib/systemd/boot/efi
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "cryptsetup";
-@@ -13,8 +21,12 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-/A35RRiBciZOxb8dC9oIJk+tyKP4VtR+upHzH+NUtQc=";
-   };
- 
--  # Disable 4 test cases that fail in a sandbox
--  patches = [ ./disable-failing-tests.patch ];
-+  patches = [
-+    # Disable 4 test cases that fail in sandbox
-+    ./disable-failing-tests.patch
-+    # Allow reading tokens from a relative path, see #167994
-+    ./relative-token-path.patch
-+  ];
- 
-   postPatch = ''
-     patchShebangs tests
-diff --git a/pkgs/os-specific/linux/cryptsetup/relative-token-path.patch b/pkgs/os-specific/linux/cryptsetup/relative-token-path.patch
-new file mode 100644
-index 000000000000..7b3279099406
---- /dev/null
-+++ b/pkgs/os-specific/linux/cryptsetup/relative-token-path.patch
-@@ -0,0 +1,18 @@
-+diff --git a/lib/luks2/luks2_token.c b/lib/luks2/luks2_token.c
-+index 88d84418..ed3a079b 100644
-+--- a/lib/luks2/luks2_token.c
-++++ b/lib/luks2/luks2_token.c
-+@@ -151,12 +151,10 @@ crypt_token_load_external(struct crypt_device *cd, const char *name, struct cryp
-+ 
-+ 	token = &ret->u.v2;
-+ 
-+-	r = snprintf(buf, sizeof(buf), "%s/libcryptsetup-token-%s.so", crypt_token_external_path(), name);
-++	r = snprintf(buf, sizeof(buf), "libcryptsetup-token-%s.so", name);
-+ 	if (r < 0 || (size_t)r >= sizeof(buf))
-+ 		return -EINVAL;
-+ 
-+-	assert(*buf == '/');
-+-
-+ 	log_dbg(cd, "Trying to load %s.", buf);
-+ 
-+ 	h = dlopen(buf, RTLD_LAZY);
