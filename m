@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/85] vscode-extensions.ms-python.python: 2022.0.1814523869 -> 2022.9.11791004
-Date: Fri, 01 Jul 2022 19:13:39 +0000
-Message-ID: <179530.rc912201568@nixpkgs.nixlore.dev>
-In-Reply-To: <179530.rc911989271@nixpkgs.nixlore.dev>
-References: <179530@nixpkgs.nixlore.dev> <179530.rc911989271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: don't use utillinux alias
+Date: Fri, 01 Jul 2022 19:54:16 +0000
+Message-ID: <179291.r1026603334@nixpkgs.nixlore.dev>
+In-Reply-To: <179291@nixpkgs.nixlore.dev>
+References: <179291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530#discussion_r912201568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179291#pullrequestreview-1026603334
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
-> @@ -45,13 +45,14 @@ buildPythonPackage rec {
-> [...]
->      pypytools
->      pytest-mock
->      pytestCheckHook
->      requests
->      requests-toolbelt
->      requests-unixsocket
-> +  ] ++ lib.optionals (!stdenv.isDarwin || !stdenv.isAarch64) [
-> +    pyopenssl
+Approved.
 
-That we won't notice failures when mass updating python because we only use linux.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
