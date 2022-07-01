@@ -1,41 +1,75 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pam_tmpdir: init at 0.09
-Date: Fri, 01 Jul 2022 06:39:32 +0000
-Message-ID: <179775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pam_tmpdir: init at 0.09
+Date: Fri, 01 Jul 2022 06:39:33 +0000
+Message-ID: <179775.patch.7bfe1ae1d370@nixpkgs.nixlore.dev>
+In-Reply-To: <179775@nixpkgs.nixlore.dev>
+References: <179775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179775/commits/7bfe1ae1d370044afd1c3abe9be877b0803f2b2d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Doesn't do anything yet as we need the nixos PAM module hooked up but there's no harm getting this ready first.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179775
-base-commit: b759bf973a44a6c0bac627c95516ca84955f8c23
+ pkgs/os-specific/linux/pam_tmpdir/default.nix | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/pam_tmpdir/default.nix
+
+diff --git a/pkgs/os-specific/linux/pam_tmpdir/default.nix b/pkgs/os-specific/linux/pam_tmpdir/default.nix
+new file mode 100644
+index 000000000000..859ebedc3340
+--- /dev/null
++++ b/pkgs/os-specific/linux/pam_tmpdir/default.nix
+@@ -0,0 +1,36 @@
++{ lib, stdenv, fetchurl, autoreconfHook, pam }:
++
++stdenv.mkDerivation rec {
++  pname = "pam_tmpdir";
++  version = "0.09";
++
++  src = fetchurl {
++    url = "http://deb.debian.org/debian/pool/main/p/pam-tmpdir/pam-tmpdir_${version}.tar.gz";
++    hash = "sha256-MXa1CY6alD83E/Q+MJmsv8NaImWd0pPJKZd/7nbe4J8=";
++  };
++
++  postPatch = ''
++    substituteInPlace pam_tmpdir.c \
++      --replace /sbin/pam-tmpdir-helper $out/sbin/pam-tmpdir-helper
++
++    # chmod/chown fails on files in /nix/store
++    sed -i -E -e '/^\s*(chmod|chown)/d' Makefile.{am,in}
++
++    # the symlinks in m4 assume FHS
++    rm -rf m4
++  '';
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  buildInputs = [ pam ];
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    homepage = "https://tracker.debian.org/pkg/pam-tmpdir";
++    description = "PAM module for creating safe per-user temporary directories";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ peterhoeg ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 25bac6e56b2c..d6c352e6be4c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23942,6 +23942,8 @@ with pkgs;
+ 
+   pam_ssh_agent_auth = callPackage ../os-specific/linux/pam_ssh_agent_auth { };
+ 
++  pam_tmpdir = callPackage ../os-specific/linux/pam_tmpdir { };
++
+   pam_u2f = callPackage ../os-specific/linux/pam_u2f { };
+ 
+   pam_usb = callPackage ../os-specific/linux/pam_usb { };
