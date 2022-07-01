@@ -1,31 +1,42 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] cmake: add myself as maintainer
-Date: Fri, 01 Jul 2022 21:11:27 +0000
-Message-ID: <179844.patch.cd39674dc035@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] cmake: use callPackage instead of libsForQt5.callPackage
+Date: Fri, 01 Jul 2022 21:11:28 +0000
+Message-ID: <179844.patch.d867d9169020@nixpkgs.nixlore.dev>
 In-Reply-To: <179844@nixpkgs.nixlore.dev>
 References: <179844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/cd39674dc035c5c46208e4a058e650d349069aff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/d867d91690208c8dbe4fb8c98100c18a1f64ac16
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Following the trend of enhanced composability, and further because it is unusual
+a build tool using libsForQt5 as scope.
 ---
- pkgs/development/tools/build-managers/cmake/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index 84264fda4705..5c0ef260c786 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -161,7 +161,7 @@ stdenv.mkDerivation rec {
-     '';
-     changelog = "https://cmake.org/cmake/help/v${lib.versions.majorMinor version}/release/${lib.versions.majorMinor version}.html";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ ttuegel lnl7 ];
-+    maintainers = with maintainers; [ ttuegel lnl7 AndersonTorres ];
-     platforms = platforms.all;
-     broken = (qt5UI && stdenv.isDarwin);
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2147f7c0a922..5abb737cc4f1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15377,12 +15377,15 @@ with pkgs;
+ 
+   ctmg = callPackage ../tools/security/ctmg { };
+ 
+-  cmake = libsForQt5.callPackage ../development/tools/build-managers/cmake {
++  cmake = callPackage ../development/tools/build-managers/cmake {
+     inherit (darwin.apple_sdk.frameworks) SystemConfiguration;
++    inherit (libsForQt5) qtbase wrapQtAppsHook;
    };
+ 
+-  cmakeMinimal = libsForQt5.callPackage ../development/tools/build-managers/cmake {
++  cmakeMinimal = callPackage ../development/tools/build-managers/cmake {
+     isBootstrap = true;
++    qtbase = null;
++    wrapQtAppsHook = null;
+     # There is no SystemConfiguration in bootstrapTools, so this version gets
+     # patched to remove that dependency.
+     SystemConfiguration = null;
