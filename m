@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdeltachat: 1.86.0 -> 1.87.0
-Date: Fri, 01 Jul 2022 13:55:35 +0000
-Message-ID: <179285.merged.1656683735@nixpkgs.nixlore.dev>
-In-Reply-To: <179285@nixpkgs.nixlore.dev>
-References: <179285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/85] vscode-extensions.ms-python.python: 2022.0.1814523869 -> 2022.9.11791004
+Date: Fri, 01 Jul 2022 13:55:38 +0000
+Message-ID: <179530.rc911986746@nixpkgs.nixlore.dev>
+In-Reply-To: <179530.patch.8b15703014cc@nixpkgs.nixlore.dev>
+References: <179530@nixpkgs.nixlore.dev> <179530.patch.8b15703014cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179285
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530#discussion_r911986746
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc8b57d850b83a964a2c81c32f9f29d3c5bbf964.
+> diff --git a/pkgs/development/python-modules/httpretty/default.nix b/pkgs/development/python-modules/httpretty/default.nix
+> @@ -31,9 +26,15 @@ buildPythonPackage rec {
+>  
+>    propagatedBuildInputs = [ six ];
+>  
+> -  checkInputs = [ nose sure coverage mock rednose pytest
+> +  checkInputs = [
+> +    nose
+> +    sure
+> +    coverage
+
+```suggestion
+```
