@@ -1,28 +1,87 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cid-chan" <cid-chan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openasar: add unzip; remove autoupdater; unstable-2022-06-10 -> unstable-2022-06-27
-Date: Fri, 01 Jul 2022 19:49:17 +0000
-Message-ID: <179808.rc912218325@nixpkgs.nixlore.dev>
-In-Reply-To: <179808.patch.78abe603afef@nixpkgs.nixlore.dev>
-References: <179808@nixpkgs.nixlore.dev> <179808.patch.78abe603afef@nixpkgs.nixlore.dev>
+Subject: `systemd.user.slices.<name> = {}` causes an error
+Date: Fri, 01 Jul 2022 19:49:24 +0000
+Message-ID: <179837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179808#discussion_r912218325
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179837
+X-GitHub-Login: cid-chan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/openasar.nix b/pkgs/applications/networking/instant-messengers/discord/openasar.nix
-> @@ -1,16 +1,28 @@
-> [...]
-> +
-> +    # Hardcode unzip path
-> +    substituteInPlace ./src/updater/moduleUpdater.js \
-> +      --replace \'unzip\' \'${unzip}/bin/unzip\'
-> +    # Remove auto-update feature
-> +    echo "module.exports = async () => log('AsarUpdate', 'Removed');" > ./src/asarUpdate.js
-> +
-> +    runHook postPatch
+### Describe the bug
+`systemd.user.slices.<name> = {};` causes an error
 
-```suggestion
+### Steps To Reproduce
+Consider this flake:
+```nix
+# flake.nix
+{
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+  };
+
+  outputs = { self, nixpkgs }: {
+    nixosConfigurations.default = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        ({
+          boot.isContainer = true;
+          systemd.user.slices.app-test = {};
+        })
+      ];
+    };
+  };
+}
 ```
+```json
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1656461576,
+        "narHash": "sha256-rlmmw6lIlkMQIiB+NsnO8wQYWTfle8TA41UREPLP5VY=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "cf3ab54b4afe2b7477faa1dd0b65bf74c055d70c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
+```
+Build the system closure with `nix build .#nixosConfigurations.default.config.system.build.toplevel`
+
+### Expected behavior
+A new slice-unit is created.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.43, NixOS, 22.11 (Raccoon), 22.11.20220608.e0169d7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.0pre20220530_af23d38`
+ - nixpkgs: `/run/current-system/sw/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/179837
