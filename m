@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnupg: 2.3.4 -> 2.3.6, patch for CVE-2022-34903
-Date: Fri, 01 Jul 2022 21:13:44 +0000
-Message-ID: <176598.c1172717295@nixpkgs.nixlore.dev>
-In-Reply-To: <176598@nixpkgs.nixlore.dev>
-References: <176598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] ntfs3g: 2021.8.22 -> 2022.5.17
+Date: Fri, 01 Jul 2022 21:49:09 +0000
+Message-ID: <176750.c1172735301@nixpkgs.nixlore.dev>
+In-Reply-To: <176750@nixpkgs.nixlore.dev>
+References: <176750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176598#issuecomment-1172717295
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176750#issuecomment-1172735301
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Retargeted to staging next since I think the aforementioned vuln needs to be fixed and this makes sense as a prerequisitie.
+Unfortunately NixOS 21.11 has reached its end-of-life status on 2022-07-01, one month after the release of NixOS 22.05.
+
+Since we do not accept any changes to its branches anymore, I'm closing this pull request.
