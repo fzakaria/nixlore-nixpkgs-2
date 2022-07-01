@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quictls: 3.0.3+quick_unstable-2022-05.04 -> 3.0.5+quick_unstable-2022-07.05
-Date: Fri, 01 Jul 2022 13:37:08 +0000
-Message-ID: <179751.r1026232324@nixpkgs.nixlore.dev>
-In-Reply-To: <179751@nixpkgs.nixlore.dev>
-References: <179751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pika: init at 0.0.12
+Date: Fri, 01 Jul 2022 13:43:08 +0000
+Message-ID: <179763.rc911976071@nixpkgs.nixlore.dev>
+In-Reply-To: <179763.rc911884311@nixpkgs.nixlore.dev>
+References: <179763@nixpkgs.nixlore.dev> <179763.rc911884311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179751#pullrequestreview-1026232324
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179763#discussion_r911976071
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/pika/default.nix b/pkgs/tools/misc/pika/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -p "$out/Applications/Pika.app"
+> +    cp -R . "$out/Applications/Pika.app"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://superhighfives.com/pika";
+> +    description = "The modern media player for macOS";
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+oops. Sorry. That's a mistake. Thanks for catching. will fix
