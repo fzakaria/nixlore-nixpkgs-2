@@ -1,27 +1,27 @@
-From: "0xd61" <0xd61@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gf: init at unstable-2022-06-22
-Date: Fri, 01 Jul 2022 11:55:03 +0000
-Message-ID: <179500.rc911895354@nixpkgs.nixlore.dev>
-In-Reply-To: <179500.rc911593730@nixpkgs.nixlore.dev>
-References: <179500@nixpkgs.nixlore.dev> <179500.rc911593730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
+Date: Fri, 01 Jul 2022 12:33:12 +0000
+Message-ID: <179522.rc911921687@nixpkgs.nixlore.dev>
+In-Reply-To: <179522.patch.bcf4d832b25b@nixpkgs.nixlore.dev>
+References: <179522@nixpkgs.nixlore.dev> <179522.patch.bcf4d832b25b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179500#discussion_r911895354
-X-GitHub-Login: 0xd61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r911921687
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/gf/default.nix b/pkgs/development/tools/misc/gf/default.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
+> @@ -1,54 +1,66 @@
 > [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p "$out/bin"
-> +    cp gf2 "$out/bin/"
-> +    runHook postInstall
-> +  '';
-> +
-> +  postInstall = ''
+>  , fetchFromGitHub
+>  , installShellFiles
+>  , lima
+>  , makeWrapper
+> +, qemu
+> +, testers
+> +, colima
+> +, runCommand
 
-done
+Is this used?
