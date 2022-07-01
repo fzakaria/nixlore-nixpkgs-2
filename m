@@ -1,22 +1,15 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swaysettings: init at 0.3.0
-Date: Fri, 01 Jul 2022 05:19:37 +0000
-Message-ID: <175197.rc911622114@nixpkgs.nixlore.dev>
-In-Reply-To: <175197.rc911580308@nixpkgs.nixlore.dev>
-References: <175197@nixpkgs.nixlore.dev> <175197.rc911580308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airwindows-lv2: 1.0 -> 5.0
+Date: Fri, 01 Jul 2022 05:19:55 +0000
+Message-ID: <175450.merged.1656652795@nixpkgs.nixlore.dev>
+In-Reply-To: <175450@nixpkgs.nixlore.dev>
+References: <175450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175197#discussion_r911622114
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175450
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -119,6 +119,12 @@
->      githubId = 12578560;
->      name = "Quinn Bohner";
->    };
-> +  aacebedo = {
-
-corrected
+Merged into master as 642fe4e3bb0d96461625d718d431d90a1ad508d4.
