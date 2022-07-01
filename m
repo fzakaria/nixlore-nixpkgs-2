@@ -1,31 +1,31 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/tools/go-tools/default.nix
-Date: Fri, 01 Jul 2022 17:36:37 +0000
-Message-ID: <179827.patch.c496c3977a1c@nixpkgs.nixlore.dev>
-In-Reply-To: <179827@nixpkgs.nixlore.dev>
-References: <179827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arandr: refactor derivation
+Date: Fri, 01 Jul 2022 17:40:29 +0000
+Message-ID: <179747.rc912146292@nixpkgs.nixlore.dev>
+In-Reply-To: <179747.rc911577316@nixpkgs.nixlore.dev>
+References: <179747@nixpkgs.nixlore.dev> <179747.rc911577316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179827/commits/c496c3977a1c11b4ae633676818a3dddd45c95ea
-X-GitHub-Login: smasher164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179747#discussion_r912146292
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-tools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/X11/arandr/default.nix b/pkgs/tools/X11/arandr/default.nix
+> @@ -1,22 +1,26 @@
+> [...]
+>    inherit (python3Packages) buildPythonApplication docutils pygobject3;
+> +in
+> +buildPythonApplication rec {
+>    pname = "arandr";
+>    version = "0.1.10";
+> -  name = "${pname}-${version}";
+> -in buildPythonApplication rec {
+> -  inherit pname version;
 
-diff --git a/pkgs/development/tools/go-tools/default.nix b/pkgs/development/tools/go-tools/default.nix
-index 24100461c8e3..3890133256ed 100644
---- a/pkgs/development/tools/go-tools/default.nix
-+++ b/pkgs/development/tools/go-tools/default.nix
-@@ -14,7 +14,7 @@ buildGoModule rec {
-     sha256 = "sha256-pfZv/GZxb7weD+JFGCOknhRCsx8g5puQfpY9lZ4v6Rs=";
-   };
- 
--  vendorSha256 = "sha256-9SZmLe9yrr5Dig0uGHulxnng6Or7il+/Jjq3I2inc2w=";
-+  vendorSha256 = "sha256-19uLCtKuuZoVwC4SUKvYGWi2ryqAQbcKXY1iNjIqyn8=";
- 
-   excludedPackages = [ "website" ];
- 
+> If keeping it works better in cases of override then it's not worth removing it
+
+My point is: it doesn't.
+
+The only way to make it easier to override is using the new `mkDerivation (finalAttrs: {})` introduced a few weeks ago, but this is still kinda of not recommended since we still are not sure if this is the way to go (from what I remember).
