@@ -1,37 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.sqlalchemy: 1.4.37 -> 1.4.38
-Date: Fri, 01 Jul 2022 21:11:39 +0000
-Message-ID: <179844.patch.b6a3ccfaf72e@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] nss_latest: 3.79 -> 3.80
+Date: Fri, 01 Jul 2022 21:11:40 +0000
+Message-ID: <179844.patch.2999d0186fe8@nixpkgs.nixlore.dev>
 In-Reply-To: <179844@nixpkgs.nixlore.dev>
 References: <179844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/b6a3ccfaf72e486444903fab3f89730210395f19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/2999d0186fe8cbbca282ee1964fbcbbf2073c59d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_38
+https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_80.rst
 ---
- pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 544bdccd2cbb..374ffad5ca31 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index fa99543eb37a..40f88afed29f 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,6 +5,6 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
  
- buildPythonPackage rec {
-   pname = "SQLAlchemy";
--  version = "1.4.37";
-+  version = "1.4.38";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Noj5LGLbbF3yaOImSJEHjxfsuR4xQbQA8uKND3V5beo=";
-+    hash = "sha256-k64dLvQvvw8LPUSzUiW9oSMxDfSzPJv2Yue1CmjEipg=";
-   };
- 
-   propagatedBuildInputs = [
+ import ./generic.nix {
+-  version = "3.79";
+-  hash = "sha256-698tapZhO2/nCtV56fmD4OlOARAXHPspmdtjPTOUpRQ=";
++  version = "3.80";
++  hash = "sha256-wL8f0sfimmsCswliK6r8RD7skMiTS7FV2ku5iYh4S2o=";
+ }
