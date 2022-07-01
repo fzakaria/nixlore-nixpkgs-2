@@ -1,25 +1,29 @@
-From: "smasher164" <smasher164@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-tools: 2021.1.2 -> 2022.1.2
-Date: Fri, 01 Jul 2022 19:46:55 +0000
-Message-ID: <179827.rc912216860@nixpkgs.nixlore.dev>
-In-Reply-To: <179827.rc912162979@nixpkgs.nixlore.dev>
-References: <179827@nixpkgs.nixlore.dev> <179827.rc912162979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openasar: add unzip; remove autoupdater; unstable-2022-06-10 -> unstable-2022-06-27
+Date: Fri, 01 Jul 2022 19:49:09 +0000
+Message-ID: <179808.rc912218251@nixpkgs.nixlore.dev>
+In-Reply-To: <179808.patch.78abe603afef@nixpkgs.nixlore.dev>
+References: <179808@nixpkgs.nixlore.dev> <179808.patch.78abe603afef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179827#discussion_r912216860
-X-GitHub-Login: smasher164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179808#discussion_r912218251
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22950,7 +22950,9 @@ with pkgs;
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/openasar.nix b/pkgs/applications/networking/instant-messengers/discord/openasar.nix
+> @@ -1,16 +1,28 @@
+> [...]
+> -    sha256 = "m6e/WKGgkR8vjKcHSNdWE25MmDQM1Z3kgB24OJgbw/w=";
+> +    rev = "6f7505fb91a07035d3661a3a7bf68b3018ddfd82";
+> +    sha256 = "2tb6OgYOnpryiyk7UH39sgzwtGJf9hNOpy74YqLI+Uk=";
+>    };
 >  
->    govendor = callPackage ../development/tools/govendor { };
->  
-> -  go-tools = callPackage ../development/tools/go-tools { };
-> +  go-tools = callPackage ../development/tools/go-tools {
-> +    buildGoModule = buildGo117Module;
-> +  };
+> +  patchPhase = ''
+> +    runHook prePatch
+> +
 
-Gotcha, I had an older version of master, which is why it wasn't working locally.
+```suggestion
+  postPatch = ''
+```
