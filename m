@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.formats.keyValue: init
-Date: Fri, 01 Jul 2022 09:17:44 +0000
-Message-ID: <178365.c1172131065@nixpkgs.nixlore.dev>
-In-Reply-To: <178365@nixpkgs.nixlore.dev>
-References: <178365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {cachix,hercules-ci-*}: update pin to nix_2_9
+Date: Fri, 01 Jul 2022 09:29:10 +0000
+Message-ID: <178337.merged.1656667750@nixpkgs.nixlore.dev>
+In-Reply-To: <178337@nixpkgs.nixlore.dev>
+References: <178337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178365#issuecomment-1172131065
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178337
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since it's just new functionality, can we backport it? I'd like to drop it from my own configs
+Merged into haskell-updates as 89b2001c30079600c13667df53889fa9cbb147b5.
