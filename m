@@ -1,48 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/29] libdeltachat: 1.86.0 -> 1.87.0
-Date: Fri, 01 Jul 2022 16:56:15 +0000
-Message-ID: <179819.patch.fc8b57d850b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/29] amtk: 5.4.1 -> 5.5.1
+Date: Fri, 01 Jul 2022 16:56:16 +0000
+Message-ID: <179819.patch.415492eb7191@nixpkgs.nixlore.dev>
 In-Reply-To: <179819@nixpkgs.nixlore.dev>
 References: <179819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179819/commits/fc8b57d850b83a964a2c81c32f9f29d3c5bbf964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179819/commits/415492eb719197cf436909ad01e4ac02f71f166e
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/deltachat/deltachat-core-rust/blob/1.87.0/CHANGELOG.md
 ---
- pkgs/development/libraries/libdeltachat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/amtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
-index db7db4cce626..4900c15d10eb 100644
---- a/pkgs/development/libraries/libdeltachat/default.nix
-+++ b/pkgs/development/libraries/libdeltachat/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/development/libraries/amtk/default.nix b/pkgs/development/libraries/amtk/default.nix
+index 30a16cb48df0..ab8cbf617412 100644
+--- a/pkgs/development/libraries/amtk/default.nix
++++ b/pkgs/development/libraries/amtk/default.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libdeltachat";
--  version = "1.86.0";
-+  version = "1.87.0";
+   pname = "amtk";
+-  version = "5.4.1";
++  version = "5.5.1";
  
-   src = fetchFromGitHub {
-     owner = "deltachat";
-     repo = "deltachat-core-rust";
-     rev = version;
--    hash = "sha256-VLS93Ffeit2rVmXxYkXcnf8eDA3DC2/wKYZTh56QCk0=";
-+    hash = "sha256-iRGLNMGs5WawzcqQb5AQTuD4NCJoBUSHfFUXXvm5+jE=";
-   };
+   outputs = [ "out" "dev" "devdoc" ];
  
-   patches = [
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-4rpoDQ3o0WdWg/TmazTI+J0hL/MxwHcNMXWMq7GE7Tk=";
-+    hash = "sha256-bmtm+cvjBIlZVRq/vjHd5Sl4FXJHP3cPp4+bWY5SKus=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "frq8QpsO67KzI2DJv9vjaOSJs1w83AhqhWz8mzpGanI=";
++    sha256 = "7Ilt0BfiwUNoUuXmCXD80IML0SFI1XzBvcDZOCa925w=";
    };
  
    nativeBuildInputs = [
