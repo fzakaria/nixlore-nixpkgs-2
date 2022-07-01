@@ -1,25 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 2.2.5 -> 2.2.6
-Date: Fri, 01 Jul 2022 18:08:16 +0000
-Message-ID: <179820.rc912162188@nixpkgs.nixlore.dev>
-In-Reply-To: <179820.patch.b35a0fcd8985@nixpkgs.nixlore.dev>
-References: <179820@nixpkgs.nixlore.dev> <179820.patch.b35a0fcd8985@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit ignore deepClone and does a shallow clone anyway
+Date: Fri, 01 Jul 2022 18:08:23 +0000
+Message-ID: <179788.c1172594932@nixpkgs.nixlore.dev>
+In-Reply-To: <179788@nixpkgs.nixlore.dev>
+References: <179788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179820#discussion_r912162188
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179788#issuecomment-1172594932
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
-> @@ -14,6 +14,7 @@
->  , imapSupport  ? true
->  , withSidebar  ? true
->  , gssSupport   ? true
-> +, writeScript
->  }:
->  
->  assert headerCache  -> gdbm       != null;
+Could you give a real-world scenario for deepClone? All the ones in Nixpkgs are broken, with or without the optimisation.
 
-We should drop the asserts.
+AFAICT your reproducer merely checks whether a clone is sparse?
