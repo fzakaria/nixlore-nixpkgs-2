@@ -1,13 +1,13 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6: 6.3.0 -> 6.3.1
-Date: Fri, 01 Jul 2022 17:57:09 +0000
-Message-ID: <178171.rc912156251@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jul 2022 18:30:26 +0000
+Message-ID: <178171.rc912174475@nixpkgs.nixlore.dev>
 In-Reply-To: <178171.rc903701940@nixpkgs.nixlore.dev>
 References: <178171@nixpkgs.nixlore.dev> <178171.rc903701940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178171#discussion_r912156251
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178171#discussion_r912174475
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +  */
 
-> in rare cases, the workers dont release their tokens back to the jobserver
+here, the problem are bugs in my jobclients
+the load slowly drops to 1 = no parallelism (but the build does not hang)
 
-What is the chance that the number of tokens drops to zero or a very low number? It would be annoying if that could hang a build.
+but its also a well-known weakness/bug in the jobserver protocol
+https://github.com/milahu/gnumake-tokenpool/issues/1#issuecomment-1170227666
