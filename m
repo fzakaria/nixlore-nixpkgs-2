@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] pantheon.wingpanel-indicator-network: 2.3.2 -> 2.3.3
-Date: Fri, 01 Jul 2022 10:47:45 +0000
-Message-ID: <179791.c1172212169@nixpkgs.nixlore.dev>
-In-Reply-To: <179791@nixpkgs.nixlore.dev>
-References: <179791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] lib.formats.keyValue: init
+Date: Fri, 01 Jul 2022 10:49:15 +0000
+Message-ID: <179785.merged.1656672555@nixpkgs.nixlore.dev>
+In-Reply-To: <179785@nixpkgs.nixlore.dev>
+References: <179785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179791#issuecomment-1172212169
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179785
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pantheon
+Merged into release-22.05 as 83693f62aa580d73e7fd0029a3e55acc5c874f7a.
