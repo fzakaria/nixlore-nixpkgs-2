@@ -1,49 +1,85 @@
-From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/29] audible-cli: 0.1.3 -> 0.2.0
-Date: Fri, 01 Jul 2022 16:55:51 +0000
-Message-ID: <179819.patch.2d92bf2a3c73@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/29] python310Packages.safety: 1.10.3 -> 2.0.0
+Date: Fri, 01 Jul 2022 16:55:52 +0000
+Message-ID: <179819.patch.92bde872f7ce@nixpkgs.nixlore.dev>
 In-Reply-To: <179819@nixpkgs.nixlore.dev>
 References: <179819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179819/commits/2d92bf2a3c731998a72bf8333a0768f38a33c0e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179819/commits/92bde872f7ceb1e85139b18eccb8ff0766fc2b72
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pyupio/safety/blob/2.0.0/CHANGELOG.md
 ---
- pkgs/tools/misc/audible-cli/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/safety/default.nix         | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/audible-cli/default.nix b/pkgs/tools/misc/audible-cli/default.nix
-index 98a34082184e..21e0143ef158 100644
---- a/pkgs/tools/misc/audible-cli/default.nix
-+++ b/pkgs/tools/misc/audible-cli/default.nix
-@@ -2,21 +2,21 @@
+diff --git a/pkgs/development/python-modules/safety/default.nix b/pkgs/development/python-modules/safety/default.nix
+index 60c23e3c6a2b..b897d6ced4a3 100644
+--- a/pkgs/development/python-modules/safety/default.nix
++++ b/pkgs/development/python-modules/safety/default.nix
+@@ -7,28 +7,41 @@
+ , requests
+ , packaging
+ , dparse
++, ruamel-yaml
+ , pytestCheckHook
+ }:
  
- python3Packages.buildPythonApplication rec {
-   pname = "audible-cli";
--  version = "0.1.3";
-+  version = "0.2.0";
+ buildPythonPackage rec {
+   pname = "safety";
+-  version = "1.10.3";
++  version = "2.0.0";
  
-   src = fetchFromGitHub {
-     owner = "mkb79";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0i71vwq2bhndndb0mlx21bc5jkv75cr60max5iaxk23agg3xpgwv";
-+    sha256 = "1dalil8aaywdshf48d45ap4mgzxbyzhklr8nga7qhpwi22w84cgz";
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.6";
+ 
+-  format = "setuptools";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-MOOU0CogrEm39lKS0Z04+pJ6j5WCzf060a27xmxkGtU=";
++    sha256 = "d739d00a9e4203cfaba34540c822a73ca1d327159ed7776b3dce09391f81c35d";
    };
  
--  propagatedBuildInputs = with python3Packages; [ aiofiles audible click httpx pillow tabulate toml tqdm packaging setuptools ];
-+  propagatedBuildInputs = with python3Packages; [ aiofiles audible click httpx pillow tabulate toml tqdm packaging setuptools questionary ];
++  postPatch = ''
++    substituteInPlace safety/safety.py \
++      --replace "telemetry=True" "telemetry=False"
++    substituteInPlace safety/cli.py \
++      --replace "telemetry', default=True" "telemetry', default=False"
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     setuptools
+     click
+     requests
+     packaging
+     dparse
++    ruamel-yaml
+   ];
  
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "httpx==0.20.*" "httpx" \
--      --replace "audible==0.7.2" "audible"
-+      --replace "httpx>=0.20.0,<0.24.0" "httpx" \
-+      --replace "audible>=0.8.2" "audible"
-   '';
+   checkInputs = [
+@@ -37,6 +50,7 @@ buildPythonPackage rec {
  
+   # Disable tests depending on online services
+   disabledTests = [
++    "test_announcements_if_is_not_tty"
+     "test_check_live"
+     "test_check_live_cached"
+   ];
+@@ -48,6 +62,7 @@ buildPythonPackage rec {
    meta = with lib; {
+     description = "Checks installed dependencies for known vulnerabilities";
+     homepage = "https://github.com/pyupio/safety";
++    changelog = "https://github.com/pyupio/safety/blob/${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ thomasdesr dotlambda ];
+   };
