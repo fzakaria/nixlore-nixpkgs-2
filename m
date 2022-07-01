@@ -1,17 +1,18 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-buildx: pass version to ldflags
-Date: Thu, 30 Jun 2022 19:36:39 +0000
-Message-ID: <177560.r1025405557@nixpkgs.nixlore.dev>
-In-Reply-To: <177560@nixpkgs.nixlore.dev>
-References: <177560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] baserow: init at 1.10.1
+Date: Fri, 01 Jul 2022 10:38:43 +0000
+Message-ID: <177735.c1172205506@nixpkgs.nixlore.dev>
+In-Reply-To: <177735@nixpkgs.nixlore.dev>
+References: <177735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177560#pullrequestreview-1025405557
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177735#issuecomment-1172205506
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Didn't get tests to work yet for
 
-Reviewed-by: bobrik <bobrik@users.noreply.github.com>
+- baserow
+- celery-email
