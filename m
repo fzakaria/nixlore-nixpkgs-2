@@ -1,25 +1,17 @@
-From: "smasher164" <smasher164@users.noreply.github.com>
+From: "viperML" <viperML@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-tools: 2021.1.2 -> 2022.1.2
-Date: Fri, 01 Jul 2022 19:56:20 +0000
-Message-ID: <179827.rc912221370@nixpkgs.nixlore.dev>
-In-Reply-To: <179827.rc912162979@nixpkgs.nixlore.dev>
-References: <179827@nixpkgs.nixlore.dev> <179827.rc912162979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: 0.6.1beta -> 0.8.1beta
+Date: Fri, 01 Jul 2022 19:57:03 +0000
+Message-ID: <179650.c1172671287@nixpkgs.nixlore.dev>
+In-Reply-To: <179650@nixpkgs.nixlore.dev>
+References: <179650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179827#discussion_r912221370
-X-GitHub-Login: smasher164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179650#issuecomment-1172671287
+X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22950,7 +22950,9 @@ with pkgs;
->  
->    govendor = callPackage ../development/tools/govendor { };
->  
-> -  go-tools = callPackage ../development/tools/go-tools { };
-> +  go-tools = callPackage ../development/tools/go-tools {
-> +    buildGoModule = buildGo117Module;
-> +  };
+Upstream is now building with meson instead of cmake
 
-Updated
+https://github.com/hyprwm/Hyprland/blob/main/nix/default.nix
