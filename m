@@ -1,23 +1,36 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oil: 0.10.1 -> 0.11.0
-Date: Fri, 01 Jul 2022 14:01:41 +0000
-Message-ID: <179637.rc911991717@nixpkgs.nixlore.dev>
-In-Reply-To: <179637.patch.77c85a73e4e7@nixpkgs.nixlore.dev>
-References: <179637@nixpkgs.nixlore.dev> <179637.patch.77c85a73e4e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: substituteInPlace: accept multiple filenames
+Date: Fri, 01 Jul 2022 14:02:47 +0000
+Message-ID: <179603.rc911992646@nixpkgs.nixlore.dev>
+In-Reply-To: <179603.patch.ba1efa71ae3d@nixpkgs.nixlore.dev>
+References: <179603@nixpkgs.nixlore.dev> <179603.patch.ba1efa71ae3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179637#discussion_r911991717
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179603#discussion_r911992646
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
-> @@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
->  
->    strictDeps = true;
->    buildInputs = lib.optional withReadline readline;
-> -  configureFlags = lib.optional withReadline "--with-readline";
-> +  configureFlags = lib.optionals withReadline [ "--with-readline" ];
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -771,9 +771,18 @@ substitute() {
+> [...]
+> +        fi
+> +        fileNames+=("$arg")
+> +        shift
+> +    done
+> +
+> +    for file in "${fileNames[@]}"; do
+> +        substitute "$file" "$file" "$@"
+> +    done
 
-Do we have a written policy for this? As long as we don't, this is a bad idea (people have made changes in the opposite direction too).
+```suggestion
+    for arg in "$@"; do
+        if [[ "$arg" = "--"* ]]; then
+            break
+        fi
+        substitute "$file" "$file" "$@"
+        shift
+    done
+```
+maybe, I am not sure
