@@ -1,15 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openasar: add unzip; remove autoupdater; unstable-2022-06-10 -> unstable-2022-06-27
-Date: Fri, 01 Jul 2022 19:19:43 +0000
-Message-ID: <179808.c1172650646@nixpkgs.nixlore.dev>
-In-Reply-To: <179808@nixpkgs.nixlore.dev>
-References: <179808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonotic: 0.8.2 -> 0.8.5
+Date: Fri, 01 Jul 2022 19:20:34 +0000
+Message-ID: <179829.c1172651119@nixpkgs.nixlore.dev>
+In-Reply-To: <179829@nixpkgs.nixlore.dev>
+References: <179829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179808#issuecomment-1172650646
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179829#issuecomment-1172651119
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fufexan can you try with the commit I pushed now? I don't think I can make this definitive, but it's worth investigating it...
+@ofborg build xonotic-sdl-unwrapped xonotic-dedicated-unwrapped xonotic-glx-unwrapped
