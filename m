@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jprofiler: new package
-Date: Fri, 01 Jul 2022 08:33:30 +0000
-Message-ID: <178813.c1172088268@nixpkgs.nixlore.dev>
-In-Reply-To: <178813@nixpkgs.nixlore.dev>
-References: <178813@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop: failure to create tray icon
+Date: Fri, 01 Jul 2022 09:52:00 +0000
+Message-ID: <178892.closed.1656669120@nixpkgs.nixlore.dev>
+In-Reply-To: <178892@nixpkgs.nixlore.dev>
+References: <178892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178813#issuecomment-1172088268
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178892
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/955
+Closed.
