@@ -1,24 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 0.10.4 -> 0.10.5
-Date: Fri, 01 Jul 2022 14:23:13 +0000
-Message-ID: <179792.r1026290717@nixpkgs.nixlore.dev>
-In-Reply-To: <179792@nixpkgs.nixlore.dev>
-References: <179792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsMusl.colord: fix build
+Date: Fri, 01 Jul 2022 14:31:04 +0000
+Message-ID: <179682.rc912015947@nixpkgs.nixlore.dev>
+In-Reply-To: <179682.rc911525805@nixpkgs.nixlore.dev>
+References: <179682@nixpkgs.nixlore.dev> <179682.rc911525805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179792#pullrequestreview-1026290717
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179682#discussion_r912015947
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
+> @@ -83,11 +85,10 @@ stdenv.mkDerivation rec {
+> [...]
+>      lcms2
+>      libgudev
+> -    polkit
+>      sane-backends
+>      sqlite
+>      systemd
+> -  ];
+> +  ] ++ lib.optional enableDaemon polkit;
 
-```
-1 package built:
-mill
-```
-
-Diff LGTM, package built on x86_64 NixOS
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+I preferred it as it was, but I've made the change.
