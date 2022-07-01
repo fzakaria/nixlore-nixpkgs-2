@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openasar: add unzip; remove autoupdater; unstable-2022-06-10 -> unstable-2022-06-27
-Date: Fri, 01 Jul 2022 19:52:50 +0000
-Message-ID: <179808.rc912220001@nixpkgs.nixlore.dev>
-In-Reply-To: <179808.patch.78abe603afef@nixpkgs.nixlore.dev>
-References: <179808@nixpkgs.nixlore.dev> <179808.patch.78abe603afef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.25.18 -> 0.25.21
+Date: Fri, 01 Jul 2022 19:52:51 +0000
+Message-ID: <179834.c1172669081@nixpkgs.nixlore.dev>
+In-Reply-To: <179834@nixpkgs.nixlore.dev>
+References: <179834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179808#discussion_r912220001
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179834#issuecomment-1172669081
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-> @@ -16,7 +16,9 @@ stdenv.mkDerivation {
-> [...]
->    '';
->  
-> -  postInstall = lib.strings.optionalString (openasar != null) ''
-> +  postInstall = lib.strings.optionalString withOpenASAR ''
->      cp -f ${openasar} $out/Applications/${desktopName}.app/Contents/Resources/app.asar
->    '';
-> +
-> +  buildInputs = lib.optionals withOpenASAR [ unzip ];
-
-that should probably be nativeBuildInputs
+Thanks, but there is a already open at https://github.com/NixOS/nixpkgs/pull/179404 with a few changes.
