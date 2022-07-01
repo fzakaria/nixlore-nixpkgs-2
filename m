@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.wingpanel-indicator-network: 2.3.2 -> 2.3.3
-Date: Fri, 01 Jul 2022 10:19:02 +0000
-Message-ID: <179779.merged.1656670742@nixpkgs.nixlore.dev>
-In-Reply-To: <179779@nixpkgs.nixlore.dev>
-References: <179779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.asana: 0.10.9 -> 1.0.0
+Date: Fri, 01 Jul 2022 10:22:32 +0000
+Message-ID: <179789.r1026029872@nixpkgs.nixlore.dev>
+In-Reply-To: <179789@nixpkgs.nixlore.dev>
+References: <179789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179779
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179789#pullrequestreview-1026029872
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad237edec4b96f49a7d910ab5445b3d8543a2a11.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
