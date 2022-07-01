@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] spidermonkey: update to 102 and fix build under macOS
-Date: Fri, 01 Jul 2022 18:56:19 +0000
-Message-ID: <179822.rc912193303@nixpkgs.nixlore.dev>
-In-Reply-To: <179822.patch.0fa32a823d85@nixpkgs.nixlore.dev>
-References: <179822@nixpkgs.nixlore.dev> <179822.patch.0fa32a823d85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxqt.{pcmanfm-qt,lximage-qt}: add qtimageformats plugin
+Date: Fri, 01 Jul 2022 18:57:05 +0000
+Message-ID: <179826.rc912193667@nixpkgs.nixlore.dev>
+In-Reply-To: <179826.patch.782b85a9c24f@nixpkgs.nixlore.dev>
+References: <179826@nixpkgs.nixlore.dev> <179826.patch.782b85a9c24f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179822#discussion_r912193303
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179826#discussion_r912193667
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/spidermonkey/102.nix b/pkgs/development/interpreters/spidermonkey/102.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +  buildInputs = [
-> +    readline
-> +    zlib
-> +  ] ++ lib.optionals (!stdenv.isDarwin) [ icu nspr ];
-> +
-> +  patches = [
-> +    ./adds-Wno-deprecated-declarations-icu.patch
-> +  ] ++ lib.optionals stdenv.isDarwin [
+> diff --git a/pkgs/desktops/lxqt/lximage-qt/default.nix b/pkgs/desktops/lxqt/lximage-qt/default.nix
+> @@ -36,6 +37,7 @@ mkDerivation rec {
+>      qttools
+>      qtx11extras
+>      qtsvg
+> +    qtimageformats
 
-If the file does not break linux build, we should always apply it.
+```suggestion
+    qtimageformats # add-on module to support more image file formats
+```
