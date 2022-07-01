@@ -1,68 +1,81 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] python310Packages.sphinx-thebe: init at 0.1.2
-Date: Fri, 01 Jul 2022 05:28:13 +0000
-Message-ID: <179773.patch.eccb49d42999@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] python310Packages.pydata-sphinx-theme: init at 0.8.1
+Date: Fri, 01 Jul 2022 05:28:14 +0000
+Message-ID: <179773.patch.50825202d73b@nixpkgs.nixlore.dev>
 In-Reply-To: <179773@nixpkgs.nixlore.dev>
 References: <179773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179773/commits/eccb49d429991ee66497309328379b312ff27cc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179773/commits/50825202d73ba82541dd564754fb01d6e65e22da
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx-thebe/default.nix   | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-thebe/default.nix
+ .../pydata-sphinx-theme/default.nix           | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydata-sphinx-theme/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-thebe/default.nix b/pkgs/development/python-modules/sphinx-thebe/default.nix
+diff --git a/pkgs/development/python-modules/pydata-sphinx-theme/default.nix b/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
 new file mode 100644
-index 000000000000..c98e2fea6883
+index 000000000000..a19eacc1c194
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-thebe/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
 +, fetchPypi
 +, sphinx
++, beautifulsoup4
++, docutils
++, packaging
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sphinx-thebe";
-+  version = "0.1.2";
++  pname = "pydata-sphinx-theme";
++  version = "0.8.1";
 +
-+  disabled = pythonOlder "3.6";
++  format = "wheel";
++
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "756f1dd6643f5abb491f8a27b22825b04f47e05c5d214bbb2e6b5d42b621b85e";
++    inherit version format;
++    dist = "py3";
++    python = "py3";
++    pname = "pydata_sphinx_theme";
++    sha256 = "af2c99cb0b43d95247b1563860942ba75d7f1596360594fce510caaf8c4fcc16";
 +  };
 +
-+  propagatedBuildInputs = [ sphinx ];
++  propagatedBuildInputs = [
++    sphinx
++    beautifulsoup4
++    docutils
++    packaging
++  ];
 +
-+  pythonImportsCheck = [ "sphinx_thebe" ];
++  pythonImportsCheck = [ "pydata_sphinx_theme" ];
 +
 +  meta = with lib; {
-+    description = "Integrate interactive code blocks into your documentation with Thebe and Binder";
-+    homepage = "https://github.com/executablebooks/sphinx-thebe";
-+    license = licenses.mit;
++    description = "Bootstrap-based Sphinx theme from the PyData community";
++    homepage = "https://github.com/pydata/pydata-sphinx-theme";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ marsam ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 21e85d81153e..98452bf647cf 100644
+index 98452bf647cf..81a5223d2ce2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9992,6 +9992,8 @@ in {
+@@ -7255,6 +7255,8 @@ in {
  
-   sphinx-pytest = callPackage ../development/python-modules/sphinx-pytest { };
+   pydash = callPackage ../development/python-modules/pydash { };
  
-+  sphinx-thebe = callPackage ../development/python-modules/sphinx-thebe { };
++  pydata-sphinx-theme = callPackage ../development/python-modules/pydata-sphinx-theme { };
 +
-   sphinx-togglebutton = callPackage ../development/python-modules/sphinx-togglebutton { };
+   pydbus = callPackage ../development/python-modules/pydbus { };
  
-   sphinxcontrib-actdiag = callPackage ../development/python-modules/sphinxcontrib-actdiag { };
+   pydeck = callPackage ../development/python-modules/pydeck { };
