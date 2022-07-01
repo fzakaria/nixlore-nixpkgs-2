@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-tools: 2021.1.2 -> 2022.1.2
-Date: Fri, 01 Jul 2022 18:06:02 +0000
-Message-ID: <179827.c1172592991@nixpkgs.nixlore.dev>
-In-Reply-To: <179827@nixpkgs.nixlore.dev>
-References: <179827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxqt.{pcmanfm-qt,lximage-qt}: add qtimageformats plugin
+Date: Fri, 01 Jul 2022 18:06:05 +0000
+Message-ID: <179826.c1172593024@nixpkgs.nixlore.dev>
+In-Reply-To: <179826@nixpkgs.nixlore.dev>
+References: <179826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179827#issuecomment-1172592991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179826#issuecomment-1172593024
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
