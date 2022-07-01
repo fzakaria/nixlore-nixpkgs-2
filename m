@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/gnome: make it possible to remove core packages
-Date: Wed, 29 Jun 2022 16:08:20 +0000
-Message-ID: <151005.c1170180473@nixpkgs.nixlore.dev>
-In-Reply-To: <151005@nixpkgs.nixlore.dev>
-References: <151005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleirc, nixos/teleirc: init
+Date: Fri, 01 Jul 2022 09:01:41 +0000
+Message-ID: <150771.c1172114008@nixpkgs.nixlore.dev>
+In-Reply-To: <150771@nixpkgs.nixlore.dev>
+References: <150771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151005#issuecomment-1170180473
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150771#issuecomment-1172114008
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-gnome-remove-xterm-tour-and-manual/20027/2
+Sorry, can't remove my review request without putting this PR into a "changes requested" state, but I'm going to have to leave the review to the other reviewers.
