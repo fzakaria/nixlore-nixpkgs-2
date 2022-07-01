@@ -1,114 +1,41 @@
 From: "Berk D. Demir" <bdd@mindcast.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] go-modules/packages: Run unit tests under subdirs
-Date: Fri, 01 Jul 2022 21:11:01 +0000
-Message-ID: <179844.patch.89864413b28a@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] gucci: Disable integration tests.
+Date: Fri, 01 Jul 2022 21:11:02 +0000
+Message-ID: <179844.patch.17672c8de185@nixpkgs.nixlore.dev>
 In-Reply-To: <179844@nixpkgs.nixlore.dev>
 References: <179844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/89864413b28a787ee61e46a7ff510587eb041e32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/17672c8de18503137817b66fe9cd640d652f7f8a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bug:
-Due to the way `buildGoDir` function was repurposed to also run `go
-test`, if `checkFlags` was defined, `go test` was ran only at the top
-level directory. Only the first element of `checkFlags` array would get
-passed to the `go test` command as arguments.
+The version of Ginkgo it relies on might be the problem.
 
-Fix:
-Now the first parameter to `buildGoDir` is handled as the command.  If
-the command is "test" `checkFlags` get passed as arguments along with
-other build flags like ldflags, tags, etc.
-
-Readability:
-- Iteratively build a flag array in `buildGoDir` instead of single long
-  variable expansion command line.
-- Bash style: Single line local assignment of positional parameters.
+Bug fixed by #173702 runs the previously skipped tests for this
+package.
 ---
- .../go-modules/generic/default.nix            | 20 ++++++++++++++-----
- .../go-packages/generic/default.nix           | 20 ++++++++++++++-----
- 2 files changed, 30 insertions(+), 10 deletions(-)
+ pkgs/tools/text/gucci/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index 4dff2d82848d..d0dc55376faa 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -180,12 +180,22 @@ let
-       exclude+='\)'
+diff --git a/pkgs/tools/text/gucci/default.nix b/pkgs/tools/text/gucci/default.nix
+index 3e87b7cb79c1..8d9bd5279af0 100644
+--- a/pkgs/tools/text/gucci/default.nix
++++ b/pkgs/tools/text/gucci/default.nix
+@@ -21,6 +21,14 @@ buildGoModule rec {
  
-       buildGoDir() {
--        local d; local cmd;
--        cmd="$1"
--        d="$2"
-+        local cmd="$1" dir="$2"
-+
-         . $TMPDIR/buildFlagsArray
-+
-+        declare -a flags
-+        flags+=($buildFlags "''${buildFlagsArray[@]}")
-+        flags+=(''${tags:+-tags=${lib.concatStringsSep "," tags}})
-+        flags+=(''${ldflags:+-ldflags="$ldflags"})
-+        flags+=("-v" "-p" "$NIX_BUILD_CORES")
-+
-+        if [ "$cmd" = "test" ]; then
-+          flags+=($checkFlags)
-+        fi
-+
-         local OUT
--        if ! OUT="$(go $cmd $buildFlags "''${buildFlagsArray[@]}" ''${tags:+-tags=${lib.concatStringsSep "," tags}} ''${ldflags:+-ldflags="$ldflags"} -v -p $NIX_BUILD_CORES $d 2>&1)"; then
-+        if ! OUT="$(go $cmd "''${flags[@]}" $dir 2>&1)"; then
-           if ! echo "$OUT" | grep -qE '(no( buildable| non-test)?|build constraints exclude all) Go (source )?files'; then
-             echo "$OUT" >&2
-             return 1
-@@ -243,7 +253,7 @@ let
-       runHook preCheck
+   checkFlags = [ "-short" ];
  
-       for pkg in $(getGoDirs test); do
--        buildGoDir test $checkFlags "$pkg"
-+        buildGoDir test "$pkg"
-       done
- 
-       runHook postCheck
-diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
-index 0559f7f07a7c..643c1955d2b0 100644
---- a/pkgs/development/go-packages/generic/default.nix
-+++ b/pkgs/development/go-packages/generic/default.nix
-@@ -160,12 +160,22 @@ let
-       exclude+='\)'
- 
-       buildGoDir() {
--        local d; local cmd;
--        cmd="$1"
--        d="$2"
-+        local cmd="$1" dir="$2"
++  # Integration tests rely on Ginkgo but fail.
++  # Related: https://github.com/onsi/ginkgo/issues/602
++  #
++  # Disable integration tests.
++  preCheck = ''
++    buildFlagsArray+=("-run" "[^(TestIntegration)]")
++  '';
 +
-         . $TMPDIR/buildFlagsArray
-+
-+        declare -a flags
-+        flags+=($buildFlags "''${buildFlagsArray[@]}")
-+        flags+=(''${tags:+-tags=${lib.concatStringsSep "," tags}})
-+        flags+=(''${ldflags:+-ldflags="$ldflags"})
-+        flags+=("-v" "-p" "$NIX_BUILD_CORES")
-+
-+        if [ "$cmd" = "test" ]; then
-+          flags+=($checkFlags)
-+        fi
-+
-         local OUT
--        if ! OUT="$(go $cmd $buildFlags "''${buildFlagsArray[@]}" ''${tags:+-tags=${lib.concatStringsSep "," tags}} ''${ldflags:+-ldflags="$ldflags"} -v -p $NIX_BUILD_CORES $d 2>&1)"; then
-+        if ! OUT="$(go $cmd "''${flags[@]}" $dir 2>&1)"; then
-           if ! echo "$OUT" | grep -qE '(no( buildable| non-test)?|build constraints exclude all) Go (source )?files'; then
-             echo "$OUT" >&2
-             return 1
-@@ -225,7 +235,7 @@ let
-       runHook preCheck
- 
-       for pkg in $(getGoDirs test); do
--        buildGoDir test $checkFlags "$pkg"
-+        buildGoDir test "$pkg"
-       done
- 
-       runHook postCheck
+   meta = with lib; {
+     description = "A simple CLI templating tool written in golang";
+     homepage = "https://github.com/noqcks/gucci";
