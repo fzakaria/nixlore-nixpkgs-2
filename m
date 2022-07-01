@@ -1,24 +1,23 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ninja: disable line-clearing with TERM=dumb
-Date: Fri, 01 Jul 2022 18:37:43 +0000
-Message-ID: <179027.c1172617217@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jul 2022 19:02:16 +0000
+Message-ID: <179027.c1172636240@nixpkgs.nixlore.dev>
 In-Reply-To: <179027@nixpkgs.nixlore.dev>
 References: <179027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179027#issuecomment-1172617217
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179027#issuecomment-1172636240
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if we do patch ninja we should do it in a form that can be upstreamed
+> why?
 
-why?
+because carrying nix-specific patches to a build system just to make output a little prettier has a pretty bad cost/benefit ratio. this looks benign, but as soon as someone depends ninja doing what it does we'd have to patch that as well. (unlikely, but possible!)
 
-> ```nix-build -E 'with import <nixpkgs> {}; pkgs.stdenv.mkDerivation { name = "x"; unpackPhase = "if [ -t 1 ]; then echo term; else echo pipe; fi; exit 1"; }'```
-says `term`
+> says term
 
-and same with `[ -t 1 ] | cat` says `pipe`
+fd 0 is `/dev/null` though, so `[ -t 0 ]` says pipe as well. `tty` checks fd 0 to determine whether something is running on a tty or not as well, which is where our initial assertion came from. ninja checks fd 1 as you noted, a case could be made that it should check 0 instead?
 
-feel free to post a better idea than `getenv("NIX_STORE")` ; )
+in any case though: patching ninja for slight cosmetic changes is not the solution. we'd be better off patching nix to occasionally flush a line to the log reader once a certain buffer size limit is exceeded.
