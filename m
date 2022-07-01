@@ -1,15 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] Merge staging-next into staging
-Date: Fri, 01 Jul 2022 21:12:11 +0000
-Message-ID: <179844.patch.93343d646961@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python310Packages.pycares: 4.1.2 -> 4.2.0
+Date: Fri, 01 Jul 2022 21:12:12 +0000
+Message-ID: <179844.patch.daa5698a8c2b@nixpkgs.nixlore.dev>
 In-Reply-To: <179844@nixpkgs.nixlore.dev>
 References: <179844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/93343d646961d27bb81b1014177386dd57b0f587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844/commits/daa5698a8c2bd3c2ac150c01ea36d5b5da4eb365
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 93343d646961d27bb81b1014177386dd57b0f587 is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/pycares/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pycares/default.nix b/pkgs/development/python-modules/pycares/default.nix
+index 868dbeca6c6c..e0f145ca689a 100644
+--- a/pkgs/development/python-modules/pycares/default.nix
++++ b/pkgs/development/python-modules/pycares/default.nix
+@@ -8,11 +8,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pycares";
+-  version = "4.1.2";
++  version = "4.2.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-A0kL4Oe1GgyAc/h3vsNH7/MQA/ZPV9lRjUGdk2lFKDc=";
++    sha256 = "sha256-soZklZd5HNUwcrLzODzDj8FKirAWt4ywS9yqbszjuM4=";
+   };
+ 
+   buildInputs = [
