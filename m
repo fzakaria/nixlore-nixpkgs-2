@@ -1,19 +1,27 @@
-From: "edude03" <edude03@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metabase: only require jdk11_headless to reduce closure size
-Date: Fri, 01 Jul 2022 13:35:34 +0000
-Message-ID: <179744.r1026230359@nixpkgs.nixlore.dev>
-In-Reply-To: <179744@nixpkgs.nixlore.dev>
-References: <179744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/modules/flake/source-info: new module
+Date: Fri, 01 Jul 2022 13:36:45 +0000
+Message-ID: <179772.rc911970656@nixpkgs.nixlore.dev>
+In-Reply-To: <179772.rc911965312@nixpkgs.nixlore.dev>
+References: <179772@nixpkgs.nixlore.dev> <179772.rc911965312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179744#pullrequestreview-1026230359
-X-GitHub-Login: edude03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179772#discussion_r911970656
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/flake/source-info.nix b/nixos/modules/flake/source-info.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +        re-deployments if the flake repository changes but the
+> +        specific system configuration does not change.
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = {
+> +    system.configurationRevision = mkIf (sourceInfo ? rev) sourceInfo.rev;
 
-Yeah! Looks good
-
-Reviewed-by: edude03 <edude03@users.noreply.github.com>
+https://github.com/NixOS/nix/issues/6747
