@@ -1,79 +1,70 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] python310Packages.sphinx-external-toc: init at 0.3.0
-Date: Fri, 01 Jul 2022 05:28:10 +0000
-Message-ID: <179773.patch.dd9632d2227e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] python310Packages.sphinx-jupyterbook-latex: init at 0.4.6
+Date: Fri, 01 Jul 2022 05:28:11 +0000
+Message-ID: <179773.patch.f5c3ceaf9190@nixpkgs.nixlore.dev>
 In-Reply-To: <179773@nixpkgs.nixlore.dev>
 References: <179773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179773/commits/dd9632d2227e5d5d2bc205f208c05231d00383f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179773/commits/f5c3ceaf9190148f20dfc0c73db3f4fb5be5e1ae
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sphinx-external-toc/default.nix           | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-external-toc/default.nix
+ .../sphinx-jupyterbook-latex/default.nix      | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx-jupyterbook-latex/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-external-toc/default.nix b/pkgs/development/python-modules/sphinx-external-toc/default.nix
+diff --git a/pkgs/development/python-modules/sphinx-jupyterbook-latex/default.nix b/pkgs/development/python-modules/sphinx-jupyterbook-latex/default.nix
 new file mode 100644
-index 000000000000..009e4ef9c841
+index 000000000000..937b6cf5d304
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-external-toc/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/sphinx-jupyterbook-latex/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
 +, fetchPypi
-+, flit-core
-+, click
-+, pyyaml
 +, sphinx
++, importlib-resources
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sphinx-external-toc";
-+  version = "0.3.0";
++  pname = "sphinx-jupyterbook-latex";
++  version = "0.4.6";
 +
-+  format = "flit";
-+
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit version;
-+    pname = "sphinx_external_toc";
-+    sha256 = "73198636ada4b4f72f69c7bab09f0e4ce84978056dc5afa9ee51d287bec0a8ef";
++    pname = "sphinx_jupyterbook_latex";
++    sha256 = "8ff3775b11ab4798e6e8ec983601d7aea4c3b8e8b5d28ca758578ede3a791334";
 +  };
 +
-+  nativeBuildInputs = [ flit-core ];
++  propagatedBuildInputs = [ sphinx ]
++    ++ lib.optionals (pythonOlder "3.9") [ importlib-resources ];
 +
-+  propagatedBuildInputs = [
-+    click
-+    pyyaml
-+    sphinx
-+  ];
-+
-+  pythonImportsCheck = [ "sphinx_external_toc" ];
++  pythonImportsCheck = [ "sphinx_jupyterbook_latex" ];
 +
 +  meta = with lib; {
-+    description = "A sphinx extension that allows the site-map to be defined in a single YAML file";
-+    homepage = "https://github.com/executablebooks/sphinx-external-toc";
-+    license = licenses.mit;
++    description = "Latex specific features for jupyter book";
++    homepage = "https://github.com/executablebooks/sphinx-jupyterbook-latex";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ marsam ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a63ea851a3e5..f016e6d9c5f3 100644
+index f016e6d9c5f3..84689326dd11 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9984,6 +9984,8 @@ in {
+@@ -9986,6 +9986,8 @@ in {
  
-   sphinx-comments = callPackage ../development/python-modules/sphinx-comments { };
+   sphinx-external-toc = callPackage ../development/python-modules/sphinx-external-toc { };
  
-+  sphinx-external-toc = callPackage ../development/python-modules/sphinx-external-toc { };
++  sphinx-jupyterbook-latex = callPackage ../development/python-modules/sphinx-jupyterbook-latex { };
 +
    sphinx-pytest = callPackage ../development/python-modules/sphinx-pytest { };
  
