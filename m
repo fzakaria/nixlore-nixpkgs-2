@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openasar: add unzip; remove autoupdater; unstable-2022-06-10 -> unstable-2022-06-27
-Date: Fri, 01 Jul 2022 19:49:57 +0000
-Message-ID: <179808.rc912218758@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jul 2022 19:50:14 +0000
+Message-ID: <179808.rc912218885@nixpkgs.nixlore.dev>
 In-Reply-To: <179808.patch.78abe603afef@nixpkgs.nixlore.dev>
 References: <179808@nixpkgs.nixlore.dev> <179808.patch.78abe603afef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179808#discussion_r912218758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179808#discussion_r912218885
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-> @@ -101,10 +101,12 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+> @@ -62,10 +62,17 @@ let
 > [...]
->    '';
+> +    else
+> +      unzip;
+> +
+> +  openasar = callPackage ./openasar.nix { unzip = unzipFix; };
 >  
-> -  postInstall = lib.strings.optionalString (openasar != null) ''
-> +  postInstall = lib.strings.optionalString withOpenASAR ''
->      cp -f ${openasar} $out/opt/${binaryName}/resources/app.asar
->    '';
->  
-> +  buildInputs = lib.optionals withOpenASAR [ unzip ];
+>    packages = (builtins.mapAttrs
+> -    (_: value: callPackage package (value // { inherit src version openasar; meta = meta // { mainProgram = value.binaryName; }; }))
+> +    (_: value: callPackage package (value // { inherit src version openasar withOpenASAR; unzip = unzipFix; meta = meta // { mainProgram = value.binaryName; }; }))
 
-That is most likely nativeBuildInputs
+We should probably split that line into multiple.
