@@ -1,17 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: 0.3.52 -> 0.3.54
-Date: Fri, 01 Jul 2022 21:19:35 +0000
-Message-ID: <179736.r1026652374@nixpkgs.nixlore.dev>
-In-Reply-To: <179736@nixpkgs.nixlore.dev>
-References: <179736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_xanmod: bump stable and edge to latest version
+Date: Fri, 01 Jul 2022 21:25:54 +0000
+Message-ID: <179691.c1172723724@nixpkgs.nixlore.dev>
+In-Reply-To: <179691@nixpkgs.nixlore.dev>
+References: <179691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179736#pullrequestreview-1026652374
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179691#issuecomment-1172723724
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The `LRNG` option needs to be removed.
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Is it not still valid for 5.15.51?
