@@ -1,36 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: substituteInPlace: accept multiple filenames
-Date: Fri, 01 Jul 2022 14:02:47 +0000
-Message-ID: <179603.rc911992646@nixpkgs.nixlore.dev>
-In-Reply-To: <179603.patch.ba1efa71ae3d@nixpkgs.nixlore.dev>
-References: <179603@nixpkgs.nixlore.dev> <179603.patch.ba1efa71ae3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pika: init at 0.0.12
+Date: Fri, 01 Jul 2022 14:04:41 +0000
+Message-ID: <179763.rc911994182@nixpkgs.nixlore.dev>
+In-Reply-To: <179763.rc911596223@nixpkgs.nixlore.dev>
+References: <179763@nixpkgs.nixlore.dev> <179763.rc911596223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179603#discussion_r911992646
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179763#discussion_r911994182
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -771,9 +771,18 @@ substitute() {
+> diff --git a/pkgs/tools/misc/pika/default.nix b/pkgs/tools/misc/pika/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +        fi
-> +        fileNames+=("$arg")
-> +        shift
-> +    done
+> +}:
 > +
-> +    for file in "${fileNames[@]}"; do
-> +        substitute "$file" "$file" "$@"
-> +    done
+> +stdenv.mkDerivation rec {
+> +  pname = "pika";
+> +  version = "0.0.12";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/superhighfives/${pname}/releases/download/${version}/Pika-${version}.dmg";
 
-```suggestion
-    for arg in "$@"; do
-        if [[ "$arg" = "--"* ]]; then
-            break
-        fi
-        substitute "$file" "$file" "$@"
-        shift
-    done
+In theory, it could be. But, I have no experience on building an xcodeproj. I tried to build it with xcbuildhook. It segfaults.
 ```
-maybe, I am not sure
+/nix/store/3m12kq2gfxsszqqhcfcfj6r4n4dxx2qj-hook/nix-support/setup-hook: line 1:  6020 Segmentation fault: 11  xcodebuild SYMROOT=$PWD/Products OBJROOT=$PWD/Intermediates $xcbui>
+```
