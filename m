@@ -1,31 +1,27 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.fastbencode: fix license
-Date: Fri, 01 Jul 2022 18:50:31 +0000
-Message-ID: <179832.patch.555f9ae13280@nixpkgs.nixlore.dev>
-In-Reply-To: <179832@nixpkgs.nixlore.dev>
-References: <179832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] spidermonkey: update to 102 and fix build under macOS
+Date: Fri, 01 Jul 2022 18:54:55 +0000
+Message-ID: <179822.rc912192648@nixpkgs.nixlore.dev>
+In-Reply-To: <179822@nixpkgs.nixlore.dev>
+References: <179822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179832/commits/555f9ae132806ec686493ffd156591cb3f234f95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179822#discussion_r912192648
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastbencode/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/interpreters/spidermonkey/adds-Wno-deprecated-declarations-icu.patch b/pkgs/development/interpreters/spidermonkey/adds-Wno-deprecated-declarations-icu.patch
+> @@ -0,0 +1,30 @@
+> [...]
+> +index bcb9f3b301a80..5b762827ef544 100644
+> +--- a/config/external/icu/defs.mozbuild
+> ++++ b/config/external/icu/defs.mozbuild
+> +@@ -57,6 +57,7 @@ if CONFIG['CC_TYPE'] in ('clang', 'clang-cl'):
+> +         '-Wno-tautological-unsigned-enum-zero-compare',
+> +         '-Wno-unreachable-code-loop-increment',
+> +         '-Wno-unreachable-code-return',
+> ++        '-Wno-deprecated-declarations',
 
-diff --git a/pkgs/development/python-modules/fastbencode/default.nix b/pkgs/development/python-modules/fastbencode/default.nix
-index dee69ed7ba94..9c51b1f9127d 100644
---- a/pkgs/development/python-modules/fastbencode/default.nix
-+++ b/pkgs/development/python-modules/fastbencode/default.nix
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Fast implementation of bencode";
-     homepage = "https://github.com/breezy-team/fastbencode";
--    license = licenses.gpl2Only;
-+    license = licenses.gpl2Plus;
-     maintainers = [ maintainers.marsam ];
-   };
- }
+Isn't this warning only?
