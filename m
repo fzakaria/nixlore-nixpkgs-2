@@ -1,107 +1,101 @@
 From: "Kirill A. Korinsky" <kirill@korins.ky>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] spidermonkey_*: follow guideline for expression ordering
-Date: Fri, 01 Jul 2022 17:02:45 +0000
-Message-ID: <179822.patch.49694ab2e890@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] spidermonkey_*: follow review remarks
+Date: Fri, 01 Jul 2022 17:02:46 +0000
+Message-ID: <179822.patch.78c990c41186@nixpkgs.nixlore.dev>
 In-Reply-To: <179822@nixpkgs.nixlore.dev>
 References: <179822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179822/commits/49694ab2e890430c41e58b275f5121c17240e10e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179822/commits/78c990c41186b9253594048bf8279e95cc056be5
 X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/spidermonkey/common.nix      | 64 +++++++++----------
- 1 file changed, 32 insertions(+), 32 deletions(-)
+ .../interpreters/spidermonkey/common.nix      | 28 +++++++++++--------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/interpreters/spidermonkey/common.nix b/pkgs/development/interpreters/spidermonkey/common.nix
-index a805721a99df..50fea3a21a14 100644
+index 50fea3a21a14..8c04055237c6 100644
 --- a/pkgs/development/interpreters/spidermonkey/common.nix
 +++ b/pkgs/development/interpreters/spidermonkey/common.nix
-@@ -40,6 +40,28 @@ stdenv.mkDerivation (finalAttrs: rec {
-     inherit hash;
-   };
+@@ -7,6 +7,7 @@
+ , fetchpatch
  
-+  patches = lib.optionals (lib.versionAtLeast version "102") [
-+    # use pkg-config at all systems
-+    ./always-check-for-pkg-config.patch
-+    ./allow-system-s-nspr-and-icu-on-bootstrapped-sysroot.patch
-+  ] ++ lib.optionals (lib.versionOlder version "91") [
-+    # Fix build failure on armv7l using Debian patch
-+    # Upstream bug: https://bugzilla.mozilla.org/show_bug.cgi?id=1526653
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/mozilla-team/firefox/commit/fd6847c9416f9eebde636e21d794d25d1be8791d.patch";
-+      hash = "sha512-K8U3Qyo7g4si2r/8kJdXyRoTrDHAY48x/YJ7YL+YBwlpfNQcHxX+EZvhRzW8FHYW+f7kOnJu9QykhE8PhSQ9zQ==";
-+    })
-+
-+    # Remove this when updating to 79 - The patches are already applied upstream
-+    # https://bugzilla.mozilla.org/show_bug.cgi?id=1318905
-+
-+    # Combination of 3 changesets, modified to apply on 78:
-+    # - https://hg.mozilla.org/mozilla-central/rev/06d7e1b6b7e7
-+    # - https://hg.mozilla.org/mozilla-central/rev/ec48f15d085c
-+    # - https://hg.mozilla.org/mozilla-central/rev/6803dda74d33
-+    ./add-riscv64-support.patch
-+  ];
-+
-   outputs = [ "out" "dev" ];
+ # build time
++, bash
+ , buildPackages
+ , cargo
+ , m4
+@@ -66,12 +67,11 @@ stdenv.mkDerivation (finalAttrs: rec {
    setOutputFlags = false; # Configure script only understands --includedir
  
-@@ -70,38 +92,6 @@ stdenv.mkDerivation (finalAttrs: rec {
-     zlib
+   nativeBuildInputs = [
++    bash
+     cargo
+     m4
+     perl
+     pkg-config
+-    # 78 requires python up to 3.9
+-    (if lib.versionOlder version "91" then python39 else python3)
+     rustc
+     rustc.llvmPackages.llvm # for llvm-objdump
+     which
+@@ -79,6 +79,9 @@ stdenv.mkDerivation (finalAttrs: rec {
+   ] ++ lib.optionals (lib.versionOlder version "91") [
+     autoconf213
+     yasm # to buid icu? seems weird
++    python39 # 78 requires python up to 3.9
++  ] ++ lib.optionals (lib.versionAtLeast version "91") [
++    python3
+   ] ++ lib.optionals stdenv.isDarwin [
+     xcbuild
+     libobjc
+@@ -86,35 +89,36 @@ stdenv.mkDerivation (finalAttrs: rec {
    ];
  
--  patches = lib.optional (lib.versionAtLeast version "102") [
--    # use pkg-config at all systems
--    ./always-check-for-pkg-config.patch
--    ./allow-system-s-nspr-and-icu-on-bootstrapped-sysroot.patch
--  ] ++ lib.optional (lib.versionOlder version "91") [
--    # Fix build failure on armv7l using Debian patch
--    # Upstream bug: https://bugzilla.mozilla.org/show_bug.cgi?id=1526653
--    (fetchpatch {
--      url = "https://salsa.debian.org/mozilla-team/firefox/commit/fd6847c9416f9eebde636e21d794d25d1be8791d.patch";
--      hash = "sha512-K8U3Qyo7g4si2r/8kJdXyRoTrDHAY48x/YJ7YL+YBwlpfNQcHxX+EZvhRzW8FHYW+f7kOnJu9QykhE8PhSQ9zQ==";
--    })
--
--    # Remove this when updating to 79 - The patches are already applied upstream
--    # https://bugzilla.mozilla.org/show_bug.cgi?id=1318905
--
--    # Combination of 3 changesets, modified to apply on 78:
--    # - https://hg.mozilla.org/mozilla-central/rev/06d7e1b6b7e7
--    # - https://hg.mozilla.org/mozilla-central/rev/ec48f15d085c
--    # - https://hg.mozilla.org/mozilla-central/rev/6803dda74d33
--    ./add-riscv64-support.patch
--  ];
--
--  postPatch = lib.optionalString (lib.versionOlder version "102") ''
--    # This patch is a manually applied fix of
--    #   https://bugzilla.mozilla.org/show_bug.cgi?id=1644600
--    # Once that bug is fixed, this can be removed.
--    # This is needed in, for example, `zeroad`.
--    substituteInPlace js/public/StructuredClone.h \
--         --replace "class SharedArrayRawBufferRefs {" \
--                   "class JS_PUBLIC_API SharedArrayRawBufferRefs {"
--  '';
--
-   preConfigure = ''
-     ${lib.optionalString (lib.versionOlder version "91") ''
+   buildInputs = [
+-    (if lib.versionOlder version "91" then icu67 else icu)
++    libiconv
+     nspr
+     readline
+     zlib
++  ] ++ lib.optionals (lib.versionOlder version "91") [
++    icu67
++  ] ++ lib.optionals (lib.versionAtLeast version "91") [
++    icu
+   ];
+ 
+-  preConfigure = ''
+-    ${lib.optionalString (lib.versionOlder version "91") ''
++  preConfigure = lib.optionalString (lib.versionOlder version "91") ''
      export CXXFLAGS="-fpermissive"
-@@ -170,6 +160,16 @@ stdenv.mkDerivation (finalAttrs: rec {
+-    ''}
++  '' + ''
+     export LIBXUL_DIST=$out
+     export PYTHON="${buildPackages.python3.interpreter}"
+-
+-    ${lib.optionalString (lib.versionAtLeast version "91") ''
++  '' + lib.optionalString (lib.versionAtLeast version "91") ''
+     export M4=m4
+     export AWK=awk
+     export AS=$CC
+     export AC_MACRODIR=$PWD/build/autoconf/
  
-   enableParallelBuilding = true;
+     pushd js/src
+-    sh ../../build/autoconf/autoconf.sh --localdir=$PWD configure.in > configure
++    ${bash}/bin/bash ../../build/autoconf/autoconf.sh --localdir=$PWD configure.in > configure
+     chmod +x configure
+     popd
+-    ''}
+-
++  '' + ''
+     # We can't build in js/src/, so create a build dir
+     mkdir obj
+     cd obj/
+-    configureScript=../js/src/configure
++    export configureScript=../js/src/configure
+   '';
  
-+  postPatch = lib.optionalString (lib.versionOlder version "102") ''
-+    # This patch is a manually applied fix of
-+    #   https://bugzilla.mozilla.org/show_bug.cgi?id=1644600
-+    # Once that bug is fixed, this can be removed.
-+    # This is needed in, for example, `zeroad`.
-+    substituteInPlace js/public/StructuredClone.h \
-+         --replace "class SharedArrayRawBufferRefs {" \
-+                   "class JS_PUBLIC_API SharedArrayRawBufferRefs {"
-+  '';
-+
-   passthru.tests.run = callPackage ./test.nix {
-     spidermonkey = finalAttrs.finalPackage;
-   };
+   configureFlags = [
