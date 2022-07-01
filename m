@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/qemu-vm: allow custom partition- and filesystem layouts
-Date: Fri, 01 Jul 2022 09:35:17 +0000
-Message-ID: <178531.r1025397440@nixpkgs.nixlore.dev>
-In-Reply-To: <178531@nixpkgs.nixlore.dev>
-References: <178531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.formats.keyValue: init
+Date: Fri, 01 Jul 2022 09:36:50 +0000
+Message-ID: <178365.c1172148633@nixpkgs.nixlore.dev>
+In-Reply-To: <178365@nixpkgs.nixlore.dev>
+References: <178365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178531#pullrequestreview-1025397440
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178365#issuecomment-1172148633
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also add the tests to `nixos/tests/all-tests.nix`
+Successfully created backport PR #179785 for `release-22.05`.
