@@ -1,67 +1,95 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] python310Packages.sphinx-togglebutton: init at 0.3.1
-Date: Fri, 01 Jul 2022 05:28:07 +0000
-Message-ID: <179773.patch.4c2ff9c6f52a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] python310Packages.myst-nb: init at 0.16.0
+Date: Fri, 01 Jul 2022 05:28:08 +0000
+Message-ID: <179773.patch.543652ab74c0@nixpkgs.nixlore.dev>
 In-Reply-To: <179773@nixpkgs.nixlore.dev>
 References: <179773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179773/commits/4c2ff9c6f52a1844fcae173bcb2808a5c705927d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179773/commits/543652ab74c0917576cbdb3eb75d6be12d8469bb
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sphinx-togglebutton/default.nix           | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-togglebutton/default.nix
+ .../python-modules/myst-nb/default.nix        | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/myst-nb/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-togglebutton/default.nix b/pkgs/development/python-modules/sphinx-togglebutton/default.nix
+diff --git a/pkgs/development/python-modules/myst-nb/default.nix b/pkgs/development/python-modules/myst-nb/default.nix
 new file mode 100644
-index 000000000000..b524e8a1b852
+index 000000000000..a01df8338693
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-togglebutton/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/myst-nb/default.nix
+@@ -0,0 +1,56 @@
 +{ lib
 +, buildPythonPackage
++, pythonOlder
 +, fetchPypi
-+, wheel
++, flit-core
++, importlib-metadata
++, ipython
++, jupyter-cache
++, nbclient
++, myst-parser
++, nbformat
++, pyyaml
 +, sphinx
-+, docutils
++, sphinx-togglebutton
++, typing-extensions
++, ipykernel
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sphinx-togglebutton";
-+  version = "0.3.1";
++  pname = "myst-nb";
++  version = "0.16.0";
++
++  format = "flit";
++
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1f13c25c27a8ff40d6fc924d324746c0adb0dedeef40730c8a8b64ff55c6c92c";
++    sha256 = "9c7ab37929da72f78569a37bcccbc5d49fd679fd7935bf6c9fa36365eb58783a";
 +  };
 +
-+  propagatedBuildInputs = [ wheel sphinx docutils ];
++  nativeBuildInputs = [ flit-core ];
 +
-+  pythonImportsCheck = [ "sphinx_togglebutton" ];
++  propagatedBuildInputs = [
++    importlib-metadata
++    ipython
++    jupyter-cache
++    nbclient
++    myst-parser
++    nbformat
++    pyyaml
++    sphinx
++    sphinx-togglebutton
++    typing-extensions
++    ipykernel
++  ];
++
++  pythonImportsCheck = [ "myst_nb" ];
 +
 +  meta = with lib; {
-+    description = "Toggle page content and collapse admonitions in Sphinx";
-+    homepage = "https://github.com/executablebooks/sphinx-togglebutton";
++    description = "A Jupyter Notebook Sphinx reader built on top of the MyST markdown parser";
++    homepage = "https://github.com/executablebooks/myst-nb";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ marsam ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 59c7de561518..3dfbe0144b6c 100644
+index 3dfbe0144b6c..78c2dcfcc7f2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9982,6 +9982,8 @@ in {
+@@ -5676,6 +5676,8 @@ in {
  
-   sphinx-pytest = callPackage ../development/python-modules/sphinx-pytest { };
+   mysql-connector = callPackage ../development/python-modules/mysql-connector { };
  
-+  sphinx-togglebutton = callPackage ../development/python-modules/sphinx-togglebutton { };
++  myst-nb = callPackage ../development/python-modules/myst-nb { };
 +
-   sphinxcontrib-actdiag = callPackage ../development/python-modules/sphinxcontrib-actdiag { };
+   myst-parser = callPackage ../development/python-modules/myst-parser { };
  
-   sphinxcontrib-apidoc = callPackage ../development/python-modules/sphinxcontrib-apidoc { };
+   nad-receiver = callPackage ../development/python-modules/nad-receiver { };
