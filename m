@@ -1,15 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "cid-chan" <cid-chan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] u001-font: init at unstable-2016-08-01
-Date: Sat, 02 Jul 2022 06:15:29 +0000
-Message-ID: <179732.r1026729929@nixpkgs.nixlore.dev>
-In-Reply-To: <179732@nixpkgs.nixlore.dev>
-References: <179732@nixpkgs.nixlore.dev>
+Subject: Re: [NixOS only] Option for Hyprland
+Date: Sat, 02 Jul 2022 06:31:45 +0000
+Message-ID: <179726.c1172845925@nixpkgs.nixlore.dev>
+In-Reply-To: <179726@nixpkgs.nixlore.dev>
+References: <179726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179732#pullrequestreview-1026729929
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179726#issuecomment-1172845925
+X-GitHub-Login: cid-chan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Right now, the project uses experimental feature in wlroots.
+However, the project already has a flake and within it a nixosModule. You can use that one.
