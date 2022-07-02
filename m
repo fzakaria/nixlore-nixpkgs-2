@@ -1,19 +1,27 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openfpgaloader: 0.6.0 -> 0.8.0
-Date: Sat, 02 Jul 2022 18:25:47 +0000
-Message-ID: <179919.r1026779131@nixpkgs.nixlore.dev>
-In-Reply-To: <179919@nixpkgs.nixlore.dev>
-References: <179919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] offpunk: init at 1.4
+Date: Sat, 02 Jul 2022 18:28:28 +0000
+Message-ID: <179888.rc912388638@nixpkgs.nixlore.dev>
+In-Reply-To: <179888.rc912364189@nixpkgs.nixlore.dev>
+References: <179888@nixpkgs.nixlore.dev> <179888.rc912364189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179919#pullrequestreview-1026779131
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179888#discussion_r912388638
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/browsers/offpunk/default.nix b/pkgs/applications/networking/browsers/offpunk/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    rev = "v${finalAttrs.version}";
+> +    sha256 = "04dzkzsan1cnrslsvfgn1whpwald8xy34wqzvq81hd2mvw9a2n69";
+> +  };
+> +
+> +  buildInputs = [ makeWrapper ] ++ otherDependencies ++ pythonDependencies;
+> +
+> +  installPhase = ''
+> +    install -D ./offpunk.py $out/bin/offpunk
 
-Built & tested with a Tang Nano FPGA on x86_64-linux.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+If you meant `runHook preInstall` and `runHook postInstall`, it is now done. If you meant something else, please tell me.
