@@ -1,66 +1,27 @@
-From: "Alexandre Acebedo" <alexandre@acebedo.fr>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papirus-folders: init at 1.12.0
-Date: Sat, 02 Jul 2022 17:49:40 +0000
-Message-ID: <179933.patch.2126944e0942@nixpkgs.nixlore.dev>
-In-Reply-To: <179933@nixpkgs.nixlore.dev>
-References: <179933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.rio: skip a broken test on aarch64-darwin
+Date: Sat, 02 Jul 2022 17:54:36 +0000
+Message-ID: <179925.rc912385769@nixpkgs.nixlore.dev>
+In-Reply-To: <179925.rc912383896@nixpkgs.nixlore.dev>
+References: <179925@nixpkgs.nixlore.dev> <179925.rc912383896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179933/commits/2126944e09428a10729bb84c9e432fc530056bec
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179925#discussion_r912385769
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/papirus-folders/default.nix | 27 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/data/misc/papirus-folders/default.nix
+> diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+> @@ -281,7 +281,12 @@ self: super: ({
+> [...]
+>    unliftio = dontCheck super.unliftio;
+> -
+> +  # same as above, but called from rio; 'xit' skips a test
+> +  rio = overrideCabal (drv: {
+> +    preConfigure = ''
+> +      sed -i 's/\bit /xit /g' test/RIO/FileSpec.hs
+> +    '';
+> +  }) super.rio;
 
-diff --git a/pkgs/data/misc/papirus-folders/default.nix b/pkgs/data/misc/papirus-folders/default.nix
-new file mode 100644
-index 000000000000..ce55a28aca15
---- /dev/null
-+++ b/pkgs/data/misc/papirus-folders/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "papirus-folders";
-+  version = "1.12.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "PapirusDevelopmentTeam";
-+    repo = "papirus-folders";
-+    rev = "v${version}";
-+    sha256 = "sha256-ZZMEZCWO+qW76eqa+TgxWGVz69VkSCPcttLoCrH7ppY=";
-+  };
-+
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  meta = with lib; {
-+    description = "A tool to change papirus icon theme color";
-+    longDescription = ''
-+      papirus-folders is a bash script that allows changing the color of
-+      folders in Papirus icon theme and its forks (which based on version 20171007 and newer).
-+    '';
-+    homepage = "https://github.com/PapirusDevelopmentTeam/papirus-folders";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.aacebedo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b2d834436f5..7b30907f6112 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25076,6 +25076,8 @@ with pkgs;
-     inherit (plasma5Packages) breeze-icons;
-   };
- 
-+  papirus-folders = callPackage ../data/misc/papirus-folders { };
-+
-   plasma-overdose-kde-theme = callPackage ../data/themes/plasma-overdose-kde-theme { };
- 
-   papis = with python3Packages; toPythonApplication papis;
+@cdepillabout - It's the same issue as above (https://github.com/fpco/unliftio/issues/87); do you want me to leave the same comment here?
