@@ -1,38 +1,39 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] materia-kde-theme: 20210814 -> 20220607
-Date: Sat, 02 Jul 2022 22:24:09 +0000
-Message-ID: <179960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] materia-kde-theme: 20210814 -> 20220607
+Date: Sat, 02 Jul 2022 22:24:10 +0000
+Message-ID: <179960.patch.2f2e6446446e@nixpkgs.nixlore.dev>
+In-Reply-To: <179960@nixpkgs.nixlore.dev>
+References: <179960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179960/commits/2f2e6446446e7dc3fd49a1613de70883d53b770e
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update to latest upstream release [20220607](https://github.com/PapirusDevelopmentTeam/materia-kde/releases/tag/20220607). Resolves #179439.
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/PapirusDevelopmentTeam/materia-kde/releases/tag/20220607
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179960
-base-commit: f03ac7e3f0f0acc4d1f28e74a9b75985d9c29e59
+ pkgs/data/themes/materia-kde/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/materia-kde/default.nix b/pkgs/data/themes/materia-kde/default.nix
+index a50cadb06769..67efef725af5 100644
+--- a/pkgs/data/themes/materia-kde/default.nix
++++ b/pkgs/data/themes/materia-kde/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "materia-kde-theme";
+-  version = "20210814";
++  version = "20220607";
+ 
+   src = fetchFromGitHub {
+     owner = "PapirusDevelopmentTeam";
+     repo = "materia-kde";
+     rev = version;
+-    sha256 = "KfC1nB5WUcYixqSy5XCP+6Uqhs07Y3p2F1H+5HB8wAg=";
++    sha256 = "sha256-xshkp1Y5V8A3Fj4HCkmFpWcw3xEuNyRJqOLBkIKhwpQ=";
+   };
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
