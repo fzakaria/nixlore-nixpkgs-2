@@ -1,40 +1,39 @@
-From: "Andrew Dunham" <andrew@du.nham.ca>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.rio: skip a broken test on aarch64-darwin
-Date: Sat, 02 Jul 2022 16:43:31 +0000
-Message-ID: <179925.patch.3f4d5f2cf879@nixpkgs.nixlore.dev>
-In-Reply-To: <179925@nixpkgs.nixlore.dev>
-References: <179925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] WIP: a52dec: workaround buils failure on darwin on -fno-common toolchains
+Date: Sat, 02 Jul 2022 16:44:01 +0000
+Message-ID: <179926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179925/commits/3f4d5f2cf8794f09892b73b786447ee8bb0b6173
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179926
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-darwin.nix          | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index d40643114e47..fd632ee81f82 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -281,7 +281,16 @@ self: super: ({
- 
-   # https://github.com/fpco/unliftio/issues/87
-   unliftio = dontCheck super.unliftio;
--
-+  # This is the same issue as above; the rio tests call functions in unliftio
-+  # that have issues as tracked in the GitHub issue above. Once the unliftio
-+  # tests are fixed, we can remove this as well.
-+  #
-+  # We skip just the problematic tests by replacing 'it' with 'xit'.
-+  rio = overrideCabal (drv: {
-+    preConfigure = ''
-+      sed -i 's/\bit /xit /g' test/RIO/FileSpec.hs
-+    '';
-+  }) super.rio;
- 
-   # https://github.com/haskell-crypto/cryptonite/issues/360
-   cryptonite = appendPatch ./patches/cryptonite-remove-argon2.patch super.cryptonite;
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179926
+base-commit: 6b820ecfab44378d05b2f0ea5996c25876d56acb
