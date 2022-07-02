@@ -1,13 +1,13 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
-Date: Sat, 02 Jul 2022 07:37:20 +0000
-Message-ID: <179522.rc912333564@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jul 2022 08:42:32 +0000
+Message-ID: <179522.rc912338985@nixpkgs.nixlore.dev>
 In-Reply-To: <179522.rc912121241@nixpkgs.nixlore.dev>
 References: <179522@nixpkgs.nixlore.dev> <179522.rc912121241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r912333564
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r912338985
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ldflags="-s -w -X github.com/abiosoft/colima/config.appVersion=${version} \
 > +    -X github.com/abiosoft/colima/config.revision=$(cat .git-revision)"
 
-@SuperSandro2000 @06kellyjac @Atemu
-How shall we proceed here? I am ok with both approaches:
-- static ld flags + changing it dynamically in prebuild
-- all in configurePhase like right now
+It doesnt matter too much, whichever you'd prefer since you'll be maintaining it :)
