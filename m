@@ -1,99 +1,41 @@
-From: "zendo" <linzway@qq.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radioboat: init at 0.2.1
-Date: Sat, 02 Jul 2022 11:03:39 +0000
-Message-ID: <179893.patch.9104b29c39ce@nixpkgs.nixlore.dev>
-In-Reply-To: <179893@nixpkgs.nixlore.dev>
-References: <179893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erigon: 2022.02.04 -> 2022.07.01
+Date: Sat, 02 Jul 2022 11:06:37 +0000
+Message-ID: <179894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179893/commits/9104b29c39cee2b50bf93e00374e22474a0fef9a
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179894
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/radioboat/default.nix | 60 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/applications/audio/radioboat/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/radioboat/default.nix b/pkgs/applications/audio/radioboat/default.nix
-new file mode 100644
-index 000000000000..f96339848dda
---- /dev/null
-+++ b/pkgs/applications/audio/radioboat/default.nix
-@@ -0,0 +1,60 @@
-+{ lib
-+, fetchFromGitHub
-+, buildGoModule
-+, mpv
-+, makeWrapper
-+, installShellFiles
-+, nix-update-script
-+, testers
-+, radioboat
-+}:
-+
-+buildGoModule rec {
-+  pname = "radioboat";
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "slashformotion";
-+    repo = "radioboat";
-+    rev = "v${version}";
-+    sha256 = "sha256-ZAKTWmK3hCJxm/578cjtdgMA2ZRhCFtzfGdta0gmuFY=";
-+  };
-+
-+  vendorSha256 = "sha256-X3KiqaiOQYQBfVckh50C+4oxIVN6gXyNuQtBwGvjdFQ=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/slashformotion/radioboat/internal/buildinfo.Version=${version}"
-+  ];
-+
-+  nativeBuildInputs = [ makeWrapper installShellFiles ];
-+
-+  preFixup = ''
-+    wrapProgram $out/bin/radioboat --prefix PATH ":" "${lib.makeBinPath [ mpv ]}";
-+  '';
-+
-+  postInstall = ''
-+    installShellCompletion --cmd radioboat \
-+      --bash <($out/bin/radioboat completion bash) \
-+      --fish <($out/bin/radioboat completion fish) \
-+      --zsh <($out/bin/radioboat completion zsh)
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { attrPath = pname; };
-+    tests.version = testers.testVersion {
-+      package = radioboat;
-+      command = "radioboat version";
-+      version = version;
-+    };
-+  };
-+
-+  meta = with lib; {
-+    description = "A terminal web radio client";
-+    homepage = "https://github.com/slashformotion/radioboat";
-+    license = licenses.asl20;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ zendo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 994833f1c99d..efe72ef6fe48 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29632,6 +29632,8 @@ with pkgs;
- 
-   roomeqwizard = callPackage ../applications/audio/roomeqwizard { };
- 
-+  radioboat = callPackage ../applications/audio/radioboat { };
-+
-   radiotray-ng = callPackage ../applications/audio/radiotray-ng {
-     wxGTK = wxGTK30;
-   };
+It unfortunately does not build on macos, but opening this to test on linux
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179894
+base-commit: 04ed825068358b8a5b529524129c79f7c0c6b1d8
