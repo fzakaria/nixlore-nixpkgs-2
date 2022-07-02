@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.72.2 -> 2.72.3
-Date: Sat, 02 Jul 2022 08:44:50 +0000
-Message-ID: <179766.c1172862757@nixpkgs.nixlore.dev>
-In-Reply-To: <179766@nixpkgs.nixlore.dev>
-References: <179766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] glib-networking: 2.72.0 -> 2.72.1
+Date: Sat, 02 Jul 2022 08:46:02 +0000
+Message-ID: <179879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179766#issuecomment-1172862757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179879
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #179878 for `staging-22.05`.
+Bot-based backport to `release-22.05`, triggered by a label in #179667.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179879
+base-commit: 0257ea0ecaedbc1b963cfaebe3f45f71ec6f3da6
