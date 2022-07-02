@@ -1,53 +1,47 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: evcxr fails to start without $HOME/.cargo being present
-Date: Sat, 02 Jul 2022 07:21:02 +0000
-Message-ID: <179867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] heroic: 2.2.6 -> 2.4.0
+Date: Sat, 02 Jul 2022 07:28:35 +0000
+Message-ID: <179608.c1172852986@nixpkgs.nixlore.dev>
+In-Reply-To: <179608@nixpkgs.nixlore.dev>
+References: <179608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179867
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179608#issuecomment-1172852986
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+I tried building and running this (on NixOS) and after opening the GUI, I see this:
 
-If I run `evcxr` on my normal system, which happens to have Rust installed with files under `$HOME/.cargo`, it works:
+![grafik](https://user-images.githubusercontent.com/178496/176990909-ea57c998-b103-40d1-a898-c16d62bf7c14.png)
 
-```console
-> /nix/store/7l9105...-evcxr-0.12.0/bin/evcxr
-Welcome to evcxr. For help, type :help
->> 
+The log says:
+
+```
+(09:19:28) INFO:    [DXVKInstaller]:   Updating vkd3d to: vkd3d-proton-2.6
+(09:19:28) INFO:    [DXVKInstaller]:   Updating dxvk to: dxvk-1.10.1
+(09:19:28) INFO:    [Backend]:         Downloaded Winetricks
+(09:19:29) INFO:    [DXVKInstaller]:   downloaded vkd3d
+(09:19:29) INFO:    [DXVKInstaller]:   extracting vkd3d
+(09:19:29) ERROR:   [DXVKInstaller]:   Extraction of vkd3d failed with: Error: Command failed: tar -I zstd -xvf /home/philipp/.config/heroic/tools/vkd3d/vkd3d-proton-2.6.tar.zst -C /home/philipp/.config/heroic/tools/vkd3d
+zstd: symbol lookup error: /usr/lib/libc.so.6: undefined symbol: _dl_audit_symbind_alt, version GLIBC_PRIVATE
+tar: Child returned status 127
+tar: Error is not recoverable: exiting now
+
+(09:19:30) INFO:    [DXVKInstaller]:   downloaded dxvk
+(09:19:30) INFO:    [DXVKInstaller]:   extracting dxvk
+(09:19:30) INFO:    [DXVKInstaller]:   extracting dxvk updated!
 ```
 
-But if I switch an empty `$HOME` environment, it fails to start up:
+I can click it away, but it happens on every startup of heroic. Seems there are some hard-coded paths to `/usr/lib`?
 
-```console
-> export HOME=$(mktemp -d)
-> /nix/store/7l9105...-evcxr-0.12.0/bin/evcxr
-Welcome to evcxr. For help, type :help
->>
-Initialization failed: Failed to read Cargo metadata from Cargo.toml file /tmp/.tmpIWo0yW/Cargo.toml, cargo 1.60.0
+I then tried logging into my Epic account and got a browser window containing some JSON. Pressing "Reload" brings me to the start page where I'm logged in now.
+
+I tried installing a game from the Epic store (Absolute Drift), which worked fine. Playing didn't work, though: 
+
+```
+(09:26:33) ERROR:   [Backend]:         TypeError - Cannot read properties of undefined (reading 'bin')
 ```
 
-This error comes from `rust-analyzer`, which `evcxr` uses. I think perhaps some more things need to be added to the `PATH` for `evcxr` [here](https://github.com/NixOS/nixpkgs/blob/1d6059cbd54cffb30cddf63ff7526a4700cd4295/pkgs/development/interpreters/evcxr/default.nix#L26)? This error seems to be associated in google searches with `RUST_SRC_PATH` issues, but the derivation sets it already so I'm not sure about that.
-
-### Notify maintainers
-
-@protoben @Ma27 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.13.0-52-generic, Ubuntu, 21.10 (Impish Indri), nobuild`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.0pre20220610_45ebaab`
- - channels(tom): `"nixpkgs-22.05pre335126.391f93a83c3"`
- - nixpkgs: `/home/tom/tools/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/179867
+I think Nix-wise, the PR looks fine, and the application _does_ start, so we might as well merge it. But Heroic does seem pretty unstable right now.
