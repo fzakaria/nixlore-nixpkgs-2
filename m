@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-folders: init at 1.12.0
-Date: Sat, 02 Jul 2022 22:49:49 +0000
-Message-ID: <179933.r1026792847@nixpkgs.nixlore.dev>
-In-Reply-To: <179933@nixpkgs.nixlore.dev>
-References: <179933@nixpkgs.nixlore.dev>
+Subject: Re: [NixOS only] Option for Hyprland
+Date: Sat, 02 Jul 2022 23:30:56 +0000
+Message-ID: <179726.c1172978198@nixpkgs.nixlore.dev>
+In-Reply-To: <179726@nixpkgs.nixlore.dev>
+References: <179726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179933#pullrequestreview-1026792847
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179726#issuecomment-1172978198
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks!
