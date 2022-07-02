@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SnVIZQ" <SnVIZQ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megasync: 4.6.5.0 -> 4.6.7.0
-Date: Sat, 02 Jul 2022 13:47:20 +0000
-Message-ID: <179365.c1172901111@nixpkgs.nixlore.dev>
-In-Reply-To: <179365@nixpkgs.nixlore.dev>
-References: <179365@nixpkgs.nixlore.dev>
+Subject: Re: FreeCAD crashes when selecting color of a solid
+Date: Sat, 02 Jul 2022 14:30:38 +0000
+Message-ID: <179228.c1172907868@nixpkgs.nixlore.dev>
+In-Reply-To: <179228@nixpkgs.nixlore.dev>
+References: <179228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179365#issuecomment-1172901111
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179228#issuecomment-1172907868
+X-GitHub-Login: SnVIZQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/535
+Sure, I've created [PR#179907](https://github.com/NixOS/nixpkgs/pull/179907), based on master branch. Since the freecad/default.nix is the same in master and release-22.05 branches, it would be nice to have "backport release-22.05" label added to the PR. I don't know how to do that ... or maybe I do not have a permission for such action?
