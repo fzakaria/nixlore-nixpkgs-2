@@ -1,25 +1,28 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ua-parser: 0.10.0 -> 0.15.0
-Date: Sat, 02 Jul 2022 06:26:33 +0000
-Message-ID: <179491.c1172845295@nixpkgs.nixlore.dev>
-In-Reply-To: <179491@nixpkgs.nixlore.dev>
-References: <179491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gf: init at unstable-2022-06-22
+Date: Sat, 02 Jul 2022 06:26:40 +0000
+Message-ID: <179500.rc912327380@nixpkgs.nixlore.dev>
+In-Reply-To: <179500.rc909134985@nixpkgs.nixlore.dev>
+References: <179500@nixpkgs.nixlore.dev> <179500.rc909134985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179491#issuecomment-1172845295
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179500#discussion_r912327380
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> diff --git a/pkgs/development/tools/misc/gf/default.nix b/pkgs/development/tools/misc/gf/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    sha256 = "1b9iggz50l9aksblg1lj64daf2l5kjnkixdw8qjjblp63xz668r7";
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper pkg-config ];
+> +  buildInputs = [ libX11 gdb ]
+> +    ++ lib.optional freetypeSupport freetype;
+> +
+> +  inherit extensionFolder;
 
-Result of `nixpkgs-review pr 179491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages failed to build and already failed to build on hydra master:
-
-- pgadmin4: log was empty
-- python310Packages.ua-parser: log was empty
-- python310Packages.user-agents: log was empty
-- python39Packages.ua-parser: log was empty
-- python39Packages.user-agents: log was empty
+Now I understood it better. It uses preprocessor magic to include the extensions. It has the same effect as a patch file.
+Now I have a better idea.
