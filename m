@@ -1,13 +1,13 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vvvvvv: init at 2.3.6
-Date: Sat, 02 Jul 2022 21:36:16 +0000
-Message-ID: <176140.rc912402841@nixpkgs.nixlore.dev>
-In-Reply-To: <176140.patch.2fd3e6928e18@nixpkgs.nixlore.dev>
-References: <176140@nixpkgs.nixlore.dev> <176140.patch.2fd3e6928e18@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jul 2022 21:49:07 +0000
+Message-ID: <176140.rc912403717@nixpkgs.nixlore.dev>
+In-Reply-To: <176140.rc912402841@nixpkgs.nixlore.dev>
+References: <176140@nixpkgs.nixlore.dev> <176140.rc912402841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176140#discussion_r912402841
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176140#discussion_r912403717
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    wrapProgram $out/bin/${pname} --add-flags "-assets $dataZip"
 
-Shouldn't it be ${dataZip} instead ?
+~I guess it doesn't have to, because the game opens and works.~
