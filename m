@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsoup_3: 3.0.6 -> 3.0.7
-Date: Sat, 02 Jul 2022 08:43:26 +0000
-Message-ID: <179774.c1172862584@nixpkgs.nixlore.dev>
-In-Reply-To: <179774@nixpkgs.nixlore.dev>
-References: <179774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] gnome.gnome-control-center: 42.2 -> 42.3
+Date: Sat, 02 Jul 2022 08:44:11 +0000
+Message-ID: <179876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179774#issuecomment-1172862584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179876
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #179875 for `staging-22.05`.
+Bot-based backport to `release-22.05`, triggered by a label in #179768.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179876
+base-commit: 0257ea0ecaedbc1b963cfaebe3f45f71ec6f3da6
