@@ -1,23 +1,21 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video-trimmer: init at 0.7.1
-Date: Sat, 02 Jul 2022 04:51:04 +0000
-Message-ID: <179817.r1026724637@nixpkgs.nixlore.dev>
-In-Reply-To: <179817@nixpkgs.nixlore.dev>
-References: <179817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.25.18 -> 0.25.21
+Date: Sat, 02 Jul 2022 05:23:26 +0000
+Message-ID: <179834.c1172838086@nixpkgs.nixlore.dev>
+In-Reply-To: <179834@nixpkgs.nixlore.dev>
+References: <179834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179817#pullrequestreview-1026724637
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179834#issuecomment-1172838086
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Thanks, but there is a already open at #179404 with a few changes.
+> 
+> My bad, I will try to look before. Thank you !
 
-Result of `nixpkgs-review pr 179817` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+No problem :)
 
-  1 package built:
-
-- video-trimmer
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+You can always review it too, to give a little bump :P
