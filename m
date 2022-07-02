@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.packageurl-python: 0.9.9 -> 0.10.0
-Date: Sat, 02 Jul 2022 04:00:36 +0000
-Message-ID: <179460.merged.1656734436@nixpkgs.nixlore.dev>
-In-Reply-To: <179460@nixpkgs.nixlore.dev>
-References: <179460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: mark broken for dynamic Musl target
+Date: Sat, 02 Jul 2022 04:30:33 +0000
+Message-ID: <179554.r1026723589@nixpkgs.nixlore.dev>
+In-Reply-To: <179554@nixpkgs.nixlore.dev>
+References: <179554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179460
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179554#pullrequestreview-1026723589
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d6059cbd54cffb30cddf63ff7526a4700cd4295.
+Approved.
+
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
