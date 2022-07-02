@@ -1,18 +1,17 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GTK_THEME is not set by plasma wayland
-Date: Sat, 02 Jul 2022 15:24:48 +0000
-Message-ID: <155292.c1172915716@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jul 2022 16:38:03 +0000
+Message-ID: <155292.c1172925434@nixpkgs.nixlore.dev>
 In-Reply-To: <155292@nixpkgs.nixlore.dev>
 References: <155292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155292#issuecomment-1172915716
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155292#issuecomment-1172925434
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried to delete the entire `.config` and `.local` directories, and even `/etc`, in case there was some rogue configuration file doing something. Still nothing.
+> An easy way to check it is by using `xeyes`: if you focus on the window and the eyes still follow the cursor, then that window is using XWayland. If the eyes are not following the window after you focus on it, then it's in pure Wayland.
 
-EDIT: Sorry, I misinterpreted the issue, setting `GTK_THEME` manually did in fact change the theme (without window decorations etc).
-My actual issue is [this](https://github.com/NixOS/nixpkgs/issues/180720).
+Yes it uses wayland and no I can't reproduce it.
