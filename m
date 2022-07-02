@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tempo: 1.1.0 -> 1.4.1, add NixOS module
-Date: Fri, 01 Jul 2022 22:15:23 +0000
-Message-ID: <178254.rc912271947@nixpkgs.nixlore.dev>
-In-Reply-To: <178254.patch.03dd01dd2fbb@nixpkgs.nixlore.dev>
-References: <178254@nixpkgs.nixlore.dev> <178254.patch.03dd01dd2fbb@nixpkgs.nixlore.dev>
+Subject: Re: Double Commander
+Date: Sat, 02 Jul 2022 06:54:31 +0000
+Message-ID: <178186.c1172848519@nixpkgs.nixlore.dev>
+In-Reply-To: <178186@nixpkgs.nixlore.dev>
+References: <178186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178254#discussion_r912271947
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178186#issuecomment-1172848519
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/tracing/tempo.nix b/nixos/modules/services/tracing/tempo.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  options.services.tempo = {
-> +    enable = mkEnableOption "Grafana Tempo";
-> +
-> +    settings = mkOption {
-> +      type = settingsFormat.type;
-> +      default = {};
-> +      description = ''
-> +        Specify the configuration for Tempo in Nix.
-
-Is there an upstream doc we can link for options?
+I don't feel motivated to do it because it uses GTK2, an abandoned release of GTK.
