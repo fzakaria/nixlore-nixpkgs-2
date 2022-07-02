@@ -1,31 +1,20 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sbcl: 2.2.4 -> 2.2.6
-Date: Sat, 02 Jul 2022 20:52:32 +0000
-Message-ID: <179949.patch.7f939523608c@nixpkgs.nixlore.dev>
-In-Reply-To: <179949@nixpkgs.nixlore.dev>
-References: <179949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 1.9.1 -> 1.9.3
+Date: Sat, 02 Jul 2022 20:54:13 +0000
+Message-ID: <179948.c1172958960@nixpkgs.nixlore.dev>
+In-Reply-To: <179948@nixpkgs.nixlore.dev>
+References: <179948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179949/commits/7f939523608cc9c47e9a1df19d30bcca14ff7a86
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179948#issuecomment-1172958960
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 179948` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9b42841434c9..8c98b21bea16 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14174,7 +14174,7 @@ with pkgs;
-   sbcl_2_1_11 = callPackage ../development/compilers/sbcl/2.1.11.nix {};
-   sbcl_2_2_4 = callPackage ../development/compilers/sbcl/2.2.4.nix {};
-   sbcl_2_2_6 = callPackage ../development/compilers/sbcl/2.2.6.nix {};
--  sbcl = sbcl_2_2_4;
-+  sbcl = sbcl_2_2_6;
- 
-   roswell = callPackage ../development/tools/roswell { };
- 
+  2 packages built:
+
+- python310Packages.hahomematic
+- python39Packages.hahomematic
