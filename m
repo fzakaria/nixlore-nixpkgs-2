@@ -1,36 +1,44 @@
-From: "kilianar" <mail@kilianar.de>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osinfo-db: 20220214 -> 20220516
-Date: Sat, 02 Jul 2022 07:34:42 +0000
-Message-ID: <179868.patch.6723b43aa8c9@nixpkgs.nixlore.dev>
-In-Reply-To: <179868@nixpkgs.nixlore.dev>
-References: <179868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydra_unstable: 2022-06-16 -> 2022-06-30
+Date: Sat, 02 Jul 2022 07:39:35 +0000
+Message-ID: <179722.c1172854455@nixpkgs.nixlore.dev>
+In-Reply-To: <179722@nixpkgs.nixlore.dev>
+References: <179722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179868/commits/6723b43aa8c98a34dfe786b3a0f26c7f65aa0e30
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179722#issuecomment-1172854455
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/osinfo-db/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Behold:
 
-diff --git a/pkgs/data/misc/osinfo-db/default.nix b/pkgs/data/misc/osinfo-db/default.nix
-index 4af6f3b4db40..bde4188154f7 100644
---- a/pkgs/data/misc/osinfo-db/default.nix
-+++ b/pkgs/data/misc/osinfo-db/default.nix
-@@ -8,11 +8,11 @@
+```patch
+diff --git a/pkgs/development/tools/misc/hydra/unstable.nix b/pkgs/development/tools/misc/hydra/unstable.nix
+index 709af8f4485..5f280da546c 100644
+--- a/pkgs/development/tools/misc/hydra/unstable.nix
++++ b/pkgs/development/tools/misc/hydra/unstable.nix
+@@ -211,6 +211,19 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "osinfo-db";
--  version = "20220214";
-+  version = "20220516";
+   enableParallelBuilding = true;
  
-   src = fetchurl {
-     url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.xz";
--    sha256 = "sha256-E+bJAOuCAPFmD4oe13Xs7NWgH9skv7bu4c5l3XvP06k=";
-+    sha256 = "sha256-1g9p2K/J3MU9dqL7aNVMJtH9w6giuVwYAd5Yw8Zs2m0=";
-   };
- 
-   nativeBuildInputs = [
++  postPatch = ''
++      # Change 5s timeout for init to 30s
++        substituteInPlace t/lib/HydraTestContext.pm \
++          --replace 'expectOkay(5, ("hydra-init"));' 'expectOkay(30, ("hydra-init"));'
++
++        for file in t/**; do
++          echo fixing up $file
++          substituteInPlace $file \
++            --replace 'use warnings;' 'use warnings; \
++# HARNESS-TIMEOUT-EVENT 240'
++        done
++  '';
++
+   preCheck = ''
+     patchShebangs .
+     export LOGNAME=''${LOGNAME:-foo}
+```
+
+The yath / Test2 harness thingey should accept this to change the default timeout from 60 seconds to 240 seconds. The hydra-init was also timing out for me when I was hacking on this while my PC was overloaded.
