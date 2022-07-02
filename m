@@ -1,29 +1,29 @@
 From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video-trimmer: init at 0.7.1
-Date: Sat, 02 Jul 2022 02:55:18 +0000
-Message-ID: <179817.rc912311512@nixpkgs.nixlore.dev>
-In-Reply-To: <179817.patch.a9bb87ab34b4@nixpkgs.nixlore.dev>
-References: <179817@nixpkgs.nixlore.dev> <179817.patch.a9bb87ab34b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trackma: init at 0.8.4
+Date: Sat, 02 Jul 2022 03:02:49 +0000
+Message-ID: <179715.rc912311988@nixpkgs.nixlore.dev>
+In-Reply-To: <179715.patch.a2403ed37f4e@nixpkgs.nixlore.dev>
+References: <179715@nixpkgs.nixlore.dev> <179715.patch.a2403ed37f4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179817#discussion_r912311512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179715#discussion_r912311988
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/video-trimmer/default.nix b/pkgs/applications/video/video-trimmer/default.nix
-> @@ -0,0 +1,78 @@
+> diff --git a/pkgs/tools/misc/trackma/default.nix b/pkgs/tools/misc/trackma/default.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> +  ]);
+> +  src = fetchFromGitHub {
+> +    owner = "z411";
+> +    repo = "trackma";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-drc39ID4WYBQ/L2py57CB5OkQNfRKNigPQW0Lp8GIMc=";
+> +  };
 > +
-> +  buildInputs = [
-> +    glib
-> +    gtk4
-> +    libadwaita
-> +    ffmpeg-full
-> +  ]++ (with gst_all_1; [
+> +  nativeBuildInputs = [] ++ lib.optionals withGtk [ wrapGAppsHook ];
 
 ```suggestion
-  ] ++ (with gst_all_1; [
+  nativeBuildInputs = lib.optionals withGtk [ wrapGAppsHook ];
 ```
