@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "moncheeta" <moncheeta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] millet: 0.1.12 -> 0.1.14
-Date: Sat, 02 Jul 2022 01:25:21 +0000
-Message-ID: <179850.merged.1656725121@nixpkgs.nixlore.dev>
-In-Reply-To: <179850@nixpkgs.nixlore.dev>
-References: <179850@nixpkgs.nixlore.dev>
+Subject: linux_logo
+Date: Sat, 02 Jul 2022 01:25:42 +0000
+Message-ID: <179852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179850
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179852
+X-GitHub-Login: moncheeta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ce0e9a50a1764de058a60d783e8d1cfbbf9f540.
+**Project description**
+It prints an ascii image of the distro that you are currently using.
+
+**Metadata**
+
+* homepage URL: https://github.com/deater/linux_logo
+* license: GNU GPL V2
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/179852
