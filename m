@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gf: init at unstable-2022-06-22
-Date: Sat, 02 Jul 2022 06:31:37 +0000
-Message-ID: <179500.r1026730799@nixpkgs.nixlore.dev>
-In-Reply-To: <179500@nixpkgs.nixlore.dev>
-References: <179500@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_amiri:_0.114_=E2=86=92_0.117?=
+Date: Sat, 02 Jul 2022 06:40:51 +0000
+Message-ID: <179290.c1172846973@nixpkgs.nixlore.dev>
+In-Reply-To: <179290@nixpkgs.nixlore.dev>
+References: <179290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179500#pullrequestreview-1026730799
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179290#issuecomment-1172846973
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Done.
