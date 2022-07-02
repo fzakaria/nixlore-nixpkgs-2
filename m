@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_amiri:_0.114_=E2=86=92_0.117?=
-Date: Sat, 02 Jul 2022 06:40:51 +0000
-Message-ID: <179290.c1172846973@nixpkgs.nixlore.dev>
-In-Reply-To: <179290@nixpkgs.nixlore.dev>
-References: <179290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] colima: 0.4.2 -> 0.4.4
+Date: Sat, 02 Jul 2022 07:34:07 +0000
+Message-ID: <179522.rc912333301@nixpkgs.nixlore.dev>
+In-Reply-To: <179522.rc911875853@nixpkgs.nixlore.dev>
+References: <179522@nixpkgs.nixlore.dev> <179522.rc911875853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179290#issuecomment-1172846973
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179522#discussion_r912333301
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
+> @@ -1,54 +1,66 @@
+> [...]
+>    meta = with lib; {
+> -    description = "Container runtimes on MacOS with minimal setup";
+> +    description = "Container runtimes on MacOS (and Linux) with minimal setup";
+>      homepage = "https://github.com/abiosoft/colima";
+>      license = licenses.mit;
+> -    maintainers = with maintainers; [ aaschmid ];
+> +    mainProgram = "colima";
+> +    platforms = [ "aarch64-linux" "aarch64-darwin" "x86_64-linux" "x86_64-darwin" ];
+
+@SuperSandro2000 Ok, I removed the meta.platforms attribute again:+1:.
