@@ -1,17 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] trackma: init at 0.8.4
-Date: Sat, 02 Jul 2022 15:42:21 +0000
-Message-ID: <179917.r1026768066@nixpkgs.nixlore.dev>
-In-Reply-To: <179917@nixpkgs.nixlore.dev>
-References: <179917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-07-01
+Date: Sat, 02 Jul 2022 15:43:39 +0000
+Message-ID: <179844.c1172918311@nixpkgs.nixlore.dev>
+In-Reply-To: <179844@nixpkgs.nixlore.dev>
+References: <179844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179917#pullrequestreview-1026768066
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844#issuecomment-1172918311
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Good spot, downgrading sqlite indeed fixes it:
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Patch
+```patch
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -59,7 +59,14 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     glib
+     libxml2
+-    sqlite
++    (sqlite.overrideAttrs (attrs: {
++      version = "3.39.0";
++
++      src = fetchurl {
++        url = "https://sqlite.org/2022/sqlite-autoconf-3380500.tar.gz";
++        sha256 = "sha256-WvB96YK6ZY/ZGgMXDJRfmclx9pVbx53zJmVENz45hpw=";
++      };
++    }))
+     icu
+     libsoup
+     libsoup_3
+
+```
