@@ -1,45 +1,75 @@
-From: "oaksoaj" <oaksoaj@users.noreply.github.com>
+From: "oaksoaj" <oaksoaj@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yggdrasil: reenable DynamicUser
-Date: Sat, 02 Jul 2022 14:43:41 +0000
-Message-ID: <179911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yggdrasil: reenable DynamicUser
+Date: Sat, 02 Jul 2022 14:43:42 +0000
+Message-ID: <179911.patch.dad275272867@nixpkgs.nixlore.dev>
+In-Reply-To: <179911@nixpkgs.nixlore.dev>
+References: <179911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179911/commits/dad275272867bab1e0acb63617846fef76a571d9
 X-GitHub-Login: oaksoaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 Since version 0.4 Yggdrasil works again using systemd's DynamicUser option.
 This patch reenables it to improve security.
 
 We tested this with both persistent and non-persistent keys. Everything
 seems to work fine.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of systemd unit.
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179911
-base-commit: b22a6350f573da9322a61f9209f77b760bbdf788
+ .../modules/services/networking/yggdrasil.nix | 29 ++++---------------
+ 1 file changed, 6 insertions(+), 23 deletions(-)
+
+diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
+index 99c18ae6919e..8e88064a9071 100644
+--- a/nixos/modules/services/networking/yggdrasil.nix
++++ b/nixos/modules/services/networking/yggdrasil.nix
+@@ -60,13 +60,6 @@ in {
+         '';
+       };
+ 
+-      group = mkOption {
+-        type = types.str;
+-        default = "root";
+-        example = "wheel";
+-        description = "Group to grant access to the Yggdrasil control socket.";
+-      };
+-
+       openMulticastPort = mkOption {
+         type = bool;
+         default = false;
+@@ -154,27 +147,17 @@ in {
+         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+         Restart = "always";
+ 
+-        Group = cfg.group;
++        User = "yggdrasil";
++        DynamicUser = true;
++        StateDirectory = "yggdrasil";
+         RuntimeDirectory = "yggdrasil";
+         RuntimeDirectoryMode = "0750";
+         BindReadOnlyPaths = lib.optional configFileProvided cfg.configFile
+           ++ lib.optional cfg.persistentKeys keysPath;
++        ReadWritePaths = "/run/yggdrasil";
+ 
+-        # TODO: as of yggdrasil 0.3.8 and systemd 243, yggdrasil fails
+-        # to set up the network adapter when DynamicUser is set.  See
+-        # github.com/yggdrasil-network/yggdrasil-go/issues/557.  The
+-        # following options are implied by DynamicUser according to
+-        # the systemd.exec documentation, and can be removed if the
+-        # upstream issue is fixed and DynamicUser is set to true:
+-        PrivateTmp = true;
+-        RemoveIPC = true;
+-        NoNewPrivileges = true;
+-        ProtectSystem = "strict";
+-        RestrictSUIDSGID = true;
+-        # End of list of options implied by DynamicUser.
+-
+-        AmbientCapabilities = "CAP_NET_ADMIN";
+-        CapabilityBoundingSet = "CAP_NET_ADMIN";
++        AmbientCapabilities = "CAP_NET_ADMIN CAP_NET_BIND_SERVICE";
++        CapabilityBoundingSet = "CAP_NET_ADMIN CAP_NET_BIND_SERVICE";
+         MemoryDenyWriteExecute = true;
+         ProtectControlGroups = true;
+         ProtectHome = "tmpfs";
