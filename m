@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] featherpad: 1.2.0 -> 1.3.0
-Date: Sat, 02 Jul 2022 11:23:33 +0000
-Message-ID: <179115.merged.1656761013@nixpkgs.nixlore.dev>
-In-Reply-To: <179115@nixpkgs.nixlore.dev>
-References: <179115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] operator-sdk: 1.18.1 -> 1.22.0
+Date: Sat, 02 Jul 2022 11:25:29 +0000
+Message-ID: <179140.r1026750231@nixpkgs.nixlore.dev>
+In-Reply-To: <179140@nixpkgs.nixlore.dev>
+References: <179140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179115
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179140#pullrequestreview-1026750231
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04ed825068358b8a5b529524129c79f7c0c6b1d8.
+Approved.
+
+LGTM
+
+Reviewed-by: arnarg <arnarg@users.noreply.github.com>
