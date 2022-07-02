@@ -1,8 +1,8 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `qemu-system-x86_64` on `aarch64-darwin` using Rosetta 2?
-Date: Sat, 02 Jul 2022 17:35:40 +0000
-Message-ID: <148768.closed.1656783340@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jul 2022 17:35:55 +0000
+Message-ID: <148768.closed.1656783355@nixpkgs.nixlore.dev>
 In-Reply-To: <148768@nixpkgs.nixlore.dev>
 References: <148768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
