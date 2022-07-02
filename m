@@ -1,26 +1,27 @@
-From: "micaplush" <micaplush@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/qemu-vm: allow custom partition- and filesystem layouts
-Date: Sat, 02 Jul 2022 13:36:25 +0000
-Message-ID: <178531.rc912363743@nixpkgs.nixlore.dev>
-In-Reply-To: <178531.rc911795756@nixpkgs.nixlore.dev>
-References: <178531@nixpkgs.nixlore.dev> <178531.rc911795756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6: 6.3.0 -> 6.3.1
+Date: Sat, 02 Jul 2022 14:32:30 +0000
+Message-ID: <178171.rc912368531@nixpkgs.nixlore.dev>
+In-Reply-To: <178171.rc903701940@nixpkgs.nixlore.dev>
+References: <178171@nixpkgs.nixlore.dev> <178171.rc903701940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178531#discussion_r912363743
-X-GitHub-Login: micaplush
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178171#discussion_r912368531
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -942,7 +957,8 @@ in
->              # Sync with systemd's tmp.mount;
->              options = [ "mode=1777" "strictatime" "nosuid" "nodev" "size=${toString config.boot.tmpOnTmpfsSize}" ];
->            };
-> -
-> +      } else {}) //
-> +      {
->          "/nix/${if cfg.writableStore then ".ro-store" else "store"}" =
->            mkIf cfg.useNixStoreImage
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+> @@ -227,6 +216,45 @@ qtModule rec {
+> [...]
+> +        $ninjaFlags "''${ninjaFlagsArray[@]}"
+> +    )
+> +
+> +    # honor NIX_BUILD_CORES in recursive ninja calls
+> +    export NINJAFLAGS="''${flagsArray[@]}"
+> +    echo "preConfigure: setting NINJAFLAGS: $NINJAFLAGS"
+> +  '';
+> +  */
 
-You mean also setting the `mkIf` entries with `optionalAttrs [...] { } //`? I guess that could change the value in some cases since `mkIf` still clears the user-supplied value if the condition is false but I don't know if that would break anything. And it would make things more customizable which is good.
+I guess that almost any time a job fails the whole build is going to fail anyways so it shouldn't be too big of a problem. In that I case I think it would be fine with a warning. But if you think you can fix it that is even better.
