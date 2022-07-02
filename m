@@ -1,36 +1,53 @@
-From: "kilianar" <mail@kilianar.de>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unihan-database: 12.1.0 -> 14.0.0
-Date: Sat, 02 Jul 2022 07:19:03 +0000
-Message-ID: <179866.patch.d70639d38ccd@nixpkgs.nixlore.dev>
-In-Reply-To: <179866@nixpkgs.nixlore.dev>
-References: <179866@nixpkgs.nixlore.dev>
+Subject: evcxr fails to start without $HOME/.cargo being present
+Date: Sat, 02 Jul 2022 07:21:02 +0000
+Message-ID: <179867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179866/commits/d70639d38ccd39155c0eeaf387f7141e48be51a9
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179867
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/unihan-database/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/data/misc/unihan-database/default.nix b/pkgs/data/misc/unihan-database/default.nix
-index 02632b926448..8fb065d6b00d 100644
---- a/pkgs/data/misc/unihan-database/default.nix
-+++ b/pkgs/data/misc/unihan-database/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "unihan-database";
--  version = "12.1.0";
-+  version = "14.0.0";
- 
-   src = fetchurl {
-     url = "https://www.unicode.org/Public/zipped/${version}/Unihan.zip";
--    sha256 = "1kfdhgg2gm52x3s07bijb5cxjy0jxwhd097k5lqhvzpznprm6ibf";
-+    hash = "sha256-KuRRmyuCzU0VN5wX5Xv7EsM8D1TaSXfeA7KwS88RhS0=";
-   };
- 
-   nativeBuildInputs = [
+If I run `evcxr` on my normal system, which happens to have Rust installed with files under `$HOME/.cargo`, it works:
+
+```console
+> /nix/store/7l9105...-evcxr-0.12.0/bin/evcxr
+Welcome to evcxr. For help, type :help
+>> 
+```
+
+But if I switch an empty `$HOME` environment, it fails to start up:
+
+```console
+> export HOME=$(mktemp -d)
+> /nix/store/7l9105...-evcxr-0.12.0/bin/evcxr
+Welcome to evcxr. For help, type :help
+>>
+Initialization failed: Failed to read Cargo metadata from Cargo.toml file /tmp/.tmpIWo0yW/Cargo.toml, cargo 1.60.0
+```
+
+This error comes from `rust-analyzer`, which `evcxr` uses. I think perhaps some more things need to be added to the `PATH` for `evcxr` [here](https://github.com/NixOS/nixpkgs/blob/1d6059cbd54cffb30cddf63ff7526a4700cd4295/pkgs/development/interpreters/evcxr/default.nix#L26)? This error seems to be associated in google searches with `RUST_SRC_PATH` issues, but the derivation sets it already so I'm not sure about that.
+
+### Notify maintainers
+
+@protoben @Ma27 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.0-52-generic, Ubuntu, 21.10 (Impish Indri), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0pre20220610_45ebaab`
+ - channels(tom): `"nixpkgs-22.05pre335126.391f93a83c3"`
+ - nixpkgs: `/home/tom/tools/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/179867
