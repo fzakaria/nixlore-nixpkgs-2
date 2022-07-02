@@ -1,43 +1,51 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "Andrew Dunham" <andrew@du.nham.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bup: allow disabling web support; disable on aarch64-darwin due to #172397
-Date: Sat, 02 Jul 2022 16:33:13 +0000
-Message-ID: <179924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bup: allow disabling web support
+Date: Sat, 02 Jul 2022 16:33:14 +0000
+Message-ID: <179924.patch.5fd4f61a2e44@nixpkgs.nixlore.dev>
+In-Reply-To: <179924@nixpkgs.nixlore.dev>
+References: <179924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179924/commits/5fd4f61a2e447e99e411364a9c4744254789a541
 X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds a new configuration flag that allows disabling web support in `bup`. This is enabled by default everywhere except aarch64-darwin, where it's disabled so that we're not affected by #172397.  This should also unbreak stuff that depends on `bup` like `git-annex`, which I also tested along with another package fix that I'll submit shortly.
-
-(note that I disabled this here, rather than doing something in `tornado` package, since `bup` will function just fine without `tornado` being installed as long as you don't try to run `bup web`, whereas the dependency on the `tornado` side comes from `tornado` -> `twisted` -> pyOpenSSL, which is harder to unwind since none of those are optional)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179924
-base-commit: 6b820ecfab44378d05b2f0ea5996c25876d56acb
+ pkgs/tools/backup/bup/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/backup/bup/default.nix b/pkgs/tools/backup/bup/default.nix
+index 072166f7a5b0..39e590576797 100644
+--- a/pkgs/tools/backup/bup/default.nix
++++ b/pkgs/tools/backup/bup/default.nix
+@@ -1,10 +1,16 @@
+ { lib, stdenv, fetchFromGitHub, makeWrapper
+ , perl, pandoc, python3Packages, git
+ , par2cmdline ? null, par2Support ? true
++# Disabled on aarch64-darwin since tornado depends on pyOpenSSL which doesn't
++# work on this platform. See:
++#    https://github.com/NixOS/nixpkgs/pull/172397
++, webSupport ? !(stdenv.isDarwin && stdenv.isAarch64)
+ }:
+ 
+ assert par2Support -> par2cmdline != null;
+ 
++assert webSupport -> python3Packages.tornado != null;
++
+ let version = "0.32"; in
+ 
+ with lib;
+@@ -23,8 +29,9 @@ stdenv.mkDerivation {
+   buildInputs = [
+     git
+     (python3Packages.python.withPackages
+-      (p: with p; [ setuptools tornado ]
+-        ++ lib.optionals (!stdenv.isDarwin) [ pyxattr pylibacl fuse ]))
++      (p: with p; [ setuptools ]
++        ++ lib.optionals (!stdenv.isDarwin) [ pyxattr pylibacl fuse ]
++        ++ lib.optionals (webSupport) [ tornado ]))
+   ];
+   nativeBuildInputs = [ pandoc perl makeWrapper ];
+ 
