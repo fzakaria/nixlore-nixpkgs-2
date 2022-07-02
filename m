@@ -1,17 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyopenssl fails to build on aarch64-darwin
-Date: Sat, 02 Jul 2022 17:40:45 +0000
-Message-ID: <175875.c1172934116@nixpkgs.nixlore.dev>
-In-Reply-To: <175875@nixpkgs.nixlore.dev>
-References: <175875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] stdenv: support opt-in __structuredAttrs
+Date: Sat, 02 Jul 2022 19:34:53 +0000
+Message-ID: <175649.rc912393846@nixpkgs.nixlore.dev>
+In-Reply-To: <175649.rc909507440@nixpkgs.nixlore.dev>
+References: <175649@nixpkgs.nixlore.dev> <175649.rc909507440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175875#issuecomment-1172934116
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#discussion_r912393846
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this also affects qemu which is a very important package IMHO.
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -259,13 +266,16 @@ else let
+> [...]
+>      (removeAttrs attrs
+> -      ["meta" "passthru" "pos"
+> +      (["meta" "passthru" "pos"
+>         "checkInputs" "installCheckInputs"
+>         "__darwinAllowLocalNetworking"
+>         "__impureHostDeps" "__propagatedImpureHostDeps"
+> -       "sandboxProfile" "propagatedSandboxProfile"])
+> +       "sandboxProfile" "propagatedSandboxProfile"]
 
-(Edit: Qemu, haskell-packages and other urllib-dependent packages are fixed on staging using a workaround.)
+> Now that we have `env`, shouldn't we use `attrs` to define environment variables? This out-of-place list of variables is another symptom of the multi-purposing problem. See [#175649 (files)](https://github.com/NixOS/nixpkgs/pull/175649/files#r909504287)
+
+I'm not sure what you mean?
