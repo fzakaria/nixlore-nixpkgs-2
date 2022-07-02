@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] python3Packages.pyjwt: mark insecure
-Date: Fri, 01 Jul 2022 21:49:47 +0000
-Message-ID: <177451.closed.1656712187@nixpkgs.nixlore.dev>
-In-Reply-To: <177451@nixpkgs.nixlore.dev>
-References: <177451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i18n: don't build all supportedLocales by default
+Date: Sat, 02 Jul 2022 23:53:36 +0000
+Message-ID: <177318.c1172980147@nixpkgs.nixlore.dev>
+In-Reply-To: <177318@nixpkgs.nixlore.dev>
+References: <177318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177451
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177318#issuecomment-1172980147
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/issues/179607
