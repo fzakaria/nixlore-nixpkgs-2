@@ -1,75 +1,63 @@
 From: "oaksoaj" <oaksoaj@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] yggdrasil: reenable DynamicUser
-Date: Sat, 02 Jul 2022 14:43:42 +0000
-Message-ID: <179911.patch.dad275272867@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yggdrasil: add group option back and remove systemd User= directive
+Date: Sat, 02 Jul 2022 14:43:43 +0000
+Message-ID: <179911.patch.4a8b9afadd6d@nixpkgs.nixlore.dev>
 In-Reply-To: <179911@nixpkgs.nixlore.dev>
 References: <179911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179911/commits/dad275272867bab1e0acb63617846fef76a571d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179911/commits/4a8b9afadd6d0cd029027e421e4bd7eeef717b80
 X-GitHub-Login: oaksoaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since version 0.4 Yggdrasil works again using systemd's DynamicUser option.
-This patch reenables it to improve security.
+The group configuration parameter allow to share access to yggdrasil
+control socket with the users in the system. In the version we propose,
+it is null by default so that only root can access the control socket,
+but let user create their own group if they need.
 
-We tested this with both persistent and non-persistent keys. Everything
-seems to work fine.
+Remove User= durective in systemd unit. Should a user with the specified
+name already exist in the system, it would be used silently instead of a
+dynamic user which could be a security concern.
 ---
- .../modules/services/networking/yggdrasil.nix | 29 ++++---------------
- 1 file changed, 6 insertions(+), 23 deletions(-)
+ nixos/modules/services/networking/yggdrasil.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
-index 99c18ae6919e..8e88064a9071 100644
+index 8e88064a9071..ae681988ea11 100644
 --- a/nixos/modules/services/networking/yggdrasil.nix
 +++ b/nixos/modules/services/networking/yggdrasil.nix
-@@ -60,13 +60,6 @@ in {
+@@ -60,6 +60,13 @@ in {
          '';
        };
  
--      group = mkOption {
--        type = types.str;
--        default = "root";
--        example = "wheel";
--        description = "Group to grant access to the Yggdrasil control socket.";
--      };
--
++      group = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "wheel";
++        description = "Group to grant access to the Yggdrasil control socket. If <code>null</code>, only root can access the socket.";
++      };
++
        openMulticastPort = mkOption {
          type = bool;
          default = false;
-@@ -154,27 +147,17 @@ in {
+@@ -147,7 +154,6 @@ in {
          ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
          Restart = "always";
  
--        Group = cfg.group;
-+        User = "yggdrasil";
-+        DynamicUser = true;
-+        StateDirectory = "yggdrasil";
+-        User = "yggdrasil";
+         DynamicUser = true;
+         StateDirectory = "yggdrasil";
          RuntimeDirectory = "yggdrasil";
-         RuntimeDirectoryMode = "0750";
-         BindReadOnlyPaths = lib.optional configFileProvided cfg.configFile
-           ++ lib.optional cfg.persistentKeys keysPath;
-+        ReadWritePaths = "/run/yggdrasil";
+@@ -168,7 +174,9 @@ in {
+         RestrictRealtime = true;
+         SystemCallArchitectures = "native";
+         SystemCallFilter = "~@clock @cpu-emulation @debug @keyring @module @mount @obsolete @raw-io @resources";
+-      };
++      } // (if (cfg.group != null) then {
++        Group = cfg.group;
++      } else {});
+     };
  
--        # TODO: as of yggdrasil 0.3.8 and systemd 243, yggdrasil fails
--        # to set up the network adapter when DynamicUser is set.  See
--        # github.com/yggdrasil-network/yggdrasil-go/issues/557.  The
--        # following options are implied by DynamicUser according to
--        # the systemd.exec documentation, and can be removed if the
--        # upstream issue is fixed and DynamicUser is set to true:
--        PrivateTmp = true;
--        RemoveIPC = true;
--        NoNewPrivileges = true;
--        ProtectSystem = "strict";
--        RestrictSUIDSGID = true;
--        # End of list of options implied by DynamicUser.
--
--        AmbientCapabilities = "CAP_NET_ADMIN";
--        CapabilityBoundingSet = "CAP_NET_ADMIN";
-+        AmbientCapabilities = "CAP_NET_ADMIN CAP_NET_BIND_SERVICE";
-+        CapabilityBoundingSet = "CAP_NET_ADMIN CAP_NET_BIND_SERVICE";
-         MemoryDenyWriteExecute = true;
-         ProtectControlGroups = true;
-         ProtectHome = "tmpfs";
+     networking.dhcpcd.denyInterfaces = cfg.denyDhcpcdInterfaces;
