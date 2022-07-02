@@ -1,15 +1,20 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "robockie" <robockie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywayland: 0.4.12 -> 0.4.13
-Date: Sat, 02 Jul 2022 15:51:44 +0000
-Message-ID: <179870.closed.1656777104@nixpkgs.nixlore.dev>
-In-Reply-To: <179870@nixpkgs.nixlore.dev>
-References: <179870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: systemd: add missing sliceToUnit
+Date: Sat, 02 Jul 2022 15:56:14 +0000
+Message-ID: <179841.c1172919776@nixpkgs.nixlore.dev>
+In-Reply-To: <179841@nixpkgs.nixlore.dev>
+References: <179841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179870
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179841#issuecomment-1172919776
+X-GitHub-Login: robockie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 179841` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
