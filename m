@@ -1,142 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_11/12]_geocode-glib:_3.26.2_=E2=86=92_3.26.3?=
-Date: Sat, 02 Jul 2022 00:23:40 +0000
-Message-ID: <179849.patch.fb2877c36f3e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_12/12]_deja-dup:_43.3_=E2=86=92_43.4?=
+Date: Sat, 02 Jul 2022 00:23:41 +0000
+Message-ID: <179849.patch.e2d48d0ece7a@nixpkgs.nixlore.dev>
 In-Reply-To: <179849@nixpkgs.nixlore.dev>
 References: <179849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179849/commits/fb2877c36f3e2a6de74dce7310160d9673a4a48f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179849/commits/e2d48d0ece7aa3033c670f2bcae727e0ed0ae0d7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/geocode-glib/-/compare/3.26.2...3.26.3
-
-- Add support for linking against libsoup 3 (incompatible ABI).
-- Format the expression.
-- Register installed tests (currently broken).
+https://gitlab.gnome.org/World/deja-dup/-/compare/43.3...43.4
 ---
- nixos/tests/installed-tests/default.nix       |  1 +
- .../libraries/geocode-glib/default.nix        | 52 +++++++++++++++----
- .../geocode-glib/installed-tests-path.patch   | 16 +++++-
- 3 files changed, 57 insertions(+), 12 deletions(-)
+ pkgs/applications/backup/deja-dup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/installed-tests/default.nix b/nixos/tests/installed-tests/default.nix
-index c6fb37cfe584..b81384aa8c0b 100644
---- a/nixos/tests/installed-tests/default.nix
-+++ b/nixos/tests/installed-tests/default.nix
-@@ -92,6 +92,7 @@ in
-   fwupd = callInstalledTest ./fwupd.nix {};
-   gcab = callInstalledTest ./gcab.nix {};
-   gdk-pixbuf = callInstalledTest ./gdk-pixbuf.nix {};
-+  geocode-glib = callInstalledTest ./geocode-glib.nix {};
-   gjs = callInstalledTest ./gjs.nix {};
-   glib-networking = callInstalledTest ./glib-networking.nix {};
-   gnome-photos = callInstalledTest ./gnome-photos.nix {};
-diff --git a/pkgs/development/libraries/geocode-glib/default.nix b/pkgs/development/libraries/geocode-glib/default.nix
-index 458e0d59a0d5..090dbcc70169 100644
---- a/pkgs/development/libraries/geocode-glib/default.nix
-+++ b/pkgs/development/libraries/geocode-glib/default.nix
-@@ -1,31 +1,63 @@
--{ fetchurl, lib, stdenv, meson, ninja, pkg-config, gettext, gtk-doc, docbook_xsl, gobject-introspection, gnome, libsoup, json-glib, glib }:
-+{ fetchurl
-+, lib
-+, stdenv
-+, meson
-+, ninja
-+, pkg-config
-+, gettext
-+, gtk-doc
-+, docbook-xsl-nons
-+, gobject-introspection
-+, gnome
-+, libsoup
-+, json-glib
-+, glib
-+, nixosTests
-+}:
+diff --git a/pkgs/applications/backup/deja-dup/default.nix b/pkgs/applications/backup/deja-dup/default.nix
+index 0151fb073333..9055b46284c0 100644
+--- a/pkgs/applications/backup/deja-dup/default.nix
++++ b/pkgs/applications/backup/deja-dup/default.nix
+@@ -22,14 +22,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "geocode-glib";
--  version = "3.26.2";
-+  version = "3.26.3";
+   pname = "deja-dup";
+-  version = "43.3";
++  version = "43.4";
  
-   outputs = [ "out" "dev" "devdoc" "installedTests" ];
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/geocode-glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1l8g0f13xgkrk335afr9w8k46mziwb2jnyhl07jccl5yl37q9zh1";
-+    url = "mirror://gnome/sources/geocode-glib/${lib.versions.majorMinor version}/geocode-glib-${version}.tar.xz";
-+    sha256 = "Hf6ug7kOzMobbPfc98XjsxeCjPC1YgXERx7w+RGZl2Y=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-HOIBAzR+7OZ1RO+MSpCQKShcikdtWCjdMUO2rE2TxiM=";
++    sha256 = "sha256-8eqrBQrMvS4cta5RP0ibo4Zc3B8hlkftxaRyvb6JuEY=";
    };
  
--  nativeBuildInputs = [ meson ninja pkg-config gettext gtk-doc docbook_xsl gobject-introspection ];
--  buildInputs = [ glib libsoup json-glib ];
--
    patches = [
-     ./installed-tests-path.patch
-   ];
- 
--  postPatch = ''
--    substituteInPlace geocode-glib/tests/meson.build --subst-var-by "installedTests" "$installedTests"
--  '';
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    gettext
-+    gtk-doc
-+    docbook-xsl-nons
-+    gobject-introspection
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    libsoup
-+    json-glib
-+  ];
-+
-+  mesonFlags = [
-+    "-Dsoup2=${lib.boolToString (lib.versionOlder libsoup.version "2.99")}"
-+    "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-+  ];
- 
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = pname;
-     };
-+    tests = {
-+      installed-tests = nixosTests.installed-tests.geocode-glib;
-+    };
-   };
- 
-   meta = with lib; {
-diff --git a/pkgs/development/libraries/geocode-glib/installed-tests-path.patch b/pkgs/development/libraries/geocode-glib/installed-tests-path.patch
-index 499c68008088..c68b7a3a75c3 100644
---- a/pkgs/development/libraries/geocode-glib/installed-tests-path.patch
-+++ b/pkgs/development/libraries/geocode-glib/installed-tests-path.patch
-@@ -1,8 +1,20 @@
- --- a/geocode-glib/tests/meson.build
- +++ b/geocode-glib/tests/meson.build
- @@ -1,4 +1,4 @@
---install_dir = get_option('libexecdir') + '/installed-tests/geocode-glib'
--+install_dir = '@installedTests@/libexec/installed-tests/geocode-glib'
-+-install_dir = get_option('prefix') / get_option('datadir') / 'installed-tests' / library_name
-++install_dir = get_option('installed_test_prefix') / 'share' / 'installed-tests' / library_name
-  
-  e = executable('geo-uri',
-                 'geo-uri.c',
-+--- a/meson_options.txt
-++++ b/meson_options.txt
-+@@ -1,6 +1,9 @@
-+ option('enable-installed-tests',
-+        type: 'boolean', value: true,
-+        description: 'Build & install test programs')
-++option('installed_test_prefix',
-++       type: 'string', value: '',
-++       description: 'Prefix for installed tests')
-+ option('enable-introspection',
-+         type: 'boolean', value: true,
-+         description: 'Whether to enable the introspection generation')
