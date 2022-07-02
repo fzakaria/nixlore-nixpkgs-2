@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive.bin.xdvi: pull upstream darwin fix for -fno-common toolchains
-Date: Sat, 02 Jul 2022 19:50:00 +0000
-Message-ID: <179943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive.bin.xdvi: pull upstream darwin fix for -fno-common toolchains
+Date: Sat, 02 Jul 2022 19:50:01 +0000
+Message-ID: <179943.patch.58e2a1848067@nixpkgs.nixlore.dev>
+In-Reply-To: <179943@nixpkgs.nixlore.dev>
+References: <179943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179943/commits/58e2a1848067d3482d4c88c03440c5ecdf3d1e95
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +17,42 @@ Without the change build fails on upstream llvm-11 as:
     duplicate symbol '_info' in:
         libxdvi.a(font-open.o)
         libxdvi.a(print-log.o)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179943
-base-commit: cc8ee632a3dc26fe63f1e4b865fea432b657c08e
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 4b278c12a3f8..c99face8d7d8 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl
++{ lib, stdenv, fetchurl, fetchpatch
+ , texlive
+ , zlib, libiconv, libpng, libX11
+ , freetype, gd, libXaw, icu, ghostscript, libXpm, libXmu, libXext
+@@ -25,6 +25,15 @@ let
+       ];
+       sha256 = "0jsq1p66l46k2qq0gbqmx25flj2nprsz4wrd1ybn286p11kdkvvs";
+     };
++    patches = [
++      # Pull upstream fix for -fno-common toolchains.
++      (fetchpatch {
++        name = "fno-common.patch";
++        url = "https://github.com/TeX-Live/texlive-source/commit/7748582aeda70ffa02105f6e3e2fc2476e76aac6.patch";
++        sha256 = "1y59cwa41kbg0i071g488jhi9qg0h8l7hqd69brhx2yj95za8c40";
++        excludes = [ "texk/xdvik/ChangeLog" ];
++      })
++    ];
+ 
+     prePatch = ''
+       for i in texk/kpathsea/mktex*; do
+@@ -406,7 +415,7 @@ xdvi = stdenv.mkDerivation {
+   pname = "texlive-xdvi.bin";
+   inherit version;
+ 
+-  inherit (common) src;
++  inherit (common) src patches;
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ core/*kpathsea*/ freetype ghostscript ]
