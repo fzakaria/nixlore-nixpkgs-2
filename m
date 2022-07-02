@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] open-vm-tools: fix shared folders
-Date: Fri, 01 Jul 2022 21:49:53 +0000
-Message-ID: <177045.closed.1656712193@nixpkgs.nixlore.dev>
-In-Reply-To: <177045@nixpkgs.nixlore.dev>
-References: <177045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: remove `runVend`
+Date: Sat, 02 Jul 2022 03:45:00 +0000
+Message-ID: <176831.c1172826521@nixpkgs.nixlore.dev>
+In-Reply-To: <176831@nixpkgs.nixlore.dev>
+References: <176831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177045
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176831#issuecomment-1172826521
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The fact that `runVend` was removed completely without any warnings gave me a lot of headaches with an out-of-tree go package I maintain, after updating nixpkgs to the version past this commit. Would you consider adding back the argument and assert?
