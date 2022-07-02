@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.hacl_x25519: remove at 0.2.2
-Date: Sat, 02 Jul 2022 17:26:32 +0000
-Message-ID: <179063.merged.1656782792@nixpkgs.nixlore.dev>
-In-Reply-To: <179063@nixpkgs.nixlore.dev>
-References: <179063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srcOnly: fix evaluation with separateDebugInfo
+Date: Sat, 02 Jul 2022 17:32:24 +0000
+Message-ID: <179170.merged.1656783144@nixpkgs.nixlore.dev>
+In-Reply-To: <179170@nixpkgs.nixlore.dev>
+References: <179170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179063
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179170
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22a183bf789cb60a2d80d757b1b6c25786cf3829.
+Merged into master as f76ac449d1bdbd9cd9b76fbf98c511d26f849abc.
