@@ -1,25 +1,58 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thrift: fix expired certs in tests
-Date: Sat, 02 Jul 2022 09:13:21 +0000
-Message-ID: <179882.c1172866381@nixpkgs.nixlore.dev>
-In-Reply-To: <179882@nixpkgs.nixlore.dev>
-References: <179882@nixpkgs.nixlore.dev>
+Subject: Discord-spotify integration broken
+Date: Sat, 02 Jul 2022 09:14:24 +0000
+Message-ID: <179885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179882#issuecomment-1172866381
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179885
+X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+### Describe the bug
+Discord's spotify integration (listen-along) feature does not work.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-179882-to-release-22.05 origin/release-22.05
-cd .worktree/backport-179882-to-release-22.05
-git checkout -b backport-179882-to-release-22.05
-ancref=$(git merge-base 6f9359a504ae930346156b2428b47d48d950aea3 cd0c2b23749bc4084e7ff5f3643a581aa193f84a)
-git cherry-pick -x $ancref..cd0c2b23749bc4084e7ff5f3643a581aa193f84a
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open discord
+2. Join a listening party / listen-along session
+3. Spotify will open and play the first fraction of a second of the correct song
+4. It will then pause and refuse to unpause
+
+(if spotify is already open when the session is joined, a second spotify window will open and crash before drawing the spotify interface)
+
+### Expected behavior
+Spotify should play the correct song, and keep in time
+
+### Notify maintainers
+discord:
+@ldesgoui 
+@MP2E 
+@devins2518 
+
+spotify:
+@edolstra 
+@ftrvxmtrx 
+@sheenobu 
+@mudrii 
+@timokau 
+@Ma27 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.47, NixOS, 22.11 (Raccoon), 22.11.20220618.e0a4226`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nix/path/nixpkgs`
+
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/179885
