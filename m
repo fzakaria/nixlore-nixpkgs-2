@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.awa: 0.0.5 -> 0.1.0
-Date: Sat, 02 Jul 2022 17:27:12 +0000
-Message-ID: <165611.closed.1656782832@nixpkgs.nixlore.dev>
-In-Reply-To: <165611@nixpkgs.nixlore.dev>
-References: <165611@nixpkgs.nixlore.dev>
+Subject: Re: Cross compiling Python2 `greenlet` fails for Raspberry Pi
+Date: Sat, 02 Jul 2022 21:24:23 +0000
+Message-ID: <166053.c1172963084@nixpkgs.nixlore.dev>
+In-Reply-To: <166053@nixpkgs.nixlore.dev>
+References: <166053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165611
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166053#issuecomment-1172963084
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/build-platform-cpython-headers-used-instead-of-host-platform-headers-used-whenever-a-python-extension-is-cross-compiled/20096/1
