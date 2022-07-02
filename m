@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offpunk: init at 1.4
-Date: Sat, 02 Jul 2022 10:16:32 +0000
-Message-ID: <179888.c1172874274@nixpkgs.nixlore.dev>
-In-Reply-To: <179888@nixpkgs.nixlore.dev>
-References: <179888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] generic-updater: fix nix edit command line
+Date: Sat, 02 Jul 2022 10:31:56 +0000
+Message-ID: <179740.c1172876092@nixpkgs.nixlore.dev>
+In-Reply-To: <179740@nixpkgs.nixlore.dev>
+References: <179740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179888#issuecomment-1172874274
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179740#issuecomment-1172876092
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179888` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Typo in commit and pr message: genric -> generic.
