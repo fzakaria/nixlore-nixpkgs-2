@@ -1,53 +1,31 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.0.335 -> 0.0.346
-Date: Sat, 02 Jul 2022 02:44:34 +0000
-Message-ID: <179855.patch.37e00a373eaa@nixpkgs.nixlore.dev>
-In-Reply-To: <179855@nixpkgs.nixlore.dev>
-References: <179855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] media-downloader: init at 2.4.0
+Date: Sat, 02 Jul 2022 02:46:13 +0000
+Message-ID: <179851.rc912310774@nixpkgs.nixlore.dev>
+In-Reply-To: <179851.patch.8dcdd419d110@nixpkgs.nixlore.dev>
+References: <179851@nixpkgs.nixlore.dev> <179851.patch.8dcdd419d110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179855/commits/37e00a373eaa0b9a83d587f66e69ed4da2b47b6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179851#discussion_r912310774
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update and cleanup.
----
- pkgs/development/web/flyctl/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/video/media-downloader/default.nix b/pkgs/applications/video/media-downloader/default.nix
+> @@ -0,0 +1,30 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  cmake,
+> +  qt5,
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index c9d36dd679ad..a2ee52bdfa06 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -1,17 +1,17 @@
--{ buildGoModule, fetchFromGitHub, lib, testers, flyctl }:
-+{ lib, buildGoModule, fetchFromGitHub, testers, flyctl }:
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.0.335";
-+  version = "0.0.346";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    sha256 = "sha256-da7fKtByg3zwtRmsObs5SV6E9bVBe9KyVzn1eE3PcV8=";
-+    sha256 = "sha256-CUv/zF323tplvyAfpTWGALFV3RKpkMmxiXx3gX8ZO3A=";
-   };
- 
--  vendorSha256 = "sha256-Hn4uB9HYHVS3p9zBpOzOiyTHMmjN8YmVxHZAj1V7y2I=";
-+  vendorSha256 = "sha256-x2mJ1FO/a4eMHpEPLGdatUoY+Bt0RGElENJYUEsqcMU=";
- 
-   subPackages = [ "." ];
- 
-@@ -46,6 +46,6 @@ buildGoModule rec {
-     downloadPage = "https://github.com/superfly/flyctl";
-     homepage = "https://fly.io/";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ aaronjanse jsierles techknowlogick ];
-+    maintainers = with maintainers; [ aaronjanse jsierles techknowlogick viraptor ];
-   };
- }
+The usual format is
+```suggestion
+{ lib
+, stdenv
+, fetchFromGitHub
+, cmake
+, qt5
+```
