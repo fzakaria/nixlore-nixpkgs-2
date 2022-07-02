@@ -1,23 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update iosevka-comfy to 0.2.1
-Date: Sat, 02 Jul 2022 07:49:24 +0000
-Message-ID: <179839.c1172855767@nixpkgs.nixlore.dev>
-In-Reply-To: <179839@nixpkgs.nixlore.dev>
-References: <179839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydra_unstable: 2022-06-16 -> 2022-06-30
+Date: Sat, 02 Jul 2022 07:51:35 +0000
+Message-ID: <179722.c1172856058@nixpkgs.nixlore.dev>
+In-Reply-To: <179722@nixpkgs.nixlore.dev>
+References: <179722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179839#issuecomment-1172855767
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179722#issuecomment-1172856058
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179839` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Not that I could find, I looked at the documentation for quite a while but it wasn't easy to dig through. This seems the only way. You cannot even use an env variable AFAICT...
 
-  5 packages built:
-
-- iosevka-comfy.comfy
-- iosevka-comfy.comfy-duo
-- iosevka-comfy.comfy-fixed
-- iosevka-comfy.comfy-wide
-- iosevka-comfy.comfy-wide-fixed
+But of course, this stuff should be more of an upstream thing to handle, if we apply a patch like this I wouldn't want to carry it forever.
