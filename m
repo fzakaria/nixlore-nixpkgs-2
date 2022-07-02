@@ -1,29 +1,45 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gourou: init at 0.7.2
-Date: Sat, 02 Jul 2022 19:38:22 +0000
-Message-ID: <179678.rc912394047@nixpkgs.nixlore.dev>
-In-Reply-To: <179678.patch.b774a842d490@nixpkgs.nixlore.dev>
-References: <179678@nixpkgs.nixlore.dev> <179678.patch.b774a842d490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlive.bin.xdvi: pull upstream darwin fix for -fno-common toolchains
+Date: Sat, 02 Jul 2022 19:50:00 +0000
+Message-ID: <179943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179678#discussion_r912394047
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179943
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gourou/base64.patch b/pkgs/development/libraries/gourou/base64.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +index 0bfbbabff45e..427f3d275bdd 100644
-> +--- a/src/bytearray.cpp
-> ++++ b/src/bytearray.cpp
-> +@@ -18,7 +18,7 @@
-> + */
-> + #include <string.h>
-> +
-> +-#include <base64/Base64.h>
+Without the change build fails on upstream llvm-11 as:
 
-Couldn't you just copy the `base64` file in `$sourceRoot/include/base64/Base64.h` instead?
+    duplicate symbol '_info' in:
+        libxdvi.a(font-open.o)
+        libxdvi.a(print-log.o)
 
-If this works, this would allow us to drop a patch.
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179943
+base-commit: cc8ee632a3dc26fe63f1e4b865fea432b657c08e
