@@ -1,47 +1,36 @@
-From: "dyaso" <dyaso@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UE5 (Unreal Engine 5 Game Engine)
-Date: Sat, 25 Jun 2022 14:42:57 +0000
-Message-ID: <124963.c1166302627@nixpkgs.nixlore.dev>
-In-Reply-To: <124963@nixpkgs.nixlore.dev>
-References: <124963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-install: ask which admin account to set password for
+Date: Sun, 03 Jul 2022 14:16:52 +0000
+Message-ID: <124602.r1026860850@nixpkgs.nixlore.dev>
+In-Reply-To: <124602@nixpkgs.nixlore.dev>
+References: <124602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124963#issuecomment-1166302627
-X-GitHub-Login: dyaso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124602#pullrequestreview-1026860850
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Managed to get it creating a C++ project without errors: I used this script
-```sh
-#!/bin/sh
+Approved.
 
-replace_with_store_copy () {
-	config_copy="$HOME/.config/unreal-engine-nix-workdir/$1"
-
-	if [[ -L $config_copy ]]; then
-		store_copy=$(readlink $config_copy)
-		unlink $config_copy
-		cp $store_copy $config_copy
-		chmod +w $config_copy
-	fi
-}
-
-while IFS= read -r line; do
-    replace_with_store_copy $line
-done < "$1"
+Tested the following locally, to reproduce:
 ```
-to replace these files with the store copies
+git clone https://github.com/NixOS/nixpkgs && cd nixpkgs
+git fetch origin pull/124602/head:docs-user-onboarding
+git checkout docs-user-onboarding
+nix-build nixos/tests/installer.nix -A simple
 ```
-Engine/Intermediate/Build/XmlConfigCache.bin
-Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.dll
-Engine/Intermediate/Build/BuildRules/UE5Rules.dll
-Engine/Intermediate/Build/BuildRules/UE5RulesManifest.json
-Engine/Intermediate/Build/BuildRules/UE5ProgramRules.dll
-Engine/Intermediate/Build/BuildRules/UE5ProgramRulesManifest.json
+
+Result:
 ```
-Unfortunately the IDE (vscode) that then opens says "Make not found.", and trying to compile the project from within the editor produces
+...
+(finished: waiting for the VM to power off, in 1.21 seconds)
+(finished: run the VM test script, in 1888.63 seconds)
+test script finished in 1888.63s
+cleanup
+(finished: cleanup, in 0.00 seconds)
+/nix/store/nd6f5f05vs5gz9jbxbcgzkvagay50kca-vm-test-run-installer-simple
+```
 
-`ERROR: Unhandled exception: System.UnauthorizedAccessException: Access to the path '/home/user/.config/unreal-engine-nix-workdir/Engine/Intermediate/Build/SourceFileCache.bin' is denied.`
-
-Before i try replacing a bunch more things: is this similar to the "tweaks" you did, or am i going down the wrong path?
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
