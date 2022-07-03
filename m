@@ -1,39 +1,43 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] kexec-tools: fix build with elfv2 abi on ppc64be
-Date: Sun, 03 Jul 2022 22:38:02 +0000
-Message-ID: <180057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kexec-tools: fix build with elfv2 abi on ppc64be
+Date: Sun, 03 Jul 2022 22:38:03 +0000
+Message-ID: <180057.patch.10d615c89d19@nixpkgs.nixlore.dev>
+In-Reply-To: <180057@nixpkgs.nixlore.dev>
+References: <180057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180057/commits/10d615c89d1986e57798eb6a7dda6dbd48c4f245
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/179714
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180057
-base-commit: 116e8e939b0944c7249685e8b0a6616b12da6f58
+ pkgs/os-specific/linux/kexec-tools/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kexec-tools/default.nix b/pkgs/os-specific/linux/kexec-tools/default.nix
+index 0631e1da2b1b..6faa401eccc5 100644
+--- a/pkgs/os-specific/linux/kexec-tools/default.nix
++++ b/pkgs/os-specific/linux/kexec-tools/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildPackages, fetchurl, zlib }:
++{ lib, stdenv, buildPackages, fetchurl, fetchpatch, zlib }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "kexec-tools";
+@@ -12,6 +12,14 @@ stdenv.mkDerivation rec {
+     sha256 = "qmPNbH3ZWwbOumJAp/3GeSeJytp1plXmcUmHF1IkJBs=";
+   };
+ 
++  patches = [
++    # Use ELFv2 ABI on ppc64be
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/void-linux/void-packages/6c1192cbf166698932030c2e3de71db1885a572d/srcpkgs/kexec-tools/patches/ppc64-elfv2.patch";
++      sha256 = "19wzfwb0azm932v0vhywv4221818qmlmvdfwpvvpfyw4hjsc2s1l";
++    })
++  ];
++
+   hardeningDisable = [ "format" "pic" "relro" "pie" ];
+ 
+   # Prevent kexec-tools from using uname to detect target, which is wrong in
