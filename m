@@ -1,22 +1,15 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4: No HDMI console output after upgrade from 21.11 ceaca998029
-Date: Sun, 03 Jul 2022 14:19:28 +0000
-Message-ID: <179701.c1173099583@nixpkgs.nixlore.dev>
-In-Reply-To: <179701@nixpkgs.nixlore.dev>
-References: <179701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radioboat: init at 0.2.1
+Date: Sun, 03 Jul 2022 15:00:38 +0000
+Message-ID: <179893.c1173106894@nixpkgs.nixlore.dev>
+In-Reply-To: <179893@nixpkgs.nixlore.dev>
+References: <179893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179701#issuecomment-1173099583
-X-GitHub-Login: RyanGibb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179893#issuecomment-1173106894
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using HDMI-1 instead of HDMI-0 is also working for me.
-
-The default Raspberry Pi OS doesn't need this workaround.
-
-Some raspberry pi resources [0, 1] suggest setting `hdmi_force_hotplug = 1`. Perhaps that's worth a try?
-
-[0] https://forums.raspberrypi.com/viewtopic.php?t=34061
-[1] https://forums.raspberrypi.com/viewtopic.php?f=28&t=58151
+I don't have `mpv` problem, when quit `radioboat` also `mpv` will disappeared in background process.
