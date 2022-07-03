@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runner: systemd service hardening
-Date: Sat, 02 Jul 2022 01:00:01 +0000
-Message-ID: <163030.c1172802522@nixpkgs.nixlore.dev>
-In-Reply-To: <163030@nixpkgs.nixlore.dev>
-References: <163030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nvidia: add vaapi support
+Date: Sun, 03 Jul 2022 02:17:20 +0000
+Message-ID: <162660.c1172997683@nixpkgs.nixlore.dev>
+In-Reply-To: <162660@nixpkgs.nixlore.dev>
+References: <162660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163030#issuecomment-1172802522
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162660#issuecomment-1172997683
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately not an open source project, company CI server...
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/gpu-video-acceleration-with-firefox/20098/1
