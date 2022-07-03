@@ -1,36 +1,29 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libhugetlbfs: fix build with recent Glibc
-Date: Sun, 03 Jul 2022 21:02:52 +0000
-Message-ID: <180048.patch.6299f5c8d739@nixpkgs.nixlore.dev>
-In-Reply-To: <180048@nixpkgs.nixlore.dev>
-References: <180048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] doc/stdenv/cross-compilation.chapter.md: explain tuples
+Date: Sun, 03 Jul 2022 21:05:24 +0000
+Message-ID: <180030.rc912536587@nixpkgs.nixlore.dev>
+In-Reply-To: <180030.patch.d1100977673b@nixpkgs.nixlore.dev>
+References: <180030@nixpkgs.nixlore.dev> <180030.patch.d1100977673b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180048/commits/6299f5c8d7390c3a0c0e336699bd562a969eefb3
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180030#discussion_r912536587
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libhugetlbfs/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
+> @@ -44,7 +44,14 @@ The exact schema these fields follow is a bit ill-defined due to a long and conv
+> [...]
+> +: This is a 3-, 4-, or 5- component shorthand for the platform.  Examples of this would be `x86_64-unknown-linux-gnux32`, `aarch64-apple-darwin14`, and `mips64el-unknown-linux-muslabin32`.  This is a standard format called the "[multiarch tuple](https://wiki.debian.org/Multiarch/Tuples)", as [pioneered by autoconf](https://www.gnu.org/software/autoconf/manual/autoconf-2.65/html_node/System-Type.html#System-Type), [disambiguated to create multiarch](https://wiki.debian.org/Multiarch/Tuples#Used_solution), and adopted by LLVM.  In the 5-part form, this corresponds to `[cpu]-[vendor]-[os]-[libc][abi]`; note that there is no hyphen separating the `[libc]` field from the `[abi]` field. This format is strictly more informative than the "Nix host double", as the previous format could analogously be termed.  This needs a better name than `config`!
+> +
+> +"Multiarch tuple" means exactly the same thing as "autoconf tuple" except in [two specific cases](https://wiki.debian.org/Multiarch/Tuples) dealing with 32-bit architectures:
+> +
+> +1. Autoconf has multiple `[cpu]` fields for 32-bit x86 systems (`i386-`, `i486-`, `i586-`, and `i686-`).  Multiarch uses `i386-` for all of them.
+> +2. The 32-bit ARM ABI for systems with hardware floating point is incompatible with the ABI for systems without floating point.  Autoconf tuples use the same tuples (`arm-*-*eabi`) for both of these ABIs; multiarch distinguishes between them as `arm-*-*eabi` and `arm-*-*eabihf`.
+> +
+> +This field should be *canonicalized*.  The rules for canonicalizing a tuple are kept in the `config.guess` file in the source code for `autoconf`.
 
-diff --git a/pkgs/development/libraries/libhugetlbfs/default.nix b/pkgs/development/libraries/libhugetlbfs/default.nix
-index bd99e4d84a56..2ad7539ef1fd 100644
---- a/pkgs/development/libraries/libhugetlbfs/default.nix
-+++ b/pkgs/development/libraries/libhugetlbfs/default.nix
-@@ -9,6 +9,13 @@ stdenv.mkDerivation rec {
-     sha256 = "0ya4q001g111d3pqlzrf3yaifadl0ccirx5dndz1pih7x3qp41mp";
-   };
- 
-+  patches = [
-+    (fetchurl {
-+      url = "https://build.opensuse.org/public/source/openSUSE:Factory/libhugetlbfs/glibc-2.34-fix.patch?rev=50";
-+      sha256 = "sha256-eRQa6M0ZdHMtwA5nnzDTWYv/x4AnRZhj+MpDiwyCvVM=";
-+    })
-+  ];
-+
-   outputs = [ "bin" "dev" "man" "doc" "lib" "out" ];
- 
-   postConfigure = ''
+```suggestion
+This field should be *canonicalized*.  The rules for canonicalizing a tuple are kept in the `config.sub` file in the source code for `autoconf`. The script is also available via the `gnu-config` package in nixpkgs.
+```
