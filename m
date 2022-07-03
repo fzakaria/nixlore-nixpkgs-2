@@ -1,58 +1,40 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] thunderbird*: default to 91 branch for now
+Subject: [PATCH 0/1] checkSSLCert: 2.32.0 -> 2.33.0
 Date: Sun, 03 Jul 2022 08:20:52 +0000
-Message-ID: <179982.patch.ccd1222a2242@nixpkgs.nixlore.dev>
-In-Reply-To: <179982@nixpkgs.nixlore.dev>
-References: <179982@nixpkgs.nixlore.dev>
+Message-ID: <179983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179982/commits/ccd1222a22429770ac6edff187ed1fa80b94e045
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179983
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/packages.nix   |  2 +-
- pkgs/top-level/all-packages.nix                       | 11 +++++++++--
- 2 files changed, 10 insertions(+), 3 deletions(-)
+###### Description of changes
+https://github.com/matteocorti/check_ssl_cert/releases/tag/v2.33.0
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index b9e436ee6016..6dadcc52474b 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, buildMozillaMach, callPackage, fetchurl, fetchpatch, nixosTests }:
- 
- rec {
--  thunderbird = thunderbird-102;
-+  thunderbird = thunderbird-91;
-   thunderbird-91 = (buildMozillaMach rec {
-     pname = "thunderbird";
-     version = "91.11.0";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 75c55071a067..8a6e8a6f78c7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30027,12 +30027,19 @@ with pkgs;
-   thunderbird-91 = wrapThunderbird thunderbird-91-unwrapped { };
-   thunderbird-91-wayland = wrapThunderbird thunderbird-91-unwrapped { forceWayland = true; };
- 
--  thunderbird-bin = wrapThunderbird thunderbird-bin-unwrapped {
-+  thunderbird-102-unwrapped = thunderbirdPackages.thunderbird-102;
-+  thunderbird-102 = wrapThunderbird thunderbird-102-unwrapped { };
-+  thunderbird-102-wayland = wrapThunderbird thunderbird-102-unwrapped { forceWayland = true; };
-+
-+  thunderbird-bin = thunderbird-bin-91;
-+  thunderbird-bin-unwrapped = thunderbird-bin-91-unwrapped;
-+
-+  thunderbird-bin-102 = wrapThunderbird thunderbird-bin-unwrapped {
-     applicationName = "thunderbird";
-     pname = "thunderbird-bin";
-     desktopName = "Thunderbird";
-   };
--  thunderbird-bin-unwrapped = callPackage ../applications/networking/mailreaders/thunderbird-bin {
-+  thunderbird-bin-102-unwrapped = callPackage ../applications/networking/mailreaders/thunderbird-bin {
-     inherit (gnome) adwaita-icon-theme;
-     generated = import ../applications/networking/mailreaders/thunderbird-bin/release_sources.nix;
-   };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179983
+base-commit: 18b14a254dca6b68ca0ce2ce885ce2b550065799
