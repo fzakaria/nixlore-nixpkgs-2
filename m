@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] envoy: 1.17.3 -> 1.17.4
-Date: Fri, 01 Jul 2022 21:47:41 +0000
-Message-ID: <157169.closed.1656712061@nixpkgs.nixlore.dev>
-In-Reply-To: <157169@nixpkgs.nixlore.dev>
-References: <157169@nixpkgs.nixlore.dev>
+Subject: Re: Firefox does not take advantage of hardware acceleration even when aviable
+Date: Sun, 03 Jul 2022 02:17:20 +0000
+Message-ID: <157061.c1172997686@nixpkgs.nixlore.dev>
+In-Reply-To: <157061@nixpkgs.nixlore.dev>
+References: <157061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157169
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157061#issuecomment-1172997686
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/gpu-video-acceleration-with-firefox/20098/1
