@@ -1,22 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: 3.8.1 - 4.0.0
-Date: Sun, 03 Jul 2022 18:09:48 +0000
-Message-ID: <180012.c1173146600@nixpkgs.nixlore.dev>
-In-Reply-To: <180012@nixpkgs.nixlore.dev>
-References: <180012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems.examples: canonicalize MIPS triples
+Date: Sun, 03 Jul 2022 18:09:56 +0000
+Message-ID: <180022.r1026882422@nixpkgs.nixlore.dev>
+In-Reply-To: <180022@nixpkgs.nixlore.dev>
+References: <180022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180012#issuecomment-1173146600
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180022#pullrequestreview-1026882422
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Please fix:
-  - The commit message should have an arrow, like `darktable: 3.8.1 -> 4.0.0`
-    (As described at: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-making-patches)
-    (Update: Fixed it for you.)
+Approved.
 
-* Builds and runs for me. (linux-x86_64)
+I'm re-running the mips64el bootstrap with this change.  It'll take a day or so to finish, but I doubt there will be any problems.
 
-* Wondering: Upstream requires latest/current `lua` (5.4, [see](https://github.com/darktable-org/darktable/blob/master/README.md?plain=1#L167)) but in nixpkgs `lua` (without version) references to an older lua (5.2). Still seems to work but *maybe* `lua` alias should reference to latest/current `lua`. (But I'm not qualified to judge on this. My knowledge of Lua is non-existent.) [My preference would be to have `lua` (without version) to refer to latest version of it.]
+Reviewed-by: ghost <ghost@users.noreply.github.com>
