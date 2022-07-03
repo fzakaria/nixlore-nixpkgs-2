@@ -1,27 +1,23 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vvvvvv: init at 2.3.6
-Date: Sat, 02 Jul 2022 21:49:07 +0000
-Message-ID: <176140.rc912403717@nixpkgs.nixlore.dev>
-In-Reply-To: <176140.rc912402841@nixpkgs.nixlore.dev>
-References: <176140@nixpkgs.nixlore.dev> <176140.rc912402841@nixpkgs.nixlore.dev>
+Date: Sun, 03 Jul 2022 04:17:54 +0000
+Message-ID: <176140.c1173008558@nixpkgs.nixlore.dev>
+In-Reply-To: <176140@nixpkgs.nixlore.dev>
+References: <176140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176140#discussion_r912403717
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176140#issuecomment-1173008558
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/vvvvvv/default.nix b/pkgs/games/vvvvvv/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +
-> +    mkdir -p $out/bin
-> +    install -m755 VVVVVV $out/bin/${pname}
-> +
-> +    mkdir -p $out/share/pixmaps
-> +    install -D -m644 "$src/desktop_version/icon.ico" "$out/share/pixmaps/VVVVVV.png"
-> +
-> +    wrapProgram $out/bin/${pname} --add-flags "-assets $dataZip"
+> Personally I'm ~fine with this, I think I preferred the requireFile solution from the earlier solution though. It's a little difficult since I believe since hydra is going to cache the data.zip it will "redistribute" it even when building the unfree version. Its just being distributed _without_ any of the other binaries at all. Even though I think the allowed distribution is only when distributing it with make and play.
+> 
+> If both are marked as not being redistributable I think the problem goes away
+> 
+> but lets give the people involved in the last PR a chance to have some input
+> 
+> @anna328p @leo60228
 
-~I guess it doesn't have to, because the game opens and works.~
+I think a good way to do this is to make data.zip a derivation with two versions, one unfree-redistributable and one unfree (with requireFile maybe?). pass the unfree derivation to the full version of the game, and the unfree-redistributable version to the make and play edition. this means they would have different hashes? i am not sure
