@@ -1,54 +1,41 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.humanize: include generated translations
-Date: Sun, 03 Jul 2022 22:36:31 +0000
-Message-ID: <180056.patch.228c2d6c1c3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.humanize: 4.1.0 -> 4.2.3
+Date: Sun, 03 Jul 2022 22:36:32 +0000
+Message-ID: <180056.patch.dcc323e1f181@nixpkgs.nixlore.dev>
 In-Reply-To: <180056@nixpkgs.nixlore.dev>
 References: <180056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180056/commits/228c2d6c1c3e7f76a630ba1c7fb69d09c3227c27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180056/commits/dcc323e1f181f670904185a08b791f27991c6dea
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, localization doesn't work and only english is available.
+https://github.com/python-humanize/humanize/releases/tag/4.2.3
 ---
- pkgs/development/python-modules/humanize/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/humanize/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/humanize/default.nix b/pkgs/development/python-modules/humanize/default.nix
-index 37adab72168e..4bbec306cc71 100644
+index 4bbec306cc71..b64b26844d18 100644
 --- a/pkgs/development/python-modules/humanize/default.nix
 +++ b/pkgs/development/python-modules/humanize/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , freezegun
-+, gettext
- , importlib-metadata
- , pytestCheckHook
- , pythonOlder
-@@ -27,6 +28,7 @@ buildPythonPackage rec {
+@@ -11,7 +11,7 @@
+ }:
  
-   nativeBuildInputs = [
-     setuptools-scm
-+    gettext
-   ];
+ buildPythonPackage rec {
+-  version = "4.1.0";
++  version = "4.2.3";
+   pname = "humanize";
+   format = "pyproject";
  
-   propagatedBuildInputs = [
-@@ -35,6 +37,14 @@ buildPythonPackage rec {
-     importlib-metadata
-   ];
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "python-humanize";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-5xL3gfEohDjnF085Pgx/PBXWWM76X4FU2KR+8OGshMw=";
++    hash = "sha256-cAlNtN9sUnDAkCQj2bJfT72B2TQDYRBB4P4NJY9mUU0=";
+   };
  
-+  postBuild = ''
-+    scripts/generate-translation-binaries.sh
-+  '';
-+
-+  postInstall = ''
-+    cp -r 'src/humanize/locale' "$out/lib/"*'/site-packages/humanize/'
-+  '';
-+
-   checkInputs = [
-     freezegun
-     pytestCheckHook
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
