@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rofi-rbw: 1.0.0 -> 1.0.1
-Date: Sun, 03 Jul 2022 11:01:57 +0000
-Message-ID: <179993.patch.e7b7d2f9e264@nixpkgs.nixlore.dev>
-In-Reply-To: <179993@nixpkgs.nixlore.dev>
-References: <179993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Pgadmin 6.11
+Date: Sun, 03 Jul 2022 11:12:45 +0000
+Message-ID: <179994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179993/commits/e7b7d2f9e26487c3727b5f7358e28a0134c930bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179994
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/rofi-rbw/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/rofi-rbw/default.nix b/pkgs/applications/misc/rofi-rbw/default.nix
-index 561bf1f166cf..a02d486ca9e5 100644
---- a/pkgs/applications/misc/rofi-rbw/default.nix
-+++ b/pkgs/applications/misc/rofi-rbw/default.nix
-@@ -2,14 +2,14 @@
- 
- buildPythonApplication rec {
-   pname = "rofi-rbw";
--  version = "1.0.0";
-+  version = "1.0.1";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "fdw";
-     repo = "rofi-rbw";
-     rev = "refs/tags/${version}";
--    hash = "sha256-BL7aLHKhLAGAT5+NXqzAW2g17XB1PjgRgJuxLh8fFk8=";
-+    hash = "sha256-YDL0pMl3BX59kzjuykn0lQHu2RMvPhsBrlSiqdcZAXs=";
-   };
- 
-   propagatedBuildInputs = [ configargparse ];
+Update pgadmin4 to 6.11.
+
+[Release Notes](https://www.pgadmin.org/docs/pgadmin4/latest/release_notes_6_11.html)
+
+Noteworthy changes: `Added capability to deploy PostgreSQL servers on Microsoft Azure.`
+
+Also, since the update of postgresql from 14.3 -> 14.4 one of the regression sql test fails for pgadmin. This is unrelated to this update. A bugreport has been filed [upstream](https://redmine.postgresql.org/issues/7527) and meanwhile the test is skipped for now. AFAIK, this should not impact any performance or functionality.
+
+This PR also includes the fix of the hash of `ua-parser` from my PR #179865. `pgadmin4` depends on it and will not build otherwise.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179994
+base-commit: d1dd3b2aad2030f76fee68928b6718320664b232
