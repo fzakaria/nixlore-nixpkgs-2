@@ -1,15 +1,15 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gam: init at 6.22
-Date: Sat, 02 Jul 2022 23:37:21 +0000
-Message-ID: <178893.c1172978786@nixpkgs.nixlore.dev>
-In-Reply-To: <178893@nixpkgs.nixlore.dev>
-References: <178893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grpc: 1.46.3 -> 1.47.0
+Date: Sun, 03 Jul 2022 00:45:02 +0000
+Message-ID: <178906.merged.1656809102@nixpkgs.nixlore.dev>
+In-Reply-To: <178906@nixpkgs.nixlore.dev>
+References: <178906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178893#issuecomment-1172978786
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178906
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased. `dateutil` was an alias.
+Merged into staging as e8200e2c2a10ee82bb8ab83c52547632a8dc8eba.
