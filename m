@@ -1,15 +1,23 @@
-From: "juboba" <juboba@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phrase-cli: 2.4.4 -> 2.4.10
-Date: Sun, 03 Jul 2022 16:46:06 +0000
-Message-ID: <176355.closed.1656866766@nixpkgs.nixlore.dev>
-In-Reply-To: <176355@nixpkgs.nixlore.dev>
-References: <176355@nixpkgs.nixlore.dev>
+Subject: Re: haskell.packages.ghc922.servant-server fails to build
+Date: Sun, 03 Jul 2022 19:40:55 +0000
+Message-ID: <176423.c1173159788@nixpkgs.nixlore.dev>
+In-Reply-To: <176423@nixpkgs.nixlore.dev>
+References: <176423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176355
-X-GitHub-Login: juboba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176423#issuecomment-1173159788
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I was also having this issue with GHC 9.2.3 and removing the patches seems to have fixed:
+
+```nix
+pkgs.haskell.packages.ghc923.override {
+  overrides = (_: prev: {
+    servant-server = prev.servant-server.overrideAttrs (_: { patches = [ ]; });
+  });
+}
+```
