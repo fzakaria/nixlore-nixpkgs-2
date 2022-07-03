@@ -1,49 +1,19 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 11.0.14 -> 11.0.15
-Date: Sun, 03 Jul 2022 19:21:30 +0000
-Message-ID: <180042.patch.b6805190a2b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.0.14 -> 11.0.15
+Date: Sun, 03 Jul 2022 19:21:59 +0000
+Message-ID: <180042.c1173157184@nixpkgs.nixlore.dev>
 In-Reply-To: <180042@nixpkgs.nixlore.dev>
 References: <180042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180042/commits/b6805190a2b5d65e93aba36d87404c4dd5cb4cbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180042#issuecomment-1173157184
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index c415735d2b12..042e3e661d0b 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -87,7 +87,7 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "11.0.14";
-+  version = "11.0.15";
- 
-   lang = "en-US";
- 
-@@ -98,7 +98,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "19lsxdxbdismjrv2kmvm10cmr1x5klc2khlmrybycdw2vx7r41mn";
-+      sha256 = "1gv44bi3gfg5z46fvs9wy46fgvfshad5kbxl43x3x4r70ps1nc3l";
-     };
- 
-     i686-linux = fetchurl {
-@@ -107,7 +107,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "0hkj4vn5jk3z32mdgzzwmhj5xa4mv5p1nnwqhlsbc3g5b5q8bc7q";
-+      sha256 = "109291wwcy63k8hs23kx8vffpj4zvywdpy8srwaq367l0ffvfqn2";
-     };
-   };
- in
+  1 package built:
+
+- tor-browser-bundle-bin
