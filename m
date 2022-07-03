@@ -1,85 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.cirq-core: 0.14.1 -> 0.15.0
-Date: Sun, 03 Jul 2022 11:35:40 +0000
-Message-ID: <179998.patch.9db358bd2764@nixpkgs.nixlore.dev>
-In-Reply-To: <179998@nixpkgs.nixlore.dev>
-References: <179998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rekor-cli, rekor-server: 0.8.2 -> 0.10.0
+Date: Sun, 03 Jul 2022 11:36:00 +0000
+Message-ID: <179999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179998/commits/9db358bd2764f2a032597d42ecd8575985241ba7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179999
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cirq-core/default.nix           |  4 ++--
- pkgs/development/python-modules/cirq/default.nix   | 14 +++-----------
- 2 files changed, 5 insertions(+), 13 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/cirq-core/default.nix b/pkgs/development/python-modules/cirq-core/default.nix
-index 3141623500e8..6684037b3568 100644
---- a/pkgs/development/python-modules/cirq-core/default.nix
-+++ b/pkgs/development/python-modules/cirq-core/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "cirq-core";
--  version = "0.14.1";
-+  version = "0.15.0";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "quantumlib";
-     repo = "cirq";
-     rev = "v${version}";
--    sha256 = "sha256-cIDwV3IBXrTJ4jC1/HYmduY3tLe/f6wj8CWZ4cnThG8=";
-+    sha256 = "sha256-E36zXpv+9WBNYvv/shItS7Q34gYqUyADlqWd+m4Jpps=";
-   };
- 
-   sourceRoot = "source/${pname}";
-diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
-index 17623817e7b6..0531020a2139 100644
---- a/pkgs/development/python-modules/cirq/default.nix
-+++ b/pkgs/development/python-modules/cirq/default.nix
-@@ -1,5 +1,4 @@
- { buildPythonPackage
--, fetchpatch
- , cirq-aqt
- , cirq-core
- , cirq-google
-@@ -7,7 +6,6 @@
- , cirq-pasqal
- , cirq-rigetti
- , cirq-web
--  # test inputs
- , pytestCheckHook
- }:
- 
-@@ -15,14 +13,6 @@ buildPythonPackage rec {
-   pname = "cirq";
-   inherit (cirq-core) version src meta;
- 
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/quantumlib/Cirq/commit/b832db606e5f1850b1eda168a6d4a8e77d8ec711.patch";
--      name = "pr-5330-prevent-implicit-packages.patch";
--      sha256 = "sha256-HTEH3fFxPiBedaz5GxZjXayvoiazwHysKZIOzqwZmbg=";
--    })
--  ];
--
-   propagatedBuildInputs = [
-     cirq-aqt
-     cirq-core
-@@ -34,7 +24,9 @@ buildPythonPackage rec {
-   ];
- 
-   # pythonImportsCheck = [ "cirq" "cirq.Circuit" ];  # cirq's importlib hook doesn't work here
--  checkInputs = [ pytestCheckHook ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   # Don't run submodule or development tool tests
-   disabledTestPaths = [
+https://github.com/sigstore/rekor/releases/tag/v0.9.0
+https://github.com/sigstore/rekor/releases/tag/v0.9.1
+https://github.com/sigstore/rekor/releases/tag/v0.10.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- rekor-cli
+- rekor-server
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/179999
+base-commit: dfda4ec196a5b882c1e7d962d8d635a8379766aa
