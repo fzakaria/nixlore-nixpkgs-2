@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu-utils: remove qemu dependency
-Date: Sun, 03 Jul 2022 10:37:18 +0000
-Message-ID: <179138.c1173056123@nixpkgs.nixlore.dev>
-In-Reply-To: <179138@nixpkgs.nixlore.dev>
-References: <179138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megasync: 4.6.5.0 -> 4.6.7.0
+Date: Sun, 03 Jul 2022 11:13:42 +0000
+Message-ID: <179365.merged.1656846822@nixpkgs.nixlore.dev>
+In-Reply-To: <179365@nixpkgs.nixlore.dev>
+References: <179365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179138#issuecomment-1173056123
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179365
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, looks like it's the same as in https://github.com/NixOS/nixpkgs/pull/162473#issuecomment-1058517696, so it should be fine to use remove-references-to.  Please add `disallowedRequisites = [ qemu ];` and then this LGTM.
+Merged into master as f039e591e2d218512d2fc8fd3fc374552d626299.
