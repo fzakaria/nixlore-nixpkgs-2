@@ -1,15 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/contributing: replace outdated 'nix run' syntax for nixpkgs-review
-Date: Sun, 03 Jul 2022 13:42:50 +0000
-Message-ID: <177219.c1173091950@nixpkgs.nixlore.dev>
-In-Reply-To: <177219@nixpkgs.nixlore.dev>
-References: <177219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Make escapeSystemdPath implement the correct systemd escaping algorithm
+Date: Sun, 03 Jul 2022 13:49:04 +0000
+Message-ID: <177273.rc912490317@nixpkgs.nixlore.dev>
+In-Reply-To: <177273.patch.3251123a7796@nixpkgs.nixlore.dev>
+References: <177273@nixpkgs.nixlore.dev> <177273.patch.3251123a7796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177219#issuecomment-1173091950
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177273#discussion_r912490317
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't mind which one the two options comes first, but I'd like to see the flakes option mentioned in the manual, too.
+> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
+> @@ -39,11 +39,18 @@ rec {
+> [...]
+> +  escapeSystemdPath = let
+> +    replacePrefix = p: r: s: (if (hasPrefix p s) then r + (removePrefix p s) else s);
+> +    trim = s: removeSuffix "/" (removePrefix "/" s);
+> +  in s:
+> +    replaceChars ["/"] ["-"]
+> +    (replacePrefix "." (strings.escapeC ["."] ".")
+> +    (strings.escapeC (stringToCharacters " !\"#$%&'()*+,;<=>=@[\\]^`{|}~")
+> +    (if s == "/" then s else trim (strings.normalizePath s))));
+
+this fails for `s = "///"`
