@@ -1,19 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitqlient: 1.4.3 -> 1.5.0
-Date: Sun, 03 Jul 2022 20:47:12 +0000
-Message-ID: <179616.c1173168955@nixpkgs.nixlore.dev>
-In-Reply-To: <179616@nixpkgs.nixlore.dev>
-References: <179616@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.atdgen:_2.4.1_=E2=86=92_2.9.1?=
+Date: Sun, 03 Jul 2022 21:13:26 +0000
+Message-ID: <179861.rc912537345@nixpkgs.nixlore.dev>
+In-Reply-To: <179861.rc912507534@nixpkgs.nixlore.dev>
+References: <179861@nixpkgs.nixlore.dev> <179861.rc912507534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179616#issuecomment-1173168955
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179861#discussion_r912537345
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179616` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/ocaml-modules/atd/default.nix b/pkgs/development/ocaml-modules/atd/default.nix
+> @@ -1,14 +1,13 @@
+> -{ lib, atdgen-codec-runtime, menhir, easy-format, buildDunePackage, which, re, nixosTests }:
+> +{ lib, atdgen-codec-runtime, menhir, easy-format, buildDunePackage, which, re, yojson, nixosTests }:
 
-  1 package built:
-
-- gitqlient
+Fixed. Thanks.
