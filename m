@@ -1,34 +1,15 @@
-From: "nerdbude" <nerdbude@users.noreply.github.com>
+From: "LebedevRI" <LebedevRI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Can=E2=80=99t_login_as_user_with_LightDM?=
-Date: Sun, 03 Jul 2022 14:37:46 +0000
-Message-ID: <180016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halide: 10.0.0 -> 14.0.0
+Date: Sun, 03 Jul 2022 14:50:29 +0000
+Message-ID: <180015.c1173105226@nixpkgs.nixlore.dev>
+In-Reply-To: <180015@nixpkgs.nixlore.dev>
+References: <180015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180016
-X-GitHub-Login: nerdbude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180015#issuecomment-1173105226
+X-GitHub-Login: LebedevRI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### I can’t login as user 
-
-I start my laptop running NixOS 22.05 with LightDM and XMonad. When I want to login as normal user LightDM won’t let me login
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Boot 
-2. login as root 
-3. $> lightdm 
-4. login as user 
-5. enter password 
-6. screen turn black 
-7. login prompt appear again 
-
-It works fine with root but not with the user. 
-
-Output from journalctl:
-
-![E71A62AA-6621-417F-8EC8-202FB79E2EB2](https://user-images.githubusercontent.com/55981615/177044628-27773670-a7e5-4e06-b718-417a955ad059.jpeg)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/180016
+FTR, while i don't use NixOS, it would be nice if to have this package properly kept up-to-date.
