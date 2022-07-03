@@ -1,15 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] update nginx
-Date: Sun, 03 Jul 2022 06:43:27 +0000
-Message-ID: <179055.merged.1656830607@nixpkgs.nixlore.dev>
-In-Reply-To: <179055@nixpkgs.nixlore.dev>
-References: <179055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.adafruit-nrfutil: init at 0.5.3.post17
+Date: Sun, 03 Jul 2022 08:40:58 +0000
+Message-ID: <178558.c1173038948@nixpkgs.nixlore.dev>
+In-Reply-To: <178558@nixpkgs.nixlore.dev>
+References: <178558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179055
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178558#issuecomment-1173038948
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d77afe094cf34d521aa779e2ce70678531687b98.
+Result of `nixpkgs-review pr 178558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.adafruit-nrfutil
+- python39Packages.adafruit-nrfutil
