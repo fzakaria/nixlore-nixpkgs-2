@@ -1,33 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edgedb: init at unstable-2022-06-27
-Date: Sun, 03 Jul 2022 12:19:56 +0000
-Message-ID: <179992.rc912478633@nixpkgs.nixlore.dev>
-In-Reply-To: <179992.patch.cf19e96438c4@nixpkgs.nixlore.dev>
-References: <179992@nixpkgs.nixlore.dev> <179992.patch.cf19e96438c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] gtk4: 4.6.5 -> 4.6.6
+Date: Sun, 03 Jul 2022 12:20:19 +0000
+Message-ID: <180004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179992#discussion_r912478633
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180004
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/edgedb/default.nix b/pkgs/tools/networking/edgedb/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +, libiconv
-> +, xz
-> +, perl
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "edgedb";
-> +  version = "1.2.0-unstable";
+Bot-based backport to `release-22.05`, triggered by a label in #179975.
 
-First, I have seen no 1.2.0 release, only a 1.1.2 on https://github.com/edgedb/edgedb-cli/tags
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Second, if your intention was using the bleeding master, you should write this as `unstable-<YYYY-MM-DD>`, where the date is from the commit you want to include.
-
-Third, the commit message should have the format
-
-`edgedb: init at <version>`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180004
+base-commit: 4d67f272f1db4c38277ef09398df63a490def153
