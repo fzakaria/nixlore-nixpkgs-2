@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edgedb: init at unstable-2022-06-27
-Date: Sun, 03 Jul 2022 12:20:31 +0000
-Message-ID: <179992.r1026847297@nixpkgs.nixlore.dev>
-In-Reply-To: <179992@nixpkgs.nixlore.dev>
-References: <179992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] pantheon.switchboard-plug-network: 2.4.2 -> 2.4.3
+Date: Sun, 03 Jul 2022 12:20:51 +0000
+Message-ID: <179996.merged.1656850851@nixpkgs.nixlore.dev>
+In-Reply-To: <179996@nixpkgs.nixlore.dev>
+References: <179996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179992#pullrequestreview-1026847297
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179996
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-22.05 as 876f561009135064762930af989494087a0bd79b.
