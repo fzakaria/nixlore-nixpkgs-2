@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: make sure all the device nodes are created in stage1
-Date: Sun, 03 Jul 2022 07:23:26 +0000
-Message-ID: <179693.c1173028204@nixpkgs.nixlore.dev>
-In-Reply-To: <179693@nixpkgs.nixlore.dev>
-References: <179693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openfpgaloader: 0.6.0 -> 0.8.0
+Date: Sun, 03 Jul 2022 07:31:52 +0000
+Message-ID: <179919.r1026817630@nixpkgs.nixlore.dev>
+In-Reply-To: <179919@nixpkgs.nixlore.dev>
+References: <179919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179693#issuecomment-1173028204
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179919#pullrequestreview-1026817630
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can, yes. I'm not sure this is any better than shipping the patch though.
+Approved.
+
+Reviewed-by: danderson <danderson@users.noreply.github.com>
