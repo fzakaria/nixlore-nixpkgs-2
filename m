@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 1.9.1 -> 1.9.3
-Date: Sun, 03 Jul 2022 11:24:00 +0000
-Message-ID: <179948.merged.1656847440@nixpkgs.nixlore.dev>
-In-Reply-To: <179948@nixpkgs.nixlore.dev>
-References: <179948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] signal-desktop: fix missing tray icon
+Date: Sun, 03 Jul 2022 11:24:46 +0000
+Message-ID: <179787.r1026841170@nixpkgs.nixlore.dev>
+In-Reply-To: <179787@nixpkgs.nixlore.dev>
+References: <179787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179948
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179787#pullrequestreview-1026841170
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d63774ae64431366be4d1f2aede50e52204c7d6c.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
