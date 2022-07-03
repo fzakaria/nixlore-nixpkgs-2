@@ -1,15 +1,15 @@
-From: "MathewProkossonos" <MathewProkossonos@users.noreply.github.com>
+From: "Jonpez2" <Jonpez2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fwup failes to build on aarch64-darwin
-Date: Fri, 01 Jul 2022 22:08:40 +0000
-Message-ID: <165167.c1172749822@nixpkgs.nixlore.dev>
-In-Reply-To: <165167@nixpkgs.nixlore.dev>
-References: <165167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk18: init at 18+37
+Date: Sun, 03 Jul 2022 06:17:25 +0000
+Message-ID: <165354.c1173020098@nixpkgs.nixlore.dev>
+In-Reply-To: <165354@nixpkgs.nixlore.dev>
+References: <165354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165167#issuecomment-1172749822
-X-GitHub-Login: MathewProkossonos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165354#issuecomment-1173020098
+X-GitHub-Login: Jonpez2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe we can close this issue now
+Please?
