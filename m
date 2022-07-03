@@ -1,115 +1,51 @@
-From: "drorspei" <dror@pagaya.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nixpkgs: added useRandomLayers option to pkgs.dockerTools.buildLayeredImage
-Date: Sun, 03 Jul 2022 15:03:00 +0000
-Message-ID: <180017.patch.db07b4ff0420@nixpkgs.nixlore.dev>
-In-Reply-To: <180017@nixpkgs.nixlore.dev>
-References: <180017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtool,libtool_1_5: don't fix libtool
+Date: Sun, 03 Jul 2022 15:08:27 +0000
+Message-ID: <180018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180017/commits/db07b4ff04202b98cf42b9bd5b68d351827a3be6
-X-GitHub-Login: drorspei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180018
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if set then the packages are distributed randomly in the layers instead of a single package in every layer except the last one. This lets the layers be of more uniform size, making pulls from registeries faster.
----
- .../from_md/release-notes/rl-2211.section.xml | 10 ++++++
- .../manual/release-notes/rl-2211.section.md   |  2 ++
- pkgs/build-support/docker/default.nix         | 35 +++++++++++++------
- 3 files changed, 37 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index 4072a6f88c9c..53e0a9ffff0b 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -157,6 +157,16 @@
-         </para>
-       </listitem>
-     </itemizedlist>
-+    <itemizedlist spacing="compact">
-+      <listitem>
-+        <para>
-+          <literal>pkgs.dockerTools.buildLayeredImage</literal> has a
-+          new option <literal>useRandomLayers</literal> that if set then
-+          packages are distributed randomly in the image layers, so that
-+          layer sizes are more uniform.
-+        </para>
-+      </listitem>
-+    </itemizedlist>
-   </section>
-   <section xml:id="sec-release-22.11-incompatibilities">
-     <title>Backward Incompatibilities</title>
-diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index 3cc06bfd3dce..cb3fe18566c6 100644
---- a/nixos/doc/manual/release-notes/rl-2211.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -66,6 +66,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-+- `pkgs.dockerTools.buildLayeredImage` has a new option `useRandomLayers` that if set then packages are distributed randomly in the image layers, so that layer sizes are more uniform.
-+
- ## Backward Incompatibilities {#sec-release-22.11-incompatibilities}
- 
- - The `isCompatible` predicate checking CPU compatibility is no longer exposed
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 75e0d52d921b..f90d6554107a 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -815,6 +815,9 @@ rec {
-     , # We pick 100 to ensure there is plenty of room for extension. I
-       # believe the actual maximum is 128.
-       maxLayers ? 100
-+    , # Whether or not to place the packages in random layers for more uniform
-+      # layer size.
-+      useRandomLayers ? false
-     , # Whether to include store paths in the image. You generally want to leave
-       # this on, but tooling may disable this to insert the store paths more
-       # efficiently via other means, such as bind mounting the host store.
-@@ -890,7 +893,7 @@ rec {
- 
-         conf = runCommand "${baseName}-conf.json"
-           {
--            inherit fromImage maxLayers created;
-+            inherit fromImage maxLayers created useRandomLayers;
-             imageName = lib.toLower name;
-             passthru.imageTag =
-               if tag != null
-@@ -951,15 +954,27 @@ rec {
-           # following lines, double-check that your code behaves properly
-           # when the number of layers equals:
-           #      maxLayers-1, maxLayers, and maxLayers+1, 0
--          store_layers="$(
--            paths |
--              jq -sR '
--                rtrimstr("\n") | split("\n")
--                  | (.[:$maxLayers-1] | map([.])) + [ .[$maxLayers-1:] ]
--                  | map(select(length > 0))
--              ' \
--                --argjson maxLayers "$availableLayers"
--          )"
-+          if [ "$useRandomLayers" = '1' ]; then
-+            store_layers="$(
-+              paths | sort -R --random-source=/dev/zero |
-+                jq -sR '
-+                  rtrimstr("\n") | split("\n")
-+                    | [([range(0;length)] | map((. % $maxLayers))), .] | transpose | group_by(.[0]) | map(. | map(.[1]))
-+                    | map(select(length > 0))
-+                ' \
-+                  --argjson maxLayers "$availableLayers"
-+            )"
-+          else
-+            store_layers="$(
-+              paths |
-+                jq -sR '
-+                  rtrimstr("\n") | split("\n")
-+                    | (.[:$maxLayers-1] | map([.])) + [ .[$maxLayers-1:] ]
-+                    | map(select(length > 0))
-+                ' \
-+                  --argjson maxLayers "$availableLayers"
-+            )"
-+          fi
- 
-           cat ${baseJson} | jq '
-             . + {
+For the same reason we disable shebang patching in these derivations, we want to disable the patching of libtool scripts stdenv does.
+
+Otherwise, libtool will install scripts into other packages that are already "fixed", but for the environment libtool was built in.  These scripts won't be fixed properly by stdenv anymore, because it will think they were already fixed.
+
+This fixes the build of `pkgsStatic.libwebp`, which was failing because its libtool script wasn't being patched properly.
+
+Another problem "fixing" the scripts in the libtool package would cause is that package tarballs generated on NixOS would contain libtool scripts that didn't make sense on other distros.
+
+I've tested this change by building `pkgsStatic.libwebp`, which now works, as well as by testing the build of the bootstrap files and Nix for mips64el to make sure that didn't regress from 97c43828fb7 ("fixLibtool(): patch ./configure, add `file` to common-path.nix").
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @amjoseph-nixpkgs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180018
+base-commit: 9d5f237bbd6acd3c88bd1f2594212583e4a276b9
