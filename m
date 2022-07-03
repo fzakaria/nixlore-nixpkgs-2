@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gf: init at unstable-2022-06-22
-Date: Sun, 03 Jul 2022 02:03:31 +0000
-Message-ID: <179500.r1026800335@nixpkgs.nixlore.dev>
-In-Reply-To: <179500@nixpkgs.nixlore.dev>
-References: <179500@nixpkgs.nixlore.dev>
+Subject: Re: hercules-ci-cnix-store fails to build on aarch64-darwin
+Date: Sun, 03 Jul 2022 03:02:21 +0000
+Message-ID: <179151.c1173001648@nixpkgs.nixlore.dev>
+In-Reply-To: <179151@nixpkgs.nixlore.dev>
+References: <179151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179500#pullrequestreview-1026800335
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179151#issuecomment-1173001648
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This was fixed in https://github.com/NixOS/nixpkgs/pull/179181.
