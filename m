@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: separateDebugInfo causes impurity (ca-derivations)
-Date: Thu, 30 Jun 2022 09:25:14 +0000
-Message-ID: <151475.c1170981480@nixpkgs.nixlore.dev>
-In-Reply-To: <151475@nixpkgs.nixlore.dev>
-References: <151475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genericBuild: Output timestamp to get elapsed time for each phase
+Date: Sun, 03 Jul 2022 04:09:18 +0000
+Message-ID: <151387.c1173007715@nixpkgs.nixlore.dev>
+In-Reply-To: <151387@nixpkgs.nixlore.dev>
+References: <151387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151475#issuecomment-1170981480
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151387#issuecomment-1173007715
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't really looked into this much anymore, but would still make ca-derivations a lot more useful. Hopefully we can find something.
-
-I remember trying some things (based on suggestions here) and it not leading anywhere. But I didn't document any of it.
+https://github.com/NixOS/nixpkgs/pull/166827
