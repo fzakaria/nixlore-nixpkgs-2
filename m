@@ -1,44 +1,36 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] renpy: init at 8.0.0
-Date: Sun, 03 Jul 2022 09:47:27 +0000
-Message-ID: <179990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add shadowrz
+Date: Sun, 03 Jul 2022 09:47:28 +0000
+Message-ID: <179990.patch.7de963e9a3e2@nixpkgs.nixlore.dev>
+In-Reply-To: <179990@nixpkgs.nixlore.dev>
+References: <179990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179990/commits/7de963e9a3e2705992d8f5e0c24f96746b3b590f
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.renpy.org
-
-Ren'Py is a visual novel engine written in Python.
-This PR adds Ren'Py 8, which is based on Python 3.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179990
-base-commit: 8d28fdd57af396b622beeaf22450996e7c824bcd
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a12a1bc2106a..4a8136fbb8ee 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11461,6 +11461,13 @@
+     githubId = 543055;
+     name = "Shadaj Laddad";
+   };
++  shadowrz = {
++    email = "shadowrz+nixpkgs@disroot.org";
++    matrix = "@ShadowRZ:matrixim.cc";
++    github = "ShadowRZ";
++    githubId = 23130178;
++    name = "夜坂雅";
++  };
+   shahrukh330 = {
+     email = "shahrukh330@gmail.com";
+     github = "shahrukh330";
