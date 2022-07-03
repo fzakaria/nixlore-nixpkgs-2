@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyradio: 0.8.9.21 -> 0.8.9.22
-Date: Sun, 03 Jul 2022 10:11:23 +0000
-Message-ID: <179991.patch.72b001fd68cf@nixpkgs.nixlore.dev>
-In-Reply-To: <179991@nixpkgs.nixlore.dev>
-References: <179991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-network: 2.4.2 -> 2.4.3
+Date: Sun, 03 Jul 2022 10:13:36 +0000
+Message-ID: <179987.c1173052696@nixpkgs.nixlore.dev>
+In-Reply-To: <179987@nixpkgs.nixlore.dev>
+References: <179987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179991/commits/72b001fd68cff13d000a3f1e8be57722cb4a1284
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179987#issuecomment-1173052696
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pyradio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### [pantheon.switchboard-plug-network](https://github.com/elementary/switchboard-plug-network): [2.4.2 → 2.4.3](https://github.com/elementary/switchboard-plug-network/compare/2.4.2...2.4.3)
 
-diff --git a/pkgs/applications/audio/pyradio/default.nix b/pkgs/applications/audio/pyradio/default.nix
-index 3a2037de32d5..9309ea2f8152 100644
---- a/pkgs/applications/audio/pyradio/default.nix
-+++ b/pkgs/applications/audio/pyradio/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pyradio";
--  version = "0.8.9.21";
-+  version = "0.8.9.22";
- 
-   src = fetchFromGitHub {
-     owner = "coderholic";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-uaQG840R4twPkE3GYLpcF0MHVH5JaLn5CSAd1DrNOvQ=";
-+    sha256 = "sha256-QBgXg2SNEQX1ngY+cEWqStC0zsFZ0Er81tuhTszbHWM=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+- [x] [`Add WPA3 support (#334)`](https://github.com/elementary/switchboard-plug-network/commit/3fc8e97e939b9ab1d392aacc84764ae8d0f311c6)
+- [x] [`Update io.elementary.switchboard.network.appdata.xml.in`](https://github.com/elementary/switchboard-plug-network/commit/b4e997ce0d1c2145c4c23799e19b34c4eb78f272)
+- [x] [`Release 2.4.3 (#336)`](https://github.com/elementary/switchboard-plug-network/commit/ad47f912ea3faea86e9ec6f07a6c55a458e0f545) Tagged: `2.4.3`
