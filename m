@@ -1,19 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] halide: 10.0.0 -> 14.0.0
-Date: Sun, 03 Jul 2022 17:05:18 +0000
-Message-ID: <180015.rc912513230@nixpkgs.nixlore.dev>
-In-Reply-To: <180015.patch.e53425ac5193@nixpkgs.nixlore.dev>
-References: <180015@nixpkgs.nixlore.dev> <180015.patch.e53425ac5193@nixpkgs.nixlore.dev>
+Date: Sun, 03 Jul 2022 17:05:33 +0000
+Message-ID: <180015.rc912513261@nixpkgs.nixlore.dev>
+In-Reply-To: <180015.rc912512828@nixpkgs.nixlore.dev>
+References: <180015@nixpkgs.nixlore.dev> <180015.rc912512828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180015#discussion_r912513230
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180015#discussion_r912513261
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
-> @@ -30,7 +30,7 @@ llvmPackages.stdenv.mkDerivation rec {
->      sed -i "s/-Werror//" src/CMakeLists.txt
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6959,7 +6959,7 @@ with pkgs;
+>    halibut = callPackage ../tools/typesetting/halibut { };
+>  
+>    halide = callPackage ../development/compilers/halide {
+> -    llvmPackages = llvmPackages_9;
+> +    llvmPackages = llvmPackages_12;
 
-Is this still necessary? Generally newer versions of CLANG add support for new flags.
+@alexreinking since you seem knowledgeable about Halide, could you please test the package to some extent? I tested only compiling one tutorial lesson (I'm starting to learn it).
