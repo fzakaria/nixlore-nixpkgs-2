@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sbcl:_pull_darwin_fix_pending_upstream_inclusio?= =?utf-8?q?n_for_-fno-common_tool=E2=80=A6?=
-Date: Sun, 03 Jul 2022 06:59:21 +0000
-Message-ID: <179934.c1173024557@nixpkgs.nixlore.dev>
-In-Reply-To: <179934@nixpkgs.nixlore.dev>
-References: <179934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-folders: init at 1.12.0
+Date: Sun, 03 Jul 2022 07:05:26 +0000
+Message-ID: <179933.rc912441160@nixpkgs.nixlore.dev>
+In-Reply-To: <179933.rc912407588@nixpkgs.nixlore.dev>
+References: <179933@nixpkgs.nixlore.dev> <179933.rc912407588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179934#issuecomment-1173024557
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179933#discussion_r912441160
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, what's the highest supported version? #179949
+> diff --git a/pkgs/data/misc/papirus-folders/default.nix b/pkgs/data/misc/papirus-folders/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+> +
+> +  meta = with lib; {
+> +    description = ''
+> +      papirus-folders is a bash script that allows changing the color of
+> +      folders in Papirus icon theme and its forks (which based on version 20171007 and newer).
+> +    '';
+
+corrected
