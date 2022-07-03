@@ -1,17 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: allow LC_ALL overrides
-Date: Sun, 03 Jul 2022 17:44:21 +0000
-Message-ID: <180027.r1026880618@nixpkgs.nixlore.dev>
-In-Reply-To: <180027@nixpkgs.nixlore.dev>
-References: <180027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halide: 10.0.0 -> 14.0.0
+Date: Sun, 03 Jul 2022 17:47:27 +0000
+Message-ID: <180015.rc912517328@nixpkgs.nixlore.dev>
+In-Reply-To: <180015.rc912513230@nixpkgs.nixlore.dev>
+References: <180015@nixpkgs.nixlore.dev> <180015.rc912513230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180027#pullrequestreview-1026880618
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180015#discussion_r912517328
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
+> @@ -30,7 +30,7 @@ llvmPackages.stdenv.mkDerivation rec {
+>      sed -i "s/-Werror//" src/CMakeLists.txt
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+It worked without it
