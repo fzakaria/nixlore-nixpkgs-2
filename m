@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison: M2l -> M3
-Date: Sun, 03 Jul 2022 12:47:36 +0000
-Message-ID: <179368.merged.1656852456@nixpkgs.nixlore.dev>
-In-Reply-To: <179368@nixpkgs.nixlore.dev>
-References: <179368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: add support for pipewire-jack
+Date: Sun, 03 Jul 2022 13:25:45 +0000
+Message-ID: <179179.c1173087360@nixpkgs.nixlore.dev>
+In-Reply-To: <179179@nixpkgs.nixlore.dev>
+References: <179179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179368
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179179#issuecomment-1173087360
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd7348a375de096eb950424af54c7f02e8eb763d.
+cc @SuperSandro2000 ?
