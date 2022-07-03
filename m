@@ -1,43 +1,45 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbcl: 2.2.4 -> 2.2.6
-Date: Sun, 03 Jul 2022 23:21:03 +0000
-Message-ID: <180059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbcl: 2.2.4 -> 2.2.6
+Date: Sun, 03 Jul 2022 23:21:04 +0000
+Message-ID: <180059.patch.9081e31c8969@nixpkgs.nixlore.dev>
+In-Reply-To: <180059@nixpkgs.nixlore.dev>
+References: <180059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180059/commits/9081e31c89699fa8245b782eff6fe0a23763b62d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 http://www.sbcl.org/news.html#2.2.6
-
-To test built the entirity of `lispPackages`.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180059
-base-commit: 8f0612bf3b37bc3d09ddd8aab87c902bcdcc7059
+ pkgs/development/compilers/sbcl/2.2.6.nix | 4 ++++
+ pkgs/top-level/all-packages.nix           | 3 ++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/sbcl/2.2.6.nix
+
+diff --git a/pkgs/development/compilers/sbcl/2.2.6.nix b/pkgs/development/compilers/sbcl/2.2.6.nix
+new file mode 100644
+index 000000000000..1a81ab3821aa
+--- /dev/null
++++ b/pkgs/development/compilers/sbcl/2.2.6.nix
+@@ -0,0 +1,4 @@
++import ./common.nix {
++  version = "2.2.6";
++  sha256 = "18044dqx37mkipnrzs7jrp0cbnwp6snb5gi06a8zn9m8iy6088ry";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 432f56dd83c8..a0e00812e386 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14166,7 +14166,8 @@ with pkgs;
+   sbcl_2_1_10 = callPackage ../development/compilers/sbcl/2.1.10.nix {};
+   sbcl_2_1_11 = callPackage ../development/compilers/sbcl/2.1.11.nix {};
+   sbcl_2_2_4 = callPackage ../development/compilers/sbcl/2.2.4.nix {};
+-  sbcl = sbcl_2_2_4;
++  sbcl_2_2_6 = callPackage ../development/compilers/sbcl/2.2.6.nix {};
++  sbcl = sbcl_2_2_6;
+ 
+   roswell = callPackage ../development/tools/roswell { };
+ 
