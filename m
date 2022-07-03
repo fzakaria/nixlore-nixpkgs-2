@@ -1,17 +1,15 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openfpgaloader: 0.6.0 -> 0.8.0
-Date: Sun, 03 Jul 2022 07:31:52 +0000
-Message-ID: <179919.r1026817630@nixpkgs.nixlore.dev>
-In-Reply-To: <179919@nixpkgs.nixlore.dev>
-References: <179919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nebula: 1.5.2 -> 1.6.0
+Date: Sun, 03 Jul 2022 07:41:14 +0000
+Message-ID: <179902.c1173030642@nixpkgs.nixlore.dev>
+In-Reply-To: <179902@nixpkgs.nixlore.dev>
+References: <179902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179919#pullrequestreview-1026817630
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179902#issuecomment-1173030642
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: danderson <danderson@users.noreply.github.com>
+I can confirm it compiles and runs.
