@@ -1,39 +1,41 @@
-From: "michaeljohnclancy" <michaeljohnclancy@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: update-patch-set.sh symlink breaks deployment using Krops (rsync) from MacOS/BSD to Linux
-Date: Sun, 03 Jul 2022 20:36:54 +0000
-Message-ID: <180046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zint: init at 2.11.0
+Date: Sun, 03 Jul 2022 20:41:50 +0000
+Message-ID: <180047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180046
-X-GitHub-Login: michaeljohnclancy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180047
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Deploying from MacOS to Linux fails as MacOS has a specific permission bit denoting symbolic links, whilst Linux doesn't recognise this. When attempting to sync a symbolic link over with `rsync --perms --links`, or more generally with `--archive`, the file is sent over, but fails when copying the permissions over as they are incompatible with Linux. This causes the nixpkgs deployment to fail.
+Fixes: #176559
 
-There is only one symlink in this repository I believe, added in commit 652deba33e1c9d68fe1802c1c06d274328ac351c: pkgs/development/libraries/readline/update-patch-set.sh
+###### Description of changes
 
+###### Things done
 
-### Steps To Reproduce
-1. From MacOS, create a symbolic link "test" 
-2. Attempt to send the file over to a Linux target, preserving the link and the permissions of it: `rsync -pl test remote:/test`
-
-### Expected behavior
-Expected to be able to deploy nixpkgs onto Linux from MacOS using Krops.
-
-### Metadata
-```console
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.1.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.9.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/180046
+GitHub: https://github.com/NixOS/nixpkgs/pull/180047
+base-commit: 934a622f7ecf9bc18940e799bdc5f2b7c0c213a5
