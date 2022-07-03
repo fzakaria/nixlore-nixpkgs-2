@@ -1,41 +1,91 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zint: init at 2.11.0
-Date: Sun, 03 Jul 2022 20:41:50 +0000
-Message-ID: <180047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zint: init at 2.11.0
+Date: Sun, 03 Jul 2022 20:41:51 +0000
+Message-ID: <180047.patch.bf40759a3579@nixpkgs.nixlore.dev>
+In-Reply-To: <180047@nixpkgs.nixlore.dev>
+References: <180047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180047/commits/bf40759a3579135def7f5dc4d8aa0b10f1c03eda
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes: #176559
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180047
-base-commit: 934a622f7ecf9bc18940e799bdc5f2b7c0c213a5
+ pkgs/development/libraries/zint/default.nix | 51 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/libraries/zint/default.nix
+
+diff --git a/pkgs/development/libraries/zint/default.nix b/pkgs/development/libraries/zint/default.nix
+new file mode 100644
+index 000000000000..e7663009c59d
+--- /dev/null
++++ b/pkgs/development/libraries/zint/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, wrapQtAppsHook
++, cmake
++, qtbase
++, qttools
++, nix-update-script
++}:
++
++stdenv.mkDerivation rec {
++  pname = "zint";
++  version = "2.11.0";
++
++  src = fetchFromGitHub {
++    owner = "woo-j";
++    repo = "zint";
++    rev = version;
++    sha256 = "sha256-DtfyXBBEDcltGUAutHl/ksRTTYmS7Ll9kjfgD7NmBbA=";
++  };
++
++  outputs = [ "out" "dev" ];
++
++  nativeBuildInputs = [ cmake wrapQtAppsHook ];
++
++  buildInputs = [ qtbase qttools ];
++
++  postInstall = ''
++    install -Dm644 $src/zint-qt.desktop $out/share/applications/zint-qt.desktop
++    install -Dm644 $src/zint-qt.png $out/share/pixmaps/zint-qt.png
++    install -Dm644 $src/frontend_qt/images/scalable/zint-qt.svg $out/share/icons/hicolor/scalable/apps/zint-qt.svg
++  '';
++
++  passthru.updateScript = nix-update-script {
++    attrPath = pname;
++  };
++
++  meta = with lib; {
++    description = "A barcode generating tool and library";
++    longDescription = ''
++      The Zint project aims to provide a complete cross-platform open source
++      barcode generating solution. The package currently consists of a Qt based
++      GUI, a CLI command line executable and a library with an API to allow
++      developers access to the capabilities of Zint.
++    '';
++    homepage = "http://www.zint.org.uk";
++    changelog = "https://github.com/woo-j/zint/blob/${version}/ChangeLog";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ azahi ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c79431daf6bc..8aa829a767e7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12228,6 +12228,8 @@ with pkgs;
+ 
+   zinit = callPackage ../shells/zsh/zinit {} ;
+ 
++  zint = qt6Packages.callPackage ../development/libraries/zint { };
++
+   zs-apc-spdu-ctl = callPackage ../tools/networking/zs-apc-spdu-ctl { };
+ 
+   zs-wait4host = callPackage ../tools/networking/zs-wait4host { };
