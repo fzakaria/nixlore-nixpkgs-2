@@ -1,31 +1,23 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] codec2: fix build
-Date: Sun, 03 Jul 2022 19:12:45 +0000
-Message-ID: <180039.patch.9d51787b536d@nixpkgs.nixlore.dev>
-In-Reply-To: <180039@nixpkgs.nixlore.dev>
-References: <180039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: Bracket the nested type descriptions for easier reading
+Date: Sun, 03 Jul 2022 19:13:16 +0000
+Message-ID: <180007.rc912526701@nixpkgs.nixlore.dev>
+In-Reply-To: <180007.patch.de79316c6cc1@nixpkgs.nixlore.dev>
+References: <180007@nixpkgs.nixlore.dev> <180007.patch.de79316c6cc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180039/commits/9d51787b536d843926dfd232f806ca0f5b5f5546
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180007#discussion_r912526701
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/codec2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -397,7 +397,7 @@ rec {
+>  
+>      listOf = elemType: mkOptionType rec {
+>        name = "listOf";
+> -      description = "list of ${elemType.description}";
+> +      description = "list of (${elemType.description})";
 
-diff --git a/pkgs/development/libraries/codec2/default.nix b/pkgs/development/libraries/codec2/default.nix
-index b921cb2bbba8..e360279c6a44 100644
---- a/pkgs/development/libraries/codec2/default.nix
-+++ b/pkgs/development/libraries/codec2/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
- 
-   # Install a binary that is used by openwebrx
-   postInstall = ''
--    install -Dm0755 src/freedv_rx $out/bin/
-+    install -Dm0755 src/freedv_rx -t $out/bin/
-   '';
- 
-   # Swap keyword order to satisfy SWIG parser
+Atomic types don't need parentheses in container-like types.
