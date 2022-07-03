@@ -1,42 +1,15 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pantheon.elementary-camera: backport two fixes from 6.2.0
-Date: Sun, 03 Jul 2022 01:57:20 +0000
-Message-ID: <179967.patch.f93ef1c7750b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.05] Pantheon 6.1 updates 2022-07-02
+Date: Sun, 03 Jul 2022 01:57:40 +0000
+Message-ID: <179967.c1172992749@nixpkgs.nixlore.dev>
 In-Reply-To: <179967@nixpkgs.nixlore.dev>
 References: <179967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179967/commits/f93ef1c7750b8473d6d7946f1e339652dc44fc22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179967#issuecomment-1172992749
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On master, elementary-camera has been updated to 6.1.0 in 63c45ddaf8 and 6.2.0 in a173b861ff.
----
- .../pantheon/apps/elementary-camera/default.nix      | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-index 31dfa369818f..8ad926fc0b2d 100644
---- a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-@@ -40,6 +40,18 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/elementary/camera/commit/ead143b7e3246c5fa9bb37c95d491fb07cea9e04.patch";
-       sha256 = "sha256-2zGigUi6DpjJx8SEvAE3Q3jrm7MggOvLc72lAPMPvs4=";
-     })
-+    # Fix jpeg pipeline
-+    # https://github.com/elementary/camera/pull/212
-+    (fetchpatch {
-+      url = "https://github.com/elementary/camera/commit/bb4c9e1eaef51469e562e6befce289b5822f281c.patch";
-+      sha256 = "sha256-UMciKs7k7QKHFaH7zazGRtkhP6+f38U2ZR3lE5fF22A=";
-+    })
-+    # Add image/jpeg caps to device filter to support MJPEG webcams
-+    # https://github.com/elementary/camera/pull/237
-+    (fetchpatch {
-+      url = "https://github.com/elementary/camera/commit/2159d4142fb044f5724f883e8669726080da60ec.patch";
-+      sha256 = "sha256-snXtYRes9O27S51G4q13F4cV+zfRdki8FXwoR9DLJP4=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+@ofborg test pantheon
