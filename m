@@ -1,20 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: allow LC_ALL overrides
-Date: Sun, 03 Jul 2022 17:18:54 +0000
-Message-ID: <180027.c1173139259@nixpkgs.nixlore.dev>
-In-Reply-To: <180027@nixpkgs.nixlore.dev>
-References: <180027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems.examples: canonicalize MIPS triples
+Date: Sun, 03 Jul 2022 17:20:06 +0000
+Message-ID: <180022.c1173139448@nixpkgs.nixlore.dev>
+In-Reply-To: <180022@nixpkgs.nixlore.dev>
+References: <180022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180027#issuecomment-1173139259
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180022#issuecomment-1173139448
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with `babashka`:
+> > In Nixpkgs, we assume that the "config" field is a canonicalized GNU
+> > triple
+> 
+> is this documented somewhere ?
 
-```
-$ ./result/bin/bb -e '(prn "bépo àê")'
-"bépo àê"
-```
+No, in fact the documentation [claims otherwise](https://nixos.org/manual/nixpkgs/unstable/#ssec-cross-platform-parameters).  But I don't think we're using LLVM triples in practice.  Perhaps @sternenseemann or @Ericson2314 can weigh in here?
