@@ -1,35 +1,24 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synapse-admin: source build
-Date: Sun, 03 Jul 2022 15:39:53 +0000
-Message-ID: <180020.patch.5c15250962e7@nixpkgs.nixlore.dev>
-In-Reply-To: <180020@nixpkgs.nixlore.dev>
-References: <180020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: skip fsck for bind mounts
+Date: Sun, 03 Jul 2022 15:48:32 +0000
+Message-ID: <180008.rc912504848@nixpkgs.nixlore.dev>
+In-Reply-To: <180008.rc912503458@nixpkgs.nixlore.dev>
+References: <180008@nixpkgs.nixlore.dev> <180008.rc912503458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180020/commits/5c15250962e7a856896063e7cf88a3c5dd63710f
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180008#discussion_r912504848
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Now it's possible to deploy custom patches to the project more easily.
-* Force a default homeserver url (which only works via injecting it via
-  `process.env` on build-time).
----
- pkgs/tools/admin/synapse-admin/default.nix  |    49 +-
- pkgs/tools/admin/synapse-admin/package.json |    61 +
- pkgs/tools/admin/synapse-admin/yarn.lock    | 12141 +++++++++++++++++
- pkgs/tools/admin/synapse-admin/yarn.nix     | 12589 ++++++++++++++++++
- 4 files changed, 24832 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/tools/admin/synapse-admin/package.json
- create mode 100644 pkgs/tools/admin/synapse-admin/yarn.lock
- create mode 100644 pkgs/tools/admin/synapse-admin/yarn.nix
+> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+> @@ -280,7 +280,8 @@ in
+>      environment.etc.fstab.text =
+>        let
+>          fsToSkipCheck = [ "none" "bindfs" "btrfs" "zfs" "tmpfs" "nfs" "vboxsf" "glusterfs" "apfs" ];
+> -        skipCheck = fs: fs.noCheck || fs.device == "none" || builtins.elem fs.fsType fsToSkipCheck;
+> +        isBindMount = fs: any (o: o == "bind") fs.options;
+> +        skipCheck = fs: fs.noCheck || fs.device == "none" || builtins.elem fs.fsType fsToSkipCheck || isBindMount fs;
 
-[nixlore: this patch is 1127161 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/tools/admin/synapse-admin/default.nix b/pkgs/tools/admin/synapse-admin/default.nix
-diff --git a/pkgs/tools/admin/synapse-admin/package.json b/pkgs/tools/admin/synapse-admin/package.json
-diff --git a/pkgs/tools/admin/synapse-admin/yarn.lock b/pkgs/tools/admin/synapse-admin/yarn.lock
-diff --git a/pkgs/tools/admin/synapse-admin/yarn.nix b/pkgs/tools/admin/synapse-admin/yarn.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/5c15250962e7a856896063e7cf88a3c5dd63710f.patch
+We can just add them to the `fsToSkipCheck` list, right? I was planning to add 9p to the list anyways, I could just add a few more if you like.
