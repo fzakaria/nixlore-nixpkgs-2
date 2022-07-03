@@ -1,36 +1,15 @@
-From: "Grayson Head" <grayson@graysonhead.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Bumping pythonPackages.cython: 0.29.28 -> 0.29.30
-Date: Sun, 03 Jul 2022 06:31:53 +0000
-Message-ID: <179979.patch.25cab39f48a8@nixpkgs.nixlore.dev>
-In-Reply-To: <179979@nixpkgs.nixlore.dev>
-References: <179979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "stdenv: label the ephemeral coreutils-stage4 package"
+Date: Sun, 03 Jul 2022 06:35:43 +0000
+Message-ID: <179961.c1173022149@nixpkgs.nixlore.dev>
+In-Reply-To: <179961@nixpkgs.nixlore.dev>
+References: <179961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179979/commits/25cab39f48a865b9702b845f684105751a756794
-X-GitHub-Login: graysonhead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179961#issuecomment-1173022149
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Cython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
-index 5ceabe766b86..f02a67a7a919 100644
---- a/pkgs/development/python-modules/Cython/default.nix
-+++ b/pkgs/development/python-modules/Cython/default.nix
-@@ -25,11 +25,11 @@ let
- 
- in buildPythonPackage rec {
-   pname = "Cython";
--  version = "0.29.28";
-+  version = "0.29.30";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-1vrCNCgCww5RQmgo/ghP9N6xszhzZ8+Yl2uy5ktvjkU=";
-+    sha256 = "sha256-IjW2Laj+b6i5lCLI5YPy+5XhQ4Z9M3tcdeS5oahl+eM=";
-   };
- 
-   nativeBuildInputs = [
+Rebuilds: as for the build farm, the thing is that it already has rebuilt coreutils and very many packages depending on it; for users, basically every staging iteration has a stdenv rebuild anyway.
