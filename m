@@ -1,20 +1,15 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchgit ignore deepClone and does a shallow clone anyway
-Date: Sun, 03 Jul 2022 21:15:57 +0000
-Message-ID: <179788.c1173173224@nixpkgs.nixlore.dev>
-In-Reply-To: <179788@nixpkgs.nixlore.dev>
-References: <179788@nixpkgs.nixlore.dev>
+Subject: Re: kexec-tools fails to cross-compile for powerpc64
+Date: Sun, 03 Jul 2022 21:27:41 +0000
+Message-ID: <179714.c1173174875@nixpkgs.nixlore.dev>
+In-Reply-To: <179714@nixpkgs.nixlore.dev>
+References: <179714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179788#issuecomment-1173173224
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179714#issuecomment-1173174875
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My real-world scenario is for a short-lived, local only derivation where the broken aspect (non-determinism) of `deepClone` are ok.
-
-My issue is that the doc say:
-> If `deepClone` is set to true, the entire repository is cloned as opposing to just creating a shallow clone. 
-
-but my reproducer shows that this is not the case: `--deepClone` produce a shallow clone. This should either be fixed, or `--deepClone` be removed entirely if we don't want to support it. I don't really care either way, I can use 21.05 for the non (completely) broken `deepClone` support, and, anyway, my use-case is mostly for some convenience during testing a "merge multiple repos" script, but nothing I can't live without.
+There's some more rationale for using elfv2 in my original ppc64be PR https://github.com/NixOS/nixpkgs/pull/111345. It's true that some older packages have problems with elfv2, but modern packages can have problems with elfv1 or outright refuse to support it, so I thought elfv2 would be a more reliable default going forward. FreeBSD, Gentoo, and Void Linux repos are useful for finding elfv2 patches, e.g. https://github.com/void-linux/void-packages/blob/6c1192cbf166698932030c2e3de71db1885a572d/srcpkgs/nettle/patches/ppc64-elfv2.patch
