@@ -1,39 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "4825764518" <100122841+4825764518@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] obs-nvfbc: 0.0.5 -> 0.0.6
-Date: Sun, 03 Jul 2022 02:29:34 +0000
-Message-ID: <179970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] obs-nvfbc: 0.0.5 -> 0.0.6
+Date: Sun, 03 Jul 2022 02:29:35 +0000
+Message-ID: <179970.patch.11254579e366@nixpkgs.nixlore.dev>
+In-Reply-To: <179970@nixpkgs.nixlore.dev>
+References: <179970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179970/commits/11254579e366e396c9f7f179dca78dd3074203d1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179970
-base-commit: fff5ad2010544057c8efbcd31278d3a9e828fdc3
+ pkgs/applications/video/obs-studio/plugins/obs-nvfbc.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-nvfbc.nix b/pkgs/applications/video/obs-studio/plugins/obs-nvfbc.nix
+index 936f418191af..3ba9285e77f8 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-nvfbc.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-nvfbc.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "obs-nvfbc";
+-  version = "0.0.5";
++  version = "0.0.6";
+ 
+   src = fetchFromGitLab {
+     owner = "fzwoch";
+     repo = "obs-nvfbc";
+     rev = "v${version}";
+-    sha256 = "sha256-Si+TGYWpNPtUUFT+M571lCYslPyeYX92MdYV9EGgcyQ=";
++    sha256 = "sha256-WoqtppgIcjE0n9atsvAZrXvBVi2rWCIIFDXTgblQK9I=";
+   };
+ 
+   nativeBuildInputs = [ meson pkg-config ninja ];
