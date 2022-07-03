@@ -1,19 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aegisub: add support for aarch64 platforms
-Date: Sun, 03 Jul 2022 05:21:37 +0000
-Message-ID: <179649.c1173014248@nixpkgs.nixlore.dev>
-In-Reply-To: <179649@nixpkgs.nixlore.dev>
-References: <179649@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sbcl:_pull_darwin_fix_pending_upstream_inclusio?= =?utf-8?q?n_for_-fno-common_tool=E2=80=A6?=
+Date: Sun, 03 Jul 2022 06:45:08 +0000
+Message-ID: <179934.merged.1656830708@nixpkgs.nixlore.dev>
+In-Reply-To: <179934@nixpkgs.nixlore.dev>
+References: <179934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179649#issuecomment-1173014248
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179934
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179649` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- aegisub
+Merged into master as b759bf973a44a6c0bac627c95516ca84955f8c23.
