@@ -1,19 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "stdenv: label the ephemeral coreutils-stage4 package"
-Date: Sun, 03 Jul 2022 06:09:28 +0000
-Message-ID: <179961.c1173019188@nixpkgs.nixlore.dev>
-In-Reply-To: <179961@nixpkgs.nixlore.dev>
-References: <179961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: 2.1 -> 3.6.2.548020600 on darwin
+Date: Sun, 03 Jul 2022 06:13:18 +0000
+Message-ID: <179977.c1173019614@nixpkgs.nixlore.dev>
+In-Reply-To: <179977@nixpkgs.nixlore.dev>
+References: <179977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179961#issuecomment-1173019188
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179977#issuecomment-1173019614
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This doesn't look urgent to me, so why target `staging-next`?
+Result of `nixpkgs-review pr 179977` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-To prevent the commit-being-reverted from making it to `master`.
+  1 package built:
 
-If there is no risk of that happening I can change the base branch back to `staging`.
+- musescore
