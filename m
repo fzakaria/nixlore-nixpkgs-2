@@ -1,20 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.atdgen:_2.4.1_=E2=86=92_2.9.1?=
-Date: Sun, 03 Jul 2022 21:13:26 +0000
-Message-ID: <179861.rc912537345@nixpkgs.nixlore.dev>
-In-Reply-To: <179861.rc912507534@nixpkgs.nixlore.dev>
-References: <179861@nixpkgs.nixlore.dev> <179861.rc912507534@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit ignore deepClone and does a shallow clone anyway
+Date: Sun, 03 Jul 2022 21:15:57 +0000
+Message-ID: <179788.c1173173224@nixpkgs.nixlore.dev>
+In-Reply-To: <179788@nixpkgs.nixlore.dev>
+References: <179788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179861#discussion_r912537345
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179788#issuecomment-1173173224
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/atd/default.nix b/pkgs/development/ocaml-modules/atd/default.nix
-> @@ -1,14 +1,13 @@
-> -{ lib, atdgen-codec-runtime, menhir, easy-format, buildDunePackage, which, re, nixosTests }:
-> +{ lib, atdgen-codec-runtime, menhir, easy-format, buildDunePackage, which, re, yojson, nixosTests }:
+My real-world scenario is for a short-lived, local only derivation where the broken aspect (non-determinism) of `deepClone` are ok.
 
-Fixed. Thanks.
+My issue is that the doc say:
+> If `deepClone` is set to true, the entire repository is cloned as opposing to just creating a shallow clone. 
+
+but my reproducer shows that this is not the case: `--deepClone` produce a shallow clone. This should either be fixed, or `--deepClone` be removed entirely if we don't want to support it. I don't really care either way, I can use 21.05 for the non (completely) broken `deepClone` support, and, anyway, my use-case is mostly for some convenience during testing a "merge multiple repos" script, but nothing I can't live without.
