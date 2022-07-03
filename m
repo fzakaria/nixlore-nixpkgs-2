@@ -1,15 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/contributing: replace outdated 'nix run' syntax for nixpkgs-review
-Date: Sun, 03 Jul 2022 12:25:48 +0000
-Message-ID: <177219.c1173073538@nixpkgs.nixlore.dev>
-In-Reply-To: <177219@nixpkgs.nixlore.dev>
-References: <177219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Make escapeSystemdPath implement the correct systemd escaping algorithm
+Date: Sun, 03 Jul 2022 13:34:14 +0000
+Message-ID: <177273.rc912488459@nixpkgs.nixlore.dev>
+In-Reply-To: <177273.patch.4284ac9dfb11@nixpkgs.nixlore.dev>
+References: <177273@nixpkgs.nixlore.dev> <177273.patch.4284ac9dfb11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177219#issuecomment-1173073538
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177273#discussion_r912488459
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should just keep the non-flakes variants? Those are guaranteed to work as long a person has `NIX_PATH` and people who do not have `NIX_PATH` will know how to make the command work.
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -305,6 +330,18 @@ rec {
+>    */
+>    escape = list: replaceChars list (map (c: "\\${c}") list);
+>  
+> +  /* Escape occurence of the element of `list` in `string` by
+> +     converting to it's ASCII value and prefixing it with \\x.
+
+mention that it only works with printable ascii characters. For non printable ones, I wonder if it is correct to map the caracter 7 to `\x7` instead of `\x07`.
