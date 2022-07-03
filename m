@@ -1,36 +1,22 @@
-From: "tilcreator" <tilcreator@tc-j.de>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgroundcontrol: Fix gst dependencies
-Date: Sun, 03 Jul 2022 18:02:05 +0000
-Message-ID: <180029.patch.61f6ac995ddf@nixpkgs.nixlore.dev>
-In-Reply-To: <180029@nixpkgs.nixlore.dev>
-References: <180029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: 3.8.1 - 4.0.0
+Date: Sun, 03 Jul 2022 18:09:48 +0000
+Message-ID: <180012.c1173146600@nixpkgs.nixlore.dev>
+In-Reply-To: <180012@nixpkgs.nixlore.dev>
+References: <180012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180029/commits/61f6ac995ddf8940718ae944a01eaae072f1aa00
-X-GitHub-Login: TilCreator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180012#issuecomment-1173146600
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/robotics/qgroundcontrol/default.nix            | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+* Please fix:
+  - The commit message should have an arrow, like `darktable: 3.8.1 -> 4.0.0`
+    (As described at: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-making-patches)
+    (Update: Fixed it for you.)
 
-diff --git a/pkgs/applications/science/robotics/qgroundcontrol/default.nix b/pkgs/applications/science/robotics/qgroundcontrol/default.nix
-index 92f6ebe6ceb9..1defb5132fb1 100644
---- a/pkgs/applications/science/robotics/qgroundcontrol/default.nix
-+++ b/pkgs/applications/science/robotics/qgroundcontrol/default.nix
-@@ -14,7 +14,12 @@ mkDerivation rec {
-   ];
- 
-   gstInputs = with gst_all_1; [
--    gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad wayland
-+    gstreamer
-+    gst-plugins-base
-+    (gst-plugins-good.override { qt5Support = true; })
-+    gst-plugins-bad
-+    gst-libav
-+    wayland
-   ];
- 
-   buildInputs = [ SDL2 ] ++ gstInputs ++ qtInputs;
+* Builds and runs for me. (linux-x86_64)
+
+* Wondering: Upstream requires latest/current `lua` (5.4, [see](https://github.com/darktable-org/darktable/blob/master/README.md?plain=1#L167)) but in nixpkgs `lua` (without version) references to an older lua (5.2). Still seems to work but *maybe* `lua` alias should reference to latest/current `lua`. (But I'm not qualified to judge on this. My knowledge of Lua is non-existent.) [My preference would be to have `lua` (without version) to refer to latest version of it.]
