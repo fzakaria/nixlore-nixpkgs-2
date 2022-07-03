@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] renpy: init at 8.0.0
-Date: Sun, 03 Jul 2022 12:18:22 +0000
-Message-ID: <179990.rc912478406@nixpkgs.nixlore.dev>
-In-Reply-To: <179990.patch.b151a79d106b@nixpkgs.nixlore.dev>
-References: <179990@nixpkgs.nixlore.dev> <179990.patch.b151a79d106b@nixpkgs.nixlore.dev>
+Date: Sun, 03 Jul 2022 12:18:46 +0000
+Message-ID: <179990.r1026846691@nixpkgs.nixlore.dev>
+In-Reply-To: <179990@nixpkgs.nixlore.dev>
+References: <179990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179990#discussion_r912478406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179990#pullrequestreview-1026846691
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/renpy/default.nix b/pkgs/development/interpreters/renpy/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +, glib
-> +}:
-> +
-> +with python3Packages;
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "renpy";
-> +  version = "8.0.0";
-
-```suggestion
-  version = "8.0.0.22062402";
-```
+Changes requested.
