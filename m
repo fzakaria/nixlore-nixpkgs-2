@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openconnect: 8.20 -> 9.01
-Date: Sun, 03 Jul 2022 16:28:16 +0000
-Message-ID: <179859.c1173131423@nixpkgs.nixlore.dev>
+Date: Sun, 03 Jul 2022 17:07:29 +0000
+Message-ID: <179859.merged.1656868049@nixpkgs.nixlore.dev>
 In-Reply-To: <179859@nixpkgs.nixlore.dev>
 References: <179859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179859#issuecomment-1173131423
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179859
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/539
+Merged into master as b96962caaa19adda029f32449cf283602ebd2e20.
