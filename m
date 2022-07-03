@@ -1,41 +1,38 @@
-From: "flexagoon" <flexagoon@users.noreply.github.com>
+From: "flexagoon" <contact@flexagoon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sierra-breeze-enhanced: 1.0.3 -> 1.1.0
-Date: Sun, 03 Jul 2022 23:59:51 +0000
-Message-ID: <180062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sierra-breeze-enhanced: 1.0.3 -> 1.1.0
+Date: Sun, 03 Jul 2022 23:59:52 +0000
+Message-ID: <180062.patch.c8ea7eea471a@nixpkgs.nixlore.dev>
+In-Reply-To: <180062@nixpkgs.nixlore.dev>
+References: <180062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180062/commits/c8ea7eea471a2361d773fe63aa3a6407f0c16db5
 X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update Sierra Breeze Enhanced
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180062
-base-commit: 8f0612bf3b37bc3d09ddd8aab87c902bcdcc7059
+ .../kwin-decorations/sierra-breeze-enhanced/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix b/pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix
+index 2f5230181d5e..3c0b88dc0e78 100644
+--- a/pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix
++++ b/pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sierra-breeze-enhanced";
+-  version = "1.0.3";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kupiqu";
+     repo = "SierraBreezeEnhanced";
+     rev = "V${version}";
+-    sha256 = "0kqbfn1jqsbii3hqcqlb93x8cg8dyh5mf66i9r237w41knks5mnw";
++    sha256 = "G1Ra7ld34AMPLZM0+3iEJHRFRMHVewZKTTXfmiu7PAk=";
+   };
+ 
+   nativeBuildInputs = [ cmake extra-cmake-modules wrapQtAppsHook ];
