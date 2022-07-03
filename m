@@ -1,41 +1,62 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] DO NOT MERGE THIS
-Date: Sun, 03 Jul 2022 18:37:03 +0000
-Message-ID: <180036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] check-meta.nix: make non-source consistent with documentation
+Date: Sun, 03 Jul 2022 18:37:04 +0000
+Message-ID: <180036.patch.7883af8db434@nixpkgs.nixlore.dev>
+In-Reply-To: <180036@nixpkgs.nixlore.dev>
+References: <180036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180036/commits/7883af8db434a03e90bd7850edc29059bc9cefd6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The documentation for `meta.sourceProvenance` in
+`doc/stdenv/meta.chapter.md` says: "the `meta.sourceProvenance`
+attribute should be a list containing one or more value..."
 
-This PR exists in order to have OfBorg show the answer to [this question](https://github.com/NixOS/nixpkgs/pull/175495#issuecomment-1173066627)
+Let's update check-meta.nix to require that `meta.sourceProvenance` is
+a list, as the documentation says, rather than a single element.
 
-###### Things done
+Adding two extra keystrokes `[` and `]` when filling out this field is
+an insignificant burden for package authors, and being able to assume
+that the `meta.sourceProvenance` field is always a list greatly
+simplifies any code that acts on the value of this field.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since `meta.sourceProvenance` was just merged a few hours ago now is
+the easiest time to fix this: nobody is using the feature yet.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180036
-base-commit: 2befc2693369665310b0be13c348015417643b6b
+ pkgs/stdenv/generic/check-meta.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index f9bea506af6e..8e80baa3c368 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -94,14 +94,14 @@ let
+ 
+   hasNonSourceProvenance = attrs:
+     (attrs ? meta.sourceProvenance) &&
+-    isNonSource (lib.lists.toList attrs.meta.sourceProvenance);
++    isNonSource attrs.meta.sourceProvenance;
+ 
+   # Allow granular checks to allow only some non-source-built packages
+   # Example:
+   # { pkgs, ... }:
+   # {
+   #   allowNonSource = false;
+-  #   allowNonSourcePredicate = with pkgs.lib.lists; pkg: !(any (p: !p.isSource && p != lib.sourceTypes.binaryFirmware) (toList pkg.meta.sourceProvenance));
++  #   allowNonSourcePredicate = with pkgs.lib.lists; pkg: !(any (p: !p.isSource && p != lib.sourceTypes.binaryFirmware) pkg.meta.sourceProvenance);
+   # }
+   allowNonSourcePredicate = config.allowNonSourcePredicate or (x: false);
+ 
+@@ -258,7 +258,7 @@ let
+     downloadPage = str;
+     changelog = either (listOf str) str;
+     license = either (listOf lib.types.attrs) (either lib.types.attrs str);
+-    sourceProvenance = either (listOf lib.types.attrs) lib.types.attrs;
++    sourceProvenance = listOf lib.types.attrs;
+     maintainers = listOf (attrsOf str);
+     priority = int;
+     platforms = listOf str;
