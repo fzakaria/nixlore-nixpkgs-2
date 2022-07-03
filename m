@@ -1,45 +1,40 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qgroundcontrol: 4.2.1 -> 4.2.3
-Date: Sun, 03 Jul 2022 21:43:34 +0000
-Message-ID: <180052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qgroundcontrol: 4.2.1 -> 4.2.3
+Date: Sun, 03 Jul 2022 21:43:35 +0000
+Message-ID: <180052.patch.8927d4d9e7db@nixpkgs.nixlore.dev>
+In-Reply-To: <180052@nixpkgs.nixlore.dev>
+References: <180052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180052/commits/8927d4d9e7dbbd23f8406c12d747089984660cc4
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates QGroundControl to the latest version.
-
-Changelog:
-https://github.com/mavlink/qgroundcontrol/releases/tag/v4.2.2
-https://github.com/mavlink/qgroundcontrol/releases/tag/v4.2.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180052
-base-commit: 3854cf7eeb8500e88088af0f803e8a0c1639b2ac
+ pkgs/applications/science/robotics/qgroundcontrol/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/robotics/qgroundcontrol/default.nix b/pkgs/applications/science/robotics/qgroundcontrol/default.nix
+index 92f6ebe6ceb9..c96678be6339 100644
+--- a/pkgs/applications/science/robotics/qgroundcontrol/default.nix
++++ b/pkgs/applications/science/robotics/qgroundcontrol/default.nix
+@@ -6,7 +6,7 @@
+ 
+ mkDerivation rec {
+   pname = "qgroundcontrol";
+-  version = "4.2.1";
++  version = "4.2.3";
+ 
+   qtInputs = [
+     qtbase qtcharts qtlocation qtserialport qtsvg qtquickcontrols2
+@@ -64,7 +64,7 @@ mkDerivation rec {
+     owner = "mavlink";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-7POrc6RUm3GVx3KuPUBNbKRUvUmA2UkEL7ezQVQt/yo=";
++    sha256 = "sha256-xa4c0ggQKqt4OfwVehjkhXYXY1TYVEoubuRH3Zsv0Ac=";
+     fetchSubmodules = true;
+   };
+ 
