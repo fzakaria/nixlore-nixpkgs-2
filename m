@@ -1,24 +1,19 @@
-From: "bootstrap-prime" <bootstrap-prime@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] libfido2: 1.10.0 -> 1.11.0 and refactor to enable NFC support via pcsc
-Date: Sun, 03 Jul 2022 22:27:41 +0000
-Message-ID: <179472.rc912544185@nixpkgs.nixlore.dev>
-In-Reply-To: <179472.rc912364689@nixpkgs.nixlore.dev>
-References: <179472@nixpkgs.nixlore.dev> <179472.rc912364689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.24.1+k3s1 -> 1.24.2+k3s1
+Date: Sun, 03 Jul 2022 22:38:40 +0000
+Message-ID: <179412.c1173184486@nixpkgs.nixlore.dev>
+In-Reply-To: <179412@nixpkgs.nixlore.dev>
+References: <179412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179472#discussion_r912544185
-X-GitHub-Login: bootstrap-prime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179412#issuecomment-1173184486
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-dbusmock/default.nix b/pkgs/development/python-modules/python-dbusmock/default.nix
-> @@ -53,11 +54,13 @@ buildPythonPackage rec {
->  
->    checkPhase = ''
->      runHook preCheck
-> -    export PATH="$PATH:${lib.getOutput "test" bluez}/test";
-> +    ${if doCheck then ''export PATH="$PATH:${lib.getOutput "test" bluez}/test'' else ""}";
+Sorry for the kinda slow response; I hope you feel better quickly @superherointj !
 
-ofborg is unhappy with this, should I use the original test attribute acquisition method? 
-`lib.getOutput "test" bluez`
+Looking at this PR, it looks like the hash is right. When I run the update script again locally, it doesn't give me an error (and no diff, same hash as this PR has), and `nix build '.#k3s'` on this PR builds it right.
+
+I'm not sure where you're seeing a hash mismatch error, is it just on your machine? Maybe there was a network issue and it's the hash of a github error page or something? I guess that doesn't really make sense because `--unpack` would fail if it weren't a gzip file downloaded, so I really don't have a great explanation for how you might see that.
