@@ -1,91 +1,110 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "nerdbude" <nerdbude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zint: init at 2.11.0
-Date: Sun, 03 Jul 2022 20:41:51 +0000
-Message-ID: <180047.patch.bf40759a3579@nixpkgs.nixlore.dev>
-In-Reply-To: <180047@nixpkgs.nixlore.dev>
-References: <180047@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Can=E2=80=99t_login_as_user_with_LightDM?=
+Date: Sun, 03 Jul 2022 20:47:37 +0000
+Message-ID: <180016.c1173169005@nixpkgs.nixlore.dev>
+In-Reply-To: <180016@nixpkgs.nixlore.dev>
+References: <180016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180047/commits/bf40759a3579135def7f5dc4d8aa0b10f1c03eda
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180016#issuecomment-1173169005
+X-GitHub-Login: nerdbude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #176559
----
- pkgs/development/libraries/zint/default.nix | 51 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/libraries/zint/default.nix
+No I can't use startx. startx brings also errors but it never worked since beginning. 
+I use XMonad since two years now without any problems until now. 
+Here is my configurations.nix: 
 
-diff --git a/pkgs/development/libraries/zint/default.nix b/pkgs/development/libraries/zint/default.nix
-new file mode 100644
-index 000000000000..e7663009c59d
---- /dev/null
-+++ b/pkgs/development/libraries/zint/default.nix
-@@ -0,0 +1,51 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, wrapQtAppsHook
-+, cmake
-+, qtbase
-+, qttools
-+, nix-update-script
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "zint";
-+  version = "2.11.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "woo-j";
-+    repo = "zint";
-+    rev = version;
-+    sha256 = "sha256-DtfyXBBEDcltGUAutHl/ksRTTYmS7Ll9kjfgD7NmBbA=";
-+  };
-+
-+  outputs = [ "out" "dev" ];
-+
-+  nativeBuildInputs = [ cmake wrapQtAppsHook ];
-+
-+  buildInputs = [ qtbase qttools ];
-+
-+  postInstall = ''
-+    install -Dm644 $src/zint-qt.desktop $out/share/applications/zint-qt.desktop
-+    install -Dm644 $src/zint-qt.png $out/share/pixmaps/zint-qt.png
-+    install -Dm644 $src/frontend_qt/images/scalable/zint-qt.svg $out/share/icons/hicolor/scalable/apps/zint-qt.svg
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    attrPath = pname;
-+  };
-+
-+  meta = with lib; {
-+    description = "A barcode generating tool and library";
-+    longDescription = ''
-+      The Zint project aims to provide a complete cross-platform open source
-+      barcode generating solution. The package currently consists of a Qt based
-+      GUI, a CLI command line executable and a library with an API to allow
-+      developers access to the capabilities of Zint.
-+    '';
-+    homepage = "http://www.zint.org.uk";
-+    changelog = "https://github.com/woo-j/zint/blob/${version}/ChangeLog";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ azahi ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c79431daf6bc..8aa829a767e7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12228,6 +12228,8 @@ with pkgs;
- 
-   zinit = callPackage ../shells/zsh/zinit {} ;
- 
-+  zint = qt6Packages.callPackage ../development/libraries/zint { };
-+
-   zs-apc-spdu-ctl = callPackage ../tools/networking/zs-apc-spdu-ctl { };
- 
-   zs-wait4host = callPackage ../tools/networking/zs-wait4host { };
+```
+# Edit this configuration file to define what should be installed on
+# your system.  Help is available in the configuration.nix(5) man page
+# and in the NixOS manual (accessible by running ‘nixos-help’).
+
+{ config, pkgs, ... }:
+
+{
+  imports =
+    [ # Include the results of the hardware scan.
+      ./hardware-configuration.nix
+    ];
+
+  # Use the systemd-boot EFI boot loader.
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  # Set your time zone.
+  time.timeZone = "Europe/Berlin";
+
+  # Automatic remove old unused packages
+  nix.gc = {
+	automatic = true;
+	dates = "daily";
+	options = "--delete-older-than 30d";
+  }; 
+
+  # Limit Bootoptions to 5
+  boot.loader.systemd-boot.configurationLimit = 5; 
+
+  # Deduplicate nix-store filebase
+  nix.optimise.automatic = true;
+
+  networking.useDHCP = false;
+  networking.interfaces.enp0s31f6.useDHCP = true;
+  networking.interfaces.wlp4s0.useDHCP = true;
+  networking.wireless.userControlled.enable = true;
+  # Configure keymap in X11
+  services.xserver.enable = true;
+  services.xserver.layout = "de";
+  services.xserver.xkbOptions = "eurosign:e";
+  services.xserver.windowManager.xmonad.enable = true;
+  services.xserver.windowManager.xmonad.enableContribAndExtras = true;
+  services.xserver.autorun = false;
+  
+  programs.zsh.enable = true;
+  # Enable sound.
+  # sound.enable = true;
+  # hardware.pulseaudio.enable = true;
+
+  # Enable touchpad support (enabled default in most desktopManager).
+  services.xserver.libinput.enable = true;
+  
+  # Sound
+  services.jack = {
+	jackd.enable = true;
+	alsa.enable = false;
+	loopback = {
+		enable = true;
+	};
+  };
+
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  users.users.pho = {
+     isNormalUser = true;
+     extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+     shell = pkgs.zsh;
+   };
+
+  # FONTS
+  fonts.fonts = with pkgs; [
+	ibm-plex
+	google-fonts
+	noto-fonts
+  ];
+  
+  # AUTOUPGRADE NIXOS
+  system.autoUpgrade.enable = false;
+  system.autoUpgrade.allowReboot = false;
+
+
+  # List packages installed in system profile. To search, run:
+  # $ nix search wget
+  # environment.systemPackages = with pkgs; [
+  #   wget vim
+  #   firefox
+  # ];
+  system.stateVersion = "20.09"; # Did you read the comment?
+
+}
+```
+Thanks for your help :)
