@@ -1,71 +1,46 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodi.packages.invidious: init at 0.1.0+matrix.1
-Date: Sun, 03 Jul 2022 14:31:16 +0000
-Message-ID: <180014.patch.01bbab739bbb@nixpkgs.nixlore.dev>
-In-Reply-To: <180014@nixpkgs.nixlore.dev>
-References: <180014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: 2.1 -> 3.6.2.548020600 on darwin
+Date: Sun, 03 Jul 2022 14:31:49 +0000
+Message-ID: <179977.rc912495797@nixpkgs.nixlore.dev>
+In-Reply-To: <179977.rc912488907@nixpkgs.nixlore.dev>
+References: <179977@nixpkgs.nixlore.dev> <179977.rc912488907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180014/commits/01bbab739bbb50366d103da5c755831eda1cd9c1
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179977#discussion_r912495797
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/kodi/addons/invidious/default.nix   | 32 +++++++++++++++++++
- pkgs/top-level/kodi-packages.nix              |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/video/kodi/addons/invidious/default.nix
+> diff --git a/pkgs/applications/audio/musescore/darwin.nix b/pkgs/applications/audio/musescore/darwin.nix
+> @@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+>    meta = with lib; {
+>      description = "Music notation and composition software";
+>      homepage = "https://musescore.org/";
+> -    license = licenses.gpl2;
+> +    license = licenses.gpl3;
 
-diff --git a/pkgs/applications/video/kodi/addons/invidious/default.nix b/pkgs/applications/video/kodi/addons/invidious/default.nix
-new file mode 100644
-index 000000000000..c2885ba03a0a
---- /dev/null
-+++ b/pkgs/applications/video/kodi/addons/invidious/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, buildKodiAddon, fetchpatch, fetchzip, addonUpdateScript, requests, inputstream-adaptive, inputstreamhelper }:
-+
-+buildKodiAddon rec {
-+  pname = "invidious";
-+  namespace = "plugin.video.invidious";
-+  version = "0.1.0+matrix.1";
-+
-+  src = fetchzip {
-+    url = "https://mirrors.kodi.tv/addons/matrix/${namespace}/${namespace}-${version}.zip";
-+    sha256 = "sha256-4z2/YTso5KV6JHS/DOXll2lKOoVnW1i5MnpmV6ESXbM=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    requests
-+    inputstream-adaptive
-+    inputstreamhelper
-+  ];
-+
-+  passthru = {
-+    pythonPath = "resources/lib";
-+    updateScript = addonUpdateScript {
-+      attrPath = "kodi.packages.invidious";
-+    };
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/TheAssassin/kodi-invidious-plugin";
-+    description = "A privacy-friendly way of watching YouTube content";
-+    license = licenses.mit;
-+    maintainers = teams.kodi.members;
-+  };
-+}
-diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
-index 88d3aea46cbe..11dd5270e63d 100644
---- a/pkgs/top-level/kodi-packages.nix
-+++ b/pkgs/top-level/kodi-packages.nix
-@@ -58,6 +58,8 @@ let self = rec {
- 
-   iagl = callPackage ../applications/video/kodi/addons/iagl { };
- 
-+  invidious = callPackage ../applications/video/kodi/addons/invidious { };
-+
-   libretro = callPackage ../applications/video/kodi/addons/libretro { };
- 
-   libretro-genplus = callPackage ../applications/video/kodi/addons/libretro-genplus { inherit genesis-plus-gx; };
+Fixed, it should be `gpl3Only`. Excerpt from source code of MuseScore:
+```
+/*
+ * SPDX-License-Identifier: GPL-3.0-only
+ * MuseScore-CLA-applies
+ *
+ * MuseScore
+ * Music Composition & Notation
+ *
+ * Copyright (C) 2021 MuseScore BVBA and others
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+```
