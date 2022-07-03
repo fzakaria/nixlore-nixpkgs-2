@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] nixos/wrappers: require argc to be at least one
-Date: Fri, 01 Jul 2022 21:48:19 +0000
-Message-ID: <173287.closed.1656712099@nixpkgs.nixlore.dev>
-In-Reply-To: <173287@nixpkgs.nixlore.dev>
-References: <173287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teensy-udev-rules: init at version 2022-05-15
+Date: Sun, 03 Jul 2022 21:05:07 +0000
+Message-ID: <173127.merged.1656882307@nixpkgs.nixlore.dev>
+In-Reply-To: <173127@nixpkgs.nixlore.dev>
+References: <173127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173287
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173127
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3854cf7eeb8500e88088af0f803e8a0c1639b2ac.
