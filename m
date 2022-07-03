@@ -1,41 +1,43 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jdt-language-server: 1.8.0 -> 1.13.0
-Date: Sun, 03 Jul 2022 13:46:39 +0000
-Message-ID: <180010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jdt-language-server: 1.8.0 -> 1.13.0
+Date: Sun, 03 Jul 2022 13:46:40 +0000
+Message-ID: <180010.patch.432bd70f7db8@nixpkgs.nixlore.dev>
+In-Reply-To: <180010@nixpkgs.nixlore.dev>
+References: <180010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180010/commits/432bd70f7db8558b44cf52d713eb1de8bba6fac8
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelog: https://github.com/eclipse/eclipse.jdt.ls/blob/master/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180010
-base-commit: 73fbb75a9061d4cee01390b40f16eda2bbae1462
+ pkgs/development/tools/jdt-language-server/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/jdt-language-server/default.nix b/pkgs/development/tools/jdt-language-server/default.nix
+index 7111aebf74ea..00a9945c9fb7 100644
+--- a/pkgs/development/tools/jdt-language-server/default.nix
++++ b/pkgs/development/tools/jdt-language-server/default.nix
+@@ -7,12 +7,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "jdt-language-server";
+-  version = "1.8.0";
+-  timestamp = "202201261434";
++  version = "1.13.0";
++  timestamp = "202206301721";
+ 
+   src = fetchurl {
+     url = "https://download.eclipse.org/jdtls/milestones/${version}/jdt-language-server-${version}-${timestamp}.tar.gz";
+-    sha256 = "0wlnsr72hncdqrbpgfl9hgwqw9d9rppq4iymnjmgfn51rjcqadv8";
++    sha256 = "WimtKNdl9AgQaoexR7I5aWlCoR8i+VDFLcNxdvzpz8k=";
+   };
+ 
+   sourceRoot = ".";
+@@ -101,4 +101,3 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ matt-snider ];
+   };
+ }
+-
