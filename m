@@ -1,42 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pysmt: 0.9.1.dev132 -> 0.9.5
-Date: Sun, 03 Jul 2022 08:33:24 +0000
-Message-ID: <179984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pysmt: 0.9.1.dev132 -> 0.9.5
+Date: Sun, 03 Jul 2022 08:33:25 +0000
+Message-ID: <179984.patch.37084f74518a@nixpkgs.nixlore.dev>
+In-Reply-To: <179984@nixpkgs.nixlore.dev>
+References: <179984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179984/commits/37084f74518a0cb91d6fdbed2b54555a5a7432be
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/pysmt/pysmt/releases/tag/v0.9.5
-
-Build from source and run tests.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/179984
-base-commit: 18b14a254dca6b68ca0ce2ce885ce2b550065799
+ .../python-modules/pysmt/default.nix          | 28 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysmt/default.nix b/pkgs/development/python-modules/pysmt/default.nix
+index 4adb96bf2341..3f003aa9fb05 100644
+--- a/pkgs/development/python-modules/pysmt/default.nix
++++ b/pkgs/development/python-modules/pysmt/default.nix
+@@ -1,23 +1,31 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pysmt";
+-  version = "0.9.1.dev132";
+-  format = "wheel"; # dev versions are only distributed as wheels
++  version = "0.9.5";
++  format = "setuptools";
+ 
+-  src = fetchPypi {
+-    pname = "PySMT";
+-    inherit format version;
+-    sha256 = "01iqs7yzms3alf1rdv0gnsnmfp7g8plkjcdqbari258zp4llf6x7";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "pysmt";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-cE+WmKzggYof/olxQb5M7xPsBONr39KdjOTG4ofYPUM=";
+   };
+ 
+-  # No tests present, only GitHub release which is 0.9.0
+-  doCheck = false;
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  pythonImportsCheck = [ "pysmt" ];
++  pythonImportsCheck = [
++    "pysmt"
++  ];
+ 
+   meta = with lib; {
+     description = "Python library for SMT formulae manipulation and solving";
