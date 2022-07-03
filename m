@@ -1,17 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.janeStreet: 0.14 -> 0.15
-Date: Sun, 03 Jul 2022 19:21:40 +0000
-Message-ID: <166033.c1173157146@nixpkgs.nixlore.dev>
-In-Reply-To: <166033@nixpkgs.nixlore.dev>
-References: <166033@nixpkgs.nixlore.dev>
+Subject: Re: nvidia udev process fails
+Date: Sun, 03 Jul 2022 23:28:48 +0000
+Message-ID: <165719.c1173194354@nixpkgs.nixlore.dev>
+In-Reply-To: <165719@nixpkgs.nixlore.dev>
+References: <165719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166033#issuecomment-1173157146
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165719#issuecomment-1173194354
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed a commit pulling the fix you pointed out, @anmonteiro 
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@bcc32 you marked this PR as draft. As far as I tested (nix-review) it seems fine; is there something missing or can I merge it?
+https://discourse.nixos.org/t/laptop-screen-not-detected/20117/2
