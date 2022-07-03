@@ -1,27 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aegisub: add support for aarch64 platforms
-Date: Sun, 03 Jul 2022 05:14:48 +0000
-Message-ID: <179649.rc912431749@nixpkgs.nixlore.dev>
-In-Reply-To: <179649.rc912371943@nixpkgs.nixlore.dev>
-References: <179649@nixpkgs.nixlore.dev> <179649.rc912371943@nixpkgs.nixlore.dev>
+Date: Sun, 03 Jul 2022 05:21:37 +0000
+Message-ID: <179649.c1173014248@nixpkgs.nixlore.dev>
+In-Reply-To: <179649@nixpkgs.nixlore.dev>
+References: <179649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179649#discussion_r912431749
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179649#issuecomment-1173014248
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
-> @@ -55,63 +65,80 @@ let
-> [...]
-> +  ];
-> +
-> +  NIX_CFLAGS_COMPILE = "-I${luajit52}/include";
-> +  NIX_CFLAGS_LINK = "-L${luajit52}/lib";
-> +
-> +  configurePhase = ''
-> +    export FORCE_GIT_VERSION=${version}
-> +    mkdir build-dir
+Result of `nixpkgs-review pr 179649` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Documented.
+  1 package built:
+
+- aegisub
