@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/i18n: don't build all supportedLocales by default
-Date: Sat, 02 Jul 2022 23:53:36 +0000
-Message-ID: <177318.c1172980147@nixpkgs.nixlore.dev>
-In-Reply-To: <177318@nixpkgs.nixlore.dev>
-References: <177318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/contributing: replace outdated 'nix run' syntax for nixpkgs-review
+Date: Sun, 03 Jul 2022 12:13:22 +0000
+Message-ID: <177219.r1026846568@nixpkgs.nixlore.dev>
+In-Reply-To: <177219@nixpkgs.nixlore.dev>
+References: <177219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177318#issuecomment-1172980147
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177219#pullrequestreview-1026846568
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/179607
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
