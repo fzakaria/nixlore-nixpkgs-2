@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "drorspei" <drorspei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btdu: 0.4.0 -> 0.4.1
-Date: Sun, 03 Jul 2022 19:16:59 +0000
-Message-ID: <180026.r1026888072@nixpkgs.nixlore.dev>
-In-Reply-To: <180026@nixpkgs.nixlore.dev>
-References: <180026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs: useRandomLayers option in dockerTools.buildLayeredImage
+Date: Sun, 03 Jul 2022 19:17:35 +0000
+Message-ID: <180017.c1173156578@nixpkgs.nixlore.dev>
+In-Reply-To: <180017@nixpkgs.nixlore.dev>
+References: <180017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180026#pullrequestreview-1026888072
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180017#issuecomment-1173156578
+X-GitHub-Login: drorspei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Ok cools
+I've gone over the big PR, it looks the right approach.
+If I get some more free time then I'll see if can contribute there.
