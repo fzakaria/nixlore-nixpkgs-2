@@ -1,43 +1,46 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "Kirill A. Korinsky" <kirill@korins.ky>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wipefreespace: init at 2.5
-Date: Mon, 04 Jul 2022 15:48:12 +0000
-Message-ID: <180132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jfsutils: keep include files and libfs.a
+Date: Mon, 04 Jul 2022 15:48:13 +0000
+Message-ID: <180132.patch.f378595fd32b@nixpkgs.nixlore.dev>
+In-Reply-To: <180132@nixpkgs.nixlore.dev>
+References: <180132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180132/commits/f378595fd32b825dc9e53eb89da5676657606dbf
 X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is a nice utilite to secure wipe free space on the disk or fill it by zeros. This is quite useful when run NixOS inside virtual machine that allows to save tons of disk by compressing them.
-
-Homepage: https://wipefreespace.sourceforge.io/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180132
-base-commit: 8ef7523c8e11da7fd23e6b87371e7aa1eab718bb
+ pkgs/tools/filesystems/jfsutils/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/filesystems/jfsutils/default.nix b/pkgs/tools/filesystems/jfsutils/default.nix
+index 52b8fc4c3c28..9b7b520ce3aa 100644
+--- a/pkgs/tools/filesystems/jfsutils/default.nix
++++ b/pkgs/tools/filesystems/jfsutils/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   version = "1.1.15";
+ 
+   src = fetchurl {
+-    url = "http://jfs.sourceforge.net/project/pub/jfsutils-${version}.tar.gz";
++    url = "mirror://sourceforge/jfs/jfsutils-${version}.tar.gz";
+     sha256 = "0kbsy2sk1jv4m82rxyl25gwrlkzvl3hzdga9gshkxkhm83v1aji4";
+   };
+ 
+@@ -31,6 +31,14 @@ stdenv.mkDerivation rec {
+   #       `xchklog_buffer'; display.o:/build/jfsutils-1.1.15/fscklog/display.c:57: first defined here
+   NIX_CFLAGS_COMPILE = "-fcommon";
+ 
++  # this required for wipefreespace
++  postInstall = ''
++    mkdir -p $out/include
++    cp include/*.h $out/include
++    mkdir -p $out/lib
++    cp ./libfs/libfs.a $out/lib
++  '';
++
+   meta = with lib; {
+     description = "IBM JFS utilities";
+     homepage = "http://jfs.sourceforge.net";
