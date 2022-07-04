@@ -1,23 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.urllib3: remove pyopenssl as it is no longer recommended
-Date: Mon, 04 Jul 2022 16:08:21 +0000
-Message-ID: <179159.c1173972140@nixpkgs.nixlore.dev>
-In-Reply-To: <179159@nixpkgs.nixlore.dev>
-References: <179159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib.types, formats: Introduce a new `secret` type and use it for generalized secret replacements in `pkgs.formats`
+Date: Mon, 04 Jul 2022 16:24:32 +0000
+Message-ID: <179471.rc913137019@nixpkgs.nixlore.dev>
+In-Reply-To: <179471.rc912196804@nixpkgs.nixlore.dev>
+References: <179471@nixpkgs.nixlore.dev> <179471.rc912196804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179159#issuecomment-1173972140
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179471#discussion_r913137019
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I meant to implement the darwin handling into master and then make a PR against staging where the optional darwin handling is replaced with the unconditional one/removal.
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -58,9 +59,121 @@ rec {
+> [...]
+> +              (builtins.attrNames secrets))}
+> +        ${pkgs.jq}/bin/jq \
+> +          <${setFile} \
+> +          >${lib.escapeShellArg output} \
+> +          '${lib.concatStringsSep " | "
+> +               (lib.imap1
+> +                  (index: name: "${name} = $ENV.secret${toString index}")
+> +                  (builtins.attrNames secrets))}'
 
-Now it's too late to do this without a merge conflict of course; I just would prefer to do it this way next time to reduce breakage time.
-
-Workaround to master first, rebuild-heavy change that does it properly to staging.
-
-> pyopenssl is marked broken for aarch64-darwin since 11. May which is almost 6 weeks ago.
-
-Only in staging. It's only been broken on master (where everyone would notice) since the last staging-next.
+Escaping problems come from the attribute names, because those attributes need to be escaped both for jq and shell. This means you can easily run arbitrary code from an attribute name, like this: `{ "'$(launch_nukes)'" = mkSecret "/some/path"; }`. Problems like this are avoided nicely by using `--arg` in `jq` and to try to avoid concatenating arbitrary strings in general
