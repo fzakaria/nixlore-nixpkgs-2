@@ -1,15 +1,15 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] a52-dec: disable inline clobber
-Date: Mon, 04 Jul 2022 22:10:24 +0000
-Message-ID: <180174.closed.1656972624@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jul 2022 22:10:39 +0000
+Message-ID: <180174.c1174423766@nixpkgs.nixlore.dev>
 In-Reply-To: <180174@nixpkgs.nixlore.dev>
 References: <180174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180174#issuecomment-1174423766
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No `aarch64-darwin`.
