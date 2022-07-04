@@ -1,70 +1,48 @@
-From: "ajs124" <git@ajs124.de>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nodejs-12_x: remove
-Date: Mon, 04 Jul 2022 01:34:43 +0000
-Message-ID: <180066.patch.2674894432ab@nixpkgs.nixlore.dev>
-In-Reply-To: <180066@nixpkgs.nixlore.dev>
-References: <180066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] stdenv: start deprecating non-list cmakeFlags
+Date: Mon, 04 Jul 2022 01:35:13 +0000
+Message-ID: <180067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180066/commits/2674894432ab1c175c19a8de2d8f993d01615ae5
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180067
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v12.nix | 14 --------------
- pkgs/top-level/aliases.nix          |  3 ++-
- pkgs/top-level/all-packages.nix     |  4 ----
- 3 files changed, 2 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/development/web/nodejs/v12.nix
+the motivation for this is to simplify stdenv and ease the job of
+reviewers due to them needing to tell contributors about the defacto
+rule that cmakeFlags should be a list of strings
 
-diff --git a/pkgs/development/web/nodejs/v12.nix b/pkgs/development/web/nodejs/v12.nix
-deleted file mode 100644
-index ea7c211163e2..000000000000
---- a/pkgs/development/web/nodejs/v12.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ callPackage, icu68, python2, lib, stdenv, enableNpm ? true }:
--
--let
--  buildNodejs = callPackage ./nodejs.nix {
--    icu = icu68;
--    python = python2;
--  };
--in
--  buildNodejs {
--    inherit enableNpm;
--    version = "12.22.12";
--    sha256 = "1whl0zi6fs9ay33bhcn2kh9xynran05iipahg1zzr6sv97wbfhmw";
--    patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
--  }
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d35274555110..db1bc330c2c2 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -953,7 +953,8 @@ mapAliases ({
-   nmap-unfree = nmap; # Added 2021-04-06
-   nmap-graphical = throw "nmap graphical support has been removed due to its python2 dependency"; # Added 2022-04-26
-   nmap_graphical = throw "nmap graphical support has been removed due to its python2 dependency"; # Modified 2022-04-26
--  nodejs-10_x = throw "nodejs-10_X has been removed. Use a newer version instead."; # Added 2022-05-31
-+  nodejs-10_x = throw "nodejs-10_x has been removed. Use a newer version instead."; # Added 2022-05-31
-+  nodejs-12_x = throw "nodejs-12_x has been removed. Use a newer version instead."; # Added 2022-07-04
-   nologin = throw "'nologin' has been renamed to/replaced by 'shadow'"; # Converted to throw 2022-02-22
-   nomad_1_1 = throw "nomad_1_1 has been removed because it's outdated. Use a a newer version instead"; # Added 2022-05-22
-   nordic-polar = throw "nordic-polar was removed on 2021-05-27, now integrated in nordic"; # Added 2021-05-27
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 43b9788e9b37..d09cc984ac3c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8077,10 +8077,6 @@ with pkgs;
- 
-   nodejs-slim = nodejs-slim-16_x;
- 
--  nodejs-12_x = callPackage ../development/web/nodejs/v12.nix { };
--  nodejs-slim-12_x = callPackage ../development/web/nodejs/v12.nix {
--    enableNpm = false;
--  };
-   nodejs-14_x = callPackage ../development/web/nodejs/v14.nix { };
-   nodejs-slim-14_x = callPackage ../development/web/nodejs/v14.nix {
-     enableNpm = false;
+###### Description of changes
+
+continuation of https://github.com/NixOS/nixpkgs/pull/173172
+this is why I made the deprecation release of them `23.05`
+
+meson will be done in a pr after this one is merged
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180067
+base-commit: a2c59bc13f4b42e9da0ed7dd71b45ad8c0d6d315
