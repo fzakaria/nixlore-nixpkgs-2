@@ -1,48 +1,35 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <willibutz@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitlab: fix registry.issuer setting
-Date: Mon, 04 Jul 2022 17:51:06 +0000
-Message-ID: <180149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitlab: fix registry.issuer setting
+Date: Mon, 04 Jul 2022 17:51:07 +0000
+Message-ID: <180149.patch.e2a322b3cdd8@nixpkgs.nixlore.dev>
+In-Reply-To: <180149@nixpkgs.nixlore.dev>
+References: <180149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180149/commits/e2a322b3cdd8e851c6c9f9c744e307a2b9a1ce33
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Mentioned in https://github.com/NixOS/nixpkgs/pull/170947#pullrequestreview-1027750887
-
 Prior to this change, the configuration value for
 `services.gitlab.registry.issuer` was only referenced by the
 docker-registry configuration and in the `gitlab-registry-cert` service
 while the gitlab config used the hard-coded value "gitlab-issuer".
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-/cc @mkg20001 (https://github.com/NixOS/nixpkgs/pull/126253)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180149
-base-commit: faa274adf34dfefae9ab69693cf03896d3c14e88
+ nixos/modules/services/misc/gitlab.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index ee59cea38dfd..5fe1e6ea31b1 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -168,7 +168,7 @@ let
+         port = cfg.registry.externalPort;
+         key = cfg.registry.keyFile;
+         api_url = "http://${config.services.dockerRegistry.listenAddress}:${toString config.services.dockerRegistry.port}/";
+-        issuer = "gitlab-issuer";
++        issuer = cfg.registry.issuer;
+       };
+       extra = {};
+       uploads.storage_path = cfg.statePath;
