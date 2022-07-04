@@ -1,22 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcppt: 3.5.0 -> 4.2.1
-Date: Mon, 04 Jul 2022 13:50:26 +0000
-Message-ID: <179711.rc913025435@nixpkgs.nixlore.dev>
-In-Reply-To: <179711.patch.4e434dc70094@nixpkgs.nixlore.dev>
-References: <179711@nixpkgs.nixlore.dev> <179711.patch.4e434dc70094@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu: Vulkan doesn't work if amdvlk is installed
+Date: Mon, 04 Jul 2022 14:19:50 +0000
+Message-ID: <179918.c1173876221@nixpkgs.nixlore.dev>
+In-Reply-To: <179918@nixpkgs.nixlore.dev>
+References: <179918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179711#discussion_r913025435
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179918#issuecomment-1173876221
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14175,7 +14175,6 @@ with pkgs;
->      coursier = coursier.override { jre = jdk8; };
->    };
->  
-> -  metal = callPackage ../development/libraries/metal { };
-
-Please also add a throw message in `pkgs/top-level/aliases.nix`
+I bisected the cause: 8184235b6ca23749cea9c30b744f755b340855d9.
+I have no idea why it does it with RADV, though it may be because I have both installed and using `AMD_VULKAN_ICD=RADV`. (I'll test with RADV only now)
