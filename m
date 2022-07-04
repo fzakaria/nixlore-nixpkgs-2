@@ -1,51 +1,58 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/57] nixos/testing/meta.nix: Add options, some optional
-Date: Mon, 04 Jul 2022 02:13:23 +0000
-Message-ID: <180071.patch.8f0365871337@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/57] nixos/testing/network.nix: Add NixOS module to baseModules
+Date: Mon, 04 Jul 2022 02:13:24 +0000
+Message-ID: <180071.patch.5f8d158b6107@nixpkgs.nixlore.dev>
 In-Reply-To: <180071@nixpkgs.nixlore.dev>
 References: <180071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/8f03658713371a7f897ed7d9586fbcbae4be9125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/5f8d158b6107b29035693feba42b0fb73ad31652
 X-GitHub-Login: andrew-hoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/testing/meta.nix | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ nixos/lib/testing/network.nix | 2 +-
+ nixos/lib/testing/nodes.nix   | 9 +++++++++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/lib/testing/meta.nix b/nixos/lib/testing/meta.nix
-index 1312d6a986ec..07ab27b11f8f 100644
---- a/nixos/lib/testing/meta.nix
-+++ b/nixos/lib/testing/meta.nix
-@@ -4,9 +4,25 @@ let
+diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
+index 4c00a0ba45d3..34f4d20b83b9 100644
+--- a/nixos/lib/testing/network.nix
++++ b/nixos/lib/testing/network.nix
+@@ -111,6 +111,6 @@ let
  in
  {
-   options = {
--    meta.maintainers = lib.mkOption {
--      type = types.listOf types.raw;
--      default = [];
-+    meta = lib.mkOption {
-+      apply = lib.filterAttrs (k: v: v != null);
-+      type = types.submodule {
-+        options = {
-+          maintainers = lib.mkOption {
-+            type = types.listOf types.raw;
-+            default = [];
-+          };
-+          timeout = lib.mkOption {
-+            type = types.nullOr types.int;
-+            default = null;
-+          };
-+          broken = lib.mkOption {
-+            type = types.bool;
-+            default = false;
-+          };
-+        };
-+      };
-+      default = {};
-     };
+   config = {
+-    defaults = { imports = [ networkModule nodeNumberModule ]; };
++    extraBaseModules = { imports = [ networkModule nodeNumberModule ]; };
    };
  }
+diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
+index a83c2a52d3ac..128a52549139 100644
+--- a/nixos/lib/testing/nodes.nix
++++ b/nixos/lib/testing/nodes.nix
+@@ -22,6 +22,7 @@ let
+               # when the test framework is used by Nixpkgs NixOS tests.
+               nixpkgs.config.allowAliases = false;
+             })
++          config.extraBaseModules
+         ] ++ optional config.minimal ../../modules/testing/minimal-kernel.nix;
+     };
+ 
+@@ -49,6 +50,14 @@ in
+       default = { };
+     };
+ 
++    extraBaseModules = mkOption {
++      description = ''
++        NixOS configuration that is applied to all {option}`nodes` and can not be undone with [`specialisation.<name>.inheritParentConfig`](https://search.nixos.org/options?show=specialisation.%3Cname%3E.inheritParentConfig&from=0&size=50&sort=relevance&type=packages&query=specialisation).
++      '';
++      type = types.deferredModule;
++      default = { };
++    };
++
+     node.specialArgs = mkOption {
+       type = types.lazyAttrsOf types.raw;
+       default = { };
