@@ -1,19 +1,19 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 3.5.1 -> 3.5.2
-Date: Mon, 04 Jul 2022 15:11:18 +0000
-Message-ID: <180127.c1173924926@nixpkgs.nixlore.dev>
-In-Reply-To: <180127@nixpkgs.nixlore.dev>
-References: <180127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] tor-browser-bundle-bin: 11.0.14 -> 11.0.15
+Date: Mon, 04 Jul 2022 15:22:08 +0000
+Message-ID: <180122.r1027691750@nixpkgs.nixlore.dev>
+In-Reply-To: <180122@nixpkgs.nixlore.dev>
+References: <180122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180127#issuecomment-1173924926
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180122#pullrequestreview-1027691750
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180127` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+works for me
 
-- nextcloud-client
+Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
