@@ -1,86 +1,79 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/57] nixos/doc/running-nixos-tests-interactively: Describe interactive option
-Date: Mon, 04 Jul 2022 02:13:10 +0000
-Message-ID: <180071.patch.a59da02b8cd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/57] nixos/doc/running-nixos-tests: Simplify running instructions with nixosTests
+Date: Mon, 04 Jul 2022 02:13:11 +0000
+Message-ID: <180071.patch.35ef4a43da84@nixpkgs.nixlore.dev>
 In-Reply-To: <180071@nixpkgs.nixlore.dev>
 References: <180071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/a59da02b8cd021779da0d366c20640a0c286947e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/35ef4a43da84eb020c9890ad00b8a9cdd5ad53db
 X-GitHub-Login: andrew-hoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...nning-nixos-tests-interactively.section.md | 10 ++++++
- ...ning-nixos-tests-interactively.section.xml | 31 +++++++++++++------
- 2 files changed, 32 insertions(+), 9 deletions(-)
+ .../development/running-nixos-tests.section.md  | 17 +++--------------
+ .../development/running-nixos-tests.section.xml | 17 +++--------------
+ 2 files changed, 6 insertions(+), 28 deletions(-)
 
-diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
-index a1431859ff59..df3eb1d466e0 100644
---- a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
-+++ b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
-@@ -24,6 +24,8 @@ back into the test driver command line upon its completion. This allows
- you to inspect the state of the VMs after the test (e.g. to debug the
- test script).
+diff --git a/nixos/doc/manual/development/running-nixos-tests.section.md b/nixos/doc/manual/development/running-nixos-tests.section.md
+index 1bec023b613a..33076f5dc2a7 100644
+--- a/nixos/doc/manual/development/running-nixos-tests.section.md
++++ b/nixos/doc/manual/development/running-nixos-tests.section.md
+@@ -2,22 +2,11 @@
  
-+## Reuse VM state {#sec-nixos-test-reuse-vm-state}
-+
- You can re-use the VM states coming from a previous run by setting the
- `--keep-vm-state` flag.
+ You can run tests using `nix-build`. For example, to run the test
+ [`login.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/login.nix),
+-you just do:
++you do:
  
-@@ -33,3 +35,11 @@ $ ./result/bin/nixos-test-driver --keep-vm-state
+ ```ShellSession
+-$ nix-build '<nixpkgs/nixos/tests/login.nix>'
+-```
+-
+-or, if you don't want to rely on `NIX_PATH`:
+-
+-```ShellSession
+-$ cd /my/nixpkgs/nixos/tests
+-$ nix-build login.nix
+-…
+-running the VM test script
+-machine: QEMU running (pid 8841)
+-…
+-6 out of 6 tests succeeded
++$ cd /my/git/clone/of/nixpkgs
++$ nix-build -A nixosTests.login
+ ```
  
- The machine state is stored in the `$TMPDIR/vm-state-machinename`
- directory.
-+
-+## Interactive-only test configuration {#sec-nixos-test-interactive-configuration}
-+
-+You can add configuration that is specific to the interactive test driver,
-+by adding to the `interactive` option, which is copy of the regular test options
-+namespace, which is used by the interactive test driver.
-+This is useful for troubleshooting adaptations that you don't want to apply to
-+regular test runs.
-diff --git a/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml b/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml
-index 0e47350a0d24..33351459acfd 100644
---- a/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml
-+++ b/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml
-@@ -25,15 +25,28 @@ $ ./result/bin/nixos-test-driver
-     completion. This allows you to inspect the state of the VMs after
-     the test (e.g. to debug the test script).
+ After building/downloading all required dependencies, this will perform
+diff --git a/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml b/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml
+index da2e5076c956..23abb546899f 100644
+--- a/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml
++++ b/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml
+@@ -4,22 +4,11 @@
+     You can run tests using <literal>nix-build</literal>. For example,
+     to run the test
+     <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/login.nix"><literal>login.nix</literal></link>,
+-    you just do:
++    you do:
    </para>
+   <programlisting>
+-$ nix-build '&lt;nixpkgs/nixos/tests/login.nix&gt;'
+-</programlisting>
 -  <para>
--    You can re-use the VM states coming from a previous run by setting
--    the <literal>--keep-vm-state</literal> flag.
+-    or, if you don’t want to rely on <literal>NIX_PATH</literal>:
 -  </para>
 -  <programlisting>
-+  <section xml:id="sec-nixos-test-reuse-vm-state">
-+    <title>Reuse VM state</title>
-+    <para>
-+      You can re-use the VM states coming from a previous run by setting
-+      the <literal>--keep-vm-state</literal> flag.
-+    </para>
-+    <programlisting>
- $ ./result/bin/nixos-test-driver --keep-vm-state
+-$ cd /my/nixpkgs/nixos/tests
+-$ nix-build login.nix
+-…
+-running the VM test script
+-machine: QEMU running (pid 8841)
+-…
+-6 out of 6 tests succeeded
++$ cd /my/git/clone/of/nixpkgs
++$ nix-build -A nixosTests.login
  </programlisting>
--  <para>
--    The machine state is stored in the
--    <literal>$TMPDIR/vm-state-machinename</literal> directory.
--  </para>
-+    <para>
-+      The machine state is stored in the
-+      <literal>$TMPDIR/vm-state-machinename</literal> directory.
-+    </para>
-+  </section>
-+  <section xml:id="sec-nixos-test-interactive-configuration">
-+    <title>Interactive-only test configuration</title>
-+    <para>
-+      You can add configuration that is specific to the interactive test
-+      driver, by adding to the <literal>interactive</literal> option,
-+      which is copy of the regular test options namespace, which is used
-+      by the interactive test driver. This is useful for troubleshooting
-+      adaptations that you don’t want to apply to regular test runs.
-+    </para>
-+  </section>
- </section>
+   <para>
+     After building/downloading all required dependencies, this will
