@@ -1,80 +1,194 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/57] lib/modules: Fix meta duplication in shorthand syntax
-Date: Mon, 04 Jul 2022 02:12:43 +0000
-Message-ID: <180071.patch.1ecc1b645873@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/57] nixosTests.hostname: Move initialization to all-tests.nix
+Date: Mon, 04 Jul 2022 02:12:44 +0000
+Message-ID: <180071.patch.1d9ca61b8614@nixpkgs.nixlore.dev>
 In-Reply-To: <180071@nixpkgs.nixlore.dev>
 References: <180071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/1ecc1b6458733e0157d96e96987fc60a14f4ec25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/1d9ca61b861447d4b615a7d87d7aee959fdede94
 X-GitHub-Login: andrew-hoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This should be possible to do for all tests, so we can
+remove boilerplate glue and replace it by modules and
+matrix settings.
 ---
- lib/modules.nix                      |  3 ++-
- lib/tests/modules.sh                 |  3 +++
- lib/tests/modules/shorthand-meta.nix | 19 +++++++++++++++++++
- 3 files changed, 24 insertions(+), 1 deletion(-)
- create mode 100644 lib/tests/modules/shorthand-meta.nix
+ nixos/tests/all-tests.nix |   4 +-
+ nixos/tests/hostname.nix  | 126 ++++++++++++++++++--------------------
+ 2 files changed, 62 insertions(+), 68 deletions(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 1e48f5440798..02983b561d9a 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -462,13 +462,14 @@ rec {
-           config = addFreeformType (addMeta (m.config or {}));
-         }
-     else
-+      # shorthand syntax
-       lib.throwIfNot (isAttrs m) "module ${file} (${key}) does not look like a module."
-       { _file = toString m._file or file;
-         key = toString m.key or key;
-         disabledModules = m.disabledModules or [];
-         imports = m.require or [] ++ m.imports or [];
-         options = {};
--        config = addFreeformType (addMeta (removeAttrs m ["_file" "key" "disabledModules" "require" "imports" "freeformType"]));
-+        config = addFreeformType (removeAttrs m ["_file" "key" "disabledModules" "require" "imports" "freeformType"]);
-       };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 671b1a8876a0..27b9e8dc5d4d 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -27,6 +27,8 @@ let
+   };
+   evalMinimalConfig = module: nixosLib.evalModules { modules = [ module ]; };
  
-   applyModuleArgsIfFunction = key: f: args@{ config, options, lib, ... }: if isFunction f then
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index c92cc62023b5..f659b99e3081 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -58,6 +58,9 @@ checkConfigError() {
-     fi
- }
- 
-+# Shorthand meta attribute does not duplicate the config
-+checkConfigOutput '^"one two"$' config.result ./shorthand-meta.nix
++  runTest = (import ../lib/testing-python.nix { inherit system pkgs; }).runTest;
 +
- # Check boolean option.
- checkConfigOutput '^false$' config.enable ./declare-enable.nix
- checkConfigError 'The option .* does not exist. Definition values:\n\s*- In .*: true' config.enable ./define-enable.nix
-diff --git a/lib/tests/modules/shorthand-meta.nix b/lib/tests/modules/shorthand-meta.nix
-new file mode 100644
-index 000000000000..8c9619e18a2a
---- /dev/null
-+++ b/lib/tests/modules/shorthand-meta.nix
-@@ -0,0 +1,19 @@
-+{ lib, ... }:
-+let
-+  inherit (lib) types mkOption;
-+in
+ in {
+   _3proxy = handleTest ./3proxy.nix {};
+   acme = handleTest ./acme.nix {};
+@@ -222,7 +224,7 @@ in {
+   hocker-fetchdocker = handleTest ./hocker-fetchdocker {};
+   hockeypuck = handleTest ./hockeypuck.nix { };
+   home-assistant = handleTest ./home-assistant.nix {};
+-  hostname = handleTest ./hostname.nix {};
++  hostname = runTest ./hostname.nix;
+   hound = handleTest ./hound.nix {};
+   hub = handleTest ./git/hub.nix {};
+   hydra = handleTest ./hydra {};
+diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
+index 52a373136c28..e0bb5f97ddb5 100644
+--- a/nixos/tests/hostname.nix
++++ b/nixos/tests/hostname.nix
+@@ -1,86 +1,78 @@
+-{ system ? builtins.currentSystem
+-, config ? { }
+-, pkgs ? import ../.. { inherit system config; }
+-}:
+-
+-with import ../lib/testing-python.nix { inherit system pkgs; };
+-with pkgs.lib;
++test@{ config, lib, ... }:
+ let
++  inherit (lib) optionalString mkOption;
++  inherit (config.params) domain fqdn fqdnOrNull;
++  hostName = "ahost";
++
+   getStr = str: # maybeString2String
+     let res = builtins.tryEval str;
+     in if (res.success && res.value != null) then res.value else "null";
+ in
 +{
-+  imports = [
-+    ({ config, ... }: {
-+      options = {
-+        meta.foo = mkOption {
-+          type = types.listOf types.str;
-+        };
-+        result = mkOption { default = lib.concatStringsSep " " config.meta.foo; };
-+      };
-+    })
-+    {
-+      meta.foo = [ "one" "two" ];
-+    }
-+  ];
+ 
+-runTest (test@{ config, ... }:
+-  let
+-    inherit (config.params) domain fqdn fqdnOrNull;
+-    hostName = "ahost";
+-  in
+-  {
+-
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [ primeos blitz ];
+-    };
++  meta = with lib.maintainers; {
++    maintainers = [ primeos blitz ];
++  };
+ 
+-    options.params = {
+-      domain = mkOption { };
+-      fqdn = mkOption { readOnly = true; default = hostName + (optionalString (domain != null) ".${domain}"); };
+-      fqdnOrNull = mkOption {
+-        readOnly = true;
+-        default =
+-          if domain == null then null else fqdn;
+-      };
++  options.params = {
++    domain = mkOption { };
++    fqdn = mkOption { readOnly = true; default = hostName + (optionalString (domain != null) ".${domain}"); };
++    fqdnOrNull = mkOption {
++      readOnly = true;
++      default =
++        if domain == null then null else fqdn;
+     };
++  };
+ 
+-    config = {
+-      name = "hostname-${fqdn}";
++  config = {
++    name = "hostname-${fqdn}";
+ 
+-      matrix.domain.value.explicit =
+-        { params.domain = "adomain"; };
+-      matrix.domain.value.implicit =
+-        { params.domain = null; };
++    matrix.domain.value.explicit =
++      { params.domain = "adomain"; };
++    matrix.domain.value.implicit =
++      { params.domain = null; };
+ 
+-      nodes.machine = { lib, ... }: {
+-        networking.hostName = hostName;
+-        networking.domain = domain;
++    nodes.machine = { lib, pkgs, ... }: {
++      networking.hostName = hostName;
++      networking.domain = domain;
+ 
+-        environment.systemPackages = with pkgs; [
+-          inetutils
+-        ];
+-      };
++      environment.systemPackages = with pkgs; [
++        inetutils
++      ];
++    };
+ 
+-      testScript = { nodes, ... }: ''
+-        start_all()
++    testScript = { nodes, ... }: ''
++      start_all()
+ 
+-        machine = ${hostName}
++      machine = ${hostName}
+ 
+-        machine.wait_for_unit("network-online.target")
++      machine.wait_for_unit("network-online.target")
+ 
+-        # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
+-        assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
++      # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
++      assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
+ 
+-        # The FQDN, domain name, and hostname detection should work as expected:
+-        assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
+-        assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
+-        assert (
+-            "${hostName}"
+-            == machine.succeed(
+-                'hostnamectl status | grep "Static hostname" | cut -d: -f2'
+-            ).strip()
+-        )
++      # The FQDN, domain name, and hostname detection should work as expected:
++      assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
++      assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
++      assert (
++          "${hostName}"
++          == machine.succeed(
++              'hostnamectl status | grep "Static hostname" | cut -d: -f2'
++          ).strip()
++      )
+ 
+-        # 127.0.0.1 and ::1 should resolve back to "localhost":
+-        assert (
+-            "localhost" == machine.succeed("getent hosts 127.0.0.1 | awk '{print $2}'").strip()
+-        )
+-        assert "localhost" == machine.succeed("getent hosts ::1 | awk '{print $2}'").strip()
++      # 127.0.0.1 and ::1 should resolve back to "localhost":
++      assert (
++          "localhost" == machine.succeed("getent hosts 127.0.0.1 | awk '{print $2}'").strip()
++      )
++      assert "localhost" == machine.succeed("getent hosts ::1 | awk '{print $2}'").strip()
+ 
+-        # 127.0.0.2 should resolve back to the FQDN and hostname:
+-        fqdn_and_host_name = "${optionalString (domain != null) "${hostName}.${domain} "}${hostName}"
+-        assert (
+-            fqdn_and_host_name
+-            == machine.succeed("getent hosts 127.0.0.2 | awk '{print $2,$3}'").strip()
+-        )
+-      '';
+-    };
+-  })
++      # 127.0.0.2 should resolve back to the FQDN and hostname:
++      fqdn_and_host_name = "${optionalString (domain != null) "${hostName}.${domain} "}${hostName}"
++      assert (
++          fqdn_and_host_name
++          == machine.succeed("getent hosts 127.0.0.2 | awk '{print $2,$3}'").strip()
++      )
++    '';
++  };
 +}
