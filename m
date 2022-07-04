@@ -1,40 +1,20 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vopono: 0.9.2 -> 0.10.0
-Date: Mon, 04 Jul 2022 11:38:19 +0000
-Message-ID: <180109.patch.25bd9f555151@nixpkgs.nixlore.dev>
-In-Reply-To: <180109@nixpkgs.nixlore.dev>
-References: <180109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] gnome.gnome-remote-desktop: 42.2 -> 42.3
+Date: Mon, 04 Jul 2022 11:42:08 +0000
+Message-ID: <180110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180109/commits/25bd9f555151ab3e6f860c286b49b651f36e181b
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180110
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/vopono/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #180076.
 
-diff --git a/pkgs/tools/networking/vopono/default.nix b/pkgs/tools/networking/vopono/default.nix
-index dbbdbda7bcfd..c812a35bfe92 100644
---- a/pkgs/tools/networking/vopono/default.nix
-+++ b/pkgs/tools/networking/vopono/default.nix
-@@ -5,14 +5,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "vopono";
--  version = "0.9.2";
-+  version = "0.10.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-Z9eAbGq4ePbLyp6SWSbgLy4ogo2EFMps2HT8JUQFuR4=";
-+    sha256 = "sha256-89Mzn2knClBJwVlCglR5BOOo5dXRP1Gqp/mmwHvwM3c=";
-   };
- 
--  cargoHash = "sha256-aeukVOn6uBZlsPl35erJNlKxp929czuFCzllswYOWhM=";
-+  cargoHash = "sha256-8m/zlmeYcYCxycP9W6eweRJ2Vf/8+GSYf+NNz3NtnIw=";
- 
-   meta = with lib; {
-     description = "Run applications through VPN connections in network namespaces";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180110
+base-commit: 5bd221a9d752102421b161ff5bc274883a30cf51
