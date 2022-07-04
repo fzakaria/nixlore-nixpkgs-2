@@ -1,23 +1,26 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell.packages.ghc922.servant-server fails to build
-Date: Sun, 03 Jul 2022 19:40:55 +0000
-Message-ID: <176423.c1173159788@nixpkgs.nixlore.dev>
-In-Reply-To: <176423@nixpkgs.nixlore.dev>
-References: <176423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uvloop: unbreak on aarch64-darwin
+Date: Mon, 04 Jul 2022 15:00:18 +0000
+Message-ID: <176153.rc913083368@nixpkgs.nixlore.dev>
+In-Reply-To: <176153.patch.cdaaedd8078e@nixpkgs.nixlore.dev>
+References: <176153@nixpkgs.nixlore.dev> <176153.patch.cdaaedd8078e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176423#issuecomment-1173159788
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176153#discussion_r913083368
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was also having this issue with GHC 9.2.3 and removing the patches seems to have fixed:
+> diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
+> @@ -34,8 +34,10 @@ buildPythonPackage rec {
+>    checkInputs = [
+>      aiohttp
+>      pytestCheckHook
+> -    pyopenssl
+>      psutil
+> +  ] ++ lib.optionals (!(stdenv.isDarwin && stdenv.isAarch64)) [
+> +    # test dependency which is broken on aarch64-darwin
+> +    pyopenssl
 
-```nix
-pkgs.haskell.packages.ghc923.override {
-  overrides = (_: prev: {
-    servant-server = prev.servant-server.overrideAttrs (_: { patches = [ ]; });
-  });
-}
-```
+How much test coverage would be removed if we just disable it on all platforms? I would be fine with that because then we don't have the extra maintenance burden of having platform specific tests.
