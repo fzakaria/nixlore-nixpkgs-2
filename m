@@ -1,19 +1,20 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: start deprecating non-list cmakeFlags
-Date: Mon, 04 Jul 2022 13:25:54 +0000
-Message-ID: <180067.r1027555516@nixpkgs.nixlore.dev>
-In-Reply-To: <180067@nixpkgs.nixlore.dev>
-References: <180067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] kdigger: 1.2.0 -> 1.2.1
+Date: Mon, 04 Jul 2022 13:26:07 +0000
+Message-ID: <180116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180067#pullrequestreview-1027555516
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180116
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #179347.
 
-Not sure why my review was requested again, but I'll appease ofborg.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180116
+base-commit: 655e6d8fc53f1158c02731f05c8ea1edf0c318bf
