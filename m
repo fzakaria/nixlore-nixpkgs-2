@@ -1,19 +1,17 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] friture: pin Python to 3.9
-Date: Mon, 04 Jul 2022 13:19:49 +0000
-Message-ID: <178854.c1173814518@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jul 2022 13:19:59 +0000
+Message-ID: <178854.r1027547937@nixpkgs.nixlore.dev>
 In-Reply-To: <178854@nixpkgs.nixlore.dev>
 References: <178854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178854#issuecomment-1173814518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178854#pullrequestreview-1027547937
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 178854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- friture
+Reviewed-by: azahi <azahi@users.noreply.github.com>
