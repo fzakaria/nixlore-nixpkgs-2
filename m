@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openafs: Patch for Linux kernel 5.18
-Date: Mon, 04 Jul 2022 10:50:22 +0000
-Message-ID: <179402.c1173669863@nixpkgs.nixlore.dev>
-In-Reply-To: <179402@nixpkgs.nixlore.dev>
-References: <179402@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_amiri:_0.114_=E2=86=92_0.117?=
+Date: Mon, 04 Jul 2022 11:04:46 +0000
+Message-ID: <179290.merged.1656932686@nixpkgs.nixlore.dev>
+In-Reply-To: <179290@nixpkgs.nixlore.dev>
+References: <179290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179402#issuecomment-1173669863
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179290
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That sounds like we should drop 1.9 to simplify things if it isn't ready to use at all.
+Merged into master as ccddf9a017151fd8ad2bc65a7e8778a5f69290f6.
