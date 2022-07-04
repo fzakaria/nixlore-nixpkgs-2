@@ -1,41 +1,59 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.digestif:_1.1.0_=E2=86=92_1.1.2?=
-Date: Mon, 04 Jul 2022 08:37:01 +0000
-Message-ID: <180088@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.digestif:_1.1.0_=E2=86=92_1.1.2?=
+Date: Mon, 04 Jul 2022 08:37:02 +0000
+Message-ID: <180088.patch.1cfe539b0399@nixpkgs.nixlore.dev>
+In-Reply-To: <180088@nixpkgs.nixlore.dev>
+References: <180088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180088/commits/1cfe539b03993e01600ef55bbbaa1163f35d5b78
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Minor update: https://github.com/mirage/digestif/blob/v1.1.2/CHANGES.md#v112-2022-04-08-paris-france
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180088
-base-commit: 2e37f787c9d8fc954d9e490835bf32b5a0f0c034
+ .../ocaml-modules/digestif/default.nix           | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/digestif/default.nix b/pkgs/development/ocaml-modules/digestif/default.nix
+index dba0bcb9269e..2e2e3a7b23bb 100644
+--- a/pkgs/development/ocaml-modules/digestif/default.nix
++++ b/pkgs/development/ocaml-modules/digestif/default.nix
+@@ -1,29 +1,27 @@
+ { lib, ocaml, fetchurl, buildDunePackage
+ , pkg-config, which
+-, bigarray-compat, eqaf, stdlib-shims
++, eqaf
+ , alcotest, astring, bos, findlib, fpath
+ }:
+ 
+ buildDunePackage rec {
+   pname = "digestif";
+-  version = "1.1.0";
++  version = "1.1.2";
+ 
+-  useDune2 = true;
++  minimalOCamlVersion = "4.08";
+ 
+   src = fetchurl {
+-    url = "https://github.com/mirage/digestif/releases/download/v${version}/digestif-v${version}.tbz";
+-    sha256 = "01gwkbrznci4xdcbww4ysgsciz2qs0r8jsmhp0siwbcgcrf1jjv5";
++    url = "https://github.com/mirage/digestif/releases/download/v${version}/digestif-${version}.tbz";
++    sha256 = "sha256-edNM5ROxFIV+OAqr328UcyGPGwXdflHQOJB3ntAbRmY=";
+   };
+ 
+   nativeBuildInputs = [ findlib which ];
+   buildInputs = [ ocaml ];
+ 
+-  propagatedBuildInputs = [ bigarray-compat eqaf stdlib-shims ];
+-
+-  strictDeps = !doCheck;
++  propagatedBuildInputs = [ eqaf ];
+ 
+   checkInputs = [ alcotest astring bos fpath ];
+-  doCheck = lib.versionAtLeast ocaml.version "4.05";
++  doCheck = true;
+ 
+   postCheck = ''
+     ocaml -I ${findlib}/lib/ocaml/${ocaml.version}/site-lib/ test/test_runes.ml
