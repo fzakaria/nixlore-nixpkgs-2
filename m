@@ -1,19 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "busti" <busti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitea: convert simple settings to freeform settings
-Date: Thu, 30 Jun 2022 22:10:20 +0000
-Message-ID: <173669.r1025541121@nixpkgs.nixlore.dev>
-In-Reply-To: <173669@nixpkgs.nixlore.dev>
-References: <173669@nixpkgs.nixlore.dev>
+Subject: Re: Help with building qtbase for aarch64-darwin
+Date: Mon, 04 Jul 2022 20:07:33 +0000
+Message-ID: <174008.c1174239501@nixpkgs.nixlore.dev>
+In-Reply-To: <174008@nixpkgs.nixlore.dev>
+References: <174008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173669#pullrequestreview-1025541121
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174008#issuecomment-1174239501
+X-GitHub-Login: busti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I am having similar problems while trying to compile skia. Apparently `simd.h` is a part of `darwin.apple_sdk.frameworks.MetalKit` but adding that to the shell env yields no change.  
 
-Everyone else good with a merge? I am. Thanks @SuperSandro2000 :tada:
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+EDIT: Turns out the missing package was `darwin.apple_sdk.frameworks.AVFoundation`
