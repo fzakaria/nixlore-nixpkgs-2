@@ -1,19 +1,28 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.typogrify: reduce dependencies
-Date: Mon, 04 Jul 2022 22:33:26 +0000
-Message-ID: <180120.r1027919453@nixpkgs.nixlore.dev>
-In-Reply-To: <180120@nixpkgs.nixlore.dev>
-References: <180120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvdb: 7.0.0 -> 9.1.0
+Date: Mon, 04 Jul 2022 22:44:06 +0000
+Message-ID: <180144.rc913286367@nixpkgs.nixlore.dev>
+In-Reply-To: <180144.patch.7644980e1dda@nixpkgs.nixlore.dev>
+References: <180144@nixpkgs.nixlore.dev> <180144.patch.7644980e1dda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180120#pullrequestreview-1027919453
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180144#discussion_r913286367
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/openvdb/default.nix b/pkgs/development/libraries/openvdb/default.nix
+> @@ -1,32 +1,22 @@
+> [...]
+> -  enableParallelBuilding = true;
+> -
+>    buildFlags = [
+> -    "lib"
+> -    "DESTDIR=$(out)"
+>      "HALF_LIB=-lHalf"
+>      "TBB_LIB=-ltbb"
+>      "BLOSC_LIB=-lblosc"
 
-The django/jinja-related functionality should still work fine since envs where a web app uses them would have these available anyway, right? At least that's my understanding. If so, LGTM :)
-
-Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
+```suggestion
+```
