@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/85] vscode-extensions.ms-python.python: 2022.0.1814523869 -> 2022.9.11791004
-Date: Mon, 04 Jul 2022 14:58:33 +0000
-Message-ID: <179530.r1027666399@nixpkgs.nixlore.dev>
-In-Reply-To: <179530@nixpkgs.nixlore.dev>
-References: <179530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weston: fix race condition in build system
+Date: Mon, 04 Jul 2022 15:30:33 +0000
+Message-ID: <179317.merged.1656948633@nixpkgs.nixlore.dev>
+In-Reply-To: <179317@nixpkgs.nixlore.dev>
+References: <179317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530#pullrequestreview-1027666399
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179317
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
+Merged into master as b0849050570a0aced6c1a8550f56fba12d07b0a9.
