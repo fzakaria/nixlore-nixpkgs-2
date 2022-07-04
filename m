@@ -1,20 +1,17 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] spidermonkey: update to 102 and fix build under macOS
-Date: Mon, 04 Jul 2022 16:29:21 +0000
-Message-ID: <179822.c1173987834@nixpkgs.nixlore.dev>
-In-Reply-To: <179822@nixpkgs.nixlore.dev>
-References: <179822@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_mypy:_0.941_=E2=86=92_0.961?=
+Date: Mon, 04 Jul 2022 16:41:40 +0000
+Message-ID: <179842.c1173996542@nixpkgs.nixlore.dev>
+In-Reply-To: <179842@nixpkgs.nixlore.dev>
+References: <179842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179822#issuecomment-1173987834
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179842#issuecomment-1173996542
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I've done it in different way:
-1. added 102 with macOS support
-2. added macOS support for 91 and 78;
-3. refactored it.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I may push on this way if it makes things easy to review.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/962
