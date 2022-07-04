@@ -1,19 +1,31 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi.packages.invidious: init at 0.1.0+matrix.1
-Date: Mon, 04 Jul 2022 13:43:33 +0000
-Message-ID: <180014.r1027577957@nixpkgs.nixlore.dev>
-In-Reply-To: <180014@nixpkgs.nixlore.dev>
-References: <180014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] renpy: init at 8.0.0
+Date: Mon, 04 Jul 2022 13:46:26 +0000
+Message-ID: <179990.rc913021940@nixpkgs.nixlore.dev>
+In-Reply-To: <179990.rc912477924@nixpkgs.nixlore.dev>
+References: <179990@nixpkgs.nixlore.dev> <179990.rc912477924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180014#pullrequestreview-1027577957
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179990#discussion_r913021940
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -11461,6 +11461,12 @@
+>      githubId = 543055;
+>      name = "Shadaj Laddad";
+>    };
+> +  shadowrz = {
+> +    email = "23130178+ShadowRZ@users.noreply.github.com";
 
-I haven't tested this, but it looks good :+1:
+There are other maintainers that uses a email like this. Actually the commit https://github.com/NixOS/nixpkgs/commit/64eb5ec86305e6547d5a7a37efda936584fbbafc uses such email address.
 
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+Also:
+```console
+$ sed -ne '/users.noreply.github.com/p' maintainers/maintainer-list.nix | wc -l
+59
+```
+
+Anyway if this is undesired I'll change that.
