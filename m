@@ -1,47 +1,66 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openasar: remove unzip hotfix
-Date: Mon, 04 Jul 2022 22:01:15 +0000
-Message-ID: <180172.patch.aacc2f67f860@nixpkgs.nixlore.dev>
-In-Reply-To: <180172@nixpkgs.nixlore.dev>
-References: <180172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: start deprecating non-list cmakeFlags
+Date: Mon, 04 Jul 2022 22:01:45 +0000
+Message-ID: <180067.rc913278853@nixpkgs.nixlore.dev>
+In-Reply-To: <180067.rc913276757@nixpkgs.nixlore.dev>
+References: <180067@nixpkgs.nixlore.dev> <180067.rc913276757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180172/commits/aacc2f67f860fc744e875ca366a2d8fd2b8f4c07
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180067#discussion_r913278853
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/discord/openasar.nix          | 12 +-----------
- 1 file changed, 1 insertion(+), 11 deletions(-)
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -330,6 +330,20 @@ else let
+>          ++ optional (elem "host"   configurePlatforms) "--host=${stdenv.hostPlatform.config}"
+>          ++ optional (elem "target" configurePlatforms) "--target=${stdenv.targetPlatform.config}";
+>  
+> +      cmakeFlags = let inherit (lib) optionals; in
+> +        (/**/ if lib.isString cmakeFlags then lib.warn "String 'cmakeFlags' is deprecated and will be removed in release 23.05. Please use a list of strings. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}" [cmakeFlags]
+> +         else if cmakeFlags == null      then lib.warn "Null 'cmakeFlags' is deprecated and will be removed in release 23.05. Please use a empty list instead '[]'. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}" []
+> +         else                                 cmakeFlags)
+> +          ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) (
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/openasar.nix b/pkgs/applications/networking/instant-messengers/discord/openasar.nix
-index ba4b5f0ffd4e..664fe622ac3b 100644
---- a/pkgs/applications/networking/instant-messengers/discord/openasar.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/openasar.nix
-@@ -1,15 +1,5 @@
- { lib, stdenv, fetchFromGitHub, nodejs, bash, nodePackages, unzip }:
- 
--let
--  # OpenAsar fails with default unzip, throwing  "lchmod (file attributes) error: Operation not supported"
--  unzipFix =
--    if stdenv.isLinux then
--      unzip.overrideAttrs (oldAttrs: {
--        buildFlags = oldAttrs.buildFlags ++ [ "LOCAL_UNZIP=-DNO_LCHMOD" ];
--      })
--    else
--      unzip;
--in
- stdenv.mkDerivation rec {
-   pname = "openasar";
-   version = "unstable-2022-06-27";
-@@ -24,7 +14,7 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     # Hardcode unzip path
-     substituteInPlace ./src/updater/moduleUpdater.js \
--      --replace \'unzip\' \'${unzipFix}/bin/unzip\'
-+      --replace \'unzip\' \'${unzip}/bin/unzip\'
-     # Remove auto-update feature
-     echo "module.exports = async () => log('AsarUpdate', 'Removed');" > ./src/asarUpdate.js
-   '';
+Maybe something like the following to get rid of the alignment, which looks ugly with proportional fonts:
+
+![blagh](https://user-images.githubusercontent.com/705123/177220540-cd36a14b-3592-4d4a-ae50-cb59931619f4.png)
+
+
+```nix
+      cmakeFlags =
+        let
+          inherit (lib) optionals;
+
+          explicitFlags =
+            if lib.isString cmakeFlags then
+              lib.warn
+                "String 'cmakeFlags' is deprecated and will be removed in release 23.05. Please use a list of strings. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}"
+                [cmakeFlags]
+            else if cmakeFlags == null then
+              lib.warn
+                "Null 'cmakeFlags' is deprecated and will be removed in release 23.05. Please use a empty list instead '[]'. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}"
+                []
+            else
+              cmakeFlags;
+
+          crossFlags = [
+            "-DCMAKE_SYSTEM_NAME=${lib.findFirst lib.isString "Generic" (lib.optional (!stdenv.hostPlatform.isRedox) stdenv.hostPlatform.uname.system)}"
+          ] ++ optionals (stdenv.hostPlatform.uname.processor != null) [
+            "-DCMAKE_SYSTEM_PROCESSOR=${stdenv.hostPlatform.uname.processor}"
+          ] ++ optionals (stdenv.hostPlatform.uname.release != null) [
+            "-DCMAKE_SYSTEM_VERSION=${stdenv.hostPlatform.uname.release}"
+          ] ++ optionals (stdenv.hostPlatform.isDarwin) [
+            "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}"
+          ] ++ optionals (stdenv.buildPlatform.uname.system != null) [
+            "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}"
+          ] ++ optionals (stdenv.buildPlatform.uname.processor != null) [
+            "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}"
+          ] ++ optionals (stdenv.buildPlatform.uname.release != null) [
+            "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}"
+          ];
+        in
+          explicitFlags
+          ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) crossFlags;
+```
