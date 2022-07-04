@@ -1,34 +1,47 @@
 From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unzip: no-lchmod build flag
-Date: Mon, 04 Jul 2022 22:01:14 +0000
-Message-ID: <180172.patch.5bb06a6970f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openasar: remove unzip hotfix
+Date: Mon, 04 Jul 2022 22:01:15 +0000
+Message-ID: <180172.patch.aacc2f67f860@nixpkgs.nixlore.dev>
 In-Reply-To: <180172@nixpkgs.nixlore.dev>
 References: <180172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180172/commits/5bb06a6970f5a2927bd412faeed17ac0d157553d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180172/commits/aacc2f67f860fc744e875ca366a2d8fd2b8f4c07
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/archivers/unzip/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../instant-messengers/discord/openasar.nix          | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/archivers/unzip/default.nix b/pkgs/tools/archivers/unzip/default.nix
-index 2f2581f04a59..f84f55583f5d 100644
---- a/pkgs/tools/archivers/unzip/default.nix
-+++ b/pkgs/tools/archivers/unzip/default.nix
-@@ -60,7 +60,10 @@ stdenv.mkDerivation rec {
-     "generic"
-     "D_USE_BZ2=-DUSE_BZIP2"
-     "L_BZ2=-lbz2"
--  ];
-+  ]
-+  # `lchmod` is not available on Linux, so we remove it to fix "not supported" errors (when the zip file contains symlinks).
-+  # Alpine (musl) and Debian (glibc) also add this flag.
-+  ++ lib.optionals stdenv.isLinux [ "LOCAL_UNZIP=-DNO_LCHMOD" ];
+diff --git a/pkgs/applications/networking/instant-messengers/discord/openasar.nix b/pkgs/applications/networking/instant-messengers/discord/openasar.nix
+index ba4b5f0ffd4e..664fe622ac3b 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/openasar.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/openasar.nix
+@@ -1,15 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, nodejs, bash, nodePackages, unzip }:
  
-   preConfigure = ''
-     sed -i -e 's@CF="-O3 -Wall -I. -DASM_CRC $(LOC)"@CF="-O3 -Wall -I. -DASM_CRC -DLARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 $(LOC)"@' unix/Makefile
+-let
+-  # OpenAsar fails with default unzip, throwing  "lchmod (file attributes) error: Operation not supported"
+-  unzipFix =
+-    if stdenv.isLinux then
+-      unzip.overrideAttrs (oldAttrs: {
+-        buildFlags = oldAttrs.buildFlags ++ [ "LOCAL_UNZIP=-DNO_LCHMOD" ];
+-      })
+-    else
+-      unzip;
+-in
+ stdenv.mkDerivation rec {
+   pname = "openasar";
+   version = "unstable-2022-06-27";
+@@ -24,7 +14,7 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     # Hardcode unzip path
+     substituteInPlace ./src/updater/moduleUpdater.js \
+-      --replace \'unzip\' \'${unzipFix}/bin/unzip\'
++      --replace \'unzip\' \'${unzip}/bin/unzip\'
+     # Remove auto-update feature
+     echo "module.exports = async () => log('AsarUpdate', 'Removed');" > ./src/asarUpdate.js
+   '';
