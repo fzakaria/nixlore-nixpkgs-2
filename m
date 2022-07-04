@@ -1,30 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodejs-12_x: remove
-Date: Mon, 04 Jul 2022 15:01:52 +0000
-Message-ID: <180066.c1173916074@nixpkgs.nixlore.dev>
-In-Reply-To: <180066@nixpkgs.nixlore.dev>
-References: <180066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-auth: remove pyopenssl
+Date: Mon, 04 Jul 2022 15:07:24 +0000
+Message-ID: <180124.merged.1656947244@nixpkgs.nixlore.dev>
+In-Reply-To: <180124@nixpkgs.nixlore.dev>
+References: <180124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180066#issuecomment-1173916074
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180124
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180066` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  1 package failed to build:
-
-- ldgallery
-
-  3 packages built:
-
-- airfield
-- base16-builder
-- github-runner
+Merged into master as d86fe16685a5ca673191f5c0ce4cf71aedf9cbfa.
