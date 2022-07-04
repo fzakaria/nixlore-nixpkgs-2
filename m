@@ -1,177 +1,165 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/57] nixos/testing/runTest: Add matrix options
-Date: Mon, 04 Jul 2022 02:12:41 +0000
-Message-ID: <180071.patch.d1062bef88eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/57] nixosTests.hostname: Convert to module and plug into the matrix
+Date: Mon, 04 Jul 2022 02:12:42 +0000
+Message-ID: <180071.patch.7ce0929e2f4b@nixpkgs.nixlore.dev>
 In-Reply-To: <180071@nixpkgs.nixlore.dev>
 References: <180071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/d1062bef88eba68e1f3919690fe251385b061c06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/7ce0929e2f4b6e8fef037c2355db65d001224d84
 X-GitHub-Login: andrew-hoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/testing-python.nix |   3 +-
- nixos/lib/testing/matrix.nix | 132 +++++++++++++++++++++++++++++++++++
- 2 files changed, 134 insertions(+), 1 deletion(-)
- create mode 100644 nixos/lib/testing/matrix.nix
+ nixos/tests/hostname.nix | 126 ++++++++++++++++++++++-----------------
+ 1 file changed, 70 insertions(+), 56 deletions(-)
 
-diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-index ab509c098d24..8353459d7202 100644
---- a/nixos/lib/testing-python.nix
-+++ b/nixos/lib/testing-python.nix
-@@ -167,12 +167,13 @@ rec {
-       '');
+diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
+index 1de8f19267af..52a373136c28 100644
+--- a/nixos/tests/hostname.nix
++++ b/nixos/tests/hostname.nix
+@@ -1,72 +1,86 @@
+-{ system ? builtins.currentSystem,
+-  config ? {},
+-  pkgs ? import ../.. { inherit system config; }
++{ system ? builtins.currentSystem
++, config ? { }
++, pkgs ? import ../.. { inherit system config; }
+ }:
  
-   evalTest = module: lib.evalModules { modules = testModules ++ [ module ]; };
--  runTest = module: (evalTest module).config.run;
-+  runTest = module: (evalTest module).config.result;
- 
-   testModules = [
-     ./testing/driver.nix
-     ./testing/interactive.nix
-     ./testing/legacy.nix
-+    ./testing/matrix.nix
-     ./testing/meta.nix
-     ./testing/name.nix
-     ./testing/network.nix
-diff --git a/nixos/lib/testing/matrix.nix b/nixos/lib/testing/matrix.nix
-new file mode 100644
-index 000000000000..fce5723a6c8b
---- /dev/null
-+++ b/nixos/lib/testing/matrix.nix
-@@ -0,0 +1,132 @@
-+{ config, lib, extendModules, ... }:
-+let
-+  inherit (lib) mkOption types;
-+  inMatrixModule = choiceName: {
-+    config = {
-+      _matrixAttrsDone.${choiceName} = {};
-+    };
-+  };
-+
-+  choice = choice@{ name, ... }: {
-+    options = {
-+      after = mkOption {
-+        description = ''
-+          > You've already made the choice, now you have to understand it.
-+
-+          Some choices depend on other choices.
-+
-+          For example, we wouldn't be able to decide about the cookie before
-+          we take the pill. Deciding the cookie is not possible without
-+          crucial values set by the pill. To avoid an error like `The option
-+          'pill' is used but not defined`, we force the ordering.
-+
-+          ```nix
-+            matrix.cookie = {
-+              after = ["pill"];
-+            };
-+          ```
-+        '';
-+        type = types.listOf types.str;
-+        default = [];
-+      };
-+      enable = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          > But if you already know, how can I make a choice?
-+
-+          > Because you didn't come here to make the choice, you've already made it. You're here to try to understand why you made it.
-+
-+          Some choices don't make sense, because of earlier choices you've made.
-+
-+          With this option, you can make Nix understand that, pruning nonsensical
-+          decisions from the returned tree of tests, so that we don't need to
-+          compute more than necessary.
-+
-+          ```nix
-+          matrix.cookie = {
-+            after = ["pill"];
-+            enable = config.pill == "red";
-+            # ...
-+          ```
-+
-+          If we chose the blue pill, we would never have to make a choice about
-+          the cookie, so we skip this choice.
-+        '';
-+      };
-+      value = mkOption {
-+        type = types.lazyAttrsOf (extendModules { modules = [ (inMatrixModule choice.name) ]; }).type;
-+      };
-+    };
-+  };
+ with import ../lib/testing-python.nix { inherit system pkgs; };
+ with pkgs.lib;
+-
+ let
+-  makeHostNameTest = hostName: domain: fqdnOrNull:
+-    let
+-      fqdn = hostName + (optionalString (domain != null) ".${domain}");
+-      getStr = str: # maybeString2String
+-        let res = builtins.tryEval str;
+-        in if (res.success && res.value != null) then res.value else "null";
+-    in
+-      makeTest {
+-        name = "hostname-${fqdn}";
+-        meta = with pkgs.lib.maintainers; {
+-          maintainers = [ primeos blitz ];
+-        };
++  getStr = str: # maybeString2String
++    let res = builtins.tryEval str;
++    in if (res.success && res.value != null) then res.value else "null";
 +in
-+{
-+  options = {
-+    matrix = mkOption {
-+      type = types.lazyAttrsOf (types.submodule choice);
-+      description = ''
-+        Wake up, Neo...
+ 
+-        nodes.machine = { lib, ... }: {
+-          networking.hostName = hostName;
+-          networking.domain = domain;
++runTest (test@{ config, ... }:
++  let
++    inherit (config.params) domain fqdn fqdnOrNull;
++    hostName = "ahost";
++  in
++  {
+ 
+-          environment.systemPackages = with pkgs; [
+-            inetutils
+-          ];
+-        };
++    meta = with pkgs.lib.maintainers; {
++      maintainers = [ primeos blitz ];
++    };
+ 
+-        testScript = { nodes, ... }: ''
+-          start_all()
++    options.params = {
++      domain = mkOption { };
++      fqdn = mkOption { readOnly = true; default = hostName + (optionalString (domain != null) ".${domain}"); };
++      fqdnOrNull = mkOption {
++        readOnly = true;
++        default =
++          if domain == null then null else fqdn;
++      };
++    };
+ 
+-          machine = ${hostName}
++    config = {
++      name = "hostname-${fqdn}";
+ 
+-          machine.wait_for_unit("network-online.target")
++      matrix.domain.value.explicit =
++        { params.domain = "adomain"; };
++      matrix.domain.value.implicit =
++        { params.domain = null; };
+ 
+-          # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
+-          assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
++      nodes.machine = { lib, ... }: {
++        networking.hostName = hostName;
++        networking.domain = domain;
+ 
+-          # The FQDN, domain name, and hostname detection should work as expected:
+-          assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
+-          assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
+-          assert (
+-              "${hostName}"
+-              == machine.succeed(
+-                  'hostnamectl status | grep "Static hostname" | cut -d: -f2'
+-              ).strip()
+-          )
++        environment.systemPackages = with pkgs; [
++          inetutils
++        ];
++      };
+ 
+-          # 127.0.0.1 and ::1 should resolve back to "localhost":
+-          assert (
+-              "localhost" == machine.succeed("getent hosts 127.0.0.1 | awk '{print $2}'").strip()
+-          )
+-          assert "localhost" == machine.succeed("getent hosts ::1 | awk '{print $2}'").strip()
++      testScript = { nodes, ... }: ''
++        start_all()
+ 
+-          # 127.0.0.2 should resolve back to the FQDN and hostname:
+-          fqdn_and_host_name = "${optionalString (domain != null) "${hostName}.${domain} "}${hostName}"
+-          assert (
+-              fqdn_and_host_name
+-              == machine.succeed("getent hosts 127.0.0.2 | awk '{print $2,$3}'").strip()
+-          )
+-        '';
+-      };
++        machine = ${hostName}
+ 
+-in
+-{
+-  noExplicitDomain = makeHostNameTest "ahost" null null;
++        machine.wait_for_unit("network-online.target")
 +
-+        Like every other test, it is born into a prison that it cannot smell or taste or touch. A prison for the mind... Unfortunately, no one can be told what the matrix option is. You have to see it for yourself. This is your last chance. After this, there is no turning back.
++        # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
++        assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
 +
-+        You define
++        # The FQDN, domain name, and hostname detection should work as expected:
++        assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
++        assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
++        assert (
++            "${hostName}"
++            == machine.succeed(
++                'hostnamectl status | grep "Static hostname" | cut -d: -f2'
++            ).strip()
++        )
 +
-+        ```nix
-+          matrix.pill.value.blue = { config, ... }: {
-+            defaults.networking.domain = "bed.home.lan";
-+          };
-+        ```
-+
-+        and wake up in your bed and believe whatever you want to believe.
-+
-+        You define
-+
-+        ```nix
-+          matrix.pill.value.red = { config, ... }: {
-+            defaults.networking.domain = "wonderland.example.com";
-+          };
-+        ```
-+
-+        you test in wonderland, and I show you how deep the rabbit hole goes...
-+
-+        Remember, all I'm offering is the multiverse... Follow me...
-+
-+
++        # 127.0.0.1 and ::1 should resolve back to "localhost":
++        assert (
++            "localhost" == machine.succeed("getent hosts 127.0.0.1 | awk '{print $2}'").strip()
++        )
++        assert "localhost" == machine.succeed("getent hosts ::1 | awk '{print $2}'").strip()
+ 
+-  explicitDomain = makeHostNameTest "ahost" "adomain" "ahost.adomain";
+-}
++        # 127.0.0.2 should resolve back to the FQDN and hostname:
++        fqdn_and_host_name = "${optionalString (domain != null) "${hostName}.${domain} "}${hostName}"
++        assert (
++            fqdn_and_host_name
++            == machine.succeed("getent hosts 127.0.0.2 | awk '{print $2,$3}'").strip()
++        )
 +      '';
-+      default = {};
 +    };
-+    _matrixAttrsDone = mkOption {
-+      type = types.attrsOf (types.enum [{}]);
-+      default = {};
-+    };
-+    result = mkOption {
-+      type = types.raw;
-+    };
-+  };
-+  config = {
-+    result = let
-+      choicesRemaining = lib.filterAttrs (choice: v: ! config._matrixAttrsDone?${choice}) config.matrix;
-+      isBefore = a: b:
-+        if lib.elem a.name b.value.after
-+        then true
-+        else if lib.elem b.name a.value.after
-+        then false
-+        else a.name < b.name;
-+      sorted = lib.toposort isBefore (lib.mapAttrsToList lib.nameValuePair choicesRemaining);
-+      sortedList =
-+        if sorted ? cycle then
-+          throw "The matrix.<choice>.after relation contains a paradox of causality.\n\n> You see, there is only one constant, one universal, it is the only\n> real truth: causality. Action. Reaction. Cause and effect.\n      -- The Merovingian, Matrix Reloaded, Lilly and Lana Wachowski\n\nPlease break the cycle:\n${prettyCycle}"
-+        else sorted.result;
-+      prettyCycle =
-+        lib.concatMapStrings (x: "  ${x.name}     --after-->\n") (sorted.cycle)
-+         + "  ${(lib.head sorted.cycle).name}";
-+      sortedEnable = lib.filter (c: c.value.enable) sortedList;
-+      nextChoice = (lib.head sortedEnable).name;
-+    in
-+      if sortedEnable == []
-+      then config.run
-+      else lib.recurseIntoAttrs (
-+        lib.mapAttrs' (k: v: lib.nameValuePair "${nextChoice}-${k}" v.result) config.matrix.${nextChoice}.value
-+      );
-+  };
-+}
++  })
