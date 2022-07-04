@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.bin.xdvi: pull upstream darwin fix for -fno-common toolchains
-Date: Mon, 04 Jul 2022 23:11:33 +0000
-Message-ID: <179943.merged.1656976293@nixpkgs.nixlore.dev>
-In-Reply-To: <179943@nixpkgs.nixlore.dev>
-References: <179943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] spidermonkey: update to 102 and fix build under macOS
+Date: Mon, 04 Jul 2022 23:38:03 +0000
+Message-ID: <179822.c1174460452@nixpkgs.nixlore.dev>
+In-Reply-To: <179822@nixpkgs.nixlore.dev>
+References: <179822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179943
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179822#issuecomment-1174460452
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d8f0ff8fff296197850b4d26b3aab737a7e072e.
+Passing `--with-system-icu` and `--with-system-nspr` should be possible. We do use that on `buildMozillaMach`, also for 91 and 102 ESR releases. But we also only build for the two Linux targets.
