@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin: fix arm{,64} compilation
-Date: Mon, 04 Jul 2022 17:12:34 +0000
-Message-ID: <177902.merged.1656954754@nixpkgs.nixlore.dev>
-In-Reply-To: <177902@nixpkgs.nixlore.dev>
-References: <177902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irssi: 1.2.3 -> 1.4.1
+Date: Mon, 04 Jul 2022 18:56:54 +0000
+Message-ID: <177772.rc913230627@nixpkgs.nixlore.dev>
+In-Reply-To: <177772.rc901029342@nixpkgs.nixlore.dev>
+References: <177772@nixpkgs.nixlore.dev> <177772.rc901029342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177902
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177772#discussion_r913230627
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as faa274adf34dfefae9ab69693cf03896d3c14e88.
+> diff --git a/pkgs/applications/networking/irc/irssi/default.nix b/pkgs/applications/networking/irc/irssi/default.nix
+> @@ -1,40 +1,57 @@
+> [...]
+>    configureFlags = [
+> -    "--with-proxy"
+> -    "--with-bot"
+> -    "--with-perl=yes"
+> -    "--with-otr=yes"
+> -    "--enable-true-color"
+> +    "-Dwith-proxy=yes"
+> +    "-Dwith-bot=yest"
+
+It's, thanks for the feedback.
