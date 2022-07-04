@@ -1,27 +1,23 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcolor3 not working on wayland
-Date: Mon, 13 Jun 2022 12:25:11 +0000
-Message-ID: <146670.c1153850616@nixpkgs.nixlore.dev>
-In-Reply-To: <146670@nixpkgs.nixlore.dev>
-References: <146670@nixpkgs.nixlore.dev>
+Subject: Re: Package request: helix
+Date: Mon, 04 Jul 2022 01:09:40 +0000
+Message-ID: <146828.c1173225387@nixpkgs.nixlore.dev>
+In-Reply-To: <146828@nixpkgs.nixlore.dev>
+References: <146828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146670#issuecomment-1153850616
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146828#issuecomment-1173225387
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested it just now and it worked out of the box for me. I am using sway with xdg-portal, xdg-portal-gtk, and xdg-desktop-portal-wlr. I have these two variables, which are imported to the user systemd daemon:
+I installed helix via this package and ran `hx -g fetch` and it complains about the helix runtiem directory being read only...
 
-```bash
-# https://github.com/emersion/xdg-desktop-portal-wlr/issues/20
-export XDG_CURRENT_DESKTOP=sway
-# https://github.com/emersion/xdg-desktop-portal-wlr/pull/11
-export XDG_SESSION_TYPE=wayland
-
-systemctl --user import-environment XDG_CURRENT_DESKTOP XDG_SESSION_TYPE # And other variables...
-systemctl --user start sway-session.target # Eventually starts xdg-desktop-portal*
 ```
+Error: Failed to fetch some grammar(s)
 
-I agreed the setup is way too manual for NixOS, but I'm not sure about the right way to go about it
+Caused by:
+    0: Could not create grammar directory "/nix/store/k2w2nr3x2d9yhm3lj2xn3v43kx9wga3q-helix-22.03/lib/runtime/grammars/sources/toml"
+    1: Read-only file system (os error 30)
+```
