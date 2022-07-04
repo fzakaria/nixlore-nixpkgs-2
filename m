@@ -1,17 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Can=E2=80=99t_login_as_user_with_LightDM?=
-Date: Mon, 04 Jul 2022 12:43:45 +0000
-Message-ID: <180016.c1173777681@nixpkgs.nixlore.dev>
-In-Reply-To: <180016@nixpkgs.nixlore.dev>
-References: <180016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/openwebrx: add more codecs
+Date: Mon, 04 Jul 2022 13:01:30 +0000
+Message-ID: <180039.rc912982720@nixpkgs.nixlore.dev>
+In-Reply-To: <180039.rc912899300@nixpkgs.nixlore.dev>
+References: <180039@nixpkgs.nixlore.dev> <180039.rc912899300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180016#issuecomment-1173777681
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180039#discussion_r912982720
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm yeah I'm not sure then. It's quite hard to track xmonad's history since it's part of the mega haskel packages file.
+> diff --git a/pkgs/applications/radio/m17-cxx-demod/default.nix b/pkgs/applications/radio/m17-cxx-demod/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "mobilinkd";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-mvppkFBmmPVqvlqIqrbwGrOBih5zS5sZrV/usEhHiws=";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake pkg-config boost ];
 
-Are you able to move your xmonad config and try a config that's default/minimal :shrug:
+I was asking you about boost in person yesterday. boost is mostly compile-time C++ templates, not a shared library.
