@@ -1,43 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.django_3: 3.2.13 -> 3.2.14
-Date: Mon, 04 Jul 2022 10:50:32 +0000
-Message-ID: <180105.patch.8f3b6c83d94d@nixpkgs.nixlore.dev>
-In-Reply-To: <180105@nixpkgs.nixlore.dev>
-References: <180105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: start deprecating non-list cmakeFlags
+Date: Mon, 04 Jul 2022 10:54:10 +0000
+Message-ID: <180067.rc912884032@nixpkgs.nixlore.dev>
+In-Reply-To: <180067.patch.3173c3b6b61c@nixpkgs.nixlore.dev>
+References: <180067@nixpkgs.nixlore.dev> <180067.patch.3173c3b6b61c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180105/commits/8f3b6c83d94d617071e29efa436efbd6c430b005
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180067#discussion_r912884032
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.djangoproject.com/weblog/2022/jul/04/security-releases/
-https://docs.djangoproject.com/en/dev/releases/3.2.14/
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -330,6 +330,26 @@ else let
+> [...]
+> +        ++ optionals (stdenv.hostPlatform.isDarwin)
+> +          [ "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}" ]
+> +        ++ optionals (stdenv.buildPlatform.uname.system != null)
+> +          [ "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}" ]
+> +        ++ optionals (stdenv.buildPlatform.uname.processor != null)
+> +          [ "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}" ]
+> +        ++ optionals (stdenv.buildPlatform.uname.release != null)
+> +          [ "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}" ]
 
-Fixes: CVE-2022-34265
----
- pkgs/development/python-modules/django/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index 25f2533ad7d9..07a92db7eeb4 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "3.2.13";
-+  version = "3.2.14";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "Django";
-     inherit version;
--    sha256 = "sha256-bZNJegqb9roOCxopzM3EDvv8dilyVbEwmzqISmiOxLY=";
-+    sha256 = "sha256-Z3GCuotbKFpOBy86wXzu5q/xtc53/Rc8xbai09wCL88=";
-   };
- 
-   patches = lib.optional withGdal
+I actually liked the more compact form it had before more
