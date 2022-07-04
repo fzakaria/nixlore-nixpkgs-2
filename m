@@ -1,39 +1,63 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.typogrify: reduce dependencies
-Date: Mon, 04 Jul 2022 14:19:33 +0000
-Message-ID: <180120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.typogrify: reduce dependencies
+Date: Mon, 04 Jul 2022 14:19:34 +0000
+Message-ID: <180120.patch.ed488f48566c@nixpkgs.nixlore.dev>
+In-Reply-To: <180120@nixpkgs.nixlore.dev>
+References: <180120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180120/commits/ed488f48566cc3bb61028d6bb1f25d785aaafce2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180120
-base-commit: f235128594343d69a786b114dca3e3a27c8b2afb
+ .../python-modules/typogrify/default.nix          | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/typogrify/default.nix b/pkgs/development/python-modules/typogrify/default.nix
+index 25445d8a7d29..81425b22f181 100644
+--- a/pkgs/development/python-modules/typogrify/default.nix
++++ b/pkgs/development/python-modules/typogrify/default.nix
+@@ -1,32 +1,33 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, isPyPy
+-, django
+ , smartypants
+-, jinja2
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "typogrify";
+   version = "2.0.7";
+-  disabled = isPyPy;
++
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "8be4668cda434163ce229d87ca273a11922cb1614cb359970b7dc96eed13cb38";
+   };
+ 
+-  propagatedBuildInputs = [ django smartypants jinja2 ];
++  propagatedBuildInputs = [
++    smartypants
++  ];
+ 
+   # Wants to set up Django
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "typogrify.filters" ];
++
+   meta = with lib; {
+     description = "Filters to enhance web typography, including support for Django & Jinja templates";
+     homepage = "https://github.com/mintchaos/typogrify";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ dotlambda ];
+   };
+-
+ }
