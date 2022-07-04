@@ -1,27 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: start deprecating non-list cmakeFlags
-Date: Mon, 04 Jul 2022 15:34:33 +0000
-Message-ID: <180067.rc913107750@nixpkgs.nixlore.dev>
-In-Reply-To: <180067.rc913060489@nixpkgs.nixlore.dev>
-References: <180067@nixpkgs.nixlore.dev> <180067.rc913060489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.python-whois: 0.7.3 -> 0.8.0
+Date: Mon, 04 Jul 2022 15:43:50 +0000
+Message-ID: <180119.c1173952552@nixpkgs.nixlore.dev>
+In-Reply-To: <180119@nixpkgs.nixlore.dev>
+References: <180119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180067#discussion_r913107750
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180119#issuecomment-1173952552
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -330,6 +330,18 @@ else let
-> [...]
->          ++ optional (elem "target" configurePlatforms) "--target=${stdenv.targetPlatform.config}";
->  
-> +      cmakeFlags = let inherit (lib) optionals; in
-> +        (/**/ if lib.isString cmakeFlags then lib.warn "String 'cmakeFlags' is deprecated and will be removed in release 23.05. Please use a list of strings. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}" [cmakeFlags]
-> +         else if cmakeFlags == null      then lib.warn "Null 'cmakeFlags' is deprecated and will be removed in release 23.05. Please use a empty list instead '[]'. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}" []
-> +         else                                 cmakeFlags)
-> +        ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) ([ "-DCMAKE_SYSTEM_NAME=${lib.findFirst lib.isString "Generic" (lib.optional (!stdenv.hostPlatform.isRedox) stdenv.hostPlatform.uname.system)}"]
-> +        ++ optionals (stdenv.hostPlatform.uname.processor != null)  [ "-DCMAKE_SYSTEM_PROCESSOR=${stdenv.hostPlatform.uname.processor}" ]
+Result of `nixpkgs-review pr 180119` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done
+  3 packages built:
+
+- offensive-azure
+- python310Packages.python-whois
+- python39Packages.python-whois
