@@ -1,40 +1,34 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk-engine-murrine: move intltool to nativeBuildInputs, set strictDeps
-Date: Mon, 04 Jul 2022 11:45:44 +0000
-Message-ID: <180113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk-engine-murrine: move intltool to nativeBuildInputs, set strictDeps
+Date: Mon, 04 Jul 2022 11:45:45 +0000
+Message-ID: <180113.patch.47342c280a91@nixpkgs.nixlore.dev>
+In-Reply-To: <180113@nixpkgs.nixlore.dev>
+References: <180113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180113/commits/47342c280a91a1a8fa0ecf2f7f78dfb27c18310a
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] riscv64-linux (cross)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180113
-base-commit: a15c5b061fa59b4c5f3a6d9f0c98056e5d2b7d5f
+ pkgs/development/libraries/gtk-engine-murrine/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gtk-engine-murrine/default.nix b/pkgs/development/libraries/gtk-engine-murrine/default.nix
+index 8d40499fb626..5cbd4302dbaa 100644
+--- a/pkgs/development/libraries/gtk-engine-murrine/default.nix
++++ b/pkgs/development/libraries/gtk-engine-murrine/default.nix
+@@ -9,8 +9,9 @@ stdenv.mkDerivation rec {
+     sha256 = "129cs5bqw23i76h3nmc29c9mqkm9460iwc8vkl7hs4xr07h8mip9";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ intltool gtk2 ];
++  strictDeps = true;
++  nativeBuildInputs = [ pkg-config intltool ];
++  buildInputs = [ gtk2 ];
+ 
+   meta = {
+     description = "A very flexible theme engine";
