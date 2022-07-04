@@ -1,17 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nicotine-plus: 3.2.1 -> 3.2.2
-Date: Mon, 04 Jul 2022 19:53:00 +0000
-Message-ID: <179739.c1174208127@nixpkgs.nixlore.dev>
-In-Reply-To: <179739@nixpkgs.nixlore.dev>
-References: <179739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] spidermonkey: update to 102 and fix build under macOS
+Date: Mon, 04 Jul 2022 19:56:46 +0000
+Message-ID: <179822.rc913247739@nixpkgs.nixlore.dev>
+In-Reply-To: <179822.patch.78c990c41186@nixpkgs.nixlore.dev>
+References: <179822@nixpkgs.nixlore.dev> <179822.patch.78c990c41186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179739#issuecomment-1174208127
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179822#discussion_r913247739
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's worth noting that we can use a GTK4 version of nicotine by setting `NICOTINE_GTK_VERSION=4`. Do we want to support that as well ?
+> diff --git a/pkgs/development/interpreters/spidermonkey/common.nix b/pkgs/development/interpreters/spidermonkey/common.nix
+> @@ -40,12 +43,15 @@ stdenv.mkDerivation rec {
+>      m4
 
-I'm not sure, but that can be another PR.
+Does not appear to be needed on 78.
