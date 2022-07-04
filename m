@@ -1,41 +1,59 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nodejs-12_x: remove
-Date: Mon, 04 Jul 2022 01:34:38 +0000
-Message-ID: <180066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] github-runner: remove nodejs-12_x references
+Date: Mon, 04 Jul 2022 01:34:39 +0000
+Message-ID: <180066.patch.9d8c5fee6b5e@nixpkgs.nixlore.dev>
+In-Reply-To: <180066@nixpkgs.nixlore.dev>
+References: <180066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180066/commits/9d8c5fee6b5e587a52a9eb39ba84715fcff2ca24
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Reached EOL 2022/04/30 and was marked as insecure in #167110
-
-`cz-cli` can probably be removed as well, because… just build it and tell me that it works, right now.
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180066
-base-commit: be77a35772df0d4afd0272da9e90af60c45756e2
+ .../continuous-integration/github-runner/default.nix     | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+index 5b33c02809eb..1687fb7c52fc 100644
+--- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+@@ -19,10 +19,6 @@
+ , zlib
+ , writeShellApplication
+ , nuget-to-nix
+-# Keeping this option until upstream removes support for EoL Node.js 12 entirely
+-# Also refer to: https://github.com/actions/runner/pull/1716
+-, withNode12 ? false
+-, nodejs-12_x
+ }:
+ let
+   nugetSource = linkFarmFromDrvs "nuget-packages" (
+@@ -192,9 +188,6 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
+       # "JavaScript Actions in Alpine containers are only supported on x64 Linux runners. Detected Linux Arm64"
+       "GitHub.Runner.Common.Tests.Worker.StepHostL0.DetermineNodeRuntimeVersionInAlpineContainerAsync"
+-    ]
+-    ++ lib.optionals (!withNode12) [
+-      "GitHub.Runner.Common.Tests.ProcessExtensionL0.SuccessReadProcessEnv"
+     ];
+   checkInputs = [ git ];
+ 
+@@ -202,7 +195,6 @@ stdenv.mkDerivation rec {
+     runHook preCheck
+ 
+     mkdir -p _layout/externals
+-    ${lib.optionalString withNode12 "ln -s ${nodejs-12_x} _layout/externals/node12"}
+     ln -s ${nodejs-16_x} _layout/externals/node16
+ 
+     printf 'Disabled tests:\n%s\n' '${lib.concatMapStringsSep "\n" (x: " - ${x}") disabledTests}'
+@@ -251,7 +243,6 @@ stdenv.mkDerivation rec {
+     # externals/node{12,16}. As opposed to the official releases, we don't
+     # link the Alpine Node flavors.
+     mkdir -p $out/externals
+-    ${lib.optionalString withNode12 "ln -s ${nodejs-12_x} $out/externals/node12"}
+     ln -s ${nodejs-16_x} $out/externals/node16
+ 
+     # Install Nodejs scripts called from workflows
