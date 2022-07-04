@@ -1,31 +1,22 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/trivial: Update oldestSupportedRelease
-Date: Mon, 04 Jul 2022 18:08:13 +0000
-Message-ID: <180152.patch.68da5b2a225a@nixpkgs.nixlore.dev>
-In-Reply-To: <180152@nixpkgs.nixlore.dev>
-References: <180152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: start deprecating non-list cmakeFlags
+Date: Mon, 04 Jul 2022 18:14:47 +0000
+Message-ID: <180067.rc913194669@nixpkgs.nixlore.dev>
+In-Reply-To: <180067.patch.3173c3b6b61c@nixpkgs.nixlore.dev>
+References: <180067@nixpkgs.nixlore.dev> <180067.patch.3173c3b6b61c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180152/commits/68da5b2a225a7865898623a7aba92eaa494ee84a
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180067#discussion_r913194669
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/trivial.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -342,19 +356,6 @@ else let
+>        outputHashAlgo = attrs.outputHashAlgo or "sha256";
+>        outputHashMode = attrs.outputHashMode or "recursive";
+>      } // lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
+> -      cmakeFlags =
 
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index ec5dd5a5a5ed..5d4fad8266bc 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -179,7 +179,7 @@ rec {
-      they take effect as soon as the oldest release reaches end of life. */
-   oldestSupportedRelease =
-     # Update on master only. Do not backport.
--    2111;
-+    2205;
- 
-   /* Whether a feature is supported in all supported releases (at the time of
-      release branch-off, if applicable). See `oldestSupportedRelease`. */
+Heh, in this diff it looks like it was previously only applied when cross-compiling? Am I missing something here?
