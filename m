@@ -1,184 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aresponses: 2.1.5 -> 2.1.6
-Date: Mon, 04 Jul 2022 16:11:15 +0000
-Message-ID: <180133.c1173974536@nixpkgs.nixlore.dev>
-In-Reply-To: <180133@nixpkgs.nixlore.dev>
-References: <180133@nixpkgs.nixlore.dev>
+Subject: google-cloud-cpp is our of date
+Date: Mon, 04 Jul 2022 16:12:51 +0000
+Message-ID: <180138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180133#issuecomment-1173974536
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180138
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Checklist
 
-  3 packages marked as broken and skipped:
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-- home-assistant-component-tests.bsblan
-- python310Packages.net2grid
-- python39Packages.net2grid
+###### Project name
+`nix search` name: google-cloud-cpp
+current version: 1.38.0
+desired version: 1.42.0
 
-  160 packages built:
+###### Notify maintainers
+maintainers: @cpcloud
 
-- home-assistant-component-tests.adguard
-- home-assistant-component-tests.airvisual
-- home-assistant-component-tests.ambee
-- home-assistant-component-tests.ambient_station
-- home-assistant-component-tests.directv
-- home-assistant-component-tests.elgato
-- home-assistant-component-tests.flo
-- home-assistant-component-tests.flunearyou
-- home-assistant-component-tests.gdacs
-- home-assistant-component-tests.geo_json_events
-- home-assistant-component-tests.geonetnz_quakes
-- home-assistant-component-tests.geonetnz_volcano
-- home-assistant-component-tests.github
-- home-assistant-component-tests.homewizard
-- home-assistant-component-tests.ipp
-- home-assistant-component-tests.iqvia
-- home-assistant-component-tests.launch_library
-- home-assistant-component-tests.logi_circle
-- home-assistant-component-tests.modern_forms
-- home-assistant-component-tests.notion
-- home-assistant-component-tests.nsw_rural_fire_service_feed
-- home-assistant-component-tests.open_meteo
-- home-assistant-component-tests.openuv
-- home-assistant-component-tests.p1_monitor
-- home-assistant-component-tests.pure_energie
-- home-assistant-component-tests.pvoutput
-- home-assistant-component-tests.rainmachine
-- home-assistant-component-tests.rdw
-- home-assistant-component-tests.recollect_waste
-- home-assistant-component-tests.ridwell
-- home-assistant-component-tests.roku
-- home-assistant-component-tests.seventeentrack
-- home-assistant-component-tests.simplisafe
-- home-assistant-component-tests.smarttub
-- home-assistant-component-tests.sonarr
-- home-assistant-component-tests.tailscale
-- home-assistant-component-tests.tautulli
-- home-assistant-component-tests.tesla_wall_connector
-- home-assistant-component-tests.tile
-- home-assistant-component-tests.traccar
-- home-assistant-component-tests.twentemilieu
-- home-assistant-component-tests.uptimerobot
-- home-assistant-component-tests.version
-- home-assistant-component-tests.watttime
-- home-assistant-component-tests.wled
-- home-assistant-component-tests.xbox
-- python310Packages.adguardhome
-- python310Packages.aio-geojson-client
-- python310Packages.aio-geojson-generic-client
-- python310Packages.aio-geojson-geonetnz-quakes
-- python310Packages.aio-geojson-geonetnz-volcano
-- python310Packages.aio-geojson-nsw-rfs-incidents
-- python310Packages.aio-georss-client
-- python310Packages.aio-georss-gdacs
-- python310Packages.aioambient
-- python310Packages.aioflo
-- python310Packages.aiogithubapi
-- python310Packages.aiomodernforms
-- python310Packages.aionotion
-- python310Packages.aiopyarr
-- python310Packages.aiorecollect
-- python310Packages.aioridwell
-- python310Packages.aioskybell
-- python310Packages.aiowatttime
-- python310Packages.ambee
-- python310Packages.aresponses
-- python310Packages.autarco
-- python310Packages.bsblan
-- python310Packages.directv
-- python310Packages.eiswarnung
-- python310Packages.elgato
-- python310Packages.gridnet
-- python310Packages.logi-circle
-- python310Packages.omnikinverter
-- python310Packages.open-meteo
-- python310Packages.p1monitor
-- python310Packages.pvo
-- python310Packages.py17track
-- python310Packages.pyaftership
-- python310Packages.pyairvisual
-- python310Packages.pyflunearyou
-- python310Packages.pyhaversion
-- python310Packages.pyipp
-- python310Packages.pyiqvia
-- python310Packages.pylaunches
-- python310Packages.pyopenuv
-- python310Packages.pytautulli
-- python310Packages.python-homewizard-energy
-- python310Packages.python-smarttub
-- python310Packages.pytile
-- python310Packages.pytraccar
-- python310Packages.pyuptimerobot
-- python310Packages.regenmaschine
-- python310Packages.rokuecp
-- python310Packages.seventeentrack
-- python310Packages.simplisafe-python
-- python310Packages.sonarr
-- python310Packages.tailscale
-- python310Packages.tesla-wall-connector
-- python310Packages.twentemilieu
-- python310Packages.vehicle
-- python310Packages.wled
-- python310Packages.xbox-webapi
-- python39Packages.adguardhome
-- python39Packages.aio-geojson-client
-- python39Packages.aio-geojson-generic-client
-- python39Packages.aio-geojson-geonetnz-quakes
-- python39Packages.aio-geojson-geonetnz-volcano
-- python39Packages.aio-geojson-nsw-rfs-incidents
-- python39Packages.aio-georss-client
-- python39Packages.aio-georss-gdacs
-- python39Packages.aioambient
-- python39Packages.aioflo
-- python39Packages.aiogithubapi
-- python39Packages.aiomodernforms
-- python39Packages.aionotion
-- python39Packages.aiopyarr
-- python39Packages.aiorecollect
-- python39Packages.aioridwell
-- python39Packages.aioskybell
-- python39Packages.aiowatttime
-- python39Packages.ambee
-- python39Packages.aresponses
-- python39Packages.autarco
-- python39Packages.bsblan
-- python39Packages.directv
-- python39Packages.eiswarnung
-- python39Packages.elgato
-- python39Packages.gridnet
-- python39Packages.logi-circle
-- python39Packages.omnikinverter
-- python39Packages.open-meteo
-- python39Packages.p1monitor
-- python39Packages.pvo
-- python39Packages.py17track
-- python39Packages.pyaftership
-- python39Packages.pyairvisual
-- python39Packages.pyflunearyou
-- python39Packages.pyhaversion
-- python39Packages.pyipp
-- python39Packages.pyiqvia
-- python39Packages.pylaunches
-- python39Packages.pyopenuv
-- python39Packages.pytautulli
-- python39Packages.python-homewizard-energy
-- python39Packages.python-smarttub
-- python39Packages.pytile
-- python39Packages.pytraccar
-- python39Packages.pyuptimerobot
-- python39Packages.regenmaschine
-- python39Packages.rokuecp
-- python39Packages.seventeentrack
-- python39Packages.simplisafe-python
-- python39Packages.sonarr
-- python39Packages.tailscale
-- python39Packages.tesla-wall-connector
-- python39Packages.twentemilieu
-- python39Packages.vehicle
-- python39Packages.wled
-- python39Packages.xbox-webapi
+@tobim who did the last update
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/180138
