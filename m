@@ -1,29 +1,18 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia: Add Reverse Prime Sync
-Date: Sun, 03 Jul 2022 20:11:31 +0000
-Message-ID: <165188.rc912531885@nixpkgs.nixlore.dev>
-In-Reply-To: <165188.patch.458c1628ee0a@nixpkgs.nixlore.dev>
-References: <165188@nixpkgs.nixlore.dev> <165188.patch.458c1628ee0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.rresult: 0.6.0 -> 0.7.0
+Date: Mon, 04 Jul 2022 16:07:29 +0000
+Message-ID: <165097.c1173971392@nixpkgs.nixlore.dev>
+In-Reply-To: <165097@nixpkgs.nixlore.dev>
+References: <165097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165188#discussion_r912531885
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165097#issuecomment-1173971392
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -139,9 +142,54 @@ in
-> [...]
-> +    hardware.nvidia.prime.reverse_sync.enable = mkOption {
-> +      type = types.bool;
-> +      default = false;
-> +      description = ''
-> +        Warning: This feature is relatively new, depending on your system this might
-> +        work poorly. AMD support, especially so.
-> +        See: https://forums.developer.nvidia.com/t/the-all-new-outputsink-feature-aka-reverse-prime/129828
-> +
+[`ocamlPackages.yaml`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/ocaml-modules/yaml/default.nix) is failing, but it is fixed on newer versions (https://github.com/avsm/ocaml-yaml/releases/tag/v3.0.1) (by having `rresult` removed).
+To fix it, I'll bump `ocamlPackages.yaml` version to `3.1`.
 
-I am not sure about this warning. We generally end up never updating those module descriptions, so I would remove this because the tendency is that eventually NVIDIA will fix their drivers (at least, I hope so).
-
-This is better documented in our Wiki.
+Once #180139 is merged. This PR needs to be rebased, and let's see how well it goes. :-)
