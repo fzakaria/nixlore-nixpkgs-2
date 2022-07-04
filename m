@@ -1,15 +1,15 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pywinrm: remove optional insecure dependency (kerberos)
-Date: Mon, 04 Jul 2022 20:03:20 +0000
-Message-ID: <180161.c1174230450@nixpkgs.nixlore.dev>
-In-Reply-To: <180161@nixpkgs.nixlore.dev>
-References: <180161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.yaml: 3.0.0 -> 3.1.0
+Date: Mon, 04 Jul 2022 20:08:59 +0000
+Message-ID: <180139.c1174242610@nixpkgs.nixlore.dev>
+In-Reply-To: <180139@nixpkgs.nixlore.dev>
+References: <180139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180161#issuecomment-1174230450
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180139#issuecomment-1174242610
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was done in [this PR](https://github.com/NixOS/nixpkgs/pull/178728) for offlineimap for the same reason
+This is hard to review as you’ve broken `fmt` there: #165068.
