@@ -1,15 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pls: 5.1.2 -> 5.2.0
-Date: Mon, 04 Jul 2022 12:06:21 +0000
-Message-ID: <180099.merged.1656936381@nixpkgs.nixlore.dev>
-In-Reply-To: <180099@nixpkgs.nixlore.dev>
-References: <180099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: start deprecating non-list cmakeFlags
+Date: Mon, 04 Jul 2022 12:10:35 +0000
+Message-ID: <180067.rc912940874@nixpkgs.nixlore.dev>
+In-Reply-To: <180067.rc912884032@nixpkgs.nixlore.dev>
+References: <180067@nixpkgs.nixlore.dev> <180067.rc912884032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180099
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180067#discussion_r912940874
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20e059fc35a4c5ecd84b391563b877287bf89296.
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -330,6 +330,26 @@ else let
+> [...]
+> +        ++ optionals (stdenv.hostPlatform.isDarwin)
+> +          [ "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}" ]
+> +        ++ optionals (stdenv.buildPlatform.uname.system != null)
+> +          [ "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}" ]
+> +        ++ optionals (stdenv.buildPlatform.uname.processor != null)
+> +          [ "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}" ]
+> +        ++ optionals (stdenv.buildPlatform.uname.release != null)
+> +          [ "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}" ]
+
+switched it to be more compact
