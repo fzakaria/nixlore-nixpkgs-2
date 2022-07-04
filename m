@@ -1,23 +1,30 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "nyarla" <nyarla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oil: 0.10.1 -> 0.11.0
-Date: Mon, 04 Jul 2022 07:22:06 +0000
-Message-ID: <179637.rc912698777@nixpkgs.nixlore.dev>
-In-Reply-To: <179637.rc911991717@nixpkgs.nixlore.dev>
-References: <179637@nixpkgs.nixlore.dev> <179637.rc911991717@nixpkgs.nixlore.dev>
+Subject: Re: yabridge-3.8.1 fails to build
+Date: Mon, 04 Jul 2022 07:41:05 +0000
+Message-ID: <179724.c1173464340@nixpkgs.nixlore.dev>
+In-Reply-To: <179724@nixpkgs.nixlore.dev>
+References: <179724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179637#discussion_r912698777
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179724#issuecomment-1173464340
+X-GitHub-Login: nyarla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
-> @@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
->  
->    strictDeps = true;
->    buildInputs = lib.optional withReadline readline;
-> -  configureFlags = lib.optional withReadline "--with-readline";
-> +  configureFlags = lib.optionals withReadline [ "--with-readline" ];
+This problem is incompatible version of boost.
 
-Commented my feelings there, thanks for the link :)
+yabridge 3.8.1 can compile with boost175 in my environment, but it can't build with latest version.
+
+I use this workaround for this issue:
+
+```nix
+    yabridge = pkgs.yabridge.override {
+      # temporary fix for 3.8.1
+      boost = pkgs.boost175;
+      pkgsi686Linux = {
+        boost = pkgs.pkgsi686Linux.boost175;
+        xorg.libxcb = pkgs.pkgsi686Linux.xorg.libxcb;
+      };
+    };
+```
