@@ -1,43 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.django_4: 4.0.5 -> 4.0.6
-Date: Mon, 04 Jul 2022 10:50:31 +0000
-Message-ID: <180105.patch.3086451764df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.django_3: 3.2.13 -> 3.2.14
+Date: Mon, 04 Jul 2022 10:50:32 +0000
+Message-ID: <180105.patch.8f3b6c83d94d@nixpkgs.nixlore.dev>
 In-Reply-To: <180105@nixpkgs.nixlore.dev>
 References: <180105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180105/commits/3086451764dfed1e5fc5d6721c013c62d632a6dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180105/commits/8f3b6c83d94d617071e29efa436efbd6c430b005
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://www.djangoproject.com/weblog/2022/jul/04/security-releases/
-https://docs.djangoproject.com/en/dev/releases/4.0.6/
+https://docs.djangoproject.com/en/dev/releases/3.2.14/
 
 Fixes: CVE-2022-34265
 ---
- pkgs/development/python-modules/django/4.nix | 4 ++--
+ pkgs/development/python-modules/django/3.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index 8dc627b68790..db81511da99d 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -39,14 +39,14 @@
+diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
+index 25f2533ad7d9..07a92db7eeb4 100644
+--- a/pkgs/development/python-modules/django/3.nix
++++ b/pkgs/development/python-modules/django/3.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "Django";
--  version = "4.0.5";
-+  version = "4.0.6";
-   format = "pyproject";
+   pname = "django";
+-  version = "3.2.13";
++  version = "3.2.14";
  
-   disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-90MaXecneWbzeFVXw5KEMzR9mYweZFkyRQE3iikeWqs=";
-+    hash = "sha256-pnp5P/aCf9NzVVU33KDaKTpjoxb+NMt/Nn+JjMyjw64=";
+     pname = "Django";
+     inherit version;
+-    sha256 = "sha256-bZNJegqb9roOCxopzM3EDvv8dilyVbEwmzqISmiOxLY=";
++    sha256 = "sha256-Z3GCuotbKFpOBy86wXzu5q/xtc53/Rc8xbai09wCL88=";
    };
  
    patches = lib.optional withGdal
