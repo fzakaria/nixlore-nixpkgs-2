@@ -1,43 +1,44 @@
-From: "Jiajie Chen" <c@jia.je>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdf4: simplify javaSupport
-Date: Mon, 04 Jul 2022 05:30:38 +0000
-Message-ID: <180081.patch.3989f9e258f2@nixpkgs.nixlore.dev>
-In-Reply-To: <180081@nixpkgs.nixlore.dev>
-References: <180081@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] python310Packages.google-auth: remove pyopenssl
+Date: Mon, 04 Jul 2022 06:01:57 +0000
+Message-ID: <180082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180081/commits/3989f9e258f2419c482426cfd430cc0191f90b11
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180082
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For newer versions of JDK, the path to libawt.so does not exist. It can
-be omitted and detected by CMake correctly.
----
- pkgs/tools/misc/hdf4/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+pyopenssl is broken on aarch64-darwin https://github.com/NixOS/nixpkgs/pull/172397
 
-diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
-index 98cd0cfbdee3..606f06d3405c 100644
---- a/pkgs/tools/misc/hdf4/default.nix
-+++ b/pkgs/tools/misc/hdf4/default.nix
-@@ -12,9 +12,6 @@
- , javaSupport ? false
- , jdk
- }:
--let
--  javabase = "${jdk}/jre/lib/${jdk.architecture}";
--in
- stdenv.mkDerivation rec {
-   pname = "hdf";
-   version = "4.2.15";
-@@ -84,8 +81,6 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optionals javaSupport [
-     "-DHDF4_BUILD_JAVA=ON"
-     "-DJAVA_HOME=${jdk}"
--    "-DJAVA_AWT_LIBRARY=${javabase}/libawt.so"
--    "-DJAVA_JVM_LIBRARY=${javabase}/server/libjvm.so"
-   ] ++ lib.optionals szipSupport [
-     "-DHDF4_ENABLE_SZIP_ENCODING=ON"
-     "-DHDF4_ENABLE_SZIP_SUPPORT=ON"
+It's in `extras_require` (optional), and only needed if mTLS feature is
+enabled (disabled by default) https://github.com/googleapis/google-auth-library-python/pull/697
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180082
+base-commit: 4d26010c93091d4cb7fca36b8d3ecb33c89a6f23
