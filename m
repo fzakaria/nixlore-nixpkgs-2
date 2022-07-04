@@ -1,243 +1,294 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/57] nixos/testing: Remove params
-Date: Mon, 04 Jul 2022 02:13:13 +0000
-Message-ID: <180071.patch.ee8826d9b8e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/57] testing-python.nix: Replace makeTest implementation
+Date: Mon, 04 Jul 2022 02:13:14 +0000
+Message-ID: <180071.patch.bd5334af3d55@nixpkgs.nixlore.dev>
 In-Reply-To: <180071@nixpkgs.nixlore.dev>
 References: <180071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/ee8826d9b8e592fe8537821771132a7a52a59470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/bd5334af3d5598d126a10d189cc07d7c8d01815d
 X-GitHub-Login: andrew-hoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is quite redundant.
 ---
- .../coding-conventions.chapter.md             |  2 +-
- .../writing-nixos-tests.section.md            | 12 +++++------
- .../writing-nixos-tests.section.xml           | 12 +++++------
- nixos/lib/testing/default.nix                 |  1 -
- nixos/lib/testing/params.nix                  | 21 -------------------
- nixos/tests/cassandra.nix                     | 20 +++++++++---------
- nixos/tests/hostname.nix                      |  7 +++----
- nixos/tests/networking.nix                    |  2 +-
- pkgs/servers/nosql/cassandra/generic.nix      |  2 +-
- 9 files changed, 28 insertions(+), 51 deletions(-)
- delete mode 100644 nixos/lib/testing/params.nix
+ nixos/lib/testing-python.nix                  | 242 +-----------------
+ .../tools/nixos-build-vms/build-vms.nix       |   2 +-
+ 2 files changed, 11 insertions(+), 233 deletions(-)
 
-diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
-index 8535e6ccc8fe..cf16ba88273d 100644
---- a/doc/contributing/coding-conventions.chapter.md
-+++ b/doc/contributing/coding-conventions.chapter.md
-@@ -679,7 +679,7 @@ stdenv.mkDerivation (finalAttrs: {
-       # 3. We don't need to parameterize the package.
-       matrix.version.enable = false;
-       # 4. We set the correct package ourselves instead.
--      params.testPackage = finalAttrs.finalPackage;
-+      _module.args.testPackage = finalAttrs.finalPackage;
-     };
-   };
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index d335e25d391c..0f9c477024ca 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -22,156 +22,6 @@ rec {
  
-diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
-index a71ee32c1bf4..e8f39d2a6605 100644
---- a/nixos/doc/manual/development/writing-nixos-tests.section.md
-+++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
-@@ -534,21 +534,21 @@ However, some variations aren't simply parametric, but require specific configur
- This can be added in the `module` option:
+   inherit pkgs;
  
- ```nix
--{ lib, params, ... }: {
--  matrix.backend.choice.smtp.module = { params, ... }: {
-+{ lib, setup, ... }: {
-+  matrix.backend.choice.smtp.module = { ... }: {
-     defaults.services.foo.backend = "smtp";
-     nodes.smtpserver = { … };
--    params.setup = "";
-+    _module.args.setup = "";
-   };
--  matrix.backend.choice.rest.module = { params, ... }: {
--    params.setup = ''
-+  matrix.backend.choice.rest.module = { ... }: {
-+    _module.args.setup = ''
-       # extra setup for the rest backend
-     '';
-   };
- 
-   nodes = …;
-   testScript = ''
--    ${params.setup}
-+    ${setup}
-     # …
-   '';
- }
-diff --git a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-index ae9dc5e8a92a..a22d716cdfc7 100644
---- a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-+++ b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-@@ -843,21 +843,21 @@ def foo_running():
-       <literal>module</literal> option:
-     </para>
-     <programlisting language="bash">
--{ lib, params, ... }: {
--  matrix.backend.choice.smtp.module = { params, ... }: {
-+{ lib, setup, ... }: {
-+  matrix.backend.choice.smtp.module = { ... }: {
-     defaults.services.foo.backend = &quot;smtp&quot;;
-     nodes.smtpserver = { … };
--    params.setup = &quot;&quot;;
-+    _module.args.setup = &quot;&quot;;
-   };
--  matrix.backend.choice.rest.module = { params, ... }: {
--    params.setup = ''
-+  matrix.backend.choice.rest.module = { ... }: {
-+    _module.args.setup = ''
-       # extra setup for the rest backend
-     '';
-   };
- 
-   nodes = …;
-   testScript = ''
--    ${params.setup}
-+    ${setup}
-     # …
-   '';
- }
-diff --git a/nixos/lib/testing/default.nix b/nixos/lib/testing/default.nix
-index d794ff941517..46af22f3240b 100644
---- a/nixos/lib/testing/default.nix
-+++ b/nixos/lib/testing/default.nix
-@@ -13,7 +13,6 @@ let
-     ./name.nix
-     ./network.nix
-     ./nodes.nix
--    ./params.nix
-     ./pkgs.nix
-     ./run.nix
-     ./testScript.nix
-diff --git a/nixos/lib/testing/params.nix b/nixos/lib/testing/params.nix
-deleted file mode 100644
-index 896c747b0da7..000000000000
---- a/nixos/lib/testing/params.nix
-+++ /dev/null
-@@ -1,21 +0,0 @@
--{ config, lib, ... }:
--let
--  inherit (lib) mkOption types;
--in
--{
--  options = {
--    params = mkOption {
--      description = ''
--        A namespace for ad-hoc definitions that you can override in options
--        such as `interactive` and `matrix.<choice>.values.<name>.module`.
+-  # Run an automated test suite in the given virtual network.
+-  runTests = { driver, driverInteractive, pos }:
+-    stdenv.mkDerivation {
+-      name = "vm-test-run-${driver.testName}";
 -
--        These definitions are available in the `params` module argument.
--      '';
--      type = types.lazyAttrsOf types.raw;
--      default = {};
+-      requiredSystemFeatures = [ "kvm" "nixos-test" ];
+-
+-      buildCommand =
+-        ''
+-          mkdir -p $out
+-
+-          # effectively mute the XMLLogger
+-          export LOGFILE=/dev/null
+-
+-          ${driver}/bin/nixos-test-driver -o $out
+-        '';
+-
+-      passthru = driver.passthru // {
+-        inherit driver driverInteractive;
+-      };
+-
+-      inherit pos; # for better debugging
 -    };
--  };
--  config = {
--    _module.args.params = config.params;
--  };
--}
-diff --git a/nixos/tests/cassandra.nix b/nixos/tests/cassandra.nix
-index 42929dddb4f2..1952f11e012d 100644
---- a/nixos/tests/cassandra.nix
-+++ b/nixos/tests/cassandra.nix
-@@ -1,8 +1,8 @@
--{ pkgs, lib, params, ... }:
-+{ pkgs, lib, testPackage, ... }:
- let
-   clusterName = "NixOS Automated-Test Cluster";
+-
+-  # Generate convenience wrappers for running the test driver
+-  # has vlans, vms and test script defaulted through env variables
+-  # also instantiates test script with nodes, if it's a function (contract)
+-  setupDriverForTest = {
+-      testScript
+-    , testName
+-    , nodes
+-    , qemu_pkg ? pkgs.qemu_test
+-    , enableOCR ? false
+-    , skipLint ? false
+-    , skipTypeCheck ? false
+-    , passthru ? {}
+-    , interactive ? false
+-    , extraPythonPackages ? (_ :[])
+-  }:
+-    let
+-      # Reifies and correctly wraps the python test driver for
+-      # the respective qemu version and with or without ocr support
+-      testDriver = pkgs.callPackage ./test-driver {
+-        inherit enableOCR extraPythonPackages;
+-        qemu_pkg = qemu_test;
+-        imagemagick_light = imagemagick_light.override { inherit libtiff; };
+-        tesseract4 = tesseract4.override { enableLanguages = [ "eng" ]; };
+-      };
+-
+-
+-      testDriverName =
+-        let
+-          # A standard store path to the vm monitor is built like this:
+-          #   /tmp/nix-build-vm-test-run-$name.drv-0/vm-state-machine/monitor
+-          # The max filename length of a unix domain socket is 108 bytes.
+-          # This means $name can at most be 50 bytes long.
+-          maxTestNameLen = 50;
+-          testNameLen = builtins.stringLength testName;
+-        in with builtins;
+-          if testNameLen > maxTestNameLen then
+-            abort
+-              ("The name of the test '${testName}' must not be longer than ${toString maxTestNameLen} " +
+-                "it's currently ${toString testNameLen} characters long.")
+-          else
+-            "nixos-test-driver-${testName}";
+-
+-      vlans = map (m: m.config.virtualisation.vlans) (lib.attrValues nodes);
+-      vms = map (m: m.config.system.build.vm) (lib.attrValues nodes);
+-
+-      nodeHostNames = let
+-        nodesList = map (c: c.config.system.name) (lib.attrValues nodes);
+-      in nodesList ++ lib.optional (lib.length nodesList == 1 && !lib.elem "machine" nodesList) "machine";
+-
+-      # TODO: This is an implementation error and needs fixing
+-      # the testing famework cannot legitimately restrict hostnames further
+-      # beyond RFC1035
+-      invalidNodeNames = lib.filter
+-        (node: builtins.match "^[A-z_]([A-z0-9_]+)?$" node == null)
+-        nodeHostNames;
+-
+-      testScript' =
+-        # Call the test script with the computed nodes.
+-        if lib.isFunction testScript
+-        then testScript { inherit nodes; }
+-        else testScript;
+-
+-      uniqueVlans = lib.unique (builtins.concatLists vlans);
+-      vlanNames = map (i: "vlan${toString i}: VLan;") uniqueVlans;
+-      machineNames = map (name: "${name}: Machine;") nodeHostNames;
+-    in
+-    if lib.length invalidNodeNames > 0 then
+-      throw ''
+-        Cannot create machines out of (${lib.concatStringsSep ", " invalidNodeNames})!
+-        All machines are referenced as python variables in the testing framework which will break the
+-        script when special characters are used.
+-
+-        This is an IMPLEMENTATION ERROR and needs to be fixed. Meanwhile,
+-        please stick to alphanumeric chars and underscores as separation.
+-      ''
+-    else lib.warnIf skipLint "Linting is disabled" (runCommand testDriverName
+-      {
+-        inherit testName;
+-        nativeBuildInputs = [ makeWrapper mypy ];
+-        buildInputs = [ testDriver ];
+-        testScript = testScript';
+-        preferLocalBuild = true;
+-        passthru = passthru // {
+-          inherit nodes;
+-        };
+-        meta.mainProgram = "nixos-test-driver";
+-      }
+-      ''
+-        mkdir -p $out/bin
+-
+-        vmStartScripts=($(for i in ${toString vms}; do echo $i/bin/run-*-vm; done))
+-
+-        ${lib.optionalString (!skipTypeCheck) ''
+-          # prepend type hints so the test script can be type checked with mypy
+-          cat "${./test-script-prepend.py}" >> testScriptWithTypes
+-          echo "${builtins.toString machineNames}" >> testScriptWithTypes
+-          echo "${builtins.toString vlanNames}" >> testScriptWithTypes
+-          echo -n "$testScript" >> testScriptWithTypes
+-
+-          mypy  --no-implicit-optional \
+-                --pretty \
+-                --no-color-output \
+-                testScriptWithTypes
+-        ''}
+-
+-        echo -n "$testScript" >> $out/test-script
+-
+-        ln -s ${testDriver}/bin/nixos-test-driver $out/bin/nixos-test-driver
+-
+-        ${testDriver}/bin/generate-driver-symbols
+-        ${lib.optionalString (!skipLint) ''
+-          PYFLAKES_BUILTINS="$(
+-            echo -n ${lib.escapeShellArg (lib.concatStringsSep "," nodeHostNames)},
+-            < ${lib.escapeShellArg "driver-symbols"}
+-          )" ${python3Packages.pyflakes}/bin/pyflakes $out/test-script
+-        ''}
+-
+-        # set defaults through environment
+-        # see: ./test-driver/test-driver.py argparse implementation
+-        wrapProgram $out/bin/nixos-test-driver \
+-          --set startScripts "''${vmStartScripts[*]}" \
+-          --set testScript "$out/test-script" \
+-          --set vlans '${toString vlans}' \
+-          ${lib.optionalString (interactive) "--add-flags --interactive"}
+-      '');
+-
+   evalTest = module: nixos-lib.evalTest { imports = [ extraTestModule module ]; };
+   runTest = module: nixos-lib.runTest { imports = [ extraTestModule module ]; };
  
--  testRemoteAuth = lib.versionAtLeast params.testPackage.version "3.11";
-+  testRemoteAuth = lib.versionAtLeast testPackage.version "3.11";
-   jmxRoles = [{ username = "me"; password = "password"; }];
-   jmxRolesFile = ./cassandra-jmx-roles;
-   jmxAuthArgs = "-u ${(builtins.elemAt jmxRoles 0).username} -pw ${(builtins.elemAt jmxRoles 0).password}";
-@@ -43,21 +43,21 @@ let
- 
- in
- {
--  name = "cassandra-${params.testPackage.version}";
-+  name = "cassandra-${testPackage.version}";
-   meta = {
-     maintainers = with lib.maintainers; [ johnazoidberg ];
-   };
- 
-   matrix.version.choice = {
--    cassandra_2_1.module = { params.testPackage = pkgs.cassandra_2_1; };
--    cassandra_2_2.module = { params.testPackage = pkgs.cassandra_2_2; };
--    cassandra_3_0.module = { params.testPackage = pkgs.cassandra_3_0; };
--    cassandra_3_11.module = { params.testPackage = pkgs.cassandra_3_11; };
-+    cassandra_2_1.module = { _module.args.testPackage = pkgs.cassandra_2_1; };
-+    cassandra_2_2.module = { _module.args.testPackage = pkgs.cassandra_2_2; };
-+    cassandra_3_0.module = { _module.args.testPackage = pkgs.cassandra_3_0; };
-+    cassandra_3_11.module = { _module.args.testPackage = pkgs.cassandra_3_11; };
-   };
- 
-   defaults = {
--    services.cassandra.package = params.testPackage;
--    environment.systemPackages = [ params.testPackage ];
-+    services.cassandra.package = testPackage;
-+    environment.systemPackages = [ testPackage ];
-   };
- 
-   nodes = {
-@@ -138,6 +138,6 @@ in
-   '';
- 
-   passthru = {
--    inherit (params) testPackage;
-+    inherit testPackage;
-   };
- }
-diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
-index 306018c7cf47..01376e946595 100644
---- a/nixos/tests/hostname.nix
-+++ b/nixos/tests/hostname.nix
-@@ -1,7 +1,6 @@
--test@{ config, lib, params, ... }:
-+test@{ config, lib, domain, ... }:
- let
-   inherit (lib) optionalString mkOption;
--  inherit (params) domain;
-   hostName = "ahost";
-   fqdnOrNull = if domain == null then null else fqdn;
-   fqdn = hostName + (optionalString (domain != null) ".${domain}");
-@@ -18,8 +17,8 @@ in
- 
-   name = "hostname-${fqdn}";
- 
--  matrix.domain.choice.explicit.module.params.domain = "adomain";
--  matrix.domain.choice.implicit.module.params.domain = null;
-+  matrix.domain.choice.explicit.module._module.args.domain = "adomain";
-+  matrix.domain.choice.implicit.module._module.args.domain = null;
- 
-   nodes.machine = { lib, pkgs, ... }: {
-     networking.hostName = hostName;
-diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-index 2b835acc9647..f6e5cc9fb94e 100644
---- a/nixos/tests/networking.nix
-+++ b/nixos/tests/networking.nix
-@@ -1,4 +1,4 @@
--{ config, lib, params, pkgs, networkd, testcase, implementation, ... }:
-+{ config, lib, pkgs, networkd, testcase, implementation, ... }:
- 
- with lib;
- 
-diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
-index 85701ab24f40..e54e3df608d8 100644
---- a/pkgs/servers/nosql/cassandra/generic.nix
-+++ b/pkgs/servers/nosql/cassandra/generic.nix
-@@ -107,7 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tests = {
-       nixos = nixosTests.cassandra.extend {
-         matrix.version.enable = false;
--        params.testPackage = finalAttrs.finalPackage;
-+        _module.args.testPackage = finalAttrs.finalPackage;
+@@ -201,90 +51,18 @@ rec {
+           else builtins.unsafeGetAttrPos "testScript" t)
+     , extraPythonPackages ? (_ : [])
+     } @ t:
+-    let
+-      mkNodes = qemu_pkg:
+-        let
+-          testScript' =
+-            # Call the test script with the computed nodes.
+-            if lib.isFunction testScript
+-            then testScript { nodes = mkNodes qemu_pkg; }
+-            else testScript;
+-
+-          build-vms = import ./build-vms.nix {
+-            inherit system lib pkgs minimal specialArgs;
+-            extraConfigurations = extraConfigurations ++ [(
+-              { config, ... }:
+-              {
+-                virtualisation.qemu.package = qemu_pkg;
+-
+-                # Make sure all derivations referenced by the test
+-                # script are available on the nodes. When the store is
+-                # accessed through 9p, this isn't important, since
+-                # everything in the store is available to the guest,
+-                # but when building a root image it is, as all paths
+-                # that should be available to the guest has to be
+-                # copied to the image.
+-                virtualisation.additionalPaths =
+-                  lib.optional
+-                    # A testScript may evaluate nodes, which has caused
+-                    # infinite recursions. The demand cycle involves:
+-                    #   testScript -->
+-                    #   nodes -->
+-                    #   toplevel -->
+-                    #   additionalPaths -->
+-                    #   hasContext testScript' -->
+-                    #   testScript (ad infinitum)
+-                    # If we don't need to build an image, we can break this
+-                    # cycle by short-circuiting when useNixStoreImage is false.
+-                    (config.virtualisation.useNixStoreImage && builtins.hasContext testScript')
+-                    (pkgs.writeStringReferencesToFile testScript');
+-
+-                # Ensure we do not use aliases. Ideally this is only set
+-                # when the test framework is used by Nixpkgs NixOS tests.
+-                nixpkgs.config.allowAliases = false;
+-              }
+-            )];
+-          };
+-        in
+-          lib.warnIf (t?machine) "In test `${name}': The `machine' attribute in NixOS tests (pkgs.nixosTest / make-test-python.nix / testing-python.nix / makeTest) is deprecated. Please use the equivalent `nodes.machine'."
+-          build-vms.buildVirtualNetwork (
+-              nodes // lib.optionalAttrs (machine != null) { inherit machine; }
+-          );
+-
+-      driver = setupDriverForTest {
+-        inherit testScript enableOCR skipTypeCheck skipLint passthru extraPythonPackages;
+-        testName = name;
+-        qemu_pkg = pkgs.qemu_test;
+-        nodes = mkNodes pkgs.qemu_test;
+-      };
+-      driverInteractive = setupDriverForTest {
+-        inherit testScript enableOCR skipTypeCheck skipLint passthru extraPythonPackages;
+-        testName = name;
+-        qemu_pkg = pkgs.qemu;
+-        nodes = mkNodes pkgs.qemu;
+-        interactive = true;
+-      };
+-
+-      test = lib.addMetaAttrs meta (runTests { inherit driver pos driverInteractive; });
+-
+-    in
+-      test // {
+-        inherit test driver driverInteractive;
+-        inherit (driver) nodes;
++      runTest {
++        imports = [
++          { _file = "makeTest parameters"; config = t; }
++          {
++            defaults = {
++              _file = "makeTest: extraConfigurations";
++              imports = extraConfigurations;
++            };
++          }
++        ];
        };
-     };
+ 
+-  abortForFunction = functionName: abort ''The ${functionName} function was
+-    removed because it is not an essential part of the NixOS testing
+-    infrastructure. It had no usage in NixOS or Nixpkgs and it had no designated
+-    maintainer. You are free to reintroduce it by documenting it in the manual
+-    and adding yourself as maintainer. It was removed in
+-    https://github.com/NixOS/nixpkgs/pull/137013
+-  '';
+-
+-  runInMachine = abortForFunction "runInMachine";
+-
+-  runInMachineWithX = abortForFunction "runInMachineWithX";
+-
+   simpleTest = as: (makeTest as).test;
+ 
+ }
+diff --git a/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix b/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
+index b4a94f62ad93..ced344bce234 100644
+--- a/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
++++ b/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
+@@ -15,7 +15,7 @@ let
+     inherit system pkgs;
+   };
+ 
+-  interactiveDriver = (testing.makeTest { inherit nodes; testScript = "start_all(); join_all();"; }).driverInteractive;
++  interactiveDriver = (testing.makeTest { inherit nodes; name = "network"; testScript = "start_all(); join_all();"; }).driverInteractive;
+ in
+ 
  
