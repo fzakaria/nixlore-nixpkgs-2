@@ -1,108 +1,40 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncoid: handle syncing dataset without a parent
-Date: Mon, 04 Jul 2022 11:43:46 +0000
-Message-ID: <180111.patch.2c3f6055fbae@nixpkgs.nixlore.dev>
-In-Reply-To: <180111@nixpkgs.nixlore.dev>
-References: <180111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] panolpy: 5.0.6 -> 5.1.0
+Date: Mon, 04 Jul 2022 11:44:30 +0000
+Message-ID: <180112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180111/commits/2c3f6055fbaec233ff46447cff526e4443aace02
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180112
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/backup/syncoid.nix | 34 ++++++++++++-----------
- nixos/tests/sanoid.nix                    |  6 ++++
- 2 files changed, 24 insertions(+), 16 deletions(-)
+###### Description of changes
+Regular update.
 
-diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
-index 779c71a6ba94..1e445f4bebed 100644
---- a/nixos/modules/services/backup/syncoid.nix
-+++ b/nixos/modules/services/backup/syncoid.nix
-@@ -16,11 +16,11 @@ let
-     lib.concatMapStrings (s: if lib.isList s then "-" else s)
-       (builtins.split "[^a-zA-Z0-9_.\\-]+" name);
- 
--  # Function to build "zfs allow" commands for the filesystems we've
--  # delegated permissions to. It also checks if the target dataset
--  # exists before delegating permissions, if it doesn't exist we
--  # delegate it to the parent dataset. This should solve the case of
--  # provisoning new datasets.
-+  # Function to build "zfs allow" commands for the filesystems we've delegated
-+  # permissions to. It also checks if the target dataset exists before
-+  # delegating permissions, if it doesn't exist we delegate it to the parent
-+  # dataset (if it exists). This should solve the case of provisoning new
-+  # datasets.
-   buildAllowCommand = permissions: dataset: (
-     "-+${pkgs.writeShellScript "zfs-allow-${dataset}" ''
-       # Here we explicitly use the booted system to guarantee the stable API needed by ZFS
-@@ -38,15 +38,17 @@ let
-           (concatStringsSep "," permissions)
-           dataset
-         ]}
--      else
--        ${lib.escapeShellArgs [
--          "/run/booted-system/sw/bin/zfs"
--          "allow"
--          cfg.user
--          (concatStringsSep "," permissions)
--          # Remove the last part of the path
--          (builtins.dirOf dataset)
--        ]}
-+      ${lib.optionalString ((builtins.dirOf dataset) != ".") ''
-+        else
-+          ${lib.escapeShellArgs [
-+            "/run/booted-system/sw/bin/zfs"
-+            "allow"
-+            cfg.user
-+            (concatStringsSep "," permissions)
-+            # Remove the last part of the path
-+            (builtins.dirOf dataset)
-+          ]}
-+      ''}
-       fi
-     ''}"
-   );
-@@ -67,14 +69,14 @@ let
-         (concatStringsSep "," permissions)
-         dataset
-       ]}
--      ${lib.escapeShellArgs [
-+      ${lib.optionalString ((builtins.dirOf dataset) != ".") (lib.escapeShellArgs [
-         "/run/booted-system/sw/bin/zfs"
-         "unallow"
-         cfg.user
-         (concatStringsSep "," permissions)
-         # Remove the last part of the path
-         (builtins.dirOf dataset)
--      ]}
-+      ])}
-     ''}"
-   );
- in
-diff --git a/nixos/tests/sanoid.nix b/nixos/tests/sanoid.nix
-index 3bdbe0a8d8db..97833c37e6ef 100644
---- a/nixos/tests/sanoid.nix
-+++ b/nixos/tests/sanoid.nix
-@@ -48,6 +48,9 @@ in {
-           };
-           # Take snapshot and sync
-           "pool/syncoid".target = "root@target:pool/syncoid";
-+
-+          # Test pool without parent (regression test for https://github.com/NixOS/nixpkgs/pull/180111)
-+          "pool".target = "root@target:pool/full-pool";
-         };
-       };
-     };
-@@ -105,6 +108,9 @@ in {
-     source.systemctl("start --wait syncoid-pool-syncoid.service")
-     target.succeed("cat /mnt/pool/syncoid/test.txt")
- 
-+    source.systemctl("start --wait syncoid-pool.service")
-+    target.succeed("[[ -d /mnt/pool/full-pool/syncoid ]]")
-+
-     assert len(source.succeed("zfs allow pool")) == 0, "Pool shouldn't have delegated permissions set after syncing snapshots"
-     assert len(source.succeed("zfs allow pool/sanoid")) == 0, "Sanoid dataset shouldn't have delegated permissions set after syncing snapshots"
-     assert len(source.succeed("zfs allow pool/syncoid")) == 0, "Syncoid dataset shouldn't have delegated permissions set after syncing snapshots"
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180112
+base-commit: a15c5b061fa59b4c5f3a6d9f0c98056e5d2b7d5f
