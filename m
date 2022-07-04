@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-jsonschema: init at 0.16.2
-Date: Mon, 04 Jul 2022 11:13:43 +0000
-Message-ID: <179809.merged.1656933223@nixpkgs.nixlore.dev>
-In-Reply-To: <179809@nixpkgs.nixlore.dev>
-References: <179809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: fix build on darwin
+Date: Mon, 04 Jul 2022 11:26:08 +0000
+Message-ID: <179880.rc912907597@nixpkgs.nixlore.dev>
+In-Reply-To: <179880.patch.01660583c015@nixpkgs.nixlore.dev>
+References: <179880@nixpkgs.nixlore.dev> <179880.patch.01660583c015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179880#discussion_r912907597
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 025f00750d07df498b42bd6ebea38c6802fe9857.
+> diff --git a/pkgs/tools/misc/topgrade/default.nix b/pkgs/tools/misc/topgrade/default.nix
+> @@ -18,7 +18,10 @@ rustPlatform.buildRustPackage rec {
+>      sha256 = "sha256-9zP+rWhaK4fC2Qhd0oq9WVvCkvryooYo09k7016Rbxw=";
+>    };
+>  
+> -  cargoSha256 = "sha256-otn0XvZ0wufD+4mCGSM0hevKM+wWSvFVCKtTu/5m1uA=";
+> +  cargoPatches = lib.optionals stdenv.isDarwin [ ./darwin-cargo-lock.patch ];
+
+Please make this patch unconditional. Also we should upstream this rather than vendoring it.
