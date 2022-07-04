@@ -1,27 +1,15 @@
-From: "lostnet" <lostnet@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] spidermonkey: update to 102 and fix build under macOS
-Date: Mon, 04 Jul 2022 15:59:05 +0000
-Message-ID: <179822.rc913123484@nixpkgs.nixlore.dev>
-In-Reply-To: <179822.patch.78c990c41186@nixpkgs.nixlore.dev>
-References: <179822@nixpkgs.nixlore.dev> <179822.patch.78c990c41186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] video-trimmer: init at 0.7.1
+Date: Mon, 04 Jul 2022 16:06:48 +0000
+Message-ID: <179817.c1173970794@nixpkgs.nixlore.dev>
+In-Reply-To: <179817@nixpkgs.nixlore.dev>
+References: <179817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179822#discussion_r913123484
-X-GitHub-Login: lostnet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179817#issuecomment-1173970794
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/spidermonkey/common.nix b/pkgs/development/interpreters/spidermonkey/common.nix
-> @@ -0,0 +1,178 @@
-> [...]
-> +    spidermonkey = finalAttrs.finalPackage;
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "Mozilla's JavaScript engine written in C/C++";
-> +    homepage = "https://spidermonkey.dev/";
-> +    license = licenses.mpl20;
-> +    maintainers = with maintainers; [ abbradar lostnet catap ];
-
-:+1:
+Well, the package should ideally work without having to install mandatory dependencies manually.
