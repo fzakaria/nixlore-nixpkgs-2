@@ -1,68 +1,41 @@
-From: "nathannaveen" <42319948+nathannaveen@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chore: Set permissions for GitHub actions
-Date: Mon, 04 Jul 2022 01:09:53 +0000
-Message-ID: <180065.patch.5deff9583cf6@nixpkgs.nixlore.dev>
-In-Reply-To: <180065@nixpkgs.nixlore.dev>
-References: <180065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nodejs-12_x: remove
+Date: Mon, 04 Jul 2022 01:34:38 +0000
+Message-ID: <180066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180065/commits/5deff9583cf6c8fad702bfd9e835bd726aeed308
-X-GitHub-Login: nathannaveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180066
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Restrict the GitHub token permissions only to the required ones; this way, even if the attackers will succeed in compromising your workflow, they won’t be able to do much.
+###### Description of changes
+Reached EOL 2022/04/30 and was marked as insecure in #167110
 
-- Included permissions for the action. https://github.com/ossf/scorecard/blob/main/docs/checks.md#token-permissions
+`cz-cli` can probably be removed as well, because… just build it and tell me that it works, right now.
 
-https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#permissions
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-https://docs.github.com/en/actions/using-jobs/assigning-permissions-to-jobs
-
-[Keeping your GitHub Actions and workflows secure Part 1: Preventing pwn requests](https://securitylab.github.com/research/github-actions-preventing-pwn-requests/)
-
-Signed-off-by: nathannaveen <42319948+nathannaveen@users.noreply.github.com>
 ---
- .github/workflows/no-channel.yml                 | 5 +++++
- .github/workflows/update-terraform-providers.yml | 7 +++++++
- 2 files changed, 12 insertions(+)
-
-diff --git a/.github/workflows/no-channel.yml b/.github/workflows/no-channel.yml
-index fb9a95851f06..90c38f22c007 100644
---- a/.github/workflows/no-channel.yml
-+++ b/.github/workflows/no-channel.yml
-@@ -6,8 +6,13 @@ on:
-       - 'nixos-**'
-       - 'nixpkgs-**'
- 
-+permissions:
-+  contents: read
-+
- jobs:
-   fail:
-+    permissions:
-+      contents: none
-     name: "This PR is is targeting a channel branch"
-     runs-on: ubuntu-latest
-     steps:
-diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
-index 8bd82acbe791..c966505843a1 100644
---- a/.github/workflows/update-terraform-providers.yml
-+++ b/.github/workflows/update-terraform-providers.yml
-@@ -5,8 +5,15 @@ on:
-     - cron: "14 3 * * 1"
-   workflow_dispatch:
- 
-+permissions:
-+  contents: read
-+
- jobs:
-   tf-providers:
-+    permissions:
-+      contents: write  # for peter-evans/create-pull-request to create branch
-+      issues: write  # for peter-evans/create-or-update-comment to create or update comment
-+      pull-requests: write  # for peter-evans/create-pull-request to create a PR
-     if: github.repository_owner == 'NixOS' && github.ref == 'refs/heads/master' # ensure workflow_dispatch only runs on master
-     runs-on: ubuntu-latest
-     steps:
+GitHub: https://github.com/NixOS/nixpkgs/pull/180066
+base-commit: be77a35772df0d4afd0272da9e90af60c45756e2
