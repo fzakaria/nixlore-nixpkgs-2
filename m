@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.urllib3: remove pyopenssl as it is no longer recommended
-Date: Mon, 04 Jul 2022 12:50:21 +0000
-Message-ID: <179159.c1173783665@nixpkgs.nixlore.dev>
-In-Reply-To: <179159@nixpkgs.nixlore.dev>
-References: <179159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openafs: Patch for Linux kernel 5.18
+Date: Mon, 04 Jul 2022 13:04:59 +0000
+Message-ID: <179402.c1173797697@nixpkgs.nixlore.dev>
+In-Reply-To: <179402@nixpkgs.nixlore.dev>
+References: <179402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179159#issuecomment-1173783665
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179402#issuecomment-1173797697
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes of course. Though I think I would've preferred if an aarch64-darwin-only `optionals` flag made it to master first and staging then had a change to remove it for all platforms. All dependent programs (which are a *ton*) will now remain broken on aarch64-darwin for at least a few weeks which isn't great.
+Sure, we should drop 1.9, then. From the development of 1.8, I was expecting it to go forward mainly on 1.9. This does not seem to happen.
+
+EDIT: Typos
