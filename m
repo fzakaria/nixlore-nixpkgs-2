@@ -1,31 +1,41 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildBazelPackage: allow custom impureEnvVars
-Date: Mon, 04 Jul 2022 08:30:59 +0000
-Message-ID: <180087.patch.80ba8111d437@nixpkgs.nixlore.dev>
-In-Reply-To: <180087@nixpkgs.nixlore.dev>
-References: <180087@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.digestif:_1.1.0_=E2=86=92_1.1.2?=
+Date: Mon, 04 Jul 2022 08:37:01 +0000
+Message-ID: <180088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180087/commits/80ba8111d4378be1fc78b413d56fecb0fcfa3399
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180088
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/build-bazel-package/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
-index 74486e2e1003..f379334786b6 100644
---- a/pkgs/build-support/build-bazel-package/default.nix
-+++ b/pkgs/build-support/build-bazel-package/default.nix
-@@ -58,7 +58,7 @@ in stdenv.mkDerivation (fBuildAttrs // {
-     name = "${name}-deps.tar.gz";
-     inherit bazelFlags bazelBuildFlags bazelFetchFlags bazelTarget;
- 
--    impureEnvVars = lib.fetchers.proxyImpureEnvVars;
-+    impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ fFetchAttrs.impureEnvVars or [];
- 
-     nativeBuildInputs = fFetchAttrs.nativeBuildInputs or [] ++ [ bazel ];
- 
+Minor update: https://github.com/mirage/digestif/blob/v1.1.2/CHANGES.md#v112-2022-04-08-paris-france
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180088
+base-commit: 2e37f787c9d8fc954d9e490835bf32b5a0f0c034
