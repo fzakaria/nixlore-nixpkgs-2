@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.modules.config.qt5: provide the possibility of using QT_QPA_PLATFORMTHEME="kde"
-Date: Mon, 04 Jul 2022 19:23:14 +0000
-Message-ID: <180131.c1174143533@nixpkgs.nixlore.dev>
-In-Reply-To: <180131@nixpkgs.nixlore.dev>
-References: <180131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove elseym
+Date: Mon, 04 Jul 2022 19:23:22 +0000
+Message-ID: <180157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180131#issuecomment-1174143533
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180157
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not exactly your bug, but we should remove `programs.qt5ct` and integrate it with `qt5` configs instead.
+Simon passed away in December 2021.
+
+Simon, it was a pleasure to work with you, to learn things together
+and to share good times. It ended too soon. You will be missed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180157
+base-commit: 460b31a32fec0005cdff88621006a90c02146b9b
