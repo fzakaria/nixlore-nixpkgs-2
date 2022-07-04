@@ -1,17 +1,19 @@
-From: "PetarKirov" <PetarKirov@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] zfs: 2.1.4 -> 2.1.5
-Date: Sun, 03 Jul 2022 19:59:29 +0000
-Message-ID: <178830.c1173162122@nixpkgs.nixlore.dev>
-In-Reply-To: <178830@nixpkgs.nixlore.dev>
-References: <178830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] friture: pin Python to 3.9
+Date: Mon, 04 Jul 2022 09:14:56 +0000
+Message-ID: <178854.c1173566269@nixpkgs.nixlore.dev>
+In-Reply-To: <178854@nixpkgs.nixlore.dev>
+References: <178854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178830#issuecomment-1173162122
-X-GitHub-Login: PetarKirov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178854#issuecomment-1173566269
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Madouura @flokli  any ideas why this breaking change [1] was not caught by Hydra? How can we prevent such problems to happen in the future?
+Result of `nixpkgs-review pr 178854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[1]:  If `boot.kernelPackages` is set to `config.boot.zfs.package.latestCompatibleLinuxPackages`, the build fails with the error reported in #179551
+  1 package built:
+
+- friture
