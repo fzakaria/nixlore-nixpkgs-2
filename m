@@ -1,27 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: start deprecating non-list cmakeFlags
-Date: Mon, 04 Jul 2022 12:10:35 +0000
-Message-ID: <180067.rc912940874@nixpkgs.nixlore.dev>
-In-Reply-To: <180067.rc912884032@nixpkgs.nixlore.dev>
-References: <180067@nixpkgs.nixlore.dev> <180067.rc912884032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] checkov: 2.1.20 -> 2.1.25
+Date: Mon, 04 Jul 2022 12:11:20 +0000
+Message-ID: <180094.c1173746175@nixpkgs.nixlore.dev>
+In-Reply-To: <180094@nixpkgs.nixlore.dev>
+References: <180094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180067#discussion_r912940874
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180094#issuecomment-1173746175
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -330,6 +330,26 @@ else let
-> [...]
-> +        ++ optionals (stdenv.hostPlatform.isDarwin)
-> +          [ "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}" ]
-> +        ++ optionals (stdenv.buildPlatform.uname.system != null)
-> +          [ "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}" ]
-> +        ++ optionals (stdenv.buildPlatform.uname.processor != null)
-> +          [ "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}" ]
-> +        ++ optionals (stdenv.buildPlatform.uname.release != null)
-> +          [ "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}" ]
+This is weird, but the installed binary doesn't have `+x` on it:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-180094]$ ls -la results/checkov/bin/
+total 8
+dr-xr-xr-x 1 viraptor viraptor  36 Jan  1  1970 .
+dr-xr-xr-x 1 viraptor viraptor  34 Jan  1  1970 ..
+-r--r--r-- 1 viraptor viraptor 284 Jan  1  1970 checkov
+-r--r--r-- 1 viraptor viraptor 943 Jan  1  1970 checkov.cmd
+```
 
-switched it to be more compact
+Does it need a fix in `postInstall`?
