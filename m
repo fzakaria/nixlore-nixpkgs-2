@@ -1,115 +1,44 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "k3a" <k3a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayland: 1.20.0 -> 1.21.0
-Date: Mon, 04 Jul 2022 20:53:22 +0000
-Message-ID: <180168.patch.257a8075681b@nixpkgs.nixlore.dev>
-In-Reply-To: <180168@nixpkgs.nixlore.dev>
-References: <180168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] autokey: fix No GSettings schemas are installed and clean wrapping
+Date: Mon, 04 Jul 2022 20:55:52 +0000
+Message-ID: <180169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180168/commits/257a8075681b514e4e4821509672de34bd5267f7
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180169
+X-GitHub-Login: k3a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release announcements:
-- Alpha: https://lists.freedesktop.org/archives/wayland-devel/2022-May/042194.html
-- Beta: https://lists.freedesktop.org/archives/wayland-devel/2022-June/042228.html
-- RC1: https://lists.freedesktop.org/archives/wayland-devel/2022-June/042261.html
-- 1.21: https://lists.freedesktop.org/archives/wayland-devel/2022-June/042268.html
+Remove unnecessary wrapping stuff and fix "No GSettings schemas are installed" fatal error when opening the main window.
 
-The URLs of the release tarballs did change as can be seen on the
-website [0] (the old URL scheme doesn't work anymore).
+fixes #137417
+cc @Artturin
 
-[0]: https://wayland.freedesktop.org/releases.html
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../wayland/0001-add-placeholder-for-nm.patch | 25 -------------------
- .../wayland/add-placeholder-for-nm.patch      | 13 ++++++++++
- .../development/libraries/wayland/default.nix |  9 +++----
- 3 files changed, 17 insertions(+), 30 deletions(-)
- delete mode 100644 pkgs/development/libraries/wayland/0001-add-placeholder-for-nm.patch
- create mode 100644 pkgs/development/libraries/wayland/add-placeholder-for-nm.patch
-
-diff --git a/pkgs/development/libraries/wayland/0001-add-placeholder-for-nm.patch b/pkgs/development/libraries/wayland/0001-add-placeholder-for-nm.patch
-deleted file mode 100644
-index f6745e6f9433..000000000000
---- a/pkgs/development/libraries/wayland/0001-add-placeholder-for-nm.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
--From 378623b0e39b12bb04d3a3a1e08e64b31bd7d99d Mon Sep 17 00:00:00 2001
--From: Florian Klink <flokli@flokli.de>
--Date: Fri, 27 Nov 2020 10:22:20 +0100
--Subject: [PATCH] add placeholder for @nm@
--
-----
-- egl/meson.build | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/egl/meson.build b/egl/meson.build
--index dee9b1d..e477546 100644
----- a/egl/meson.build
--+++ b/egl/meson.build
--@@ -11,7 +11,7 @@ wayland_egl = library(
-- 
-- executable('wayland-egl-abi-check', 'wayland-egl-abi-check.c')
-- 
---nm_path = find_program('nm').path()
--+nm_path = find_program('@nm@').path()
-- 
-- test(
-- 	'wayland-egl symbols check',
---- 
--2.29.2
--
-diff --git a/pkgs/development/libraries/wayland/add-placeholder-for-nm.patch b/pkgs/development/libraries/wayland/add-placeholder-for-nm.patch
-new file mode 100644
-index 000000000000..dbc63028b45b
---- /dev/null
-+++ b/pkgs/development/libraries/wayland/add-placeholder-for-nm.patch
-@@ -0,0 +1,13 @@
-+diff --git a/egl/meson.build b/egl/meson.build
-+index b3cbdf3..cdc15ca 100644
-+--- a/egl/meson.build
-++++ b/egl/meson.build
-+@@ -11,7 +11,7 @@ wayland_egl = library(
-+
-+ executable('wayland-egl-abi-check', 'wayland-egl-abi-check.c')
-+
-+-nm_path = find_program('nm').full_path()
-++nm_path = find_program('@nm@').full_path()
-+
-+ test(
-+        'wayland-egl symbols check',
-diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index ee897d64142c..ac434b795aef 100644
---- a/pkgs/development/libraries/wayland/default.nix
-+++ b/pkgs/development/libraries/wayland/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchurl
--, fetchpatch
- , substituteAll
- , meson
- , pkg-config
-@@ -30,16 +29,16 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "wayland";
--  version = "1.20.0";
-+  version = "1.21.0";
- 
-   src = fetchurl {
--    url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "09c7rpbwavjg4y16mrfa57gk5ix6rnzpvlnv1wp7fnbh9hak985q";
-+    url = "https://gitlab.freedesktop.org/wayland/wayland/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
-+    sha256 = "1b0ixya9bfw5c9jx8mzlr7yqnlyvd3jv5z8wln9scdv8q5zlvikd";
-   };
- 
-   patches = [
-     (substituteAll {
--      src = ./0001-add-placeholder-for-nm.patch;
-+      src = ./add-placeholder-for-nm.patch;
-       nm = "${stdenv.cc.targetPrefix}nm";
-     })
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/180169
+base-commit: 95cc37ab9a2b9d402a2f6df83d520e7dd19c5f4d
