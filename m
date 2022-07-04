@@ -1,45 +1,32 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/57] nixos/testing: Support mypy through regular mechanisms
-Date: Mon, 04 Jul 2022 02:13:28 +0000
-Message-ID: <180071.patch.11868a5ca964@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/57] nixos/tests/installer: Fix docbook dependency
+Date: Mon, 04 Jul 2022 02:13:29 +0000
+Message-ID: <180071.patch.aae6a92021b2@nixpkgs.nixlore.dev>
 In-Reply-To: <180071@nixpkgs.nixlore.dev>
 References: <180071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/11868a5ca9648ed1a68175a330ae76b6d549421b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/aae6a92021b279f4c7520d30c1e3fdf7accc24c8
 X-GitHub-Login: andrew-hoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebase / forward port of 2c8bbf33fd84d2fd9de70d66c1f50ac1b6123dd8
 ---
- nixos/lib/testing/driver.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ nixos/tests/installer.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
-index 9473d888cbb8..b041693686eb 100644
---- a/nixos/lib/testing/driver.nix
-+++ b/nixos/lib/testing/driver.nix
-@@ -52,6 +52,7 @@ let
-         nativeBuildInputs = [
-           hostPkgs.makeWrapper
-         ] ++ lib.optionals (!config.skipTypeCheck) [ hostPkgs.mypy ];
-+        buildInputs = [ testDriver ];
-         testScript = config.testScriptString;
-         preferLocalBuild = true;
-         passthru = config.passthru;
-@@ -73,13 +74,10 @@ let
- 
-           cat -n testScriptWithTypes
- 
--          # set pythonpath so mypy knows where to find the imports. this requires the py.typed file.
--          export PYTHONPATH='${../test-driver}'
-           mypy  --no-implicit-optional \
-                 --pretty \
-                 --no-color-output \
-                 testScriptWithTypes
--          unset PYTHONPATH
-         ''}
- 
-         echo -n "$testScript" >> $out/test-script
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 8bef4fad3dd2..24ea05b28a9e 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -324,6 +324,9 @@ let
+             desktop-file-utils
+             docbook5
+             docbook_xsl_ns
++            (docbook-xsl-ns.override {
++              withManOptDedupPatch = true;
++            })
+             kmod.dev
+             libarchive.dev
+             libxml2.bin
