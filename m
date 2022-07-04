@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-07-01
-Date: Mon, 04 Jul 2022 06:24:14 +0000
-Message-ID: <179844.c1173401325@nixpkgs.nixlore.dev>
-In-Reply-To: <179844@nixpkgs.nixlore.dev>
-References: <179844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: 12.2.1-41615 -> 17.1.4-51567
+Date: Mon, 04 Jul 2022 06:36:58 +0000
+Message-ID: <179582.r1027073951@nixpkgs.nixlore.dev>
+In-Reply-To: <179582@nixpkgs.nixlore.dev>
+References: <179582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844#issuecomment-1173401325
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179582#pullrequestreview-1027073951
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I skipped the `tracker` tests in f31f162.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
