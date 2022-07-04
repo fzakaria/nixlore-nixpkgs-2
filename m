@@ -1,39 +1,24 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] linux: 5.4.202 -> 5.4.203
-Date: Mon, 04 Jul 2022 09:35:22 +0000
-Message-ID: <180092.patch.111751879d8a@nixpkgs.nixlore.dev>
-In-Reply-To: <180092@nixpkgs.nixlore.dev>
-References: <180092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python310Packages.google-auth: remove pyopenssl
+Date: Mon, 04 Jul 2022 09:35:43 +0000
+Message-ID: <180082.rc912817934@nixpkgs.nixlore.dev>
+In-Reply-To: <180082.r1027285555@nixpkgs.nixlore.dev>
+References: <180082@nixpkgs.nixlore.dev> <180082.r1027285555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180092/commits/111751879d8a0d59c20eae929b95b93fc7aef68f
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180082#discussion_r912817934
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/google-auth/default.nix b/pkgs/development/python-modules/google-auth/default.nix
+> @@ -29,8 +29,12 @@ buildPythonPackage rec {
+>      cachetools
+>      pyasn1-modules
+>      rsa
+> -    pyopenssl
+>      pyu2f
+> +  ] ++ lib.optionals (!(stdenv.isDarwin && stdenv.isAarch64)) [
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-index 6c0011b4471a..70061fb46d7f 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "5.4.202";
-+  version = "5.4.203";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "0gak58h5l2d8rmbmjw48460bgqi73yf1m7swsbbhfsmbkvhvr8aw";
-+    sha256 = "12kr55nf6pmb0d52x5r3ilfssyqng9s8cpnbm9aglv062ddkz4zw";
-   };
- } // (args.argsOverride or {}))
+Please stop doing dependencies platform specific if they really aren't. Either we drop this for all platforms or aarch64-darwin is out of luck. I can't test this when updating on linux and when the dependency changes in the future it will break silenetly.
