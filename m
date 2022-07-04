@@ -1,69 +1,70 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/57] nixosTests._3proxy: Use module system based runner
-Date: Mon, 04 Jul 2022 02:12:51 +0000
-Message-ID: <180071.patch.84732e28943a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/57] nixos/testing: Add pkgs parameter
+Date: Mon, 04 Jul 2022 02:12:52 +0000
+Message-ID: <180071.patch.b8b634cfeab6@nixpkgs.nixlore.dev>
 In-Reply-To: <180071@nixpkgs.nixlore.dev>
 References: <180071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/84732e28943a82a915a8718947e9dc0b98a9b526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/b8b634cfeab6059ff9dfc29260b30a3247c7426d
 X-GitHub-Login: andrew-hoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This parameter is for packages to use in VMs, unlike hostPkgs.
 ---
- nixos/tests/3proxy.nix    | 10 +++++-----
- nixos/tests/all-tests.nix |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ nixos/lib/testing-python.nix |  1 +
+ nixos/lib/testing/pkgs.nix   | 11 +++++++++++
+ nixos/tests/3proxy.nix       |  4 ++--
+ 3 files changed, 14 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/lib/testing/pkgs.nix
 
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index 22a1e1f7348a..930093711316 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -179,6 +179,7 @@ rec {
+     ./testing/network.nix
+     ./testing/nodes.nix
+     ./testing/params.nix
++    ./testing/pkgs.nix
+     ./testing/run.nix
+     ./testing/testScript.nix
+     {
+diff --git a/nixos/lib/testing/pkgs.nix b/nixos/lib/testing/pkgs.nix
+new file mode 100644
+index 000000000000..22dd586868e3
+--- /dev/null
++++ b/nixos/lib/testing/pkgs.nix
+@@ -0,0 +1,11 @@
++{ config, lib, hostPkgs, ... }:
++{
++  config = {
++    # default pkgs for use in VMs
++    _module.args.pkgs = hostPkgs;
++
++    defaults = {
++      # TODO: a module to set a shared pkgs, if options.nixpkgs.* is untouched by user (highestPrio) */
++    };
++  };
++}
 diff --git a/nixos/tests/3proxy.nix b/nixos/tests/3proxy.nix
-index 8127438fabd9..6cc326e49873 100644
+index 6cc326e49873..647d9d57c7ff 100644
 --- a/nixos/tests/3proxy.nix
 +++ b/nixos/tests/3proxy.nix
-@@ -1,6 +1,6 @@
--import ./make-test-python.nix ({ pkgs, ...} : {
-+{ lib, hostPkgs, ... }: {
+@@ -1,4 +1,4 @@
+-{ lib, hostPkgs, ... }: {
++{ lib, pkgs, ... }: {
    name = "3proxy";
--  meta = with pkgs.lib.maintainers; {
-+  meta = with lib.maintainers; {
+   meta = with lib.maintainers; {
      maintainers = [ misuzu ];
-   };
- 
-@@ -92,7 +92,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-       networking.firewall.allowedTCPPorts = [ 3128 9999 ];
-     };
- 
--    peer3 = { lib, ... }: {
-+    peer3 = { lib, pkgs, ... }: {
-       networking.useDHCP = false;
-       networking.interfaces.eth1 = {
-         ipv4.addresses = [
-@@ -133,7 +133,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+@@ -133,7 +133,7 @@
      };
    };
  
--  testScript = ''
-+  testScript = let pkgs = hostPkgs; in ''
+-  testScript = let pkgs = hostPkgs; in ''
++  testScript = ''
      start_all()
  
      peer0.wait_for_unit("network-online.target")
-@@ -186,4 +186,4 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-         "${pkgs.wget}/bin/wget -e use_proxy=yes -e http_proxy=http://192.168.0.4:3128 -S -O /dev/null http://127.0.0.1:9999"
-     )
-   '';
--})
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 213f7e4e0a1c..ba20d4c83298 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -44,7 +44,7 @@ let
-     ;
- 
- in {
--  _3proxy = handleTest ./3proxy.nix {};
-+  _3proxy = runTest ./3proxy.nix;
-   acme = handleTest ./acme.nix {};
-   adguardhome = handleTest ./adguardhome.nix {};
-   aesmd = handleTest ./aesmd.nix {};
