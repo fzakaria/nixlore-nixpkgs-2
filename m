@@ -1,44 +1,36 @@
-From: "Han Verstraete" <welteki@pm.me>
+From: "dag-h" <dag-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arkade: 0.8.28 -> 0.8.29
-Date: Mon, 04 Jul 2022 20:38:23 +0000
-Message-ID: <180166.patch.9996eae4da61@nixpkgs.nixlore.dev>
-In-Reply-To: <180166@nixpkgs.nixlore.dev>
-References: <180166@nixpkgs.nixlore.dev>
+Subject: mullvad-vpn 2022.1 -> 2022.2
+Date: Mon, 04 Jul 2022 20:44:17 +0000
+Message-ID: <180167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180166/commits/9996eae4da616c68c381fd884e3604732896e7ac
-X-GitHub-Login: welteki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180167
+X-GitHub-Login: dag-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/arkade/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Latest version uses Electron 18 instead of 16, which fixes issues with Wayland + Nvidia graphics.
 
-diff --git a/pkgs/applications/networking/cluster/arkade/default.nix b/pkgs/applications/networking/cluster/arkade/default.nix
-index ad51121f1552..420d093755b4 100644
---- a/pkgs/applications/networking/cluster/arkade/default.nix
-+++ b/pkgs/applications/networking/cluster/arkade/default.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "arkade";
--  version = "0.8.28";
-+  version = "0.8.29";
- 
-   src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
-     rev = version;
--    sha256 = "sha256-Tw/FxrmBpC+FDvfvDT1xQtcQwlxUpQHDMzTs3TrugYg=";
-+    sha256 = "sha256-VCscevLGRpBgqxhRNcvIkCdroE0MawG1fROVOLjZLW0=";
-   };
- 
-   CGO_ENABLED = 0;
- 
--  vendorSha256 = "sha256-E+fjDW7UIAYDiDI8Eb8atAtccEIRcV5hqYdSxRYM9fc=";
-+  vendorSha256 = "sha256-CoIlqDMmhZY+B5SEabmnbP2QUu1jkFluCzLp3Y8Z7n0=";
- 
-   # Exclude pkg/get: tests downloading of binaries which fail when sandbox=true
-   subPackages = [
+###### Checklist
+
+- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: mullvad-vpn
+
+current version: 2022.1
+desired version: 2022.2
+
+###### Notify maintainers
+
+maintainers: @Br1ght0ne @ymarkus @flexagoon
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/180167
