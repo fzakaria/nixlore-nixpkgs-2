@@ -1,36 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rtkit: Disable debug logging and fix sd_notify
-Date: Mon, 04 Jul 2022 11:58:06 +0000
-Message-ID: <180102.rc912931368@nixpkgs.nixlore.dev>
-In-Reply-To: <180102.rc912881257@nixpkgs.nixlore.dev>
-References: <180102@nixpkgs.nixlore.dev> <180102.rc912881257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] gnome.gnome-remote-desktop: 42.2 -> 42.3
+Date: Mon, 04 Jul 2022 11:58:16 +0000
+Message-ID: <180110.merged.1656935896@nixpkgs.nixlore.dev>
+In-Reply-To: <180110@nixpkgs.nixlore.dev>
+References: <180110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180102#discussion_r912931368
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180110
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/rtkit.nix b/nixos/modules/security/rtkit.nix
-> @@ -32,6 +32,23 @@ with lib;
-> [...]
-> +    # logging redundant.
-> +    # See also:
-> +    # - https://github.com/heftig/rtkit/issues/22
-> +    # - https://github.com/heftig/rtkit/issues/27
-> +    systemd.services.rtkit-daemon = {
-> +      environment.NOTIFY_SOCKET = "/fs/sd-notify";
-> +      serviceConfig = {
-> +        BindPaths = "/run/systemd/notify:/proc/fs/sd-notify";
-
-Something like this should work:
-```
-ProtectSystem=strict
-PrivateDevices=true
-InaccessiblePaths=/etc
-TemporaryFileSystem=/var
-BindPaths=/run/systemd/notify
-SystemCallFilter=~@mount
-```
-(not tested)
+Merged into release-22.05 as 483b06d875d01351266eaf7f807fb91637699a69.
