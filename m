@@ -1,33 +1,20 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: google-cloud-cpp is our of date
-Date: Mon, 04 Jul 2022 16:12:51 +0000
-Message-ID: <180138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 3.0.6 -> 3.0.7
+Date: Mon, 04 Jul 2022 16:19:28 +0000
+Message-ID: <180136.c1173980882@nixpkgs.nixlore.dev>
+In-Reply-To: <180136@nixpkgs.nixlore.dev>
+References: <180136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180138
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180136#issuecomment-1173980882
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Result of `nixpkgs-review pr 180136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+  2 packages built:
 
-###### Project name
-`nix search` name: google-cloud-cpp
-current version: 1.38.0
-desired version: 1.42.0
-
-###### Notify maintainers
-maintainers: @cpcloud
-
-@tobim who did the last update
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/180138
+- python310Packages.peaqevcore
+- python39Packages.peaqevcore
