@@ -1,17 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 12.2.1-41615 -> 17.1.4-51567
-Date: Mon, 04 Jul 2022 06:36:58 +0000
-Message-ID: <179582.r1027073951@nixpkgs.nixlore.dev>
-In-Reply-To: <179582@nixpkgs.nixlore.dev>
-References: <179582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil: 0.10.1 -> 0.11.0
+Date: Mon, 04 Jul 2022 07:22:06 +0000
+Message-ID: <179637.rc912698777@nixpkgs.nixlore.dev>
+In-Reply-To: <179637.rc911991717@nixpkgs.nixlore.dev>
+References: <179637@nixpkgs.nixlore.dev> <179637.rc911991717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179582#pullrequestreview-1027073951
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179637#discussion_r912698777
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
+> @@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+>  
+>    strictDeps = true;
+>    buildInputs = lib.optional withReadline readline;
+> -  configureFlags = lib.optional withReadline "--with-readline";
+> +  configureFlags = lib.optionals withReadline [ "--with-readline" ];
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Commented my feelings there, thanks for the link :)
