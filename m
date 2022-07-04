@@ -1,27 +1,29 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/64] qt4: remove
-Date: Mon, 04 Jul 2022 19:59:43 +0000
-Message-ID: <174634.rc913248547@nixpkgs.nixlore.dev>
-In-Reply-To: <174634.patch.1607621a5a82@nixpkgs.nixlore.dev>
-References: <174634@nixpkgs.nixlore.dev> <174634.patch.1607621a5a82@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jul 2022 20:05:25 +0000
+Message-ID: <174634.rc913250188@nixpkgs.nixlore.dev>
+In-Reply-To: <174634@nixpkgs.nixlore.dev>
+References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634#discussion_r913248547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634#discussion_r913250188
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/tagainijisho/default.nix b/pkgs/applications/office/tagainijisho/default.nix
-> @@ -1,16 +1,45 @@
+> diff --git a/pkgs/applications/graphics/smartdeblur/default.nix b/pkgs/applications/graphics/smartdeblur/default.nix
+> @@ -1,24 +1,26 @@
 > [...]
-> +    repo = pname;
-> +    rev = version;
-> +    hash = "sha256-EDGWpJ80xQ9436RPK7tQ3iY3eE1NfSuxEt40bZlMtoc=";
+> +    rev = "5af573c7048ac49ef68e638f3405d3a571b96a8b";
+> +    sha256 = "151vdd5ld0clw0vgp0fvp2gp2ybwpx9g43dad9fvbvwkg60izs87";
 >    };
 >  
->    nativeBuildInputs = [ cmake ];
-> -  buildInputs = [ qt4 sqlite ];
-> +  buildInputs = [ qtbase qttools sqlite ];
+> -  preConfigure = ''
+> -    cd src
+> -  '';
+> +  sourceRoot = "source/src";
 
-Most probably `qttools` should be in `nativeBuildInputs`.
+```suggestion
+  sourceRoot = "${src.name}/src";
+```
