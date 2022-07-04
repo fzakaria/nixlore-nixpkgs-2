@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 0.41.0 -> 0.42.0
-Date: Mon, 04 Jul 2022 12:54:52 +0000
-Message-ID: <180115.c1173787720@nixpkgs.nixlore.dev>
-In-Reply-To: <180115@nixpkgs.nixlore.dev>
-References: <180115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/vault: add option to start in dev mode.
+Date: Mon, 04 Jul 2022 12:55:10 +0000
+Message-ID: <180114.r1027516306@nixpkgs.nixlore.dev>
+In-Reply-To: <180114@nixpkgs.nixlore.dev>
+References: <180114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180115#issuecomment-1173787720
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180114#pullrequestreview-1027516306
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180115` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- open-policy-agent
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
