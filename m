@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] materia-kde-theme: 20210814 -> 20220607
-Date: Mon, 04 Jul 2022 21:35:09 +0000
-Message-ID: <179960.r1027906963@nixpkgs.nixlore.dev>
-In-Reply-To: <179960@nixpkgs.nixlore.dev>
-References: <179960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pgadmin 6.11
+Date: Mon, 04 Jul 2022 23:00:56 +0000
+Message-ID: <179994.c1174446740@nixpkgs.nixlore.dev>
+In-Reply-To: <179994@nixpkgs.nixlore.dev>
+References: <179994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179960#pullrequestreview-1027906963
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179994#issuecomment-1174446740
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Please rebase
