@@ -1,43 +1,43 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/mailman: LDAP integration
-Date: Mon, 04 Jul 2022 19:37:32 +0000
-Message-ID: <180159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.privacyidea-ldap-proxy: add patch to support LDAPCompareRequest
+Date: Mon, 04 Jul 2022 19:37:33 +0000
+Message-ID: <180159.patch.351529231b16@nixpkgs.nixlore.dev>
+In-Reply-To: <180159@nixpkgs.nixlore.dev>
+References: <180159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180159/commits/351529231b162f61c00c59a4e913bedb765929a0
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* Implements LDAP integration for mailman. This can't be done via `settings` itself because we need instances of `LDAPSearch` for instance to configure Django's LDAP integration. Also, it's now possible to read the password for the LDAP service-user from a file rather than leaking it into the store.
-* Fixed `mailmanPackages.extend` which didn't actually extend things in a few cases.
-* Added a patch for `privacyidea-ldap-proxy` to properly pass through `compare`-requests which is necessary for group handling in Django's LDAP extension.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180159
-base-commit: 460b31a32fec0005cdff88621006a90c02146b9b
+ .../python-modules/privacyidea-ldap-proxy/default.nix  | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/privacyidea-ldap-proxy/default.nix b/pkgs/development/python-modules/privacyidea-ldap-proxy/default.nix
+index 455f4a6e2294..417113537b9c 100644
+--- a/pkgs/development/python-modules/privacyidea-ldap-proxy/default.nix
++++ b/pkgs/development/python-modules/privacyidea-ldap-proxy/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, twisted, ldaptor, configobj }:
++{ lib, buildPythonPackage, fetchFromGitHub, twisted, ldaptor, configobj, fetchpatch }:
+ 
+ buildPythonPackage rec {
+   pname = "privacyidea-ldap-proxy";
+@@ -11,6 +11,14 @@ buildPythonPackage rec {
+     sha256 = "1i2kgxqd38xvb42qj0a4a35w4vk0fyp3n7w48kqmvrxc77p6r6i8";
+   };
+ 
++  patches = [
++    # support for LDAPCompareRequest.
++    (fetchpatch {
++      url = "https://github.com/mayflower/privacyidea-ldap-proxy/commit/a13356717379b174f1a6abf767faa0dbd459f5dd.patch";
++      sha256 = "sha256-SBTj9ayQ8JFD8BoYIl77nxWVV3PXnHZ8JMlJnxd/nEk=";
++    })
++  ];
++
+   propagatedBuildInputs = [ twisted ldaptor configobj ];
+ 
+   pythonImportsCheck = [ "pi_ldapproxy" ];
