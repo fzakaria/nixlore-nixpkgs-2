@@ -1,59 +1,56 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.digestif:_1.1.0_=E2=86=92_1.1.2?=
-Date: Mon, 04 Jul 2022 08:37:02 +0000
-Message-ID: <180088.patch.1cfe539b0399@nixpkgs.nixlore.dev>
-In-Reply-To: <180088@nixpkgs.nixlore.dev>
-References: <180088@nixpkgs.nixlore.dev>
+Subject: nixos/test-driver: Failing subtests break interactive testing sessions
+Date: Mon, 04 Jul 2022 09:27:41 +0000
+Message-ID: <180089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180088/commits/1cfe539b03993e01600ef55bbbaa1163f35d5b78
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180089
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/digestif/default.nix           | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+### Describe the bug
+During an interactive NixOS test, a failed subtest stops the VM entirely instead of dropping the tester back to the interactive python shell.
 
-diff --git a/pkgs/development/ocaml-modules/digestif/default.nix b/pkgs/development/ocaml-modules/digestif/default.nix
-index dba0bcb9269e..2e2e3a7b23bb 100644
---- a/pkgs/development/ocaml-modules/digestif/default.nix
-+++ b/pkgs/development/ocaml-modules/digestif/default.nix
-@@ -1,29 +1,27 @@
- { lib, ocaml, fetchurl, buildDunePackage
- , pkg-config, which
--, bigarray-compat, eqaf, stdlib-shims
-+, eqaf
- , alcotest, astring, bos, findlib, fpath
- }:
- 
- buildDunePackage rec {
-   pname = "digestif";
--  version = "1.1.0";
-+  version = "1.1.2";
- 
--  useDune2 = true;
-+  minimalOCamlVersion = "4.08";
- 
-   src = fetchurl {
--    url = "https://github.com/mirage/digestif/releases/download/v${version}/digestif-v${version}.tbz";
--    sha256 = "01gwkbrznci4xdcbww4ysgsciz2qs0r8jsmhp0siwbcgcrf1jjv5";
-+    url = "https://github.com/mirage/digestif/releases/download/v${version}/digestif-${version}.tbz";
-+    sha256 = "sha256-edNM5ROxFIV+OAqr328UcyGPGwXdflHQOJB3ntAbRmY=";
-   };
- 
-   nativeBuildInputs = [ findlib which ];
-   buildInputs = [ ocaml ];
- 
--  propagatedBuildInputs = [ bigarray-compat eqaf stdlib-shims ];
--
--  strictDeps = !doCheck;
-+  propagatedBuildInputs = [ eqaf ];
- 
-   checkInputs = [ alcotest astring bos fpath ];
--  doCheck = lib.versionAtLeast ocaml.version "4.05";
-+  doCheck = true;
- 
-   postCheck = ''
-     ocaml -I ${findlib}/lib/ocaml/${ocaml.version}/site-lib/ test/test_runes.ml
+### Steps To Reproduce
+I have a proof of concept in [yayayayaka/nixpkgs](https://github.com/NixOS/nixpkgs/commit/3fcf21dedf50b467418a08919a5c8442508408f2):
+
+Steps to reproduce the behavior:
+1. `git clone https://github.com/yayayayaka/nixpkgs.git -b broken-nixos-subtest`
+2. `cd nixpkgs`
+3. `nix build -f . nixosTests.broken-nixos-subtest.driverInteractive`
+4. `./result/bin/nixos-test-driver --interactive`
+5. `test_script()`
+
+### Expected behavior
+The tester should be dropped back to the interactive python shell.
+
+### Screenshots
+The last relevant lines from the VM:
+```
+lab: output: 
+Test "make a test fail (should bring you back to the python console)" failed with error: "command `exit 1` failed (exit code 1)"
+cleanup
+kill machine (pid 1516527)
+lab # [    5.855867] systemd[1]: Starting Logrotate configuration check...qemu-kvm: terminating on signal 15 from pid 1516521 (/nix/store/7l0dc127v4c2m3yar0bmqy9q6sfmypin-python3-3.9.13/bin/)
+(finished: cleanup, in 0.06 seconds)
+```
+### Notify maintainers
+
+(no meta attribute present in `nixos/lib/test-driver/default.nix`)
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.6, NixOS, 22.05 (Quokka), 22.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - nixpkgs: `/etc/src/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/180089
