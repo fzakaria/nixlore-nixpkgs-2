@@ -1,194 +1,130 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/57] nixos/testing/network.nix: Fix for specialisations and specialArgs.name
-Date: Mon, 04 Jul 2022 02:12:53 +0000
-Message-ID: <180071.patch.182a72900f64@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/57] nixosTests.acme: Use module system based runner
+Date: Mon, 04 Jul 2022 02:12:54 +0000
+Message-ID: <180071.patch.193cc2cc6c6a@nixpkgs.nixlore.dev>
 In-Reply-To: <180071@nixpkgs.nixlore.dev>
 References: <180071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/182a72900f6425397d4e43a5c5d84870d720e5a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/193cc2cc6c6ad681a29b8b0d12068037e7999f51
 X-GitHub-Login: andrew-hoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this, it relied on being able to `imports` from the `name`
-module argument, which wasn't really necessary and required a
-potentially quite breaking change. We can revert that now.
 ---
- nixos/lib/testing/network.nix | 149 +++++++++++++++++++++-------------
- 1 file changed, 93 insertions(+), 56 deletions(-)
+ nixos/tests/acme.nix                       | 14 +++++++-------
+ nixos/tests/all-tests.nix                  |  2 +-
+ nixos/tests/common/acme/client/default.nix |  4 ++--
+ nixos/tests/common/acme/server/default.nix |  6 +++---
+ 4 files changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
-index dfdd9b8314a2..c87abee30c93 100644
---- a/nixos/lib/testing/network.nix
-+++ b/nixos/lib/testing/network.nix
-@@ -1,75 +1,112 @@
- { lib, nodes, ... }:
+diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
+index c07f99c5db3a..d3a436080ebf 100644
+--- a/nixos/tests/acme.nix
++++ b/nixos/tests/acme.nix
+@@ -1,7 +1,7 @@
+-import ./make-test-python.nix ({ pkgs, lib, ... }: let
++{ pkgs, lib, ... }: let
+   commonConfig = ./common/acme/client;
  
--with lib;
-+let
-+  inherit (lib)
-+    attrNames concatMap concatMapStrings flip forEach head
-+    listToAttrs mkDefault mkOption nameValuePair optionalString
-+    range types zipListsWith zipLists
-+    ;
+-  dnsServerIP = nodes: nodes.dnsserver.config.networking.primaryIPAddress;
++  dnsServerIP = nodes: nodes.dnsserver.networking.primaryIPAddress;
  
-+  nodeNumbers =
-+    listToAttrs
-+      (zipListsWith
-+        nameValuePair
-+        (attrNames nodes)
-+        (range 1 254)
-+      );
+   dnsScript = nodes: let
+     dnsAddress = dnsServerIP nodes;
+@@ -153,7 +153,7 @@ in {
+         description = "Pebble ACME challenge test server";
+         wantedBy = [ "network.target" ];
+         serviceConfig = {
+-          ExecStart = "${pkgs.pebble}/bin/pebble-challtestsrv -dns01 ':53' -defaultIPv6 '' -defaultIPv4 '${nodes.webserver.config.networking.primaryIPAddress}'";
++          ExecStart = "${pkgs.pebble}/bin/pebble-challtestsrv -dns01 ':53' -defaultIPv6 '' -defaultIPv4 '${nodes.webserver.networking.primaryIPAddress}'";
+           # Required to bind on privileged ports.
+           AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+         };
+@@ -175,7 +175,7 @@ in {
+       specialisation = {
+         # First derivation used to test general ACME features
+         general.configuration = { ... }: let
+-          caDomain = nodes.acme.config.test-support.acme.caDomain;
++          caDomain = nodes.acme.test-support.acme.caDomain;
+           email = config.security.acme.defaults.email;
+           # Exit 99 to make it easier to track if this is the reason a renew failed
+           accountCreateTester = ''
+@@ -316,7 +316,7 @@ in {
  
--let
--  machines = attrNames nodes;
-+  networkModule = { config, nodes, pkgs, ... }:
-+    let
-+      interfacesNumbered = zipLists config.virtualisation.vlans (range 1 255);
-+      interfaces = forEach interfacesNumbered ({ fst, snd }:
-+        nameValuePair "eth${toString snd}" {
-+          ipv4.addresses =
-+            [{
-+              address = "192.168.${toString fst}.${toString config.virtualisation.test.nodeNumber}";
-+              prefixLength = 24;
-+            }];
-+        });
+   testScript = { nodes, ... }:
+     let
+-      caDomain = nodes.acme.config.test-support.acme.caDomain;
++      caDomain = nodes.acme.test-support.acme.caDomain;
+       newServerSystem = nodes.webserver.config.system.build.toplevel;
+       switchToNewServer = "${newServerSystem}/bin/switch-to-configuration test";
+     in
+@@ -438,7 +438,7 @@ in {
+       client.wait_for_unit("default.target")
  
--  machinesNumbered = zipLists machines (range 1 254);
-+      networkConfig =
-+        {
-+          networking.hostName = mkDefault config.virtualisation.test.nodeName;
+       client.succeed(
+-          'curl --data \'{"host": "${caDomain}", "addresses": ["${nodes.acme.config.networking.primaryIPAddress}"]}\' http://${dnsServerIP nodes}:8055/add-a'
++          'curl --data \'{"host": "${caDomain}", "addresses": ["${nodes.acme.networking.primaryIPAddress}"]}\' http://${dnsServerIP nodes}:8055/add-a'
+       )
  
--  nodes_ = forEach machinesNumbered (m: nameValuePair m.fst
--    [
--      ({ config, nodes, pkgs, ... }:
--        let
--          interfacesNumbered = zipLists config.virtualisation.vlans (range 1 255);
--          interfaces = forEach interfacesNumbered ({ fst, snd }:
--            nameValuePair "eth${toString snd}" {
--              ipv4.addresses =
--                [{
--                  address = "192.168.${toString fst}.${toString m.snd}";
--                  prefixLength = 24;
--                }];
--            });
-+          networking.interfaces = listToAttrs interfaces;
+       acme.wait_for_unit("network-online.target")
+@@ -594,4 +594,4 @@ in {
+               wait_for_server()
+               check_connection_key_bits(client, test_domain, "384")
+     '';
+-})
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index ba20d4c83298..1d573d2512bf 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -45,7 +45,7 @@ let
  
--          networkConfig =
--            {
--              networking.hostName = mkDefault m.fst;
-+          networking.primaryIPAddress =
-+            optionalString (interfaces != [ ]) (head (head interfaces).value.ipv4.addresses).address;
+ in {
+   _3proxy = runTest ./3proxy.nix;
+-  acme = handleTest ./acme.nix {};
++  acme = runTest ./acme.nix;
+   adguardhome = handleTest ./adguardhome.nix {};
+   aesmd = handleTest ./aesmd.nix {};
+   agate = handleTest ./web-servers/agate.nix {};
+diff --git a/nixos/tests/common/acme/client/default.nix b/nixos/tests/common/acme/client/default.nix
+index 9dbe345e7a01..503e610d1ac9 100644
+--- a/nixos/tests/common/acme/client/default.nix
++++ b/nixos/tests/common/acme/client/default.nix
+@@ -1,7 +1,7 @@
+ { lib, nodes, pkgs, ... }:
+ let
+-  caCert = nodes.acme.config.test-support.acme.caCert;
+-  caDomain = nodes.acme.config.test-support.acme.caDomain;
++  caCert = nodes.acme.test-support.acme.caCert;
++  caDomain = nodes.acme.test-support.acme.caDomain;
  
--              networking.interfaces = listToAttrs interfaces;
-+          # Put the IP addresses of all VMs in this machine's
-+          # /etc/hosts file.  If a machine has multiple
-+          # interfaces, use the IP address corresponding to
-+          # the first interface (i.e. the first network in its
-+          # virtualisation.vlans option).
-+          networking.extraHosts = flip concatMapStrings (attrNames nodes)
-+            (m':
-+              let config = nodes.${m'}; in
-+              optionalString (config.networking.primaryIPAddress != "")
-+                ("${config.networking.primaryIPAddress} " +
-+                  optionalString (config.networking.domain != null)
-+                    "${config.networking.hostName}.${config.networking.domain} " +
-+                  "${config.networking.hostName}\n"));
- 
--              networking.primaryIPAddress =
--                optionalString (interfaces != [ ]) (head (head interfaces).value.ipv4.addresses).address;
-+          virtualisation.qemu.options =
-+            let qemu-common = import ../qemu-common.nix { inherit lib pkgs; };
-+            in
-+            flip concatMap interfacesNumbered
-+              ({ fst, snd }: qemu-common.qemuNICFlags snd fst config.virtualisation.test.nodeNumber);
-+        };
- 
--              # Put the IP addresses of all VMs in this machine's
--              # /etc/hosts file.  If a machine has multiple
--              # interfaces, use the IP address corresponding to
--              # the first interface (i.e. the first network in its
--              # virtualisation.vlans option).
--              networking.extraHosts = flip concatMapStrings machines
--                (m':
--                  let config = getAttr m' nodes; in
--                  optionalString (config.networking.primaryIPAddress != "")
--                    ("${config.networking.primaryIPAddress} " +
--                      optionalString (config.networking.domain != null)
--                        "${config.networking.hostName}.${config.networking.domain} " +
--                      "${config.networking.hostName}\n"));
-+    in
-+    {
-+      key = "ip-address";
-+      config = networkConfig // {
-+        # Expose the networkConfig items for tests like nixops
-+        # that need to recreate the network config.
-+        system.build.networkConfig = networkConfig;
-+      };
-+    };
- 
--              virtualisation.qemu.options =
--                let qemu-common = import ../qemu-common.nix { inherit lib pkgs; };
--                in
--                flip concatMap interfacesNumbered
--                  ({ fst, snd }: qemu-common.qemuNICFlags snd fst m.snd);
--            };
-+  nodeNumberModule = (regular@{ config, name, ... }: {
-+    options = {
-+      virtualisation.test.nodeName = mkOption {
-+        internal = true;
-+        default = name;
-+        # We need to force this in specilisations, otherwise it'd be
-+        # readOnly = true;
-+        description = ''
-+          The `name` in `nodes.<name>`; stable across `specialisations`.
-+        '';
-+      };
-+      virtualisation.test.nodeNumber = mkOption {
-+        internal = true;
-+        type = types.int;
-+        readOnly = true;
-+        default = nodeNumbers.${config.virtualisation.test.nodeName};
-+        description = ''
-+          A unique number assigned for each node in `nodes`.
-+        '';
-+      };
- 
--        in
--        {
--          key = "ip-address";
--          config = networkConfig // {
--            # Expose the networkConfig items for tests like nixops
--            # that need to recreate the network config.
--            system.build.networkConfig = networkConfig;
-+      # specialisations override the `name` module argument,
-+      # so we push the real `virtualisation.test.nodeName`.
-+      specialisation = mkOption {
-+        type = types.attrsOf (types.submodule {
-+          options.configuration = mkOption {
-+            type = types.submodule ({
-+              config.virtualisation.test.nodeName =
-+                # assert regular.config.virtualisation.test.nodeName != "configuration";
-+                regular.config.virtualisation.test.nodeName;
-+            });
-           };
--        }
--      )
--    ]);
-+        });
-+      };
-+    };
-+  });
- 
--  extraNodeConfigs = lib.listToAttrs nodes_;
- in
- {
-   config = {
--    defaults = { config, name, ... }: {
--      imports = extraNodeConfigs.${name};
--    };
-+    defaults = { imports = [ networkModule nodeNumberModule ]; };
-   };
- }
+ in {
+   security.acme = {
+diff --git a/nixos/tests/common/acme/server/default.nix b/nixos/tests/common/acme/server/default.nix
+index 450d49e60399..bbdab2c59832 100644
+--- a/nixos/tests/common/acme/server/default.nix
++++ b/nixos/tests/common/acme/server/default.nix
+@@ -18,10 +18,10 @@
+ #
+ #   example = { nodes, ... }: {
+ #     networking.nameservers = [
+-#       nodes.acme.config.networking.primaryIPAddress
++#       nodes.acme.networking.primaryIPAddress
+ #     ];
+ #     security.pki.certificateFiles = [
+-#       nodes.acme.config.test-support.acme.caCert
++#       nodes.acme.test-support.acme.caCert
+ #     ];
+ #   };
+ # }
+@@ -36,7 +36,7 @@
+ #   acme = { nodes, lib, ... }: {
+ #     imports = [ ./common/acme/server ];
+ #     networking.nameservers = lib.mkForce [
+-#       nodes.myresolver.config.networking.primaryIPAddress
++#       nodes.myresolver.networking.primaryIPAddress
+ #     ];
+ #   };
+ #
