@@ -1,23 +1,21 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "toyo-chi" <toyo-chi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] spidermonkey: update to 102 and fix build under macOS
-Date: Mon, 04 Jul 2022 20:39:15 +0000
-Message-ID: <179822.rc913259266@nixpkgs.nixlore.dev>
-In-Reply-To: <179822.rc913254974@nixpkgs.nixlore.dev>
-References: <179822@nixpkgs.nixlore.dev> <179822.rc913254974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trackma: init at 0.8.4
+Date: Mon, 04 Jul 2022 21:14:41 +0000
+Message-ID: <179715.c1174377177@nixpkgs.nixlore.dev>
+In-Reply-To: <179715@nixpkgs.nixlore.dev>
+References: <179715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179822#discussion_r913259266
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179715#issuecomment-1174377177
+X-GitHub-Login: toyo-chi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/spidermonkey/common.nix b/pkgs/development/interpreters/spidermonkey/common.nix
-> @@ -160,6 +174,6 @@ stdenv.mkDerivation (finalAttrs: rec {
->      homepage = "https://spidermonkey.dev/";
->      license = licenses.mpl20;
->      maintainers = with maintainers; [ abbradar lostnet catap ];
-> -    platforms = platforms.linux;
-> +    platforms = platforms.unix;
+> I'm gonna push another PR fixing it soon. Thanks!
 
-@jtojnar yes, it does work for all versions. See included tests which was successfully executed by ofborg
+And please do not forget to enable [submodules](https://gist.github.com/toyo-chi/d89e804c1e3e27341b2ccea835c017c8#file-trackma-nix-L23), otherwise anime-relations module [will not be fetched](https://aur.archlinux.org/packages/trackma#comment-787846). And also please include icon and desktop files too.
+
+> P.S. Feel free to add yourself as a maintainer to this package too.
+
+I-i'm not ready for this, *senpai*!
