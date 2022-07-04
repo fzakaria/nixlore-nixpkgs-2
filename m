@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zeyple: init at cc125b7
-Date: Wed, 29 Jun 2022 18:25:10 +0000
-Message-ID: <163082.rc910275329@nixpkgs.nixlore.dev>
-In-Reply-To: <163082.patch.f163a047f593@nixpkgs.nixlore.dev>
-References: <163082@nixpkgs.nixlore.dev> <163082.patch.f163a047f593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.batteries: 3.4.0 -> 3.5.1
+Date: Mon, 04 Jul 2022 18:15:34 +0000
+Message-ID: <163418.r1027835066@nixpkgs.nixlore.dev>
+In-Reply-To: <163418@nixpkgs.nixlore.dev>
+References: <163418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163082#discussion_r910275329
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163418#pullrequestreview-1027835066
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -35496,6 +35496,8 @@ with pkgs;
->    xsos = callPackage ../os-specific/linux/xsos { };
->  
->  
-> +  zeyple = callPackage ../misc/zeyple { };
+Approved.
 
-```suggestion
-  zeyple = callPackage ../misc/zeyple { };
-```
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
