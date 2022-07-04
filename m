@@ -1,32 +1,44 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rtkit: Disable debug logging and fix sd_notify
-Date: Mon, 04 Jul 2022 10:50:26 +0000
-Message-ID: <180102.rc912881257@nixpkgs.nixlore.dev>
-In-Reply-To: <180102.patch.4ce6e2782e11@nixpkgs.nixlore.dev>
-References: <180102@nixpkgs.nixlore.dev> <180102.patch.4ce6e2782e11@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.django_4: 4.0.5 -> 4.0.6
+Date: Mon, 04 Jul 2022 10:50:30 +0000
+Message-ID: <180105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180102#discussion_r912881257
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180105
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/rtkit.nix b/nixos/modules/security/rtkit.nix
-> @@ -32,6 +32,23 @@ with lib;
-> [...]
-> +    # logging redundant.
-> +    # See also:
-> +    # - https://github.com/heftig/rtkit/issues/22
-> +    # - https://github.com/heftig/rtkit/issues/27
-> +    systemd.services.rtkit-daemon = {
-> +      environment.NOTIFY_SOCKET = "/fs/sd-notify";
-> +      serviceConfig = {
-> +        BindPaths = "/run/systemd/notify:/proc/fs/sd-notify";
+https://www.djangoproject.com/weblog/2022/jul/04/security-releases/
+https://docs.djangoproject.com/en/dev/releases/4.0.6/
 
-This feels like a terrible hack. Is this the right way to go considering this service is type `dbus`, so sd_notify doesn't really change the status anyway?
-See https://github.com/heftig/rtkit/blob/c295fa849f52b487be6433e69e08b46251950399/rtkit-daemon.service.in#L23
-According to [service docs](https://www.freedesktop.org/software/systemd/man/systemd.service.html#Type=) the notification is only interesting in case of `Type=notify`.
-On fedora for example this works without log spam and without specific socket mapping.
+Fixes: CVE-2022-34265
 
-Or from a different angle: What does having a "Status" line do for us in a service which is actively managed through a specified dbus topic?
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180105
+base-commit: cc670b5c955f2fe905612455eb21af5aeb5718df
