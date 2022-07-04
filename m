@@ -1,49 +1,15 @@
-From: "milahu" <milahu@gmail.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] ninja: disable line-clearing with TERM=dumb
-Date: Mon, 04 Jul 2022 06:02:56 +0000
-Message-ID: <180082.patch.20f3160f41f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] Merge pull request #178012 from maxeaubrey/ell_0.51_iwd_1.28
+Date: Mon, 04 Jul 2022 06:02:57 +0000
+Message-ID: <180082.patch.85059608a136@nixpkgs.nixlore.dev>
 In-Reply-To: <180082@nixpkgs.nixlore.dev>
 References: <180082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180082/commits/20f3160f41f423485ddf34cac582d64144292405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180082/commits/85059608a1369373d485fabc78f8d5533eb6c8b7
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/ninja/setup-hook.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/build-managers/ninja/setup-hook.sh b/pkgs/development/tools/build-managers/ninja/setup-hook.sh
-index 015759c9d485..63fa7d8f16f7 100644
---- a/pkgs/development/tools/build-managers/ninja/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/ninja/setup-hook.sh
-@@ -14,7 +14,7 @@ ninjaBuildPhase() {
-     )
- 
-     echoCmd 'build flags' "${flagsArray[@]}"
--    ninja "${flagsArray[@]}" | cat
-+    TERM=dumb ninja "${flagsArray[@]}"
- 
-     runHook postBuild
- }
-@@ -33,7 +33,7 @@ ninjaInstallPhase() {
-     )
- 
-     echoCmd 'install flags' "${flagsArray[@]}"
--    ninja "${flagsArray[@]}" | cat
-+    TERM=dumb ninja "${flagsArray[@]}"
- 
-     runHook postInstall
- }
-@@ -67,7 +67,7 @@ ninjaCheckPhase() {
-         )
- 
-         echoCmd 'check flags' "${flagsArray[@]}"
--        ninja "${flagsArray[@]}" | cat
-+        TERM=dumb ninja "${flagsArray[@]}"
-     fi
- 
-     runHook postCheck
+[nixlore: commit 85059608a1369373d485fabc78f8d5533eb6c8b7 is a merge and has no patch of its own.]
