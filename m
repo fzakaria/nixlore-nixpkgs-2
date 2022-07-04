@@ -1,44 +1,114 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Berk D. Demir" <bdd@mindcast.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] python310Packages.google-auth: remove pyopenssl
-Date: Mon, 04 Jul 2022 06:01:57 +0000
-Message-ID: <180082@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] go-modules/packages: Run unit tests under subdirs
+Date: Mon, 04 Jul 2022 06:01:58 +0000
+Message-ID: <180082.patch.89864413b28a@nixpkgs.nixlore.dev>
+In-Reply-To: <180082@nixpkgs.nixlore.dev>
+References: <180082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180082/commits/89864413b28a787ee61e46a7ff510587eb041e32
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pyopenssl is broken on aarch64-darwin https://github.com/NixOS/nixpkgs/pull/172397
+Bug:
+Due to the way `buildGoDir` function was repurposed to also run `go
+test`, if `checkFlags` was defined, `go test` was ran only at the top
+level directory. Only the first element of `checkFlags` array would get
+passed to the `go test` command as arguments.
 
-It's in `extras_require` (optional), and only needed if mTLS feature is
-enabled (disabled by default) https://github.com/googleapis/google-auth-library-python/pull/697
+Fix:
+Now the first parameter to `buildGoDir` is handled as the command.  If
+the command is "test" `checkFlags` get passed as arguments along with
+other build flags like ldflags, tags, etc.
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Readability:
+- Iteratively build a flag array in `buildGoDir` instead of single long
+  variable expansion command line.
+- Bash style: Single line local assignment of positional parameters.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180082
-base-commit: 4d26010c93091d4cb7fca36b8d3ecb33c89a6f23
+ .../go-modules/generic/default.nix            | 20 ++++++++++++++-----
+ .../go-packages/generic/default.nix           | 20 ++++++++++++++-----
+ 2 files changed, 30 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index 4dff2d82848d..d0dc55376faa 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -180,12 +180,22 @@ let
+       exclude+='\)'
+ 
+       buildGoDir() {
+-        local d; local cmd;
+-        cmd="$1"
+-        d="$2"
++        local cmd="$1" dir="$2"
++
+         . $TMPDIR/buildFlagsArray
++
++        declare -a flags
++        flags+=($buildFlags "''${buildFlagsArray[@]}")
++        flags+=(''${tags:+-tags=${lib.concatStringsSep "," tags}})
++        flags+=(''${ldflags:+-ldflags="$ldflags"})
++        flags+=("-v" "-p" "$NIX_BUILD_CORES")
++
++        if [ "$cmd" = "test" ]; then
++          flags+=($checkFlags)
++        fi
++
+         local OUT
+-        if ! OUT="$(go $cmd $buildFlags "''${buildFlagsArray[@]}" ''${tags:+-tags=${lib.concatStringsSep "," tags}} ''${ldflags:+-ldflags="$ldflags"} -v -p $NIX_BUILD_CORES $d 2>&1)"; then
++        if ! OUT="$(go $cmd "''${flags[@]}" $dir 2>&1)"; then
+           if ! echo "$OUT" | grep -qE '(no( buildable| non-test)?|build constraints exclude all) Go (source )?files'; then
+             echo "$OUT" >&2
+             return 1
+@@ -243,7 +253,7 @@ let
+       runHook preCheck
+ 
+       for pkg in $(getGoDirs test); do
+-        buildGoDir test $checkFlags "$pkg"
++        buildGoDir test "$pkg"
+       done
+ 
+       runHook postCheck
+diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
+index 0559f7f07a7c..643c1955d2b0 100644
+--- a/pkgs/development/go-packages/generic/default.nix
++++ b/pkgs/development/go-packages/generic/default.nix
+@@ -160,12 +160,22 @@ let
+       exclude+='\)'
+ 
+       buildGoDir() {
+-        local d; local cmd;
+-        cmd="$1"
+-        d="$2"
++        local cmd="$1" dir="$2"
++
+         . $TMPDIR/buildFlagsArray
++
++        declare -a flags
++        flags+=($buildFlags "''${buildFlagsArray[@]}")
++        flags+=(''${tags:+-tags=${lib.concatStringsSep "," tags}})
++        flags+=(''${ldflags:+-ldflags="$ldflags"})
++        flags+=("-v" "-p" "$NIX_BUILD_CORES")
++
++        if [ "$cmd" = "test" ]; then
++          flags+=($checkFlags)
++        fi
++
+         local OUT
+-        if ! OUT="$(go $cmd $buildFlags "''${buildFlagsArray[@]}" ''${tags:+-tags=${lib.concatStringsSep "," tags}} ''${ldflags:+-ldflags="$ldflags"} -v -p $NIX_BUILD_CORES $d 2>&1)"; then
++        if ! OUT="$(go $cmd "''${flags[@]}" $dir 2>&1)"; then
+           if ! echo "$OUT" | grep -qE '(no( buildable| non-test)?|build constraints exclude all) Go (source )?files'; then
+             echo "$OUT" >&2
+             return 1
+@@ -225,7 +235,7 @@ let
+       runHook preCheck
+ 
+       for pkg in $(getGoDirs test); do
+-        buildGoDir test $checkFlags "$pkg"
++        buildGoDir test "$pkg"
+       done
+ 
+       runHook postCheck
