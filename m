@@ -1,36 +1,32 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.python-whois: 0.7.3 -> 0.8.0
-Date: Mon, 04 Jul 2022 14:11:17 +0000
-Message-ID: <180119.patch.c9bf57696dbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] offensive-azure: relax python-whois constraint
+Date: Mon, 04 Jul 2022 14:11:18 +0000
+Message-ID: <180119.patch.98d3deb52405@nixpkgs.nixlore.dev>
 In-Reply-To: <180119@nixpkgs.nixlore.dev>
 References: <180119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180119/commits/c9bf57696dbf140e6bde21959f445eb0fc24bde6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180119/commits/98d3deb5240538c0c601d81e618434de84146e9a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-whois/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/offensive-azure/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/python-whois/default.nix b/pkgs/development/python-modules/python-whois/default.nix
-index c4d163100ca9..dafbdfba4b4b 100644
---- a/pkgs/development/python-modules/python-whois/default.nix
-+++ b/pkgs/development/python-modules/python-whois/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/tools/security/offensive-azure/default.nix b/pkgs/tools/security/offensive-azure/default.nix
+index 9d320d081c22..78d254fbbca0 100644
+--- a/pkgs/tools/security/offensive-azure/default.nix
++++ b/pkgs/tools/security/offensive-azure/default.nix
+@@ -38,7 +38,8 @@ python3.pkgs.buildPythonApplication rec {
+   postPatch = ''
+     # Use default Python module
+     substituteInPlace pyproject.toml \
+-      --replace 'uuid = "^1.30"' ""
++      --replace 'uuid = "^1.30"' "" \
++      --replace 'python-whois = "^0.7.3"' 'python-whois = "*"'
+   '';
  
- buildPythonPackage rec {
-   pname = "python-whois";
--  version = "0.7.3";
-+  version = "0.8.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "05jaxbnlw5wck0hl124py364jqrx7a4mmv0hy3d2jzvmp0012sk5";
-+    sha256 = "sha256-3TNtNRfqzip2iUBtt7uWraPF50MnQjFRru4+ZCJfYiA=";
-   };
- 
-   propagatedBuildInputs = [ future ];
+   pythonImportsCheck = [
