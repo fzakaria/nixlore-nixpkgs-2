@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rtkit: Disable debug logging and fix sd_notify
-Date: Mon, 04 Jul 2022 11:03:59 +0000
-Message-ID: <180102.rc912891459@nixpkgs.nixlore.dev>
-In-Reply-To: <180102.rc912881257@nixpkgs.nixlore.dev>
-References: <180102@nixpkgs.nixlore.dev> <180102.rc912881257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pantheon 7 updates 2022-07-03
+Date: Mon, 04 Jul 2022 11:10:39 +0000
+Message-ID: <180064.c1173689251@nixpkgs.nixlore.dev>
+In-Reply-To: <180064@nixpkgs.nixlore.dev>
+References: <180064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180102#discussion_r912891459
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180064#issuecomment-1173689251
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/rtkit.nix b/nixos/modules/security/rtkit.nix
-> @@ -32,6 +32,23 @@ with lib;
-> [...]
-> +    # logging redundant.
-> +    # See also:
-> +    # - https://github.com/heftig/rtkit/issues/22
-> +    # - https://github.com/heftig/rtkit/issues/27
-> +    systemd.services.rtkit-daemon = {
-> +      environment.NOTIFY_SOCKET = "/fs/sd-notify";
-> +      serviceConfig = {
-> +        BindPaths = "/run/systemd/notify:/proc/fs/sd-notify";
-
-We can replicate the chroot with TemporaryFileSystem and BindPaths and then disable the chroot the application creates itself.
+@ofborg test pantheon
