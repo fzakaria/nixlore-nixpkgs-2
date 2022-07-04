@@ -1,23 +1,20 @@
-From: "alexreinking" <alexreinking@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] halide: 10.0.0 -> 14.0.0
-Date: Mon, 04 Jul 2022 16:42:39 +0000
-Message-ID: <180015.rc913145481@nixpkgs.nixlore.dev>
-In-Reply-To: <180015.patch.e53425ac5193@nixpkgs.nixlore.dev>
-References: <180015@nixpkgs.nixlore.dev> <180015.patch.e53425ac5193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 0.8.2 -> 0.10.0
+Date: Mon, 04 Jul 2022 16:45:00 +0000
+Message-ID: <179999.c1173998685@nixpkgs.nixlore.dev>
+In-Reply-To: <179999@nixpkgs.nixlore.dev>
+References: <179999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180015#discussion_r913145481
-X-GitHub-Login: alexreinking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179999#issuecomment-1173998685
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
-> @@ -60,6 +58,6 @@ llvmPackages.stdenv.mkDerivation rec {
->      homepage = "https://halide-lang.org";
->      license = licenses.mit;
->      platforms = platforms.all;
-> -    maintainers = [ maintainers.ck3d ];
-> +    maintainers = with maintainers; [ ck3d atila ];
+Result of `nixpkgs-review pr 179999` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-GitHub won't let me comment on unchanged lines, but `libpng` and `libjpeg` are optional dependencies (libHalide does not link to them) and `eigen` and `openblas` are required only for particular example applications, which I don't think are (or should be) built here, so those can definitely be removed.
+  2 packages built:
+
+- rekor-cli
+- rekor-server
