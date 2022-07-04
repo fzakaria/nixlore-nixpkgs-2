@@ -1,56 +1,20 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pillow: 9.1.1 -> 9.2.0
-Date: Mon, 04 Jul 2022 20:14:32 +0000
-Message-ID: <180163.patch.d8e8062839a0@nixpkgs.nixlore.dev>
-In-Reply-To: <180163@nixpkgs.nixlore.dev>
-References: <180163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyinfra: 2.1 -> 2.2
+Date: Mon, 04 Jul 2022 20:16:49 +0000
+Message-ID: <180162.c1174259876@nixpkgs.nixlore.dev>
+In-Reply-To: <180162@nixpkgs.nixlore.dev>
+References: <180162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180163/commits/d8e8062839a06cf2e368c814f2f3a62d74686ebe
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180162#issuecomment-1174259876
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pillow/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+Result of `nixpkgs-review pr 180162` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index a061f53b6ca3..017069a7dd2d 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , stdenv
--, fetchpatch
- , buildPythonPackage
- , pythonOlder
- , fetchPypi
-@@ -13,24 +12,16 @@
- 
- import ./generic.nix (rec {
-   pname = "pillow";
--  version = "9.1.1";
-+  version = "9.2.0";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "Pillow";
-     inherit version;
--    sha256 = "sha256-dQJTmTm1PXVl89Edh8eOfskA08cpRdTuDi8lDVmDCaA=";
-+    sha256 = "sha256-deY2/T4PuHJpPyPMuKX/LNV4gBJR86T2hUxqXUN9PAQ=";
-   };
- 
--  patches = [
--    # Fix failing test with libtiff 4.4.0
--    (fetchpatch {
--      url = "https://github.com/python-pillow/Pillow/commit/40a918d274182b7d7c063d7797fb77d967982c4a.patch";
--      sha256 = "sha256-f8m3Xt3V3pHggK1JEc2tnPmrTVPFjfV4YJqwE1KM1pA=";
--    })
--  ];
--
-   passthru.tests = {
-     inherit imageio matplotlib pilkit pydicom reportlab;
-   };
+  2 packages built:
+
+- pyinfra (python310Packages.pyinfra)
+- python39Packages.pyinfra
