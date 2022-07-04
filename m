@@ -1,30 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: start deprecating non-list cmakeFlags
-Date: Mon, 04 Jul 2022 13:10:29 +0000
-Message-ID: <180067.c1173803790@nixpkgs.nixlore.dev>
-In-Reply-To: <180067@nixpkgs.nixlore.dev>
-References: <180067@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.digestif:_1.1.0_=E2=86=92_1.1.2?=
+Date: Mon, 04 Jul 2022 13:22:32 +0000
+Message-ID: <180088.r1027551195@nixpkgs.nixlore.dev>
+In-Reply-To: <180088@nixpkgs.nixlore.dev>
+References: <180088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180067#issuecomment-1173803790
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180088#pullrequestreview-1027551195
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ gco depcmakestring
-Switched to branch 'depcmakestring'
-Your branch is up to date with 'origin/depcmakestring'.
-$ nix eval ".#pkgsCross.aarch64-multiplatform.h3.cmakeFlags"
-[ "-DBUILD_SHARED_LIBS=ON" "-DENABLE_LINTING=OFF" "-DCMAKE_SYSTEM_NAME=Linux" "-DCMAKE_SYSTEM_PROCESSOR=aarch64" "-DCMAKE_HOST_SYSTEM_NAME=Linux" "-DCMAKE_HOST_SYSTEM_PROCESSOR=x86_64" ]
-$ nix eval ".#h3.cmakeFlags"
-[ "-DBUILD_SHARED_LIBS=ON" "-DENABLE_LINTING=OFF" ]
-$ gcm
-Switched to branch 'master'
-Your branch is up to date with 'upstream/master'.
-$ nix eval ".#pkgsCross.aarch64-multiplatform.h3.cmakeFlags"
-[ "-DBUILD_SHARED_LIBS=ON" "-DENABLE_LINTING=OFF" "-DCMAKE_SYSTEM_NAME=Linux" "-DCMAKE_SYSTEM_PROCESSOR=aarch64" "-DCMAKE_HOST_SYSTEM_NAME=Linux" "-DCMAKE_HOST_SYSTEM_PROCESSOR=x86_64" ]
-$ nix eval ".#h3.cmakeFlags"
-[ "-DBUILD_SHARED_LIBS=ON" "-DENABLE_LINTING=OFF" ]
-```
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
