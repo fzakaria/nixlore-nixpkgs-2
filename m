@@ -1,40 +1,42 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slurm: move perl to nativeBuildInputs
-Date: Mon, 04 Jul 2022 11:37:13 +0000
-Message-ID: <180108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slurm: move perl to nativeBuildInputs
+Date: Mon, 04 Jul 2022 11:37:14 +0000
+Message-ID: <180108.patch.5ee14a73f75d@nixpkgs.nixlore.dev>
+In-Reply-To: <180108@nixpkgs.nixlore.dev>
+References: <180108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180108/commits/5ee14a73f75d03aa61cc666a9c00bb612fb949cf
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] riscv64-linux (cross)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180108
-base-commit: 4b3793e092a0cb181b71c619d2968097e8077446
+ pkgs/servers/computing/slurm/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
+index 341c89c4a0c3..b64d8b1e442a 100644
+--- a/pkgs/servers/computing/slurm/default.nix
++++ b/pkgs/servers/computing/slurm/default.nix
+@@ -48,13 +48,13 @@ stdenv.mkDerivation rec {
+   # this doesn't fix tests completely at least makes slurmd to launch
+   hardeningDisable = [ "bindnow" ];
+ 
+-  nativeBuildInputs = [ pkg-config libtool python3 ];
++  nativeBuildInputs = [ pkg-config libtool python3 perl ];
+   buildInputs = [
+-    curl python3 munge perl pam
+-      libmysqlclient ncurses gtk2 lz4 rdma-core
+-      lua hwloc numactl readline freeipmi shadow.su
+-      pmix json_c libjwt libyaml dbus libbpf
+-      http-parser
++    curl python3 munge pam
++    libmysqlclient ncurses gtk2 lz4 rdma-core
++    lua hwloc numactl readline freeipmi shadow.su
++    pmix json_c libjwt libyaml dbus libbpf
++    http-parser
+   ] ++ lib.optionals enableX11 [ xorg.xauth ];
+ 
+   configureFlags = with lib;
