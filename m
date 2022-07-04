@@ -1,23 +1,55 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-lfs: remove leaveDotGit=true
-Date: Mon, 04 Jul 2022 04:52:33 +0000
-Message-ID: <180079.c1173344593@nixpkgs.nixlore.dev>
-In-Reply-To: <180079@nixpkgs.nixlore.dev>
-References: <180079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hdf4: simplify javaSupport
+Date: Mon, 04 Jul 2022 05:30:37 +0000
+Message-ID: <180081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180079#issuecomment-1173344593
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180081
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm starting to think that `nix-build` needs a flag `--check-fodos` which, when building an FOD (Fixed Output Derivation), will ignore any FODOs (FOD Outputs) already in the store unless the *deriver of the FODO* is the FOD being built.  I.e. it is not enough that the FOD's output-hash matches the output-hash of something in the store -- the deriver of the thing in the store must be, exactly, the derivation being built.
+###### Description of changes
 
-And OfBorg and Hydra should run with this flag enabled at all times.
+For newer versions of JDK, the path to libawt.so does not exist. It can
+be omitted and detected by CMake correctly.
 
-Another way of looking at this is to *not* consider FODs to be ca-derivations.  The hash of the FODO is still verified after building the FOD, but then it is discarded.
+This pr fixes the error on darwin:
+```shell
+$ nix-shell -I nixpkgs=$PWD -p "hdf4.override { javaSupport = true; }"
+error: attribute 'architecture' missing
 
-This will mean some small amount of re-fetching, but we'll catch situations like the above immediately.
+       at /Volumes/Data/nixpkgs/pkgs/tools/misc/hdf4/default.nix:16:32:
 
-The downside is that changes to `pkgs/build-support/fetch*` would cause a mass-refetch of everything, which is unacceptable.  So there probably needs to be an escape hatch.
+           15| let
+           16|   javabase = "${jdk}/jre/lib/${jdk.architecture}";
+             |                                ^
+           17| in
+(use '--show-trace' to show detailed location information)
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180081
+base-commit: 8e8231f1f028151e4d97bed7d4be7f6512e7d858
