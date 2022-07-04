@@ -1,194 +1,59 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/57] nixosTests.hostname: Move initialization to all-tests.nix
-Date: Mon, 04 Jul 2022 02:12:44 +0000
-Message-ID: <180071.patch.1d9ca61b8614@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/57] nixos/testing/runTest: Add params option
+Date: Mon, 04 Jul 2022 02:12:45 +0000
+Message-ID: <180071.patch.cad4ee4c0388@nixpkgs.nixlore.dev>
 In-Reply-To: <180071@nixpkgs.nixlore.dev>
 References: <180071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/1d9ca61b861447d4b615a7d87d7aee959fdede94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180071/commits/cad4ee4c03882b024894e658c744e6c7f85cab6e
 X-GitHub-Login: andrew-hoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be possible to do for all tests, so we can
-remove boilerplate glue and replace it by modules and
-matrix settings.
 ---
- nixos/tests/all-tests.nix |   4 +-
- nixos/tests/hostname.nix  | 126 ++++++++++++++++++--------------------
- 2 files changed, 62 insertions(+), 68 deletions(-)
+ nixos/lib/testing-python.nix |  1 +
+ nixos/lib/testing/params.nix | 21 +++++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 nixos/lib/testing/params.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 671b1a8876a0..27b9e8dc5d4d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -27,6 +27,8 @@ let
-   };
-   evalMinimalConfig = module: nixosLib.evalModules { modules = [ module ]; };
- 
-+  runTest = (import ../lib/testing-python.nix { inherit system pkgs; }).runTest;
-+
- in {
-   _3proxy = handleTest ./3proxy.nix {};
-   acme = handleTest ./acme.nix {};
-@@ -222,7 +224,7 @@ in {
-   hocker-fetchdocker = handleTest ./hocker-fetchdocker {};
-   hockeypuck = handleTest ./hockeypuck.nix { };
-   home-assistant = handleTest ./home-assistant.nix {};
--  hostname = handleTest ./hostname.nix {};
-+  hostname = runTest ./hostname.nix;
-   hound = handleTest ./hound.nix {};
-   hub = handleTest ./git/hub.nix {};
-   hydra = handleTest ./hydra {};
-diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
-index 52a373136c28..e0bb5f97ddb5 100644
---- a/nixos/tests/hostname.nix
-+++ b/nixos/tests/hostname.nix
-@@ -1,86 +1,78 @@
--{ system ? builtins.currentSystem
--, config ? { }
--, pkgs ? import ../.. { inherit system config; }
--}:
--
--with import ../lib/testing-python.nix { inherit system pkgs; };
--with pkgs.lib;
-+test@{ config, lib, ... }:
- let
-+  inherit (lib) optionalString mkOption;
-+  inherit (config.params) domain fqdn fqdnOrNull;
-+  hostName = "ahost";
-+
-   getStr = str: # maybeString2String
-     let res = builtins.tryEval str;
-     in if (res.success && res.value != null) then res.value else "null";
- in
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index 8353459d7202..22a1e1f7348a 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -178,6 +178,7 @@ rec {
+     ./testing/name.nix
+     ./testing/network.nix
+     ./testing/nodes.nix
++    ./testing/params.nix
+     ./testing/run.nix
+     ./testing/testScript.nix
+     {
+diff --git a/nixos/lib/testing/params.nix b/nixos/lib/testing/params.nix
+new file mode 100644
+index 000000000000..8d4c4fa34168
+--- /dev/null
++++ b/nixos/lib/testing/params.nix
+@@ -0,0 +1,21 @@
++{ config, lib, ... }:
++let
++  inherit (lib) mkOption types;
++in
 +{
- 
--runTest (test@{ config, ... }:
--  let
--    inherit (config.params) domain fqdn fqdnOrNull;
--    hostName = "ahost";
--  in
--  {
--
--    meta = with pkgs.lib.maintainers; {
--      maintainers = [ primeos blitz ];
--    };
-+  meta = with lib.maintainers; {
-+    maintainers = [ primeos blitz ];
-+  };
- 
--    options.params = {
--      domain = mkOption { };
--      fqdn = mkOption { readOnly = true; default = hostName + (optionalString (domain != null) ".${domain}"); };
--      fqdnOrNull = mkOption {
--        readOnly = true;
--        default =
--          if domain == null then null else fqdn;
--      };
-+  options.params = {
-+    domain = mkOption { };
-+    fqdn = mkOption { readOnly = true; default = hostName + (optionalString (domain != null) ".${domain}"); };
-+    fqdnOrNull = mkOption {
-+      readOnly = true;
-+      default =
-+        if domain == null then null else fqdn;
-     };
-+  };
- 
--    config = {
--      name = "hostname-${fqdn}";
-+  config = {
-+    name = "hostname-${fqdn}";
- 
--      matrix.domain.value.explicit =
--        { params.domain = "adomain"; };
--      matrix.domain.value.implicit =
--        { params.domain = null; };
-+    matrix.domain.value.explicit =
-+      { params.domain = "adomain"; };
-+    matrix.domain.value.implicit =
-+      { params.domain = null; };
- 
--      nodes.machine = { lib, ... }: {
--        networking.hostName = hostName;
--        networking.domain = domain;
-+    nodes.machine = { lib, pkgs, ... }: {
-+      networking.hostName = hostName;
-+      networking.domain = domain;
- 
--        environment.systemPackages = with pkgs; [
--          inetutils
--        ];
--      };
-+      environment.systemPackages = with pkgs; [
-+        inetutils
-+      ];
++  options = {
++    params = mkOption {
++      description = ''
++        A namespace for ad-hoc definitions that you can override in options
++        such as `interactive` and `matrix.<choice>.values.<name>`.
++
++        These definitions are available in the `params` module argument.
++      '';
++      type = types.lazyAttrsOf types.raw;
++      default = {};
 +    };
- 
--      testScript = { nodes, ... }: ''
--        start_all()
-+    testScript = { nodes, ... }: ''
-+      start_all()
- 
--        machine = ${hostName}
-+      machine = ${hostName}
- 
--        machine.wait_for_unit("network-online.target")
-+      machine.wait_for_unit("network-online.target")
- 
--        # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
--        assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
-+      # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
-+      assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
- 
--        # The FQDN, domain name, and hostname detection should work as expected:
--        assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
--        assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
--        assert (
--            "${hostName}"
--            == machine.succeed(
--                'hostnamectl status | grep "Static hostname" | cut -d: -f2'
--            ).strip()
--        )
-+      # The FQDN, domain name, and hostname detection should work as expected:
-+      assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
-+      assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
-+      assert (
-+          "${hostName}"
-+          == machine.succeed(
-+              'hostnamectl status | grep "Static hostname" | cut -d: -f2'
-+          ).strip()
-+      )
- 
--        # 127.0.0.1 and ::1 should resolve back to "localhost":
--        assert (
--            "localhost" == machine.succeed("getent hosts 127.0.0.1 | awk '{print $2}'").strip()
--        )
--        assert "localhost" == machine.succeed("getent hosts ::1 | awk '{print $2}'").strip()
-+      # 127.0.0.1 and ::1 should resolve back to "localhost":
-+      assert (
-+          "localhost" == machine.succeed("getent hosts 127.0.0.1 | awk '{print $2}'").strip()
-+      )
-+      assert "localhost" == machine.succeed("getent hosts ::1 | awk '{print $2}'").strip()
- 
--        # 127.0.0.2 should resolve back to the FQDN and hostname:
--        fqdn_and_host_name = "${optionalString (domain != null) "${hostName}.${domain} "}${hostName}"
--        assert (
--            fqdn_and_host_name
--            == machine.succeed("getent hosts 127.0.0.2 | awk '{print $2,$3}'").strip()
--        )
--      '';
--    };
--  })
-+      # 127.0.0.2 should resolve back to the FQDN and hostname:
-+      fqdn_and_host_name = "${optionalString (domain != null) "${hostName}.${domain} "}${hostName}"
-+      assert (
-+          fqdn_and_host_name
-+          == machine.succeed("getent hosts 127.0.0.2 | awk '{print $2,$3}'").strip()
-+      )
-+    '';
++  };
++  config = {
++    _module.args.params = config.params;
 +  };
 +}
