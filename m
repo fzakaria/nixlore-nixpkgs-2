@@ -1,33 +1,27 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video-trimmer: init at 0.7.1
-Date: Mon, 04 Jul 2022 01:28:41 +0000
-Message-ID: <179817.rc912568734@nixpkgs.nixlore.dev>
-In-Reply-To: <179817.rc912523339@nixpkgs.nixlore.dev>
-References: <179817@nixpkgs.nixlore.dev> <179817.rc912523339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.rio: skip a broken test on aarch64-darwin
+Date: Mon, 04 Jul 2022 05:43:39 +0000
+Message-ID: <179925.rc912643124@nixpkgs.nixlore.dev>
+In-Reply-To: <179925.rc912383896@nixpkgs.nixlore.dev>
+References: <179925@nixpkgs.nixlore.dev> <179925.rc912383896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179817#discussion_r912568734
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179925#discussion_r912643124
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/video-trimmer/default.nix b/pkgs/applications/video/video-trimmer/default.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+> @@ -281,7 +281,12 @@ self: super: ({
 > [...]
-> +    gst-plugins-good
-> +    gst-plugins-bad
-> +    gst-plugins-ugly
-> +    gst-libav
-> +  ]);
-> +
-> +  # delete unused postinstall.py line
-> +  patchPhase = ''
+>    unliftio = dontCheck super.unliftio;
+> -
+> +  # same as above, but called from rio; 'xit' skips a test
+> +  rio = overrideCabal (drv: {
+> +    preConfigure = ''
+> +      sed -i 's/\bit /xit /g' test/RIO/FileSpec.hs
+> +    '';
+> +  }) super.rio;
 
-Yes, it works. and nix log show: 
-
-- Installing /build/source/data/icons/hicolor/scalable/apps/org.gnome.gitlab.YaLTeR.VideoTrimmer.svg to /nix/store/q0d8
-- Installing /build/source/data/icons/hicolor/symbolic/apps/org.gnome.gitlab.YaLTeR.VideoTrimmer-symbolic.svg to /nix/store/q0d8
-- Installing /build/source/build/data/org.gnome.gitlab.YaLTeR.VideoTrimmer.gschema.xml to /nix/store/q0d8
-
-when i try include `postinstall.py` and compile, it alway failed.
+Great, very easy to understand now!
