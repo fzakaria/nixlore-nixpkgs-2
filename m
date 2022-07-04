@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "catap" <catap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.iminuit: 2.12.0 -> 2.12.1
-Date: Mon, 04 Jul 2022 15:28:59 +0000
-Message-ID: <179976.merged.1656948539@nixpkgs.nixlore.dev>
-In-Reply-To: <179976@nixpkgs.nixlore.dev>
-References: <179976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jprofiler-agent: init at 13.0.2
+Date: Mon, 04 Jul 2022 15:41:44 +0000
+Message-ID: <179963.c1173950966@nixpkgs.nixlore.dev>
+In-Reply-To: <179963@nixpkgs.nixlore.dev>
+References: <179963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179976
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179963#issuecomment-1173950966
+X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6c3cd0c8b8c2b5578c6b086285853a8f2181a60.
+@azahi may I ask you to review this one?
