@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenv: start deprecating non-list cmakeFlags
-Date: Mon, 04 Jul 2022 01:35:13 +0000
-Message-ID: <180067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: start deprecating non-list cmakeFlags
+Date: Mon, 04 Jul 2022 01:35:14 +0000
+Message-ID: <180067.patch.3173c3b6b61c@nixpkgs.nixlore.dev>
+In-Reply-To: <180067@nixpkgs.nixlore.dev>
+References: <180067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180067/commits/3173c3b6b61cd06620bda26ac8f0b674866d6101
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,36 +15,69 @@ Content-Transfer-Encoding: 8bit
 the motivation for this is to simplify stdenv and ease the job of
 reviewers due to them needing to tell contributors about the defacto
 rule that cmakeFlags should be a list of strings
-
-###### Description of changes
-
-continuation of https://github.com/NixOS/nixpkgs/pull/173172
-this is why I made the deprecation release of them `23.05`
-
-meson will be done in a pr after this one is merged
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180067
-base-commit: a2c59bc13f4b42e9da0ed7dd71b45ad8c0d6d315
+ pkgs/stdenv/generic/make-derivation.nix | 44 +++++++++++++++++--------
+ 1 file changed, 31 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index bde8735642d8..3cf34e785eb1 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -330,6 +330,37 @@ else let
+         ++ optional (elem "host"   configurePlatforms) "--host=${stdenv.hostPlatform.config}"
+         ++ optional (elem "target" configurePlatforms) "--target=${stdenv.targetPlatform.config}";
+ 
++      cmakeFlags =
++        let
++          explicitFlags =
++            if lib.isString cmakeFlags then lib.warn
++                "String 'cmakeFlags' is deprecated and will be removed in release 23.05. Please use a list of strings. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}"
++                [cmakeFlags]
++            else if cmakeFlags == null then
++              lib.warn
++                "Null 'cmakeFlags' is deprecated and will be removed in release 23.05. Please use a empty list instead '[]'. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}"
++                []
++            else
++              cmakeFlags;
++
++          crossFlags = [
++            "-DCMAKE_SYSTEM_NAME=${lib.findFirst lib.isString "Generic" (lib.optional (!stdenv.hostPlatform.isRedox) stdenv.hostPlatform.uname.system)}"
++          ] ++ lib.optionals (stdenv.hostPlatform.uname.processor != null) [
++            "-DCMAKE_SYSTEM_PROCESSOR=${stdenv.hostPlatform.uname.processor}"
++          ] ++ lib.optionals (stdenv.hostPlatform.uname.release != null) [
++            "-DCMAKE_SYSTEM_VERSION=${stdenv.hostPlatform.uname.release}"
++          ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
++            "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}"
++          ] ++ lib.optionals (stdenv.buildPlatform.uname.system != null) [
++            "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}"
++          ] ++ lib.optionals (stdenv.buildPlatform.uname.processor != null) [
++            "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}"
++          ] ++ lib.optionals (stdenv.buildPlatform.uname.release != null) [
++            "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}"
++          ];
++        in
++          explicitFlags ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) crossFlags;
++
+       inherit patches;
+ 
+       inherit doCheck doInstallCheck;
+@@ -342,19 +373,6 @@ else let
+       outputHashAlgo = attrs.outputHashAlgo or "sha256";
+       outputHashMode = attrs.outputHashMode or "recursive";
+     } // lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
+-      cmakeFlags =
+-        (/**/ if lib.isString cmakeFlags then [cmakeFlags]
+-         else if cmakeFlags == null      then []
+-         else                                     cmakeFlags)
+-      ++ [ "-DCMAKE_SYSTEM_NAME=${lib.findFirst lib.isString "Generic" (
+-           lib.optional (!stdenv.hostPlatform.isRedox) stdenv.hostPlatform.uname.system)}"]
+-      ++ lib.optional (stdenv.hostPlatform.uname.processor != null) "-DCMAKE_SYSTEM_PROCESSOR=${stdenv.hostPlatform.uname.processor}"
+-      ++ lib.optional (stdenv.hostPlatform.uname.release != null) "-DCMAKE_SYSTEM_VERSION=${stdenv.hostPlatform.uname.release}"
+-      ++ lib.optional (stdenv.hostPlatform.isDarwin) "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}"
+-      ++ lib.optional (stdenv.buildPlatform.uname.system != null) "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}"
+-      ++ lib.optional (stdenv.buildPlatform.uname.processor != null) "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}"
+-      ++ lib.optional (stdenv.buildPlatform.uname.release != null) "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}";
+-
+       mesonFlags = if mesonFlags == null then null else let
+         # See https://mesonbuild.com/Reference-tables.html#cpu-families
+         cpuFamily = platform: with platform;
