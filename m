@@ -1,17 +1,23 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/types: Bracket the nested type descriptions for easier reading
-Date: Mon, 04 Jul 2022 08:31:12 +0000
-Message-ID: <180007.c1173518759@nixpkgs.nixlore.dev>
-In-Reply-To: <180007@nixpkgs.nixlore.dev>
-References: <180007@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jul 2022 08:31:53 +0000
+Message-ID: <180007.rc912758020@nixpkgs.nixlore.dev>
+In-Reply-To: <180007.rc912526551@nixpkgs.nixlore.dev>
+References: <180007@nixpkgs.nixlore.dev> <180007.rc912526551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180007#issuecomment-1173518759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180007#discussion_r912758020
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we can make a great improvement by adding one attribute to the types: descriptionIsAtomic, which is true for types that won't lead to ambiguities when put into a larger context, such as the "or" conjunction of either.
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -727,7 +727,7 @@ rec {
+>      # Either value of type `t1` or `t2`.
+>      either = t1: t2: mkOptionType rec {
+>        name = "either";
+> -      description = "${t1.description} or ${t2.description}";
+> +      description = "(${t1.description}) or (${t2.description})";
 
-I would see that as a second step if somebody can find the time. The current situation is plain wrong, so fixing it is high priority to me.
+That is true, but in practice long eithers are very hard to parse as well (see example)
