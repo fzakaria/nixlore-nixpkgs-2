@@ -1,20 +1,23 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 0.8.2 -> 0.10.0
-Date: Mon, 04 Jul 2022 16:45:00 +0000
-Message-ID: <179999.c1173998685@nixpkgs.nixlore.dev>
-In-Reply-To: <179999@nixpkgs.nixlore.dev>
-References: <179999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halide: 10.0.0 -> 14.0.0
+Date: Mon, 04 Jul 2022 16:45:37 +0000
+Message-ID: <180015.rc913146642@nixpkgs.nixlore.dev>
+In-Reply-To: <180015.rc913145481@nixpkgs.nixlore.dev>
+References: <180015@nixpkgs.nixlore.dev> <180015.rc913145481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179999#issuecomment-1173998685
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180015#discussion_r913146642
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179999` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
+> @@ -60,6 +58,6 @@ llvmPackages.stdenv.mkDerivation rec {
+>      homepage = "https://halide-lang.org";
+>      license = licenses.mit;
+>      platforms = platforms.all;
+> -    maintainers = [ maintainers.ck3d ];
+> +    maintainers = with maintainers; [ ck3d atila ];
 
-  2 packages built:
-
-- rekor-cli
-- rekor-server
+oh thx, I will remove them then
