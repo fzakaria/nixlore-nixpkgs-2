@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] archimedes: use latest toolchain, not gcc-6
-Date: Mon, 04 Jul 2022 07:21:26 +0000
-Message-ID: <180086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] archimedes: use latest toolchain, not gcc-6
+Date: Mon, 04 Jul 2022 07:21:27 +0000
+Message-ID: <180086.patch.8aaed36df32b@nixpkgs.nixlore.dev>
+In-Reply-To: <180086@nixpkgs.nixlore.dev>
+References: <180086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180086/commits/8aaed36df32bcff840489b7083b4cb077a7cf97a
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,31 +26,50 @@ Without the change archimedes fails to build with latest toolchains as:
     ld: archimedes.c:(.text+0xf9ce): undefined reference to `creation'
 
 The change happens to fix build against clang as well.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180086
-base-commit: 6791c3ae1163be0f6b5fd9d1da61366f2e0f246e
+ .../science/electronics/archimedes/default.nix       | 12 +++++++++++-
+ pkgs/top-level/all-packages.nix                      |  4 +---
+ 2 files changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/archimedes/default.nix b/pkgs/applications/science/electronics/archimedes/default.nix
+index 8bceed08e1db..631f44e80633 100644
+--- a/pkgs/applications/science/electronics/archimedes/default.nix
++++ b/pkgs/applications/science/electronics/archimedes/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchurl, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "archimedes";
+@@ -9,6 +9,16 @@ stdenv.mkDerivation rec {
+     sha256 = "0jfpnd3pns5wxcxbiw49v5sgpmm5b4v8s4q1a5292hxxk2hzmb3z";
+   };
+ 
++  patches = [
++    # Pull patch pending upstream inclusion to support c99 toolchains:
++    #   https://savannah.gnu.org/bugs/index.php?62703
++    (fetchpatch {
++      name = "c99.patch";
++      url = "https://savannah.gnu.org/bugs/download.php?file_id=53393";
++      sha256 = "1xmy1w4ln1gynldk3srdi2h0fxpx465dsa1yxc3rzrrjpxh6087f";
++    })
++  ];
++
+   meta = {
+     description = "GNU package for semiconductor device simulations";
+     homepage = "https://www.gnu.org/software/archimedes";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed03cb2a9aaa..a781d005836a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33156,9 +33156,7 @@ with pkgs;
+ 
+   astral = callPackage ../applications/science/biology/astral { };
+ 
+-  archimedes = callPackage ../applications/science/electronics/archimedes {
+-    stdenv = gcc6Stdenv;
+-  };
++  archimedes = callPackage ../applications/science/electronics/archimedes { };
+ 
+   bayescan = callPackage ../applications/science/biology/bayescan { };
+ 
