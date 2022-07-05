@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 1.9.1 -> 1.11.0
-Date: Tue, 05 Jul 2022 09:24:30 +0000
-Message-ID: <178513.rc913583058@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jul 2022 09:24:40 +0000
+Message-ID: <178513.rc913583221@nixpkgs.nixlore.dev>
 In-Reply-To: <178513.patch.493c076ec610@nixpkgs.nixlore.dev>
 References: <178513@nixpkgs.nixlore.dev> <178513.patch.493c076ec610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178513#discussion_r913583058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178513#discussion_r913583221
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,7 @@ Content-Transfer-Encoding: 8bit
 > @@ -1,6 +1,9 @@
 > -{ publisher, name, version, sha256 ? "" }:
 > +{ publisher, name, version, sha256 ? "", arch ? "" }:
-> +let
-> +  archurl = (if arch == "" then "" else "?targetPlatform=${arch}");
 
 ```suggestion
-  archurl = lib.optionalString (arch != "") "?targetPlatform=${arch}";
+{ publisher, name, version, arch ? "", sha256 ? "" }:
 ```
