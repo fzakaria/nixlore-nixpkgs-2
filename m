@@ -1,23 +1,20 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyprpaper: init at unstable-2022-07-04
-Date: Tue, 05 Jul 2022 08:35:29 +0000
-Message-ID: <180192.c1174778525@nixpkgs.nixlore.dev>
-In-Reply-To: <180192@nixpkgs.nixlore.dev>
-References: <180192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nextcloud-client: 3.5.1 -> 3.5.2
+Date: Tue, 05 Jul 2022 08:39:34 +0000
+Message-ID: <180209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180192#issuecomment-1174778525
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180209
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Minor, but when running, the app prints out where it was built from: https://github.com/hyprwm/hyprpaper/blob/ae2c232afcbac705a1621c38be499ea302b0628f/src/main.cpp#L6 The current build process does not pass those variables in: https://github.com/hyprwm/hyprpaper/blob/fdaea3d78af54b18c70e04f691bb035d02e5ab6f/CMakeLists.txt#L21
-> 
-> Would be nice to get `rev` in there.
+Bot-based backport to `release-22.05`, triggered by a label in #180127.
 
-One way to make this work is to add `leaveDotGit = true` to `fetchFromGitHub` but I think then it requires `nativeBuildInputs = [ gitMinimal ]` to make the build system know about the Git status. (maybe `gitMinimal` is enough for the build system ?)
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Another way is to patch `CMakeLists.txt` to set these variables staticlly.
-
-What do you prefer ?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180209
+base-commit: cc16da2c92041cbe817c40f62aac87c99104e9c2
