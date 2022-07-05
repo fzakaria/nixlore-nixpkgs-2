@@ -1,45 +1,41 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wipefreespace: init at 2.5
-Date: Tue, 05 Jul 2022 10:55:26 +0000
-Message-ID: <180132.rc913663545@nixpkgs.nixlore.dev>
-In-Reply-To: <180132.patch.9573c61a7ce2@nixpkgs.nixlore.dev>
-References: <180132@nixpkgs.nixlore.dev> <180132.patch.9573c61a7ce2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libwebsockets: 4.3.1 -> 4.3.2
+Date: Tue, 05 Jul 2022 10:56:17 +0000
+Message-ID: <180220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180132#discussion_r913663545
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180220
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/wipefreespace/default.nix b/pkgs/tools/filesystems/wipefreespace/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  # missed: FAT12/16/32 MinixFS HFS+ OCFS
-> +  buildInputs = [
-> +    e2fsprogs
-> +    ntfs3g
-> +    xfsprogs
-> +    reiserfsprogs
-> +    reiser4progs
-> +    jfsutils
+###### Description of changes
 
-These don't seem to be working yet.
+Drop the upstreamed patch that was required for fixing ttyd.
+Changes: https://github.com/warmcat/libwebsockets/compare/v4.3.1...v4.3.2
 
-```console
-checking for uuid_unparse in -luuid... yes
-checking for misc_test_bit in -lmisc... no
-checking for reiserfs_open in -lcore... no
-checking for reiser3_new_bread... no
-checking for aal_device_open in -laal... no
-configure: WARNING: Reiser4 support impossible without the aal and uuid libraries.
-[...]
-checking for ujfs_get_superblk in -lfs... no
+###### Things done
 
-[...]
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Tested ttyd functionality (which uses websockets for its main functionality)
 
- *      ReiserFSv3: no (library missing or unusable)
- *      Reiser4: no (library missing or unusable)
- [...]
- *      JFS: no (library missing or unusable)
- ```
+
+(I should really make a nixos test for this at some point... :smile: )
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180220
+base-commit: 8b0bc7ce83bf2d39af03e1f2803eccfb04409e8d
