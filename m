@@ -1,125 +1,41 @@
-From: "WeebSorceress" <hello@weebsorceress.anonaddy.me>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trackma: fix bug with qt option
-Date: Tue, 05 Jul 2022 16:16:48 +0000
-Message-ID: <180252.patch.ad36639f4759@nixpkgs.nixlore.dev>
-In-Reply-To: <180252@nixpkgs.nixlore.dev>
-References: <180252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fprintd-tod: fix build
+Date: Tue, 05 Jul 2022 16:17:09 +0000
+Message-ID: <180253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180252/commits/ad36639f4759e607cc5e51f7e03f3b279d23eaed
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180253
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/trackma/default.nix | 56 ++++++++++++++++++++---------
- pkgs/top-level/all-packages.nix     |  4 ++-
- 2 files changed, 42 insertions(+), 18 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/trackma/default.nix b/pkgs/tools/misc/trackma/default.nix
-index bebadd5db47f..ae63230c5e56 100644
---- a/pkgs/tools/misc/trackma/default.nix
-+++ b/pkgs/tools/misc/trackma/default.nix
-@@ -6,10 +6,22 @@
- , gobject-introspection
- , glib
- , gtk3
-+, qt5
-+, makeDesktopItem
-+, copyDesktopItems
- , withCurses ? false
--, withGtk ? false
-+, withGTK ? false
-+, withQT ? false
- }:
--
-+let
-+  mkDesktopItem = name: desktopName: comment: terminal: makeDesktopItem {
-+    inherit name desktopName comment terminal;
-+    icon = "trackma";
-+    exec = name + " %u";
-+    type = "Application";
-+    categories = [ "Network" ];
-+  };
-+in
- python3.pkgs.buildPythonApplication rec {
-   pname = "trackma";
-   version = "0.8.4";
-@@ -19,36 +31,46 @@ python3.pkgs.buildPythonApplication rec {
-     repo = "trackma";
-     rev = "v${version}";
-     sha256 = "sha256-drc39ID4WYBQ/L2py57CB5OkQNfRKNigPQW0Lp8GIMc=";
-+    fetchSubmodules = true; # for anime-relations submodule
-   };
- 
--  nativeBuildInputs = lib.optionals withGtk [ wrapGAppsHook ];
-+  nativeBuildInputs = [ copyDesktopItems ]
-+    ++ lib.optionals withGTK [ wrapGAppsHook ]
-+    ++ lib.optionals withQT [ qt5.wrapQtAppsHook ];
- 
--  buildInputs = lib.optionals withGtk [ glib gobject-introspection gtk3 ];
-+  buildInputs = lib.optionals withGTK [ glib gobject-introspection gtk3 ];
- 
--  propagatedBuildInputs = [ python3.pkgs.urllib3  python3.pkgs.dbus-python ]
--    ++ lib.optionals withGtk [ python3.pkgs.pillow python3.pkgs.pygobject3 python3.pkgs.pycairo ]
--    ++ lib.optionals withCurses [ python3.pkgs.urwid ]
--    ++ lib.optionals stdenv.isLinux [ python3.pkgs.pyinotify ];
-+  propagatedBuildInputs = with python3.pkgs; ([ urllib3 ]
-+    ++ lib.optionals withQT [ pyqt5 ]
-+    ++ lib.optionals withGTK [ pycairo ]
-+    ++ lib.optionals withCurses [ urwid ]
-+    ++ lib.optionals stdenv.isLinux [ dbus-python pygobject3 pyinotify ]
-+    ++ lib.optionals (withGTK || withQT) [ pillow ]);
- 
-   # broken with gobject-introspection setup hook, see https://github.com/NixOS/nixpkgs/issues/56943
-   strictDeps = false;
- 
--  dontWrapGApps = true; # prevent double wrapping
-+  dontWrapQtApps = true;
-+  dontWrapGApps = true;
-+
-+  preFixup = lib.optional withQT "wrapQtApp $out/bin/trackma-qt"
-+    ++ lib.optional withGTK "wrapGApp $out/bin/trackma-gtk";
- 
--  preFixup = ''
--    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  desktopItems = lib.optional withQT (mkDesktopItem "trackma-qt" "Trackma (Qt)" "Trackma Updater (Qt-frontend)" false)
-+    ++ lib.optional withGTK (mkDesktopItem "trackma-gtk" "Trackma (GTK)" "Trackma Updater (Gtk-frontend)" false)
-+    ++ lib.optional withCurses (mkDesktopItem "trackma-curses" "Trackma (ncurses)" "Trackma Updater (ncurses frontend)" true);
-+
-+  postInstall = ''
-+    install -Dvm444 $src/trackma/data/icon.png $out/share/pixmaps/trackma.png
-   '';
- 
-   doCheck = false;
- 
-   pythonImportsCheck = [ "trackma" ];
- 
--  # FIXME(trackma-qt): https://github.com/NixOS/nixpkgs/pull/179715#issuecomment-1171371059
--  postDist = ''
--    rm $out/bin/trackma-qt
--    ${lib.optionalString (!withGtk) "rm $out/bin/trackma-gtk"}
--    ${lib.optionalString (!withCurses) "rm $out/bin/trackma-curses"}
--  '';
-+  postDist = lib.optional (!withQT) "rm $out/bin/trackma-qt"
-+    ++ lib.optional (!withGTK) "rm $out/bin/trackma-gtk"
-+    ++ lib.optional (!withCurses) "rm $out/bin/trackma-curses";
- 
-   passthru.updateScript = ./update.sh;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b2d834436f5..06cb4126a373 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11214,7 +11214,9 @@ with pkgs;
- 
-   trackma-curses = trackma.override { withCurses = true; };
- 
--  trackma-gtk = trackma.override { withGtk = true; };
-+  trackma-gtk = trackma.override { withGTK = true; };
-+
-+  trackma-qt = trackma.override { withQT = true; };
- 
-   tpmmanager = libsForQt5.callPackage ../applications/misc/tpmmanager { };
- 
+Next attempt at fixes #175212.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180253
+base-commit: efe7ce3f6e49530388333addc145c3c945c8e36f
