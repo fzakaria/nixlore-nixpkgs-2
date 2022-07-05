@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.bbswitch: 0.8 -> unstable-2021-11-29
-Date: Tue, 05 Jul 2022 12:33:46 +0000
-Message-ID: <179644.c1175007075@nixpkgs.nixlore.dev>
-In-Reply-To: <179644@nixpkgs.nixlore.dev>
-References: <179644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bup: allow disabling web support; disable on aarch64-darwin due to #172397
+Date: Tue, 05 Jul 2022 13:06:19 +0000
+Message-ID: <179924.c1175038290@nixpkgs.nixlore.dev>
+In-Reply-To: <179924@nixpkgs.nixlore.dev>
+References: <179924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179644#issuecomment-1175007075
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179924#issuecomment-1175038290
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I was only looking at runtime packages. This means it is somewhere a checkInput only like here https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/twisted/default.nix#L122-L138
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/964
+I would suggest to rather disable pyopenssl tests on darwin than this workaround here.
