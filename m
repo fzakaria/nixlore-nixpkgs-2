@@ -1,71 +1,30 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/qt5: add qt5ct as a possible platform theme
-Date: Tue, 05 Jul 2022 13:41:07 +0000
-Message-ID: <180240.patch.a264a86d935f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/qt5: add maintainer
+Date: Tue, 05 Jul 2022 13:41:08 +0000
+Message-ID: <180240.patch.47ba8cdcc709@nixpkgs.nixlore.dev>
 In-Reply-To: <180240@nixpkgs.nixlore.dev>
 References: <180240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180240/commits/a264a86d935fae69558f363881d65a19a4f4d735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180240/commits/47ba8cdcc7096242bd98f9d9631fa9dd4974cf53
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/qt5.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ nixos/modules/config/qt5.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/config/qt5.nix b/nixos/modules/config/qt5.nix
-index eabba9ad95f0..f0ea6825db10 100644
+index f0ea6825db10..542a96ba6b06 100644
 --- a/nixos/modules/config/qt5.nix
 +++ b/nixos/modules/config/qt5.nix
-@@ -8,9 +8,11 @@ let
- 
-   isQGnome = cfg.platformTheme == "gnome" && builtins.elem cfg.style ["adwaita" "adwaita-dark"];
-   isQtStyle = cfg.platformTheme == "gtk2" && !(builtins.elem cfg.style ["adwaita" "adwaita-dark"]);
-+  isQt5ct = cfg.platformTheme == "qt5ct";
- 
-   packages = if isQGnome then [ pkgs.qgnomeplatform pkgs.adwaita-qt ]
-     else if isQtStyle then [ pkgs.libsForQt5.qtstyleplugins ]
-+    else if isQt5ct then [ pkgs.libsForQt5.qt5ct ]
-     else throw "`qt5.platformTheme` ${cfg.platformTheme} and `qt5.style` ${cfg.style} are not compatible.";
- 
+@@ -18,6 +18,7 @@ let
  in
-@@ -26,11 +28,13 @@ in
-         type = types.enum [
-           "gtk2"
-           "gnome"
-+          "qt5ct"
-         ];
-         example = "gnome";
-         relatedPackages = [
-           "qgnomeplatform"
-           ["libsForQt5" "qtstyleplugins"]
-+          ["libsForQt5" "qt5ct"]
-         ];
-         description = ''
-           Selects the platform theme to use for Qt5 applications.</para>
-@@ -48,6 +52,13 @@ in
-                 <link xlink:href="https://github.com/FedoraQt/QGnomePlatform">qgnomeplatform</link>
-               </para></listitem>
-             </varlistentry>
-+            <varlistentry>
-+              <term><literal>qt5ct</literal></term>
-+              <listitem><para>Use Qt style set using the
-+                <link xlink:href="https://sourceforge.net/projects/qt5ct/">qt5ct</link>
-+                application.
-+              </para></listitem>
-+            </varlistentry>
-           </variablelist>
-         '';
-       };
-@@ -96,7 +107,7 @@ in
  
-     environment.variables.QT_QPA_PLATFORMTHEME = cfg.platformTheme;
+ {
++  meta.maintainers = [ maintainers.romildo ];
  
--    environment.variables.QT_STYLE_OVERRIDE = cfg.style;
-+    environment.variables.QT_STYLE_OVERRIDE = mkIf (! isQt5ct) cfg.style;
- 
-     environment.systemPackages = packages;
- 
+   options = {
+     qt5 = {
