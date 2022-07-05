@@ -1,12 +1,12 @@
 From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tagainijisho: 1.0.3 -> 1.2.0
-Date: Tue, 05 Jul 2022 13:30:20 +0000
-Message-ID: <178739.rc913801061@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jul 2022 13:38:17 +0000
+Message-ID: <178739.rc913809353@nixpkgs.nixlore.dev>
 In-Reply-To: <178739.rc913767931@nixpkgs.nixlore.dev>
 References: <178739@nixpkgs.nixlore.dev> <178739.rc913767931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178739#discussion_r913801061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178739#discussion_r913809353
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rev = version;
 > +    hash = "sha256-EDGWpJ80xQ9436RPK7tQ3iY3eE1NfSuxEt40bZlMtoc=";
 
-good question. let me give that a try.
+seems to work just fine, don't remember why I initially switched away from that, tbh
