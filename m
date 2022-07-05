@@ -1,24 +1,57 @@
 From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Qt/KDE applications segfault on start due to stale qmlcache
-Date: Tue, 05 Jul 2022 17:35:11 +0000
-Message-ID: <177720.c1175322822@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jul 2022 18:25:27 +0000
+Message-ID: <177720.c1175362163@nixpkgs.nixlore.dev>
 In-Reply-To: <177720@nixpkgs.nixlore.dev>
 References: <177720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177720#issuecomment-1175322822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177720#issuecomment-1175362163
 X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Qt ties cache invalidation only to file modification time.
-
-…which is pretty useless, when all file mtimes in the Nix store are 1970-01-01 (for good reasons) :shrug: 
-
-> @eliasp What if we included the entire input filename when computing the hash? That would implicitly include the derivation hash, unless I'm missing something.
-
-That's probably ultimately the lesser problem - finding something that's unique for this use-case - but yeah, the canonical filepath might work just fine!
-I'm still struggling a bit with where to exactly hook into Qt/QML to achieve this - if you have ideas, feel free to give it a try! 
-
-But when actually using the filepath as suggested by you, this could actually work with a single central modification in Qt/QML without having to inject this into each and every QML-based application, as the QML cache logic already evaluates the file for getting the mtime, so we'd just have to change the mtime input to a filepath input.
+I believe to have found the right places to tackle in qt/qtdeclarative:
+```diff
+diff --git a/src/qml/qml/qqmlscriptblob.cpp b/src/qml/qml/qqmlscriptblob.cpp
+index dac21f7ee7..bb2d159a0e 100644
+--- a/src/qml/qml/qqmlscriptblob.cpp
++++ b/src/qml/qml/qqmlscriptblob.cpp
+@@ -73,6 +73,7 @@ void QQmlScriptBlob::dataReceived(const SourceCodeData &data)
+         QQmlRefPointer<QV4::ExecutableCompilationUnit> unit
+                 = QV4::ExecutableCompilationUnit::create();
+         QString error;
++        // TODO: replace `sourceTimeStamp` with absolute path or other unique attribute like the file's hash
+         if (unit->loadFromDisk(url(), data.sourceTimeStamp(), &error)) {
+             initializeFromCompilationUnit(unit);
+             return;
+@@ -137,6 +138,7 @@ void QQmlScriptBlob::dataReceived(const SourceCodeData &data)
+         QString errorString;
+         if (executableUnit->saveToDisk(url(), &errorString)) {
+             QString error;
++            // TODO: replace `sourceTimeStamp` with absolute path or other unique attribute like the file's hash
+             if (!executableUnit->loadFromDisk(url(), data.sourceTimeStamp(), &error)) {
+                 // ignore error, keep using the in-memory compilation unit.
+             }
+diff --git a/src/qml/qml/qqmltypedata.cpp b/src/qml/qml/qqmltypedata.cpp
+index 92a90ea677..df62ba77f5 100644
+--- a/src/qml/qml/qqmltypedata.cpp
++++ b/src/qml/qml/qqmltypedata.cpp
+@@ -143,6 +143,7 @@ bool QQmlTypeData::tryLoadFromDiskCache()
+     QQmlRefPointer<QV4::ExecutableCompilationUnit> unit = QV4::ExecutableCompilationUnit::create();
+     {
+         QString error;
++        // TODO: replace `sourceTimeStamp` with absolute path or other unique attribute like the file's hash
+         if (!unit->loadFromDisk(url(), m_backupSourceCode.sourceTimeStamp(), &error)) {
+             qCDebug(DBG_DISK_CACHE) << "Error loading" << urlString() << "from disk cache:" << error;
+             return false;
+@@ -784,6 +785,7 @@ void QQmlTypeData::compile(const QQmlRefPointer<QQmlTypeNameCache> &typeNameCach
+         QString errorString;
+         if (m_compiledData->saveToDisk(url(), &errorString)) {
+             QString error;
++            // TODO: replace `sourceTimeStamp` with absolute path or other unique attribute like the file's hash
+             if (!m_compiledData->loadFromDisk(url(), m_backupSourceCode.sourceTimeStamp(), &error)) {
+                 // ignore error, keep using the in-memory compilation unit.
+             }
+```
