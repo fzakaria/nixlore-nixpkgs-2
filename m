@@ -1,185 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aresponses: 2.1.5 -> 2.1.6
-Date: Tue, 05 Jul 2022 06:05:45 +0000
-Message-ID: <180133.c1174652643@nixpkgs.nixlore.dev>
-In-Reply-To: <180133@nixpkgs.nixlore.dev>
-References: <180133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yosys: 0.18 -> 0.19
+Date: Tue, 05 Jul 2022 06:06:52 +0000
+Message-ID: <180202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180133#issuecomment-1174652643
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180202
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+https://github.com/YosysHQ/yosys/releases/tag/yosys-0.19
+Also update abc-verifier to match the version expected by yosys.
 
-  1 package marked as broken and skipped:
+###### Things done
 
-- home-assistant-component-tests.bsblan
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  1 package failed to build:
-
-- home-assistant-component-tests.pure_energie
-
-  159 packages built:
-
-- home-assistant-component-tests.adguard
-- home-assistant-component-tests.airvisual
-- home-assistant-component-tests.ambee
-- home-assistant-component-tests.ambient_station
-- home-assistant-component-tests.directv
-- home-assistant-component-tests.elgato
-- home-assistant-component-tests.flo
-- home-assistant-component-tests.flunearyou
-- home-assistant-component-tests.gdacs
-- home-assistant-component-tests.geo_json_events
-- home-assistant-component-tests.geonetnz_quakes
-- home-assistant-component-tests.geonetnz_volcano
-- home-assistant-component-tests.github
-- home-assistant-component-tests.homewizard
-- home-assistant-component-tests.ipp
-- home-assistant-component-tests.iqvia
-- home-assistant-component-tests.launch_library
-- home-assistant-component-tests.logi_circle
-- home-assistant-component-tests.modern_forms
-- home-assistant-component-tests.notion
-- home-assistant-component-tests.nsw_rural_fire_service_feed
-- home-assistant-component-tests.open_meteo
-- home-assistant-component-tests.openuv
-- home-assistant-component-tests.p1_monitor
-- home-assistant-component-tests.pvoutput
-- home-assistant-component-tests.rainmachine
-- home-assistant-component-tests.rdw
-- home-assistant-component-tests.recollect_waste
-- home-assistant-component-tests.ridwell
-- home-assistant-component-tests.roku
-- home-assistant-component-tests.seventeentrack
-- home-assistant-component-tests.simplisafe
-- home-assistant-component-tests.smarttub
-- home-assistant-component-tests.sonarr
-- home-assistant-component-tests.tailscale
-- home-assistant-component-tests.tautulli
-- home-assistant-component-tests.tesla_wall_connector
-- home-assistant-component-tests.tile
-- home-assistant-component-tests.traccar
-- home-assistant-component-tests.twentemilieu
-- home-assistant-component-tests.uptimerobot
-- home-assistant-component-tests.version
-- home-assistant-component-tests.watttime
-- home-assistant-component-tests.wled
-- home-assistant-component-tests.xbox
-- python310Packages.adguardhome
-- python310Packages.aio-geojson-client
-- python310Packages.aio-geojson-generic-client
-- python310Packages.aio-geojson-geonetnz-quakes
-- python310Packages.aio-geojson-geonetnz-volcano
-- python310Packages.aio-geojson-nsw-rfs-incidents
-- python310Packages.aio-georss-client
-- python310Packages.aio-georss-gdacs
-- python310Packages.aioambient
-- python310Packages.aioflo
-- python310Packages.aiogithubapi
-- python310Packages.aiomodernforms
-- python310Packages.aionotion
-- python310Packages.aiopyarr
-- python310Packages.aiorecollect
-- python310Packages.aioridwell
-- python310Packages.aioskybell
-- python310Packages.aiowatttime
-- python310Packages.ambee
-- python310Packages.aresponses
-- python310Packages.autarco
-- python310Packages.bsblan
-- python310Packages.directv
-- python310Packages.eiswarnung
-- python310Packages.elgato
-- python310Packages.gridnet
-- python310Packages.logi-circle
-- python310Packages.omnikinverter
-- python310Packages.open-meteo
-- python310Packages.p1monitor
-- python310Packages.pvo
-- python310Packages.py17track
-- python310Packages.pyaftership
-- python310Packages.pyairvisual
-- python310Packages.pyflunearyou
-- python310Packages.pyhaversion
-- python310Packages.pyipp
-- python310Packages.pyiqvia
-- python310Packages.pylaunches
-- python310Packages.pyopenuv
-- python310Packages.pytautulli
-- python310Packages.python-homewizard-energy
-- python310Packages.python-smarttub
-- python310Packages.pytile
-- python310Packages.pytraccar
-- python310Packages.pyuptimerobot
-- python310Packages.regenmaschine
-- python310Packages.rokuecp
-- python310Packages.seventeentrack
-- python310Packages.simplisafe-python
-- python310Packages.sonarr
-- python310Packages.tailscale
-- python310Packages.tesla-wall-connector
-- python310Packages.twentemilieu
-- python310Packages.vehicle
-- python310Packages.wled
-- python310Packages.xbox-webapi
-- python39Packages.adguardhome
-- python39Packages.aio-geojson-client
-- python39Packages.aio-geojson-generic-client
-- python39Packages.aio-geojson-geonetnz-quakes
-- python39Packages.aio-geojson-geonetnz-volcano
-- python39Packages.aio-geojson-nsw-rfs-incidents
-- python39Packages.aio-georss-client
-- python39Packages.aio-georss-gdacs
-- python39Packages.aioambient
-- python39Packages.aioflo
-- python39Packages.aiogithubapi
-- python39Packages.aiomodernforms
-- python39Packages.aionotion
-- python39Packages.aiopyarr
-- python39Packages.aiorecollect
-- python39Packages.aioridwell
-- python39Packages.aioskybell
-- python39Packages.aiowatttime
-- python39Packages.ambee
-- python39Packages.aresponses
-- python39Packages.autarco
-- python39Packages.bsblan
-- python39Packages.directv
-- python39Packages.eiswarnung
-- python39Packages.elgato
-- python39Packages.gridnet
-- python39Packages.logi-circle
-- python39Packages.omnikinverter
-- python39Packages.open-meteo
-- python39Packages.p1monitor
-- python39Packages.pvo
-- python39Packages.py17track
-- python39Packages.pyaftership
-- python39Packages.pyairvisual
-- python39Packages.pyflunearyou
-- python39Packages.pyhaversion
-- python39Packages.pyipp
-- python39Packages.pyiqvia
-- python39Packages.pylaunches
-- python39Packages.pyopenuv
-- python39Packages.pytautulli
-- python39Packages.python-homewizard-energy
-- python39Packages.python-smarttub
-- python39Packages.pytile
-- python39Packages.pytraccar
-- python39Packages.pyuptimerobot
-- python39Packages.regenmaschine
-- python39Packages.rokuecp
-- python39Packages.seventeentrack
-- python39Packages.simplisafe-python
-- python39Packages.sonarr
-- python39Packages.tailscale
-- python39Packages.tesla-wall-connector
-- python39Packages.twentemilieu
-- python39Packages.vehicle
-- python39Packages.wled
-- python39Packages.xbox-webapi
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180202
+base-commit: b695e7dd8b06cbe63de1207a2e0abcb54658cceb
