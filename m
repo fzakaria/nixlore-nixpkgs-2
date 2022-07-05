@@ -1,60 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.levenshtein: 0.18.1 -> 0.18.2
-Date: Tue, 05 Jul 2022 15:55:49 +0000
-Message-ID: <180250.patch.ec9ce3c94bb7@nixpkgs.nixlore.dev>
-In-Reply-To: <180250@nixpkgs.nixlore.dev>
-References: <180250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] bazel-watcher: 0.14.0 -> 0.17.0 & fix on Darwin
+Date: Tue, 05 Jul 2022 15:58:38 +0000
+Message-ID: <180251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180250/commits/ec9ce3c94bb763973bde1b860d217c1d16e3d5e8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180251
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/maxbachmann/Levenshtein/releases/tag/v0.18.2
----
- .../python-modules/levenshtein/default.nix            | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/levenshtein/default.nix b/pkgs/development/python-modules/levenshtein/default.nix
-index ebc1c5113753..658e3c3d5cad 100644
---- a/pkgs/development/python-modules/levenshtein/default.nix
-+++ b/pkgs/development/python-modules/levenshtein/default.nix
-@@ -6,12 +6,13 @@
- , cython
- , pytestCheckHook
- , rapidfuzz
-+, rapidfuzz-cpp
- , scikit-build
- }:
- 
- buildPythonPackage rec {
-   pname = "levenshtein";
--  version = "0.18.1";
-+  version = "0.18.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -20,9 +21,7 @@ buildPythonPackage rec {
-     owner = "maxbachmann";
-     repo = "Levenshtein";
-     rev = "v${version}";
--    # https://github.com/maxbachmann/Levenshtein/issues/22
--    fetchSubmodules = true;
--    sha256 = "sha256-WREYdD5MFOpCzH4BSceRpzQZdpi3Xxxn0DpMvDsNlGo=";
-+    hash = "sha256-FmEB0i235rzK6S1MV189iDNB+CYpcBvcdVE+kdclwmE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -33,6 +32,10 @@ buildPythonPackage rec {
- 
-   dontUseCmakeConfigure = true;
- 
-+  buildInputs = [
-+    rapidfuzz-cpp
-+  ];
-+
-   propagatedBuildInputs = [
-     rapidfuzz
-   ];
+Upgrade bazel-watcher to version ~0.16.2~ [0.17.0](https://github.com/bazelbuild/bazel-watcher/releases/tag/v0.17.0).
+
+Fixes the build on Darwin, by providing explicit C++ flags, just like https://github.com/NixOS/nixpkgs/pull/145149/files
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180251
+base-commit: a54fb7fc4ce8a2973097851eabfdb068a19d2211
