@@ -1,42 +1,23 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk:_2.36.3_=E2=86=92_2.36.4?=
-Date: Tue, 05 Jul 2022 12:55:06 +0000
-Message-ID: <180230.patch.a238ca2853b5@nixpkgs.nixlore.dev>
-In-Reply-To: <180230@nixpkgs.nixlore.dev>
-References: <180230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unzip: no-lchmod build flag
+Date: Tue, 05 Jul 2022 12:55:19 +0000
+Message-ID: <180172.rc913765305@nixpkgs.nixlore.dev>
+In-Reply-To: <180172.rc913551642@nixpkgs.nixlore.dev>
+References: <180172@nixpkgs.nixlore.dev> <180172.rc913551642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180230/commits/a238ca2853b59b81fb3f2e4d7151295a0fd3935c
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180172#discussion_r913765305
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2022/07/05/webkitgtk2.36.4-released.html
-https://webkitgtk.org/security/WSA-2022-0006.html
----
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/archivers/unzip/default.nix b/pkgs/tools/archivers/unzip/default.nix
+> @@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
+>      "generic"
+>      "D_USE_BZ2=-DUSE_BZIP2"
+>      "L_BZ2=-lbz2"
+> -  ];
+> +  ] ++ lib.optionals stdenv.isLinux [ "LOCAL_UNZIP=-DNO_LCHMOD" ];
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 3e2146899913..4ffbf24ad25e 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -67,7 +67,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "webkitgtk";
--  version = "2.36.3";
-+  version = "2.36.4";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "sha256-cy/PjE7GRLjtKLRuu9fB66udngr+qb315dEnhq/EeNE=";
-+    sha256 = "sha256-tr6+H4WkedlowZ5EpHBGIu+M72FjatGyQGt30Wri4qg=";
-   };
- 
-   patches = lib.optionals stdenv.isLinux [
+Alpine [also had to do this](https://gitlab.alpinelinux.org/alpine/aports/-/commit/3006365ef443c6c7d6432bd24ed65045341a4182), while they use musl. (The real) `lchmod` does not exist on Linux.
