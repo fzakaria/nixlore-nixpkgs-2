@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] k9s: 0.25.18 -> 0.25.21
-Date: Tue, 05 Jul 2022 17:41:25 +0000
-Message-ID: <179404.rc914042754@nixpkgs.nixlore.dev>
-In-Reply-To: <179404.patch.83562c61752b@nixpkgs.nixlore.dev>
-References: <179404@nixpkgs.nixlore.dev> <179404.patch.83562c61752b@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jul 2022 17:59:20 +0000
+Message-ID: <179404.rc914056452@nixpkgs.nixlore.dev>
+In-Reply-To: <179404.rc914042754@nixpkgs.nixlore.dev>
+References: <179404@nixpkgs.nixlore.dev> <179404.rc914042754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179404#discussion_r914042754
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179404#discussion_r914056452
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  # Required to workaround install check error:
 > +  preCheck = "export HOME=$(mktemp -d)";
 
-Do you still need this? Doesn't seem like you're doing any kinda of install check.
+Not for x86, based on the doCheck conditional, I think it is a try to run the application tests before fully disabling it for non x86 arch.
+
+Did a very quick test here, and it built without it, will remove and check if orborg is happy.
