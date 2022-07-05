@@ -1,29 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] stdenv: support opt-in __structuredAttrs
-Date: Sun, 03 Jul 2022 11:01:13 +0000
-Message-ID: <175649.rc912469000@nixpkgs.nixlore.dev>
-In-Reply-To: <175649.rc909507440@nixpkgs.nixlore.dev>
-References: <175649@nixpkgs.nixlore.dev> <175649.rc909507440@nixpkgs.nixlore.dev>
+Subject: Re: RNDC does not work for bind+dhcpd setups on NixOS 22.05
+Date: Tue, 05 Jul 2022 03:13:45 +0000
+Message-ID: <175624.c1174556934@nixpkgs.nixlore.dev>
+In-Reply-To: <175624@nixpkgs.nixlore.dev>
+References: <175624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#discussion_r912469000
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175624#issuecomment-1174556934
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -259,13 +266,16 @@ else let
-> [...]
->      (removeAttrs attrs
-> -      ["meta" "passthru" "pos"
-> +      (["meta" "passthru" "pos"
->         "checkInputs" "installCheckInputs"
->         "__darwinAllowLocalNetworking"
->         "__impureHostDeps" "__propagatedImpureHostDeps"
-> -       "sandboxProfile" "propagatedSandboxProfile"])
-> +       "sandboxProfile" "propagatedSandboxProfile"]
-
-Oh, the link is broken now :(.
-I meant to say that since we have `env`, we can stop using `attrs` to define environment variables, and we probably should. 
-If we make such a change, the `mkDerivation` arguments become a record instead of a record+dictionary, which is a significant quality improvement.
+Closing this as I'm switching to kea for DHCP. Anyone else having this issue can get around it by setting permissionsstartonly to true for DHCPD, and copying the bind key to /var/lib/dhcpd in execstartpre. This is a crude imitation of the old behavior with more steps, but it gets the job done. I still don't get the point of running dhcpd as an unprivileged user when it already drops privileges and runs as the user specified by the `-user` flag after reading configs and binding sockets as root.
