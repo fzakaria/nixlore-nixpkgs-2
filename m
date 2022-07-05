@@ -1,17 +1,15 @@
-From: "busti" <busti@users.noreply.github.com>
+From: "OneDeuxTriSeiGo" <OneDeuxTriSeiGo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Help with building qtbase for aarch64-darwin
-Date: Mon, 04 Jul 2022 20:07:33 +0000
-Message-ID: <174008.c1174239501@nixpkgs.nixlore.dev>
-In-Reply-To: <174008@nixpkgs.nixlore.dev>
-References: <174008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib: add strings.toIntBase10 to parse zero-padded strings
+Date: Tue, 05 Jul 2022 07:03:42 +0000
+Message-ID: <173949.c1174694053@nixpkgs.nixlore.dev>
+In-Reply-To: <173949@nixpkgs.nixlore.dev>
+References: <173949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174008#issuecomment-1174239501
-X-GitHub-Login: busti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173949#issuecomment-1174694053
+X-GitHub-Login: OneDeuxTriSeiGo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am having similar problems while trying to compile skia. Apparently `simd.h` is a part of `darwin.apple_sdk.frameworks.MetalKit` but adding that to the shell env yields no change.  
-
-EDIT: Turns out the missing package was `darwin.apple_sdk.frameworks.AVFoundation`
+I've come back to this PR a few times and I'm not sure how to reduce the complexity of this code any more than it already has. Realistically outside of added test-cases, this PR only introduces 3-4 lines of code ignoring whitespace and code broken up over multiple lines to improve readability (the if else).
