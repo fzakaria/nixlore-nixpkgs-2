@@ -1,65 +1,75 @@
 From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] solaar: 1.1.3 -> 1.1.4 and move udev rules to an individual output
-Date: Tue, 05 Jul 2022 03:17:39 +0000
-Message-ID: <180191.patch.f4697343c6df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] logitech-udev-rules: make it an alias of solaar.udev
+Date: Tue, 05 Jul 2022 03:17:40 +0000
+Message-ID: <180191.patch.cce5385de5f6@nixpkgs.nixlore.dev>
 In-Reply-To: <180191@nixpkgs.nixlore.dev>
 References: <180191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180191/commits/f4697343c6dfc114d9788655f51ca5047e345745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180191/commits/cce5385de5f6766e55ff52d0975a122bc4b347dd
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/solaar/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/solaar/default.nix     |  3 ++-
+ .../linux/logitech-udev-rules/default.nix     | 19 -------------------
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ 3 files changed, 5 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/logitech-udev-rules/default.nix
 
 diff --git a/pkgs/applications/misc/solaar/default.nix b/pkgs/applications/misc/solaar/default.nix
-index 230abcf28514..7ca0520a43c9 100644
+index 7ca0520a43c9..7f2e4207d0be 100644
 --- a/pkgs/applications/misc/solaar/default.nix
 +++ b/pkgs/applications/misc/solaar/default.nix
-@@ -13,15 +13,17 @@
- # logitech-udev-rules instead of adding this to services.udev.packages on NixOS
+@@ -10,7 +10,8 @@
+ }:
+ 
+ # Although we copy in the udev rules here, you probably just want to use
+-# logitech-udev-rules instead of adding this to services.udev.packages on NixOS
++# `logitech-udev-rules`, which is an alias to `udev` output of this derivation,
++# instead of adding this to `services.udev.packages` on NixOS,
  python3Packages.buildPythonApplication rec {
    pname = "solaar";
--  version = "1.1.3";
-+  version = "1.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "pwr-Solaar";
-     repo = "Solaar";
-     rev = version;
--    hash = "sha256-6z22MnhUL9Da3G7UDmZsBAi2gHLNpiFEwe+pAtnP91s=";
-+    hash = "sha256-nDfVF7g0M54DRpkH1rnZB8o+nCV4A6b1uKMOMRQ3GbI=";
-   };
- 
-+  outputs = [ "out" "udev" ];
-+
-   nativeBuildInputs = [ wrapGAppsHook gdk-pixbuf ];
-   buildInputs = [ libappindicator librsvg ];
- 
-@@ -41,12 +43,9 @@ python3Packages.buildPythonApplication rec {
-   postInstall = ''
-     ln -s $out/bin/solaar $out/bin/solaar-cli
- 
--    install -Dm444 -t $out/etc/udev/rules.d rules.d/*.rules
-+    install -Dm444 -t $udev/etc/udev/rules.d rules.d-uinput/*.rules
-   '';
- 
--  # No tests
--  doCheck = false;
+   version = "1.1.4";
+diff --git a/pkgs/os-specific/linux/logitech-udev-rules/default.nix b/pkgs/os-specific/linux/logitech-udev-rules/default.nix
+deleted file mode 100644
+index 0b0e9e8f203d..000000000000
+--- a/pkgs/os-specific/linux/logitech-udev-rules/default.nix
++++ /dev/null
+@@ -1,19 +0,0 @@
+-{ lib, stdenv, solaar }:
 -
-   meta = with lib; {
-     description = "Linux devices manager for the Logitech Unifying Receiver";
-     longDescription = ''
-@@ -61,7 +60,7 @@ python3Packages.buildPythonApplication rec {
-     '';
-     homepage = "https://pwr-solaar.github.io/Solaar/";
-     license = licenses.gpl2Only;
--    maintainers = with maintainers; [ spinus ysndr ];
-+    maintainers = with maintainers; [ spinus ysndr oxalica ];
-     platforms = platforms.linux;
-   };
- }
+-# ltunifi and solaar both provide udev rules but solaar's rules are more
+-# up-to-date so we simply use that instead of having to maintain our own rules
+-
+-stdenv.mkDerivation {
+-  pname = "logitech-udev-rules";
+-  inherit (solaar) version;
+-
+-  buildCommand = ''
+-    install -Dm444 -t $out/etc/udev/rules.d ${solaar.src}/rules.d/*.rules
+-  '';
+-
+-  meta = with lib; {
+-    description = "udev rules for Logitech devices";
+-    inherit (solaar.meta) homepage license platforms;
+-    maintainers = with maintainers; [ peterhoeg ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 25bac6e56b2c..003ac62a352d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24846,7 +24846,9 @@ with pkgs;
+ 
+   logiops = callPackage ../misc/drivers/logiops { };
+ 
+-  logitech-udev-rules = callPackage ../os-specific/linux/logitech-udev-rules { };
++  # ltunifi and solaar both provide udev rules but solaar's rules are more
++  # up-to-date so we simply use that instead of having to maintain our own rules
++  logitech-udev-rules = solaar.udev;
+ 
+   # lohit-fonts.assamese lohit-fonts.bengali lohit-fonts.devanagari lohit-fonts.gujarati lohit-fonts.gurmukhi
+   # lohit-fonts.kannada lohit-fonts.malayalam lohit-fonts.marathi lohit-fonts.nepali lohit-fonts.odia
