@@ -1,36 +1,41 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solaar: 1.1.3 -> 1.1.4 and clean up
-Date: Tue, 05 Jul 2022 03:54:22 +0000
-Message-ID: <180191.c1174576700@nixpkgs.nixlore.dev>
-In-Reply-To: <180191@nixpkgs.nixlore.dev>
-References: <180191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] a52dec: fix build on aarch64-darwin
+Date: Tue, 05 Jul 2022 03:57:07 +0000
+Message-ID: <180193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180191#issuecomment-1174576700
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180193
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built successfully. Tried to run the `solaar` app, but:
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-180191-1]$ results/solaar/bin/solaar
-Gtk-Message: 13:53:29.751: Failed to load module "colorreload-gtk-module"
+###### Description of changes
 
-(.solaar-wrapped:12367): Gtk-WARNING **: 13:53:29.766: Found an icon but could not load it. Most likely gdk-pixbuf does not provide SVG support.
-Traceback (most recent call last):
-  File "/nix/store/ql2b37hi8hhkgz84dvzr4gmpfh8ika5p-solaar-1.1.4/lib/python3.10/site-packages/solaar/ui/__init__.py", line 169, in <lambda>
-    application.connect('startup', lambda app, startup_hook: _startup(app, startup_hook, use_tray, show_window), startup_hook)
-  File "/nix/store/ql2b37hi8hhkgz84dvzr4gmpfh8ika5p-solaar-1.1.4/lib/python3.10/site-packages/solaar/ui/__init__.py", line 116, in _startup
-    window.init(show_window, use_tray)
-  File "/nix/store/ql2b37hi8hhkgz84dvzr4gmpfh8ika5p-solaar-1.1.4/lib/python3.10/site-packages/solaar/ui/window.py", line 829, in init
-    Gtk.Window.set_default_icon_from_file(_icons.icon_file(NAME.lower()))
-TypeError: Argument 0 does not allow None as a value
-Traceback (most recent call last):
-  File "/nix/store/ql2b37hi8hhkgz84dvzr4gmpfh8ika5p-solaar-1.1.4/lib/python3.10/site-packages/solaar/ui/__init__.py", line 134, in _command_line
-    _activate(app)
-  File "/nix/store/ql2b37hi8hhkgz84dvzr4gmpfh8ika5p-solaar-1.1.4/lib/python3.10/site-packages/solaar/ui/__init__.py", line 127, in _activate
-    app.add_window(window._window)
-TypeError: Argument 1 does not allow None as a value
-```
-related to the removal of `gdk-pixbuf` and `librsvg`?
+As title.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180193
+base-commit: 0c873dc3a280f12cd5322e4b1b84aa1e2e18d657
