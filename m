@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/calibre-web: Add quotes to test for calibre library
-Date: Tue, 05 Jul 2022 10:07:48 +0000
-Message-ID: <174219.merged.1657015668@nixpkgs.nixlore.dev>
-In-Reply-To: <174219@nixpkgs.nixlore.dev>
-References: <174219@nixpkgs.nixlore.dev>
+Subject: Re: Using allRefs results in a SEGV
+Date: Tue, 05 Jul 2022 17:38:52 +0000
+Message-ID: <174174.c1175325556@nixpkgs.nixlore.dev>
+In-Reply-To: <174174@nixpkgs.nixlore.dev>
+References: <174174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174219
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174174#issuecomment-1175325556
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9082cc6ba0aa5382063e0b8113eb62ebe1debd28.
+I suggest you open an issue on nixos/nix. Think we cannot really fix it here
