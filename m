@@ -1,17 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GTK_THEME is not set by plasma wayland
-Date: Sat, 02 Jul 2022 16:38:03 +0000
-Message-ID: <155292.c1172925434@nixpkgs.nixlore.dev>
-In-Reply-To: <155292@nixpkgs.nixlore.dev>
-References: <155292@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 110: go-1.15.15: 2 advisories [7.5]
+Date: Tue, 05 Jul 2022 00:10:23 +0000
+Message-ID: <155324.c1174468561@nixpkgs.nixlore.dev>
+In-Reply-To: <155324@nixpkgs.nixlore.dev>
+References: <155324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155292#issuecomment-1172925434
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155324#issuecomment-1174468561
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> An easy way to check it is by using `xeyes`: if you focus on the window and the eyes still follow the cursor, then that window is using XWayland. If the eyes are not following the window after you focus on it, then it's in pure Wayland.
-
-Yes it uses wayland and no I can't reproduce it.
+21.11 is EOL.
