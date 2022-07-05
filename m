@@ -1,36 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openssl_1_1: 1.1.1p -> 1.1.1q
-Date: Tue, 05 Jul 2022 20:47:51 +0000
-Message-ID: <180281.patch.82da6eb46dbb@nixpkgs.nixlore.dev>
-In-Reply-To: <180281@nixpkgs.nixlore.dev>
-References: <180281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] privacyidea: 3.7.1 -> 3.7.2
+Date: Tue, 05 Jul 2022 20:48:51 +0000
+Message-ID: <180265.merged.1657054131@nixpkgs.nixlore.dev>
+In-Reply-To: <180265@nixpkgs.nixlore.dev>
+References: <180265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180281/commits/82da6eb46dbbedb12dc740ff54d5c73749df4780
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180265
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openssl.org/news/secadv/20220705.txt
-
-Fixes: CVE-2022-2097
----
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 0017691d0b45..74e5d318bcb6 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -186,8 +186,8 @@ in {
- 
- 
-   openssl_1_1 = common rec {
--    version = "1.1.1p";
--    sha256 = "sha256-v2G2Kqpmx8djmUKpTeTJroKAwI8X1OrC5EZE2fyKzm8=";
-+    version = "1.1.1q";
-+    sha256 = "sha256-15Oc5hQCnN/wtsIPDi5XAxWKSJpyslB7i9Ub+Mj9EMo=";
-     patches = [
-       ./1.1/nix-ssl-cert-file.patch
- 
+Merged into master as 9f12b04a0f88aad436198d3f312ae29319808476.
