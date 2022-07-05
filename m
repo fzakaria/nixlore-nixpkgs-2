@@ -1,23 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] a52dec: fix build on aarch64-darwin
-Date: Tue, 05 Jul 2022 07:01:56 +0000
-Message-ID: <180194.rc913451003@nixpkgs.nixlore.dev>
-In-Reply-To: <180194.rc913424841@nixpkgs.nixlore.dev>
-References: <180194@nixpkgs.nixlore.dev> <180194.rc913424841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvdb: 7.0.0 -> 9.1.0
+Date: Tue, 05 Jul 2022 07:11:22 +0000
+Message-ID: <180144.rc913458208@nixpkgs.nixlore.dev>
+In-Reply-To: <180144.rc913247025@nixpkgs.nixlore.dev>
+References: <180144@nixpkgs.nixlore.dev> <180144.rc913247025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180194#discussion_r913451003
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180144#discussion_r913458208
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/a52dec/default.nix b/pkgs/development/libraries/a52dec/default.nix
-> @@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
->      "--enable-shared"
->    ];
->  
-> +  NIX_CFLAGS_COMPILE = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
-> +    "-std=gnu89"
+> diff --git a/pkgs/development/libraries/openvdb/default.nix b/pkgs/development/libraries/openvdb/default.nix
+> @@ -1,32 +1,22 @@
+> [...]
+> -    sourceRoot=$(echo */openvdb)
+> -  '';
+> -
+> -  installTargets = [ "install_lib" ];
+> -
+> -  enableParallelBuilding = true;
+> -
+>    buildFlags = [
 
-Indeed. Thanks!
+thanks, these suggestions really trimmed it down a lot :)
