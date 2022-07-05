@@ -1,52 +1,15 @@
-From: "Robert Elles" <elles.robert@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] digikam: 7.6.0 -> 7.7.0
-Date: Tue, 05 Jul 2022 19:36:52 +0000
-Message-ID: <180277.patch.24a088b1eee2@nixpkgs.nixlore.dev>
-In-Reply-To: <180277@nixpkgs.nixlore.dev>
-References: <180277@nixpkgs.nixlore.dev>
+Subject: Re: cdparanoia fails to cross-build
+Date: Tue, 05 Jul 2022 19:42:59 +0000
+Message-ID: <180188.c1175430413@nixpkgs.nixlore.dev>
+In-Reply-To: <180188@nixpkgs.nixlore.dev>
+References: <180188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180277/commits/24a088b1eee22ed41c35f232e85f376c292186ef
-X-GitHub-Login: robert-elles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180188#issuecomment-1175430413
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/digikam/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
-index 088b0de158fb..42de6c7f8092 100644
---- a/pkgs/applications/graphics/digikam/default.nix
-+++ b/pkgs/applications/graphics/digikam/default.nix
-@@ -1,4 +1,4 @@
--{ mkDerivation, lib, fetchurl, fetchpatch, cmake, doxygen, extra-cmake-modules, wrapGAppsHook
-+{ mkDerivation, lib, fetchurl, cmake, doxygen, extra-cmake-modules, wrapGAppsHook
- 
- # For `digitaglinktree`
- , perl, sqlite
-@@ -56,21 +56,13 @@
- 
- mkDerivation rec {
-   pname   = "digikam";
--  version = "7.6.0";
-+  version = "7.7.0";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/${pname}/${version}/digiKam-${version}.tar.xz";
--    sha256 = "sha256-2OHucyHT/DE5FvUVdW4wKaxBh9xFO2kzhI1N5TFLZkE=";
-+    sha256 = "sha256-wMbdLqigdRSsvyRi86VFGOfoCZszN/iBM2Foz/Y9dxw==";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "akonadi-22.04.patch";
--      url = "https://github.com/archlinux/svntogit-packages/raw/1b3c76a4482055524120f598325d90545ff9c020/trunk/akonadi-22.04.patch";
--      sha256 = "sha256-ittgkl2t/nAD0ci2fNYoAd4E2M6Gg0vqqjxqZugBuko=";
--    })
--  ];
--
-   nativeBuildInputs = [ cmake doxygen extra-cmake-modules kdoctools wrapGAppsHook ];
- 
-   buildInputs = [
+The `nixpkgs-unstable` that I see in the flake is somewhere from March.   EDIT: note that the PR you linked was merged in May, i.e. much later.
