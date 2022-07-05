@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.typer: 0.4.1 -> 0.4.2
-Date: Tue, 05 Jul 2022 10:57:00 +0000
-Message-ID: <180205.merged.1657018620@nixpkgs.nixlore.dev>
-In-Reply-To: <180205@nixpkgs.nixlore.dev>
-References: <180205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chain-bench: 0.0.3 -> 0.1.0
+Date: Tue, 05 Jul 2022 11:01:31 +0000
+Message-ID: <180208.c1174928230@nixpkgs.nixlore.dev>
+In-Reply-To: <180208@nixpkgs.nixlore.dev>
+References: <180208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180205
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180208#issuecomment-1174928230
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3c4f804a0c328895706e2aecafc4bc73c8546c9.
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-180208-to-release-22.05 origin/release-22.05
+cd .worktree/backport-180208-to-release-22.05
+git checkout -b backport-180208-to-release-22.05
+ancref=$(git merge-base ab18f8f301a309e252985f7dc047a3be059c3c20 8fed4ee6bbf18d5cb1e7086d2f5d9fd8304943dd)
+git cherry-pick -x $ancref..8fed4ee6bbf18d5cb1e7086d2f5d9fd8304943dd
+```
