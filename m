@@ -1,42 +1,44 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nyxt: disable webkit sandbox to workaround crash
-Date: Tue, 05 Jul 2022 13:37:58 +0000
-Message-ID: <180238.patch.845d77ef6c70@nixpkgs.nixlore.dev>
-In-Reply-To: <180238@nixpkgs.nixlore.dev>
-References: <180238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] udocker: fix build failure
+Date: Tue, 05 Jul 2022 13:39:58 +0000
+Message-ID: <180239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180238/commits/845d77ef6c708066af93df0fc68ee9404d829aaf
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180239
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/atlas-engineer/nyxt/issues/1781
-https://github.com/NixOS/nixpkgs/issues/158005
----
- pkgs/development/lisp-modules/lisp-packages.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+###### Description of changes
+Resolves #178697.
 
-diff --git a/pkgs/development/lisp-modules/lisp-packages.nix b/pkgs/development/lisp-modules/lisp-packages.nix
-index cb4ebba3ff49..69a4596c22f6 100644
---- a/pkgs/development/lisp-modules/lisp-packages.nix
-+++ b/pkgs/development/lisp-modules/lisp-packages.nix
-@@ -150,6 +150,17 @@ let lispPackages = rec {
- 
-       # Prevent nyxt from trying to obtain dependencies as submodules
-       makeFlags = [ "NYXT_SUBMODULES=false" ] ++ x.buildFlags or [];
-+
-+      patches = x.patches or [] ++ [
-+        # Work around crash when opening _any_ URL
-+        # https://github.com/atlas-engineer/nyxt/issues/1781
-+        # https://github.com/NixOS/nixpkgs/issues/158005
-+        (pkgs.fetchpatch {
-+          name = "nyxt-webkit-disable-sandbox.patch";
-+          url = "https://github.com/atlas-engineer/nyxt/commit/48ac0d8727f1ca1428188a1ab2c05b7be5f6cc51.patch";
-+          sha256 = "0570mcfn5wmjha6jmfdgglp0w5b7rpfnv3flzn77clgbknwbxi0m";
-+        })
-+      ];
-     };
- 
-     deps = with pkgs.lispPackages; [
+`use_2to3` was removed from `setuptools` with version v58.0.0. There is an [upstream issue](https://github.com/indigo-dc/udocker/issues/358) for this error and has been resolved with https://github.com/indigo-dc/udocker/commit/9f7d6c5f9a3925bf87d000603c5b306d73bb0fa3. We apply this commit as a patch.
+
+Disable `test_02__load_structure` because it fails with a `unittest.mock.InvalidSpecError`.
+
+
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180239
+base-commit: 0cd5eefaecea8a6002d0bd13e3baa693908909e4
