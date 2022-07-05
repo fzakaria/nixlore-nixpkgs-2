@@ -1,35 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/privacyidea: pin python to 3.9
-Date: Tue, 05 Jul 2022 17:45:29 +0000
-Message-ID: <180265.patch.000d72eb7fc0@nixpkgs.nixlore.dev>
-In-Reply-To: <180265@nixpkgs.nixlore.dev>
-References: <180265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: fix build with Linux >=5.18
+Date: Tue, 05 Jul 2022 17:51:43 +0000
+Message-ID: <180263.c1175335471@nixpkgs.nixlore.dev>
+In-Reply-To: <180263@nixpkgs.nixlore.dev>
+References: <180263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180265/commits/000d72eb7fc02d116fe27fe2cf58f46b29d83b1e
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180263#issuecomment-1175335471
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise `pi-manage` doesn't work inside the Python env (which is 3.10
-whereas privacyidea requires 3.9).
-
-Failing Hydra build: https://hydra.nixos.org/build/182734928
----
- nixos/modules/services/security/privacyidea.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/security/privacyidea.nix b/nixos/modules/services/security/privacyidea.nix
-index b8e2d9a8b0df..c1617348fb01 100644
---- a/nixos/modules/services/security/privacyidea.nix
-+++ b/nixos/modules/services/security/privacyidea.nix
-@@ -6,7 +6,7 @@ let
-   cfg = config.services.privacyidea;
-   opt = options.services.privacyidea;
- 
--  uwsgi = pkgs.uwsgi.override { plugins = [ "python3" ]; };
-+  uwsgi = pkgs.uwsgi.override { plugins = [ "python3" ]; python3 = pkgs.python39; };
-   python = uwsgi.python3;
-   penv = python.withPackages (const [ pkgs.privacyidea ]);
-   logCfg = pkgs.writeText "privacyidea-log.cfg" ''
+Important to note, ZFS is not alone, this was the fix in kernel-side: https://github.com/NixOS/nixpkgs/pull/175433
