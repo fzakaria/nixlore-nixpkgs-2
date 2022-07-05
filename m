@@ -1,27 +1,18 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.hxd: 0.3.1 -> 0.3.2
-Date: Tue, 05 Jul 2022 13:56:31 +0000
-Message-ID: <180237.rc913830049@nixpkgs.nixlore.dev>
-In-Reply-To: <180237.rc913819625@nixpkgs.nixlore.dev>
-References: <180237@nixpkgs.nixlore.dev> <180237.rc913819625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solaar: 1.1.3 -> 1.1.4 and clean up
+Date: Tue, 05 Jul 2022 13:59:03 +0000
+Message-ID: <180191.c1175094948@nixpkgs.nixlore.dev>
+In-Reply-To: <180191@nixpkgs.nixlore.dev>
+References: <180191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180237#discussion_r913830049
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180191#issuecomment-1175094948
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/hxd/default.nix b/pkgs/development/ocaml-modules/hxd/default.nix
-> @@ -5,22 +5,17 @@
-> [...]
->  buildDunePackage rec {
->    pname = "hxd";
-> -  version = "0.3.1";
-> +  version = "0.3.2";
->  
->    useDune2 = true;
->  
->    minimumOCamlVersion = "4.06";
+> The rules seem to be installed in `${solaar}/share/solaar/udev-rules.d/` as well. Do you want to deduplicate/remove them, or just leave it be?
 
-I was just talking to vbgl (https://github.com/NixOS/nixpkgs/pull/180139#issuecomment-1175047070) about `minimalOCamlVersion` and `duneVersion` being part of configurePhase. As `src` is fetch/unpack, makes sense to keep minimalOCamlVersion and duneVersion after `src` to follow nix phases.
+The file is small for users who are already installing `solaar.out`. I'd keep it as is.
+I think the split of udev rules is mainly for users who only wants the udev rules without pulling python libraries, but not the reverse.
