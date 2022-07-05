@@ -1,35 +1,44 @@
-From: "Dmitriy" <43755002+psydvl@users.noreply.github.com>
+From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] linux_zen: 5.18.5-zen1 -> 5.18.7-zen1
-Date: Tue, 05 Jul 2022 19:20:38 +0000
-Message-ID: <180275.patch.bcb69e328ff9@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] zen-kernels: 5.18.7 -> 5.18.9
+Date: Tue, 05 Jul 2022 19:20:39 +0000
+Message-ID: <180275.patch.64f74edff093@nixpkgs.nixlore.dev>
 In-Reply-To: <180275@nixpkgs.nixlore.dev>
 References: <180275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180275/commits/bcb69e328ff94ccdc8dc6926d42a3228ce279800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180275/commits/64f74edff093761db5ae5223896ced4d00569ec1
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9da7308bb7e27c37c544d6faf78720c9e80e85c2)
+(cherry picked from commit cbc4d51711102e80013917eea84705cc471febdb)
 ---
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index d159b1be12fa..8eee9e2ea14c 100644
+index 8eee9e2ea14c..dbe93b778b89 100644
 --- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -4,9 +4,9 @@ let
+@@ -4,16 +4,16 @@ let
    # comments with variant added for update script
    # ./update-zen.py zen
    zenVariant = {
--    version = "5.18.5"; #zen
-+    version = "5.18.7"; #zen
+-    version = "5.18.7"; #zen
++    version = "5.18.9"; #zen
      suffix = "zen1"; #zen
--    sha256 = "sha256-q6a8Wyzs6GNQ39mV+q/9N6yo/kXS9ZH+QTfGka42gk4="; #zen
-+    sha256 = "1dxiwrbf15njqcq2kxbsg22hllpcvdwjhdf0gs3xx0xyjbwjyd26"; #zen
+-    sha256 = "1dxiwrbf15njqcq2kxbsg22hllpcvdwjhdf0gs3xx0xyjbwjyd26"; #zen
++    sha256 = "0smmy7axz874x22s8yram3k64n3w9npfh4irgan1if8k87pgx474"; #zen
      isLqx = false;
    };
    # ./update-zen.py lqx
+   lqxVariant = {
+-    version = "5.18.7"; #lqx
++    version = "5.18.9"; #lqx
+     suffix = "lqx1"; #lqx
+-    sha256 = "0gyp4x8rlsg5bjr9c8qq0mk3wckyg0navc1sripkj8hrl51vm28c"; #lqx
++    sha256 = "1dvdav0d3fw9frp1l2k525yai071gvign2z81fna3j63ddy2bxp1"; #lqx
+     isLqx = true;
+   };
+   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
