@@ -1,51 +1,41 @@
 From: "InternetUnexplorer" <internetunexplorer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] linux_zen: 5.18.0-zen1 -> 5.18.1-zen1
-Date: Tue, 05 Jul 2022 19:20:33 +0000
-Message-ID: <180275.patch.dbcb7e4b18a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] linux_zen: 5.18.1-zen1 -> 5.18.5-zen1
+Date: Tue, 05 Jul 2022 19:20:34 +0000
+Message-ID: <180275.patch.67aa004802a7@nixpkgs.nixlore.dev>
 In-Reply-To: <180275@nixpkgs.nixlore.dev>
 References: <180275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180275/commits/dbcb7e4b18a785b52d3476fdedba99721f543c5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180275/commits/67aa004802a7c64d05a25dc92d60eb95f3b60ca7
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also disables WERROR, which is necessary until #175433 reaches
-master (which disables it for all kernels).
-
-(cherry picked from commit c240539dbaeb605c089c1d4a599f4e3044f1137e)
+(cherry picked from commit 089d7e3941cb7baccfb3f1c9cd6ec8fd8f703d14)
 ---
- pkgs/os-specific/linux/kernel/linux-zen.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-zen.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
-index 6cd542c10726..0e9a632ddb56 100644
+index 0e9a632ddb56..504cb1267429 100644
 --- a/pkgs/os-specific/linux/kernel/linux-zen.nix
 +++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
 @@ -2,7 +2,7 @@
  
  let
    # having the full version string here makes it easier to update
--  modDirVersion = "5.18.0-zen1";
-+  modDirVersion = "5.18.1-zen1";
+-  modDirVersion = "5.18.1-zen1";
++  modDirVersion = "5.18.5-zen1";
    parts = lib.splitString "-" modDirVersion;
    version = lib.elemAt parts 0;
    suffix = lib.elemAt parts 1;
-@@ -20,11 +20,14 @@ buildLinux (args // {
+@@ -20,7 +20,7 @@ buildLinux (args // {
      owner = "zen-kernel";
      repo = "zen-kernel";
      inherit rev;
--    sha256 = "sha256-A0QrY1REbRODnHtmyNqVaiLhDgYCECevfHZCxtoQ9kU=";
-+    sha256 = "sha256-LCLfLE85NifuskYl2dxLOJEsUNHLegF8ecYyU4xOCtY=";
+-    sha256 = "sha256-LCLfLE85NifuskYl2dxLOJEsUNHLegF8ecYyU4xOCtY=";
++    sha256 = "sha256-q6a8Wyzs6GNQ39mV+q/9N6yo/kXS9ZH+QTfGka42gk4=";
    };
  
    structuredExtraConfig = with lib.kernel; {
-     ZEN_INTERACTIVE = yes;
-+    # TODO: Remove once #175433 reaches master
-+    # https://nixpk.gs/pr-tracker.html?pr=175433
-+    WERROR = no;
-   };
- 
-   extraMeta = {
