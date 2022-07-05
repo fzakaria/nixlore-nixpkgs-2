@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 113: buildah-1.23.1: 1 advisory [6.8]
-Date: Tue, 05 Jul 2022 00:13:03 +0000
-Message-ID: <168655.closed.1656979983@nixpkgs.nixlore.dev>
-In-Reply-To: <168655@nixpkgs.nixlore.dev>
-References: <168655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tvheadend: add tvheadend-latest alonside tvheadend
+Date: Tue, 05 Jul 2022 15:26:15 +0000
+Message-ID: <168620.c1175191841@nixpkgs.nixlore.dev>
+In-Reply-To: <168620@nixpkgs.nixlore.dev>
+References: <168620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168655
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168620#issuecomment-1175191841
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/965
