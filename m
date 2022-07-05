@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.gnome-shell-extensions: 42.2 -> 42.3
-Date: Tue, 05 Jul 2022 10:19:10 +0000
-Message-ID: <180216.patch.a0dfdf923e24@nixpkgs.nixlore.dev>
-In-Reply-To: <180216@nixpkgs.nixlore.dev>
-References: <180216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-shell-extensions: 42.2 -> 42.3
+Date: Tue, 05 Jul 2022 10:19:12 +0000
+Message-ID: <180196.c1174888773@nixpkgs.nixlore.dev>
+In-Reply-To: <180196@nixpkgs.nixlore.dev>
+References: <180196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180216/commits/a0dfdf923e24a078108540cc19858eb867754eff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180196#issuecomment-1174888773
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 042db7e16cab47374eef343e46a4b7e395aa5a13)
----
- pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
-index 5ec1df8fe9c3..0d8e87b3642d 100644
---- a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extensions";
--  version = "42.2";
-+  version = "42.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell-extensions/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "ZXGEQKocLxe7CSIv+AJpn2Qf1RJ5Ih8EyxkZOWjsCzA=";
-+    sha256 = "DsK+oy6fKKyAWJH2ExlNSPwMCR8JxIMTBlo4hPcic/w=";
-   };
- 
-   patches = [
+Successfully created backport PR #180216 for `release-22.05`.
