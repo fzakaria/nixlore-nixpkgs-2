@@ -1,29 +1,29 @@
 From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] fcitx5-chinese-addons: 5.0.13 -> 5.0.14
-Date: Tue, 05 Jul 2022 14:33:01 +0000
-Message-ID: <180244.patch.77da20f2452c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] fcitx5-configtool: 5.0.13 -> 5.0.14
+Date: Tue, 05 Jul 2022 14:33:02 +0000
+Message-ID: <180244.patch.88dd9e751f6b@nixpkgs.nixlore.dev>
 In-Reply-To: <180244@nixpkgs.nixlore.dev>
 References: <180244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180244/commits/77da20f2452c3c96cb95d2fc843d9a7794c235a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180244/commits/88dd9e751f6b25aaa6e873dbefb8f6309cc408c6
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
-index 4ac15e7218ad..18da967c048b 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
-@@ -31,13 +31,13 @@ in
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
+index 4555330423bc..ead6bc0bbc4d 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
+@@ -19,13 +19,13 @@
  
  mkDerivation rec {
-   pname = "fcitx5-chinese-addons";
+   pname = "fcitx5-configtool";
 -  version = "5.0.13";
 +  version = "5.0.14";
  
@@ -31,8 +31,8 @@ index 4ac15e7218ad..18da967c048b 100644
      owner = "fcitx";
      repo = pname;
      rev = version;
--    sha256 = "sha256-umtt1xOgOEGVYVH0y/qRy3ihtKsVxYGvMGi4WFI9beY=";
-+    sha256 = "sha256-ZIOPzRXW+aaVKDIBC3N04wx662r8WOa205CgTeYmudQ=";
+-    sha256 = "sha256-sh3hd4hpqKKHdE8n5jf2v09ch2xUCCmapkp5tkeylKA=";
++    sha256 = "sha256-nfVdYW//ehjTFvb5ciu7ajoUB5NPZ/BkLkChJiBJPWY=";
    };
  
    cmakeFlags = [
