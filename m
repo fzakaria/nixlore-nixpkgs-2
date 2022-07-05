@@ -1,12 +1,12 @@
 From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos.redis: Fix disabling of RDB persistence.
-Date: Tue, 05 Jul 2022 11:38:10 +0000
-Message-ID: <180135.rc913697359@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jul 2022 11:43:56 +0000
+Message-ID: <180135.rc913701822@nixpkgs.nixlore.dev>
 In-Reply-To: <180135.rc913310120@nixpkgs.nixlore.dev>
 References: <180135@nixpkgs.nixlore.dev> <180135.rc913310120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180135#discussion_r913697359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180135#discussion_r913701822
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +              If set to the empty list (`[]`) then RDB persistence will be disabled (useful if you are using AOF or don't want any persistence).";
 
-I ended up using markdown after all because this is now two paragraphs and doing that in docbook is a hack that hurts me.
+Confirmed that this renders correctly:
+
+![image](https://user-images.githubusercontent.com/494012/177319976-379967ce-1c7d-4091-a560-919c6bfb8185.png)
