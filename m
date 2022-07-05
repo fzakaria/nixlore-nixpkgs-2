@@ -1,63 +1,39 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protoscope: init at unstable-2022-08-01
-Date: Tue, 05 Jul 2022 01:56:59 +0000
-Message-ID: <180186.patch.a5a10110be2c@nixpkgs.nixlore.dev>
-In-Reply-To: <180186@nixpkgs.nixlore.dev>
-References: <180186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] txtpbfmt: init at unstable-2022-06-08
+Date: Tue, 05 Jul 2022 02:07:41 +0000
+Message-ID: <180187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180186/commits/a5a10110be2c4e6f471627421bec626444991d60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180187
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/protoscope/default.nix | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/tools/protoscope/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/tools/protoscope/default.nix b/pkgs/development/tools/protoscope/default.nix
-new file mode 100644
-index 000000000000..12c120196f23
---- /dev/null
-+++ b/pkgs/development/tools/protoscope/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "protoscope";
-+  version = "unstable-2022-10-04";
-+
-+  src = fetchFromGitHub {
-+    owner = "protocolbuffers";
-+    repo = "protoscope";
-+    rev = "8b1d63939ee1a5d922b38f3976e1e58cae525163";
-+    sha256 = "sha256-/vt02rvKVsryJZ+Bw4QLaGzDErGI04/4NUbSBkbbN3Y=";
-+  };
-+
-+  vendorSha256 = "sha256-mK8eGo6oembs4nofvROn4g0+oO5E5/zQrmPKMe3xXik=";
-+
-+  ldflags = [ "-s" "-w" ];
-+
-+  meta = with lib; {
-+    description = "Simple, human-editable language for representing and emitting the Protobuf wire format";
-+    homepage = "https://github.com/protocolbuffers/protoscope";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ aaronjheng ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 769d249e006b..2f2d58a335b5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10202,6 +10202,8 @@ with pkgs;
- 
-   proot = callPackage ../tools/system/proot { };
- 
-+  protoscope = callPackage ../development/tools/protoscope { };
-+
-   prototypejs = callPackage ../development/libraries/prototypejs { };
- 
-   inherit (callPackages ../tools/security/proxmark3 { gcc-arm-embedded = gcc-arm-embedded-8; })
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180187
+base-commit: ab18f8f301a309e252985f7dc047a3be059c3c20
