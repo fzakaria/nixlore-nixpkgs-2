@@ -1,49 +1,131 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] generic-extlinux-compatible: add `copyKernels` option
-Date: Tue, 05 Jul 2022 00:38:04 +0000
-Message-ID: <180182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] generic-extlinux-compatible: add copyKernels option
+Date: Tue, 05 Jul 2022 00:38:05 +0000
+Message-ID: <180182.patch.709c7651bd78@nixpkgs.nixlore.dev>
+In-Reply-To: <180182@nixpkgs.nixlore.dev>
+References: <180182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180182/commits/709c7651bd78e708904d2c44d51c80422bce7f97
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-Add an option to disable copying kernels, initrds and device trees to the target directory (`/boot`). On most systems these days, `extlinux.conf` is on the root partition and there is no need to copy files out of the store. With this patch, the files are still copied by default to maintain backwards compatibility.
-
-This option mirrors those for GRUB and generations-dir.
-
-I considered automatically disabling `copyKernels` if the Nix store is on the same filesystem as the target directory (like GRUB), but I was concerned that this could return the wrong result if a user attempted to build a custom SD image with `extlinux.conf` on a separate partition from the root. At build time, the target directory would be on the same filesystem as the store, but not at runtime.
-
-I tested booting a machine both with the option enabled and with it disabled.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] armv7l-linux
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add an option to disable copying kernels, initrds and device trees to the
+target directory (/boot). On most systems these days, extlinux.conf is on the
+root partition and there is no need to copy files out of the store. With this
+patch, the files are still copied by default to maintain backwards
+compatibility.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180182
-base-commit: 9cee957549db78e17e905f6697511f81443c59a5
+ .../generic-extlinux-compatible/default.nix   | 11 ++++++++-
+ .../extlinux-conf-builder.sh                  | 23 +++++++++++++------
+ 2 files changed, 26 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
+index 41c4ba88996e..14dd33fbfb92 100644
+--- a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
++++ b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
+@@ -99,6 +99,14 @@ in
+         '';
+       };
+ 
++      copyKernels = mkOption {
++        default = true;
++        type = types.bool;
++        description = ''
++          Whether the builder should copy kernels, initial ramdisks and device
++          trees to `/boot`.
++        '';
++      };
+     };
+   };
+ 
+@@ -107,7 +115,8 @@ in
+       builderArgs =
+         "-g ${toString cfg.configurationLimit} -t ${timeoutStr}"
+         + lib.optionalString (dtCfg.name != null) " -n ${dtCfg.name}"
+-        + lib.optionalString (!cfg.useGenerationDeviceTree) " -r";
++        + lib.optionalString (!cfg.useGenerationDeviceTree) " -r"
++        + lib.optionalString cfg.copyKernels " -k";
+       installBootLoader = pkgs.writeScript "install-extlinux-conf.sh" (
+         ''
+           #!${pkgs.runtimeShell}
+diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
+index 5601c30827d6..b0e05a88b700 100644
+--- a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
++++ b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
+@@ -5,7 +5,7 @@ shopt -s nullglob
+ export PATH=/empty:@path@
+ 
+ usage() {
+-    echo "usage: $0 -t <timeout> -c <path-to-default-configuration> [-d <boot-dir>] [-g <num-generations>] [-n <dtbName>] [-r]" >&2
++    echo "usage: $0 -t <timeout> -c <path-to-default-configuration> [-d <boot-dir>] [-g <num-generations>] [-n <dtbName>] [-r] [-k]" >&2
+     exit 1
+ }
+ 
+@@ -14,8 +14,9 @@ menu=1                  # Enable menu by default
+ default=                # Default configuration
+ target=/boot            # Target directory
+ numGenerations=0        # Number of other generations to include in the menu
++copyKernels=            # Whether to copy kernel, initrd and DTB to target directory
+ 
+-while getopts "t:c:d:g:n:r" opt; do
++while getopts "t:c:d:g:n:r:k" opt; do
+     case "$opt" in
+         t) # U-Boot interprets '0' as infinite
+             if [ "$OPTARG" -lt 0 ]; then
+@@ -36,6 +37,7 @@ while getopts "t:c:d:g:n:r" opt; do
+         g) numGenerations="$OPTARG" ;;
+         n) dtbName="$OPTARG" ;;
+         r) noDeviceTree=1 ;;
++        k) copyKernels=1 ;;
+         \?) usage ;;
+     esac
+ done
+@@ -58,6 +60,13 @@ declare -A filesCopied
+ copyToKernelsDir() {
+     local src=$(readlink -f "$1")
+     local dst="$target/nixos/$(cleanName $src)"
++
++    # No-op if copying kernels is disabled
++    if [ -z "$copyKernels" ]; then
++      result="$src";
++      return
++    fi
++
+     # Don't copy the file if $dst already exists.  This means that we
+     # have to create $dst atomically to prevent partially copied
+     # kernels or initrd if this script is ever interrupted.
+@@ -67,7 +76,7 @@ copyToKernelsDir() {
+         mv $dstTmp $dst
+     fi
+     filesCopied[$dst]=1
+-    result=$dst
++    result="../nixos/$(basename "$dst")"
+ }
+ 
+ # Copy its kernel, initrd and dtbs to $target/nixos, and echo out an
+@@ -100,8 +109,8 @@ addEntry() {
+     else
+         echo "  MENU LABEL NixOS - Configuration $tag ($timestamp - $nixosLabel)"
+     fi
+-    echo "  LINUX ../nixos/$(basename $kernel)"
+-    echo "  INITRD ../nixos/$(basename $initrd)"
++    echo "  LINUX $kernel"
++    echo "  INITRD $initrd"
+     echo "  APPEND init=$path/init $extraParams"
+ 
+     if [ -n "$noDeviceTree" ]; then
+@@ -111,9 +120,9 @@ addEntry() {
+     if [ -d "$dtbDir" ]; then
+         # if a dtbName was specified explicitly, use that, else use FDTDIR
+         if [ -n "$dtbName" ]; then
+-            echo "  FDT ../nixos/$(basename $dtbs)/${dtbName}"
++            echo "  FDT $dtbs/${dtbName}"
+         else
+-            echo "  FDTDIR ../nixos/$(basename $dtbs)"
++            echo "  FDTDIR $dtbs"
+         fi
+     else
+         if [ -n "$dtbName" ]; then
