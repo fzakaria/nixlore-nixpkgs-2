@@ -1,19 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nyxt: 2.2.3 -> 2.2.4; workaround webkit sandbox crash
-Date: Tue, 05 Jul 2022 15:45:00 +0000
-Message-ID: <180238.r1028851570@nixpkgs.nixlore.dev>
-In-Reply-To: <180238@nixpkgs.nixlore.dev>
-References: <180238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torpy: init at 1.1.6
+Date: Tue, 05 Jul 2022 15:45:36 +0000
+Message-ID: <180229.rc913946655@nixpkgs.nixlore.dev>
+In-Reply-To: <180229.patch.d8c1d56cd474@nixpkgs.nixlore.dev>
+References: <180229@nixpkgs.nixlore.dev> <180229.patch.d8c1d56cd474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180238#pullrequestreview-1028851570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180229#discussion_r913946655
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/torpy/default.nix b/pkgs/development/python-modules/torpy/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +  preCheck = ''
+> +  '';
+> +
+> +  disabledTests = [
+> +  #  "test_load"
+> +  ];
+> +
 
-diffwise LGTM, didn't test
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+```
