@@ -1,17 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-development: init at {0.0.202,0.0.8759}
-Date: Tue, 05 Jul 2022 18:11:37 +0000
-Message-ID: <179212.r1029034134@nixpkgs.nixlore.dev>
-In-Reply-To: <179212@nixpkgs.nixlore.dev>
-References: <179212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.25.18 -> 0.25.21
+Date: Tue, 05 Jul 2022 18:12:44 +0000
+Message-ID: <179404.rc914067586@nixpkgs.nixlore.dev>
+In-Reply-To: <179404.rc914042754@nixpkgs.nixlore.dev>
+References: <179404@nixpkgs.nixlore.dev> <179404.rc914042754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179212#pullrequestreview-1029034134
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179404#discussion_r914067586
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
+> @@ -1,28 +1,45 @@
+> [...]
+>  
+> -  preCheck = "export HOME=$(mktemp -d)";
+> +  vendorSha256 = "sha256-wL8Unht/ZRAGDuC/U4SFV5PdExy78F4DMyM8+7CMtOY=";
+>  
+>    # TODO investigate why some config tests are failing
+>    doCheck = !(stdenv.isDarwin && stdenv.isAarch64);
+> +  # Required to workaround install check error:
+> +  preCheck = "export HOME=$(mktemp -d)";
 
-Overall, this looks good, thanks!
+Removed both comment and `preCheck`.
