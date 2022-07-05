@@ -1,76 +1,90 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3.pkgs.scipy: 1.8.0 -> 1.9.0rc2
-Date: Tue, 05 Jul 2022 14:19:17 +0000
-Message-ID: <180243.patch.a9748fab7806@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3.pkgs.meson-python: init at 0.6.0
+Date: Tue, 05 Jul 2022 14:19:18 +0000
+Message-ID: <180243.patch.0fc596de43eb@nixpkgs.nixlore.dev>
 In-Reply-To: <180243@nixpkgs.nixlore.dev>
 References: <180243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180243/commits/a9748fab7806c70eb1c8f0156968fe2e08634855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180243/commits/0fc596de43eb318ed8da95d54a8e4b38cd04f461
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and switch to meson build system
 ---
- .../python-modules/scipy/default.nix          | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
+ .../python-modules/meson-python/default.nix   | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/meson-python/default.nix
 
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index d92dcc60f89d..b946ba4b8eef 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -5,7 +5,10 @@
- , buildPythonPackage
- , cython
- , gfortran
-+, meson-python
-+, pkg-config
- , pythran
-+, wheel
- , nose
- , pytest
- , pytest-xdist
-@@ -15,14 +18,15 @@
- 
- buildPythonPackage rec {
-   pname = "scipy";
--  version = "1.8.0";
-+  version = "1.9.0rc2";
+diff --git a/pkgs/development/python-modules/meson-python/default.nix b/pkgs/development/python-modules/meson-python/default.nix
+new file mode 100644
+index 000000000000..46482c4d5a67
+--- /dev/null
++++ b/pkgs/development/python-modules/meson-python/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchPypi
++, colorama
++, meson
++, ninja
++, pyproject-metadata
++, tomli
++}:
++
++buildPythonPackage rec {
++  pname = "meson-python";
++  version = "0.6.0";
 +  format = "pyproject";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "meson_python";
++    hash = "sha256-/bX7s6ttdTav/+qPt9CYREb4t5vHCz+8mA5DvV81bfM=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pyproject-metadata
++    tomli
++  ];
++
++  propagatedBuildInputs = [
++    colorama
++    meson
++    ninja
++    pyproject-metadata
++    tomli
++  ];
++
++  # Ugly work-around. Drop ninja dependency.
++  # We already have ninja, but it comes without METADATA.
++  # Building ninja-python-distributions is the way to go.
++  postPatch = ''
++    substituteInPlace pyproject.toml --replace "'ninja'," ""
++  '';
++
++  meta = {
++    description = "Meson Python build backend (PEP 517)";
++    license = [ lib.licenses.mit ];
++    maintainers = [ lib.maintainers.fridh ];
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0006a47025ef..c65cf3dedd29 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5387,6 +5387,8 @@ in {
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-MdTy1rckvJqY5Se1hJuKflib8epjDDOqVj7akSyf8L0=";
-+    hash = "sha256-gxAdi8rGnEIB/xrtUvn0GJf7C6ZuVEItKAjfUHEm5iY=";
-   };
+   mesonpep517 = callPackage ../development/python-modules/mesonpep517 { };
  
--  nativeBuildInputs = [ cython gfortran pythran ];
-+  nativeBuildInputs = [ cython gfortran meson-python pythran pkg-config wheel ];
++  meson-python = callPackage ../development/python-modules/meson-python { };
++
+   messagebird = callPackage ../development/python-modules/messagebird { };
  
-   buildInputs = [ numpy.blas pybind11 ];
- 
-@@ -30,11 +34,6 @@ buildPythonPackage rec {
- 
-   checkInputs = [ nose pytest pytest-xdist ];
- 
--  # Remove tests because of broken wrapper
--  prePatch = ''
--    rm scipy/linalg/tests/test_lapack.py
--  '';
--
-   doCheck = !(stdenv.isx86_64 && stdenv.isDarwin);
- 
-   preConfigure = ''
-@@ -42,10 +41,6 @@ buildPythonPackage rec {
-     export NPY_NUM_BUILD_JOBS=$NIX_BUILD_CORES
-   '';
- 
--  preBuild = ''
--    ln -s ${numpy.cfg} site.cfg
--  '';
--
-   # disable stackprotector on aarch64-darwin for now
-   #
-   # build error:
+   metakernel = callPackage ../development/python-modules/metakernel { };
