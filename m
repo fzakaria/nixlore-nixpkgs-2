@@ -1,15 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Suya1671" <Suya1671@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-unwrapped: 102.0 -> 102.0.1; firefox-bin-unwrapped: 102.0 -> 102.0.1
-Date: Tue, 05 Jul 2022 21:49:48 +0000
-Message-ID: <180272.merged.1657057788@nixpkgs.nixlore.dev>
-In-Reply-To: <180272@nixpkgs.nixlore.dev>
-References: <180272@nixpkgs.nixlore.dev>
+Subject: sumneko-lua-language-server: 3.2.3 -> 3.4.1
+Date: Tue, 05 Jul 2022 21:50:13 +0000
+Message-ID: <180284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180272
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180284
+X-GitHub-Login: Suya1671
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be948cdf737fec2f1d69ff721da2c0bd2232bb46.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: sumneko-lua-language-server
+
+current version: 3.2.3
+desired version: 3.4.1
+
+###### Notify maintainers
+
+maintainers: @sei40kr
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/180284
