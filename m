@@ -1,42 +1,43 @@
-From: "dminuoso" <dminuoso@users.noreply.github.com>
+From: "Victor Nawothnig" <dminuoso+git@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.powerdns: unbreak
-Date: Tue, 05 Jul 2022 10:00:07 +0000
-Message-ID: <180212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.powerdns: unbreak
+Date: Tue, 05 Jul 2022 10:00:08 +0000
+Message-ID: <180212.patch.dc0a3928ab4a@nixpkgs.nixlore.dev>
+In-Reply-To: <180212@nixpkgs.nixlore.dev>
+References: <180212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180212/commits/dc0a3928ab4a94279a194f835c4c851f957a5679
 X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-Author of haskellPackages.powerdns here. Package is not testable from nix because it relies on networking and an actual powerdns service being present.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180212
-base-commit: 3615f9502d67740e703ca80d1673250bc6efbeb7
+ pkgs/development/haskell-modules/configuration-common.nix        | 1 +
+ .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 3a8592e02923..27f354122b61 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -379,6 +379,7 @@ self: super: {
+   posix-pty = dontCheck super.posix-pty; # https://github.com/merijn/posix-pty/issues/12
+   postgresql-binary = dontCheck super.postgresql-binary; # needs a running postgresql server
+   postgresql-simple-migration = dontCheck super.postgresql-simple-migration;
++  powerdns = dontCheck super.powerdns; # Tests require networking and external services
+   process-streaming = dontCheck super.process-streaming;
+   punycode = dontCheck super.punycode;
+   pwstore-cli = dontCheck super.pwstore-cli;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 6c882587c579..ba853f6a9d35 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4014,7 +4014,6 @@ broken-packages:
+   - postmaster
+   - potato-tool
+   - potoki-core
+-  - powerdns
+   - powermate
+   - powerpc
+   - powerqueue-levelmem
