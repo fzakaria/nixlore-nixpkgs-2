@@ -1,40 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireplumber: 0.4.10 -> 0.4.11
-Date: Tue, 05 Jul 2022 13:31:34 +0000
-Message-ID: <180236.patch.75ec318b8000@nixpkgs.nixlore.dev>
-In-Reply-To: <180236@nixpkgs.nixlore.dev>
-References: <180236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] syncthing: 1.20.2 -> 1.20.3
+Date: Tue, 05 Jul 2022 13:32:40 +0000
+Message-ID: <180232.c1175066000@nixpkgs.nixlore.dev>
+In-Reply-To: <180232@nixpkgs.nixlore.dev>
+References: <180232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180236/commits/75ec318b8000e5adfe27015607afffab346d72b5
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180232#issuecomment-1175066000
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pipewire/wireplumber.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
-index f7b26d2809ad..6600e50f25ad 100644
---- a/pkgs/development/libraries/pipewire/wireplumber.nix
-+++ b/pkgs/development/libraries/pipewire/wireplumber.nix
-@@ -26,7 +26,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "wireplumber";
--  version = "0.4.10";
-+  version = "0.4.11";
- 
-   outputs = [ "out" "dev" ] ++ lib.optional enableDocs "doc";
- 
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-     owner = "pipewire";
-     repo = "wireplumber";
-     rev = version;
--    sha256 = "sha256-Z5Uqjw05SdEU9bGLuhdS+hDv7Fgqx4oW92k4AG1p3Ug=";
-+    sha256 = "sha256-3NrzOsL0MekxMMXCFubEkazzSWFNsjUsX8n2ECcr7yY=";
-   };
- 
-   nativeBuildInputs = [
+Package builds and nixos tests pass (`nix-build -A nixosTests.syncthing -A nixosTests.syncthing-init -A nixosTests.syncthing-relay`).
