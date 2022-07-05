@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chain-bench: 0.0.3 -> 0.1.0
-Date: Tue, 05 Jul 2022 10:56:30 +0000
-Message-ID: <180208.merged.1657018590@nixpkgs.nixlore.dev>
-In-Reply-To: <180208@nixpkgs.nixlore.dev>
-References: <180208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.typer: 0.4.1 -> 0.4.2
+Date: Tue, 05 Jul 2022 10:56:52 +0000
+Message-ID: <180205.r1028441927@nixpkgs.nixlore.dev>
+In-Reply-To: <180205@nixpkgs.nixlore.dev>
+References: <180205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180205#pullrequestreview-1028441927
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ab86e09a77d310f74a0360f84c5b314b6cc1cb7.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
