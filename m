@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.yaml: 3.0.0 -> 3.1.0
+Subject: Re: [PATCH 0/1] arkade: 0.8.28 -> 0.8.29
 Date: Tue, 05 Jul 2022 05:08:12 +0000
-Message-ID: <180139.c1174617785@nixpkgs.nixlore.dev>
-In-Reply-To: <180139@nixpkgs.nixlore.dev>
-References: <180139@nixpkgs.nixlore.dev>
+Message-ID: <180166.c1174617791@nixpkgs.nixlore.dev>
+In-Reply-To: <180166@nixpkgs.nixlore.dev>
+References: <180166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180139#issuecomment-1174617785
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180166#issuecomment-1174617791
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that `yaml` requires OCaml ≥ 4.13. Please set `minimalOCamlVersion` accordingly.
+Result of `nixpkgs-review pr 180166` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- arkade
