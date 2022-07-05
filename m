@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-tweak: 22.04.4 -> 22.04.8
-Date: Tue, 05 Jul 2022 23:22:00 +0000
-Message-ID: <179804.merged.1657063320@nixpkgs.nixlore.dev>
-In-Reply-To: <179804@nixpkgs.nixlore.dev>
-References: <179804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 1.2.117 -> 1.2.120
+Date: Tue, 05 Jul 2022 23:23:05 +0000
+Message-ID: <179901.r1029313699@nixpkgs.nixlore.dev>
+In-Reply-To: <179901@nixpkgs.nixlore.dev>
+References: <179901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179804
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179901#pullrequestreview-1029313699
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e60ec3f1ab724246cd7710dc9a2ce6a3c7af335.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
