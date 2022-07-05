@@ -1,64 +1,64 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.jarowinkler: 1.0.5 -> 1.1.0
-Date: Tue, 05 Jul 2022 15:55:47 +0000
-Message-ID: <180250.patch.ed40dba17107@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.rapidfuzz: 2.1.0 -> 2.1.2
+Date: Tue, 05 Jul 2022 15:55:48 +0000
+Message-ID: <180250.patch.07f1d6bab758@nixpkgs.nixlore.dev>
 In-Reply-To: <180250@nixpkgs.nixlore.dev>
 References: <180250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180250/commits/ed40dba171076f270b4958ca7c9e0b0570882fda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180250/commits/07f1d6bab7586bbdf0e1e94ebdfe031b32946724
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/maxbachmann/JaroWinkler/releases/tag/v1.1.0
+https://github.com/maxbachmann/RapidFuzz/blob/v2.1.2/CHANGELOG.md
 ---
- .../python-modules/jarowinkler/default.nix          | 13 ++++++-------
+ .../python-modules/rapidfuzz/default.nix            | 13 ++++++-------
  1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jarowinkler/default.nix b/pkgs/development/python-modules/jarowinkler/default.nix
-index 48b1385401d4..13b99050f020 100644
---- a/pkgs/development/python-modules/jarowinkler/default.nix
-+++ b/pkgs/development/python-modules/jarowinkler/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
+index 5d718aadd6f0..ef76e2d8fa1e 100644
+--- a/pkgs/development/python-modules/rapidfuzz/default.nix
++++ b/pkgs/development/python-modules/rapidfuzz/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "jarowinkler";
--  version = "1.0.5";
-+  version = "1.1.0";
+   pname = "rapidfuzz";
+-  version = "2.1.0";
++  version = "2.1.2";
  
    disabled = pythonOlder "3.6";
  
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
      owner = "maxbachmann";
-     repo = "JaroWinkler";
+     repo = "RapidFuzz";
      rev = "v${version}";
--    hash = "sha256-5LWJeNfQ0d8wiqjIha+CCcmBf+GU36VTYFqRlg4+6qA=";
-+    hash = "sha256-ilkslDrTOaq6mgg+nYMMqxrjvZHXMIcipu25wvV3+Mk=";
+-    hash = "sha256-bvuT31qxYj/agEtPIJf/6YAOe6CGpEmaKpfNocw4wYQ=";
++    hash = "sha256-7BP22Fon+7a3ZxTCS838uoLXABYdEexMEH2vZ0/KoRQ=";
    };
  
    nativeBuildInputs = [
-@@ -41,6 +41,10 @@ buildPythonPackage rec {
-     jarowinkler-cpp
+@@ -50,6 +50,10 @@ buildPythonPackage rec {
+     taskflow
    ];
  
 +  preBuild = ''
-+    export JAROWINKLER_BUILD_EXTENSION=1
++    export RAPIDFUZZ_BUILD_EXTENSION=1
 +  '';
 +
-   dontUseCmakeConfigure = true;
- 
-   checkInputs = [
-@@ -48,11 +52,6 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     jarowinkler
+     numpy
+@@ -61,11 +65,6 @@ buildPythonPackage rec {
      pytestCheckHook
    ];
  
 -  preCheck = ''
 -    # import from $out
--    rm -r jarowinkler
+-    rm -r rapidfuzz
 -  '';
 -
-   pythonImportsCheck = [ "jarowinkler" ];
- 
-   meta = with lib; {
+   pythonImportsCheck = [
+     "rapidfuzz.fuzz"
+     "rapidfuzz.string_metric"
