@@ -1,24 +1,32 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfprint-tod: 1.90.7+git20210222+tod1 -> 1.94.3+tod1
-Date: Tue, 05 Jul 2022 15:01:29 +0000
-Message-ID: <180145.rc913902195@nixpkgs.nixlore.dev>
-In-Reply-To: <180145.rc913159873@nixpkgs.nixlore.dev>
-References: <180145@nixpkgs.nixlore.dev> <180145.rc913159873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/qemu-vm: Allow to build and run VMs on Darwin
+Date: Tue, 05 Jul 2022 15:09:24 +0000
+Message-ID: <180222.rc913910550@nixpkgs.nixlore.dev>
+In-Reply-To: <180222.rc913768922@nixpkgs.nixlore.dev>
+References: <180222@nixpkgs.nixlore.dev> <180222.rc913768922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180145#discussion_r913902195
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180222#discussion_r913910550
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfprint-2-tod1-vfs0090/default.nix b/pkgs/development/libraries/libfprint-2-tod1-vfs0090/default.nix
-> @@ -38,5 +38,6 @@ stdenv.mkDerivation {
->      license = licenses.lgpl21Plus;
->      platforms = platforms.linux;
->      maintainers = with maintainers; [ valodim ];
-> +    broken = true;
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -558,10 +560,22 @@ in
+>        };
+>  
+>      virtualisation.qemu = {
+> +      pkgs = mkOption {
 
-sadly, in practice the fingerprint reading was so slow that it fell out of use for me :(
+Why wait? You'd just create more legacy options.
 
-I'll still try to do the update though, unless this causes conflicts with the `libfprint-tod` related to the below problem with goodix?
+> I think we should have this option somewhere in a more generic place like `system.build.host.pkgs`
+
+`system.build` is for the actual "outputs" of a config, such as `toplevel` and images.
+
+`host.pkgs` is more of an input, like most options, including `nixpkgs.pkgs`. It just happens to be used in derivations that may produce outputs in `system.build`.
+
+> (although I don't think we can add anything to `system.build`).
+
+I don't think there's a technical limitation. You can even define proper options there nowadays, instead of just config attrs.
