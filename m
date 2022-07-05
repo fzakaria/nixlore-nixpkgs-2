@@ -1,23 +1,28 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solaar: 1.1.3 -> 1.1.4 and clean up
-Date: Tue, 05 Jul 2022 13:11:16 +0000
-Message-ID: <180191.rc913780540@nixpkgs.nixlore.dev>
-In-Reply-To: <180191.rc913774851@nixpkgs.nixlore.dev>
-References: <180191@nixpkgs.nixlore.dev> <180191.rc913774851@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.netchannel:_2.0.0_=E2=86=92_2.1.1?= =?utf-8?q?;_ocamlPackages.mirage-xen:_6.0.0_=E2=86=92_7.2.0?=
+Date: Tue, 05 Jul 2022 13:13:26 +0000
+Message-ID: <180201.rc913782642@nixpkgs.nixlore.dev>
+In-Reply-To: <180201.patch.6fcbb3cab8b7@nixpkgs.nixlore.dev>
+References: <180201@nixpkgs.nixlore.dev> <180201.patch.6fcbb3cab8b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180191#discussion_r913780540
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180201#discussion_r913782642
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/solaar/default.nix b/pkgs/applications/misc/solaar/default.nix
-> @@ -41,12 +43,9 @@ python3Packages.buildPythonApplication rec {
->    postInstall = ''
->      ln -s $out/bin/solaar $out/bin/solaar-cli
+> diff --git a/pkgs/development/ocaml-modules/netchannel/default.nix b/pkgs/development/ocaml-modules/netchannel/default.nix
+> @@ -17,15 +17,13 @@
 >  
-> -    install -Dm444 -t $out/etc/udev/rules.d rules.d/*.rules
-> +    install -Dm444 -t $udev/etc/udev/rules.d rules.d-uinput/*.rules
+>  buildDunePackage rec {
 
-It's a path in the repo: https://github.com/pwr-Solaar/Solaar/tree/master/rules.d-uinput
+Removed dependencies:
+
+* rresult
+
+New dependencies (probably propagated already?):
+
+* macaddr
+* lwt-dllist
+* result
