@@ -1,25 +1,19 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.twisted: remove pyOpenSSL checkInput on aarch64-darwin
-Date: Tue, 05 Jul 2022 16:01:47 +0000
-Message-ID: <180234.c1175227704@nixpkgs.nixlore.dev>
-In-Reply-To: <180234@nixpkgs.nixlore.dev>
-References: <180234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 1.9.2 -> 1.10.1
+Date: Tue, 05 Jul 2022 16:03:30 +0000
+Message-ID: <180227.c1175229334@nixpkgs.nixlore.dev>
+In-Reply-To: <180227@nixpkgs.nixlore.dev>
+References: <180227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180234#issuecomment-1175227704
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180227#issuecomment-1175229334
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am in favor of this way to handle the pyopenssl issue. The same could be done to urllib3 as well:
+Result of `nixpkgs-review pr 180227` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-  propagatedBuildInputs = passthru.optional-dependencies.brotli
-    ++ passthru.optional-dependencies.secure;
-  passthru.optional-dependencies = {
-    brotli = if isPyPy then [ brotlicffi ] else [ brotli ];
-    secure = [ certifi cryptography idna pyopenssl ];
-    socks = [ pysocks ];
-  };
-```
+  1 package built:
+
+- goreleaser
