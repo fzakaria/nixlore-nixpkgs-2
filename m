@@ -1,15 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.36.1 -> 2.37.0
-Date: Mon, 04 Jul 2022 23:16:11 +0000
-Message-ID: <179382.merged.1656976571@nixpkgs.nixlore.dev>
-In-Reply-To: <179382@nixpkgs.nixlore.dev>
-References: <179382@nixpkgs.nixlore.dev>
+Subject: Re: glibc locales cause nixos-rebuild to fail
+Date: Tue, 05 Jul 2022 00:00:23 +0000
+Message-ID: <179486.c1174465435@nixpkgs.nixlore.dev>
+In-Reply-To: <179486@nixpkgs.nixlore.dev>
+References: <179486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179382
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179486#issuecomment-1174465435
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e7cd9046cac64ab6ff84d1fae8d5355af74c3e1b.
+I updated my system today and still had a similar error
+```
+{"nixosVersion":"22.11pre389369.0ea7a8f1b93","nixpkgsRevision":"0ea7a8f1b939d74e5df8af9a8f7342097cdf69eb"}
+```
+When rebuilding I got
+```
+...
+zu_ZA/ISO-8859-1 \
+Error: unsupported locales detected:
+en_US.utf8/UTF-8 \
+You should choose from the list above the error.
+error: builder for '/nix/store/8bm35l6im2xxrkl1l34895xa6z0wh3nn-glibc-locales-2.34-210.drv' failed with exit code 1
+error: 1 dependencies of derivation '/nix/store/swpviva9iprz16911mamn0bbl2ga69vv-nixos-system-nixos-22.11pre389369.0ea7a8f1b93.drv' failed to build
+```
+Full log: https://gist.github.com/vlinkz/af5b2dd1dce61202071daa0a6900f16d
+
+I found that in my configuration I have 
+```
+i18n.defaultLocale = "en_US.utf8";
+```
+as opposed to 
+```
+i18n.defaultLocale = "en_US.UTF-8";
+```
+Was the naming convention changed at some point?
