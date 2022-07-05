@@ -1,15 +1,17 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nix registry pin nixpkgs/release-22.05` gives "NAR hash mismatch in input"
-Date: Tue, 05 Jul 2022 08:27:53 +0000
-Message-ID: <180160.closed.1657009673@nixpkgs.nixlore.dev>
-In-Reply-To: <180160@nixpkgs.nixlore.dev>
-References: <180160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl: override kubernetes
+Date: Tue, 05 Jul 2022 08:30:09 +0000
+Message-ID: <180184.r1028251566@nixpkgs.nixlore.dev>
+In-Reply-To: <180184@nixpkgs.nixlore.dev>
+References: <180184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180160
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180184#pullrequestreview-1028251566
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: srhb <srhb@users.noreply.github.com>
