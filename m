@@ -1,42 +1,58 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] electron_19: init at 19.0.7
-Date: Tue, 05 Jul 2022 18:34:32 +0000
-Message-ID: <180269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] electron: fix headers location
+Date: Tue, 05 Jul 2022 18:34:33 +0000
+Message-ID: <180269.patch.d2184ac8686d@nixpkgs.nixlore.dev>
+In-Reply-To: <180269@nixpkgs.nixlore.dev>
+References: <180269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180269/commits/d2184ac8686da08f294b875e9a0ec0121c3a8b1d
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- new electron stable release
-- fixes https://github.com/NixOS/nixpkgs/issues/180260
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+see https://www.electronjs.org/blog/s3-bucket-change for more info
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180269
-base-commit: de9a1f4e8193e9ccd72787cb1a01e8d09f05092f
+ pkgs/development/tools/electron/generic.nix     | 2 +-
+ pkgs/development/tools/electron/print-hashes.sh | 7 +++----
+ 2 files changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/generic.nix b/pkgs/development/tools/electron/generic.nix
+index 0016e82c47cd..06440a80a4a9 100644
+--- a/pkgs/development/tools/electron/generic.nix
++++ b/pkgs/development/tools/electron/generic.nix
+@@ -39,7 +39,7 @@ let
+   };
+ 
+   headersFetcher = vers: hash: fetchurl {
+-    url = "https://atom.io/download/electron/v${vers}/node-v${vers}-headers.tar.gz";
++    url = "https://artifacts.electronjs.org/headers/dist/v${vers}/node-v${vers}-headers.tar.gz";
+     sha256 = hash;
+   };
+ 
+diff --git a/pkgs/development/tools/electron/print-hashes.sh b/pkgs/development/tools/electron/print-hashes.sh
+index 48c8f0412e10..e43f1f922a94 100755
+--- a/pkgs/development/tools/electron/print-hashes.sh
++++ b/pkgs/development/tools/electron/print-hashes.sh
+@@ -7,8 +7,7 @@ if [[ $# -lt 1 ]]; then
+     exit 1
+ fi
+ 
+-
+-VERSION=$1
++VERSION="$1"
+ 
+ declare -A SYSTEMS HASHES
+ SYSTEMS=(
+@@ -20,8 +19,8 @@ SYSTEMS=(
+     [aarch64-darwin]=darwin-arm64
+ )
+ 
+-hashfile="$(nix-prefetch-url --print-path "https://github.com/electron/electron/releases/download/v${VERSION}/SHASUMS256.txt" 2>/dev/null | tail -n1)"
+-headers="$(nix-prefetch-url "https://atom.io/download/electron/v${VERSION}/node-v${VERSION}-headers.tar.gz")"
++hashfile="$(nix-prefetch-url --print-path "https://github.com/electron/electron/releases/download/v${VERSION}/SHASUMS256.txt" | tail -n1)"
++headers="$(nix-prefetch-url "https://artifacts.electronjs.org/headers/dist/v${VERSION}/node-v${VERSION}-headers.tar.gz")"
+ 
+ # Entry similar to the following goes in default.nix:
+ 
