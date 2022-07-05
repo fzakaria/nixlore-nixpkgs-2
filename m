@@ -1,17 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nebula: 1.5.2 -> 1.6.0
-Date: Tue, 05 Jul 2022 20:08:28 +0000
-Message-ID: <179902.r1029151774@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jul 2022 20:08:40 +0000
+Message-ID: <179902.merged.1657051720@nixpkgs.nixlore.dev>
 In-Reply-To: <179902@nixpkgs.nixlore.dev>
 References: <179902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179902#pullrequestreview-1029151774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179902
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Merged into master as 183b236eef3004945512d0ac507faf9828b53244.
