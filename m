@@ -1,38 +1,67 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "boozedog" <boozedog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wipefreespace: init at 2.5
-Date: Tue, 05 Jul 2022 12:06:52 +0000
-Message-ID: <180132.rc913720792@nixpkgs.nixlore.dev>
-In-Reply-To: <180132.patch.9573c61a7ce2@nixpkgs.nixlore.dev>
-References: <180132@nixpkgs.nixlore.dev> <180132.patch.9573c61a7ce2@nixpkgs.nixlore.dev>
+Subject: python3Packages.ua-parser hash mismatch
+Date: Tue, 05 Jul 2022 12:11:07 +0000
+Message-ID: <180226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180132#discussion_r913720792
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180226
+X-GitHub-Login: boozedog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/wipefreespace/default.nix b/pkgs/tools/filesystems/wipefreespace/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    texinfo
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "A program which will securely wipe the free space";
-> +    homepage = "https://wipefreespace.sourceforge.io";
-> +    license = licenses.gpl2Plus;
-> +    platforms = platforms.all;
-
-It currently doesn't evaluate on Darwin because multiple dependencies (`xfsprogs`, `reiserfsprogs`, `reiser4progs`, `jfsutils` and the missing `libaal`) are not supported. Even with all of them commented out, building fails:
-![Bildschirmfoto von 2022-07-05 13-56-07](https://user-images.githubusercontent.com/23431373/177321961-988a89f5-153f-403a-a88e-cd0899d4305d.png)
-
-There is this ~6 years old bug report about Darwin compatibility which also encountered "lots of errors" while compiling: https://sourceforge.net/p/wipefreespace/bugs/5/
-
-Additionally the homepage, while not outright saying that it's Linux-only, only lists Linux distros & OpenBSD in its compatibility section.
-![Bildschirmfoto von 2022-07-05 13-55-50](https://user-images.githubusercontent.com/23431373/177322179-eff60cb4-8096-4e2e-bb0a-f4bc54716816.png)
-
-I think marking this as Linux-only (or `linux ++ openbsd`, but I don't know in what state Nixpkgs on OpenBSD is) makes sense for now.
-```suggestion
-    platforms = platforms.linux;
+### Describe the bug
+Can't get pgadmin4 to install using following:
 ```
+services = {
+   pgadmin = {
+      enable = true;
+      initialEmail = "pgadmin@dude";
+      initialPasswordFile = "/home/dude/pgadmin.pwd";
+    };
+    postgresql.package = pkgs.postgresql_14;
+}
+```
+I get following output
+```
+error: hash mismatch in fixed-output derivation '/nix/store/wj1r2izkm5ycvaz642v4nyag90cbzg0f-source.drv':
+         specified: sha256-CwwVaToy5se5dZ4m1EHn8qgvprK82/Sgpos4lHedIUc=
+            got:    sha256-TtOj1ZL8+4T95AgF9ErvI+0W35WQ23snFhCyCbuRjxM=
+error: 1 dependencies of derivation '/nix/store/0sldhdlhx2nvwbxnk23w7ydpdvjq67s8-python3.10-ua-parser-0.15.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/kq6xq63gmmnvrl0l1byxwx4vnahbwfbw-python3.10-user-agents-2.2.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/0xmdpzbgq89caag21zsf5qj0gwxxj9x4-pgadmin-6.10.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/r4hh6b8cdh2cp79wzbyqvsacbf2yfb7h-unit-pgadmin.service.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/5n6pm91mg8kga1lc911953bj3g8ngcrv-system-units.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/362c8kp0izcmb12dsb86xv4mkgbx332j-etc.drv' failed to build
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+I'm running this in a flake
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+pgadmin4 v6.10 installed
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+N/A
+
+### Additional context
+Add any other context about the problem here.
+
+N/A
+
+### Notify maintainers
+
+@gador
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+I'm running this in a flake
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/180226
