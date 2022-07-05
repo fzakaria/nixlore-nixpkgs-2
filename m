@@ -1,27 +1,15 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wipefreespace: init at 2.5
-Date: Tue, 05 Jul 2022 22:03:21 +0000
-Message-ID: <180132.rc914240543@nixpkgs.nixlore.dev>
-In-Reply-To: <180132.rc913720792@nixpkgs.nixlore.dev>
-References: <180132@nixpkgs.nixlore.dev> <180132.rc913720792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] firefox-unwrapped: 102.0 -> 102.0.1; firefox-bin-unwrapped: 102.0 -> 102.0.1
+Date: Tue, 05 Jul 2022 22:15:49 +0000
+Message-ID: <180285.merged.1657059349@nixpkgs.nixlore.dev>
+In-Reply-To: <180285@nixpkgs.nixlore.dev>
+References: <180285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180132#discussion_r914240543
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180285
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/wipefreespace/default.nix b/pkgs/tools/filesystems/wipefreespace/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    texinfo
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "A program which will securely wipe the free space";
-> +    homepage = "https://wipefreespace.sourceforge.io";
-> +    license = licenses.gpl2Plus;
-> +    platforms = platforms.all;
-
-@OPNA2608 indeed, I never tried to build it on macOS
+Merged into release-22.05 as 791d9c01e3f4c13863607e907840ef00831c2ad8.
