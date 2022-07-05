@@ -1,17 +1,27 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: 0.70 -> 0.73
-Date: Tue, 05 Jul 2022 14:06:11 +0000
-Message-ID: <180129.r1028698896@nixpkgs.nixlore.dev>
-In-Reply-To: <180129@nixpkgs.nixlore.dev>
-References: <180129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/{qt5ct,qt5}: add qt5ct as a possible value for qt5.platformTheme
+Date: Tue, 05 Jul 2022 14:06:49 +0000
+Message-ID: <180240.rc913841282@nixpkgs.nixlore.dev>
+In-Reply-To: <180240.patch.47ba8cdcc709@nixpkgs.nixlore.dev>
+References: <180240@nixpkgs.nixlore.dev> <180240.patch.47ba8cdcc709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180129#pullrequestreview-1028698896
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180240#discussion_r913841282
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/qt5.nix b/nixos/modules/config/qt5.nix
+> @@ -92,13 +103,19 @@ in
+> [...]
+>      environment.variables.QT_QPA_PLATFORMTHEME = cfg.platformTheme;
+>  
+> +    environment.systemPackages = packages;
+> +
+> +  }
+> +  // (optionalAttrs (builtins.elem cfg.platformTheme ["qt5ct"]) {
+> +
+>      environment.variables.QT_STYLE_OVERRIDE = cfg.style;
 
-Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
+Please use `lib.mkIf` instead.
