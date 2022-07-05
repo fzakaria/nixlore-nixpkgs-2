@@ -1,52 +1,38 @@
-From: "Jiajie Chen" <c@jia.je>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hdfview: add support for darwin
-Date: Tue, 05 Jul 2022 12:04:36 +0000
-Message-ID: <180225.patch.4a12c56ebdf3@nixpkgs.nixlore.dev>
-In-Reply-To: <180225@nixpkgs.nixlore.dev>
-References: <180225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wipefreespace: init at 2.5
+Date: Tue, 05 Jul 2022 12:06:52 +0000
+Message-ID: <180132.rc913720792@nixpkgs.nixlore.dev>
+In-Reply-To: <180132.patch.9573c61a7ce2@nixpkgs.nixlore.dev>
+References: <180132@nixpkgs.nixlore.dev> <180132.patch.9573c61a7ce2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180225/commits/4a12c56ebdf3066692061f71376e22bcc48375c8
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180132#discussion_r913720792
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copy HDFView.app to Applications folder.
----
- pkgs/tools/misc/hdfview/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/filesystems/wipefreespace/default.nix b/pkgs/tools/filesystems/wipefreespace/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    texinfo
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "A program which will securely wipe the free space";
+> +    homepage = "https://wipefreespace.sourceforge.io";
+> +    license = licenses.gpl2Plus;
+> +    platforms = platforms.all;
 
-diff --git a/pkgs/tools/misc/hdfview/default.nix b/pkgs/tools/misc/hdfview/default.nix
-index 6030913a2286..94acd6dcd947 100644
---- a/pkgs/tools/misc/hdfview/default.nix
-+++ b/pkgs/tools/misc/hdfview/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     runHook preInstall
--
-+  '' + lib.optionalString stdenv.isLinux ''
-     mkdir -p $out/bin $out/lib
-     cp -a build/dist/HDFView/bin/HDFView $out/bin/
-     cp -a build/dist/HDFView/lib/app $out/lib/
-@@ -45,7 +45,10 @@ stdenv.mkDerivation rec {
- 
-     mkdir -p $out/share/applications $out/share/icons/hicolor/32x32/apps
-     cp src/HDFView.png $out/share/icons/hicolor/32x32/apps/
--
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    mkdir -p $out/Applications
-+    cp -a build/dist/HDFView.app $out/Applications/
-+  '' + ''
-     runHook postInstall
-   '';
- 
-@@ -53,6 +56,6 @@ stdenv.mkDerivation rec {
-     description = "A visual tool for browsing and editing HDF4 and HDF5 files";
-     license = lib.licenses.free; # BSD-like
-     homepage = "https://portal.hdfgroup.org/display/HDFVIEW/HDFView";
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- }
+It currently doesn't evaluate on Darwin because multiple dependencies (`xfsprogs`, `reiserfsprogs`, `reiser4progs`, `jfsutils` and the missing `libaal`) are not supported. Even with all of them commented out, building fails:
+![Bildschirmfoto von 2022-07-05 13-56-07](https://user-images.githubusercontent.com/23431373/177321961-988a89f5-153f-403a-a88e-cd0899d4305d.png)
+
+There is this ~6 years old bug report about Darwin compatibility which also encountered "lots of errors" while compiling: https://sourceforge.net/p/wipefreespace/bugs/5/
+
+Additionally the homepage, while not outright saying that it's Linux-only, only lists Linux distros & OpenBSD in its compatibility section.
+![Bildschirmfoto von 2022-07-05 13-55-50](https://user-images.githubusercontent.com/23431373/177322179-eff60cb4-8096-4e2e-bb0a-f4bc54716816.png)
+
+I think marking this as Linux-only (or `linux ++ openbsd`, but I don't know in what state Nixpkgs on OpenBSD is) makes sense for now.
+```suggestion
+    platforms = platforms.linux;
+```
