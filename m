@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circup: 1.1.0 -> 1.1.2
-Date: Tue, 05 Jul 2022 20:39:31 +0000
-Message-ID: <180267.merged.1657053571@nixpkgs.nixlore.dev>
-In-Reply-To: <180267@nixpkgs.nixlore.dev>
-References: <180267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.rns: 0.3.8 -> 0.3.9
+Date: Tue, 05 Jul 2022 20:40:10 +0000
+Message-ID: <180274.r1029182172@nixpkgs.nixlore.dev>
+In-Reply-To: <180274@nixpkgs.nixlore.dev>
+References: <180274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180274#pullrequestreview-1029182172
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 004396443f6c52f6cd664f8ac07735935415f327.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
