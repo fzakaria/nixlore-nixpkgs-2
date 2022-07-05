@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-shell: 42.2 -> 42.3.1
-Date: Tue, 05 Jul 2022 13:06:41 +0000
-Message-ID: <180195.c1175038674@nixpkgs.nixlore.dev>
-In-Reply-To: <180195@nixpkgs.nixlore.dev>
-References: <180195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] syncthing: 1.20.2 -> 1.20.3
+Date: Tue, 05 Jul 2022 13:06:51 +0000
+Message-ID: <180232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180195#issuecomment-1175038674
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180232
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes some IBus issues but probably not the one @Ekleog reported, since that one happened with GNOME 41 too.
+Bot-based backport to `release-22.05`, triggered by a label in #180206.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180232
+base-commit: 0bc59833c30ee1ba117007b6dacb1e2372a84410
