@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.matrix-common: 1.1.0 -> 1.2.1
-Date: Tue, 05 Jul 2022 17:16:21 +0000
-Message-ID: <176836.closed.1657041381@nixpkgs.nixlore.dev>
-In-Reply-To: <176836@nixpkgs.nixlore.dev>
-References: <176836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aws: remove, recommend `awscli` / `awscli2`
+Date: Tue, 05 Jul 2022 18:19:54 +0000
+Message-ID: <176707.c1175357521@nixpkgs.nixlore.dev>
+In-Reply-To: <176707@nixpkgs.nixlore.dev>
+References: <176707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176836
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176707#issuecomment-1175357521
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@kubukoz Please fix the conflict.
