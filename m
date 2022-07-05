@@ -1,47 +1,24 @@
-From: "Benno Zeeman" <bzeeman@live.nl>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blueman: 2.2.5 -> 2.3
-Date: Tue, 05 Jul 2022 14:58:51 +0000
-Message-ID: <180246.patch.a71115488920@nixpkgs.nixlore.dev>
-In-Reply-To: <180246@nixpkgs.nixlore.dev>
-References: <180246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfprint-tod: 1.90.7+git20210222+tod1 -> 1.94.3+tod1
+Date: Tue, 05 Jul 2022 15:01:29 +0000
+Message-ID: <180145.rc913902195@nixpkgs.nixlore.dev>
+In-Reply-To: <180145.rc913159873@nixpkgs.nixlore.dev>
+References: <180145@nixpkgs.nixlore.dev> <180145.rc913159873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180246/commits/a71115488920ce212479a012ba241200826faaeb
-X-GitHub-Login: b-zee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180145#discussion_r913902195
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed libappindicator dependency, which according to their changelog
-has been replaced with a "DBus StatusNotifierItem"
----
- pkgs/tools/bluetooth/blueman/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/libfprint-2-tod1-vfs0090/default.nix b/pkgs/development/libraries/libfprint-2-tod1-vfs0090/default.nix
+> @@ -38,5 +38,6 @@ stdenv.mkDerivation {
+>      license = licenses.lgpl21Plus;
+>      platforms = platforms.linux;
+>      maintainers = with maintainers; [ valodim ];
+> +    broken = true;
 
-diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
-index 2f59d14902bb..4b675c646f31 100644
---- a/pkgs/tools/bluetooth/blueman/default.nix
-+++ b/pkgs/tools/bluetooth/blueman/default.nix
-@@ -9,11 +9,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "blueman";
--  version = "2.2.5";
-+  version = "2.3";
- 
-   src = fetchurl {
-     url = "https://github.com/blueman-project/blueman/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-yfPAqU3HyAvTIwS7Jf3tIU/jC3AY6e9Gsvy9HYA8fHw=";
-+    sha256 = "sha256-M7pgl9M08XmJwIlPeCRrXgHTFJn5CoZOuTtc5WJv2uo=";
-   };
- 
-   nativeBuildInputs = [
-@@ -23,7 +23,7 @@ in stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [ bluez gtk3 pythonPackages.python librsvg
--                  gnome.adwaita-icon-theme iproute2 libappindicator networkmanager ]
-+                  gnome.adwaita-icon-theme iproute2 networkmanager ]
-                 ++ pythonPath
-                 ++ lib.optional withPulseAudio libpulseaudio;
- 
+sadly, in practice the fingerprint reading was so slow that it fell out of use for me :(
+
+I'll still try to do the update though, unless this causes conflicts with the `libfprint-tod` related to the below problem with goodix?
