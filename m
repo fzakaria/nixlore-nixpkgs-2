@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dendrite: 0.8.8 -> 0.8.9
-Date: Tue, 05 Jul 2022 10:25:05 +0000
-Message-ID: <180217.c1174894386@nixpkgs.nixlore.dev>
-In-Reply-To: <180217@nixpkgs.nixlore.dev>
-References: <180217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] txtpbfmt: init at unstable-2022-06-08
+Date: Tue, 05 Jul 2022 10:29:53 +0000
+Message-ID: <180187.r1028410663@nixpkgs.nixlore.dev>
+In-Reply-To: <180187@nixpkgs.nixlore.dev>
+References: <180187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180217#issuecomment-1174894386
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180187#pullrequestreview-1028410663
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Important bugfix for E2EE
+Approved.
+
+Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>
