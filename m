@@ -1,15 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: semgrep
-Date: Mon, 27 Jun 2022 14:35:55 +0000
-Message-ID: <138018.c1167434722@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jul 2022 16:52:28 +0000
+Message-ID: <138018.c1175279251@nixpkgs.nixlore.dev>
 In-Reply-To: <138018@nixpkgs.nixlore.dev>
 References: <138018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138018#issuecomment-1167434722
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138018#issuecomment-1175279251
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried building semgrep_core from src and the first level works ok with the dune builder but pfff needed opam packgemanager and also there's copious amounts of git submodules that cause issues with purity
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/967
