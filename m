@@ -1,27 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solaar: 1.1.3 -> 1.1.4 and clean up
-Date: Tue, 05 Jul 2022 17:20:05 +0000
-Message-ID: <180191.rc914026941@nixpkgs.nixlore.dev>
-In-Reply-To: <180191.rc913977429@nixpkgs.nixlore.dev>
-References: <180191@nixpkgs.nixlore.dev> <180191.rc913977429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] matrix-synapse: 1.61.1 -> 1.62.0
+Date: Tue, 05 Jul 2022 17:21:22 +0000
+Message-ID: <180259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180191#discussion_r914026941
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180259
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -24846,7 +24846,9 @@ with pkgs;
->  
->    logiops = callPackage ../misc/drivers/logiops { };
->  
-> -  logitech-udev-rules = callPackage ../os-specific/linux/logitech-udev-rules { };
-> +  # ltunifi and solaar both provide udev rules but solaar's rules are more
-> +  # up-to-date so we simply use that instead of having to maintain our own rules
-> +  logitech-udev-rules = solaar.udev;
+Bot-based backport to `release-22.05`, triggered by a label in #180241.
 
-> This should go into `pkgs/top-level/aliases.nix`
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-...only if `logitech-udev-rules` is a backwards compatibility alias, right? I interpret it as a persistent alias, not something that should be removed, so I think the current location is fine. I guess @oxalica can clarify.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180259
+base-commit: 155bfc120ec10efd5a15482e4dd98302fc52415a
