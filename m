@@ -1,41 +1,51 @@
-From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
+From: "InternetUnexplorer" <internetunexplorer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] linuxKernel.kernels.linux_zen: 5.17.7-zen1 -> 5.18.0-zen1
-Date: Tue, 05 Jul 2022 19:20:32 +0000
-Message-ID: <180275.patch.bcdb5e70724e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] linux_zen: 5.18.0-zen1 -> 5.18.1-zen1
+Date: Tue, 05 Jul 2022 19:20:33 +0000
+Message-ID: <180275.patch.dbcb7e4b18a7@nixpkgs.nixlore.dev>
 In-Reply-To: <180275@nixpkgs.nixlore.dev>
 References: <180275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180275/commits/bcdb5e70724e4a8a013e62a1abff2cd9167b74f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180275/commits/dbcb7e4b18a785b52d3476fdedba99721f543c5d
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 208fd4f17325cf506eea151e3614ae2081fa8b6c)
+This also disables WERROR, which is necessary until #175433 reaches
+master (which disables it for all kernels).
+
+(cherry picked from commit c240539dbaeb605c089c1d4a599f4e3044f1137e)
 ---
- pkgs/os-specific/linux/kernel/linux-zen.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-zen.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
-index 7c46c6131b20..6cd542c10726 100644
+index 6cd542c10726..0e9a632ddb56 100644
 --- a/pkgs/os-specific/linux/kernel/linux-zen.nix
 +++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
 @@ -2,7 +2,7 @@
  
  let
    # having the full version string here makes it easier to update
--  modDirVersion = "5.17.7-zen1";
-+  modDirVersion = "5.18.0-zen1";
+-  modDirVersion = "5.18.0-zen1";
++  modDirVersion = "5.18.1-zen1";
    parts = lib.splitString "-" modDirVersion;
    version = lib.elemAt parts 0;
    suffix = lib.elemAt parts 1;
-@@ -20,7 +20,7 @@ buildLinux (args // {
+@@ -20,11 +20,14 @@ buildLinux (args // {
      owner = "zen-kernel";
      repo = "zen-kernel";
      inherit rev;
--    sha256 = "sha256-sjXe+L9ZTtHDPLFY5d7Ui0NU0s7fw0qLfXIDnRxpKvE=";
-+    sha256 = "sha256-A0QrY1REbRODnHtmyNqVaiLhDgYCECevfHZCxtoQ9kU=";
+-    sha256 = "sha256-A0QrY1REbRODnHtmyNqVaiLhDgYCECevfHZCxtoQ9kU=";
++    sha256 = "sha256-LCLfLE85NifuskYl2dxLOJEsUNHLegF8ecYyU4xOCtY=";
    };
  
    structuredExtraConfig = with lib.kernel; {
+     ZEN_INTERACTIVE = yes;
++    # TODO: Remove once #175433 reaches master
++    # https://nixpk.gs/pr-tracker.html?pr=175433
++    WERROR = no;
+   };
+ 
+   extraMeta = {
