@@ -1,45 +1,76 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/qemu-vm: Allow to build and run VMs on Darwin
-Date: Tue, 05 Jul 2022 11:18:03 +0000
-Message-ID: <180222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/qemu: Add pkgs option for allowing other systems to run the VM
+Date: Tue, 05 Jul 2022 11:18:04 +0000
+Message-ID: <180222.patch.04648b8dcf42@nixpkgs.nixlore.dev>
+In-Reply-To: <180222@nixpkgs.nixlore.dev>
+References: <180222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180222/commits/04648b8dcf42fbfdfc8d35c1e5456f0f2507961a
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Introduce an option `virtualisation.qemu.pkgs` that allows to set a package set that should be used to run VM (port of a commit by @infinisil). It allows you to specify, for example, `aarch64-darwin` package set to run `aarch64-linux` configuration in VM with native virtualisation on macOS.
-
-Also add Qemu parameters for running VMs with HVF acceleration on both x86_64 and aarch64.
-
-Related to https://github.com/NixOS/nixpkgs/issues/108984.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180222
-base-commit: e2e40d709879f8a8d3ad37456b5cd1cbe2bf773e
+ nixos/modules/virtualisation/qemu-vm.nix | 23 +++++++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 28eb2c88fc00..bdbcae1db55c 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -102,7 +102,9 @@ let
+   # Shell script to start the VM.
+   startVM =
+     ''
+-      #! ${pkgs.runtimeShell}
++      #! ${cfg.host.pkgs.runtimeShell}
++
++      export PATH=${makeBinPath [ cfg.host.pkgs.coreutils ]}''${PATH:+:}$PATH
+ 
+       set -e
+ 
+@@ -574,11 +576,24 @@ in
+         description = "Primary IP address used in /etc/hosts.";
+       };
+ 
++    virtualisation.host.pkgs = mkOption {
++      type = options.nixpkgs.pkgs.type;
++      default = pkgs;
++      defaultText = "pkgs";
++      example = literalExpression ''
++        import pkgs.path { system = "x86_64-darwin"; }
++      '';
++      description = ''
++        pkgs set to use for the host-specific packages of the vm runner.
++        Changing this to e.g. a Darwin package set allows running NixOS VMs on Darwin.
++      '';
++    };
++
+     virtualisation.qemu = {
+       package =
+         mkOption {
+           type = types.package;
+-          default = pkgs.qemu_kvm;
++          default = cfg.host.pkgs.qemu_kvm;
+           example = "pkgs.qemu_test";
+           description = lib.mdDoc "QEMU package to use.";
+         };
+@@ -1075,14 +1090,14 @@ in
+ 
+     services.qemuGuest.enable = cfg.qemu.guestAgent.enable;
+ 
+-    system.build.vm = pkgs.runCommand "nixos-vm" {
++    system.build.vm = cfg.host.pkgs.runCommand "nixos-vm" {
+       preferLocalBuild = true;
+       meta.mainProgram = "run-${config.system.name}-vm";
+     }
+       ''
+         mkdir -p $out/bin
+         ln -s ${config.system.build.toplevel} $out/system
+-        ln -s ${pkgs.writeScript "run-nixos-vm" startVM} $out/bin/run-${config.system.name}-vm
++        ln -s ${cfg.host.pkgs.writeScript "run-nixos-vm" startVM} $out/bin/run-${config.system.name}-vm
+       '';
+ 
+     # When building a regular system configuration, override whatever
