@@ -1,25 +1,26 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.redis: Fix disabling of RDB persistence.
-Date: Tue, 05 Jul 2022 01:00:03 +0000
-Message-ID: <180135.rc913312457@nixpkgs.nixlore.dev>
-In-Reply-To: <180135.rc913310120@nixpkgs.nixlore.dev>
-References: <180135@nixpkgs.nixlore.dev> <180135.rc913310120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: start deprecating non-list cmakeFlags
+Date: Tue, 05 Jul 2022 01:06:15 +0000
+Message-ID: <180067.rc913313999@nixpkgs.nixlore.dev>
+In-Reply-To: <180067.rc913276757@nixpkgs.nixlore.dev>
+References: <180067@nixpkgs.nixlore.dev> <180067.rc913276757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180135#discussion_r913312457
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180067#discussion_r913313999
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-> @@ -166,7 +166,9 @@ in {
->              save = mkOption {
->                type = with types; listOf (listOf int);
->                default = [ [900 1] [300 10] [60 10000] ];
-> -              description = "The schedule in which data is persisted to disk, represented as a list of lists where the first element represent the amount of seconds and the second the number of changes.";
-> +              description = "The schedule in which data is persisted to disk, represented as a list of lists where the first element represent the amount of seconds and the second the number of changes.
-> +
-> +              If set to the empty list (`[]`) then RDB persistence will be disabled (useful if you are using AOF or don't want any persistence).";
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -330,6 +330,20 @@ else let
+>          ++ optional (elem "host"   configurePlatforms) "--host=${stdenv.hostPlatform.config}"
+>          ++ optional (elem "target" configurePlatforms) "--target=${stdenv.targetPlatform.config}";
+>  
+> +      cmakeFlags = let inherit (lib) optionals; in
+> +        (/**/ if lib.isString cmakeFlags then lib.warn "String 'cmakeFlags' is deprecated and will be removed in release 23.05. Please use a list of strings. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}" [cmakeFlags]
+> +         else if cmakeFlags == null      then lib.warn "Null 'cmakeFlags' is deprecated and will be removed in release 23.05. Please use a empty list instead '[]'. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}" []
+> +         else                                 cmakeFlags)
+> +          ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) (
 
-Let's keep that a separate change.
+applied the suggestion but reduced the vertical space need
