@@ -1,13 +1,13 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Compressed firmware
-Date: Tue, 05 Jul 2022 08:15:48 +0000
-Message-ID: <172820.rc913515844@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jul 2022 13:06:59 +0000
+Message-ID: <172820.rc913776476@nixpkgs.nixlore.dev>
 In-Reply-To: <172820.rc903764308@nixpkgs.nixlore.dev>
 References: <172820@nixpkgs.nixlore.dev> <172820.rc903764308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172820#discussion_r913515844
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172820#discussion_r913776476
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  compressFirmware = if config.boot.kernelPackages.kernelAtLeast "5.3" then
 
-I'm also running into this issue on my raspberry pi. Is there support in NixOS to check for kernel config options in a place like this?
+There is support to check that, yes. Although I couldn't even get it to work even after setting all the options that I thought need setting, so I just ended up overlaying `compressFirmwareXz` to `lib.id` for these systems.
