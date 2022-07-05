@@ -1,36 +1,21 @@
-From: "seghers" <seghers@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lightburn: 1.1.03 -> 1.2.00
-Date: Tue, 05 Jul 2022 19:45:08 +0000
-Message-ID: <180278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [Backport release-22.05] zen-kernels: 5.17.7 -> 5.18.9
+Date: Tue, 05 Jul 2022 19:54:22 +0000
+Message-ID: <180275.r1029138787@nixpkgs.nixlore.dev>
+In-Reply-To: <180275@nixpkgs.nixlore.dev>
+References: <180275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180278
-X-GitHub-Login: seghers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180275#pullrequestreview-1029138787
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Approved.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+Diff LGTM!
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Can't test stable but this "only" backports all the updates to the zen kernels to the same state as on master.
 
-###### Project name
-`nix search` name: lightburn
-
-current version: 1.1.03
-desired version: 1.2.00
-
-###### Notify maintainers
-
-maintainers:
-@q3k
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
-https://github.com/LightBurnSoftware/deployment/releases
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/180278
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
