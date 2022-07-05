@@ -1,39 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] a52dec: fix build on aarch64-darwin
-Date: Tue, 05 Jul 2022 03:57:08 +0000
-Message-ID: <180193.patch.9e5afcfe9c0a@nixpkgs.nixlore.dev>
-In-Reply-To: <180193@nixpkgs.nixlore.dev>
-References: <180193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solaar: 1.1.3 -> 1.1.4 and clean up
+Date: Tue, 05 Jul 2022 04:00:31 +0000
+Message-ID: <180191.rc913366955@nixpkgs.nixlore.dev>
+In-Reply-To: <180191.patch.cce5385de5f6@nixpkgs.nixlore.dev>
+References: <180191@nixpkgs.nixlore.dev> <180191.patch.cce5385de5f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180193/commits/9e5afcfe9c0ab5b480bc13a2b5fbfc670db7555d
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180191#discussion_r913366955
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/a52dec/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/solaar/default.nix b/pkgs/applications/misc/solaar/default.nix
+> @@ -4,26 +4,27 @@
+> [...]
+>      repo = "Solaar";
+>      rev = version;
+> -    hash = "sha256-6z22MnhUL9Da3G7UDmZsBAi2gHLNpiFEwe+pAtnP91s=";
+> +    hash = "sha256-nDfVF7g0M54DRpkH1rnZB8o+nCV4A6b1uKMOMRQ3GbI=";
+>    };
+>  
+> -  nativeBuildInputs = [ wrapGAppsHook gdk-pixbuf ];
+> -  buildInputs = [ libappindicator librsvg ];
 
-diff --git a/pkgs/development/libraries/a52dec/default.nix b/pkgs/development/libraries/a52dec/default.nix
-index 921e90e3025a..f355d94c8ac0 100644
---- a/pkgs/development/libraries/a52dec/default.nix
-+++ b/pkgs/development/libraries/a52dec/default.nix
-@@ -1,4 +1,4 @@
--{lib, stdenv, fetchurl}:
-+{ lib, stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
-   pname = "a52dec";
-@@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
-     "--enable-shared"
-   ];
- 
-+  NIX_CFLAGS_COMPILE = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
-+    "-std=gnu89"
-+  ];
-+
-   makeFlags = [
-     "AR=${stdenv.cc.targetPrefix}ar"
-   ];
+Both gdk-pixbuf and librsvg are required. I validated that removing either one results in the "Found an icon but could not load it. Most likely gdk-pixbuf does not provide SVG support." error.
