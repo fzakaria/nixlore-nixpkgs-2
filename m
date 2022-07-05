@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] profiles/minimal: reduce size
-Date: Tue, 05 Jul 2022 09:19:41 +0000
-Message-ID: <173661.c1174826473@nixpkgs.nixlore.dev>
-In-Reply-To: <173661@nixpkgs.nixlore.dev>
-References: <173661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib: add strings.toIntBase10 to parse zero-padded strings
+Date: Tue, 05 Jul 2022 12:42:59 +0000
+Message-ID: <173949.c1175015615@nixpkgs.nixlore.dev>
+In-Reply-To: <173949@nixpkgs.nixlore.dev>
+References: <173949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173661#issuecomment-1174826473
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173949#issuecomment-1175015615
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased PR.
-Removing commit 'nixos/installer/netboot: use makeInitrdNG' - https://github.com/NixOS/nixpkgs/pull/176796
-cc @ajs124 @Lassulus @lheckemann
+I must have missed that you removed the json parsing part. I would say it looks fine now but I would like to wait for someone who has experience with lib to look at it.
