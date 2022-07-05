@@ -1,43 +1,95 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <claudio.bley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] bazel-watcher: 0.14.0 -> 0.17.0 & fix on Darwin
-Date: Tue, 05 Jul 2022 15:58:38 +0000
-Message-ID: <180251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] bazel-watcher: 0.14.0 -> 0.16.2
+Date: Tue, 05 Jul 2022 15:58:39 +0000
+Message-ID: <180251.patch.680f5bfc0c1a@nixpkgs.nixlore.dev>
+In-Reply-To: <180251@nixpkgs.nixlore.dev>
+References: <180251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180251/commits/680f5bfc0c1a0de4469a2b77c2caf16793decd2c
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade bazel-watcher to version ~0.16.2~ [0.17.0](https://github.com/bazelbuild/bazel-watcher/releases/tag/v0.17.0).
-
-Fixes the build on Darwin, by providing explicit C++ flags, just like https://github.com/NixOS/nixpkgs/pull/145149/files
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180251
-base-commit: a54fb7fc4ce8a2973097851eabfdb068a19d2211
+ pkgs/development/tools/bazel-watcher/default.nix    | 13 +++++++++----
+ .../tools/bazel-watcher/use-go-in-path.patch        |  2 +-
+ 2 files changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/bazel-watcher/default.nix b/pkgs/development/tools/bazel-watcher/default.nix
+index 5b0dd0349439..5ec39ffa4c75 100644
+--- a/pkgs/development/tools/bazel-watcher/default.nix
++++ b/pkgs/development/tools/bazel-watcher/default.nix
+@@ -1,4 +1,5 @@
+ { buildBazelPackage
++, bazel_5
+ , fetchFromGitHub
+ , git
+ , go
+@@ -13,18 +14,19 @@ let
+ in
+ buildBazelPackage rec {
+   pname = "bazel-watcher";
+-  version = "0.14.0";
++  version = "0.16.2";
+ 
+   src = fetchFromGitHub {
+     owner = "bazelbuild";
+     repo = "bazel-watcher";
+     rev = "v${version}";
+-    sha256 = "0gigl1lg8sb4bj5crvj54329ws4yirldbncs15f96db6vhp0ig7r";
++    sha256 = "sha256-yRXta6pPhgIonTL0q9GSzNQg/jHMIeC7xvfVYrZMmnc=";
+   };
+ 
+   nativeBuildInputs = [ go git python3 ];
+   removeRulesCC = false;
+ 
++  bazel = bazel_5;
+   bazelTarget = "//ibazel";
+ 
+   fetchAttrs = {
+@@ -32,6 +34,8 @@ buildBazelPackage rec {
+ 
+     preBuild = ''
+       patchShebangs .
++
++      echo ${bazel_5.version} > .bazelversion
+     '';
+ 
+     preInstall = ''
+@@ -56,7 +60,7 @@ buildBazelPackage rec {
+       sed -e '/^FILE:@bazel_gazelle_go_repository_tools.*/d' -i $bazelOut/external/\@*.marker
+     '';
+ 
+-    sha256 = "1j175z3d4fbi4pl35py7yjq7ywrvwin6id131jv32hx0ck4g1m46";
++    sha256 = "sha256-vij20VMBlKTBOACjH+XP4Z15BOmXYvlmErkVgjOln3M=";
+   };
+ 
+   buildAttrs = {
+@@ -66,10 +70,11 @@ buildBazelPackage rec {
+       patchShebangs .
+ 
+       substituteInPlace ibazel/BUILD --replace '{STABLE_GIT_VERSION}' ${version}
++      echo ${bazel_5.version} > .bazelversion
+     '';
+ 
+     installPhase = ''
+-      install -Dm755 bazel-bin/ibazel/*_pure_stripped/ibazel $out/bin/ibazel
++      install -Dm755 bazel-bin/ibazel/ibazel_/ibazel $out/bin/ibazel
+     '';
+   };
+ 
+diff --git a/pkgs/development/tools/bazel-watcher/use-go-in-path.patch b/pkgs/development/tools/bazel-watcher/use-go-in-path.patch
+index 010ba56165d9..d9d90c9127f0 100644
+--- a/pkgs/development/tools/bazel-watcher/use-go-in-path.patch
++++ b/pkgs/development/tools/bazel-watcher/use-go-in-path.patch
+@@ -6,7 +6,7 @@ index 51273b6..fcf9ffb 100644
+  
+  go_rules_dependencies()
+  
+--go_register_toolchains()
++-go_register_toolchains(version = "1.17.6")
+ +go_register_toolchains(go_version = "host")
+  
+  load("@bazel_gazelle//:deps.bzl", "gazelle_dependencies", "go_repository")
