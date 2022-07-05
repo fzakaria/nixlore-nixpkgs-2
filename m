@@ -1,17 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add a helper script for the options doc conversion
-Date: Tue, 05 Jul 2022 17:15:31 +0000
-Message-ID: <179483.r1028959784@nixpkgs.nixlore.dev>
-In-Reply-To: <179483@nixpkgs.nixlore.dev>
-References: <179483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.25.18 -> 0.25.21
+Date: Tue, 05 Jul 2022 17:24:56 +0000
+Message-ID: <179404.c1175314628@nixpkgs.nixlore.dev>
+In-Reply-To: <179404@nixpkgs.nixlore.dev>
+References: <179404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179483#pullrequestreview-1028959784
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179404#issuecomment-1175314628
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry to ping again @thiagokokada, but can you please take a look again?
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Thanks in advanced.
