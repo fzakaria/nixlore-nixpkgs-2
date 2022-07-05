@@ -1,31 +1,31 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "prolic" <prolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] element-desktop: use electron 19
-Date: Tue, 05 Jul 2022 18:48:54 +0000
-Message-ID: <180273.patch.d6a24f09535d@nixpkgs.nixlore.dev>
-In-Reply-To: <180273@nixpkgs.nixlore.dev>
-References: <180273@nixpkgs.nixlore.dev>
+Subject: Re: cdparanoia fails to cross-build
+Date: Tue, 05 Jul 2022 18:49:39 +0000
+Message-ID: <180188.c1175384819@nixpkgs.nixlore.dev>
+In-Reply-To: <180188@nixpkgs.nixlore.dev>
+References: <180188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180273/commits/d6a24f09535d649b6c67fa387f91da045c239c58
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180188#issuecomment-1175384819
+X-GitHub-Login: prolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Can you try from the pull request mentioned?
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index befdab7c8312..96c5435bfcbb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3613,7 +3613,7 @@ with pkgs;
- 
-   element-desktop = callPackage ../applications/networking/instant-messengers/element/element-desktop.nix {
-     inherit (darwin.apple_sdk.frameworks) Security AppKit CoreServices;
--    electron = electron_17;
-+    electron = electron_19;
-   };
-   element-desktop-wayland = writeScriptBin "element-desktop" ''
-     #!/bin/sh
+On Tue, Jul 5, 2022, 14:48 Ryan Burns ***@***.***> wrote:
+
+> Can you post some more info on how to reproduce this? I'm able to build
+> pkgsCross.musl64.cdparanoia, pkgsStatic.cdparanoia, and pkgsMusl.cdparanoia
+> all successfully.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/180188#issuecomment-1175382320>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AADAJPEFO2WEAQWPRIEU4B3VSR7QNANCNFSM52UUOYYQ>
+> .
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
+>
