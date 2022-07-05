@@ -1,44 +1,36 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] zen-kernels: 5.18.7 -> 5.18.9
-Date: Tue, 05 Jul 2022 19:20:39 +0000
-Message-ID: <180275.patch.64f74edff093@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] linux: disable WERROR by default
+Date: Tue, 05 Jul 2022 19:20:40 +0000
+Message-ID: <180275.patch.199369b5b98f@nixpkgs.nixlore.dev>
 In-Reply-To: <180275@nixpkgs.nixlore.dev>
 References: <180275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180275/commits/64f74edff093761db5ae5223896ced4d00569ec1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180275/commits/199369b5b98f79fb0733052c332e1d3919f09fbe
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cbc4d51711102e80013917eea84705cc471febdb)
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+gcc update frequently breaks most recent kernel releases due to blanket -Werror
+flag. Let's avoid -Werror in a default build to ease kernel and gcc maintenance.
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 8eee9e2ea14c..dbe93b778b89 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -4,16 +4,16 @@ let
-   # comments with variant added for update script
-   # ./update-zen.py zen
-   zenVariant = {
--    version = "5.18.7"; #zen
-+    version = "5.18.9"; #zen
-     suffix = "zen1"; #zen
--    sha256 = "1dxiwrbf15njqcq2kxbsg22hllpcvdwjhdf0gs3xx0xyjbwjyd26"; #zen
-+    sha256 = "0smmy7axz874x22s8yram3k64n3w9npfh4irgan1if8k87pgx474"; #zen
-     isLqx = false;
-   };
-   # ./update-zen.py lqx
-   lqxVariant = {
--    version = "5.18.7"; #lqx
-+    version = "5.18.9"; #lqx
-     suffix = "lqx1"; #lqx
--    sha256 = "0gyp4x8rlsg5bjr9c8qq0mk3wckyg0navc1sripkj8hrl51vm28c"; #lqx
-+    sha256 = "1dvdav0d3fw9frp1l2k525yai071gvign2z81fna3j63ddy2bxp1"; #lqx
-     isLqx = true;
-   };
-   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
+(cherry picked from commit fea73bfd63669e0a22d240e89bb7b451f1888157)
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 76f8122e477c..c95ba99ef20f 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -917,6 +917,9 @@ let
+       TASK_DELAY_ACCT = yes;
+       TASK_XACCT = yes;
+       TASK_IO_ACCOUNTING = yes;
++
++      # Fresh toolchains frequently break -Werror build for minor issues.
++      WERROR = whenAtLeast "5.15" no;
+     } // optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux") {
+       # Enable CPU/memory hotplug support
+       # Allows you to dynamically add & remove CPUs/memory to a VM client running NixOS without requiring a reboot
