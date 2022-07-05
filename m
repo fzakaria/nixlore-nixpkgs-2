@@ -1,34 +1,17 @@
-From: "Suya1671" <Suya1671@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sumneko-lua-language-server: 3.2.3 -> 3.4.1
-Date: Tue, 05 Jul 2022 21:50:13 +0000
-Message-ID: <180284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.05] linux: disable WERROR by default
+Date: Tue, 05 Jul 2022 21:52:50 +0000
+Message-ID: <180270.c1175536738@nixpkgs.nixlore.dev>
+In-Reply-To: <180270@nixpkgs.nixlore.dev>
+References: <180270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180284
-X-GitHub-Login: Suya1671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180270#issuecomment-1175536738
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+I'll try building a 5.15 kernel and a 5.18 one in #180275 and let's skip staging.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: sumneko-lua-language-server
-
-current version: 3.2.3
-desired version: 3.4.1
-
-###### Notify maintainers
-
-maintainers: @sei40kr
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/180284
+It's impossible for a skip-error-flag to break packages that already builds.
