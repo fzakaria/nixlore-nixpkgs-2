@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] nextcloud-client: 3.5.1 -> 3.5.2
-Date: Tue, 05 Jul 2022 09:25:59 +0000
-Message-ID: <180209.merged.1657013159@nixpkgs.nixlore.dev>
-In-Reply-To: <180209@nixpkgs.nixlore.dev>
-References: <180209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] txtpbfmt: init at unstable-2022-06-08
+Date: Tue, 05 Jul 2022 09:26:42 +0000
+Message-ID: <180187.rc913585287@nixpkgs.nixlore.dev>
+In-Reply-To: <180187.rc913500935@nixpkgs.nixlore.dev>
+References: <180187@nixpkgs.nixlore.dev> <180187.rc913500935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180209
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180187#discussion_r913585287
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 6a9fcf917c2549855cccb25e4a3f15b6a298c2fd.
+> diff --git a/pkgs/development/tools/txtpbfmt/default.nix b/pkgs/development/tools/txtpbfmt/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  rev = "fc78c767cd6a4e6e3953f5d72f1e0e4c5811990b";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "protocolbuffers";
+> +    repo = "txtpbfmt";
+> +    inherit rev;
+> +    sha256 = "sha256-5Pj2REFrzWCzrqdplNlyfX+sJqPjXEld6MFNy0S3MFM=";
+> +  };
+
+Done
