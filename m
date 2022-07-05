@@ -1,17 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oil: 0.10.1 -> 0.11.0
-Date: Tue, 05 Jul 2022 15:47:54 +0000
-Message-ID: <179637.r1028855594@nixpkgs.nixlore.dev>
-In-Reply-To: <179637@nixpkgs.nixlore.dev>
-References: <179637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.rapidfuzz: 2.1.0 -> 2.1.1
+Date: Tue, 05 Jul 2022 15:55:55 +0000
+Message-ID: <179946.c1175222019@nixpkgs.nixlore.dev>
+In-Reply-To: <179946@nixpkgs.nixlore.dev>
+References: <179946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179637#pullrequestreview-1028855594
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179946#issuecomment-1175222019
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
+superseded by https://github.com/NixOS/nixpkgs/pull/180250
