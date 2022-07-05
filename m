@@ -1,41 +1,32 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] podman packages: set enableParallelBuilding/strictDeps
-Date: Tue, 05 Jul 2022 01:33:43 +0000
-Message-ID: <180183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] catatonit: set enableParallelBuilding/strictDeps
+Date: Tue, 05 Jul 2022 01:33:44 +0000
+Message-ID: <180183.patch.ffa2165d8372@nixpkgs.nixlore.dev>
+In-Reply-To: <180183@nixpkgs.nixlore.dev>
+References: <180183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180183/commits/ffa2165d8372001c1cd9d8dafc010c6df35c7566
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Not needed for the `go` and `rust` packages as they have both enabled by default.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180183
-base-commit: 0c873dc3a280f12cd5322e4b1b84aa1e2e18d657
+ pkgs/applications/virtualization/catatonit/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/catatonit/default.nix b/pkgs/applications/virtualization/catatonit/default.nix
+index e059a254cb97..074015bb3453 100644
+--- a/pkgs/applications/virtualization/catatonit/default.nix
++++ b/pkgs/applications/virtualization/catatonit/default.nix
+@@ -24,6 +24,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoreconfHook ];
+   buildInputs = lib.optionals (!stdenv.hostPlatform.isMusl) [ glibc glibc.static ];
+ 
++  enableParallelBuilding = true;
++  strictDeps = true;
++
+   doInstallCheck = true;
+   installCheckPhase = ''
+     readelf -d $out/bin/catatonit | grep 'There is no dynamic section in this file.'
