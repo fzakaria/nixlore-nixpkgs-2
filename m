@@ -1,40 +1,60 @@
-From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
+From: "Jakob Neufeld" <jakob.n.neufeld@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dt-shell-color-scripts: unstable-2022-02-22 -> unstable-2022-07-25
-Date: Tue, 05 Jul 2022 23:09:45 +0000
-Message-ID: <180293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dt-shell-color-scripts: unstable-2022-02-22 -> unstable-2022-07-25
+Date: Tue, 05 Jul 2022 23:09:46 +0000
+Message-ID: <180293.patch.469ed5a81262@nixpkgs.nixlore.dev>
+In-Reply-To: <180293@nixpkgs.nixlore.dev>
+References: <180293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180293/commits/469ed5a81262da29abaa16f01e2ac052c3f7b936
 X-GitHub-Login: jakobneufeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Updated dt-shell-color-scripts!
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180293
-base-commit: c3c8278543edbd528c2c62b7c60d636366352105
+ pkgs/tools/misc/dt-shell-color-scripts/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/dt-shell-color-scripts/default.nix b/pkgs/tools/misc/dt-shell-color-scripts/default.nix
+index 6a0b3da4410f..4dedbd66b332 100644
+--- a/pkgs/tools/misc/dt-shell-color-scripts/default.nix
++++ b/pkgs/tools/misc/dt-shell-color-scripts/default.nix
+@@ -1,22 +1,23 @@
+ { stdenv
+ , lib
+ , fetchFromGitLab
++, installShellFiles
+ , runtimeShell
+ , makeWrapper
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "dt-shell-color-scripts";
+-  version = "unstable-2022-02-22";
++  version = "unstable-2022-07-25";
+ 
+   src = fetchFromGitLab {
+     owner = "dwt1";
+     repo = "shell-color-scripts";
+-    rev = "fcd013ea2e1ff80e01adbcea9d0eaf9c73db94c0";
+-    sha256 = "sha256-bd3NBf99rCiADUKQb6fzCBDaKBmYaZHcO4qokm/39do=";
++    rev = "da2e3c512b94f312ee54a38d5cde131b0511ad01";
++    sha256 = "sha256-cdTgBbtsbJHaJuLIcZh0g0jKOrQyFx3P6QhYNx8hz0U=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper installShellFiles ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -25,6 +26,9 @@ stdenv.mkDerivation {
+     mkdir -p $out/bin
+     mkdir -p $out/opt/shell-color-scripts/
+     cp -r colorscripts $out/opt/shell-color-scripts/colorscripts
++    installManPage colorscript.1
++    installShellCompletion --fish completions/colorscript.fish
++    installShellCompletion --zsh completions/_colorscript
+     chmod +x colorscript.sh
+     cp colorscript.sh $out/bin/colorscript
+     substituteInPlace $out/bin/colorscript \
