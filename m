@@ -1,17 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtf: Set `meta.mainProgram` to "wtfutil"
-Date: Tue, 05 Jul 2022 16:48:45 +0000
-Message-ID: <180248.r1028930804@nixpkgs.nixlore.dev>
-In-Reply-To: <180248@nixpkgs.nixlore.dev>
-References: <180248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fprintd-tod: fix build
+Date: Tue, 05 Jul 2022 16:48:55 +0000
+Message-ID: <180253.c1175272210@nixpkgs.nixlore.dev>
+In-Reply-To: <180253@nixpkgs.nixlore.dev>
+References: <180253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180248#pullrequestreview-1028930804
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180253#issuecomment-1175272210
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 180253` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+  1 package built:
+
+- fprintd-tod
