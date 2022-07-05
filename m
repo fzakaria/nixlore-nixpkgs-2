@@ -1,13 +1,13 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discord-development: init at {0.0.202,0.0.8759}
-Date: Tue, 05 Jul 2022 18:35:46 +0000
-Message-ID: <179212.rc914094452@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jul 2022 18:37:01 +0000
+Message-ID: <179212.rc914095845@nixpkgs.nixlore.dev>
 In-Reply-To: <179212.rc914086385@nixpkgs.nixlore.dev>
 References: <179212@nixpkgs.nixlore.dev> <179212.rc914086385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179212#discussion_r914094452
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179212#discussion_r914095845
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Attempting to override as it is now overrides this [helper file](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/networking/instant-messengers/discord/default.nix) instead of the [actual derivation](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/networking/instant-messengers/discord/linux.nix) for Discord itself.
+Ah, makes sense, thanks.
