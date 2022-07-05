@@ -1,25 +1,18 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-development: init at {0.0.202,0.0.8759}
-Date: Tue, 05 Jul 2022 18:37:01 +0000
-Message-ID: <179212.rc914095845@nixpkgs.nixlore.dev>
-In-Reply-To: <179212.rc914086385@nixpkgs.nixlore.dev>
-References: <179212@nixpkgs.nixlore.dev> <179212.rc914086385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.ms-python.vscode-pylance: 2022.1.5 -> 2022.7.11
+Date: Tue, 05 Jul 2022 18:45:26 +0000
+Message-ID: <179178.c1175378707@nixpkgs.nixlore.dev>
+In-Reply-To: <179178@nixpkgs.nixlore.dev>
+References: <179178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179212#discussion_r914095845
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179178#issuecomment-1175378707
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -35363,6 +35363,10 @@ with pkgs;
->      branch = "canary";
->    };
->  
-> +  discord-development = callPackage ../applications/networking/instant-messengers/discord {
-> +    branch = "development";
-> +  };
-> +
+Version is already at: 2022.7.11
 
-Ah, makes sense, thanks.
+Can you take the opportunity and complete the meta field?
+Ideally keeping a reference for downloadPage (at vscode marketplace) and homepage at github.
