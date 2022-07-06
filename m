@@ -1,40 +1,65 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gst_all_1.*: always enable introspection
-Date: Wed, 06 Jul 2022 05:08:07 +0000
-Message-ID: <180309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gst_all_1.gstreamer: always enable introspection
+Date: Wed, 06 Jul 2022 05:08:08 +0000
+Message-ID: <180309.patch.42e0f1c1aa1a@nixpkgs.nixlore.dev>
+In-Reply-To: <180309@nixpkgs.nixlore.dev>
+References: <180309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180309/commits/42e0f1c1aa1ac762c1e9b15f2094ee2065ad1ef6
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] riscv64-linux (cross)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180309
-base-commit: a56995cf80b2cfafc59e59430f896ac517359da7
+ pkgs/development/libraries/gstreamer/core/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index c5f836f26a46..5d6bb88bf108 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -16,7 +16,6 @@
+ , bash-completion
+ , lib
+ , CoreServices
+-, withIntrospection ? stdenv.buildPlatform == stdenv.hostPlatform
+ , gobject-introspection
+ }:
+ 
+@@ -50,23 +49,21 @@ stdenv.mkDerivation rec {
+     makeWrapper
+     glib
+     bash-completion
++    gobject-introspection
+ 
+     # documentation
+     # TODO add hotdoc here
+   ] ++ lib.optionals stdenv.isLinux [
+     libcap # for setcap binary
+-  ] ++ lib.optionals withIntrospection [
+-    gobject-introspection
+   ];
+ 
+   buildInputs = [
+     bash-completion
++    gobject-introspection
+   ] ++ lib.optionals stdenv.isLinux [
+     libcap
+     libunwind
+     elfutils
+-  ] ++ lib.optionals withIntrospection [
+-    gobject-introspection
+   ] ++ lib.optionals stdenv.isDarwin [
+     CoreServices
+   ];
+@@ -79,7 +76,7 @@ stdenv.mkDerivation rec {
+     "-Ddbghelp=disabled" # not needed as we already provide libunwind and libdw, and dbghelp is a fallback to those
+     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
+     "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
+-    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
++    "-Dintrospection=enabled"
+   ] ++ lib.optionals stdenv.isDarwin [
+     # darwin.libunwind doesn't have pkg-config definitions so meson doesn't detect it.
+     "-Dlibunwind=disabled"
