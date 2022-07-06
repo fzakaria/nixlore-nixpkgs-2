@@ -1,15 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.8 -> 9.2.9
-Date: Wed, 06 Jul 2022 22:50:47 +0000
-Message-ID: <180373.merged.1657147847@nixpkgs.nixlore.dev>
-In-Reply-To: <180373@nixpkgs.nixlore.dev>
-References: <180373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.google-cloud-websecurityscanner: 1.7.2 -> 1.8.0
+Date: Wed, 06 Jul 2022 22:54:05 +0000
+Message-ID: <180389.c1176834447@nixpkgs.nixlore.dev>
+In-Reply-To: <180389@nixpkgs.nixlore.dev>
+References: <180389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180389#issuecomment-1176834447
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b15ddb9b9d60d25e72e450f008a123708b79e5af.
+Result of `nixpkgs-review pr 180389` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.google-cloud-websecurityscanner
+- python39Packages.google-cloud-websecurityscanner
