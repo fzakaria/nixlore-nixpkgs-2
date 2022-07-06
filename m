@@ -1,27 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trackma: fix bug with qt build
-Date: Wed, 06 Jul 2022 02:30:18 +0000
-Message-ID: <180252.rc914358626@nixpkgs.nixlore.dev>
-In-Reply-To: <180252.patch.ad36639f4759@nixpkgs.nixlore.dev>
-References: <180252@nixpkgs.nixlore.dev> <180252.patch.ad36639f4759@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jul 2022 02:30:58 +0000
+Message-ID: <180252.r1029406310@nixpkgs.nixlore.dev>
+In-Reply-To: <180252@nixpkgs.nixlore.dev>
+References: <180252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180252#discussion_r914358626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180252#pullrequestreview-1029406310
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/trackma/default.nix b/pkgs/tools/misc/trackma/default.nix
-> @@ -19,33 +33,49 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
->    doCheck = false;
->  
->    pythonImportsCheck = [ "trackma" ];
->  
-> -  # FIXME(trackma-qt): https://github.com/NixOS/nixpkgs/pull/179715#issuecomment-1171371059
->    postDist = ''
-> -    rm $out/bin/trackma-qt
-> +    ${lib.optionalString (!withQt) "rm $out/bin/trackma-qt"}
-
-The same advice about string interpolation.
+Changes requested.
