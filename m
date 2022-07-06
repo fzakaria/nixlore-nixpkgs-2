@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rare: cleanup
-Date: Wed, 06 Jul 2022 18:28:37 +0000
-Message-ID: <179639.rc915138846@nixpkgs.nixlore.dev>
-In-Reply-To: <179639.patch.20f946962596@nixpkgs.nixlore.dev>
-References: <179639@nixpkgs.nixlore.dev> <179639.patch.20f946962596@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jul 2022 19:09:44 +0000
+Message-ID: <179639.rc915170602@nixpkgs.nixlore.dev>
+In-Reply-To: <179639.rc915138846@nixpkgs.nixlore.dev>
+References: <179639@nixpkgs.nixlore.dev> <179639.rc915138846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179639#discussion_r915138846
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179639#discussion_r915170602
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "sha256-2l8Id+bA5Ugb8+3ioiZ78dUtDusU8cvZEAMhmYBcJFc=";
 > +    fetchSubmodules = true;
 
-Is `fetchSubmodules` really necessary?
+It's one submodule, Legendary. (Which was already bundled in PyPi)
+While it's not *required* (since you could copy legendary.src to where Rare looks for it), Legendary's CLI interface is not stable, so it's important that Rare uses a pinned version.
