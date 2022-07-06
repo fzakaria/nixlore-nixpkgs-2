@@ -1,47 +1,42 @@
-From: "Wei Tang" <wei@that.world>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] services/flannel: upgrade to etcdv3
-Date: Wed, 06 Jul 2022 06:24:59 +0000
-Message-ID: <180315.patch.77138f48f6cc@nixpkgs.nixlore.dev>
-In-Reply-To: <180315@nixpkgs.nixlore.dev>
-References: <180315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_lqx, linux_zen: avoid unnecessary prefetch
+Date: Wed, 06 Jul 2022 06:43:54 +0000
+Message-ID: <180316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180315/commits/77138f48f6cc880c977dc4e8089f9490dcbb40dc
-X-GitHub-Login: sorpaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180316
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/flannel.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+If the version hasn't changed, there is no need to run nix_prefetch_git
+(which is quite expensive for the large kernel repo).
 
-diff --git a/nixos/modules/services/networking/flannel.nix b/nixos/modules/services/networking/flannel.nix
-index ac84b3d35a3d..4698c1f682c9 100644
---- a/nixos/modules/services/networking/flannel.nix
-+++ b/nixos/modules/services/networking/flannel.nix
-@@ -155,10 +155,11 @@ in {
-         FLANNELD_ETCD_KEYFILE = cfg.etcd.keyFile;
-         FLANNELD_ETCD_CERTFILE = cfg.etcd.certFile;
-         FLANNELD_ETCD_CAFILE = cfg.etcd.caFile;
--        ETCDCTL_CERT_FILE = cfg.etcd.certFile;
--        ETCDCTL_KEY_FILE = cfg.etcd.keyFile;
--        ETCDCTL_CA_FILE = cfg.etcd.caFile;
--        ETCDCTL_PEERS = concatStringsSep "," cfg.etcd.endpoints;
-+        ETCDCTL_CERT = cfg.etcd.certFile;
-+        ETCDCTL_KEY = cfg.etcd.keyFile;
-+        ETCDCTL_CACERT = cfg.etcd.caFile;
-+        ETCDCTL_ENDPOINTS = concatStringsSep "," cfg.etcd.endpoints;
-+        ETCDCTL_API = "3";
-       } // optionalAttrs (cfg.storageBackend == "kubernetes") {
-         FLANNELD_KUBE_SUBNET_MGR = "true";
-         FLANNELD_KUBECONFIG_FILE = cfg.kubeconfig;
-@@ -167,7 +168,7 @@ in {
-       path = [ pkgs.iptables ];
-       preStart = optionalString (cfg.storageBackend == "etcd") ''
-         echo "setting network configuration"
--        until ${pkgs.etcd}/bin/etcdctl set /coreos.com/network/config '${builtins.toJSON networkConfig}'
-+        until ${pkgs.etcd}/bin/etcdctl put /coreos.com/network/config '${builtins.toJSON networkConfig}'
-         do
-           echo "setting network configuration, retry"
-           sleep 1
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180316
+base-commit: e25d5905ecbaf2b23c5ae62237d60dc1ac914d9a
