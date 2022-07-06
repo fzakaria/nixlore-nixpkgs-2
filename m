@@ -1,30 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytest-test-utils: 0.0.6 -> 0.0.7
-Date: Wed, 06 Jul 2022 01:36:10 +0000
-Message-ID: <179965.r1029389935@nixpkgs.nixlore.dev>
-In-Reply-To: <179965@nixpkgs.nixlore.dev>
-References: <179965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyradio: 0.8.9.21 -> 0.8.9.22
+Date: Wed, 06 Jul 2022 02:47:42 +0000
+Message-ID: <179991.r1029428101@nixpkgs.nixlore.dev>
+In-Reply-To: <179991@nixpkgs.nixlore.dev>
+References: <179991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179965#pullrequestreview-1029389935
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179991#pullrequestreview-1029428101
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Built it with `nix-review pr 179991`, it works.
 
-Result of nixpkgs-review pr 179965 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
-
-- dvc
-- dvc-with-remotes
-- python310Packages.dvc-render
-- python310Packages.dvclive
-- python310Packages.pytest-test-utils
-- python39Packages.dvc-render
-- python39Packages.dvclive
-- python39Packages.pytest-test-utils
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: contrun <contrun@users.noreply.github.com>
