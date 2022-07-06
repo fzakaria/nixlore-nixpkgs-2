@@ -1,13 +1,13 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "catap" <catap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jprofiler-agent: init at 13.0.2
-Date: Wed, 06 Jul 2022 08:27:16 +0000
-Message-ID: <179963.rc914562644@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jul 2022 10:18:53 +0000
+Message-ID: <179963.rc914671453@nixpkgs.nixlore.dev>
 In-Reply-To: <179963.rc913297918@nixpkgs.nixlore.dev>
 References: <179963@nixpkgs.nixlore.dev> <179963.rc913297918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179963#discussion_r914562644
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179963#discussion_r914671453
+X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    rm -rf $out/bin/linux-armhf || true
 > +    rm -rf $out/bin/linux_musl* || true
 
-Create an attrset where the name is Nixpkgs-compatible platform name, and the value is name of the directory in `./bin`. With a simple `optionalString` delete other directories or don't copy them altogether depending on the value of `stdenv` platform. You can probably reuse an attrset where you declare all available tarballs.
+@azahi that makes things very complicated and adds headache for updating. From another hand the real reason to remove it is fixing build on linux which tries to relink musl's compiled libraries and fails.
+
+=> I'd love to remove all this "removing some parts" at all.
