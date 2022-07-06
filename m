@@ -1,25 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: Add patch to fix 9p support on Darwin
-Date: Wed, 06 Jul 2022 17:39:03 +0000
-Message-ID: <180221.rc915100392@nixpkgs.nixlore.dev>
-In-Reply-To: <180221.rc913734538@nixpkgs.nixlore.dev>
-References: <180221@nixpkgs.nixlore.dev> <180221.rc913734538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trackma: fix bug with qt build
+Date: Wed, 06 Jul 2022 17:40:22 +0000
+Message-ID: <180252.rc915101320@nixpkgs.nixlore.dev>
+In-Reply-To: <180252.rc914358626@nixpkgs.nixlore.dev>
+References: <180252@nixpkgs.nixlore.dev> <180252.rc914358626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180221#discussion_r915100392
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180252#discussion_r915101320
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -116,7 +116,12 @@ stdenv.mkDerivation rec {
->        sha256 = "sha256-evzrN3i4ntc/AFG0C0rezQpQbWcnx74nXO+5DLErX8o=";
->      })
->    ]
-> -    ++ lib.optional nixosTestRunner ./force-uid0-on-9p.patch;
-> +  ++ lib.optional nixosTestRunner ./force-uid0-on-9p.patch
-> +  # fix 9p on macOS host, landed in master
-> +  ++ lib.optional stdenv.isDarwin (fetchpatch {
+> diff --git a/pkgs/tools/misc/trackma/default.nix b/pkgs/tools/misc/trackma/default.nix
+> @@ -19,33 +33,49 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+>    doCheck = false;
+>  
+>    pythonImportsCheck = [ "trackma" ];
+>  
+> -  # FIXME(trackma-qt): https://github.com/NixOS/nixpkgs/pull/179715#issuecomment-1171371059
+>    postDist = ''
+> -    rm $out/bin/trackma-qt
+> +    ${lib.optionalString (!withQt) "rm $out/bin/trackma-qt"}
 
-It's better to avoid conditional patches even when it doesn't affect other systems, because it means the maintainer has less combinations to test and is more likely to catch broken patches for other systems.
+I think I broke my record of mistakes in a single PR. :face_in_clouds:
