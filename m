@@ -1,27 +1,51 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authelia: init at 4.36.2
-Date: Wed, 06 Jul 2022 20:19:24 +0000
-Message-ID: <180381.rc915221939@nixpkgs.nixlore.dev>
-In-Reply-To: <180381.patch.81557e19e27d@nixpkgs.nixlore.dev>
-References: <180381@nixpkgs.nixlore.dev> <180381.patch.81557e19e27d@nixpkgs.nixlore.dev>
+Subject: lp_solve: broken on aarch64-darwin
+Date: Wed, 06 Jul 2022 20:20:11 +0000
+Message-ID: <180388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180381#discussion_r915221939
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180388
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  version = "4.36.2";
-> +in
-> +stdenv.mkDerivation {
-> +  inherit pname;
-> +  inherit version;
-> +
-> +  src = fetchzip {
-> +    url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${pname}-v${version}-linux-amd64.tar.gz";
+### Describe the bug
+```bash
+$ nix-shell -p lp_solve
 
-At the very least, we should also support arm and arm64 binaries, seeing that they are provided by the upstream.
+[nix-shell:~]$ lp_solve --help
+Killed: 9
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -p lp_solve`
+2. `lp_solve --help`
+
+### Expected behavior
+```bash
+[nix-shell:~]$ lp_solve --help
+Usage of lp_solve version 5.5.2.11:
+lp_solve [options] [[<]input_file]
+List of options:
+...
+```
+### Notify maintainers
+
+@smancill @smironov
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.5.0, macOS 12.4`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(user): `"darwin, home-manager, nixpkgs"`
+ - channels(root): `"darwin, home-manager, nixpkgs"`
+ - nixpkgs: `/Users/user/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/180388
