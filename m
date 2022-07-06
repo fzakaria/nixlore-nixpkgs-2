@@ -1,19 +1,19 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: upgrade faust from qt4 to qt5
-Date: Wed, 06 Jul 2022 22:57:26 +0000
-Message-ID: <180387.c1176836200@nixpkgs.nixlore.dev>
-In-Reply-To: <180387@nixpkgs.nixlore.dev>
-References: <180387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.google-cloud-websecurityscanner: 1.7.2 -> 1.8.0
+Date: Wed, 06 Jul 2022 23:12:48 +0000
+Message-ID: <180389.r1030804823@nixpkgs.nixlore.dev>
+In-Reply-To: <180389@nixpkgs.nixlore.dev>
+References: <180389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180387#issuecomment-1176836200
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180389#pullrequestreview-1030804823
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> maybe you can somehow incorporate `makeBinaryWrapper` or `makeWrapper` into this, instead of rolling your own? not sure if there's a good way to do that :thinking:
+Approved.
 
-That is what I tried first, but I have not found a way to call these at runtime.
+Change looks good to me.
 
-Do you have any idea how I could get `faust2lv2` working with `qt5`?
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
