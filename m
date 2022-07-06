@@ -1,17 +1,43 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "tanshihaj" <tanshihaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_lqx, linux_zen: avoid unnecessary prefetch
-Date: Wed, 06 Jul 2022 08:29:53 +0000
-Message-ID: <180316.c1175938064@nixpkgs.nixlore.dev>
-In-Reply-To: <180316@nixpkgs.nixlore.dev>
-References: <180316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtbase: Fix build for aarch64-darwin
+Date: Wed, 06 Jul 2022 08:39:46 +0000
+Message-ID: <180327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180316#issuecomment-1175938064
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180327
+X-GitHub-Login: tanshihaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Suffix should be checked too
+###### Description of changes
 
-Good point, thanks! I've added a suffix check.
+Trying to fix qtbase build on aarch64-darwin platform. There is 2 issues:
+- https://github.com/NixOS/nixpkgs/issues/154203 - issue with codesign on aarch64-darwin. I don't think that changes I suggest is a good solution, it is more workaround.
+- Issue with aarch64 build on macos mentioned here: https://github.com/NixOS/nixpkgs/blob/235c1c17662bca229537a560b79bd33b5fd3131b/pkgs/development/libraries/qt-5/modules/qtbase.nix#L372-L376. This issue can be fixed with `0002-qtbase-mac-arm64.patch`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180327
+base-commit: 450f3eaa1d7273c7146ffe19a572051d3217facb
