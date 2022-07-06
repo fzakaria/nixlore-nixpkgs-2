@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.plugwise: 0.20.0 -> 0.20.1
-Date: Wed, 06 Jul 2022 17:44:31 +0000
-Message-ID: <180372.patch.dd10dbfc5be3@nixpkgs.nixlore.dev>
-In-Reply-To: <180372@nixpkgs.nixlore.dev>
-References: <180372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.27.1.5916-6b0e31a64 -> 1.27.2.5929-a806c5905
+Date: Wed, 06 Jul 2022 17:44:51 +0000
+Message-ID: <180328.merged.1657129491@nixpkgs.nixlore.dev>
+In-Reply-To: <180328@nixpkgs.nixlore.dev>
+References: <180328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180372/commits/dd10dbfc5be3b4edf7609da892a7564be4b8252a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180328
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plugwise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index 37078a6347d1..8ebfd659b408 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "plugwise";
--  version = "0.20.0";
-+  version = "0.20.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "python-plugwise";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-2ESoMJtoh0f7E427q7IFZZJW2ZcwgnjFDasKbHyF844=";
-+    sha256 = "sha256-Sk7L0JPwn7IXVl5GeERxrG/vrHXeNwUjW1mgm4g40Ng=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 99f9bab6e683995e5b5ce9f8ec5d63bdec7cb851.
