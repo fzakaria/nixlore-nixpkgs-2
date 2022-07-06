@@ -1,25 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "frontsideair" <frontsideair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snipe-it: 6.0.5 -> 6.0.7
-Date: Wed, 06 Jul 2022 14:06:47 +0000
-Message-ID: <179811.rc914884580@nixpkgs.nixlore.dev>
-In-Reply-To: <179811.patch.29946c6c213e@nixpkgs.nixlore.dev>
-References: <179811@nixpkgs.nixlore.dev> <179811.patch.29946c6c213e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixpacks: init at 0.1.7
+Date: Wed, 06 Jul 2022 14:15:56 +0000
+Message-ID: <179932.r1030177326@nixpkgs.nixlore.dev>
+In-Reply-To: <179932@nixpkgs.nixlore.dev>
+References: <179932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179811#discussion_r914884580
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179932#pullrequestreview-1030177326
+X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/snipe-it/default.nix b/pkgs/servers/web-apps/snipe-it/default.nix
-> @@ -18,13 +18,13 @@ let
->  
->  in package.override rec {
->    pname = "snipe-it";
-> -  version = "6.0.5";
-> +  version = "6.0.6";
+Approved.
 
-```suggestion
-  version = "6.0.7";
-```
+Looks good to me!
+
+Reviewed-by: frontsideair <frontsideair@users.noreply.github.com>
