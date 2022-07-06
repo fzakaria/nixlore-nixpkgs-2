@@ -1,34 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.8 -> 9.2.9
-Date: Wed, 06 Jul 2022 18:25:15 +0000
-Message-ID: <180373.c1176539063@nixpkgs.nixlore.dev>
-In-Reply-To: <180373@nixpkgs.nixlore.dev>
-References: <180373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: fix CVE-2022-30550
+Date: Wed, 06 Jul 2022 18:27:01 +0000
+Message-ID: <180351.merged.1657132021@nixpkgs.nixlore.dev>
+In-Reply-To: <180351@nixpkgs.nixlore.dev>
+References: <180351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180373#issuecomment-1176539063
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180351
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180373` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- python310Packages.ailment
-- python310Packages.angr
-- python310Packages.angrcli
-- python310Packages.angrop
-- python310Packages.archinfo
-- python310Packages.claripy
-- python310Packages.cle
-- python310Packages.pyvex
-- python39Packages.ailment
-- python39Packages.angr
-- python39Packages.angrcli
-- python39Packages.angrop
-- python39Packages.archinfo
-- python39Packages.claripy
-- python39Packages.cle
-- python39Packages.pyvex
+Merged into master as 2039758aae57dbd5f2f4a6e79daa85a69441b544.
