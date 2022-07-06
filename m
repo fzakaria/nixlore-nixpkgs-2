@@ -1,15 +1,15 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lazarus package out of date
-Date: Wed, 06 Jul 2022 13:32:51 +0000
-Message-ID: <170847.c1176227929@nixpkgs.nixlore.dev>
-In-Reply-To: <170847@nixpkgs.nixlore.dev>
-References: <170847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools ca-certificates.crt helper
+Date: Wed, 06 Jul 2022 20:29:22 +0000
+Message-ID: <170906.c1176690744@nixpkgs.nixlore.dev>
+In-Reply-To: <170906@nixpkgs.nixlore.dev>
+References: <170906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170847#issuecomment-1176227929
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170906#issuecomment-1176690744
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lazarus was updated to version 2.2.2-0 with #178134.
+Anything left to do here? @roberth
