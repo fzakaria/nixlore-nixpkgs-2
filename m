@@ -1,18 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.hxd: 0.3.1 -> 0.3.2
-Date: Wed, 06 Jul 2022 16:02:14 +0000
-Message-ID: <180237.rc915014640@nixpkgs.nixlore.dev>
-In-Reply-To: <180237.rc914402194@nixpkgs.nixlore.dev>
-References: <180237@nixpkgs.nixlore.dev> <180237.rc914402194@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.netchannel:_2.0.0_=E2=86=92_2.1.1?= =?utf-8?q?;_ocamlPackages.mirage-xen:_6.0.0_=E2=86=92_7.2.0?=
+Date: Wed, 06 Jul 2022 16:05:26 +0000
+Message-ID: <180201.merged.1657123526@nixpkgs.nixlore.dev>
+In-Reply-To: <180201@nixpkgs.nixlore.dev>
+References: <180201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180237#discussion_r915014640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180201
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/hxd/default.nix b/pkgs/development/ocaml-modules/hxd/default.nix
-> @@ -5,22 +5,17 @@
-
-right, it's still optional, but we can just default to `true`.
+Merged into master as eea01cd11db90c1b6e6c7ad89d452e69cc89ba5c.
