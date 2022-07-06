@@ -1,41 +1,42 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "Niklas" <44636701+MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plex: 1.27.1.5916-6b0e31a64 -> 1.27.2.5929-a806c5905
-Date: Wed, 06 Jul 2022 08:49:35 +0000
-Message-ID: <180328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plex: 1.27.1.5916-6b0e31a64 -> 1.27.2.5929-a806c5905
+Date: Wed, 06 Jul 2022 08:49:36 +0000
+Message-ID: <180328.patch.21e22c7f6be2@nixpkgs.nixlore.dev>
+In-Reply-To: <180328@nixpkgs.nixlore.dev>
+References: <180328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180328/commits/21e22c7f6be273a9083cdec47910425b5688babf
 X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Changelog: https://forums.plex.tv/t/plex-media-server/30447/515
-I had no problems after the update.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180328
-base-commit: 1fe9c408a215f038cb24c021e62d93b1c71d15e7
+ pkgs/servers/plex/raw.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
+index 87e36134acbb..078bd329a3c9 100644
+--- a/pkgs/servers/plex/raw.nix
++++ b/pkgs/servers/plex/raw.nix
+@@ -12,16 +12,16 @@
+ # server, and the FHS userenv and corresponding NixOS module should
+ # automatically pick up the changes.
+ stdenv.mkDerivation rec {
+-  version = "1.27.1.5916-6b0e31a64";
++  version = "1.27.2.5929-a806c5905";
+   pname = "plexmediaserver";
+ 
+   # Fetch the source
+   src = if stdenv.hostPlatform.system == "aarch64-linux" then fetchurl {
+     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_arm64.deb";
+-    sha256 = "0cyx83a64vdq68qknsscdnawx9lcyr5siiwys2gc9gnxm6sv8x82";
++    sha256 = "0xm8bjmmybmyv1nbip8n23pd61lnvr41rsxa12cb9j6bg4nbka3x";
+   } else fetchurl {
+     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
+-    sha256 = "0v5gkk0izqkma9m4gvqyx94mij4jvv8vdv6897r7v8xqg9wji24l";
++    sha256 = "15wjy59ga5y93y09l5mbi20rqw63v61xv7x831iinhp96v5ixq00";
+   };
+ 
+   outputs = [ "out" "basedb" ];
