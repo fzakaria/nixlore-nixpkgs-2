@@ -1,39 +1,29 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mako: 1.7 -> 1.7.1
-Date: Wed, 06 Jul 2022 18:54:42 +0000
-Message-ID: <180378.patch.6be62ba201b3@nixpkgs.nixlore.dev>
-In-Reply-To: <180378@nixpkgs.nixlore.dev>
-References: <180378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-linter: 0.3.0 -> 0.4.0
+Date: Wed, 06 Jul 2022 19:09:53 +0000
+Message-ID: <180371.rc915170734@nixpkgs.nixlore.dev>
+In-Reply-To: <180371.patch.fbdffd67ff40@nixpkgs.nixlore.dev>
+References: <180371@nixpkgs.nixlore.dev> <180371.patch.fbdffd67ff40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180378/commits/6be62ba201b3d9a16aa042edece140931977e1b1
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180371#discussion_r915170734
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
----
- pkgs/applications/misc/mako/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/kube-linter/default.nix b/pkgs/development/tools/kube-linter/default.nix
+> @@ -1,22 +1,31 @@
+> [...]
+> -    sha256 = "ZqnD9zsh+r1RL34o1nAkvO1saKe721ZJ2+DgBjmsH58=";
+> +    sha256 = "XAsPbl9fqYk2nhDxRg5wyPwciwSpfigoBZ4hzdWAVgw=";
+>    };
+>  
+> -  vendorSha256 = "sha256-tm1+2jsktNrw8S7peJz7w8k3+JwAYUgKfKWuQ8zIfvk=";
+> +  vendorSha256 = "sha256-0bjAIHSjw0kHrh9CzJHv1UAaBJDn6381055eOHufvCw=";
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
 
-diff --git a/pkgs/applications/misc/mako/default.nix b/pkgs/applications/misc/mako/default.nix
-index 42ca1ef9ae31..42f3a271b969 100644
---- a/pkgs/applications/misc/mako/default.nix
-+++ b/pkgs/applications/misc/mako/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mako";
--  version = "1.7";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "emersion";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-CT4J7PDmTapQPi2OjXrnS6zqJwkVJTBtmwlZ2lp6f0I=";
-+    sha256 = "sha256-/+XYf8FiH4lk7f7/pMt43hm13mRK+UqvaNOpf1TI6m4=";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkg-config scdoc wayland-protocols wrapGAppsHook ];
+nativeBuildInputs is `buildPhase`, it should be after `ldflags` which is `configurePhase`.
+
+Phases go like this: unpack/fetch => patch => configure => build => check => install => ...
