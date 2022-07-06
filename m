@@ -1,41 +1,52 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Prepare Coq derivation for Coq 8.17 build infrastructure.
-Date: Wed, 06 Jul 2022 17:17:19 +0000
-Message-ID: <180370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Prepare Coq derivation for Coq 8.17 build infrastructure.
+Date: Wed, 06 Jul 2022 17:17:20 +0000
+Message-ID: <180370.patch.913b27208408@nixpkgs.nixlore.dev>
+In-Reply-To: <180370@nixpkgs.nixlore.dev>
+References: <180370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180370/commits/913b2720840839b4295260df04a5b28be3170eb7
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Hopefully, this should make the Coq derivation work again in CI tests using Coq master. I have built the derivation locally, but I haven't yet tried a Coq Nix Toolbox build.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180370
-base-commit: 1bf922e038ec816ba7238c786e4c89e216933308
+ .../applications/science/logic/coq/default.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index bb92e2d74922..5e516ca56385 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -190,8 +190,9 @@ self = stdenv.mkDerivation {
+     categories = [ "Development" "Science" "Math" "IDE" "GTK" ];
+   });
+ 
+-  postInstall = let suffix = if coqAtLeast "8.14" then "-core" else ""; in ''
++  postInstall = let suffix = if coqAtLeast "8.14" then "-core" else ""; in optionalString (!coqAtLeast "8.17") ''
+     cp bin/votour $out/bin/
++  '' + ''
+     ln -s $out/lib/coq${suffix} $OCAMLFIND_DESTDIR/coq${suffix}
+   '' + optionalString (coqAtLeast "8.14") ''
+     ln -s $out/lib/coqide-server $OCAMLFIND_DESTDIR/coqide-server
+@@ -215,4 +216,17 @@ self = stdenv.mkDerivation {
+     platforms = platforms.unix;
+     mainProgram = "coqide";
+   };
+-}; in self
++}; in
++if coqAtLeast "8.17" then self.overrideAttrs(_: {
++  buildPhase = ''
++    runHook preBuild
++    make dunestrap
++    dune build -p coq-core,coq-stdlib,coq,coqide-server${if buildIde then ",coqide" else ""} -j $NIX_BUILD_CORES
++    runHook postBuild
++  '';
++  installPhase = ''
++    runHook preInstall
++    dune install --prefix $out coq-core coq-stdlib coq coqide-server${if buildIde then " coqide" else ""}
++    runHook postInstall
++  '';
++}) else self
