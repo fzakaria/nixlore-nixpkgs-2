@@ -1,40 +1,15 @@
-From: "Natsu Kagami" <nki@nkagami.me>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broot: 1.14.0 -> 1.14.1
-Date: Wed, 06 Jul 2022 18:35:09 +0000
-Message-ID: <180377.patch.f06587980693@nixpkgs.nixlore.dev>
-In-Reply-To: <180377@nixpkgs.nixlore.dev>
-References: <180377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-linter: 0.3.0 -> 0.4.0
+Date: Wed, 06 Jul 2022 18:37:51 +0000
+Message-ID: <180371.c1176549110@nixpkgs.nixlore.dev>
+In-Reply-To: <180371@nixpkgs.nixlore.dev>
+References: <180371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180377/commits/f065879806938152be1adca5b5999130a8462dad
-X-GitHub-Login: natsukagami
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180371#issuecomment-1176549110
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/broot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-index dadfa61e3cdd..62630e7e7edd 100644
---- a/pkgs/tools/misc/broot/default.nix
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -15,14 +15,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "broot";
--  version = "1.14.0";
-+  version = "1.14.1";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-1QL2EUq/lAev1HiXmPZ8n9sCYjWUTd5aWmmyCR6UsDw=";
-+    sha256 = "sha256-6t2yJM3LAG1LY5MAXg/7lwmufEEO8dqOZJgQXICmLf8=";
-   };
- 
--  cargoHash = "sha256-pw4eWIwAtrNvCumcjxR7TVdo2Imm+sM1elkUKYVQSkQ=";
-+  cargoHash = "sha256-NsKiTsdfC1UPTLKBibVGXSx5wZubAMgIWLiEMzR5p6g=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Please add `shell completion` to `kube-linter`. Like [this](https://github.com/NixOS/nixpkgs/blob/1c6752e8b64fc7dbe2d54a6af98ac9e6707f1456/pkgs/tools/security/kubesec/default.nix#L31).
