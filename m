@@ -1,54 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/25] python310Packages.py-canary: 0.5.2 -> 0.5.3
-Date: Wed, 06 Jul 2022 21:11:46 +0000
-Message-ID: <180400.patch.176586261efd@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/25] python3Packages.nexia: 1.0.2 -> 2.0.1
+Date: Wed, 06 Jul 2022 21:11:47 +0000
+Message-ID: <180400.patch.0b246ce0d518@nixpkgs.nixlore.dev>
 In-Reply-To: <180400@nixpkgs.nixlore.dev>
 References: <180400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180400/commits/176586261efd4c78b9eab7c3d5499dee3d287ad1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180400/commits/0b246ce0d5181d71871f07f87b28916c50da3318
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py-canary/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/nexia/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-canary/default.nix b/pkgs/development/python-modules/py-canary/default.nix
-index 6685d245833f..68a33ae11173 100644
---- a/pkgs/development/python-modules/py-canary/default.nix
-+++ b/pkgs/development/python-modules/py-canary/default.nix
-@@ -10,8 +10,8 @@
+diff --git a/pkgs/development/python-modules/nexia/default.nix b/pkgs/development/python-modules/nexia/default.nix
+index 184271a5fe67..8e07c37fadb3 100644
+--- a/pkgs/development/python-modules/nexia/default.nix
++++ b/pkgs/development/python-modules/nexia/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , aioresponses
+ , buildPythonPackage
++, orjson
+ , fetchFromGitHub
+ , pytestCheckHook
+ , pythonOlder
+@@ -10,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "py-canary";
--  version = "0.5.2";
--  format = "setuptools";
-+  version = "0.5.3";
-+  format = "pyproject";
+   pname = "nexia";
+-  version = "1.0.2";
++  version = "2.0.1";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "snjoetw";
+   disabled = pythonOlder "3.5";
+@@ -19,10 +20,11 @@ buildPythonPackage rec {
+     owner = "bdraco";
      repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-PE31J82Uc6mErnh7nQ1pkIjnMbuCnlYEX2R0azknMHQ=";
-+    hash = "sha256-873XAf0jOX5pjrNRELEcTWCauk80FUYxTu7G7jc3MHE=";
+     rev = version;
+-    sha256 = "sha256-+3nWf9GjX7ovnumwSq3l1dcHrgWIPPzKsPmI8/tT7Lo=";
++    sha256 = "sha256-Wb9qxJBbmac1B3wYJxFCdXiQ3LqIl3CHIZnNvZ5Jr5k=";
    };
  
    propagatedBuildInputs = [
-@@ -36,6 +36,11 @@ buildPythonPackage rec {
-     "canary"
++    orjson
+     requests
    ];
  
-+  disabledTests = [
-+    # Test requires network access
-+    "test_location_with_motion_entry"
-+  ];
-+
-   meta = with lib; {
-     description = "Python package for Canary Security Camera";
-     homepage = "https://github.com/snjoetw/py-canary";
