@@ -1,29 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pineapple-pictures: init at 0.6.1
-Date: Wed, 06 Jul 2022 09:08:46 +0000
-Message-ID: <178583.rc914604297@nixpkgs.nixlore.dev>
-In-Reply-To: <178583.patch.58d99b023d2b@nixpkgs.nixlore.dev>
-References: <178583@nixpkgs.nixlore.dev> <178583.patch.58d99b023d2b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CuteMarkEd-NG: init at unstable-2021-07-29
+Date: Wed, 06 Jul 2022 09:09:05 +0000
+Message-ID: <178740.rc914604624@nixpkgs.nixlore.dev>
+In-Reply-To: <178740.patch.ece2858b38ac@nixpkgs.nixlore.dev>
+References: <178740@nixpkgs.nixlore.dev> <178740.patch.ece2858b38ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178583#discussion_r914604297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178740#discussion_r914604624
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/pineapple-pictures/default.nix b/pkgs/applications/graphics/pineapple-pictures/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/applications/office/cutemarked-ng/default.nix b/pkgs/applications/office/cutemarked-ng/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +
 > +  buildInputs = [
-> +    qtsvg
-> +    exiv2.lib
+> +    qtwebengine
 > +  ];
 > +
-> +  meta = with lib; {
-> +    description = "A homebrew lightweight image viewer";
+> +  postPatch = ''
+> +    substituteInPlace app/app.pro \
+> +      --replace '$$[QT_INSTALL_BINS]/lrelease' "lrelease"
+> +  '';
 
 ```suggestion
-    description = "Homebrew lightweight image viewer";
 ```
