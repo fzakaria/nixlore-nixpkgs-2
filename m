@@ -1,47 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfsec: 1.26.0 -> 1.26.2
-Date: Wed, 06 Jul 2022 22:28:36 +0000
-Message-ID: <180411.patch.8508c7850277@nixpkgs.nixlore.dev>
-In-Reply-To: <180411@nixpkgs.nixlore.dev>
-References: <180411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] python3Packages.ldap: 3.4.0 -> 3.4.2
+Date: Wed, 06 Jul 2022 22:30:08 +0000
+Message-ID: <180408.c1176816750@nixpkgs.nixlore.dev>
+In-Reply-To: <180408@nixpkgs.nixlore.dev>
+References: <180408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180411/commits/8508c7850277b7620e99fe57d47a8dd3da175b51
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180408#issuecomment-1176816750
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/tfsec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 180408` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
-index 288549313d20..d99c8e8e120d 100644
---- a/pkgs/development/tools/analysis/tfsec/default.nix
-+++ b/pkgs/development/tools/analysis/tfsec/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "tfsec";
--  version = "1.26.0";
-+  version = "1.26.2";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-IYrLf2StBzIIl6xhN0gbgKGeopetuAko+kXjvlXAsBg=";
-+    hash = "sha256-ogUFAKik8Ksf+3CncfL086GPiY+x3Kx7/4bCYQjGTXg=";
-   };
- 
-   ldflags = [
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     # "-extldflags '-fno-PIC -static'"
-   ];
- 
--  vendorSha256 = "sha256-AayEYoybJGWdRES73wlf7pLpMukBbuxtaOU/RT9ObkI=";
-+  vendorSha256 = "sha256-uuQZIrAuF+E0Sd+PSjZszQU1pqVDdBUtEsk9w7dzTAE=";
- 
-   subPackages = [
-     "cmd/tfsec"
+  2 packages marked as broken and skipped:
+
+- python310Packages.suseapi
+- python39Packages.suseapi
+
+  1 package failed to build:
+
+- _389-ds-base
+
+  10 packages built:
+
+- autofs5
+- odoo
+- powerdns-admin
+- python310Packages.django-auth-ldap
+- python310Packages.ldap
+- python310Packages.ldappool
+- python39Packages.django-auth-ldap
+- python39Packages.ldap
+- python39Packages.ldappool
+- sssd
