@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python310Packages.zigpy: 0.46.0 -> 0.47.2
-Date: Wed, 06 Jul 2022 20:26:51 +0000
-Message-ID: <179755.merged.1657139211@nixpkgs.nixlore.dev>
-In-Reply-To: <179755@nixpkgs.nixlore.dev>
-References: <179755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osinfo-db: 20220214 -> 20220516
+Date: Wed, 06 Jul 2022 20:32:32 +0000
+Message-ID: <179868.r1030666957@nixpkgs.nixlore.dev>
+In-Reply-To: <179868@nixpkgs.nixlore.dev>
+References: <179868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179755
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179868#pullrequestreview-1030666957
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as 5724ddfc4a89a281aefa2e6cb3bf5495df1e8ed1.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
