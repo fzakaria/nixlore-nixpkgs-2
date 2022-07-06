@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CuteMarkEd-NG: init at unstable-2021-07-29
-Date: Wed, 06 Jul 2022 02:15:27 +0000
-Message-ID: <178740.c1175701460@nixpkgs.nixlore.dev>
-In-Reply-To: <178740@nixpkgs.nixlore.dev>
-References: <178740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tagainijisho: 1.0.3 -> 1.2.0
+Date: Wed, 06 Jul 2022 03:57:09 +0000
+Message-ID: <178739.rc914391941@nixpkgs.nixlore.dev>
+In-Reply-To: <178739.patch.47f2d96f9955@nixpkgs.nixlore.dev>
+References: <178739@nixpkgs.nixlore.dev> <178739.patch.47f2d96f9955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178740#issuecomment-1175701460
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178739#discussion_r914391941
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/office/tagainijisho/default.nix b/pkgs/applications/office/tagainijisho/default.nix
+> @@ -1,16 +1,19 @@
+> [...]
+> +{ lib, mkDerivation, fetchzip, qtbase, qttools, cmake, sqlite }:
+> +mkDerivation rec {
+>    pname = "tagainijisho";
+> -  version = "1.0.3";
+> +  version = "1.2.0";
+>  
+> -  src = fetchurl {
+> +  src = fetchzip {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/971
+`fetchurl` should be fine, right?
