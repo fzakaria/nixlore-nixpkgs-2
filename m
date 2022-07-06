@@ -1,65 +1,69 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gst_all_1.gstreamer: always enable introspection
-Date: Wed, 06 Jul 2022 05:08:08 +0000
-Message-ID: <180309.patch.42e0f1c1aa1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gst_all_1.gst-plugins-base: always enable introspection
+Date: Wed, 06 Jul 2022 05:08:09 +0000
+Message-ID: <180309.patch.d6c075ebfb25@nixpkgs.nixlore.dev>
 In-Reply-To: <180309@nixpkgs.nixlore.dev>
 References: <180309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180309/commits/42e0f1c1aa1ac762c1e9b15f2094ee2065ad1ef6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180309/commits/d6c075ebfb25991f364072af5acef3484bb0b1ad
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/core/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/gstreamer/base/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
-index c5f836f26a46..5d6bb88bf108 100644
---- a/pkgs/development/libraries/gstreamer/core/default.nix
-+++ b/pkgs/development/libraries/gstreamer/core/default.nix
-@@ -16,7 +16,6 @@
- , bash-completion
- , lib
- , CoreServices
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index 599e6586ea03..24241f15fe29 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -36,7 +36,6 @@
+ , enableCdparanoia ? (!stdenv.isDarwin)
+ , cdparanoia
+ , glib
 -, withIntrospection ? stdenv.buildPlatform == stdenv.hostPlatform
  , gobject-introspection
  }:
  
-@@ -50,23 +49,21 @@ stdenv.mkDerivation rec {
-     makeWrapper
+@@ -61,10 +60,10 @@ stdenv.mkDerivation rec {
+     orc
      glib
-     bash-completion
+     gstreamer
 +    gobject-introspection
- 
-     # documentation
++
+     # docs
      # TODO add hotdoc here
-   ] ++ lib.optionals stdenv.isLinux [
-     libcap # for setcap binary
 -  ] ++ lib.optionals withIntrospection [
 -    gobject-introspection
-   ];
+   ] ++ lib.optional enableWayland wayland;
  
    buildInputs = [
-     bash-completion
+@@ -77,6 +76,7 @@ stdenv.mkDerivation rec {
+     libjpeg
+     tremor
+     libGL
 +    gobject-introspection
-   ] ++ lib.optionals stdenv.isLinux [
-     libcap
-     libunwind
-     elfutils
+   ] ++ lib.optional (!stdenv.isDarwin) [
+     libvisual
+   ] ++ lib.optionals stdenv.isDarwin [
+@@ -91,8 +91,6 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals enableWayland [
+     wayland
+     wayland-protocols
 -  ] ++ lib.optionals withIntrospection [
 -    gobject-introspection
-   ] ++ lib.optionals stdenv.isDarwin [
-     CoreServices
-   ];
-@@ -79,7 +76,7 @@ stdenv.mkDerivation rec {
-     "-Ddbghelp=disabled" # not needed as we already provide libunwind and libdw, and dbghelp is a fallback to those
-     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
-     "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
+   ] ++ lib.optional enableCocoa Cocoa
+     ++ lib.optional enableCdparanoia cdparanoia;
+ 
+@@ -106,7 +104,7 @@ stdenv.mkDerivation rec {
+     "-Dgl-graphene=disabled" # not packaged in nixpkgs as of writing
+     # See https://github.com/GStreamer/gst-plugins-base/blob/d64a4b7a69c3462851ff4dcfa97cc6f94cd64aef/meson_options.txt#L15 for a list of choices
+     "-Dgl_winsys=${lib.concatStringsSep "," (lib.optional enableX11 "x11" ++ lib.optional enableWayland "wayland" ++ lib.optional enableCocoa "cocoa")}"
 -    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
 +    "-Dintrospection=enabled"
-   ] ++ lib.optionals stdenv.isDarwin [
-     # darwin.libunwind doesn't have pkg-config definitions so meson doesn't detect it.
-     "-Dlibunwind=disabled"
+   ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+     "-Dtests=disabled"
+   ]
