@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_n8n:_0.184.0_=E2=86=92_0.185.0?=
-Date: Wed, 06 Jul 2022 19:08:44 +0000
-Message-ID: <180219.merged.1657134524@nixpkgs.nixlore.dev>
-In-Reply-To: <180219@nixpkgs.nixlore.dev>
-References: <180219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: enable /proc/uptime support when cross-compiling
+Date: Wed, 06 Jul 2022 19:47:03 +0000
+Message-ID: <180173.r1030616777@nixpkgs.nixlore.dev>
+In-Reply-To: <180173@nixpkgs.nixlore.dev>
+References: <180173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180219
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180173#pullrequestreview-1030616777
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24876b5a47a72456039e68b5e32d50df2de763ff.
+Approved.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
