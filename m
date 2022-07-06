@@ -1,27 +1,39 @@
-From: "DAlperin" <DAlperin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: init at 0.1.1
-Date: Wed, 06 Jul 2022 04:15:29 +0000
-Message-ID: <180299.rc914398117@nixpkgs.nixlore.dev>
-In-Reply-To: <180299.rc914382935@nixpkgs.nixlore.dev>
-References: <180299@nixpkgs.nixlore.dev> <180299.rc914382935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xosview: updates
+Date: Wed, 06 Jul 2022 04:29:22 +0000
+Message-ID: <180306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180299#discussion_r914398117
-X-GitHub-Login: DAlperin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180306
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  version = "0.1.1";
-> +in
-> +stdenv.mkDerivation {
-> +  pname = "bun";
-> +  version = version;
-> +  src = fetchurl {
-> +    url = "https://github.com/Jarred-Sumner/bun-releases-for-updater/releases/download/bun-v${version}/bun-linux-x64.zip";
-> +    sha256 = "sha256-UcBNcWJ7+ZhoUn9qADl6uovAE6kOHvGgIICk6T0pHA0=";
+###### Description of changes
 
-I'll go with the tarballs for now. I've hacked on zig with nixos a bunch a while back and the story for it isn't great yet. I have no Darwin machines so I'll just have it grab the right tarball and trust that it will work.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180306
+base-commit: a27f1085d7d2312fa4eec0b160d8565d06d88f61
