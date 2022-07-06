@@ -1,17 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] limitcpu: init at 2.7
-Date: Wed, 06 Jul 2022 18:13:25 +0000
-Message-ID: <176139.r1030516646@nixpkgs.nixlore.dev>
-In-Reply-To: <176139@nixpkgs.nixlore.dev>
-References: <176139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-town: use buildGoModule
+Date: Wed, 06 Jul 2022 23:50:24 +0000
+Message-ID: <176200.c1176864389@nixpkgs.nixlore.dev>
+In-Reply-To: <176200@nixpkgs.nixlore.dev>
+References: <176200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176139#pullrequestreview-1030516646
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176200#issuecomment-1176864389
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Shell completion is missing. Please add it.
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Done.
