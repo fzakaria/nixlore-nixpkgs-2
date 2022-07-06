@@ -1,41 +1,59 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conftest: 0.32.1 -> 0.33.0
-Date: Wed, 06 Jul 2022 14:45:05 +0000
-Message-ID: <180353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conftest: 0.32.1 -> 0.33.0
+Date: Wed, 06 Jul 2022 14:45:06 +0000
+Message-ID: <180353.patch.d99e8b94b2bd@nixpkgs.nixlore.dev>
+In-Reply-To: <180353@nixpkgs.nixlore.dev>
+References: <180353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180353/commits/d99e8b94b2bde7d21daca54c7c7721d9fcc2e399
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump conftest to `0.33.0`
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180353
-base-commit: b511382c95f3f0d7fbaba1edb8968bf71f941134
+ pkgs/development/tools/conftest/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
+index 0aebf2363f53..15a358b4e627 100644
+--- a/pkgs/development/tools/conftest/default.nix
++++ b/pkgs/development/tools/conftest/default.nix
+@@ -2,15 +2,15 @@
+ 
+ buildGoModule rec {
+   pname = "conftest";
+-  version = "0.32.1";
++  version = "0.33.0";
+ 
+   src = fetchFromGitHub {
+     owner = "open-policy-agent";
+     repo = "conftest";
+     rev = "v${version}";
+-    sha256 = "sha256-lmz5ALGvTwPiz0PaGYlL3UTd6tYgO5rpUHXFoLKgS7E=";
++    sha256 = "sha256-0MS2Ra+3RhBLE3qWfoMihc1PvyK4wzsoeFIKPucjlJQ=";
+   };
+-  vendorSha256 = "sha256-Y0S759iPSU7kboa9GxC56QR3caOG9gEmEG44B1Lp3w4=";
++  vendorSha256 = "sha256-oYAU2YuIAxwy/uOkOEgCKazSJlttKdHV+KUYV0WXOn8=";
+ 
+   ldflags = [
+     "-s"
+@@ -21,7 +21,7 @@ buildGoModule rec {
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   preCheck = ''
+-    export HOME="$TMPDIR"
++    export HOME="$(mktemp -d)"
+   '';
+ 
+   postInstall = ''
+@@ -33,7 +33,7 @@ buildGoModule rec {
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''
+-    export HOME="$TMPDIR"
++    export HOME="$(mktemp -d)"
+     $out/bin/conftest --version | grep ${version} > /dev/null
+   '';
+ 
