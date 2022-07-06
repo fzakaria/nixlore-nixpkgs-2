@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mako: 1.6 -> 1.7
-Date: Wed, 06 Jul 2022 16:27:21 +0000
-Message-ID: <180360.merged.1657124841@nixpkgs.nixlore.dev>
-In-Reply-To: <180360@nixpkgs.nixlore.dev>
-References: <180360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.26.1 -> 1.26.2
+Date: Wed, 06 Jul 2022 16:28:51 +0000
+Message-ID: <180364.c1176430932@nixpkgs.nixlore.dev>
+In-Reply-To: <180364@nixpkgs.nixlore.dev>
+References: <180364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180360
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180364#issuecomment-1176430932
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b10312924647a647f0bf667cd28c5e2f117e17ef.
+Please fix: `error: undefined variable 'getent'`. Affecting `shadow` too?
+
+@twitchyliquid64 How was your test of this package? Please, test again. (specially after fix)
