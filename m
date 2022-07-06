@@ -1,27 +1,28 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trackma: fix bug with qt build
-Date: Wed, 06 Jul 2022 17:40:22 +0000
-Message-ID: <180252.rc915101320@nixpkgs.nixlore.dev>
-In-Reply-To: <180252.rc914358626@nixpkgs.nixlore.dev>
-References: <180252@nixpkgs.nixlore.dev> <180252.rc914358626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Add patch to fix 9p support on Darwin
+Date: Wed, 06 Jul 2022 17:42:38 +0000
+Message-ID: <180221.rc915103114@nixpkgs.nixlore.dev>
+In-Reply-To: <180221.patch.b0bffdd36fc2@nixpkgs.nixlore.dev>
+References: <180221@nixpkgs.nixlore.dev> <180221.patch.b0bffdd36fc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180252#discussion_r915101320
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180221#discussion_r915103114
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/trackma/default.nix b/pkgs/tools/misc/trackma/default.nix
-> @@ -19,33 +33,49 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
->    doCheck = false;
->  
->    pythonImportsCheck = [ "trackma" ];
->  
-> -  # FIXME(trackma-qt): https://github.com/NixOS/nixpkgs/pull/179715#issuecomment-1171371059
->    postDist = ''
-> -    rm $out/bin/trackma-qt
-> +    ${lib.optionalString (!withQt) "rm $out/bin/trackma-qt"}
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -115,8 +115,13 @@ stdenv.mkDerivation rec {
+>        url = "https://gitlab.com/raboof/qemu/-/commit/3fb5e8fe4434130b1167a995b2a01c077cca2cd5.patch";
+>        sha256 = "sha256-evzrN3i4ntc/AFG0C0rezQpQbWcnx74nXO+5DLErX8o=";
+>      })
+> +    # fix 9p on macOS host, landed in master
+> +    (fetchpatch {
+> +      url = "https://gitlab.com/raboof/qemu/-/commit/f5643914a9e8f79c606a76e6a9d7ea82a3fc3e65.patch";
 
-I think I broke my record of mistakes in a single PR. :face_in_clouds:
+```suggestion
+      url = "https://gitlab.com/qemu/qemu/-/commit/f5643914a9e8f79c606a76e6a9d7ea82a3fc3e65.patch";
+```
+
+Since this patch has been applied upstream, we should be fetching it from upstream, not some fork.
