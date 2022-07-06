@@ -1,13 +1,13 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] systemd: Fix systemd-{cryptenroll,cryptsetup} TPM2 and FIDO2 support
-Date: Wed, 06 Jul 2022 20:53:00 +0000
-Message-ID: <179823.rc915246596@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jul 2022 20:58:05 +0000
+Message-ID: <179823.rc915250492@nixpkgs.nixlore.dev>
 In-Reply-To: <179823.rc912328289@nixpkgs.nixlore.dev>
 References: <179823@nixpkgs.nixlore.dev> <179823.rc912328289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179823#discussion_r915246596
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179823#discussion_r915250492
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +    # Allow reading tokens from a relative path, see #167994
 > +    ./relative-token-path.patch
 
-@dasJ all vectors that I see right now requires an equiualent of root access. If the bad guy had it => he may had much worst things than simple inject some `.so`;
+"Attack vectors" people told me:
 
-Regarding commit: my point that original idea commit wasn't related to security at all => it should be safe to apply current patch.
+* The tool running as root (for example via sudo) could load an unprivileged file which is not relevant because it's not our job to check the environment, the user could set LD_PRELOAD as well. Also sudo should drop these
+* systemd-cryptsetup could be used as a setuid binary (why would anyone do that in the first place), it might load .so files from LD_LIBRARY_PATH. Irrelevant as using setuid ignores `LD_LIBRARY_PATH` via the secure-execution mode
 
-And I agree that the patch is the way to break the cyclic depenency.
+(and yes, I explained the irrelevance of these about 1000 times already in different communication formats)
