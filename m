@@ -1,41 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 1.23.2 -> 1.23.3
-Date: Wed, 06 Jul 2022 02:16:52 +0000
-Message-ID: <180300.patch.7ea869f74ccf@nixpkgs.nixlore.dev>
-In-Reply-To: <180300@nixpkgs.nixlore.dev>
-References: <180300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crlfsuite: 2.0 -> 2.1.1
+Date: Wed, 06 Jul 2022 02:19:55 +0000
+Message-ID: <180298.r1029413322@nixpkgs.nixlore.dev>
+In-Reply-To: <180298@nixpkgs.nixlore.dev>
+References: <180298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180300/commits/7ea869f74ccf4b414f397fb77756ac5aa2df8785
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180298#pullrequestreview-1029413322
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/deno/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 2ad6305f808a..6875082864cd 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -16,15 +16,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.23.2";
-+  version = "1.23.3";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rygBiDIZ8W51GIu36+g6zFOnIvmGe+HLGZg7x/pRFJ0=";
-+    sha256 = "sha256-kxQZDuqVddooYeelW3gJBbU7N/PnARj/IG7eBVJoAJ8=";
-   };
--  cargoSha256 = "sha256-q7yZZXws58QuEfC0J+fZo8QyYUWx6sOKfphmIurxVkU=";
-+  cargoSha256 = "sha256-bQZpE3kBqN5+lPdHWiiUQsWQwuMkvnfHLy3S1HnS4lk=";
- 
-   postPatch = ''
-     # upstream uses lld on aarch64-darwin for faster builds
+Result of `nixpkgs-review pr 180298` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- crlfsuite
+
+Works
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
