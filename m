@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adl: init at 3.0.1
-Date: Wed, 06 Jul 2022 21:23:02 +0000
-Message-ID: <179942.c1176762392@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jul 2022 21:26:46 +0000
+Message-ID: <179942.c1176765427@nixpkgs.nixlore.dev>
 In-Reply-To: <179942@nixpkgs.nixlore.dev>
 References: <179942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179942#issuecomment-1176762392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179942#issuecomment-1176765427
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
