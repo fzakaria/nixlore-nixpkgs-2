@@ -1,20 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grype: 0.40.1 -> 0.41.0, syft: 0.49.0 -> 0.50.0
-Date: Wed, 06 Jul 2022 22:37:39 +0000
-Message-ID: <180412.c1176822490@nixpkgs.nixlore.dev>
-In-Reply-To: <180412@nixpkgs.nixlore.dev>
-References: <180412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nomadnet: 0.1.9 -> 0.2.0
+Date: Wed, 06 Jul 2022 22:49:01 +0000
+Message-ID: <180409.merged.1657147741@nixpkgs.nixlore.dev>
+In-Reply-To: <180409@nixpkgs.nixlore.dev>
+References: <180409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180412#issuecomment-1176822490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180409
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180412` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- grype
-- syft
+Merged into master as 0fb33047467ac5aac6a0ec393f947f4cd60d2093.
