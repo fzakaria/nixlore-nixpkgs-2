@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.janeStreet: 0.14 -> 0.15
-Date: Wed, 06 Jul 2022 11:39:01 +0000
-Message-ID: <166033.c1176116571@nixpkgs.nixlore.dev>
-In-Reply-To: <166033@nixpkgs.nixlore.dev>
-References: <166033@nixpkgs.nixlore.dev>
+Subject: Re: nvidia udev process fails
+Date: Wed, 06 Jul 2022 16:24:07 +0000
+Message-ID: <165719.c1176426548@nixpkgs.nixlore.dev>
+In-Reply-To: <165719@nixpkgs.nixlore.dev>
+References: <165719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166033#issuecomment-1176116571
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165719#issuecomment-1176426548
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bcc32 Using the older janeStreet packages for comby is unproblematic in the case of comby because it is a leaf package. In other cases it's also possible, but can be much trickier.
+I don't use X so I'm not sure. I stil cannot use [Vivarium](https://github.com/nrdxp/vivarium) (wayland) with an external monitor, so something is still wrong since I was able to a few months ago. Like I mentioned, the main improvements are the fact that my system is no longer unresponsive when the HDMI cable is plugged in, and that I was at least able to use retroarch from a tty, which I wasn't before. The udev related errors are also all gone in the logs as well.
