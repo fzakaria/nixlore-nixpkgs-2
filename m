@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sagemaker: 2.97.0 -> 2.98.0
-Date: Wed, 06 Jul 2022 21:08:44 +0000
-Message-ID: <180398.patch.852a7cac8655@nixpkgs.nixlore.dev>
-In-Reply-To: <180398@nixpkgs.nixlore.dev>
-References: <180398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.05] ffmpeg: 4.4.1 -> 4.4.2
+Date: Wed, 06 Jul 2022 21:09:18 +0000
+Message-ID: <180399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180398/commits/852a7cac86554bb55a4e252ff545016eb162fa62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180399
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-22.05`, triggered by a label in #179507.
 
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index 8c41b908c721..aff2aca70915 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "sagemaker";
--  version = "2.97.0";
-+  version = "2.98.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-iHh6WOefWmoLDzZYk1p2TtR0CAudP+paQOOj3RVFlRE=";
-+    hash = "sha256-mNCThiZvmKvbYQEMOPkr3MHOI/oFMGCLpWw5zJz16dQ=";
-   };
- 
-   propagatedBuildInputs = [
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180399
+base-commit: 7e472328dc7d6898959ed3be8d0046bc74b6ea4a
