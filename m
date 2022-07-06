@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] railcar, nixos/railcar: remove
-Date: Wed, 06 Jul 2022 21:16:58 +0000
-Message-ID: <179277.merged.1657142218@nixpkgs.nixlore.dev>
-In-Reply-To: <179277@nixpkgs.nixlore.dev>
-References: <179277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitleaks: 8.8.8 -> 8.8.10
+Date: Wed, 06 Jul 2022 22:48:40 +0000
+Message-ID: <179419.c1176831250@nixpkgs.nixlore.dev>
+In-Reply-To: <179419@nixpkgs.nixlore.dev>
+References: <179419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179277
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179419#issuecomment-1176831250
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7eb3285b376fa554f540bbc8b4fa923ed8b6f12.
+Result of `nixpkgs-review pr 179419` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gitleaks
