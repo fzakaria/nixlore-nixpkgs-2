@@ -1,125 +1,55 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Split out CoqIDE by default when Coq >= 8.14.
-Date: Wed, 06 Jul 2022 20:00:39 +0000
-Message-ID: <180385.patch.ccbb9cfe9468@nixpkgs.nixlore.dev>
-In-Reply-To: <180385@nixpkgs.nixlore.dev>
-References: <180385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foma: fix cross-compilation
+Date: Wed, 06 Jul 2022 20:02:53 +0000
+Message-ID: <180386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180385/commits/ccbb9cfe946858bcd5ff11360a69bcc36c263a67
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180386
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/logic/coq/default.nix             |  5 +-
- .../coq-modules/coqide/default.nix            | 61 +++++++++++++++++++
- pkgs/top-level/coq-packages.nix               |  1 +
- 3 files changed, 65 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/coq-modules/coqide/default.nix
+###### Description of changes
+1. Fix cross-compilation (set proper AR, CC and RANLIB)
+2. Fix empty prefix in `libfoma.pc`:
+```sh
+$ cat result/lib/pkgconfig/libfoma.pc
+prefix=
+exec_prefix=${prefix}
+includedir=${prefix}/include
+libdir=${exec_prefix}/lib
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index bb92e2d74922..7703debaa107 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -8,10 +8,10 @@
- { lib, stdenv, fetchzip, writeText, pkg-config, gnumake42
- , customOCamlPackages ? null
- , ocamlPackages_4_05, ocamlPackages_4_09, ocamlPackages_4_10, ocamlPackages_4_12, ncurses
--, buildIde ? true
-+, buildIde ? null # default is true for Coq < 8.14 and false for Coq >= 8.14
- , glib, gnome, wrapGAppsHook, makeDesktopItem, copyDesktopItems
- , csdp ? null
--, version, coq-version ? null,
-+, version, coq-version ? null
- }@args:
- let lib' = lib; in
- let lib = import ../../../../build-support/coq/extra-lib.nix {lib = lib';}; in
-@@ -59,6 +59,7 @@ let
-   version = fetched.version;
-   coq-version = args.coq-version or (if version != "dev" then versions.majorMinor version else "dev");
-   coqAtLeast = v: coq-version == "dev" || versionAtLeast coq-version v;
-+  buildIde = args.buildIde or (!coqAtLeast "8.14");
-   ideFlags = optionalString (buildIde && !coqAtLeast "8.10")
-     "-lablgtkdir ${ocamlPackages.lablgtk}/lib/ocaml/*/site-lib/lablgtk2 -coqide opt";
-   csdpPatch = if csdp != null then ''
-diff --git a/pkgs/development/coq-modules/coqide/default.nix b/pkgs/development/coq-modules/coqide/default.nix
-new file mode 100644
-index 000000000000..a827057a118b
---- /dev/null
-+++ b/pkgs/development/coq-modules/coqide/default.nix
-@@ -0,0 +1,61 @@
-+{ lib
-+, makeDesktopItem
-+, copyDesktopItems
-+, wrapGAppsHook
-+, glib
-+, gnome
-+, mkCoqDerivation
-+, coq
-+, version ? null }:
-+
-+with lib; mkCoqDerivation rec {
-+  pname = "coqide";
-+  inherit version;
-+
-+  inherit (coq) src;
-+  release."${coq.version}" = {};
-+
-+  defaultVersion = if versions.isGe "8.14" coq.version then coq.version else null;
-+
-+  preConfigure = ''
-+    patchShebangs dev/tools/
-+  '';
-+  prefixKey = "-prefix ";
-+
-+  useDune2 = true;
-+
-+  buildInputs = [
-+    copyDesktopItems
-+    wrapGAppsHook
-+    coq.ocamlPackages.lablgtk3-sourceview3
-+    glib
-+    gnome.adwaita-icon-theme
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    dune build -p ${pname} -j $NIX_BUILD_CORES
-+    runHook postBuild
-+  '';
-+  installPhase = ''
-+    runHook preInstall
-+    dune install --prefix $out ${pname}
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = makeDesktopItem {
-+    name = "coqide";
-+    exec = "coqide";
-+    icon = "coq";
-+    desktopName = "CoqIDE";
-+    comment = "Graphical interface for the Coq proof assistant";
-+    categories = [ "Development" "Science" "Math" "IDE" "GTK" ];
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://coq.inria.fr";
-+    description = "The CoqIDE user interface for the Coq proof assistant";
-+    license = licenses.lgpl21Plus;
-+    maintainers = [ maintainers.Zimmi48 ];
-+  };
-+}
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index 91894bfaa9e7..e013bf7cd1bc 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -36,6 +36,7 @@ let
-       coq-record-update = callPackage ../development/coq-modules/coq-record-update { };
-       coqeal = callPackage ../development/coq-modules/coqeal {};
-       coqhammer = callPackage ../development/coq-modules/coqhammer {};
-+      coqide = callPackage ../development/coq-modules/coqide {};
-       coqprime = callPackage ../development/coq-modules/coqprime {};
-       coqtail-math = callPackage ../development/coq-modules/coqtail-math {};
-       coquelicot = callPackage ../development/coq-modules/coquelicot {};
+Name: foma
+Description: The foma library
+Version: 0.10.0
+Cflags: -I${includedir}
+Libs: -L${libdir} -lfoma
+```
+3. Minor: replace `source` with `${src.name}` in `sourceRoot`, since `source` is just default value for `name` and can be changed:
+https://github.com/NixOS/nixpkgs/blob/dcae925ccb731bd89929fa20981332173f2ab2b7/pkgs/build-support/fetchgithub/default.nix#L3
+
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (cross)
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180386
+base-commit: 5be78ea4e1a19f056af412d33e668b52156ae42f
