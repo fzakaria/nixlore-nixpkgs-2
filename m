@@ -1,26 +1,27 @@
-From: "zoedsoupe" <zoedsoupe@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixpacks: init at 0.1.7
-Date: Wed, 06 Jul 2022 03:21:57 +0000
-Message-ID: <179932.rc914378825@nixpkgs.nixlore.dev>
-In-Reply-To: <179932.rc914082582@nixpkgs.nixlore.dev>
-References: <179932@nixpkgs.nixlore.dev> <179932.rc914082582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-folders: init at 1.12.0
+Date: Wed, 06 Jul 2022 06:21:57 +0000
+Message-ID: <179933.rc914455319@nixpkgs.nixlore.dev>
+In-Reply-To: <179933.rc913313271@nixpkgs.nixlore.dev>
+References: <179933@nixpkgs.nixlore.dev> <179933.rc913313271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179932#discussion_r914378825
-X-GitHub-Login: zoedsoupe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179933#discussion_r914455319
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/nixpacks/default.nix b/pkgs/applications/virtualization/nixpacks/default.nix
-> @@ -0,0 +1,21 @@
-> +{ lib, rustPlatform, fetchFromGitHub }:
+> diff --git a/pkgs/data/misc/papirus-folders/default.nix b/pkgs/data/misc/papirus-folders/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    repo = "papirus-folders";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-ZZMEZCWO+qW76eqa+TgxWGVz69VkSCPcttLoCrH7ppY=";
+> +  };
 > +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "nixpacks";
-> +  version = "v0.1.7";
-> +  doCheck = true;
-> +  cargoSha256 = "iA8ODh1NmUBfyH6syvVD32jDeLYG2LeLTo2lQoO93lc=";
-> +  nativeBuildInputs = [ clippy ];
+> +  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+> +
+> +  meta = with lib; {
 
-oh, I really missed these lines!
+corrected
