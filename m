@@ -1,48 +1,144 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] WIP: upgrade faust from qt4 to qt5
-Date: Wed, 06 Jul 2022 20:16:26 +0000
-Message-ID: <180387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] WIP: upgrade faust from qt4 to qt5
+Date: Wed, 06 Jul 2022 20:16:27 +0000
+Message-ID: <180387.patch.5129a31b9050@nixpkgs.nixlore.dev>
+In-Reply-To: <180387@nixpkgs.nixlore.dev>
+References: <180387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180387/commits/5129a31b9050fa35eff54c2eaa59e8edffa4f1a5
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This fixes https://github.com/NixOS/nixpkgs/pull/174634 for faust2alqt and faust2jaqt.
-These are compilation scripts, that spit out a program that uses qt.
-I changed the script so it wraps the output program so it knows QT_PLUGIN_PATH.
-This solution works, but is kinda clunky: you end up with two files, one pointing at the other, which is hidden.
-Thanks to @tpwrules who pointed out this solution on IRC
-
-faust2lv2 on the other hand, spits out an lv2 plugin, to be used inside a DAW, like ardour.
-I do not see how I could make the DAW find QT_PLUGIN_PATH.
-Any ideas?
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180387
-base-commit: 6bb2560bf1208eeeb7dfa286b710d794e55c0878
+ pkgs/applications/audio/faust/faust2alqt.nix | 30 ++++++++++++++++++--
+ pkgs/applications/audio/faust/faust2jaqt.nix | 30 ++++++++++++++++++--
+ pkgs/top-level/all-packages.nix              |  4 +--
+ 3 files changed, 56 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/audio/faust/faust2alqt.nix b/pkgs/applications/audio/faust/faust2alqt.nix
+index 111d1c9e5574..f4f4af6fa43f 100644
+--- a/pkgs/applications/audio/faust/faust2alqt.nix
++++ b/pkgs/applications/audio/faust/faust2alqt.nix
+@@ -1,15 +1,39 @@
+ { faust
+ , alsa-lib
+-, qt4
++, qtbase
++, writeText
+ }:
+ 
+-faust.wrapWithBuildEnv {
++faust.wrapWithBuildEnv rec {
+ 
+   baseName = "faust2alqt";
+ 
+   propagatedBuildInputs = [
+     alsa-lib
+-    qt4
++    qtbase
+   ];
+ 
++  dontWrapQtApps = true;
++
++  # Wrap the binary coming out of the the compilation script, so it knows QT_PLUGIN_PATH
++  wrapBinary = writeText "wrapBinary" ''
++    for p in $FILES; do
++      binary=$(basename --suffix=.dsp "$p")
++      touch "$binary"-temp-wrap.sh
++      echo '#!/usr/bin/env bash' >> "$binary"-temp-wrap.sh
++      echo 'export QT_PLUGIN_PATH=${qtbase}/${qtbase.qtPluginPrefix}' >> "$binary"-temp-wrap.sh
++      echo "./."$binary"-wrapped" >> "$binary"-temp-wrap.sh
++      mv "$binary" ."$binary"-wrapped
++      mv "$binary"-temp-wrap.sh "$binary"
++      chmod +x "$binary"
++    done
++  '';
++
++  # append the wrapping code to the compilation script
++  preFixup = ''
++    for script in "$out"/bin/*; do
++      echo $script
++      cat ${wrapBinary} >> $script
++    done
++  '';
+ }
+diff --git a/pkgs/applications/audio/faust/faust2jaqt.nix b/pkgs/applications/audio/faust/faust2jaqt.nix
+index 6bebd97ddd24..b80e8d94a582 100644
+--- a/pkgs/applications/audio/faust/faust2jaqt.nix
++++ b/pkgs/applications/audio/faust/faust2jaqt.nix
+@@ -1,12 +1,13 @@
+ { faust
+ , jack2
+-, qt4
++, qtbase
+ , libsndfile
+ , alsa-lib
+ , which
++, writeText
+ }:
+ 
+-faust.wrapWithBuildEnv {
++faust.wrapWithBuildEnv rec {
+ 
+   baseName = "faust2jaqt";
+ 
+@@ -17,10 +18,33 @@ faust.wrapWithBuildEnv {
+ 
+   propagatedBuildInputs = [
+     jack2
+-    qt4
++    qtbase
+     libsndfile
+     alsa-lib
+     which
+   ];
+ 
++  dontWrapQtApps = true;
++
++  # Wrap the binary coming out of the the compilation script, so it knows QT_PLUGIN_PATH
++  wrapBinary = writeText "wrapBinary" ''
++    for p in $FILES; do
++      binary=$(basename --suffix=.dsp "$p")
++      touch "$binary"-temp-wrap.sh
++      echo '#!/usr/bin/env bash' >> "$binary"-temp-wrap.sh
++      echo 'export QT_PLUGIN_PATH=${qtbase}/${qtbase.qtPluginPrefix}' >> "$binary"-temp-wrap.sh
++      echo "./."$binary"-wrapped" >> "$binary"-temp-wrap.sh
++      mv "$binary" ."$binary"-wrapped
++      mv "$binary"-temp-wrap.sh "$binary"
++      chmod +x "$binary"
++    done
++  '';
++
++  # append the wrapping code to the compilation script
++  preFixup = ''
++    for script in "$out"/bin/*; do
++      echo $script
++      cat ${wrapBinary} >> $script
++    done
++  '';
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 709f99978211..7b64c1c7fd9c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34433,7 +34433,7 @@ with pkgs;
+     llvm = llvm_10;
+   };
+ 
+-  faust2alqt = callPackage ../applications/audio/faust/faust2alqt.nix { };
++  faust2alqt = libsForQt5.callPackage ../applications/audio/faust/faust2alqt.nix { };
+ 
+   faust2alsa = callPackage ../applications/audio/faust/faust2alsa.nix { };
+ 
+@@ -34445,7 +34445,7 @@ with pkgs;
+ 
+   faust2jackrust = callPackage ../applications/audio/faust/faust2jackrust.nix { };
+ 
+-  faust2jaqt = callPackage ../applications/audio/faust/faust2jaqt.nix { };
++  faust2jaqt = libsForQt5.callPackage ../applications/audio/faust/faust2jaqt.nix { };
+ 
+   faust2ladspa = callPackage ../applications/audio/faust/faust2ladspa.nix { };
+ 
