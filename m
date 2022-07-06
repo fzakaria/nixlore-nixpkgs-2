@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: 4.4.1 -> 4.4.2
-Date: Wed, 06 Jul 2022 21:09:20 +0000
-Message-ID: <179507.c1176749512@nixpkgs.nixlore.dev>
-In-Reply-To: <179507@nixpkgs.nixlore.dev>
-References: <179507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railcar, nixos/railcar: remove
+Date: Wed, 06 Jul 2022 21:16:58 +0000
+Message-ID: <179277.merged.1657142218@nixpkgs.nixlore.dev>
+In-Reply-To: <179277@nixpkgs.nixlore.dev>
+References: <179277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179507#issuecomment-1176749512
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179277
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #180399 for `staging-22.05`.
+Merged into master as b7eb3285b376fa554f540bbc8b4fa923ed8b6f12.
