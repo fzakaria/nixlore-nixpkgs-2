@@ -1,42 +1,20 @@
-From: "ajs124" <git@ajs124.de>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dovecot: fix CVE-2022-30550
-Date: Wed, 06 Jul 2022 14:31:48 +0000
-Message-ID: <180351.patch.6870d49feace@nixpkgs.nixlore.dev>
-In-Reply-To: <180351@nixpkgs.nixlore.dev>
-References: <180351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jc: 1.20.1 -> 1.20.2
+Date: Wed, 06 Jul 2022 14:39:57 +0000
+Message-ID: <180347.c1176306575@nixpkgs.nixlore.dev>
+In-Reply-To: <180347@nixpkgs.nixlore.dev>
+References: <180347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180351/commits/6870d49feace5011d1ada61ce6600a141dca35fd
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180347#issuecomment-1176306575
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/dovecot/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 180347` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index 834844f96741..81d858d41b4c 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -2,6 +2,7 @@
- , bzip2, zlib, lz4, inotify-tools, pam, libcap, coreutils
- , clucene_core_2, icu, openldap, libsodium, libstemmer, cyrus_sasl
- , nixosTests
-+, fetchpatch
- # Auth modules
- , withMySQL ? false, libmysqlclient
- , withPgSQL ? false, postgresql
-@@ -57,6 +58,11 @@ stdenv.mkDerivation rec {
-     # so we can symlink plugins from several packages there.
-     # The symlinking needs to be done in NixOS.
-     ./2.3.x-module_dir.patch
-+    # fix CVE-2022-30550
-+    (fetchpatch {
-+      url = "https://github.com/dovecot/core/compare/7bad6a24%5E..a1022072.patch";
-+      hash = "sha256-aSyRcQreyA9j8QwkODHqPpRuS3vzouVatEWCqhh+r+8=";
-+    })
-   ];
- 
-   configureFlags = [
+  2 packages built:
+
+- jc (python310Packages.jc)
+- python39Packages.jc
