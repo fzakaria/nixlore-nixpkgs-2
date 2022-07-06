@@ -1,15 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.chacha:_1.0.0_=E2=86=92_1.1.0?=
-Date: Wed, 06 Jul 2022 16:15:51 +0000
-Message-ID: <180314.merged.1657124151@nixpkgs.nixlore.dev>
-In-Reply-To: <180314@nixpkgs.nixlore.dev>
-References: <180314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubesec: 2.11.4 -> 2.11.5
+Date: Wed, 06 Jul 2022 16:18:02 +0000
+Message-ID: <180363.c1176420686@nixpkgs.nixlore.dev>
+In-Reply-To: <180363@nixpkgs.nixlore.dev>
+References: <180363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180363#issuecomment-1176420686
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6236dbddb6852a9567588f1a87ba2521bb71e58.
+Can you add `shell completion` which is missing?
