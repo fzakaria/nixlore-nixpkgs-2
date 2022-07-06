@@ -1,22 +1,22 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radioboat: init at 0.2.1
-Date: Wed, 06 Jul 2022 19:49:53 +0000
-Message-ID: <179893.rc915200703@nixpkgs.nixlore.dev>
-In-Reply-To: <179893.patch.9104b29c39ce@nixpkgs.nixlore.dev>
-References: <179893@nixpkgs.nixlore.dev> <179893.patch.9104b29c39ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adl: init at 3.0.1
+Date: Wed, 06 Jul 2022 20:04:54 +0000
+Message-ID: <179942.rc915211643@nixpkgs.nixlore.dev>
+In-Reply-To: <179942.rc915195589@nixpkgs.nixlore.dev>
+References: <179942@nixpkgs.nixlore.dev> <179942.rc915195589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179893#discussion_r915200703
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179942#discussion_r915211643
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22769,6 +22769,8 @@ with pkgs;
+> @@ -1038,6 +1038,8 @@ with pkgs;
+>      stdenv = gcc10StdenvCompat;
+>    };
 >  
->    radicle-upstream = callPackage ../applications/version-management/git-and-tools/radicle-upstream {};
->  
-> +  radioboat = callPackage ../applications/audio/radioboat { };
+> +  adl = callPackage ../applications/video/adl { };
 
-`radioboat` was added to the `SERVERS` section instead of `APPLICATIONS`.
+Sorry, I didn't notice I did that...
