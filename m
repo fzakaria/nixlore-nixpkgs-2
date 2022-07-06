@@ -1,25 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goda: init at 0.5.1
-Date: Wed, 06 Jul 2022 10:00:19 +0000
-Message-ID: <180317.r1029828428@nixpkgs.nixlore.dev>
-In-Reply-To: <180317@nixpkgs.nixlore.dev>
-References: <180317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: 1.8.3 -> 1.8.5
+Date: Wed, 06 Jul 2022 10:02:22 +0000
+Message-ID: <180331.c1176031761@nixpkgs.nixlore.dev>
+In-Reply-To: <180331@nixpkgs.nixlore.dev>
+References: <180331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180317#pullrequestreview-1029828428
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180331#issuecomment-1176031761
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 180317` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- goda
-
-Seems to work.
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+I don't care for automatic updates of packages I maintain. They are often merged before I can take a look as a maintainer, and I try to always look at the changes to see if the nix derivation needs corresponding changes.
