@@ -1,33 +1,25 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixopsUnstable broke after upgrade recently
-Date: Tue, 05 Jul 2022 20:13:36 +0000
-Message-ID: <139532.c1175457691@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jul 2022 06:03:37 +0000
+Message-ID: <139532.c1175816084@nixpkgs.nixlore.dev>
 In-Reply-To: <139532@nixpkgs.nixlore.dev>
 References: <139532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139532#issuecomment-1175457691
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139532#issuecomment-1175816084
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Create folder `~/test` and write file `~/test/nixops.nix`:
-```
-{
-  network.storage.legacy = {
-    databasefile = "~/.nixops/deployments.nixops";
-  };
-}
-```
-Running `nixops deploy -d test`:
-```
-resource ‘vm11-tech’ is obsolete
-building all machine configurations...
-this derivation will be built:
-  /nix/store/kcmz6i31sf8lhnkfxywnchwbf0clq33c-nixops-machines.drv
-building '/nix/store/kcmz6i31sf8lhnkfxywnchwbf0clq33c-nixops-machines.drv'...
-warning: you did not specify '--add-root'; the result might be removed by the garbage collector
-labs> closures copied successfully
-labs> deployment finished successfully
-```
+> @roberth error running command `nixops info --all` from home directory:
+
+Commands that should list the legacy deployments are known to have regressed, as NixOps2 has configurable state backends that require it to start by evaluating the network.
+
+ - https://github.com/NixOS/nixops/issues/1461
+
+> error: writing to file: No space left on device
+> 
+>        … while fetching the input 'path:/home/rebrain/nixpkgs'
+
+It's trying to evaluate the working directory as a flake. It should try `git+file` first. NixOps doesn't seem to add `path:`, so this specific error seems to be a `nix` problem; one that will be resolved by https://github.com/NixOS/nix/pull/6530 regardless of "uri" scheme.
