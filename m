@@ -1,21 +1,15 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.janeStreet: 0.14 -> 0.15
-Date: Wed, 06 Jul 2022 00:43:09 +0000
-Message-ID: <166033.c1175637208@nixpkgs.nixlore.dev>
-In-Reply-To: <166033@nixpkgs.nixlore.dev>
-References: <166033@nixpkgs.nixlore.dev>
+Subject: Re: nvidia udev process fails
+Date: Wed, 06 Jul 2022 07:44:10 +0000
+Message-ID: <165719.c1175893672@nixpkgs.nixlore.dev>
+In-Reply-To: <165719@nixpkgs.nixlore.dev>
+References: <165719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166033#issuecomment-1175637208
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165719#issuecomment-1175893672
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bcc32 you marked this PR as draft. As far as I tested (nix-review) it seems fine; is there something missing or can I merge it?
-
-It's marked as a draft since it still includes a couple of large patches (especially `comby.patch`).
-
-I suppose I'd like some advice here as a still-somewhat-new package maintainer.  Maybe the right thing to do with some of these _enormous_ patches is to just make the downstream package use version 0.14 for now, and make separate PRs upgrading them later on?  That way we can get this PR merged soon but without introducing a 1k-line patch file.
-
-I'm also unmarking this as a draft.  If maintainers think it should just be merged as-is, I am okay with that too.
+after some testing, I found that #126604 resolves the udev errors in the log. It didn't fully resolve my HDMI issues, but it did help. I was able to render retroarch to an external monitor via VK_KHR_display, which I wasn't able to do previously. So that's definitely an improvement, and the system stalling repetitive erros are also gone. The PR does have a merge conflict but it's pretty simple to resolve, I just copy and pasted the line from the PR replacing the existing line in a fork of nixos-unstable to test and it worked well.
