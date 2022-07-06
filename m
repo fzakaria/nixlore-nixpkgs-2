@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-linter: 0.3.0 -> 0.4.0
-Date: Wed, 06 Jul 2022 19:22:41 +0000
-Message-ID: <180371.merged.1657135361@nixpkgs.nixlore.dev>
-In-Reply-To: <180371@nixpkgs.nixlore.dev>
-References: <180371@nixpkgs.nixlore.dev>
+Subject: Re: mumble-overlay is broken in 22.05 and nixos-unstable
+Date: Wed, 06 Jul 2022 19:23:48 +0000
+Message-ID: <180329.c1176591561@nixpkgs.nixlore.dev>
+In-Reply-To: <180329@nixpkgs.nixlore.dev>
+References: <180329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180371
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180329#issuecomment-1176591561
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f397db43e8cbf86e7ae2f69f4277303770a882a2.
+This was broken with https://github.com/NixOS/nixpkgs/pull/161663, which updated mumble to version 1.4, which renamed the library that mumble_overlay depended on from `libmumble.so` to `libmumbleoverlay.so`. So we need to update this in the Nix expression as well
