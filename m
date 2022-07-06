@@ -1,15 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "erplsf" <erplsf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.srt: 0.1.1 -> 0.2.1
-Date: Tue, 05 Jul 2022 14:28:23 +0000
-Message-ID: <165096.closed.1657031303@nixpkgs.nixlore.dev>
-In-Reply-To: <165096@nixpkgs.nixlore.dev>
-References: <165096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia: Add Reverse Prime Sync
+Date: Wed, 06 Jul 2022 17:24:15 +0000
+Message-ID: <165188.rc915088041@nixpkgs.nixlore.dev>
+In-Reply-To: <165188.patch.458c1628ee0a@nixpkgs.nixlore.dev>
+References: <165188@nixpkgs.nixlore.dev> <165188.patch.458c1628ee0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165096
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165188#discussion_r915088041
+X-GitHub-Login: erplsf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -295,19 +362,22 @@ in
+> [...]
+> -      sinkGpuProviderName = if igpuDriver == "amdgpu" then
+> +      gpuProviderName = if igpuDriver == "amdgpu" then
+>          # find the name of the provider if amdgpu
+>          "`${pkgs.xorg.xrandr}/bin/xrandr --listproviders | ${pkgs.gnugrep}/bin/grep -i AMD | ${pkgs.gnused}/bin/sed -n 's/^.*name://p'`"
+>        else
+>          igpuDriver;
+> -    in optionalString syncCfg.enable ''
+> +      providerCmdParams = if syncCfg.enable then "\"${gpuProviderName}\" NVIDIA-0" else "NVIDIA-G0 \"${gpuProviderName}\"";
+
+why in the case of `syncCfg.enable` is `false` the string `NVIDIA-G0` is used? shouldn't it be the same as in other case? and depending on the flag, just the order is switched?
