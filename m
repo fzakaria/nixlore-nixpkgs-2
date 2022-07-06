@@ -1,15 +1,15 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtraceevent: 1.5.1 -> 1.5.2
-Date: Wed, 06 Jul 2022 09:12:14 +0000
-Message-ID: <165013.closed.1657098734@nixpkgs.nixlore.dev>
-In-Reply-To: <165013@nixpkgs.nixlore.dev>
-References: <165013@nixpkgs.nixlore.dev>
+Subject: Re: Update onlyoffice to 7.0.1
+Date: Wed, 06 Jul 2022 17:46:59 +0000
+Message-ID: <164694.closed.1657129619@nixpkgs.nixlore.dev>
+In-Reply-To: <164694@nixpkgs.nixlore.dev>
+References: <164694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165013
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164694
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
