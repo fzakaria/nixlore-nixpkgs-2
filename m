@@ -1,39 +1,36 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@fivebinaries.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] besu: 21.10.8 -> 22.4.3
-Date: Wed, 06 Jul 2022 12:12:48 +0000
-Message-ID: <180335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] besu: 21.10.8 -> 22.4.3
+Date: Wed, 06 Jul 2022 12:12:49 +0000
+Message-ID: <180335.patch.cd7b4c19515f@nixpkgs.nixlore.dev>
+In-Reply-To: <180335@nixpkgs.nixlore.dev>
+References: <180335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180335/commits/cd7b4c19515fc7a757479c52222bd3f79800d087
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180335
-base-commit: e25d5905ecbaf2b23c5ae62237d60dc1ac914d9a
+ pkgs/applications/blockchains/besu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/besu/default.nix b/pkgs/applications/blockchains/besu/default.nix
+index 550d65051e3e..d6ff8f365d69 100644
+--- a/pkgs/applications/blockchains/besu/default.nix
++++ b/pkgs/applications/blockchains/besu/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "besu";
+-  version = "21.10.8";
++  version = "22.4.3";
+ 
+   src = fetchurl {
+     url = "https://hyperledger.jfrog.io/artifactory/${pname}-binaries/${pname}/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-0yXi42vDinB6nuv5IGj1AhYGqMa2Rku0tNWQCO+AFPw=";
++    sha256 = "sha256-8mPoLI2+mqI6woY/gq6mKhG3HT3rmkFUMuD6YE/0p3w=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
