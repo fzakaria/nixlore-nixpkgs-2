@@ -1,37 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] python3Packages.ldap: 3.4.0 -> 3.4.2
-Date: Wed, 06 Jul 2022 22:30:08 +0000
-Message-ID: <180408.c1176816750@nixpkgs.nixlore.dev>
-In-Reply-To: <180408@nixpkgs.nixlore.dev>
-References: <180408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: upgrade faust from qt4 to qt5
+Date: Wed, 06 Jul 2022 22:30:09 +0000
+Message-ID: <180387.rc915305161@nixpkgs.nixlore.dev>
+In-Reply-To: <180387.patch.d42e429910e0@nixpkgs.nixlore.dev>
+References: <180387@nixpkgs.nixlore.dev> <180387.patch.d42e429910e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180408#issuecomment-1176816750
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180387#discussion_r915305161
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180408` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/faust/faust2alqt.nix b/pkgs/applications/audio/faust/faust2alqt.nix
+> @@ -1,15 +1,39 @@
+> [...]
+> +  dontWrapQtApps = true;
+> +
+> +  # Wrap the binary coming out of the the compilation script, so it knows QT_PLUGIN_PATH
+> +  wrapBinary = writeText "wrapBinary" ''
+> +    for p in $FILES; do
+> +      binary=$(basename --suffix=.dsp "$p")
+> +      touch "$binary"-temp-wrap.sh
+> +      echo '#!/usr/bin/env bash' >> "$binary"-temp-wrap.sh
 
-  2 packages marked as broken and skipped:
-
-- python310Packages.suseapi
-- python39Packages.suseapi
-
-  1 package failed to build:
-
-- _389-ds-base
-
-  10 packages built:
-
-- autofs5
-- odoo
-- powerdns-admin
-- python310Packages.django-auth-ldap
-- python310Packages.ldap
-- python310Packages.ldappool
-- python39Packages.django-auth-ldap
-- python39Packages.ldap
-- python39Packages.ldappool
-- sssd
+could use `pkgs.runtimeShell`
