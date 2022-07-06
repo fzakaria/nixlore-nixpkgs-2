@@ -1,13 +1,13 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] goda: init at 0.5.1
-Date: Wed, 06 Jul 2022 11:10:44 +0000
-Message-ID: <180317.rc914715083@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jul 2022 11:18:12 +0000
+Message-ID: <180317.rc914720993@nixpkgs.nixlore.dev>
 In-Reply-To: <180317.rc914653348@nixpkgs.nixlore.dev>
 References: <180317@nixpkgs.nixlore.dev> <180317.rc914653348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180317#discussion_r914715083
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180317#discussion_r914720993
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  vendorSha256 = "sha256-OyQEw6mRrRneo3T8wns0doU4lxJYEoilTd30xctLBJ4=";
 > +
 
-Thanks for the suggestion! Will do
+You'll need `nix-update-script` in the arguments as well.
