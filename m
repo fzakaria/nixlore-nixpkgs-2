@@ -1,17 +1,15 @@
-From: "exzombie" <exzombie@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia udev process fails
-Date: Wed, 06 Jul 2022 09:18:21 +0000
-Message-ID: <165719.c1175987131@nixpkgs.nixlore.dev>
-In-Reply-To: <165719@nixpkgs.nixlore.dev>
-References: <165719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.janeStreet: 0.14 -> 0.15
+Date: Wed, 06 Jul 2022 11:39:01 +0000
+Message-ID: <166033.c1176116571@nixpkgs.nixlore.dev>
+In-Reply-To: <166033@nixpkgs.nixlore.dev>
+References: <166033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165719#issuecomment-1175987131
-X-GitHub-Login: exzombie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166033#issuecomment-1176116571
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It didn't fully resolve my HDMI issues, but it did help.
-
-Could you elaborate, please? What is better and what isn't? For me, X crashes whenever I plug or unplug an external monitor. Is this fixed?
+@bcc32 Using the older janeStreet packages for comby is unproblematic in the case of comby because it is a leaf package. In other cases it's also possible, but can be much trickier.
