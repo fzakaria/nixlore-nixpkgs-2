@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] godns: 2.7.9 -> 2.8.1
-Date: Wed, 06 Jul 2022 07:08:52 +0000
-Message-ID: <180319.patch.21d9b20b035e@nixpkgs.nixlore.dev>
-In-Reply-To: <180319@nixpkgs.nixlore.dev>
-References: <180319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mars: fix build on gcc-10
+Date: Wed, 06 Jul 2022 07:09:45 +0000
+Message-ID: <180288.merged.1657091385@nixpkgs.nixlore.dev>
+In-Reply-To: <180288@nixpkgs.nixlore.dev>
+References: <180288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180319/commits/21d9b20b035ef2870d3121c3238f6cce87de5479
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180288
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/godns/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/godns/default.nix b/pkgs/tools/networking/godns/default.nix
-index 063a8c34cffe..8879f8459e54 100644
---- a/pkgs/tools/networking/godns/default.nix
-+++ b/pkgs/tools/networking/godns/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "godns";
--  version = "2.7.9";
-+  version = "2.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "TimothyYe";
-     repo = "godns";
-     rev = "v${version}";
--    sha256 = "sha256-gFleIRXYfO/gocyVyVzp3ZnJ6gUVmR7IAc0Z985YnVI=";
-+    sha256 = "sha256-dZnCvpidQsQ2eLULkcMuKqFcBwYoy6Pd1NOCXv+Umzo=";
-   };
- 
--  vendorSha256 = "sha256-tXH62HyA/pJxt69GWkVrJ4VrA16KfpEtpK/YKiUkvtU=";
-+  vendorSha256 = "sha256-PGqknRGtN0XRGPnAsWzQrlJZG5BzQIhlSysGefkxysE=";
- 
-   # Some tests require internet access, broken in sandbox
-   doCheck = false;
+Merged into master as d3c3db6a08b41114b27320398bde8c3e74fd3ae7.
