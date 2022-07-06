@@ -1,17 +1,24 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "godalming123" <godalming123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.26.1 -> 1.26.2
-Date: Wed, 06 Jul 2022 07:20:32 +0000
-Message-ID: <180307.r1029607758@nixpkgs.nixlore.dev>
-In-Reply-To: <180307@nixpkgs.nixlore.dev>
-References: <180307@nixpkgs.nixlore.dev>
+Subject: Pkg-request: newm
+Date: Wed, 06 Jul 2022 07:20:53 +0000
+Message-ID: <180320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180307#pullrequestreview-1029607758
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180320
+X-GitHub-Login: godalming123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+A Wayland compositor that has a deferent take on how tiling wm should be on laptops/trackpads
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://github.com/jbuchermn/newm
+* source URL: https://github.com/jbuchermn/newm
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/180320
