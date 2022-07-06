@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tvheadend: add tvheadend-latest alonside tvheadend
-Date: Tue, 05 Jul 2022 15:26:15 +0000
-Message-ID: <168620.c1175191841@nixpkgs.nixlore.dev>
-In-Reply-To: <168620@nixpkgs.nixlore.dev>
-References: <168620@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jul 2022 08:42:12 +0000
+Message-ID: <168620.rc914577752@nixpkgs.nixlore.dev>
+In-Reply-To: <168620.patch.50a4ddf30409@nixpkgs.nixlore.dev>
+References: <168620@nixpkgs.nixlore.dev> <168620.patch.50a4ddf30409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168620#issuecomment-1175191841
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168620#discussion_r914577752
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/servers/tvheadend/default.nix b/pkgs/servers/tvheadend/default.nix
+> @@ -1,82 +1,99 @@
+> [...]
+> -    version = "2020-05-18";
+> -    src = fetchFromGitHub {
+> -      owner = "tvheadend";
+> -      repo = "dtv-scan-tables";
+> -      rev = "e3138a506a064f6dfd0639d69f383e8e576609da";
+> -      sha256 = "19ac9ds3rfc2xrqcywsbd1iwcpv7vmql7gp01iikxkzcgm2g2b6w";
+> +    tvheadend-latest = {
+> +      version = "master-9a51cea";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/965
+This format should be unstable-XXXX-XX-XX where XXXX-XXXX is the date of the commit.
