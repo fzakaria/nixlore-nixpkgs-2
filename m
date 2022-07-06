@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frece: init at 1.0.6
-Date: Wed, 06 Jul 2022 08:44:25 +0000
-Message-ID: <179939.merged.1657097065@nixpkgs.nixlore.dev>
-In-Reply-To: <179939@nixpkgs.nixlore.dev>
-References: <179939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-07-01
+Date: Wed, 06 Jul 2022 10:27:07 +0000
+Message-ID: <179844.c1176055197@nixpkgs.nixlore.dev>
+In-Reply-To: <179844@nixpkgs.nixlore.dev>
+References: <179844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179939
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179844#issuecomment-1176055197
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fe9c408a215f038cb24c021e62d93b1c71d15e7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-know-which-package-in-my-hm-config-depends-on-another/20163/9
