@@ -1,54 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/25] python3Packages.pydeconz: 92 -> 96
-Date: Wed, 06 Jul 2022 21:11:49 +0000
-Message-ID: <180400.patch.2406e2ea3d98@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/25] python310Packages.pyhiveapi: 0.5.11 -> 0.5.13
+Date: Wed, 06 Jul 2022 21:11:50 +0000
+Message-ID: <180400.patch.606022d3990f@nixpkgs.nixlore.dev>
 In-Reply-To: <180400@nixpkgs.nixlore.dev>
 References: <180400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180400/commits/2406e2ea3d98fa4956f4c73f882f635aa5e4567b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180400/commits/606022d3990fcaefd736bf8d57a8b4f6e363e593
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydeconz/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyhiveapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydeconz/default.nix b/pkgs/development/python-modules/pydeconz/default.nix
-index 965b4ecf6202..a8e661e58d72 100644
---- a/pkgs/development/python-modules/pydeconz/default.nix
-+++ b/pkgs/development/python-modules/pydeconz/default.nix
-@@ -4,6 +4,7 @@
- , async-timeout
- , buildPythonPackage
- , fetchFromGitHub
-+, orjson
- , pytest-aiohttp
- , pytestCheckHook
- , pythonOlder
-@@ -11,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/pyhiveapi/default.nix b/pkgs/development/python-modules/pyhiveapi/default.nix
+index 56e8e4d620bf..bd85e0dfa73c 100644
+--- a/pkgs/development/python-modules/pyhiveapi/default.nix
++++ b/pkgs/development/python-modules/pyhiveapi/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "pydeconz";
--  version = "92";
-+  version = "96";
-   format = "setuptools";
+   pname = "pyhiveapi";
+-  version = "0.5.11";
++  version = "0.5.13";
  
-   disabled = pythonOlder "3.9";
-@@ -20,12 +21,13 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = "deconz";
+   format = "pyproject";
+ 
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "Pyhass";
+     repo = "Pyhiveapi";
      rev = "refs/tags/v${version}";
--    hash = "sha256-qA7AgiiRBq1ekBcQDC8LlLnZLthA0QFZpxNUZdrMMIA=";
-+    hash = "sha256-6W8GPsIvFlbgXkkN5tJEXyGKsjLfdJzgP8VS07lYZn4=";
+-    hash = "sha256-7Zval0LPuL3QUgDwpG91ybbL7gSWm4DxxZ/yXzkBES8=";
++    hash = "sha256-VuWP+yypQznirNcjvqbI3x+bWRiVIfO1NxG76Mdc37g=";
    };
  
-   propagatedBuildInputs = [
-     aiohttp
-     async-timeout
-+    orjson
-   ];
- 
-   checkInputs = [
+   postPatch = ''
