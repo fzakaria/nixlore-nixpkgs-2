@@ -1,41 +1,101 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] home-assistant: 2022.6.7 -> 2022.7.0
-Date: Wed, 06 Jul 2022 21:11:38 +0000
-Message-ID: <180400@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] python3Packages.chacha20poly1305-reusable: init at 0.0.4
+Date: Wed, 06 Jul 2022 21:11:39 +0000
+Message-ID: <180400.patch.98e651e89148@nixpkgs.nixlore.dev>
+In-Reply-To: <180400@nixpkgs.nixlore.dev>
+References: <180400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180400/commits/98e651e89148eab0afbe420e58fd80c9545f370c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.home-assistant.io/blog/2022/07/06/release-20227/
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180400
-base-commit: bdae2919d2759e4ce37e72a725b1dddb9bd6a5b0
+ .../chacha20poly1305-reuseable/default.nix    | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix
+
+diff --git a/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix b/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix
+new file mode 100644
+index 000000000000..8f9408ec2fa2
+--- /dev/null
++++ b/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++
++# build
++, poetry-core
++
++# propagates
++, cryptography
++
++# tests
++, pytestCheckHook
++}:
++
++let
++  pname = "chacha20poly1305-reuseable";
++  version = "0.0.4";
++in
++
++buildPythonPackage {
++  inherit pname version;
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "bdraco";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-iOGDTQyiznjYblT/NfHxewIwEZsPnp7bdNVD1p9/H1M=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    cryptography
++  ];
++
++  pythonImportsCheck = [
++    "chacha20poly1305_reuseable"
++  ];
++
++  preCheck = ''
++    substituteInPlace pyproject.toml \
++      --replace "--cov=chacha20poly1305_reuseable --cov-report=term-missing:skip-covered" ""
++  '';
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "ChaCha20Poly1305 that is reuseable for asyncio";
++    homepage = "https://github.com/bdraco/chacha20poly1305-reuseable";
++    changelog = "https://github.com/bdraco/chacha20poly1305-reuseable/blob/main/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0006a47025ef..c6043934d583 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1618,6 +1618,8 @@ in {
+ 
+   cgroup-utils = callPackage ../development/python-modules/cgroup-utils { };
+ 
++  chacha20poly1305-reuseable = callPackage ../development/python-modules/chacha20poly1305-reuseable { };
++
+   chai = callPackage ../development/python-modules/chai { };
+ 
+   chainer = callPackage ../development/python-modules/chainer {
