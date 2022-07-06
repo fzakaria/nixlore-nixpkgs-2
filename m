@@ -1,31 +1,32 @@
 From: "Farseen" <github@itsfarseen.anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update doc/languages-frameworks/rust.section.md
-Date: Wed, 06 Jul 2022 07:28:36 +0000
-Message-ID: <180322.patch.7c9b90a36357@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update doc/languages-frameworks/rust.section.md
+Date: Wed, 06 Jul 2022 07:28:37 +0000
+Message-ID: <180322.patch.aaca0aa11ede@nixpkgs.nixlore.dev>
 In-Reply-To: <180322@nixpkgs.nixlore.dev>
 References: <180322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180322/commits/7c9b90a363577718061d5e14da082d6118a3a20e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180322/commits/aaca0aa11ede8e0360d7a93a53dbcf0fb0a46907
 X-GitHub-Login: itsfarseen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Janik <80165193+Janik-Haag@users.noreply.github.com>
+Co-authored-by: pennae <82953136+pennae@users.noreply.github.com>
 ---
- doc/languages-frameworks/rust.section.md | 1 -
- 1 file changed, 1 deletion(-)
+ doc/languages-frameworks/rust.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index ecadea8f8999..5168e8585002 100644
+index 5168e8585002..31ba3f479a7b 100644
 --- a/doc/languages-frameworks/rust.section.md
 +++ b/doc/languages-frameworks/rust.section.md
-@@ -242,7 +242,6 @@ rustPlatform.buildRustPackage rec {
+@@ -213,7 +213,7 @@ rustPlatform.buildRustPackage rec {
  }
  ```
  
--
- ### Cross compilation {#cross-compilation}
+-### Cargo Workspaces {#workspaces}
++### Cargo Workspaces {#rust-cargo-workspaces}
  
- By default, Rust packages are compiled for the host platform, just like any
+ If your project uses cargo workspaces, and if you wish to compile only one of the crates in the workspace,
+ use the `buildAndTestSubdir` option of `buildRustPackage`.
