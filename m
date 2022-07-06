@@ -1,15 +1,15 @@
-From: "natsukagami" <natsukagami@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.13.3 -> 1.14.0
-Date: Wed, 06 Jul 2022 18:20:07 +0000
-Message-ID: <180245.c1176535027@nixpkgs.nixlore.dev>
-In-Reply-To: <180245@nixpkgs.nixlore.dev>
-References: <180245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.xmlm: 1.3.0 -> 1.4.0
+Date: Wed, 06 Jul 2022 18:34:46 +0000
+Message-ID: <180150.merged.1657132486@nixpkgs.nixlore.dev>
+In-Reply-To: <180150@nixpkgs.nixlore.dev>
+References: <180150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180245#issuecomment-1176535027
-X-GitHub-Login: natsukagami
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180150
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem :) [looks like 1.14.1 is out soon](https://github.com/Canop/broot/issues/573#issuecomment-1176531899), I will try to make a nixpkgs PR when it does.
+Merged into master as 78d0a0688cfe05d820f197bc50d95dce8ea25519.
