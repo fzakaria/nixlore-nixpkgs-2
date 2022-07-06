@@ -1,41 +1,43 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "Gaute Ravndal" <gaute.ravndal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/i18n: normalise locale codeset names in supportedLocales
-Date: Wed, 06 Jul 2022 16:44:33 +0000
-Message-ID: <180368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/i18n: normalise locale codeset names in supportedLocales
+Date: Wed, 06 Jul 2022 16:44:34 +0000
+Message-ID: <180368.patch.cc0d38b58e51@nixpkgs.nixlore.dev>
+In-Reply-To: <180368@nixpkgs.nixlore.dev>
+References: <180368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180368/commits/cc0d38b58e5127007ad4126fb2e43a9e8df7a52a
 X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Should hopefully fix https://github.com/NixOS/nixpkgs/issues/179486#issuecomment-1174977448
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180368
-base-commit: 49546f4413ff5a7b4c46b9c56f0ef9cc8a106449
+ nixos/modules/config/i18n.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
+index 60af360a2a54..cdf5c661e5e9 100644
+--- a/nixos/modules/config/i18n.nix
++++ b/nixos/modules/config/i18n.nix
+@@ -53,16 +53,16 @@ with lib;
+ 
+       supportedLocales = mkOption {
+         type = types.listOf types.str;
+-        default = builtins.map (l: l + "/UTF-8")
+-          (unique (
++        default = unique
++          (builtins.map (l: (replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] l) + "/UTF-8") (
+             [
+               "C.UTF-8"
+               config.i18n.defaultLocale
+             ] ++ (attrValues (filterAttrs (n: v: n != "LANGUAGE") config.i18n.extraLocaleSettings))
+           ));
+         defaultText = literalExpression ''
+-          builtins.map (l: l + "/UTF-8")
+-            (unique (
++          unique
++            (builtins.map (l: (replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] l) + "/UTF-8") (
+               [
+                 "C.UTF-8"
+                 config.i18n.defaultLocale
