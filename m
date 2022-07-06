@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenv: start deprecating non-list mesonFlags
-Date: Wed, 06 Jul 2022 03:12:38 +0000
-Message-ID: <180302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: start deprecating non-list mesonFlags
+Date: Wed, 06 Jul 2022 03:12:39 +0000
+Message-ID: <180302.patch.ca2ca8b194d6@nixpkgs.nixlore.dev>
+In-Reply-To: <180302@nixpkgs.nixlore.dev>
+References: <180302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180302/commits/ca2ca8b194d619e8ab050831463b04a5472abbd5
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,85 @@ Content-Transfer-Encoding: 8bit
 the motivation for this is to simplify stdenv and ease the job of
 reviewers due to them needing to tell contributors about the defacto
 rule that mesonFlags should be a list of strings
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180302
-base-commit: 5a3eeeb9bb2ccd4ed31175cb45a6340a6dd0d13c
+ pkgs/stdenv/generic/make-derivation.nix | 60 +++++++++++++++----------
+ 1 file changed, 37 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 3cf34e785eb1..871aed59e35e 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -361,6 +361,43 @@ else let
+         in
+           explicitFlags ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) crossFlags;
+ 
++      mesonFlags =
++        let
++          explicitFlags =
++            if lib.isString mesonFlags then lib.warn
++                "String 'mesonFlags' is deprecated and will be removed in release 23.05. Please use a list of strings. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}"
++                [mesonFlags]
++            else if mesonFlags == null then
++              lib.warn
++                "Null 'mesonFlags' is deprecated and will be removed in release 23.05. Please use a empty list instead '[]'. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}"
++                []
++            else
++              mesonFlags;
++
++          # See https://mesonbuild.com/Reference-tables.html#cpu-families
++          cpuFamily = platform: with platform;
++            /**/ if isAarch32 then "arm"
++            else if isAarch64 then "aarch64"
++            else if isx86_32  then "x86"
++            else if isx86_64  then "x86_64"
++            else platform.parsed.cpu.family + builtins.toString platform.parsed.cpu.bits;
++
++          crossFile = builtins.toFile "cross-file.conf" ''
++            [properties]
++            needs_exe_wrapper = true
++
++            [host_machine]
++            system = '${stdenv.targetPlatform.parsed.kernel.name}'
++            cpu_family = '${cpuFamily stdenv.targetPlatform}'
++            cpu = '${stdenv.targetPlatform.parsed.cpu.name}'
++            endian = ${if stdenv.targetPlatform.isLittleEndian then "'little'" else "'big'"}
++
++            [binaries]
++            llvm-config = 'llvm-config-native'
++          '';
++          crossFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ "--cross-file=${crossFile}" ];
++        in crossFlags ++ explicitFlags;
++
+       inherit patches;
+ 
+       inherit doCheck doInstallCheck;
+@@ -372,29 +409,6 @@ else let
+       # most people won't care about these anyways
+       outputHashAlgo = attrs.outputHashAlgo or "sha256";
+       outputHashMode = attrs.outputHashMode or "recursive";
+-    } // lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
+-      mesonFlags = if mesonFlags == null then null else let
+-        # See https://mesonbuild.com/Reference-tables.html#cpu-families
+-        cpuFamily = platform: with platform;
+-          /**/ if isAarch32 then "arm"
+-          else if isAarch64 then "aarch64"
+-          else if isx86_32  then "x86"
+-          else if isx86_64  then "x86_64"
+-          else platform.parsed.cpu.family + builtins.toString platform.parsed.cpu.bits;
+-        crossFile = builtins.toFile "cross-file.conf" ''
+-          [properties]
+-          needs_exe_wrapper = true
+-
+-          [host_machine]
+-          system = '${stdenv.targetPlatform.parsed.kernel.name}'
+-          cpu_family = '${cpuFamily stdenv.targetPlatform}'
+-          cpu = '${stdenv.targetPlatform.parsed.cpu.name}'
+-          endian = ${if stdenv.targetPlatform.isLittleEndian then "'little'" else "'big'"}
+-
+-          [binaries]
+-          llvm-config = 'llvm-config-native'
+-        '';
+-      in [ "--cross-file=${crossFile}" ] ++ mesonFlags;
+     } // lib.optionalAttrs (enableParallelBuilding) {
+       enableParallelChecking = attrs.enableParallelChecking or true;
+     } // lib.optionalAttrs (hardeningDisable != [] || hardeningEnable != [] || stdenv.hostPlatform.isMusl) {
