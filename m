@@ -1,41 +1,50 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wezterm: fix build for darwin
-Date: Wed, 06 Jul 2022 05:13:55 +0000
-Message-ID: <180311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wezterm: fix build for darwin
+Date: Wed, 06 Jul 2022 05:13:56 +0000
+Message-ID: <180311.patch.b20edadac68b@nixpkgs.nixlore.dev>
+In-Reply-To: <180311@nixpkgs.nixlore.dev>
+References: <180311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180311/commits/b20edadac68b12acae9cd0bee89cffc82ac5db9e
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR applies [this fix](https://github.com/NixOS/nixpkgs/commit/5025d2fcf91f4b513892587a7ca8ff15935b15b3) (`kitty`) to the `wezterm` package, unbreaking the build on macOS.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180311
-base-commit: 6e6cabc4b88e278eb79b88b92799ec1481729621
+ pkgs/applications/terminal-emulators/wezterm/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+index 4fed03db0dd0..ed264d55bf28 100644
+--- a/pkgs/applications/terminal-emulators/wezterm/default.nix
++++ b/pkgs/applications/terminal-emulators/wezterm/default.nix
+@@ -21,6 +21,7 @@
+ , CoreGraphics
+ , Cocoa
+ , Foundation
++, darwin
+ , libiconv
+ , nixosTests
+ , runCommand
+@@ -71,6 +72,9 @@ rustPlatform.buildRustPackage rec {
+     CoreGraphics
+     Foundation
+     libiconv
++  ] ++ lib.optionals (stdenv.isDarwin && (builtins.hasAttr "UserNotifications" darwin.apple_sdk.frameworks)) [
++    # added in macOS 11
++    darwin.apple_sdk.frameworks.UserNotifications
+   ];
+ 
+   postInstall = ''
+@@ -118,8 +122,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://wezfurlong.org/wezterm";
+     license = licenses.mit;
+     maintainers = with maintainers; [ SuperSandro2000 ];
+-    platforms = platforms.unix;
+-    # Fails on missing UserNotifications framework while linking
+-    broken = stdenv.isDarwin;
++    platforms = platforms.darwin ++ platforms.unix;
+   };
+ }
