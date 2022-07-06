@@ -1,37 +1,49 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] fixup! gpgme: fix a test after disallowing compressed signatures
-Date: Wed, 06 Jul 2022 12:51:10 +0000
-Message-ID: <180339.patch.7f46dd7c3cf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3.pkgs.gpgme: fix a test
+Date: Wed, 06 Jul 2022 12:51:11 +0000
+Message-ID: <180339.patch.f69b7bbcda8b@nixpkgs.nixlore.dev>
 In-Reply-To: <180339@nixpkgs.nixlore.dev>
 References: <180339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180339/commits/7f46dd7c3cf8631c723d5f8fb4ba27630a98c627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180339/commits/f69b7bbcda8b299dc7aa3190a320efa7552b640d
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1fc760419dd067b0747f934957e901a40d1c4ce4)
+This is a python counterpart of commit db6b3e0a5ec77; /cc PR #180336
+
+(cherry picked from commit add0201f354284b5447b1bcf6a065a9a50aebea8)
 ---
- .../gpgme/test_t-verify_double-plaintext.patch        | 11 +++++++++++
- 1 file changed, 11 insertions(+)
- create mode 100644 pkgs/development/libraries/gpgme/test_t-verify_double-plaintext.patch
+ .../test_t-verify_double-plaintext.patch      | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/development/libraries/gpgme/test_t-verify_double-plaintext.patch b/pkgs/development/libraries/gpgme/test_t-verify_double-plaintext.patch
-new file mode 100644
-index 000000000000..566e057f7bee
---- /dev/null
+index 566e057f7bee..8f866af0da91 100644
+--- a/pkgs/development/libraries/gpgme/test_t-verify_double-plaintext.patch
 +++ b/pkgs/development/libraries/gpgme/test_t-verify_double-plaintext.patch
-@@ -0,0 +1,11 @@
-+--- a/tests/gpg/t-verify.c
-++++ b/tests/gpg/t-verify.c
-+@@ -304,7 +304,7 @@
-+   err = gpgme_data_new (&text);
-+   fail_if_err (err);
-+   err = gpgme_op_verify (ctx, sig, NULL, text);
-+-  if (gpgme_err_code (err) != GPG_ERR_BAD_DATA)
-++  if (gpgme_err_code (err) == GPG_ERR_NO_ERROR)
-+     {
-+       fprintf (stderr, "%s:%i: Double plaintext message not detected\n",
-+ 	       PGM, __LINE__);
+@@ -9,3 +9,23 @@
+      {
+        fprintf (stderr, "%s:%i: Double plaintext message not detected\n",
+  	       PGM, __LINE__);
++--- a/lang/python/tests/t-verify.py
+++++ b/lang/python/tests/t-verify.py
++@@ -142,7 +142,7 @@
++     c.op_verify(sig, None, text)
++ except Exception as e:
++     assert type(e) == gpg.errors.GPGMEError
++-    assert e.getcode() == gpg.errors.BAD_DATA
+++    assert e.getcode() != gpg.errors.NO_ERROR
++ else:
++     assert False, "Expected an error but got none."
++ 
++@@ -178,7 +178,7 @@
++     try:
++         c.verify(double_plaintext_sig)
++     except gpg.errors.GPGMEError as e:
++-        assert e.getcode() == gpg.errors.BAD_DATA
+++        assert e.getcode() != gpg.errors.NO_ERROR
++     else:
++         assert False, "Expected an error but got none."
++ 
