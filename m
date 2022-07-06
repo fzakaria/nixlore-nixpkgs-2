@@ -1,15 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh_gssapi: 8.4p1 -> 9.0p1
-Date: Wed, 06 Jul 2022 21:58:37 +0000
-Message-ID: <180330.merged.1657144717@nixpkgs.nixlore.dev>
-In-Reply-To: <180330@nixpkgs.nixlore.dev>
-References: <180330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] adl: init at 3.0.1
+Date: Wed, 06 Jul 2022 22:01:21 +0000
+Message-ID: <180406.c1176793561@nixpkgs.nixlore.dev>
+In-Reply-To: <180406@nixpkgs.nixlore.dev>
+References: <180406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180330
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180406#issuecomment-1176793561
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f514d443a1fd276a489f1efacc140f29c5d341c4.
+Result of `nixpkgs-review pr 180406` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- adl
