@@ -1,15 +1,17 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_yabridge,_yabridgectl:_3.8.0_=E2=86=92_3.8.1?=
-Date: Sun, 03 Jul 2022 09:52:37 +0000
-Message-ID: <170006.c1173049444@nixpkgs.nixlore.dev>
-In-Reply-To: <170006@nixpkgs.nixlore.dev>
-References: <170006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonic-pi: use supercollider with sc3-plugins
+Date: Wed, 06 Jul 2022 13:45:00 +0000
+Message-ID: <169851.c1176241248@nixpkgs.nixlore.dev>
+In-Reply-To: <169851@nixpkgs.nixlore.dev>
+References: <169851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170006#issuecomment-1173049444
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169851#issuecomment-1176241248
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/179724 seems it doesn't build for everyone unfortunately.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/972
