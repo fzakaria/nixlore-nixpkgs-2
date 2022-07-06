@@ -1,15 +1,27 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexRaw: 1.27.1.5916-6b0e31a64 -> 1.27.2.5929-a806c5905
-Date: Wed, 06 Jul 2022 10:41:40 +0000
-Message-ID: <180333.closed.1657104100@nixpkgs.nixlore.dev>
-In-Reply-To: <180333@nixpkgs.nixlore.dev>
-References: <180333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goda: init at 0.5.1
+Date: Wed, 06 Jul 2022 11:10:44 +0000
+Message-ID: <180317.rc914715083@nixpkgs.nixlore.dev>
+In-Reply-To: <180317.rc914653348@nixpkgs.nixlore.dev>
+References: <180317@nixpkgs.nixlore.dev> <180317.rc914653348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180333
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180317#discussion_r914715083
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/tools/goda/default.nix b/pkgs/development/tools/goda/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    owner = "loov";
+> +    repo = "goda";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-tXXUDeqGjv6T2eI/VJ+kwPKJLT7D1nO9BaKN5FHS34I=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-OyQEw6mRrRneo3T8wns0doU4lxJYEoilTd30xctLBJ4=";
+> +
+
+Thanks for the suggestion! Will do
