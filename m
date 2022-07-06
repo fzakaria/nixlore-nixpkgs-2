@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.azure-eventgrid: 4.8.0 -> 4.9.0
-Date: Wed, 06 Jul 2022 14:18:00 +0000
-Message-ID: <180349.patch.f447c0cad894@nixpkgs.nixlore.dev>
-In-Reply-To: <180349@nixpkgs.nixlore.dev>
-References: <180349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zafiro-icons: 1.1 -> 1.2
+Date: Wed, 06 Jul 2022 14:18:33 +0000
+Message-ID: <180332.r1030181749@nixpkgs.nixlore.dev>
+In-Reply-To: <180332@nixpkgs.nixlore.dev>
+References: <180332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180349/commits/f447c0cad89455b4096131830dede19b5e2213a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180332#pullrequestreview-1030181749
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/azure-eventgrid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/azure-eventgrid/default.nix b/pkgs/development/python-modules/azure-eventgrid/default.nix
-index 861f9ccd0f9b..99e9198c4fea 100644
---- a/pkgs/development/python-modules/azure-eventgrid/default.nix
-+++ b/pkgs/development/python-modules/azure-eventgrid/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-eventgrid";
--  version = "4.8.0";
-+  version = "4.9.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    hash = "sha256-8jEtTQTUJLSa2iuA/Sgirgcm8kbwWOT11O1n46CLouw=";
-+    hash = "sha256-ueuOxhNATK6o/Vue+x5vtP0ac3CQellkuyQmSrq7tqQ=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
