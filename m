@@ -1,29 +1,36 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rPackages: CRAN and BioC update
-Date: Tue, 05 Jul 2022 23:56:46 +0000
-Message-ID: <180294.patch.09528e6db80e@nixpkgs.nixlore.dev>
-In-Reply-To: <180294@nixpkgs.nixlore.dev>
-References: <180294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.yq: 2.14.0 -> 3.0.2
+Date: Wed, 06 Jul 2022 00:38:49 +0000
+Message-ID: <180292.r1029349814@nixpkgs.nixlore.dev>
+In-Reply-To: <180292@nixpkgs.nixlore.dev>
+References: <180292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180294/commits/09528e6db80e34dbc764550c8cb1f6383f26168f
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180292#pullrequestreview-1029349814
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../r-modules/bioc-annotation-packages.nix    |    1 +
- .../r-modules/bioc-experiment-packages.nix    |   10 +-
- pkgs/development/r-modules/bioc-packages.nix  |  280 +-
- pkgs/development/r-modules/cran-packages.nix  | 4304 +++++++++--------
- 4 files changed, 2427 insertions(+), 2168 deletions(-)
+Approved.
 
-[nixlore: this patch is 2657694 bytes, so its hunks are left out. The file headers below are complete.]
+Result of `nixpkgs-review pr 180292` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/r-modules/bioc-annotation-packages.nix b/pkgs/development/r-modules/bioc-annotation-packages.nix
-diff --git a/pkgs/development/r-modules/bioc-experiment-packages.nix b/pkgs/development/r-modules/bioc-experiment-packages.nix
-diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
-diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
+  1 package marked as broken and skipped:
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/09528e6db80e34dbc764550c8cb1f6383f26168f.patch
+- stubby
+
+  2 packages built:
+
+- yq (python310Packages.yq)
+- python39Packages.yq
+```
+echo 'foo: 0' | yq
+{
+  "foo": 0
+}
+```
+Potential compatibility break in yq 3.0:
+> yq now uses the YAML 1.2 grammar when parsing and rendering YAML documents. This means bare literals like “on”, “no”, and “12:34:56” are interpreted as strings. (Fix interrupted release)
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
