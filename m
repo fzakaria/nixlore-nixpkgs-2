@@ -1,41 +1,53 @@
-From: "maisem" <maisem@users.noreply.github.com>
+From: "Maisem Ali" <maisem@tailscale.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tailscale: 1.26.1 -> 1.26.2
-Date: Wed, 06 Jul 2022 16:20:18 +0000
-Message-ID: <180364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tailscale: 1.26.1 -> 1.26.2
+Date: Wed, 06 Jul 2022 16:20:19 +0000
+Message-ID: <180364.patch.9f31bcc45b56@nixpkgs.nixlore.dev>
+In-Reply-To: <180364@nixpkgs.nixlore.dev>
+References: <180364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180364/commits/9f31bcc45b56649e978c512fe4f2d675adcf32c6
 X-GitHub-Login: maisem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also add dependencies for Tailscale SSH to function correctly.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180364
-base-commit: 1bf922e038ec816ba7238c786e4c89e216933308
+ pkgs/servers/tailscale/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index dd2fc355dc6a..5678502454ab 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -1,16 +1,16 @@
+-{ lib, stdenv, buildGoModule, fetchFromGitHub, makeWrapper, iptables, iproute2, procps }:
++{ lib, stdenv, buildGoModule, fetchFromGitHub, makeWrapper, iptables, iproute2, procps, shadow, getent }:
+ 
+ buildGoModule rec {
+   pname = "tailscale";
+-  version = "1.26.1";
++  version = "1.26.2";
+ 
+   src = fetchFromGitHub {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    sha256 = "sha256-3WBvJI9uyzreUbk8ROYxXQgvttZ95OEepdzA4ZhdaJ0=";
++    sha256 = "sha256:0axcqkqrj4l8c63fd316hp0wlndrbry9x3wml7ssah491f4f3g9w";
+   };
+-  vendorSha256 = "sha256-NHmMkYfGgAEFjvFvKaPoaAuzeDbTJAw+85fZcxVA2jY=";
++  vendorSha256 = "sha256:0b04ihp5ds8vcqv78kjdz5ffn91yid0pn0aq54jawdd4cfb6bmji";
+ 
+   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
+ 
+@@ -23,7 +23,7 @@ buildGoModule rec {
+   doCheck = false;
+ 
+   postInstall = lib.optionalString stdenv.isLinux ''
+-    wrapProgram $out/bin/tailscaled --prefix PATH : ${lib.makeBinPath [ iproute2 iptables ]}
++    wrapProgram $out/bin/tailscaled --prefix PATH : ${lib.makeBinPath [ iproute2 iptables getent shadow ]}
+     wrapProgram $out/bin/tailscale --suffix PATH : ${lib.makeBinPath [ procps ]}
+ 
+     sed -i -e "s#/usr/sbin#$out/bin#" -e "/^EnvironmentFile/d" ./cmd/tailscaled/tailscaled.service
