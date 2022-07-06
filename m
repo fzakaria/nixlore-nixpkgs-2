@@ -1,48 +1,41 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "MaeIsBad" <MaeIsBad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luna-icons: 2.0 -> 2.1
-Date: Wed, 06 Jul 2022 12:58:03 +0000
-Message-ID: <180341.patch.9bcf3d822842@nixpkgs.nixlore.dev>
-In-Reply-To: <180341@nixpkgs.nixlore.dev>
-References: <180341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomecast: 1.9.11 -> unstable-2022-04-23
+Date: Wed, 06 Jul 2022 12:59:20 +0000
+Message-ID: <180342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180341/commits/9bcf3d8228426bc99e951c4f0490e5f74d2997c3
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180342
+X-GitHub-Login: MaeIsBad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/luna-icons/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The gnomecast pypi package is outdated(see: https://github.com/keredson/gnomecast/issues/178) and doesn't work with the PyChromecast version in nixpkgs(https://github.com/keredson/gnomecast/issues/171).
+Without this commit gnomecast doesn't work at all, so if this PR is rejected I think gnomecast should be marked as broken.
+###### Description of changes
 
-diff --git a/pkgs/data/icons/luna-icons/default.nix b/pkgs/data/icons/luna-icons/default.nix
-index ed87d6a8ad85..7efc6059bb87 100644
---- a/pkgs/data/icons/luna-icons/default.nix
-+++ b/pkgs/data/icons/luna-icons/default.nix
-@@ -1,5 +1,5 @@
- { lib
--, stdenv
-+, stdenvNoCC
- , fetchFromGitHub
- , gtk3
- , breeze-icons
-@@ -8,15 +8,15 @@
- , gitUpdater
- }:
- 
--stdenv.mkDerivation rec {
-+stdenvNoCC.mkDerivation rec {
-   pname = "luna-icons";
--  version = "2.0";
-+  version = "2.1";
- 
-   src = fetchFromGitHub {
-     owner = "darkomarko42";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-aNN7ZoD4hZTw39Rwef4HRHzNzCM6O8Ev+37jZOfzN7s=";
-+    sha256 = "sha256-zxaay4hwKgb9WWhPNG/s9JekltAvRNYmObeoTJi6Po0=";
-   };
- 
-   nativeBuildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180342
+base-commit: 523cdb25c5dcef979e8321d3fd80303e69a06403
