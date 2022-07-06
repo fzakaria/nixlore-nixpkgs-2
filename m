@@ -1,43 +1,36 @@
-From: "kouyk" <kouyk@users.noreply.github.com>
+From: "Steven Kou" <skykinetic@stevenkou.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vivaldi: 5.3.2679.61-1 -> 5.3.2679.68-1
-Date: Wed, 06 Jul 2022 15:41:29 +0000
-Message-ID: <180358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vivaldi: 5.3.2679.61-1 -> 5.3.2679.68-1
+Date: Wed, 06 Jul 2022 15:41:30 +0000
+Message-ID: <180358.patch.f25ae9227e06@nixpkgs.nixlore.dev>
+In-Reply-To: <180358@nixpkgs.nixlore.dev>
+References: <180358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180358/commits/f25ae9227e06e528bd162ad309049f731aa10c62
 X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Chromium and proprietary codecs version bump, the former helps mitigate CVE-2022-2294.
-
-https://vivaldi.com/blog/desktop/minor-update-eight-5-3/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180358
-base-commit: c1f05af680f2a1de3abaf1ecc34f1100932b60f7
+ pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index 35f0712d9abc..9d29fc6c0bbc 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -20,11 +20,11 @@ let
+   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
+ in stdenv.mkDerivation rec {
+   pname = "vivaldi";
+-  version = "5.3.2679.61-1";
++  version = "5.3.2679.68-1";
+ 
+   src = fetchurl {
+     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}_amd64.deb";
+-    sha256 = "0cxsdcksv29dxync8rxrn30kr68qzf615085nhkk0ava7jdlvz9g";
++    sha256 = "0dfpxjr1sknkppazmw6dwrczv6gvh14nyc3la3q1y7cdzp95jpx3";
+   };
+ 
+   unpackPhase = ''
