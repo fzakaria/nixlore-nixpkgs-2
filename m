@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-graft: init at 0.2.6
-Date: Wed, 06 Jul 2022 19:19:06 +0000
-Message-ID: <179518.merged.1657135146@nixpkgs.nixlore.dev>
-In-Reply-To: <179518@nixpkgs.nixlore.dev>
-References: <179518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordzy-cursor-theme: 0.1.0 -> 0.6.0
+Date: Wed, 06 Jul 2022 19:36:26 +0000
+Message-ID: <179488.r1030605397@nixpkgs.nixlore.dev>
+In-Reply-To: <179488@nixpkgs.nixlore.dev>
+References: <179488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179518
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179488#pullrequestreview-1030605397
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14445422a6c79ac7eecf2deb457ab5b150b1062c.
+Approved.
+
+Nice change with `stdenvNoCC`.
+I am not sure why we wanted to change it from `index.theme` to `cursor.theme` 🤷‍♂️
+The package builds and the files are there, so if it works for you I think it is fine.
+
+Reviewed-by: Alexnortung <Alexnortung@users.noreply.github.com>
