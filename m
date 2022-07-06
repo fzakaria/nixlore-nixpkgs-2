@@ -1,39 +1,58 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terraform-providers: updates
-Date: Wed, 06 Jul 2022 20:44:10 +0000
-Message-ID: <180394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terraform-providers.equinix: 1.5.0 -> 1.6.0
+Date: Wed, 06 Jul 2022 20:44:11 +0000
+Message-ID: <180394.patch.6e314e836ca2@nixpkgs.nixlore.dev>
+In-Reply-To: <180394@nixpkgs.nixlore.dev>
+References: <180394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180394/commits/6e314e836ca2c153b36f43a1a505c63671947c42
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180394
-base-commit: 86de228c5d52954a2cfdad943a8793f04f626dc8
+ .../networking/cluster/terraform-providers/default.nix   | 9 ---------
+ .../cluster/terraform-providers/providers.json           | 8 ++++----
+ 2 files changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+index aad384f5ba0d..0dc1c9c1e65c 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+@@ -60,15 +60,6 @@ let
+   special-providers =
+     {
+       brightbox = automated-providers.brightbox.override { mkProviderGoModule = buildGo118Module; };
+-      # remove with >= 1.6.0
+-      # https://github.com/equinix/terraform-provider-equinix/commit/5b4d6415d23dc2ee56988c4b1458fbb51c8cc750
+-      equinix = automated-providers.equinix.overrideAttrs (a: {
+-        src = a.src.overrideAttrs (a: {
+-          postFetch = (a.postFetch or "") + lib.optionalString (!stdenv.isDarwin) ''
+-            rm $out/cmd/migration-tool/README.md
+-          '';
+-        });
+-      });
+       # mkisofs needed to create ISOs holding cloud-init data,
+       # and wrapped to terraform via deecb4c1aab780047d79978c636eeb879dd68630
+       libvirt = automated-providers.libvirt.overrideAttrs (_: { propagatedBuildInputs = [ cdrtools ]; });
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index a16d739f0e93..696b9d9f2655 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -367,10 +367,10 @@
+     "owner": "equinix",
+     "provider-source-address": "registry.terraform.io/equinix/equinix",
+     "repo": "terraform-provider-equinix",
+-    "rev": "v1.5.0",
+-    "sha256": "sha256-+NrEP5x9/ymNb2qSdMyHNu7rjUtYxDT5Nv70vMxfTJw=",
+-    "vendorSha256": "sha256-5MSZ4Mw6P5cI+COOq5SLTXqaVTr+zOix+w983rgcS+g=",
+-    "version": "1.5.0"
++    "rev": "v1.6.0",
++    "sha256": "sha256-wvx0dZS38i5B7Jpaaa9iuv93PyzNAaKCxxU8OxklOhE=",
++    "vendorSha256": "sha256-tWMmwCFWwRvsFC/Bu4Eax+uopxN3ijRP9qr35bcg6qQ=",
++    "version": "1.6.0"
+   },
+   "exoscale": {
+     "owner": "exoscale",
