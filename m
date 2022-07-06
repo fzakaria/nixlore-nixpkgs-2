@@ -1,19 +1,15 @@
-From: "sinuscosinustan" <sinuscosinustan@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] frece: init at 1.0.6
-Date: Wed, 06 Jul 2022 12:38:32 +0000
-Message-ID: <180334.c1176172059@nixpkgs.nixlore.dev>
-In-Reply-To: <180334@nixpkgs.nixlore.dev>
-References: <180334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: add patch disallowing compressed signatures and certificates
+Date: Wed, 06 Jul 2022 12:40:56 +0000
+Message-ID: <180336.merged.1657111256@nixpkgs.nixlore.dev>
+In-Reply-To: <180336@nixpkgs.nixlore.dev>
+References: <180336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180334#issuecomment-1176172059
-X-GitHub-Login: sinuscosinustan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180336
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- frece
+Merged into staging-next as 268c675c85092aa83113dbab787505ace0602072.
