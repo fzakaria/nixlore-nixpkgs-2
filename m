@@ -1,42 +1,31 @@
-From: "Tom Siewert" <tom@siewert.io>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hcloud: 1.29.5 -> 1.30.0
-Date: Wed, 06 Jul 2022 07:43:41 +0000
-Message-ID: <180324.patch.e085e49dfc88@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hcloud: add fish to shell autocompletion
+Date: Wed, 06 Jul 2022 07:43:42 +0000
+Message-ID: <180324.patch.c6f4b2477057@nixpkgs.nixlore.dev>
 In-Reply-To: <180324@nixpkgs.nixlore.dev>
 References: <180324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180324/commits/e085e49dfc8807692c325b4b501612cc0943ca45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180324/commits/c6f4b24770571ad9847ef858fb3384a3b1ecdf10
 X-GitHub-Login: sinuscosinustan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/hcloud/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/hcloud/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/hcloud/default.nix b/pkgs/development/tools/hcloud/default.nix
-index e311a4b8107c..c8d42b24ddf9 100644
+index c8d42b24ddf9..1b6489a74c82 100644
 --- a/pkgs/development/tools/hcloud/default.nix
 +++ b/pkgs/development/tools/hcloud/default.nix
-@@ -2,16 +2,16 @@
+@@ -21,7 +21,7 @@ buildGoModule rec {
+   nativeBuildInputs = [ installShellFiles ];
  
- buildGoModule rec {
-   pname = "hcloud";
--  version = "1.29.5";
-+  version = "1.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "hetznercloud";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-a+AXWr/60VFdNk+UkDYRXo5ib8LvaCVpjNi1GFrRVho=";
-+    sha256 = "sha256-mbMrXPQg5yUhmfJ3ztrXD/NKmwJKkZFFPu+utrsaPEc=";
-   };
- 
--  vendorSha256 = "sha256-iJnjmfP9BcT+OXotbS2+OSWGxQaMXwdlR1WTi04FesM=";
-+  vendorSha256 = "sha256-++uvg/vXRX2lPU4CmqAcLWbsWBXZHXaXO4qXEaq90T4";
- 
-   ldflags = [
-     "-s" "-w"
+   postInstall = ''
+-    for shell in bash zsh; do
++    for shell in bash fish zsh; do
+       $out/bin/hcloud completion $shell > hcloud.$shell
+       installShellCompletion hcloud.$shell
+     done
