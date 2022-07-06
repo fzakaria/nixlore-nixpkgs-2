@@ -1,15 +1,17 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tools/admin/salt: Fix with ZeroMQ 23.0.0 and newer
-Date: Wed, 06 Jul 2022 13:16:14 +0000
-Message-ID: <179930.r1030077868@nixpkgs.nixlore.dev>
-In-Reply-To: <179930@nixpkgs.nixlore.dev>
-References: <179930@nixpkgs.nixlore.dev>
+Subject: Re: yabridge-3.8.1 fails to build
+Date: Wed, 06 Jul 2022 13:17:50 +0000
+Message-ID: <179724.c1176211675@nixpkgs.nixlore.dev>
+In-Reply-To: <179724@nixpkgs.nixlore.dev>
+References: <179724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179930#pullrequestreview-1030077868
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179724#issuecomment-1176211675
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the fix, just one nit.
+> Probably worth bumping the package to version 4.x? The changelog mentions dropping boost entirely.
+
+Oh yep! I'll take a look at bumping this to 4.0.2. It doesn't look trivial though based on the 4.x release notes. I'll see how far I get, and if takes too long, I think we should just pin the boost version.
