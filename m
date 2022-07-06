@@ -1,41 +1,27 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wipefreespace: init at 2.5
-Date: Tue, 05 Jul 2022 23:35:27 +0000
-Message-ID: <180132.rc914284009@nixpkgs.nixlore.dev>
-In-Reply-To: <180132.rc913663545@nixpkgs.nixlore.dev>
-References: <180132@nixpkgs.nixlore.dev> <180132.rc913663545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xprompt: init at 2.5.0
+Date: Wed, 06 Jul 2022 00:28:02 +0000
+Message-ID: <180271.rc914302601@nixpkgs.nixlore.dev>
+In-Reply-To: <180271.patch.234be397d653@nixpkgs.nixlore.dev>
+References: <180271@nixpkgs.nixlore.dev> <180271.patch.234be397d653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180132#discussion_r914284009
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180271#discussion_r914302601
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/wipefreespace/default.nix b/pkgs/tools/filesystems/wipefreespace/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/tools/X11/xprompt/default.nix b/pkgs/tools/X11/xprompt/default.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +  # missed: FAT12/16/32 MinixFS HFS+ OCFS
-> +  buildInputs = [
-> +    e2fsprogs
-> +    ntfs3g
-> +    xfsprogs
-> +    reiserfsprogs
-> +    reiser4progs
-> +    jfsutils
+> +
+> +  postPatch =
+> +    let
+> +      configFile =
+> +        if lib.isDerivation conf || builtins.isPath conf
+> +        then conf else writeText "config.h" conf;
+> +    in
+> +    lib.optionalString (conf != null) "mv ${configFile} config.h";
 
-@OPNA2608 thanks; I've fixed reiser4 and JFS; removed attempt to use reiser3.
-
-Right now it is configured like:
-```
- *      Ext2/3/4: yes
- *      NTFS: yes
- *      XFS: yes
- *      ReiserFSv3: no (library missing or unusable)
- *      Reiser4: yes
- *      FAT12/16/32: no (library missing or unusable)
- *      MinixFS: no (library missing or unusable)
- *      JFS: yes
- *      HFS+: no (library missing or unusable)
- *      OCFS: no (library missing or unusable)
-```
+Do you want to actually move the file that was created in the store? `ln` / `cp` seems more appropriate to me.
