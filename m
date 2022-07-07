@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "psydvl" <psydvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixel: init at 4.1.0
-Date: Thu, 23 Jun 2022 22:45:14 +0000
-Message-ID: <167246.merged.1656024314@nixpkgs.nixlore.dev>
-In-Reply-To: <167246@nixpkgs.nixlore.dev>
-References: <167246@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_bottles:_creating_a_non-custom_bottle_gets_stuck_on_"Settin?= =?utf-8?q?g_Windows_version=E2=80=A6"?=
+Date: Thu, 07 Jul 2022 08:14:25 +0000
+Message-ID: <167179.c1177234390@nixpkgs.nixlore.dev>
+In-Reply-To: <167179@nixpkgs.nixlore.dev>
+References: <167179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167246
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167179#issuecomment-1177234390
+X-GitHub-Login: psydvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ee36a0de700998569f9f68e402eb27139c78083.
+Is it still relevant?
