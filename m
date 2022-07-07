@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] apple_sdk_11_0: make available for use on x86_64-darwin
-Date: Thu, 07 Jul 2022 11:54:49 +0000
-Message-ID: <176661.rc915785517@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jul 2022 12:00:07 +0000
+Message-ID: <176661.rc915789874@nixpkgs.nixlore.dev>
 In-Reply-To: <176661.rc915613338@nixpkgs.nixlore.dev>
 References: <176661@nixpkgs.nixlore.dev> <176661.rc915613338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176661#discussion_r915785517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176661#discussion_r915789874
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      inherit (pkgs.darwin.apple_sdk_11_0) stdenv;
 > +      darwin = pkgs.darwin.overrideScope (_: prev: { apple_sdk = prev.darwin.apple_sdk_11_0; });
 
-It does. I pushed an updated commit that overrides everything in the `darwin` attribute that is based on the SDK version. That’s: `Libsystem`, `LibsystemCross`, `libcharset`, `libunwind`, `objc4`, `configd`, `IOKit`, `Security`, and `CF`.
+Thinking about it, there’s a possible gap with e.g., `binutils`. The version in the `stdenv` is based on the SDK, but I’m not sure how far I should go looking for packages that may possibly need to override something.
