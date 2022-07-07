@@ -1,21 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: init at 0.1.1
-Date: Thu, 07 Jul 2022 16:06:33 +0000
-Message-ID: <180299.rc916048802@nixpkgs.nixlore.dev>
-In-Reply-To: <180299.r1031832025@nixpkgs.nixlore.dev>
-References: <180299@nixpkgs.nixlore.dev> <180299.r1031832025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update email for leo60228, add matrix and keys
+Date: Thu, 07 Jul 2022 16:06:39 +0000
+Message-ID: <180547.r1031832173@nixpkgs.nixlore.dev>
+In-Reply-To: <180547@nixpkgs.nixlore.dev>
+References: <180547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180299#discussion_r916048802
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180547#pullrequestreview-1031832173
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/bun/darwin.nix b/pkgs/development/web/bun/darwin.nix
-> @@ -0,0 +1,32 @@
-> +{ stdenv, fetchurl, unzip, openssl, stdenvNoCC, pname, version, meta }:
+Approved.
 
-```suggestion
-{ stdenvNoCC, fetchurl, unzip, openssl, pname, version, meta }:
-```
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
