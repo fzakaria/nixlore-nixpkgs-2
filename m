@@ -1,39 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] linux/hardened/patches/5.4: 5.4.202-hardened1 -> 5.4.203-hardened1
-Date: Thu, 07 Jul 2022 21:16:54 +0000
-Message-ID: <180584.patch.cc7d3f922842@nixpkgs.nixlore.dev>
-In-Reply-To: <180584@nixpkgs.nixlore.dev>
-References: <180584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-22.05] Linux kernel updates 2022-07-04
+Date: Thu, 07 Jul 2022 21:17:25 +0000
+Message-ID: <180563.merged.1657228645@nixpkgs.nixlore.dev>
+In-Reply-To: <180563@nixpkgs.nixlore.dev>
+References: <180563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180584/commits/cc7d3f92284261c2abfa6266de88e9ac428d583f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180563
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 8538e738adc5..c183b871ef8d 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.202-hardened1.patch",
--            "sha256": "1gkgipw7ic0l3gh6haylcyss46wbph7zhx91fdp4na20jy4dxrzv",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.202-hardened1/linux-hardened-5.4.202-hardened1.patch"
-+            "name": "linux-hardened-5.4.203-hardened1.patch",
-+            "sha256": "1wjh14vh929vjgw4kkcyvyc1w0c7v0mlv2ywycj6zv1klwxzfnbh",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.203-hardened1/linux-hardened-5.4.203-hardened1.patch"
-         },
--        "sha256": "0gak58h5l2d8rmbmjw48460bgqi73yf1m7swsbbhfsmbkvhvr8aw",
--        "version": "5.4.202"
-+        "sha256": "12kr55nf6pmb0d52x5r3ilfssyqng9s8cpnbm9aglv062ddkz4zw",
-+        "version": "5.4.203"
-     }
- }
+Merged into release-22.05 as e0b3cdac0dc02921079253a187e84c4a79593870.
