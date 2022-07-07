@@ -1,59 +1,37 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] LibreArp: 2.2 -> 2.4
-Date: Thu, 07 Jul 2022 05:21:58 +0000
-Message-ID: <180424.patch.f06686be1b37@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] mullvad-vpn: 2022.1 -> 2022.2
+Date: Thu, 07 Jul 2022 05:21:59 +0000
+Message-ID: <180424.patch.57ca6c3933ae@nixpkgs.nixlore.dev>
 In-Reply-To: <180424@nixpkgs.nixlore.dev>
 References: <180424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/f06686be1b37d49fcd7b86610ddd35ef7fe43b89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/57ca6c3933ae42a3ccc0e71c9f5921afe4f929cf
 X-GitHub-Login: IceCodeNew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/mullvad/mullvadvpn-app/releases/tag/2022.2
 ---
- pkgs/applications/audio/LibreArp/default.nix | 4 ++--
- pkgs/applications/audio/LibreArp/lv2.nix     | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/mullvad-vpn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/LibreArp/default.nix b/pkgs/applications/audio/LibreArp/default.nix
-index 2374059e95a8..0736745aaaf4 100644
---- a/pkgs/applications/audio/LibreArp/default.nix
-+++ b/pkgs/applications/audio/LibreArp/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
+index 97dc48f6e0d0..d1091068c6b4 100644
+--- a/pkgs/applications/networking/mullvad-vpn/default.nix
++++ b/pkgs/applications/networking/mullvad-vpn/default.nix
+@@ -43,11 +43,11 @@ in
  
  stdenv.mkDerivation rec {
-   pname = "LibreArp";
--  version = "2.2";
-+  version = "2.4";
+   pname = "mullvad-vpn";
+-  version = "2022.1";
++  version = "2022.2";
  
-   src = fetchFromGitLab {
-     owner = "LibreArp";
-     repo = "LibreArp";
-     rev = version;
--    hash = "sha256-jCUT/sflO9L57xRTqNR90RbwJ0uZ+xJVXnB3n+FhWBo=";
-+    hash = "sha256-jEpES68NuHhelUq/L46CxEeadk3LbuPZ72JaGDbw8fg=";
-     fetchSubmodules = true;
+   src = fetchurl {
+     url = "https://github.com/mullvad/mullvadvpn-app/releases/download/${version}/MullvadVPN-${version}_amd64.deb";
+-    sha256 = "0s12y9j75k59kqkcvfflb1v5p3ny7xgc1m5bd635lvql1bv46c3i";
++    sha256 = "sha256-h/c4aPH6E2TzbXGROpLJgF9uHYcjvKiW5upIobpJM9o=";
    };
  
-diff --git a/pkgs/applications/audio/LibreArp/lv2.nix b/pkgs/applications/audio/LibreArp/lv2.nix
-index ce70fd112f2f..b723683b7ec6 100644
---- a/pkgs/applications/audio/LibreArp/lv2.nix
-+++ b/pkgs/applications/audio/LibreArp/lv2.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "LibreArp-lv2";
--  version = "2.2";
-+  version = "2.4";
- 
-   src = fetchFromGitLab {
-     owner = "LibreArp";
-     repo = "LibreArp";
-     rev = "${version}-lv2";
--    hash = "sha256-j5SksuhC4ZXXILfOpwXNqIu5fO07a/6tiZ5qUo+p0Ug=";
-+    hash = "sha256-x+ZPiU/ZFzrXb8szMS9Ts4JEEyXYpM8CLZHT4lNJWY8=";
-     fetchSubmodules = true;
-   };
- 
+   nativeBuildInputs = [
