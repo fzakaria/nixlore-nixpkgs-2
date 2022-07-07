@@ -1,22 +1,21 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steamcmd shouldn't depend on X & GUI apps.
-Date: Thu, 07 Jul 2022 21:36:36 +0000
-Message-ID: <180591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyinsteon: 1.1.1 -> 1.1.2
+Date: Thu, 07 Jul 2022 21:36:57 +0000
+Message-ID: <180587.c1178255053@nixpkgs.nixlore.dev>
+In-Reply-To: <180587@nixpkgs.nixlore.dev>
+References: <180587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180591
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180587#issuecomment-1178255053
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-steamcmd depends on stream-run which depends on a huge list of GUI only apps and libraries.
+Result of `nixpkgs-review pr 180587` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Expected behavior
-steamcmd is a cli app mostly for setting up dedicated servers, so many of these dependencies are just bloat, especially on a space limited VPS.
+  3 packages built:
 
-@hrdinka @abbradar @tadfisher @jonringer @Atemu
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/180591
+- home-assistant-component-tests.insteon
+- python310Packages.pyinsteon
+- python39Packages.pyinsteon
