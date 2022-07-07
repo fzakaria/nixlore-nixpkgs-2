@@ -1,46 +1,27 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xpra service: fails to run
-Date: Thu, 07 Jul 2022 06:39:36 +0000
-Message-ID: <180435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: init at 0.1.1
+Date: Thu, 07 Jul 2022 06:40:52 +0000
+Message-ID: <180299.rc915511610@nixpkgs.nixlore.dev>
+In-Reply-To: <180299.patch.63a859c83514@nixpkgs.nixlore.dev>
+References: <180299@nixpkgs.nixlore.dev> <180299.patch.63a859c83514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180435
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180299#discussion_r915511610
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The xpra service fails to start when launched by systemd:
-```bash
--- Boot 7c19fcdc13774640b2327b084f8ba2aa --
-Jun 03 13:06:32 obscont display-manager[14304]: Warning: running as root
-Jun 03 13:06:32 obscont display-manager[14331]: /bin/sh: line 1: python3.9: command not found
-Jun 03 13:06:32 obscont display-manager[14304]: 2022-06-03 13:06:32,263 Error 127 running source script '/etc/profile'
-Jun 03 13:06:32 obscont display-manager[14304]: 2022-06-03 13:06:32,315 created tcp socket '0.0.0.0:10000'
-Jun 03 13:06:32 obscont display-manager[14304]: xpra initialization error:
-Jun 03 13:06:32 obscont display-manager[14304]:  failed to execute xvfb command ['xpra_Xdummy-for-Xpra-S14304', '-config', '/nix/store/fy2jmmps1m7xvg7xvd>
-Jun 03 13:06:32 obscont systemd[1]: display-manager.service: Main process exited, code=exited, status=1/FAILURE
-Jun 03 13:06:32 obscont systemd[1]: display-manager.service: Failed with result 'exit-code'.
-```
-However, it works when started manually. This behaviour occurs with both 22.05 and 22.11.
+> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +    homepage = "https://bun.sh";
+> +    changelog = "https://github.com/Jarred-Sumner/bun/releases/tag/bun-${version}";
+> +    description = "Incredibly fast JavaScript runtime, bundler, transpiler and package manager – all in one.";
+> +    longDescription = ''
+> +      All in one fast & easy-to-use tool. Instead of 1,000 node_modules for development, you only need bun.
+> +    '';
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ DAlperin ];
 
-### Notify maintainers
-@offline @numinit @mvnetbiz
-
-### Metadata
-```console
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.9, NixOS, 22.11 (Raccoon), 22.11pre389776.71a4f0dc3d8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.9.1`
- - channels(root): `"home-manager, nixos, nixpkgs"`
- - channels(spacekitteh): `"nixpkgs-22.05"`
- - nixpkgs: `/home/spacekitteh/.nix-defexpr/channels/nixpkgs`
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/180435
+Consider adding sourceType here, something like 'binary': https://github.com/NixOS/nixpkgs/pull/177280
