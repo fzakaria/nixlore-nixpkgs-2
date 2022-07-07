@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] earthly: 0.6.16 -> 0.6.19
-Date: Thu, 07 Jul 2022 15:49:38 +0000
-Message-ID: <180494.merged.1657208978@nixpkgs.nixlore.dev>
-In-Reply-To: <180494@nixpkgs.nixlore.dev>
-References: <180494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-whatfeatures: 0.9.6 -> 0.9.7
+Date: Thu, 07 Jul 2022 15:51:54 +0000
+Message-ID: <180459.r1031808092@nixpkgs.nixlore.dev>
+In-Reply-To: <180459@nixpkgs.nixlore.dev>
+References: <180459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180494
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180459#pullrequestreview-1031808092
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef7ee9db383198fc209088e894ef6e24eaccecac.
+Approved.
+
+Reviewed-by: bobrik <bobrik@users.noreply.github.com>
