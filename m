@@ -1,65 +1,42 @@
-From: "Martin Hardselius" <martin@hardselius.dev>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] jsonnet-language-server: init at 0.7.2
-Date: Thu, 07 Jul 2022 11:03:36 +0000
-Message-ID: <180493.patch.9dc9efefc458@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_032/100]_webkitgtk:_2.36.3_=E2=86=92_2.36.4?=
+Date: Thu, 07 Jul 2022 11:03:37 +0000
+Message-ID: <180493.patch.a238ca2853b5@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/9dc9efefc458309fceab286c5a2fae8dd0f65372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/a238ca2853b59b81fb3f2e4d7151295a0fd3935c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://webkitgtk.org/2022/07/05/webkitgtk2.36.4-released.html
+https://webkitgtk.org/security/WSA-2022-0006.html
 ---
- .../tools/jsonnet-language-server/default.nix | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/tools/jsonnet-language-server/default.nix
+ pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/jsonnet-language-server/default.nix b/pkgs/development/tools/jsonnet-language-server/default.nix
-new file mode 100644
-index 000000000000..1bd82f850199
---- /dev/null
-+++ b/pkgs/development/tools/jsonnet-language-server/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "jsonnet-language-server";
-+  version = "0.7.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "grafana";
-+    repo = "jsonnet-language-server";
-+    rev = "v${version}";
-+    sha256 = "sha256-hI8eGfHC7la52nImg6BaBxdl9oD/J9q3F3+xbsHrn30=";
-+  };
-+
-+  vendorSha256 = "sha256-UEQogVVlTVnSRSHH2koyYaR9l50Rn3075opieK5Fu7I=";
-+
-+  ldflags = [
-+    "-s -w -X 'main.version=${version}'"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/grafana/jsonnet-language-server";
-+    description = "Language Server Protocol server for Jsonnet";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ hardselius ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 708572206a04..35233b688d8d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18055,6 +18055,8 @@ with pkgs;
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index 3e2146899913..4ffbf24ad25e 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -67,7 +67,7 @@
  
-   jsonnet-bundler = callPackage ../development/tools/jsonnet-bundler { };
+ stdenv.mkDerivation rec {
+   pname = "webkitgtk";
+-  version = "2.36.3";
++  version = "2.36.4";
  
-+  jsonnet-language-server = callPackage ../development/tools/jsonnet-language-server { };
-+
-   jrsonnet = callPackage ../development/compilers/jrsonnet { };
+   outputs = [ "out" "dev" ];
  
-   go-jsonnet = callPackage ../development/compilers/go-jsonnet { };
+@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-cy/PjE7GRLjtKLRuu9fB66udngr+qb315dEnhq/EeNE=";
++    sha256 = "sha256-tr6+H4WkedlowZ5EpHBGIu+M72FjatGyQGt30Wri4qg=";
+   };
+ 
+   patches = lib.optionals stdenv.isLinux [
