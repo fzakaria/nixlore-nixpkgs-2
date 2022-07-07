@@ -1,36 +1,38 @@
-From: "kilianar" <mail@kilianar.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] osinfo-db: 20220214 -> 20220516
-Date: Thu, 07 Jul 2022 11:03:20 +0000
-Message-ID: <180493.patch.6723b43aa8c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] pyradio: 0.8.9.21 -> 0.8.9.22
+Date: Thu, 07 Jul 2022 11:03:21 +0000
+Message-ID: <180493.patch.72b001fd68cf@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/6723b43aa8c98a34dfe786b3a0f26c7f65aa0e30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/72b001fd68cff13d000a3f1e8be57722cb4a1284
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/osinfo-db/default.nix | 4 ++--
+ pkgs/applications/audio/pyradio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/osinfo-db/default.nix b/pkgs/data/misc/osinfo-db/default.nix
-index 4af6f3b4db40..bde4188154f7 100644
---- a/pkgs/data/misc/osinfo-db/default.nix
-+++ b/pkgs/data/misc/osinfo-db/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/applications/audio/pyradio/default.nix b/pkgs/applications/audio/pyradio/default.nix
+index 3a2037de32d5..9309ea2f8152 100644
+--- a/pkgs/applications/audio/pyradio/default.nix
++++ b/pkgs/applications/audio/pyradio/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "osinfo-db";
--  version = "20220214";
-+  version = "20220516";
+ python3Packages.buildPythonApplication rec {
+   pname = "pyradio";
+-  version = "0.8.9.21";
++  version = "0.8.9.22";
  
-   src = fetchurl {
-     url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.xz";
--    sha256 = "sha256-E+bJAOuCAPFmD4oe13Xs7NWgH9skv7bu4c5l3XvP06k=";
-+    sha256 = "sha256-1g9p2K/J3MU9dqL7aNVMJtH9w6giuVwYAd5Yw8Zs2m0=";
+   src = fetchFromGitHub {
+     owner = "coderholic";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-uaQG840R4twPkE3GYLpcF0MHVH5JaLn5CSAd1DrNOvQ=";
++    sha256 = "sha256-QBgXg2SNEQX1ngY+cEWqStC0zsFZ0Er81tuhTszbHWM=";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ installShellFiles ];
