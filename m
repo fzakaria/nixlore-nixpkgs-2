@@ -1,38 +1,39 @@
-From: "SuperSamus" <40663462+SuperSamus@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] Revert "amdvlk: 2022.Q2.2 -> 2022.Q2.3"
-Date: Thu, 07 Jul 2022 11:03:59 +0000
-Message-ID: <180493.patch.3248f32201ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] jc: 1.20.1 -> 1.20.2
+Date: Thu, 07 Jul 2022 11:04:00 +0000
+Message-ID: <180493.patch.a96092b642d1@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/3248f32201edaae264bc746e7992d22bdc81bfaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/a96092b642d1506c782866a8672ed7d44cbd3ba4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/amdvlk/default.nix | 4 ++--
+ pkgs/development/python-modules/jc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
-index 54bd91db3ae8..cafa505da621 100644
---- a/pkgs/development/libraries/amdvlk/default.nix
-+++ b/pkgs/development/libraries/amdvlk/default.nix
-@@ -22,13 +22,13 @@ let
+diff --git a/pkgs/development/python-modules/jc/default.nix b/pkgs/development/python-modules/jc/default.nix
+index 6017c7b83aee..ebbca4763a88 100644
+--- a/pkgs/development/python-modules/jc/default.nix
++++ b/pkgs/development/python-modules/jc/default.nix
+@@ -10,14 +10,14 @@
  
- in stdenv.mkDerivation rec {
-   pname = "amdvlk";
--  version = "2022.Q2.3";
-+  version = "2022.Q2.2";
+ buildPythonPackage rec {
+   pname = "jc";
+-  version = "1.20.1";
++  version = "1.20.2";
+   disabled = pythonOlder "3.6";
  
-   src = fetchRepoProject {
-     name = "${pname}-src";
-     manifest = "https://github.com/GPUOpen-Drivers/AMDVLK.git";
-     rev = "refs/tags/v-${version}";
--    sha256 = "Yd2juNdSP8TdSX9j/iXsC2xrIRzDEuXJbms91AqwjEc=";
-+    sha256 = "4LV6g2snT1usY+Ic9Hb/IwXAJQ97I9DigZCah6mwewA=";
+   src = fetchFromGitHub {
+     owner = "kellyjonbrazil";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-xsPz7v5+rIO88F1Y/inBSUwVnI7uKZrV2nzVvJ9L02A=";
++    sha256 = "sha256-ZhDk6JxgRASSezRkQ5KnRHKhQBykeZUpGCLW5zzLBSM=";
    };
  
-   buildInputs = [
+   propagatedBuildInputs = [ ruamel-yaml xmltodict pygments ];
