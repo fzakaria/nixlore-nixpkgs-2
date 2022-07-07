@@ -1,65 +1,35 @@
 From: "kilimnik" <mail@kilimnik.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] protoc-gen-connect-go: init at 0.1.1
-Date: Thu, 07 Jul 2022 17:16:20 +0000
-Message-ID: <180556.patch.a508339bc649@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add kilimnik
+Date: Thu, 07 Jul 2022 17:16:21 +0000
+Message-ID: <180556.patch.30744e35e046@nixpkgs.nixlore.dev>
 In-Reply-To: <180556@nixpkgs.nixlore.dev>
 References: <180556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180556/commits/a508339bc649d64e8e0cb7f13d53785253c0d02f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180556/commits/30744e35e0463ba94653d6ec3dcfdbaa08f5d4e5
 X-GitHub-Login: kilimnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/protoc-gen-connect-go/default.nix   | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/tools/protoc-gen-connect-go/default.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/tools/protoc-gen-connect-go/default.nix b/pkgs/development/tools/protoc-gen-connect-go/default.nix
-new file mode 100644
-index 000000000000..4bcf710e41ce
---- /dev/null
-+++ b/pkgs/development/tools/protoc-gen-connect-go/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "protoc-gen-connect-go";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "bufbuild";
-+    repo = "connect-go";
-+    rev = "v${version}";
-+    sha256 = "sha256-sChXmz88AV2uw7QqIj2kwrUStcOU91Bm+QOj0GQ075Y=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index babc392648cf..dd9f4f608757 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6705,6 +6705,12 @@
+     githubId = 845652;
+     name = "Kier Davis";
+   };
++  kilimnik = {
++    email = "mail@kilimnik.de";
++    github = "killercup";
++    githubId = 5883283;
++    name = "Daniel Kilimnik";
 +  };
-+
-+  vendorSha256 = "sha256-qf9Ni2eL7gyE3/B6Lkrzsfu6ajjKUdDr7DzMJif3wbg=";
-+
-+  subPackages = [ "cmd/protoc-gen-connect-go" ];
-+
-+  meta = with lib; {
-+    description = "Simple, reliable, interoperable. A better gRPC.";
-+    homepage = "https://github.com/bufbuild/connect-go";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ kilimnik ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 08e69df5d53e..8044e60df5cc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -472,6 +472,10 @@ with pkgs;
- 
-   protoc-gen-grpc-web = callPackage ../development/tools/protoc-gen-grpc-web { };
- 
-+  protoc-gen-connect-go = callPackage ../development/tools/protoc-gen-connect-go {
-+    buildGoModule = buildGo118Module;
-+  };
-+
-   protoc-gen-twirp = callPackage ../development/tools/protoc-gen-twirp { };
- 
-   protoc-gen-twirp_php = callPackage ../development/tools/protoc-gen-twirp_php { };
+   killercup = {
+     email = "killercup@gmail.com";
+     github = "killercup";
