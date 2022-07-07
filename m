@@ -1,36 +1,66 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Alexandre Acebedo" <alexandre@acebedo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] workflows/nixos-manual: Add command to run to error message
-Date: Thu, 07 Jul 2022 11:03:40 +0000
-Message-ID: <180493.patch.3a27c40463a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] papirus-folders: init at 1.12.0
+Date: Thu, 07 Jul 2022 11:03:41 +0000
+Message-ID: <180493.patch.2126944e0942@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/3a27c40463a0be4c0a8a656a68e8b36fa27a8b1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/2126944e09428a10729bb84c9e432fc530056bec
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/workflows/nixos-manual.yml | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/data/misc/papirus-folders/default.nix | 27 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/data/misc/papirus-folders/default.nix
 
-diff --git a/.github/workflows/nixos-manual.yml b/.github/workflows/nixos-manual.yml
-index a77b90260424..5453513a53a6 100644
---- a/.github/workflows/nixos-manual.yml
-+++ b/.github/workflows/nixos-manual.yml
-@@ -23,4 +23,12 @@ jobs:
-     - name: Check DocBook files generated from Markdown are consistent
-       run: |
-         nixos/doc/manual/md-to-db.sh
--        git diff --exit-code
-+        git diff --exit-code || {
-+          echo
-+          echo 'Generated manual files are out of date.'
-+          echo 'Please run'
-+          echo
-+          echo '    nixos/doc/manual/md-to-db.sh'
-+          echo
-+          exit 1
-+        }
+diff --git a/pkgs/data/misc/papirus-folders/default.nix b/pkgs/data/misc/papirus-folders/default.nix
+new file mode 100644
+index 000000000000..ce55a28aca15
+--- /dev/null
++++ b/pkgs/data/misc/papirus-folders/default.nix
+@@ -0,0 +1,27 @@
++{ lib, stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "papirus-folders";
++  version = "1.12.0";
++
++  src = fetchFromGitHub {
++    owner = "PapirusDevelopmentTeam";
++    repo = "papirus-folders";
++    rev = "v${version}";
++    sha256 = "sha256-ZZMEZCWO+qW76eqa+TgxWGVz69VkSCPcttLoCrH7ppY=";
++  };
++
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  meta = with lib; {
++    description = "A tool to change papirus icon theme color";
++    longDescription = ''
++      papirus-folders is a bash script that allows changing the color of
++      folders in Papirus icon theme and its forks (which based on version 20171007 and newer).
++    '';
++    homepage = "https://github.com/PapirusDevelopmentTeam/papirus-folders";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.aacebedo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7b2d834436f5..7b30907f6112 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25076,6 +25076,8 @@ with pkgs;
+     inherit (plasma5Packages) breeze-icons;
+   };
+ 
++  papirus-folders = callPackage ../data/misc/papirus-folders { };
++
+   plasma-overdose-kde-theme = callPackage ../data/themes/plasma-overdose-kde-theme { };
+ 
+   papis = with python3Packages; toPythonApplication papis;
