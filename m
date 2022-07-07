@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] libfido2: 1.10.0 -> 1.11.0 and refactor to enable NFC support via pcsc
-Date: Thu, 07 Jul 2022 20:14:31 +0000
-Message-ID: <179472.rc916246044@nixpkgs.nixlore.dev>
-In-Reply-To: <179472.patch.3b9048a3cefb@nixpkgs.nixlore.dev>
-References: <179472@nixpkgs.nixlore.dev> <179472.patch.3b9048a3cefb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/85] vscode-extensions.ms-python.python: 2022.0.1814523869 -> 2022.9.11791004
+Date: Thu, 07 Jul 2022 20:24:00 +0000
+Message-ID: <179530.c1178183357@nixpkgs.nixlore.dev>
+In-Reply-To: <179530@nixpkgs.nixlore.dev>
+References: <179530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179472#discussion_r916246044
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530#issuecomment-1178183357
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-> @@ -48,7 +48,7 @@ in stdenv.mkDerivation rec {
->      python3.pkgs.wrapPython
->    ];
->  
-> -  outputs = [ "out" "dev" ] ++ lib.optional doCheck "test";
-
-This will require corresponding changes to `postInstall`.
+I think we want to split up ``cheroot, cherrypy, httpretty, requests-toolbelt: remove openssl dep`` into multiple commits in case we need to revert one of them. Also the commit is quite bit and also converts a package to pytest.
