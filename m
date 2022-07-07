@@ -1,44 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gfold: 4.0.0 -> 4.0.1
-Date: Thu, 07 Jul 2022 14:58:53 +0000
-Message-ID: <180546.patch.d74cd24a03ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gfold: refactoring
+Date: Thu, 07 Jul 2022 14:58:54 +0000
+Message-ID: <180546.patch.a032fda79cfe@nixpkgs.nixlore.dev>
 In-Reply-To: <180546@nixpkgs.nixlore.dev>
 References: <180546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180546/commits/d74cd24a03ad1e9318ce101750bc9652802ba426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180546/commits/a032fda79cfeaf99865d1a85c3d9cb4763313254
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git-and-tools/gfold/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../version-management/git-and-tools/gfold/default.nix    | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/version-management/git-and-tools/gfold/default.nix b/pkgs/applications/version-management/git-and-tools/gfold/default.nix
-index c50fbc795018..88fa12ae12ad 100644
+index 88fa12ae12ad..1c0de2b585f2 100644
 --- a/pkgs/applications/version-management/git-and-tools/gfold/default.nix
 +++ b/pkgs/applications/version-management/git-and-tools/gfold/default.nix
-@@ -12,7 +12,7 @@
+@@ -10,12 +10,9 @@
+ , testers
+ }:
  
- let
+-let
++rustPlatform.buildRustPackage rec {
    pname = "gfold";
--  version = "4.0.0";
-+  version = "4.0.1";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage {
+   version = "4.0.1";
+-in
+-rustPlatform.buildRustPackage {
+-  inherit pname version;
+ 
+   src = fetchFromGitHub {
      owner = "nickgerace";
-     repo = pname;
-     rev = version;
--    sha256 = "1yh5173qhi9bd41zss9k21nm0xnr2sa918kvlyr5xvzhq47rrwz5";
-+    sha256 = "sha256-XOUXDuKLr8tESG2GJMl1kYsk2JRtQXzQyaO7d44Ajt8=";
+@@ -35,8 +32,7 @@ rustPlatform.buildRustPackage {
    };
  
--  cargoSha256 = "sha256-o2fMIlj+veTmhfqi7BVpxr3520SOwWLmVS2UU83EVjo=";
-+  cargoSha256 = "sha256-jkktXVgHtqQeMU+rPiT4fz0kTIHW07RukxCnFABlzgw=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
- 
+   meta = with lib; {
+-    description =
+-      "CLI tool to help keep track of your Git repositories, written in Rust";
++    description = "CLI tool for tracking Git repositories";
+     homepage = "https://github.com/nickgerace/gfold";
+     license = licenses.asl20;
+     maintainers = [ maintainers.shanesveller ];
