@@ -1,121 +1,39 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: A function `rebuildDependencyClosure` that produces an efficient closure for offline rebuilds
-Date: Thu, 07 Jul 2022 13:53:29 +0000
-Message-ID: <180529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopls: 0.8.4 -> 0.9.0
+Date: Thu, 07 Jul 2022 13:58:36 +0000
+Message-ID: <180530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180529
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180530
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Description of changes
 
-Some tests need to build configuration files and such in the sandbox. Currently, we manually list packages as extra dependencies in such tests, e.g.
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/dbf41bb61478283a3e1adc2f2d87d54723af445f/nixos/tests/installer.nix#L320-L353
-
-This tends to bitrot.
-
-A current alternative is to provide all of the build closure's outputs and sources. This doesn't bitrot, but it includes many paths that aren't used, such as ~10G of unpacked llvm sources.
-
-Instead, I propose to write a function that produces a closure that is specifically suited for a particular rebuild.
-
-```nix
-rebuildDependencyClosure =
-  { base # derivation representing a current or old version of a package, configuration `toplevel`, etc
-  , next # derivation representing a new version of a package, an altered configuration, etc
-  }:
-    # ...
-    # 1. compute which derivations are in next but not in base (by .drv store path)
-    # 2. write all the referenced outputs of those derivation to a file in `$out`
-```
-
-While this building block may have a use case in the package set, the main use case will be in NixOS tests.
-This can be facilitated by a new NixOS module that adds the required dependencies to `system.extraDependencies`.
-
-Here's a draft of the interface:
-
-```nix
-{ extendModules, lib, ... }:
-let
-  fixupRecursion = {
-    # avoid infinite recursion in the variations below
-    system.extraDependencies = lib.mkForce [];
-  };
-
-  variation = { ... }: {
-    options = {
-      base = mkOption {
-        type = extendModules { modules = [ fixupRecursion ]; };
-        # no default; use regular system if unset
-        visible = "shallow";
-        description = mdDoc ''
-          Optional configuration for the purpose of minimizing the build closure that this system retains.
-
-          Often the regular system configuration is a suitable base configuration and you only need to set `next`.
-
-          For example, if your configuration (the parent of this option) does include some package, you may want to avoid adding the build dependencies of that package. By adding it not just in `next` but also in `base`, the algorithm knows that it doesn't have to rebuild the package. Note that you should add the package in `next` as well. If you need the system to _reconfigure_ itself offline, also add some configuration to `next`.
-
-          For testing a service this may looks as follows
-
-          ```nix
-            {
-              # regular config does not enable the service
-              system.extraDependencyVariations.default.base = {
-                services.foo.enable = true;
-              };
-              system.extraDependencyVariations.default.next = {
-                services.foo.enable = true;
-                services.foo.settings.xyz = "dummy value";
-              };
-            }
-          ```
-        '';
-      };
-      next = mkOption {
-        type = extendModules { modules = [ fixupRecursion ]; }; # or extend `base`?
-        # no default, because unchanged config is not useful. Some config must be set by configuration author
-        description = ''
-          Additions to the configuration for which the build dependencies are computed so that similar configuration changes can be built offline.
-
-          For testing a service, this may look as follows:
-          ```nix
-            {
-              # regular config
-              services.foo.enable = true;
-              system.extraDependencyVariations.default.next = {
-                services.foo.settings.xyz = "dummy value";
-              };
-            }
-          ```
-        '';
-        visible = "shallow";
-      };
-    };
-  };
-in
-{
-  system.extraDependencyVariations = mkOption {
-    type = lazyAttrsOf (submodule variation);
-    description = ''
-      A set of updated configurations to ensure that the system can regenerate itself offline in certain ways.
-
-      Each variation comes with evaluation overhead, so we recommend to make as many changes as possible in `system.extraDependencyVariations.default.next`
-    '';
-  };
-}
-```
-
-
-
-**Metadata**
-
-* homepage URL:
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/180529
+GitHub: https://github.com/NixOS/nixpkgs/pull/180530
+base-commit: 64cc7abb6e54250618b45a6be88255cc33c0c716
