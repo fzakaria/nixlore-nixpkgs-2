@@ -1,106 +1,242 @@
 From: "Klemens Nanni" <klemens@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kde: sort apps alphabetically
-Date: Thu, 07 Jul 2022 21:52:27 +0000
-Message-ID: <180595.patch.ca0f9c1b9edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] konversation: Update/move to KDE Gear
+Date: Thu, 07 Jul 2022 21:52:28 +0000
+Message-ID: <180595.patch.a036d5f582dd@nixpkgs.nixlore.dev>
 In-Reply-To: <180595@nixpkgs.nixlore.dev>
 References: <180595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180595/commits/ca0f9c1b9edba2b054d2cc30233e7bc5f3aa81f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180595/commits/a036d5f582dd726bccb9e5d8d9b668b0a7972631
 X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes searching/adding new ones easier.
+1.7.7 from october 2020 was the last version before Konversation adapted
+the KDE Gear versioning schema, so move and thus update it accordingly.
 ---
- pkgs/applications/kde/default.nix | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+ pkgs/applications/kde/default.nix             |  1 +
+ pkgs/applications/kde/konversation.nix        | 73 ++++++++++++++++++
+ .../networking/irc/konversation/default.nix   | 77 -------------------
+ pkgs/top-level/aliases.nix                    | 18 ++---
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 83 insertions(+), 88 deletions(-)
+ create mode 100644 pkgs/applications/kde/konversation.nix
+ delete mode 100644 pkgs/applications/networking/irc/konversation/default.nix
 
 diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index cb661d438cf6..b5494ceffb63 100644
+index b5494ceffb63..146ee9b145a7 100644
 --- a/pkgs/applications/kde/default.nix
 +++ b/pkgs/applications/kde/default.nix
-@@ -78,8 +78,8 @@ let
-       akregator = callPackage ./akregator.nix {};
-       ark = callPackage ./ark {};
-       baloo-widgets = callPackage ./baloo-widgets.nix {};
--      bovo = callPackage ./bovo.nix {};
-       bomber = callPackage ./bomber.nix {};
-+      bovo = callPackage ./bovo.nix {};
-       calendarsupport = callPackage ./calendarsupport.nix {};
-       dolphin = callPackage ./dolphin.nix {};
-       dolphin-plugins = callPackage ./dolphin-plugins.nix {};
-@@ -120,13 +120,13 @@ let
-       kdegraphics-thumbnailers = callPackage ./kdegraphics-thumbnailers.nix {};
-       kdenetwork-filesharing = callPackage ./kdenetwork-filesharing.nix {};
-       kdenlive = callPackage ./kdenlive {};
--      kdepim-runtime = callPackage ./kdepim-runtime {};
-       kdepim-addons = callPackage ./kdepim-addons.nix {};
--      kdevelop-pg-qt = callPackage ./kdevelop/kdevelop-pg-qt.nix {};
--      kdevelop-unwrapped = callPackage ./kdevelop/kdevelop.nix {};
-+      kdepim-runtime = callPackage ./kdepim-runtime {};
-       kdev-php = callPackage ./kdevelop/kdev-php.nix {};
-       kdev-python = callPackage ./kdevelop/kdev-python.nix {};
-       kdevelop = callPackage ./kdevelop/wrapper.nix {};
-+      kdevelop-pg-qt = callPackage ./kdevelop/kdevelop-pg-qt.nix {};
-+      kdevelop-unwrapped = callPackage ./kdevelop/kdevelop.nix {};
-       kdf = callPackage ./kdf.nix {};
-       kdialog = callPackage ./kdialog.nix {};
-       kdiamond = callPackage ./kdiamond.nix {};
-@@ -142,10 +142,10 @@ let
-       kigo = callPackage ./kigo.nix {};
-       killbots = callPackage ./killbots.nix {};
-       kimap = callPackage ./kimap.nix {};
--      kipi-plugins = callPackage ./kipi-plugins.nix {};
--      kitinerary = callPackage ./kitinerary.nix {};
-       kio-extras = callPackage ./kio-extras.nix {};
-       kio-gdrive = callPackage ./kio-gdrive.nix {};
-+      kipi-plugins = callPackage ./kipi-plugins.nix {};
-+      kitinerary = callPackage ./kitinerary.nix {};
-       kldap = callPackage ./kldap.nix {};
-       kleopatra = callPackage ./kleopatra.nix {};
-       klettres = callPackage ./klettres.nix {};
-@@ -169,25 +169,25 @@ let
-       kollision = callPackage ./kollision.nix {};
-       kolourpaint = callPackage ./kolourpaint.nix {};
-       kompare = callPackage ./kompare.nix {};
-+      konqueror = callPackage ./konqueror.nix {};
-+      konquest = callPackage ./konquest.nix {};
+@@ -173,6 +173,7 @@ let
+       konquest = callPackage ./konquest.nix {};
        konsole = callPackage ./konsole.nix {};
        kontact = callPackage ./kontact.nix {};
++      konversation = callPackage ./konversation.nix {};
        kontactinterface = callPackage ./kontactinterface.nix {};
--      konquest = callPackage ./konquest.nix {};
--      konqueror = callPackage ./konqueror.nix {};
        korganizer = callPackage ./korganizer.nix {};
        kpat = callPackage ./kpat.nix {};
-       kpimtextedit = callPackage ./kpimtextedit.nix {};
--      ksmtp = callPackage ./ksmtp {};
--      ksquares = callPackage ./ksquares.nix {};
--      kqtquickcharts = callPackage ./kqtquickcharts.nix {};
-       kpkpass = callPackage ./kpkpass.nix {};
-       kpublictransport = callPackage ./kpublictransport.nix {};
--      kreversi = callPackage ./kreversi.nix {};
-+      kqtquickcharts = callPackage ./kqtquickcharts.nix {};
-       krdc = callPackage ./krdc.nix {};
-+      kreversi = callPackage ./kreversi.nix {};
-       krfb = callPackage ./krfb.nix {};
-       kruler = callPackage ./kruler.nix {};
-       kshisen = callPackage ./kshisen.nix {};
-+      ksmtp = callPackage ./ksmtp {};
-       kspaceduel = callPackage ./kspaceduel.nix {};
-+      ksquares = callPackage ./ksquares.nix {};
-       ksudoku = callPackage ./ksudoku.nix {};
-       ksystemlog = callPackage ./ksystemlog.nix {};
-       kteatime = callPackage ./kteatime.nix {};
-@@ -220,9 +220,9 @@ let
-       minuet = callPackage ./minuet.nix {};
-       okular = callPackage ./okular.nix {};
-       picmi = callPackage ./picmi.nix {};
--      pimcommon = callPackage ./pimcommon.nix {};
-       pim-data-exporter = callPackage ./pim-data-exporter.nix {};
-       pim-sieve-editor = callPackage ./pim-sieve-editor.nix {};
-+      pimcommon = callPackage ./pimcommon.nix {};
-       print-manager = callPackage ./print-manager.nix {};
-       rocs = callPackage ./rocs.nix {};
-       skanlite = callPackage ./skanlite.nix {};
+diff --git a/pkgs/applications/kde/konversation.nix b/pkgs/applications/kde/konversation.nix
+new file mode 100644
+index 000000000000..696a44a8d3b9
+--- /dev/null
++++ b/pkgs/applications/kde/konversation.nix
+@@ -0,0 +1,73 @@
++{ mkDerivation
++, lib
++, extra-cmake-modules
++, kdoctools
++, kbookmarks
++, karchive
++, kconfig
++, kconfigwidgets
++, kcoreaddons
++, kcrash
++, kdbusaddons
++, kemoticons
++, kglobalaccel
++, ki18n
++, kiconthemes
++, kidletime
++, kitemviews
++, knewstuff
++, knotifications
++, knotifyconfig
++, kwindowsystem
++, kio
++, kparts
++, kwallet
++, solid
++, sonnet
++, phonon
++, qtmultimedia
++}:
++
++mkDerivation {
++  pname = "konversation";
++
++  buildInputs = [
++    kbookmarks
++    karchive
++    kconfig
++    kconfigwidgets
++    kcoreaddons
++    kcrash
++    kdbusaddons
++    kdoctools
++    kemoticons
++    kglobalaccel
++    ki18n
++    kiconthemes
++    kidletime
++    kitemviews
++    knewstuff
++    knotifications
++    knotifyconfig
++    kwindowsystem
++    kio
++    kparts
++    kwallet
++    solid
++    sonnet
++    phonon
++    qtmultimedia
++  ];
++
++  nativeBuildInputs = [
++    extra-cmake-modules
++    kdoctools
++  ];
++
++  meta = {
++    description = "Integrated IRC client for KDE";
++    license = with lib.licenses; [ gpl2 ];
++    maintainers = with lib.maintainers; [ fridh ];
++    homepage = "https://konversation.kde.org";
++  };
++}
+diff --git a/pkgs/applications/networking/irc/konversation/default.nix b/pkgs/applications/networking/irc/konversation/default.nix
+deleted file mode 100644
+index 3c80ef09aaf7..000000000000
+--- a/pkgs/applications/networking/irc/konversation/default.nix
++++ /dev/null
+@@ -1,77 +0,0 @@
+-{ mkDerivation
+-, lib
+-, fetchurl
+-, fetchpatch
+-, extra-cmake-modules
+-, kdoctools
+-, kbookmarks
+-, karchive
+-, kconfig
+-, kconfigwidgets
+-, kcoreaddons
+-, kcrash
+-, kdbusaddons
+-, kemoticons
+-, kglobalaccel
+-, ki18n
+-, kiconthemes
+-, kidletime
+-, kitemviews
+-, knotifications
+-, knotifyconfig
+-, kwindowsystem
+-, kio
+-, kparts
+-, kwallet
+-, solid
+-, sonnet
+-, phonon
+-}:
+-
+-mkDerivation rec {
+-  pname = "konversation";
+-  version = "1.7.7";
+-
+-  src = fetchurl {
+-    url = "mirror://kde/stable/${pname}/${version}/src/${pname}-${version}.tar.xz";
+-    sha256 = "R+wWHBOFmBqLmdKMQZ6Iskgj3AG2j7FiOJSBiXTCGKc=";
+-  };
+-
+-  buildInputs = [
+-    kbookmarks
+-    karchive
+-    kconfig
+-    kconfigwidgets
+-    kcoreaddons
+-    kcrash
+-    kdbusaddons
+-    kdoctools
+-    kemoticons
+-    kglobalaccel
+-    ki18n
+-    kiconthemes
+-    kidletime
+-    kitemviews
+-    knotifications
+-    knotifyconfig
+-    kwindowsystem
+-    kio
+-    kparts
+-    kwallet
+-    solid
+-    sonnet
+-    phonon
+-  ];
+-
+-  nativeBuildInputs = [
+-    extra-cmake-modules
+-    kdoctools
+-  ];
+-
+-  meta = {
+-    description = "Integrated IRC client for KDE";
+-    license = with lib.licenses; [ gpl2 ];
+-    maintainers = with lib.maintainers; [ fridh ];
+-    homepage = "https://konversation.kde.org";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a9c0377ba5bc..b6e820312e37 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1651,15 +1651,15 @@ mapAliases ({
+     kgamma5 kget kgpg khelpcenter kig kigo killbots kinfocenter kitinerary
+     kleopatra klettres klines kmag kmail kmenuedit kmines kmix kmplot
+     knavalbattle knetwalk knights kollision kolourpaint kompare konsole kontact
+-    korganizer kpkpass krdc kreversi krfb kscreen kscreenlocker kshisen ksquares
+-    ksshaskpass ksystemlog kteatime ktimer ktorrent ktouch kturtle kwallet-pam
+-    kwalletmanager kwave kwayland-integration kwin kwrited marble milou minuet
+-    okular oxygen oxygen-icons5 picmi plasma-browser-integration plasma-desktop
+-    plasma-integration plasma-nano plasma-nm plasma-pa plasma-mobile
+-    plasma-systemmonitor plasma-thunderbolt plasma-vault plasma-workspace
+-    plasma-workspace-wallpapers polkit-kde-agent powerdevil qqc2-breeze-style
+-    sddm-kcm skanlite skanpage spectacle systemsettings xdg-desktop-portal-kde
+-    yakuake zanshin
++    konversation korganizer kpkpass krdc kreversi krfb kscreen kscreenlocker
++    kshisen ksquares ksshaskpass ksystemlog kteatime ktimer ktorrent ktouch
++    kturtle kwallet-pam kwalletmanager kwave kwayland-integration kwin kwrited
++    marble milou minuet okular oxygen oxygen-icons5 picmi
++    plasma-browser-integration plasma-desktop plasma-integration plasma-nano
++    plasma-nm plasma-pa plasma-mobile plasma-systemmonitor plasma-thunderbolt
++    plasma-vault plasma-workspace plasma-workspace-wallpapers polkit-kde-agent
++    powerdevil qqc2-breeze-style sddm-kcm skanlite skanpage spectacle
++    systemsettings xdg-desktop-portal-kde yakuake zanshin
+   ;
+ 
+   inherit (plasma5Packages.thirdParty)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6242b1ec4f96..47f4210a9b3b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28000,8 +28000,6 @@ with pkgs;
+ 
+   kondo = callPackage ../applications/misc/kondo { };
+ 
+-  konversation = libsForQt5.callPackage ../applications/networking/irc/konversation { };
+-
+   kooha = callPackage ../applications/video/kooha { };
+ 
+   # Qt 5.15 is not default on mac, tdesktop requires 5.15 (and kotatogram subsequently)
