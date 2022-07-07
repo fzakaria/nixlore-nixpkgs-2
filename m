@@ -1,42 +1,78 @@
-From: "ajs124" <git@ajs124.de>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] dovecot: fix CVE-2022-30550
-Date: Thu, 07 Jul 2022 11:04:10 +0000
-Message-ID: <180493.patch.6870d49feace@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] sonic-pi: use supercollider with sc3-plugins (#169851)
+Date: Thu, 07 Jul 2022 11:04:11 +0000
+Message-ID: <180493.patch.5ee415007381@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/6870d49feace5011d1ada61ce6600a141dca35fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/5ee415007381c4bcd5775f8262afa717844d95eb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/servers/mail/dovecot/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/audio/sonic-pi/default.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index 834844f96741..81d858d41b4c 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -2,6 +2,7 @@
- , bzip2, zlib, lz4, inotify-tools, pam, libcap, coreutils
- , clucene_core_2, icu, openldap, libsodium, libstemmer, cyrus_sasl
- , nixosTests
-+, fetchpatch
- # Auth modules
- , withMySQL ? false, libmysqlclient
- , withPgSQL ? false, postgresql
-@@ -57,6 +58,11 @@ stdenv.mkDerivation rec {
-     # so we can symlink plugins from several packages there.
-     # The symlinking needs to be done in NixOS.
-     ./2.3.x-module_dir.patch
-+    # fix CVE-2022-30550
-+    (fetchpatch {
-+      url = "https://github.com/dovecot/core/compare/7bad6a24%5E..a1022072.patch";
-+      hash = "sha256-aSyRcQreyA9j8QwkODHqPpRuS3vzouVatEWCqhh+r+8=";
-+    })
-   ];
+diff --git a/pkgs/applications/audio/sonic-pi/default.nix b/pkgs/applications/audio/sonic-pi/default.nix
+index b41bea58453c..26825f2dcc70 100644
+--- a/pkgs/applications/audio/sonic-pi/default.nix
++++ b/pkgs/applications/audio/sonic-pi/default.nix
+@@ -2,7 +2,6 @@
+ , lib
+ , qtbase
+ , fetchFromGitHub
+-, fftwSinglePrec
+ , ruby
+ , erlang
+ , aubio
+@@ -14,14 +13,11 @@
+ , boost
+ , bash
+ , jack2
+-, supercollider
++, supercollider-with-sc3-plugins
+ , qwt
+ }:
  
-   configureFlags = [
+ let
+-
+-  supercollider_single_prec = supercollider.override {  fftw = fftwSinglePrec; };
+-
+   pname = "sonic-pi";
+   version = "3.3.1";
+   src = fetchFromGitHub {
+@@ -62,7 +58,7 @@ mkDerivation rec {
+     qwt
+     ruby
+     aubio
+-    supercollider_single_prec
++    supercollider-with-sc3-plugins
+     boost
+     erlang
+     alsa-lib
+@@ -122,18 +118,18 @@ mkDerivation rec {
+   dontWrapQtApps = true;
+   preFixup = ''
+     wrapQtApp "$out/bin/sonic-pi" \
+-      --prefix PATH : ${lib.makeBinPath [ bash jack2 ruby supercollider erlang] }
++      --prefix PATH : ${lib.makeBinPath [ bash jack2 ruby supercollider-with-sc3-plugins erlang] }
+     makeWrapper \
+       $out/app/server/ruby/bin/sonic-pi-server.rb \
+       $out/bin/sonic-pi-server \
+-      --prefix PATH : ${lib.makeBinPath [ bash jack2 ruby supercollider erlang ] }
++      --prefix PATH : ${lib.makeBinPath [ bash jack2 ruby supercollider-with-sc3-plugins erlang ] }
+   '';
+ 
+   meta = {
+     homepage = "https://sonic-pi.net/";
+     description = "Free live coding synth for everyone originally designed to support computing and music lessons within schools";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ Phlogistique kamilchm c0deaddict sohalt ];
++    maintainers = with lib.maintainers; [ Phlogistique kamilchm c0deaddict sohalt lilyinstarlight ];
+     platforms = lib.platforms.linux;
+   };
+ }
