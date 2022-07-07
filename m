@@ -1,17 +1,15 @@
-From: "JustArchi" <JustArchi@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] archisteamfarm: 5.2.6.3 -> 5.2.7.7
-Date: Thu, 07 Jul 2022 12:33:56 +0000
-Message-ID: <179914.c1177539681@nixpkgs.nixlore.dev>
-In-Reply-To: <179914@nixpkgs.nixlore.dev>
-References: <179914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.52 -> 0.3.54
+Date: Thu, 07 Jul 2022 12:56:55 +0000
+Message-ID: <179736.c1177571282@nixpkgs.nixlore.dev>
+In-Reply-To: <179736@nixpkgs.nixlore.dev>
+References: <179736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179914#issuecomment-1177539681
-X-GitHub-Login: JustArchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179736#issuecomment-1177571282
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I find it weird though that none of the c# dependency files were updated
-
-Not weird, there were total of **[3 updates](https://github.com/JustArchiNET/ArchiSteamFarm/commits/main/Directory.Packages.props)**, out of which 2 are relevant only for `generic-netf` package which you have no ties with, and the other one was reverted due to issues :sunglasses:.
+0.3.54 is out with a bunch more fixes, we should just skip to that.
