@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvdb: 7.0.0 -> 9.1.0
-Date: Thu, 07 Jul 2022 13:03:28 +0000
-Message-ID: <180144.c1177580041@nixpkgs.nixlore.dev>
-In-Reply-To: <180144@nixpkgs.nixlore.dev>
-References: <180144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl_3: 3.0.4 -> 3.0.5; openssl_1_1: 1.1.1p -> 1.1.1q
+Date: Thu, 07 Jul 2022 13:06:46 +0000
+Message-ID: <180281.c1177584531@nixpkgs.nixlore.dev>
+In-Reply-To: <180281@nixpkgs.nixlore.dev>
+References: <180281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180144#issuecomment-1177580041
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180281#issuecomment-1177584531
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+3.0.5 is now on release-22.05.
