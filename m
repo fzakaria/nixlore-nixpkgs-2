@@ -1,38 +1,38 @@
 From: "Jiajie Chen" <c@jia.je>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] aws-c-event-stream: 0.2.7 -> 0.2.12
-Date: Thu, 07 Jul 2022 03:20:00 +0000
-Message-ID: <180422.patch.7b3b1790cab6@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] aws-c-http: 0.6.15 -> 0.6.17
+Date: Thu, 07 Jul 2022 03:20:01 +0000
+Message-ID: <180422.patch.ec591e72e7ef@nixpkgs.nixlore.dev>
 In-Reply-To: <180422@nixpkgs.nixlore.dev>
 References: <180422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180422/commits/7b3b1790cab6aadb87d9148e710d8ad57c20f868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180422/commits/ec591e72e7ef1531cc6dde0816bb77b724273aa4
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aws-c-event-stream/default.nix | 4 ++--
+ pkgs/development/libraries/aws-c-http/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-c-event-stream/default.nix b/pkgs/development/libraries/aws-c-event-stream/default.nix
-index 24cb52d61a67..64b91ca3a1df 100644
---- a/pkgs/development/libraries/aws-c-event-stream/default.nix
-+++ b/pkgs/development/libraries/aws-c-event-stream/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/aws-c-http/default.nix b/pkgs/development/libraries/aws-c-http/default.nix
+index 86ab4f4230e6..3022d6393815 100644
+--- a/pkgs/development/libraries/aws-c-http/default.nix
++++ b/pkgs/development/libraries/aws-c-http/default.nix
+@@ -10,13 +10,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "aws-c-event-stream";
--  version = "0.2.7";
-+  version = "0.2.12";
+   pname = "aws-c-http";
+-  version = "0.6.15";
++  version = "0.6.17";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = pname;
+     repo = "aws-c-http";
      rev = "v${version}";
--    sha256 = "sha256-8Du9Ib3MhPcgetBIi0k1NboaXxZh7iPNhDe7197JnHc=";
-+    sha256 = "sha256-I4DqsPmHsZsReoqAH0WMU5/XlM4LiaxpJrVVYdXnMZY=";
+-    sha256 = "sha256-WIKWF8G+fdX9MD6vQctM+5pDnR0/0TenabWE4PRteq8=";
++    sha256 = "sha256-NMioZ1D7PVTRZfTgx10xaGRP/X41gCdqHykv4xE9msc=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [
