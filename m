@@ -1,39 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] jc: 1.20.1 -> 1.20.2
-Date: Thu, 07 Jul 2022 11:04:00 +0000
-Message-ID: <180493.patch.a96092b642d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] tagainijisho: 1.0.3 -> 1.2.0
+Date: Thu, 07 Jul 2022 11:04:01 +0000
+Message-ID: <180493.patch.e332ad7a33e4@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/a96092b642d1506c782866a8672ed7d44cbd3ba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/e332ad7a33e4815fe730514598bea98d8ddd32d4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+qt4 -> qt5
 ---
- pkgs/development/python-modules/jc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../office/tagainijisho/default.nix             | 17 ++++++++++-------
+ pkgs/top-level/all-packages.nix                 |  2 +-
+ 2 files changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jc/default.nix b/pkgs/development/python-modules/jc/default.nix
-index 6017c7b83aee..ebbca4763a88 100644
---- a/pkgs/development/python-modules/jc/default.nix
-+++ b/pkgs/development/python-modules/jc/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/applications/office/tagainijisho/default.nix b/pkgs/applications/office/tagainijisho/default.nix
+index 7869b54a5f04..7211d4f9e562 100644
+--- a/pkgs/applications/office/tagainijisho/default.nix
++++ b/pkgs/applications/office/tagainijisho/default.nix
+@@ -1,16 +1,19 @@
+-{ lib, stdenv, fetchurl, qt4, cmake, sqlite }:
+-
+-stdenv.mkDerivation rec {
++{ lib, mkDerivation, fetchzip, qtbase, qttools, cmake, sqlite }:
++mkDerivation rec {
+   pname = "tagainijisho";
+-  version = "1.0.3";
++  version = "1.2.0";
  
- buildPythonPackage rec {
-   pname = "jc";
--  version = "1.20.1";
-+  version = "1.20.2";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "kellyjonbrazil";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-xsPz7v5+rIO88F1Y/inBSUwVnI7uKZrV2nzVvJ9L02A=";
-+    sha256 = "sha256-ZhDk6JxgRASSezRkQ5KnRHKhQBykeZUpGCLW5zzLBSM=";
+-  src = fetchurl {
++  src = fetchzip {
+     url = "https://github.com/Gnurou/tagainijisho/releases/download/${version}/tagainijisho-${version}.tar.gz";
+-    sha256 = "0kmg1940yiqfm4vpifyj680283ids4nsij9s750nrshwxiwwbqvg";
++    hash = "sha256-fLq4Wfpa7Wr62KvHztgLiXE8eopCq+wipgabFm2bq6w=";
    };
  
-   propagatedBuildInputs = [ ruamel-yaml xmltodict pygments ];
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ qt4 sqlite ];
++  buildInputs = [ qtbase qttools sqlite ];
++
++  cmakeFlags = [
++    "-DEMBED_SQLITE=OFF"
++  ];
+ 
+   meta = with lib; {
+     description = "A free, open-source Japanese dictionary and kanji lookup tool";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b758597249e2..0bd1a2186dbb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30286,7 +30286,7 @@ with pkgs;
+     inherit (haskell.packages.ghc8107) ghcWithPackages taffybar;
+   };
+ 
+-  tagainijisho = callPackage ../applications/office/tagainijisho {};
++  tagainijisho = libsForQt5.callPackage ../applications/office/tagainijisho {};
+ 
+   tahoe-lafs = callPackage ../tools/networking/p2p/tahoe-lafs {};
+ 
