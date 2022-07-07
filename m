@@ -1,43 +1,177 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] klee: 2.2 -> 2.3
-Date: Thu, 07 Jul 2022 09:06:54 +0000
-Message-ID: <180466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] klee: 2.2 -> 2.3
+Date: Thu, 07 Jul 2022 09:06:55 +0000
+Message-ID: <180466.patch.94a37008a6e6@nixpkgs.nixlore.dev>
+In-Reply-To: <180466@nixpkgs.nixlore.dev>
+References: <180466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180466/commits/94a37008a6e617cff10cab6239ebbf0fdd8e87fa
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-update and fix tests of `klee`.
-
-currently tests failing
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180466
-base-commit: 481597225a98eafe2c03b5ee53d0a21163f27aef
+ .../science/logic/klee/default.nix            | 60 +++++++------------
+ .../science/logic/klee/klee-uclibc.nix        | 19 +++---
+ 2 files changed, 33 insertions(+), 46 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/klee/default.nix b/pkgs/applications/science/logic/klee/default.nix
+index 612d9fd57c7c..2e436cde8f1f 100644
+--- a/pkgs/applications/science/logic/klee/default.nix
++++ b/pkgs/applications/science/logic/klee/default.nix
+@@ -1,10 +1,9 @@
+ { lib
+ , callPackage
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+-, llvmPackages_9
+-, clang_9
++, llvmPackages_11
++, clang
+ , python3
+ , zlib
+ , z3
+@@ -36,31 +35,43 @@
+ }:
+ 
+ let
++
+   # Python used for KLEE tests.
+   kleePython = python3.withPackages (ps: with ps; [ tabulate ]);
+ 
+   # The klee-uclibc derivation.
+   kleeuClibc = callPackage ./klee-uclibc.nix {
+-    inherit clang_9 llvmPackages_9 extraKleeuClibcConfig debugRuntime runtimeAsserts;
++    inherit clang llvmPackages_11 extraKleeuClibcConfig debugRuntime runtimeAsserts;
+   };
++
+ in
+-clang_9.stdenv.mkDerivation rec {
++clang.stdenv.mkDerivation rec {
++
+   pname = "klee";
+-  version = "2.2";
++  version = "2.3";
++
+   src = fetchFromGitHub {
+     owner = "klee";
+     repo = "klee";
+     rev = "v${version}";
+-    sha256 = "Ar3BKfADjJvvP0dI9+x/l3RDs8ncx4jmO7ol4MgOr4M=";
++    sha256 = "sha256-E1c6K6Q+LAWm342W8I00JI6+LMvqmULHZLkv9Kj5RmY=";
+   };
++
+   buildInputs = [
+-    llvmPackages_9.llvm
+-    z3 stp cryptominisat
+-    gperftools sqlite
++    llvmPackages_11.llvm
++    z3
++    stp
++    cryptominisat
++    gperftools
++    sqlite
++    lit # Configure phase checking for lit
+   ];
++
+   nativeBuildInputs = [
+-    cmake clang_9
++    cmake
++    clang
+   ];
++
+   checkInputs = [
+     gtest
+ 
+@@ -94,34 +105,7 @@ clang_9.stdenv.mkDerivation rec {
+     patchShebangs .
+   '';
+ 
+-  patches = map fetchpatch [
+-    /* This patch is currently necessary for the unit test suite to run correctly.
+-     * See https://www.mail-archive.com/klee-dev@imperial.ac.uk/msg03136.html
+-     * and https://github.com/klee/klee/pull/1458 for more information.
+-     */
+-    {
+-      name = "fix-gtest";
+-      sha256 = "F+/6videwJZz4sDF9lnV4B8lMx6W11KFJ0Q8t1qUDf4=";
+-      url = "https://github.com/klee/klee/pull/1458.patch";
+-    }
+-
+-    # This patch fixes test compile issues with glibc 2.33+.
+-    {
+-      name = "fix-glibc-2.33";
+-      sha256 = "PzxqtFyLy9KF1eA9AAKg1tu+ggRdvu7leuvXifayIcc=";
+-      url = "https://github.com/klee/klee/pull/1385.patch";
+-    }
+-
+-    # /etc/mtab doesn't exist in the Nix build sandbox.
+-    {
+-      name = "fix-etc-mtab-in-tests";
+-      sha256 = "2Yb/rJA791esNNqq8uAXV+MML4YXIjPKkHBOufvyRoQ=";
+-      url = "https://github.com/klee/klee/pull/1471.patch";
+-    }
+-  ];
+-
+   doCheck = true;
+-  checkTarget = "check";
+ 
+   passthru = {
+     # Let the user depend on `klee.uclibc` for klee-uclibc
+diff --git a/pkgs/applications/science/logic/klee/klee-uclibc.nix b/pkgs/applications/science/logic/klee/klee-uclibc.nix
+index 2e3826c50c42..861065986e87 100644
+--- a/pkgs/applications/science/logic/klee/klee-uclibc.nix
++++ b/pkgs/applications/science/logic/klee/klee-uclibc.nix
+@@ -3,9 +3,10 @@
+ , fetchFromGitHub
+ , which
+ , linuxHeaders
+-, clang_9
+-, llvmPackages_9
++, clang
++, llvmPackages_11
+ , python3
++, curl
+ , debugRuntime ? true
+ , runtimeAsserts ? false
+ , extraKleeuClibcConfig ? {}
+@@ -23,20 +24,22 @@ let
+     "DEVEL_PREFIX" = "/";
+   });
+ in
+-clang_9.stdenv.mkDerivation rec {
++clang.stdenv.mkDerivation rec {
+   pname = "klee-uclibc";
+-  version = "1.2";
++  version = "1.3";
+   src = fetchFromGitHub {
+     owner = "klee";
+     repo = "klee-uclibc";
+     rev = "klee_uclibc_v${version}";
+-    sha256 = "qdrGMw+2XwpDsfxdv6swnoaoACcF5a/RWgUxUYbtPrI=";
++    sha256 = "sha256-xQ8GWa0Gmd3lbwKodJhrsZeuR4j7NT4zIUh+kNhVY/w=";
+   };
++
+   nativeBuildInputs = [
+-    clang_9
+-    llvmPackages_9.llvm
++    clang
++    llvmPackages_11.llvm
+     python3
+     which
++    curl
+   ];
+ 
+   # Some uClibc sources depend on Linux headers.
+@@ -44,7 +47,7 @@ clang_9.stdenv.mkDerivation rec {
+ 
+   # HACK: needed for cross-compile.
+   # See https://www.mail-archive.com/klee-dev@imperial.ac.uk/msg03141.html
+-  KLEE_CFLAGS = "-idirafter ${clang_9}/resource-root/include";
++  KLEE_CFLAGS = "-idirafter ${clang}/resource-root/include";
+ 
+   prePatch = ''
+     patchShebangs ./configure
