@@ -1,16 +1,17 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whoogle-search: create new package
-Date: Thu, 07 Jul 2022 08:26:43 +0000
-Message-ID: <167249.c1177246034@nixpkgs.nixlore.dev>
-In-Reply-To: <167249@nixpkgs.nixlore.dev>
-References: <167249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security/pam: added `origin` option to pamu2f
+Date: Thu, 07 Jul 2022 13:52:30 +0000
+Message-ID: <167514.r1031616747@nixpkgs.nixlore.dev>
+In-Reply-To: <167514@nixpkgs.nixlore.dev>
+References: <167514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249#issuecomment-1177246034
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167514#pullrequestreview-1031616747
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @SuperSandro2000 @FliegendeWurst ,
-is there anything I can do more to merge this PR ?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
