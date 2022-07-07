@@ -1,42 +1,41 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_032/100]_webkitgtk:_2.36.3_=E2=86=92_2.36.4?=
-Date: Thu, 07 Jul 2022 11:03:37 +0000
-Message-ID: <180493.patch.a238ca2853b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] deno: 1.23.2 -> 1.23.3
+Date: Thu, 07 Jul 2022 11:03:38 +0000
+Message-ID: <180493.patch.7ea869f74ccf@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/a238ca2853b59b81fb3f2e4d7151295a0fd3935c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/7ea869f74ccf4b414f397fb77756ac5aa2df8785
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2022/07/05/webkitgtk2.36.4-released.html
-https://webkitgtk.org/security/WSA-2022-0006.html
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/web/deno/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 3e2146899913..4ffbf24ad25e 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -67,7 +67,7 @@
+diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+index 2ad6305f808a..6875082864cd 100644
+--- a/pkgs/development/web/deno/default.nix
++++ b/pkgs/development/web/deno/default.nix
+@@ -16,15 +16,15 @@
  
- stdenv.mkDerivation rec {
-   pname = "webkitgtk";
--  version = "2.36.3";
-+  version = "2.36.4";
+ rustPlatform.buildRustPackage rec {
+   pname = "deno";
+-  version = "1.23.2";
++  version = "1.23.3";
  
-   outputs = [ "out" "dev" ];
- 
-@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "sha256-cy/PjE7GRLjtKLRuu9fB66udngr+qb315dEnhq/EeNE=";
-+    sha256 = "sha256-tr6+H4WkedlowZ5EpHBGIu+M72FjatGyQGt30Wri4qg=";
+   src = fetchFromGitHub {
+     owner = "denoland";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-rygBiDIZ8W51GIu36+g6zFOnIvmGe+HLGZg7x/pRFJ0=";
++    sha256 = "sha256-kxQZDuqVddooYeelW3gJBbU7N/PnARj/IG7eBVJoAJ8=";
    };
+-  cargoSha256 = "sha256-q7yZZXws58QuEfC0J+fZo8QyYUWx6sOKfphmIurxVkU=";
++  cargoSha256 = "sha256-bQZpE3kBqN5+lPdHWiiUQsWQwuMkvnfHLy3S1HnS4lk=";
  
-   patches = lib.optionals stdenv.isLinux [
+   postPatch = ''
+     # upstream uses lld on aarch64-darwin for faster builds
