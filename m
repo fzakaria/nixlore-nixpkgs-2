@@ -1,62 +1,69 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "XYenon" <i@xyenon.bid>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] geant4.data: refactor to use callPackage
-Date: Thu, 07 Jul 2022 05:21:46 +0000
-Message-ID: <180424.patch.6489c1e2a643@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] go-graft: init at 0.2.6
+Date: Thu, 07 Jul 2022 05:21:47 +0000
+Message-ID: <180424.patch.cfa642c755f5@nixpkgs.nixlore.dev>
 In-Reply-To: <180424@nixpkgs.nixlore.dev>
 References: <180424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/6489c1e2a643c4cf7115eacabd31c0cfc898b1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/cfa642c755f5fcda4aa1b33ec0e66aab11fe647f
 X-GitHub-Login: IceCodeNew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should enable some overriding capability.
 ---
- pkgs/development/libraries/physics/geant4/datasets.nix | 6 +++---
- pkgs/development/libraries/physics/geant4/default.nix  | 5 +----
- 2 files changed, 4 insertions(+), 7 deletions(-)
+ .../networking/go-graft/default.nix           | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/networking/go-graft/default.nix
 
-diff --git a/pkgs/development/libraries/physics/geant4/datasets.nix b/pkgs/development/libraries/physics/geant4/datasets.nix
-index 18809654c467..b1df2875fab7 100644
---- a/pkgs/development/libraries/physics/geant4/datasets.nix
-+++ b/pkgs/development/libraries/physics/geant4/datasets.nix
-@@ -1,10 +1,10 @@
--{ lib, stdenv, fetchurl, geant_version }:
-+{ lib, stdenv, fetchurl, geant4 }:
+diff --git a/pkgs/applications/networking/go-graft/default.nix b/pkgs/applications/networking/go-graft/default.nix
+new file mode 100644
+index 000000000000..f919ff757fc9
+--- /dev/null
++++ b/pkgs/applications/networking/go-graft/default.nix
+@@ -0,0 +1,28 @@
++{ lib, fetchFromGitHub, buildGoModule }:
++
++buildGoModule rec {
++  pname = "go-graft";
++  version = "0.2.6";
++
++  src = fetchFromGitHub {
++    owner = "mzz2017";
++    repo = "gg";
++    rev = "v${version}";
++    sha256 = "sha256-nuRkQEqytMPxd2Wh5XeUwk4YzIxnnNEiVTxFY4GlD1E=";
++  };
++
++  CGO_ENABLED = 0;
++
++  ldflags = [ "-X github.com/mzz2017/gg/cmd.Version=${version}" "-s" "-w" "-buildid=" ];
++  vendorSha256 = "sha256-/ckudHo/ttNct+yrQYQEaC6hX+p+Q6M1I/cjJCgjYLk=";
++  subPackages = [ "." ];
++
++  meta = with lib; {
++    description = "A command-line tool for one-click proxy in your research and development without installing v2ray or anything else";
++    homepage = "https://github.com/mzz2017/gg";
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [ xyenon ];
++    mainProgram = "gg";
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 25bac6e56b2c..ecdf268a4a17 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27249,6 +27249,10 @@ with pkgs;
  
- let
-   mkDataset = { pname, version, sha256, envvar }:
-     stdenv.mkDerivation {
-       inherit pname version;
--      inherit geant_version;
-+      geant_version = geant4.version;
+   google-chrome-dev = google-chrome.override { chromium = chromiumDev; channel = "dev"; };
  
-       src = fetchurl {
-         url = "https://cern.ch/geant4-data/datasets/${pname}.${version}.tar.gz";
-@@ -15,7 +15,7 @@ let
-       dontBuild = true;
-       dontConfigure = true;
++  go-graft = callPackage ../applications/networking/go-graft {
++    buildGoModule = buildGo118Module;
++  };
++
+   gosmore = callPackage ../applications/misc/gosmore { stdenv = gcc10StdenvCompat; };
  
--      datadir = "${placeholder "out"}/share/Geant4-${geant_version}/data/${pname}${version}";
-+      datadir = "${placeholder "out"}/share/Geant4-${geant4.version}/data/${pname}${version}";
-       installPhase = ''
-         mkdir -p $datadir
-         mv ./* $datadir
-diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
-index 8f724e21a0c5..3a23d25d8751 100644
---- a/pkgs/development/libraries/physics/geant4/default.nix
-+++ b/pkgs/development/libraries/physics/geant4/default.nix
-@@ -106,10 +106,7 @@ stdenv.mkDerivation rec {
-   setupHook = ./geant4-hook.sh;
- 
-   passthru = {
--    data = import ./datasets.nix {
--          inherit lib stdenv fetchurl;
--          geant_version = version;
--      };
-+    data = callPackage ./datasets.nix {};
- 
-     tests = callPackage ./tests.nix {};
- 
+   gpsbabel = libsForQt5.callPackage ../applications/misc/gpsbabel { };
