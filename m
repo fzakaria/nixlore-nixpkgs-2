@@ -1,57 +1,45 @@
-From: "XYenon" <i@xyenon.bid>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nali: 0.4.2 -> 0.4.8
-Date: Thu, 07 Jul 2022 10:03:39 +0000
-Message-ID: <180481.patch.dbab37a0a7b6@nixpkgs.nixlore.dev>
-In-Reply-To: <180481@nixpkgs.nixlore.dev>
-References: <180481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Thu, 07 Jul 2022 10:04:29 +0000
+Message-ID: <180482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180481/commits/dbab37a0a7b62366c6e1bf42195d3d3063e8bc85
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180482
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/nali/default.nix | 7 ++++---
- pkgs/top-level/all-packages.nix               | 2 +-
- 2 files changed, 5 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/nali/default.nix b/pkgs/applications/networking/nali/default.nix
-index f90ec3644c7c..04e44c992842 100644
---- a/pkgs/applications/networking/nali/default.nix
-+++ b/pkgs/applications/networking/nali/default.nix
-@@ -2,16 +2,17 @@
- 
- buildGoModule rec {
-   pname = "nali";
--  version = "0.4.2";
-+  version = "0.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "zu1k";
-     repo = "nali";
-     rev = "v${version}";
--    sha256 = "sha256-7NUUX4hDwvMBBQvxiB7P/lNHKgxwOFObdD6DUd0vX5c=";
-+    sha256 = "sha256-91y+k/IFi66xIHbO6URYKSSEdWPg+h/DVu4BV50+Q7g=";
-   };
- 
--  vendorSha256 = "sha256-Ld5HehK5MnPwl6KtIl0b4nQRiXO4DjKVPL1iti/WBIQ=";
-+  ldflags = [ "-X 'github.com/zu1k/nali/internal/constant.Version=${version}'" "-w" "-s" ];
-+  vendorSha256 = "sha256-ghbPHgMNV5sgVhp2f0RXblBknYLYzDqZ4F9odl7YeKk=";
-   subPackages = [ "." ];
- 
-   meta = with lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5092e04fe974..b717d80122dc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28714,7 +28714,7 @@ with pkgs;
- 
-   nali = callPackage ../applications/networking/nali {
-     buildGoModule = buildGo118Module;
--   };
-+  };
- 
-   normalize = callPackage ../applications/audio/normalize { };
- 
+Tested in my system, works fine.
+
+- `shell-configurator` now compatible 42
+- `rocketbar` new add
+- etc
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180482
+base-commit: 1d51d94f33762fd653535bb420bbf1f477ca24c2
