@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spacy_models: 3.0.0 -> 3.3.0
-Date: Thu, 07 Jul 2022 15:10:51 +0000
-Message-ID: <180511.c1177767500@nixpkgs.nixlore.dev>
-In-Reply-To: <180511@nixpkgs.nixlore.dev>
-References: <180511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trectools: init at 0.0.49
+Date: Thu, 07 Jul 2022 15:10:52 +0000
+Message-ID: <180500.c1177767516@nixpkgs.nixlore.dev>
+In-Reply-To: <180500@nixpkgs.nixlore.dev>
+References: <180500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180511#issuecomment-1177767500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180500#issuecomment-1177767516
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
