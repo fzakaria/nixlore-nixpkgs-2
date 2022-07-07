@@ -1,15 +1,17 @@
-From: "LongerHV" <LongerHV@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authelia: init at 4.36.2
-Date: Thu, 07 Jul 2022 12:24:56 +0000
-Message-ID: <180381.closed.1657196696@nixpkgs.nixlore.dev>
-In-Reply-To: <180381@nixpkgs.nixlore.dev>
-References: <180381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chafa: 1.10.3 -> 1.12.3
+Date: Thu, 07 Jul 2022 12:25:17 +0000
+Message-ID: <180461.r1031484525@nixpkgs.nixlore.dev>
+In-Reply-To: <180461@nixpkgs.nixlore.dev>
+References: <180461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180381
-X-GitHub-Login: LongerHV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180461#pullrequestreview-1031484525
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
