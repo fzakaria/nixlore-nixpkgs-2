@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adl: init at 3.0.1
-Date: Wed, 06 Jul 2022 21:26:46 +0000
-Message-ID: <179942.c1176765427@nixpkgs.nixlore.dev>
-In-Reply-To: <179942@nixpkgs.nixlore.dev>
-References: <179942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-folders: init at 1.12.0
+Date: Thu, 07 Jul 2022 00:48:45 +0000
+Message-ID: <179933.merged.1657154925@nixpkgs.nixlore.dev>
+In-Reply-To: <179933@nixpkgs.nixlore.dev>
+References: <179933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179942#issuecomment-1176765427
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179933
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-179942-to-release-22.05 origin/release-22.05
-cd .worktree/backport-179942-to-release-22.05
-git checkout -b backport-179942-to-release-22.05
-ancref=$(git merge-base 5be78ea4e1a19f056af412d33e668b52156ae42f a885d43d61a501ffc777809a70ca55c1ce4f29d3)
-git cherry-pick -x $ancref..a885d43d61a501ffc777809a70ca55c1ce4f29d3
-```
+Merged into master as 06fa4a5bc221e9d9fe556a9f2004000c0ca7fb86.
