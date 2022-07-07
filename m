@@ -1,19 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd-autopilot: 0.3.7 -> 0.3.9
-Date: Thu, 07 Jul 2022 13:23:34 +0000
-Message-ID: <180427.r1031570055@nixpkgs.nixlore.dev>
-In-Reply-To: <180427@nixpkgs.nixlore.dev>
-References: <180427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: disable ASHMEM on >= 5.18
+Date: Thu, 07 Jul 2022 13:23:54 +0000
+Message-ID: <180516.c1177608735@nixpkgs.nixlore.dev>
+In-Reply-To: <180516@nixpkgs.nixlore.dev>
+References: <180516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180427#pullrequestreview-1031570055
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180516#issuecomment-1177608735
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff and ofborg LGTM.
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+Changed base to staging to avoid unnecessary rebuilds.
