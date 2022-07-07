@@ -1,38 +1,78 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] gitleaks: 8.8.8 -> 8.8.10
-Date: Thu, 07 Jul 2022 11:03:10 +0000
-Message-ID: <180493.patch.32895548fec5@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] geant4: remove configuration for optional non-toolkit dependencies
+Date: Thu, 07 Jul 2022 11:03:11 +0000
+Message-ID: <180493.patch.cbf77c4a1e99@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/32895548fec56f8f994d712ecd8db1e245413aa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/cbf77c4a1e99b771648bceee024c0c99b8a79681
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Configuring such small details is not practical because of long build times.
 ---
- pkgs/tools/security/gitleaks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/physics/geant4/default.nix       | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/security/gitleaks/default.nix b/pkgs/tools/security/gitleaks/default.nix
-index 8c4f0a80545d..b9f3ba7d3b76 100644
---- a/pkgs/tools/security/gitleaks/default.nix
-+++ b/pkgs/tools/security/gitleaks/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
+index 5fb220580655..b23f0812ba1e 100644
+--- a/pkgs/development/libraries/physics/geant4/default.nix
++++ b/pkgs/development/libraries/physics/geant4/default.nix
+@@ -1,7 +1,5 @@
+ { enableMultiThreading ? true
+-, enableG3toG4         ? false
+ , enableInventor       ? false
+-, enableGDML           ? false
+ , enableQT             ? false
+ , enableXM             ? false
+ , enableOpenGLX11      ? true
+@@ -11,13 +9,10 @@
+ # Standard build environment with cmake.
+ , lib, stdenv, fetchurl, fetchpatch, cmake
  
- buildGoModule rec {
-   pname = "gitleaks";
--  version = "8.8.8";
-+  version = "8.8.10";
+-# Optional system packages, otherwise internal GEANT4 packages are used.
+ , clhep ? null # not packaged currently
+ , expat
+-, zlib
+-
+-# For enableGDML.
+ , xercesc
++, zlib
  
-   src = fetchFromGitHub {
-     owner = "zricethezav";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-NMlUk0tofQoJSiv3tHGyyad61624Losyv2YnxngAlrY=";
-+    sha256 = "sha256-/5kBhFJ5XIyA7kaEUZ8JJyk3ddtq5z00f8ymoc/yS14=";
-   };
+ # For enableQT.
+ , qtbase
+@@ -59,8 +54,8 @@ stdenv.mkDerivation rec {
  
-   vendorSha256 = "sha256-X8z9iKRR3PptNHwy1clZG8QsClsjbW45nZb2fHGfSYk=";
+   cmakeFlags = [
+     "-DGEANT4_INSTALL_DATA=OFF"
+-    "-DGEANT4_USE_GDML=${if enableGDML then "ON" else "OFF"}"
+-    "-DGEANT4_USE_G3TOG4=${if enableG3toG4 then "ON" else "OFF"}"
++    "-DGEANT4_USE_GDML=ON"
++    "-DGEANT4_USE_G3TOG4=ON"
+     "-DGEANT4_USE_QT=${if enableQT then "ON" else "OFF"}"
+     "-DGEANT4_USE_XM=${if enableXM then "ON" else "OFF"}"
+     "-DGEANT4_USE_OPENGL_X11=${if enableOpenGLX11 then "ON" else "OFF"}"
+@@ -68,8 +63,8 @@ stdenv.mkDerivation rec {
+     "-DGEANT4_USE_PYTHON=${if enablePython then "ON" else "OFF"}"
+     "-DGEANT4_USE_RAYTRACER_X11=${if enableRaytracerX11 then "ON" else "OFF"}"
+     "-DGEANT4_USE_SYSTEM_CLHEP=${if clhep != null then "ON" else "OFF"}"
+-    "-DGEANT4_USE_SYSTEM_EXPAT=${if expat != null then "ON" else "OFF"}"
+-    "-DGEANT4_USE_SYSTEM_ZLIB=${if zlib != null then "ON" else "OFF"}"
++    "-DGEANT4_USE_SYSTEM_EXPAT=ON"
++    "-DGEANT4_USE_SYSTEM_ZLIB=ON"
+     "-DGEANT4_BUILD_MULTITHREADED=${if enableMultiThreading then "ON" else "OFF"}"
+   ] ++ lib.optionals stdenv.isDarwin [
+     "-DXQuartzGL_INCLUDE_DIR=${libGL.dev}/include"
+@@ -93,8 +88,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals enableInventor [ libXpm coin3d soxt motif ]
+     ++ lib.optionals enablePython [ boost_python python3 ];
+ 
+-  propagatedBuildInputs = [ clhep expat zlib libGL ]
+-    ++ lib.optionals enableGDML [ xercesc ]
++  propagatedBuildInputs = [ clhep expat xercesc zlib libGL ]
+     ++ lib.optionals enableXM [ motif ]
+     ++ lib.optionals enableQT [ qtbase ];
+ 
