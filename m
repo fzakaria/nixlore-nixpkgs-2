@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fsverity-utils: init at 1.5
-Date: Thu, 07 Jul 2022 14:03:23 +0000
-Message-ID: <154572.rc915913949@nixpkgs.nixlore.dev>
-In-Reply-To: <154572.rc880790442@nixpkgs.nixlore.dev>
-References: <154572@nixpkgs.nixlore.dev> <154572.rc880790442@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jul 2022 14:04:08 +0000
+Message-ID: <154572.merged.1657202648@nixpkgs.nixlore.dev>
+In-Reply-To: <154572@nixpkgs.nixlore.dev>
+References: <154572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154572#discussion_r915913949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154572
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fsverity-utils/default.nix b/pkgs/os-specific/linux/fsverity-utils/default.nix
-> @@ -0,0 +1,51 @@
-> +{ stdenv
-> +, lib
-> +, fetchgit
-> +, openssl
-> +, enableShared ? !stdenv.hostPlatform.isStatic
-> +, enableManpages ? false
-
-oh, well. If you really want it...
+Merged into master as e13bbaeb94e4145e3cd33598c6840bbc624d2a50.
