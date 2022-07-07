@@ -1,17 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dsp: 1.8 -> 1.9
-Date: Thu, 07 Jul 2022 12:00:25 +0000
-Message-ID: <180477.r1031453933@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jul 2022 12:00:32 +0000
+Message-ID: <180477.merged.1657195232@nixpkgs.nixlore.dev>
 In-Reply-To: <180477@nixpkgs.nixlore.dev>
 References: <180477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180477#pullrequestreview-1031453933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180477
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Merged into master as 96d99daa655abb015e013dfb94afe8aca600954a.
