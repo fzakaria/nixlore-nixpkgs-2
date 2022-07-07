@@ -1,40 +1,65 @@
-From: "netcrns" <netcrns@users.noreply.github.com>
+From: "netcrns" <jason.wing@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] WIP: tree-sitter: update grammars & add tree-sitter-protobuf
-Date: Thu, 07 Jul 2022 21:31:10 +0000
-Message-ID: <180588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tree-sitter-protobuf: init at 5aef38d
+Date: Thu, 07 Jul 2022 21:31:11 +0000
+Message-ID: <180588.patch.b732260f4d87@nixpkgs.nixlore.dev>
+In-Reply-To: <180588@nixpkgs.nixlore.dev>
+References: <180588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180588/commits/b732260f4d8776578312452d061856b7c0fa8da9
 X-GitHub-Login: netcrns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Updated tree-sitter grammars and added tree-sitter-protobuf.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180588
-base-commit: b3e5f65dcec719ac7a7e000a046ce6176a932543
+ .../tools/parsing/tree-sitter/grammars/default.nix    |  1 +
+ .../tree-sitter/grammars/tree-sitter-protobuf.json    | 11 +++++++++++
+ pkgs/development/tools/parsing/tree-sitter/update.nix |  4 ++++
+ 3 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-protobuf.json
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 37f6794bc281..3780cc403dee 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -63,6 +63,7 @@
+   tree-sitter-php = lib.importJSON ./tree-sitter-php.json;
+   tree-sitter-pioasm = lib.importJSON ./tree-sitter-pioasm.json;
+   tree-sitter-prisma = lib.importJSON ./tree-sitter-prisma.json;
++  tree-sitter-protobuf = lib.importJSON ./tree-sitter-protobuf.json;
+   tree-sitter-pug = lib.importJSON ./tree-sitter-pug.json;
+   tree-sitter-python = lib.importJSON ./tree-sitter-python.json;
+   tree-sitter-ql = lib.importJSON ./tree-sitter-ql.json;
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-protobuf.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-protobuf.json
+new file mode 100644
+index 000000000000..782c1976a136
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-protobuf.json
+@@ -0,0 +1,11 @@
++{
++  "url": "https://github.com/yusdacra/tree-sitter-protobuf",
++  "rev": "5aef38d655f76a6b0d172340eed3766c93b3124c",
++  "date": "2021-08-22T19:21:20+03:00",
++  "path": "/nix/store/hhcv3vn8yahmqjsgyhgmwfglkyp144fy-tree-sitter-protobuf",
++  "sha256": "0cj3352xkp001hzpl19rnmvibl9j4jm2xd46msafjlqi0908vkl7",
++  "fetchLFS": false,
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index 1366f0c57f4d..b2830fad5461 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -322,6 +322,10 @@ let
+       orga = "victorhqc";
+       repo = "tree-sitter-prisma";
+     };
++    "tree-sitter-protobuf" = {
++      orga = "yusdacra";
++      repo = "tree-sitter-protobuf";
++    };
+     "tree-sitter-org-nvim" = {
+       orga = "milisims";
+       repo = "tree-sitter-org";
