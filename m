@@ -1,15 +1,19 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plymouth: fix theme dependency resolution in systemd stage 1
-Date: Thu, 07 Jul 2022 18:22:50 +0000
-Message-ID: <179619.c1178038017@nixpkgs.nixlore.dev>
-In-Reply-To: <179619@nixpkgs.nixlore.dev>
-References: <179619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.52 -> 0.3.54
+Date: Thu, 07 Jul 2022 18:25:01 +0000
+Message-ID: <179736.r1031996024@nixpkgs.nixlore.dev>
+In-Reply-To: <179736@nixpkgs.nixlore.dev>
+References: <179736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179619#issuecomment-1178038017
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179736#pullrequestreview-1031996024
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @NixOS/systemd for visibility.
+Approved.
+
+LGTM, tested on my system, seems to work fine.
+
+Reviewed-by: K900 <K900@users.noreply.github.com>
