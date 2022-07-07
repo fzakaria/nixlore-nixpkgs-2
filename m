@@ -1,42 +1,65 @@
-From: "kilimnik" <kilimnik@users.noreply.github.com>
+From: "kilimnik" <mail@kilimnik.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] protoc-gen-connect-go: init at 0.1.1
-Date: Thu, 07 Jul 2022 17:16:19 +0000
-Message-ID: <180556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] protoc-gen-connect-go: init at 0.1.1
+Date: Thu, 07 Jul 2022 17:16:20 +0000
+Message-ID: <180556.patch.a508339bc649@nixpkgs.nixlore.dev>
+In-Reply-To: <180556@nixpkgs.nixlore.dev>
+References: <180556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180556/commits/a508339bc649d64e8e0cb7f13d53785253c0d02f
 X-GitHub-Login: kilimnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The package is explained [here](https://connect.build/). It is an alternative API to GRPC.
-Since the package requires version Go version `1.18`, I used `buildGo118Module`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180556
-base-commit: ec92e5a7acd64d88393a4c67541318e2279c2cb5
+ .../tools/protoc-gen-connect-go/default.nix   | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/tools/protoc-gen-connect-go/default.nix
+
+diff --git a/pkgs/development/tools/protoc-gen-connect-go/default.nix b/pkgs/development/tools/protoc-gen-connect-go/default.nix
+new file mode 100644
+index 000000000000..4bcf710e41ce
+--- /dev/null
++++ b/pkgs/development/tools/protoc-gen-connect-go/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "protoc-gen-connect-go";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "bufbuild";
++    repo = "connect-go";
++    rev = "v${version}";
++    sha256 = "sha256-sChXmz88AV2uw7QqIj2kwrUStcOU91Bm+QOj0GQ075Y=";
++  };
++
++  vendorSha256 = "sha256-qf9Ni2eL7gyE3/B6Lkrzsfu6ajjKUdDr7DzMJif3wbg=";
++
++  subPackages = [ "cmd/protoc-gen-connect-go" ];
++
++  meta = with lib; {
++    description = "Simple, reliable, interoperable. A better gRPC.";
++    homepage = "https://github.com/bufbuild/connect-go";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ kilimnik ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 08e69df5d53e..8044e60df5cc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -472,6 +472,10 @@ with pkgs;
+ 
+   protoc-gen-grpc-web = callPackage ../development/tools/protoc-gen-grpc-web { };
+ 
++  protoc-gen-connect-go = callPackage ../development/tools/protoc-gen-connect-go {
++    buildGoModule = buildGo118Module;
++  };
++
+   protoc-gen-twirp = callPackage ../development/tools/protoc-gen-twirp { };
+ 
+   protoc-gen-twirp_php = callPackage ../development/tools/protoc-gen-twirp_php { };
