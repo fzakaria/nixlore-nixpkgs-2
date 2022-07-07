@@ -1,27 +1,15 @@
 From: "DAlperin" <DAlperin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bun: init at 0.1.1
-Date: Thu, 07 Jul 2022 21:41:32 +0000
-Message-ID: <180299.rc916302207@nixpkgs.nixlore.dev>
-In-Reply-To: <180299.rc916051406@nixpkgs.nixlore.dev>
-References: <180299@nixpkgs.nixlore.dev> <180299.rc916051406@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jul 2022 21:43:04 +0000
+Message-ID: <180299.c1178258846@nixpkgs.nixlore.dev>
+In-Reply-To: <180299@nixpkgs.nixlore.dev>
+References: <180299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180299#discussion_r916302207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180299#issuecomment-1178258846
 X-GitHub-Login: DAlperin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/bun/darwin.nix b/pkgs/development/web/bun/darwin.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +  buildInputs = [ unzip openssl stdenv.cc.cc.lib ];
-> +
-> +  installPhase = ''
-> +     mkdir -p $out/bin
-> +     cp ./bun-darwin-${dist.arch}/bun $out/bin/bun
-> +  '';
-
-Sure
+Alrighty folks, hows this?
