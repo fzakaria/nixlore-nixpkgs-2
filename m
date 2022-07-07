@@ -1,44 +1,15 @@
-From: "j-a-m-l" <j-a-m-l@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn sets $NODE env variable to the node version from nix which breaks some usages
-Date: Mon, 13 Jun 2022 16:48:10 +0000
-Message-ID: <145634.c1154152951@nixpkgs.nixlore.dev>
-In-Reply-To: <145634@nixpkgs.nixlore.dev>
-References: <145634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mapnik: 3.1.0 -> unstable-2022-04-14
+Date: Thu, 07 Jul 2022 20:28:32 +0000
+Message-ID: <146039.c1178188268@nixpkgs.nixlore.dev>
+In-Reply-To: <146039@nixpkgs.nixlore.dev>
+References: <146039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145634#issuecomment-1154152951
-X-GitHub-Login: j-a-m-l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146039#issuecomment-1178188268
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also this problem, @ahmedelgabri, and I've fixed it in a `shell.nix` to have a reproducible local environment for each project:
-
-New project:
-```nix
-{ pkgs ? import <nixpkgs> {
-  overlays = [(
-    self: super: {
-	  yarn = super.yarn.override {
-	    nodejs = pkgs.nodejs-18_x;
-	  };
-    }
-  )];
-} }:
-  pkgs.mkShell {
-    nativeBuildInputs = with pkgs; [
-      nodejs-18_x
-      yarn
-    ];
-}
-```
-Other, older, project, does not need the overlay:
-```nix
-{ pkgs ? import <nixpkgs> { } }:
-  pkgs.mkShell {
-    nativeBuildInputs = with pkgs; [
-      nodejs-16_x
-      yarn
-    ];
-}
-```
+Perhaps reconsider, in light of PR https://github.com/NixOS/nixpkgs/pull/180578
