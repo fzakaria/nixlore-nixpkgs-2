@@ -1,39 +1,38 @@
-From: "Jiajie Chen" <c@jia.je>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] aws-sdk-cpp: 1.9.238 -> 1.9.294
-Date: Thu, 07 Jul 2022 03:20:05 +0000
-Message-ID: <180422.patch.2e84bb974046@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] aws-c-auth: 0.6.13 -> 0.6.14
+Date: Thu, 07 Jul 2022 03:20:06 +0000
+Message-ID: <180422.patch.f22cd644b0e5@nixpkgs.nixlore.dev>
 In-Reply-To: <180422@nixpkgs.nixlore.dev>
 References: <180422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180422/commits/2e84bb9740460f4b7a961ca8a5f8cd9332d6d919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180422/commits/f22cd644b0e573bc041c4e4ed9f759711ef0b6d8
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aws-sdk-cpp/default.nix | 4 ++--
+ pkgs/development/libraries/aws-c-auth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-index 889c03676c10..f399291f0799 100644
---- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
-+++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-@@ -32,14 +32,14 @@ in
+diff --git a/pkgs/development/libraries/aws-c-auth/default.nix b/pkgs/development/libraries/aws-c-auth/default.nix
+index 2c70c3e8acba..9045944ad193 100644
+--- a/pkgs/development/libraries/aws-c-auth/default.nix
++++ b/pkgs/development/libraries/aws-c-auth/default.nix
+@@ -12,13 +12,13 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "aws-sdk-cpp";
-   version = if stdenv.system == "i686-linux" then "1.9.150"
--    else "1.9.238";
-+    else "1.9.294";
+   pname = "aws-c-auth";
+-  version = "0.6.13";
++  version = "0.6.14";
  
    src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-sdk-cpp";
-     rev = version;
-     sha256 = if version == "1.9.150" then "fgLdXWQKHaCwulrw9KV3vpQ71DjnQAL4heIRW7Rk7UY="
--      else "sha256-pEmsTfZXsvJMV79dGkjDNbUVajwyoYgzE5DCsC53pGY=";
-+      else "sha256-Z1eRKW+8nVD53GkNyYlZjCcT74MqFqqRMeMc33eIQ9g=";
+     owner = "awslabs";
+     repo = "aws-c-auth";
+     rev = "v${version}";
+-    sha256 = "sha256-f1STZdxj8cdK60dCgl2Xfsqaa/x3Z1xEjH3p4GUwGUg=";
++    sha256 = "sha256-Wi1vW0EYgtOltPI5FMhY5je2ZMF9R5ch4nIjENva+FU=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
