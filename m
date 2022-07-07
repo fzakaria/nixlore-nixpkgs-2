@@ -1,37 +1,38 @@
-From: "Steven Kou" <skykinetic@stevenkou.xyz>
+From: "Martino Fontana" <tinozzo123@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] vivaldi-ffmepg-codecs: 102.0.5005.49 -> 103.0.5060.53
-Date: Thu, 07 Jul 2022 11:04:23 +0000
-Message-ID: <180493.patch.7e5afad99270@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] dolphin-emu-primehack: 1.0.6 -> 1.0.6a
+Date: Thu, 07 Jul 2022 11:04:24 +0000
+Message-ID: <180493.patch.f009b690eb96@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/7e5afad992702fade5879a7a18fe1ae6abb5dce3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/f009b690eb96b595c4a4251427ab2cb73bc1fa30
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/vivaldi/ffmpeg-codecs.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/emulators/dolphin-emu/primehack.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-index 26b408ffdecc..e9228493de3e 100644
---- a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-+++ b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/emulators/dolphin-emu/primehack.nix b/pkgs/applications/emulators/dolphin-emu/primehack.nix
+index b59001930e61..93ed03097be9 100644
+--- a/pkgs/applications/emulators/dolphin-emu/primehack.nix
++++ b/pkgs/applications/emulators/dolphin-emu/primehack.nix
+@@ -48,13 +48,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "chromium-codecs-ffmpeg-extra";
--  version = "102.0.5005.49";
-+  version = "103.0.5060.53";
+   pname = "dolphin-emu-primehack";
+-  version = "1.0.6";
++  version = "1.0.6a";
  
-   src = fetchurl {
--    url = "https://launchpadlibrarian.net/601067148/${pname}_${version}-0ubuntu0.18.04.1_amd64.deb";
--    sha256 = "sha256-b0oTDOi9VY+8v4JUAGkqdcum4uis08/v+COTx8eHBXg=";
-+    url = "https://launchpadlibrarian.net/607589056/${pname}_${version}-0ubuntu0.18.04.1_amd64.deb";
-+    sha256 = "sha256-Tsp5Y6sCn+mKrLGZSAWGFoSTHiyfANQ5VA7pesU1HyU=";
+   src = fetchFromGitHub {
+     owner = "shiiion";
+     repo = "dolphin";
+     rev = version;
+-    sha256 = "sha256-ywCh6wiBjXY5baWfu7cBgwc8w8yJaLM3QQ0FATsrweQ=";
++    sha256 = "sha256-gc4+ofoLKR+cvm+SaWEnGaKrSjWMKq7pF6pEIi75Rtk=";
+     fetchSubmodules = true;
    };
  
-   buildInputs = [ dpkg ];
