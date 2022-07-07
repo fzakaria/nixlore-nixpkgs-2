@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "catap" <catap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/openwebrx: add more codecs
-Date: Wed, 06 Jul 2022 23:48:23 +0000
-Message-ID: <180039.c1176863497@nixpkgs.nixlore.dev>
-In-Reply-To: <180039@nixpkgs.nixlore.dev>
-References: <180039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jprofiler-agent: init at 13.0.2
+Date: Thu, 07 Jul 2022 09:44:50 +0000
+Message-ID: <179963.rc915679042@nixpkgs.nixlore.dev>
+In-Reply-To: <179963.rc915329460@nixpkgs.nixlore.dev>
+References: <179963@nixpkgs.nixlore.dev> <179963.rc915329460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180039#issuecomment-1176863497
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179963#discussion_r915679042
+X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/development/tools/java/jprofiler/default.nix b/pkgs/development/tools/java/jprofiler/default.nix
+> @@ -1,45 +1,45 @@
+> [...]
+> +  versions = import ./version.nix;
+>  
+> -  # 11.1.4 is the last version which can be unpacked by undmg
+> -  # See: https://github.com/matthewbauer/undmg/issues/9
+> -  version = if stdenv.isLinux then "13.0.2" else "11.1.4";
+>    nameApp = "JProfiler";
+>  
+> +in stdenv.mkDerivation (finalAttrs: rec {
+
+@azahi it is used inside `passthru.tests.run`
