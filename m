@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Georg Haas" <hax404foogit@hax404.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-gtk: 5.0.15 -> 5.0.16
+Subject: [PATCH 1/1] wireshark: 3.6.3 -> 3.6.5
 Date: Thu, 07 Jul 2022 14:06:45 +0000
-Message-ID: <180532.patch.a48791178153@nixpkgs.nixlore.dev>
-In-Reply-To: <180532@nixpkgs.nixlore.dev>
-References: <180532@nixpkgs.nixlore.dev>
+Message-ID: <180533.patch.a27067fe196c@nixpkgs.nixlore.dev>
+In-Reply-To: <180533@nixpkgs.nixlore.dev>
+References: <180533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180532/commits/a48791178153f83ea0707e645197efd378eb26bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180533/commits/a27067fe196c98cc2d6bf030fc3125e213dd8c62
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelogs:
+ - https://www.wireshark.org/docs/relnotes/wireshark-3.6.4.html
+ - https://www.wireshark.org/docs/relnotes/wireshark-3.6.5.html
+(cherry picked from commit 086468ce4e09508eb2105d42be3b80cfc7cf4b37)
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix | 4 ++--
+ pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
-index 2b38e4ce773e..f8d8b4d5af4c 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
-@@ -26,13 +26,13 @@
+diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+index 0947686144e5..b74905586192 100644
+--- a/pkgs/applications/networking/sniffers/wireshark/default.nix
++++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
+@@ -11,7 +11,7 @@ assert withQt  -> qt5  != null;
+ with lib;
  
- stdenv.mkDerivation rec {
-   pname = "fcitx5-gtk";
--  version = "5.0.15";
-+  version = "5.0.16";
+ let
+-  version = "3.6.3";
++  version = "3.6.5";
+   variant = if withQt then "qt" else "cli";
  
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Vm2Un4PZugATjDz+mcEOnoapw3yyVf8Q55f5LO6juCU=";
-+    sha256 = "sha256-gdYtQyCczJOGkCjl7fVCjcKkhEW3wDO5HDYNfMhnb1g=";
+ in stdenv.mkDerivation {
+@@ -21,7 +21,7 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
+-    sha256 = "sha256-tgNkpMAGihCBGrP9B1ymwesOddRGACcbiKIO2Tou9jE=";
++    sha256 = "sha256-otdB1g/zUWE31LnzjNwH7uVKVuw2BG9MOv7mv7T26qE=";
    };
  
    cmakeFlags = [
