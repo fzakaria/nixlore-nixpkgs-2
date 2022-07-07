@@ -1,67 +1,121 @@
-From: "ajs124" <git@ajs124.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] element-desktop: use nodejs 16 (default) for dependencies
-Date: Thu, 07 Jul 2022 13:53:08 +0000
-Message-ID: <180528.patch.a4802cfcbf6f@nixpkgs.nixlore.dev>
-In-Reply-To: <180528@nixpkgs.nixlore.dev>
-References: <180528@nixpkgs.nixlore.dev>
+Subject: A function `rebuildDependencyClosure` that produces an efficient closure for offline rebuilds
+Date: Thu, 07 Jul 2022 13:53:29 +0000
+Message-ID: <180529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180528/commits/a4802cfcbf6f96b9dec4e6f64f14e7a04956e129
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180529
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/element/keytar/default.nix           | 6 +++---
- .../instant-messengers/element/seshat/default.nix           | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/keytar/default.nix b/pkgs/applications/networking/instant-messengers/element/keytar/default.nix
-index 9d46657e0ab5..550d01695ca0 100644
---- a/pkgs/applications/networking/instant-messengers/element/keytar/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/keytar/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, nodejs-14_x, python3, callPackage, removeReferencesTo
-+{ lib, stdenv, fetchFromGitHub, nodejs, python3, callPackage, removeReferencesTo
- , fixup_yarn_lock, yarn, pkg-config, libsecret, xcbuild, Security, AppKit, fetchYarnDeps }:
- 
- let
-@@ -15,12 +15,12 @@ in stdenv.mkDerivation rec {
-     sha256 = pinData.srcHash;
-   };
- 
--  nativeBuildInputs = [ nodejs-14_x python3 yarn pkg-config ]
-+  nativeBuildInputs = [ nodejs python3 yarn pkg-config ]
-     ++ lib.optional  stdenv.isDarwin xcbuild;
-   buildInputs = lib.optionals (!stdenv.isDarwin) [ libsecret ]
-     ++ lib.optionals stdenv.isDarwin [ Security AppKit ];
- 
--  npm_config_nodedir = nodejs-14_x;
-+  npm_config_nodedir = nodejs;
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = ./yarn.lock;
-diff --git a/pkgs/applications/networking/instant-messengers/element/seshat/default.nix b/pkgs/applications/networking/instant-messengers/element/seshat/default.nix
-index 3c4ac2f52ae1..97d6a7d5204a 100644
---- a/pkgs/applications/networking/instant-messengers/element/seshat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/seshat/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, rustPlatform, fetchFromGitHub, callPackage, sqlcipher, nodejs-14_x, python3, yarn, fixup_yarn_lock, CoreServices, fetchYarnDeps, removeReferencesTo }:
-+{ lib, stdenv, rustPlatform, fetchFromGitHub, callPackage, sqlcipher, nodejs, python3, yarn, fixup_yarn_lock, CoreServices, fetchYarnDeps, removeReferencesTo }:
- 
- let
-   pinData = lib.importJSON ./pin.json;
-@@ -16,10 +16,10 @@ in rustPlatform.buildRustPackage rec {
- 
-   sourceRoot = "source/seshat-node/native";
- 
--  nativeBuildInputs = [ nodejs-14_x python3 yarn ];
-+  nativeBuildInputs = [ nodejs python3 yarn ];
-   buildInputs = [ sqlcipher ] ++ lib.optional stdenv.isDarwin CoreServices;
- 
--  npm_config_nodedir = nodejs-14_x;
-+  npm_config_nodedir = nodejs;
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = src + "/seshat-node/yarn.lock";
+Some tests need to build configuration files and such in the sandbox. Currently, we manually list packages as extra dependencies in such tests, e.g.
+
+https://github.com/NixOS/nixpkgs/blob/dbf41bb61478283a3e1adc2f2d87d54723af445f/nixos/tests/installer.nix#L320-L353
+
+This tends to bitrot.
+
+A current alternative is to provide all of the build closure's outputs and sources. This doesn't bitrot, but it includes many paths that aren't used, such as ~10G of unpacked llvm sources.
+
+Instead, I propose to write a function that produces a closure that is specifically suited for a particular rebuild.
+
+```nix
+rebuildDependencyClosure =
+  { base # derivation representing a current or old version of a package, configuration `toplevel`, etc
+  , next # derivation representing a new version of a package, an altered configuration, etc
+  }:
+    # ...
+    # 1. compute which derivations are in next but not in base (by .drv store path)
+    # 2. write all the referenced outputs of those derivation to a file in `$out`
+```
+
+While this building block may have a use case in the package set, the main use case will be in NixOS tests.
+This can be facilitated by a new NixOS module that adds the required dependencies to `system.extraDependencies`.
+
+Here's a draft of the interface:
+
+```nix
+{ extendModules, lib, ... }:
+let
+  fixupRecursion = {
+    # avoid infinite recursion in the variations below
+    system.extraDependencies = lib.mkForce [];
+  };
+
+  variation = { ... }: {
+    options = {
+      base = mkOption {
+        type = extendModules { modules = [ fixupRecursion ]; };
+        # no default; use regular system if unset
+        visible = "shallow";
+        description = mdDoc ''
+          Optional configuration for the purpose of minimizing the build closure that this system retains.
+
+          Often the regular system configuration is a suitable base configuration and you only need to set `next`.
+
+          For example, if your configuration (the parent of this option) does include some package, you may want to avoid adding the build dependencies of that package. By adding it not just in `next` but also in `base`, the algorithm knows that it doesn't have to rebuild the package. Note that you should add the package in `next` as well. If you need the system to _reconfigure_ itself offline, also add some configuration to `next`.
+
+          For testing a service this may looks as follows
+
+          ```nix
+            {
+              # regular config does not enable the service
+              system.extraDependencyVariations.default.base = {
+                services.foo.enable = true;
+              };
+              system.extraDependencyVariations.default.next = {
+                services.foo.enable = true;
+                services.foo.settings.xyz = "dummy value";
+              };
+            }
+          ```
+        '';
+      };
+      next = mkOption {
+        type = extendModules { modules = [ fixupRecursion ]; }; # or extend `base`?
+        # no default, because unchanged config is not useful. Some config must be set by configuration author
+        description = ''
+          Additions to the configuration for which the build dependencies are computed so that similar configuration changes can be built offline.
+
+          For testing a service, this may look as follows:
+          ```nix
+            {
+              # regular config
+              services.foo.enable = true;
+              system.extraDependencyVariations.default.next = {
+                services.foo.settings.xyz = "dummy value";
+              };
+            }
+          ```
+        '';
+        visible = "shallow";
+      };
+    };
+  };
+in
+{
+  system.extraDependencyVariations = mkOption {
+    type = lazyAttrsOf (submodule variation);
+    description = ''
+      A set of updated configurations to ensure that the system can regenerate itself offline in certain ways.
+
+      Each variation comes with evaluation overhead, so we recommend to make as many changes as possible in `system.extraDependencyVariations.default.next`
+    '';
+  };
+}
+```
+
+
+
+**Metadata**
+
+* homepage URL:
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/180529
