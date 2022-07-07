@@ -1,61 +1,54 @@
 From: "Daniil Iaitskov" <daniil.iaitskov@soostone.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] show-in-file-manager: init at 1.1.4
-Date: Thu, 07 Jul 2022 18:58:44 +0000
-Message-ID: <180566.patch.95fdcb2ca311@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rapid-photo-downloader: 0.9.18 -> 0.9.33
+Date: Thu, 07 Jul 2022 18:58:45 +0000
+Message-ID: <180566.patch.cf7c0e80e393@nixpkgs.nixlore.dev>
 In-Reply-To: <180566@nixpkgs.nixlore.dev>
 References: <180566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180566/commits/95fdcb2ca311f96b9a86a352fd5875afebe20d37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180566/commits/cf7c0e80e39336d1540c8b633c40e00fff678b2a
 X-GitHub-Login: yaitskov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rapid-photo-downloader extracted part of its code into
-the python library, since 0.9.31.
+it fixes int to float auto conversion.
 ---
- .../show-in-file-manager/default.nix          | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/show-in-file-manager/default.nix
+ .../graphics/rapid-photo-downloader/default.nix            | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/show-in-file-manager/default.nix b/pkgs/development/python-modules/show-in-file-manager/default.nix
-new file mode 100644
-index 000000000000..fffdab78159d
---- /dev/null
-+++ b/pkgs/development/python-modules/show-in-file-manager/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, buildPythonPackage, fetchPypi, pyxdg, packaging }:
-+
-+buildPythonPackage rec {
-+  pname = "show-in-file-manager";
-+  version = "1.1.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1nrsmdms4zhhkqyggqs5srm4l340qclz00ld0dxj37jvhx56xl8m";
-+  };
-+
-+  buildInputs = [ pyxdg packaging ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/damonlynch/showinfilemanager/";
-+    description = "A library to open the system file manager and optionally select files in it";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jfrankenau ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df044ef44b38..66deb98da366 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -547,6 +547,8 @@ in {
+diff --git a/pkgs/applications/graphics/rapid-photo-downloader/default.nix b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
+index f9120ca0ee48..96986adaa2af 100644
+--- a/pkgs/applications/graphics/rapid-photo-downloader/default.nix
++++ b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
+@@ -6,11 +6,11 @@
  
-   ansicolor = callPackage ../development/python-modules/ansicolor { };
+ mkDerivationWith python3Packages.buildPythonApplication rec {
+   pname = "rapid-photo-downloader";
+-  version = "0.9.18";
++  version = "0.9.33";
  
-+  show-in-file-manager = callPackage ../development/python-modules/show-in-file-manager { };
-+
-   ansicolors = callPackage ../development/python-modules/ansicolors { };
+   src = fetchurl {
+     url = "https://launchpad.net/rapid/pyqt/${version}/+download/${pname}-${version}.tar.gz";
+-    sha256 = "15p7sssg6vmqbm5xnc4j5dr89d7gl7y5qyq44a240yl5aqkjnybw";
++    sha256 = "1hhcv8v1k8xl9c5mbfs41bznqz4i3f6asim2dklvmi7q6ngmrqsp";
+   };
  
-   ansiconv = callPackage ../development/python-modules/ansiconv { };
+   # Disable version check and fix install tests
+@@ -47,6 +47,8 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+   ];
+ 
+   propagatedBuildInputs = with python3Packages; [
++    babel
++    packaging
+     pyqt5
+     pygobject3
+     gphoto2
+@@ -64,6 +66,7 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+     requests
+     colorlog
+     pyprind
++    show-in-file-manager
+     tenacity
+   ];
+ 
