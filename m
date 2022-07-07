@@ -1,66 +1,42 @@
-From: "Alexandre Acebedo" <alexandre@acebedo.fr>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] papirus-folders: init at 1.12.0
-Date: Thu, 07 Jul 2022 05:22:06 +0000
-Message-ID: <180424.patch.2126944e0942@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] godns: 2.7.9 -> 2.8.1
+Date: Thu, 07 Jul 2022 05:22:07 +0000
+Message-ID: <180424.patch.21d9b20b035e@nixpkgs.nixlore.dev>
 In-Reply-To: <180424@nixpkgs.nixlore.dev>
 References: <180424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/2126944e09428a10729bb84c9e432fc530056bec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/21d9b20b035ef2870d3121c3238f6cce87de5479
 X-GitHub-Login: IceCodeNew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/papirus-folders/default.nix | 27 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/data/misc/papirus-folders/default.nix
+ pkgs/tools/networking/godns/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/misc/papirus-folders/default.nix b/pkgs/data/misc/papirus-folders/default.nix
-new file mode 100644
-index 000000000000..ce55a28aca15
---- /dev/null
-+++ b/pkgs/data/misc/papirus-folders/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "papirus-folders";
-+  version = "1.12.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "PapirusDevelopmentTeam";
-+    repo = "papirus-folders";
-+    rev = "v${version}";
-+    sha256 = "sha256-ZZMEZCWO+qW76eqa+TgxWGVz69VkSCPcttLoCrH7ppY=";
-+  };
-+
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  meta = with lib; {
-+    description = "A tool to change papirus icon theme color";
-+    longDescription = ''
-+      papirus-folders is a bash script that allows changing the color of
-+      folders in Papirus icon theme and its forks (which based on version 20171007 and newer).
-+    '';
-+    homepage = "https://github.com/PapirusDevelopmentTeam/papirus-folders";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.aacebedo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b2d834436f5..7b30907f6112 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25076,6 +25076,8 @@ with pkgs;
-     inherit (plasma5Packages) breeze-icons;
+diff --git a/pkgs/tools/networking/godns/default.nix b/pkgs/tools/networking/godns/default.nix
+index 063a8c34cffe..8879f8459e54 100644
+--- a/pkgs/tools/networking/godns/default.nix
++++ b/pkgs/tools/networking/godns/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "godns";
+-  version = "2.7.9";
++  version = "2.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "TimothyYe";
+     repo = "godns";
+     rev = "v${version}";
+-    sha256 = "sha256-gFleIRXYfO/gocyVyVzp3ZnJ6gUVmR7IAc0Z985YnVI=";
++    sha256 = "sha256-dZnCvpidQsQ2eLULkcMuKqFcBwYoy6Pd1NOCXv+Umzo=";
    };
  
-+  papirus-folders = callPackage ../data/misc/papirus-folders { };
-+
-   plasma-overdose-kde-theme = callPackage ../data/themes/plasma-overdose-kde-theme { };
+-  vendorSha256 = "sha256-tXH62HyA/pJxt69GWkVrJ4VrA16KfpEtpK/YKiUkvtU=";
++  vendorSha256 = "sha256-PGqknRGtN0XRGPnAsWzQrlJZG5BzQIhlSysGefkxysE=";
  
-   papis = with python3Packages; toPythonApplication papis;
+   # Some tests require internet access, broken in sandbox
+   doCheck = false;
