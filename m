@@ -1,27 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: Fix systemd-{cryptenroll,cryptsetup} TPM2 and FIDO2 support
-Date: Thu, 07 Jul 2022 03:04:09 +0000
-Message-ID: <179823.rc915418013@nixpkgs.nixlore.dev>
-In-Reply-To: <179823.rc912328289@nixpkgs.nixlore.dev>
-References: <179823@nixpkgs.nixlore.dev> <179823.rc912328289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 250.4 -> 251.3
+Date: Thu, 07 Jul 2022 06:01:08 +0000
+Message-ID: <179681.rc915488044@nixpkgs.nixlore.dev>
+In-Reply-To: <179681.rc911919456@nixpkgs.nixlore.dev>
+References: <179681@nixpkgs.nixlore.dev> <179681.rc911919456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179823#discussion_r915418013
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179681#discussion_r915488044
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
-> @@ -13,8 +21,12 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  # Disable 4 test cases that fail in a sandbox
-> -  patches = [ ./disable-failing-tests.patch ];
-> +  patches = [
-> +    # Disable 4 test cases that fail in sandbox
-> +    ./disable-failing-tests.patch
-> +    # Allow reading tokens from a relative path, see #167994
-> +    ./relative-token-path.patch
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -591,7 +581,7 @@ stdenv.mkDerivation {
+>          ''
+>            if [[ $(grep -r '${search}' | grep -v "${replacement}" | grep -Ev 'NEWS|^test/' | wc -l) -gt 0 ]]; then
+>              echo "Not all references to '${search}' have been replaced. Found the following matches:"
+> -            grep '${search}' -r | grep -v "${replacement}" | grep -Ev 'NEWS|^test/'
+> +            grep '${search}' -r | grep -v "${replacement}" | grep -Ev 'NEWS|^test/' | grep -Ev "${}"
 
-@dasJ please make `relative-token-path.patch` `git format-patch`-style, and add the explanation in the "commit message". That way it won't need to be explained over and over again, but lives alongside the patch.
+I am not sure I understand. I want certain files checked for the `"tar"` string as it's not the command but a argument as you already said. I think those fixes should be done in this pull request because rebuilding systemd is expensive.
