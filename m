@@ -1,40 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doctl: 1.77.0 -> 1.78.0
-Date: Thu, 07 Jul 2022 09:16:06 +0000
-Message-ID: <180468.patch.d42993419c75@nixpkgs.nixlore.dev>
-In-Reply-To: <180468@nixpkgs.nixlore.dev>
-References: <180468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] authelia: init at 4.37.5
+Date: Thu, 07 Jul 2022 09:18:57 +0000
+Message-ID: <180469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180468/commits/d42993419c75e0cdbd666d257ece67e1445fb30b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/doctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
-index 926b1c75ee36..9d66b6359652 100644
---- a/pkgs/development/tools/doctl/default.nix
-+++ b/pkgs/development/tools/doctl/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "doctl";
--  version = "1.77.0";
-+  version = "1.78.0";
- 
-   vendorSha256 = null;
- 
-@@ -31,7 +31,7 @@ buildGoModule rec {
-     owner = "digitalocean";
-     repo = "doctl";
-     rev = "v${version}";
--    sha256 = "sha256-i+Z5xFO3e04c/CfOyPAjD1nwPvm5vmYLsvj6OblJuqg=";
-+    sha256 = "sha256-mbUGfAqKC8g2K9pPNnXrpa7DmJUeGXs0KFaavDRMXdc=";
-   };
- 
-   meta = with lib; {
+Package authelia for nixpkgs
+
+go built from src + ~prebuilt html bundle~ html bundle now built from source
+updater script to keep the two updated in tandem
+
+related #180381 #165345 #207931
+
+cc: @LongerHV
+I'd be more than happy to maintain this with you. I can't find you in the existing maintainer list, or added in that PR.
+After this merges feel free to add yourself to the main maintainers list in a comment & to this package
+
+**Update:**
+Full source build, service added, nixos test added
+thanks all who assisted
+
+TODO: add some real documentation lines to the service
+~probably get rid of the 2nd "client" vm and just do the requests on the authelia vm~ done
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180469
+base-commit: 6509fec2b70376c5daa18f228161e4961d22d01e
