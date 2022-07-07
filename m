@@ -1,27 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalp: init at unstable-2022-03-15
-Date: Thu, 07 Jul 2022 22:16:24 +0000
-Message-ID: <180507.rc916320129@nixpkgs.nixlore.dev>
-In-Reply-To: <180507.rc916288709@nixpkgs.nixlore.dev>
-References: <180507@nixpkgs.nixlore.dev> <180507.rc916288709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glimpse: Drop package and plugins
+Date: Thu, 07 Jul 2022 22:29:10 +0000
+Message-ID: <180544.rc916325719@nixpkgs.nixlore.dev>
+In-Reply-To: <180544@nixpkgs.nixlore.dev>
+References: <180544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180507#discussion_r916320129
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180544#discussion_r916325719
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/scalp/default.nix b/pkgs/applications/science/math/scalp/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  ];
-> +
-> +  doInstallCheck = true;
-> +
-> +  installCheckPhase = ''
-> +    ctest
-> +  '';
-> +
+> diff --git a/pkgs/applications/science/chemistry/d-seams/default.nix b/pkgs/applications/science/chemistry/d-seams/default.nix
+> @@ -1,7 +1,7 @@
+> -{ clangStdenv, fetchFromGitHub, catch2, rang, fmt, libyamlcpp, cmake
+> +{ clang9Stdenv, fetchFromGitHub, catch2, rang, fmt, libyamlcpp, cmake
+>  , eigen, lua, luaPackages, liblapack, blas, lib, boost, gsl }:
+>  
+> -clangStdenv.mkDerivation rec {
+> +clang9Stdenv.mkDerivation rec {
 
-Indeed! We only need `doCheck = true;` then. Thanks!
+Is this intentional?
