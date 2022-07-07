@@ -1,54 +1,33 @@
 From: "Alexis Quintero" <alexis_quintero@hotmail.com.ar>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] vimPlugins.vim-substrata: init at 2021-03-23
-Date: Thu, 07 Jul 2022 11:04:16 +0000
-Message-ID: <180493.patch.137caea3fbf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] vimPlugins: resolve github repository redirects
+Date: Thu, 07 Jul 2022 11:04:17 +0000
+Message-ID: <180493.patch.38139e464a74@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/137caea3fbf9ed6b45bea2ab1529185642fe006a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/38139e464a745a9bfa457344b11dcd041c036c39
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+ pkgs/applications/editors/vim/plugins/generated.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index d05365bf9936..3ffee9005a9e 100644
+index 3ffee9005a9e..da54a4e57bfa 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -11601,6 +11601,18 @@ final: prev:
-     meta.homepage = "https://github.com/alx741/vim-stylishask/";
+@@ -5632,8 +5632,8 @@ final: prev:
+     src = fetchFromGitHub {
+       owner = "kyazdani42";
+       repo = "nvim-tree.lua";
+-      rev = "cbbc799e6c5784fba9b6a842000caaebf07fa122";
+-      sha256 = "0n0s4iyh5qf8g4x54sxmv8iq5fmc3nih609pzw5aw98dw3dj9d3c";
++      rev = "21516f447baf42f6f11421a017cd69306d5d5ff3";
++      sha256 = "13zsr6vpsmbaxzwd6hi5ng2n2ny6qhvzkwsi0srkc84xpw7ndp4m";
+     };
+     meta.homepage = "https://github.com/kyazdani42/nvim-tree.lua/";
    };
- 
-+  vim-substrata = buildVimPluginFrom2Nix {
-+    pname = "vim-substrata";
-+    version = "2021-03-23";
-+    src = fetchFromGitHub {
-+      owner = "arzg";
-+      repo = "vim-substrata";
-+      rev = "f7b71f31d2ffa91715964b14b41ad4009d4d97f6";
-+      sha256 = "1cpmyr63xjx5nm5h619xwryjaljq1kdf3msdrdr082ljci2830z2";
-+    };
-+    meta.homepage = "https://github.com/arzg/vim-substrata/";
-+  };
-+
-   vim-subversive = buildVimPluginFrom2Nix {
-     pname = "vim-subversive";
-     version = "2022-01-26";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 8467781043de..cbbaee3dc4f2 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -974,6 +974,7 @@ https://github.com/dstein64/vim-startuptime/,,
- https://github.com/axelf4/vim-strip-trailing-whitespace/,,
- https://github.com/nbouscal/vim-stylish-haskell/,,
- https://github.com/alx741/vim-stylishask/,,
-+https://github.com/arzg/vim-substrata/,HEAD,
- https://github.com/svermeulen/vim-subversive/,,
- https://github.com/tpope/vim-surround/,,
- https://github.com/evanleck/vim-svelte/,,
