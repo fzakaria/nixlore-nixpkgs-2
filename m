@@ -1,15 +1,27 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordzy-cursor-theme: 0.1.0 -> 0.6.0
-Date: Thu, 07 Jul 2022 16:07:57 +0000
-Message-ID: <179488.c1177862431@nixpkgs.nixlore.dev>
-In-Reply-To: <179488@nixpkgs.nixlore.dev>
-References: <179488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/85] vscode-extensions.ms-python.python: 2022.0.1814523869 -> 2022.9.11791004
+Date: Thu, 07 Jul 2022 17:20:43 +0000
+Message-ID: <179530.rc916112828@nixpkgs.nixlore.dev>
+In-Reply-To: <179530.rc911986982@nixpkgs.nixlore.dev>
+References: <179530@nixpkgs.nixlore.dev> <179530.rc911986982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179488#issuecomment-1177862431
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530#discussion_r916112828
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just updated the pr to the latest upstream release [0.6.0](https://github.com/alvatip/Nordzy-cursors/releases/tag/v0.6.0).
+> diff --git a/pkgs/development/python-modules/httpretty/default.nix b/pkgs/development/python-modules/httpretty/default.nix
+> @@ -31,9 +26,15 @@ buildPythonPackage rec {
+> [...]
+> +    rednose
+> +    pytest
+>      # Following not declared in setup.py
+> -    nose-randomly requests tornado httplib2 nose-exclude freezegun
+> +    freezegun
+>    ];
+>  
+>    checkPhase = ''
+
+Finally I found that pytestCheckHook is required.
