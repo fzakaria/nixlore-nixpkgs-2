@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune-release: 1.5.2 -> 1.6.1
-Date: Sun, 03 Jul 2022 16:48:15 +0000
-Message-ID: <168179.c1173134236@nixpkgs.nixlore.dev>
-In-Reply-To: <168179@nixpkgs.nixlore.dev>
-References: <168179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.dash-to-dock: 71+date=2022-02-23 -> 71+date=2022-04-11
+Date: Thu, 07 Jul 2022 12:57:54 +0000
+Message-ID: <168309.closed.1657198674@nixpkgs.nixlore.dev>
+In-Reply-To: <168309@nixpkgs.nixlore.dev>
+References: <168309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168179#issuecomment-1173134236
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168309
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`dune-release` 1.6.2 is already available. Please update it.
-
-Still planning to update `cmdliner`?
+Closed without merging.
