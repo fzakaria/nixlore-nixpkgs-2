@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] pyradio: 0.8.9.21 -> 0.8.9.22
-Date: Thu, 07 Jul 2022 11:03:21 +0000
-Message-ID: <180493.patch.72b001fd68cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python310Packages.cron-descriptor: 1.2.27 -> 1.2.30
+Date: Thu, 07 Jul 2022 11:03:22 +0000
+Message-ID: <180493.patch.9435afe202ba@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/72b001fd68cff13d000a3f1e8be57722cb4a1284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/9435afe202ba907d9273066abc13adbe73743f30
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/pyradio/default.nix | 4 ++--
+ pkgs/development/python-modules/cron-descriptor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/pyradio/default.nix b/pkgs/applications/audio/pyradio/default.nix
-index 3a2037de32d5..9309ea2f8152 100644
---- a/pkgs/applications/audio/pyradio/default.nix
-+++ b/pkgs/applications/audio/pyradio/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/cron-descriptor/default.nix b/pkgs/development/python-modules/cron-descriptor/default.nix
+index ecabfc44b015..5c2b0e8ba880 100644
+--- a/pkgs/development/python-modules/cron-descriptor/default.nix
++++ b/pkgs/development/python-modules/cron-descriptor/default.nix
+@@ -7,13 +7,13 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "pyradio";
--  version = "0.8.9.21";
-+  version = "0.8.9.22";
+ buildPythonPackage rec {
+   pname = "cron_descriptor";
+-  version = "1.2.27";
++  version = "1.2.30";
  
    src = fetchFromGitHub {
-     owner = "coderholic";
-     repo = pname;
+     owner = "Salamek";
+     repo = "cron-descriptor";
      rev = "refs/tags/${version}";
--    sha256 = "sha256-uaQG840R4twPkE3GYLpcF0MHVH5JaLn5CSAd1DrNOvQ=";
-+    sha256 = "sha256-QBgXg2SNEQX1ngY+cEWqStC0zsFZ0Er81tuhTszbHWM=";
+-    sha256 = "sha256-ycpBbXVUl7mIPx6p4DoVq51T86Im9bkF6LQFSYUL4uk=";
++    sha256 = "sha256-Qei9f0HlIu5sautMEASvxdUqZyXKvHDWJgd3oST1gJo=";
    };
  
-   nativeBuildInputs = [ installShellFiles ];
+   # remove tests_require, as we don't do linting anyways
