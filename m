@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_mbtiles: init at 2022-05-25
-Date: Thu, 07 Jul 2022 00:10:14 +0000
-Message-ID: <176164.c1176875482@nixpkgs.nixlore.dev>
-In-Reply-To: <176164@nixpkgs.nixlore.dev>
-References: <176164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-town: use buildGoModule
+Date: Thu, 07 Jul 2022 00:23:26 +0000
+Message-ID: <176200.c1176882881@nixpkgs.nixlore.dev>
+In-Reply-To: <176200@nixpkgs.nixlore.dev>
+References: <176200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176164#issuecomment-1176875482
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176200#issuecomment-1176882881
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Can you add a basic tests such as:
+* simple execution (`git-town --help`)
+* version ([see link](https://github.com/NixOS/nixpkgs/blob/master/doc/builders/testers.chapter.md#testversion-tester-testversion))
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/973
+Another example:
+```
+  doInstallCheck = true;
+  installCheckPhase = ''
+    runHook preInstallCheck
+    $out/bin/git-town --help
+    $out/bin/git-town --version | grep "v${version}"
+    runHook postInstallCheck
+  '';
+```
