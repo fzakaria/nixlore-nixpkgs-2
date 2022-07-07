@@ -1,78 +1,96 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] geant4: remove configuration for optional non-toolkit dependencies
-Date: Thu, 07 Jul 2022 05:21:42 +0000
-Message-ID: <180424.patch.cbf77c4a1e99@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] geant4: s/enableQT/enableQt/g
+Date: Thu, 07 Jul 2022 05:21:43 +0000
+Message-ID: <180424.patch.210830ec771b@nixpkgs.nixlore.dev>
 In-Reply-To: <180424@nixpkgs.nixlore.dev>
 References: <180424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/cbf77c4a1e99b771648bceee024c0c99b8a79681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/210830ec771bf937592001a2f2aea24a0ba6ce7e
 X-GitHub-Login: IceCodeNew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Configuring such small details is not practical because of long build times.
 ---
- .../libraries/physics/geant4/default.nix       | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+ .../libraries/physics/geant4/default.nix      | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
-index 5fb220580655..b23f0812ba1e 100644
+index b23f0812ba1e..958720be37a0 100644
 --- a/pkgs/development/libraries/physics/geant4/default.nix
 +++ b/pkgs/development/libraries/physics/geant4/default.nix
-@@ -1,7 +1,5 @@
+@@ -1,6 +1,7 @@
  { enableMultiThreading ? true
--, enableG3toG4         ? false
  , enableInventor       ? false
--, enableGDML           ? false
- , enableQT             ? false
+-, enableQT             ? false
++, enableQT             ? false # deprecated name
++, enableQt             ? enableQT
  , enableXM             ? false
  , enableOpenGLX11      ? true
-@@ -11,13 +9,10 @@
- # Standard build environment with cmake.
- , lib, stdenv, fetchurl, fetchpatch, cmake
- 
--# Optional system packages, otherwise internal GEANT4 packages are used.
- , clhep ? null # not packaged currently
- , expat
--, zlib
--
--# For enableGDML.
+ , enablePython         ? false
+@@ -14,7 +15,7 @@
  , xercesc
-+, zlib
+ , zlib
  
- # For enableQT.
+-# For enableQT.
++# For enableQt.
  , qtbase
-@@ -59,8 +54,8 @@ stdenv.mkDerivation rec {
+ , wrapQtAppsHook
  
-   cmakeFlags = [
+@@ -26,7 +27,7 @@
+ , soxt
+ , libXpm
+ 
+-# For enableQT, enableXM, enableOpenGLX11, enableRaytracerX11.
++# For enableQt, enableXM, enableOpenGLX11, enableRaytracerX11.
+ , libGLU, libGL
+ , xlibsWrapper
+ , libXmu
+@@ -43,6 +44,8 @@ let
+   boost_python = boost.override { enablePython = true; python = python3; };
+ in
+ 
++lib.warnIf (enableQT != false) "geant4: enableQT is deprecated, please use enableQt"
++
+ stdenv.mkDerivation rec {
+   version = "11.0.0";
+   pname = "geant4";
+@@ -56,7 +59,7 @@ stdenv.mkDerivation rec {
      "-DGEANT4_INSTALL_DATA=OFF"
--    "-DGEANT4_USE_GDML=${if enableGDML then "ON" else "OFF"}"
--    "-DGEANT4_USE_G3TOG4=${if enableG3toG4 then "ON" else "OFF"}"
-+    "-DGEANT4_USE_GDML=ON"
-+    "-DGEANT4_USE_G3TOG4=ON"
-     "-DGEANT4_USE_QT=${if enableQT then "ON" else "OFF"}"
+     "-DGEANT4_USE_GDML=ON"
+     "-DGEANT4_USE_G3TOG4=ON"
+-    "-DGEANT4_USE_QT=${if enableQT then "ON" else "OFF"}"
++    "-DGEANT4_USE_QT=${if enableQt then "ON" else "OFF"}"
      "-DGEANT4_USE_XM=${if enableXM then "ON" else "OFF"}"
      "-DGEANT4_USE_OPENGL_X11=${if enableOpenGLX11 then "ON" else "OFF"}"
-@@ -68,8 +63,8 @@ stdenv.mkDerivation rec {
-     "-DGEANT4_USE_PYTHON=${if enablePython then "ON" else "OFF"}"
-     "-DGEANT4_USE_RAYTRACER_X11=${if enableRaytracerX11 then "ON" else "OFF"}"
-     "-DGEANT4_USE_SYSTEM_CLHEP=${if clhep != null then "ON" else "OFF"}"
--    "-DGEANT4_USE_SYSTEM_EXPAT=${if expat != null then "ON" else "OFF"}"
--    "-DGEANT4_USE_SYSTEM_ZLIB=${if zlib != null then "ON" else "OFF"}"
-+    "-DGEANT4_USE_SYSTEM_EXPAT=ON"
-+    "-DGEANT4_USE_SYSTEM_ZLIB=ON"
-     "-DGEANT4_BUILD_MULTITHREADED=${if enableMultiThreading then "ON" else "OFF"}"
-   ] ++ lib.optionals stdenv.isDarwin [
-     "-DXQuartzGL_INCLUDE_DIR=${libGL.dev}/include"
-@@ -93,8 +88,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals enableInventor [ libXpm coin3d soxt motif ]
-     ++ lib.optionals enablePython [ boost_python python3 ];
+     "-DGEANT4_USE_INVENTOR=${if enableInventor then "ON" else "OFF"}"
+@@ -78,11 +81,11 @@ stdenv.mkDerivation rec {
  
--  propagatedBuildInputs = [ clhep expat zlib libGL ]
--    ++ lib.optionals enableGDML [ xercesc ]
-+  propagatedBuildInputs = [ clhep expat xercesc zlib libGL ]
+   nativeBuildInputs =  [
+     cmake
+-  ] ++ lib.optionals enableQT [
++  ] ++ lib.optionals enableQt [
+     wrapQtAppsHook
+   ];
+ 
+-  dontWrapQtApps = !enableQT;
++  dontWrapQtApps = !enableQt;
+ 
+   buildInputs = [ libGLU xlibsWrapper libXmu ]
+     ++ lib.optionals enableInventor [ libXpm coin3d soxt motif ]
+@@ -90,12 +93,12 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = [ clhep expat xercesc zlib libGL ]
      ++ lib.optionals enableXM [ motif ]
-     ++ lib.optionals enableQT [ qtbase ];
+-    ++ lib.optionals enableQT [ qtbase ];
++    ++ lib.optionals enableQt [ qtbase ];
+ 
+   postFixup = ''
+     # Don't try to export invalid environment variables.
+     sed -i 's/export G4\([A-Z]*\)DATA/#export G4\1DATA/' "$out"/bin/geant4.sh
+-  '' + lib.optionalString enableQT ''
++  '' + lib.optionalString enableQt ''
+     wrapQtAppsHook
+   '';
  
