@@ -1,37 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "DAlperin" <DAlperin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalp: init at unstable-2022-03-15
-Date: Thu, 07 Jul 2022 21:18:22 +0000
-Message-ID: <180507.rc916288709@nixpkgs.nixlore.dev>
-In-Reply-To: <180507.patch.356ac6d6ae8a@nixpkgs.nixlore.dev>
-References: <180507@nixpkgs.nixlore.dev> <180507.patch.356ac6d6ae8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: init at 0.1.1
+Date: Thu, 07 Jul 2022 21:41:22 +0000
+Message-ID: <180299.rc916302102@nixpkgs.nixlore.dev>
+In-Reply-To: <180299.rc916052267@nixpkgs.nixlore.dev>
+References: <180299@nixpkgs.nixlore.dev> <180299.rc916052267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180507#discussion_r916288709
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180299#discussion_r916302102
+X-GitHub-Login: DAlperin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/scalp/default.nix b/pkgs/applications/science/math/scalp/default.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
+> @@ -0,0 +1,19 @@
 > [...]
-> +  ];
-> +
-> +  doInstallCheck = true;
-> +
-> +  installCheckPhase = ''
-> +    ctest
-> +  '';
-> +
+> +    homepage = "https://bun.sh";
+> +    changelog = "https://github.com/Jarred-Sumner/bun/releases/tag/bun-${version}";
+> +    description = "Incredibly fast JavaScript runtime, bundler, transpiler and package manager – all in one.";
+> +    longDescription = ''
+> +      All in one fast & easy-to-use tool. Instead of 1,000 node_modules for development, you only need bun.
+> +    '';
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ DAlperin ];
 
-Why not `checkPhase`? If you have an issue with the libraries not being found, you have to set `-DCMAKE_SKIP_BUILD_RPATH=OFF` (it's being worked on #108496)
-
-And you have to add the pre and post hooks:
-
-```
-checkPhase = ''
-  runHook preCheck
-  ctest
-  runHook postCheck
-'';
-```
+Sure
