@@ -1,19 +1,20 @@
-From: "luxzeitlos" <luxzeitlos@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugdom: 1.3.1 -> 1.3.2
-Date: Thu, 07 Jul 2022 13:09:35 +0000
-Message-ID: <180444.r1031548253@nixpkgs.nixlore.dev>
-In-Reply-To: <180444@nixpkgs.nixlore.dev>
-References: <180444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-22.05] update nginx
+Date: Thu, 07 Jul 2022 13:12:49 +0000
+Message-ID: <180519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180444#pullrequestreview-1031548253
-X-GitHub-Login: luxzeitlos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180519
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #179055.
 
-Looks good to me, seems to work on x86_64-linux
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: luxzeitlos <luxzeitlos@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180519
+base-commit: d2e341a2fda9c36b16b7c98ee5cc86fc7d9f9275
