@@ -1,31 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: init at 0.1.1
-Date: Thu, 07 Jul 2022 16:06:43 +0000
-Message-ID: <180299.rc916048987@nixpkgs.nixlore.dev>
-In-Reply-To: <180299.r1031832025@nixpkgs.nixlore.dev>
-References: <180299@nixpkgs.nixlore.dev> <180299.r1031832025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update email for leo60228, add matrix and keys
+Date: Thu, 07 Jul 2022 16:07:27 +0000
+Message-ID: <180547.merged.1657210047@nixpkgs.nixlore.dev>
+In-Reply-To: <180547@nixpkgs.nixlore.dev>
+References: <180547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180299#discussion_r916048987
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180547
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/bun/darwin.nix b/pkgs/development/web/bun/darwin.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +    x86_64-darwin = {
-> +      arch = "x64";
-> +      sha256 = "06q8cajxra8lgyd1ap6iqzqdw31gkvlc6l2ma0mm22y63msgdn8b";
-> +    };
-> +  }.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
-> +in
-> +stdenv.mkDerivation {
-
-```suggestion
-stdenvNoCC.mkDerivation {
-```
-
-mixed use of `stdenv` and `stdenvNoCC`
+Merged into master as f3e1e0e800cca583a8ad74a3e8c3edf542e0060d.
