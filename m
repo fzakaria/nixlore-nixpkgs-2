@@ -1,45 +1,57 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_xdg-desktop-portal-gnome:_42.1_=E2=86=92_42.3?=
-Date: Thu, 07 Jul 2022 10:57:54 +0000
-Message-ID: <180490.patch.06189dc2f4b6@nixpkgs.nixlore.dev>
-In-Reply-To: <180490@nixpkgs.nixlore.dev>
-References: <180490@nixpkgs.nixlore.dev>
+Subject: `jupyterlab_server` test suite fails
+Date: Thu, 07 Jul 2022 10:59:01 +0000
+Message-ID: <180491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180490/commits/06189dc2f4b60927673c64e11313417c0bd7833a
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180491
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome/-/compare/42.1...42.3
----
- .../libraries/xdg-desktop-portal-gnome/default.nix           | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build `python310`'s `jupyterlab_server`
+e.g. `pkgs.ytrjupyter` from https://github.com/zseri/nixos-configs/commit/55b3185efa22cf3851e64c23ea6df8cf550ee2dc
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
-index d0f50dee4d58..199994038b5b 100644
---- a/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xdg-desktop-portal-gnome";
--  version = "42.1";
-+  version = "42.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "doW2aVzZi+gjgXECDByXE8RkfSaAAGyYzo5N+FgxLNI=";
-+    sha256 = "TtEFpmfkYyVGcQPcc0bSAj+uwdXsFTvRcxbak49TrOA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -55,6 +55,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Backend implementation for xdg-desktop-portal for the GNOME desktop environment";
-+    homepage = "https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome";
-     maintainers = teams.gnome.members;
-     platforms = platforms.linux;
-     license = licenses.lgpl21Plus;
+### Build log
+```
+python3.10-jupyterlab_server> tests/test_licenses_api.py::test_licenses_cli[mime_format_parser0-True] PASSED
+python3.10-jupyterlab_server> tests/test_licenses_api.py::test_licenses_cli[mime_format_parser0-True] ERROR
+python3.10-jupyterlab_server> tests/test_licenses_api.py::test_licenses_cli[mime_format_parser0-False] PASSED
+python3.10-jupyterlab_server> tests/test_licenses_api.py::test_licenses_cli[mime_format_parser0-False] ERROR
+python3.10-jupyterlab_server> tests/test_licenses_api.py::test_licenses_cli[mime_format_parser1-True] PASSED
+python3.10-jupyterlab_server> tests/test_licenses_api.py::test_licenses_cli[mime_format_parser1-True] ERROR
+python3.10-jupyterlab_server> tests/test_licenses_api.py::test_licenses_cli[mime_format_parser1-False] PASSED
+python3.10-jupyterlab_server> tests/test_licenses_api.py::test_licenses_cli[mime_format_parser1-False] ERROR
+python3.10-jupyterlab_server> tests/test_licenses_api.py::test_licenses_cli[mime_format_parser2-True] PASSED
+python3.10-jupyterlab_server> tests/test_licenses_api.py::test_licenses_cli[mime_format_parser2-True] ERROR
+python3.10-jupyterlab_server> tests/test_licenses_api.py::test_licenses_cli[mime_format_parser2-False] PASSED
+python3.10-jupyterlab_server> tests/test_licenses_api.py::test_licenses_cli[mime_format_parser2-False] ERROR
+python3.10-jupyterlab_server> tests/test_licenses_api.py::test_labextension_bundle PASSED
+python3.10-jupyterlab_server> tests/test_licenses_api.py::test_labextension_bundle ERROR
+python3.10-jupyterlab_server> tests/test_listings_api.py::test_get_listing [D 2022-07-07 10:51:14.384 ServerApp](B Config changed: {'NotebookNotary': {'db_file': ':memory:'}}
+python3.10-jupyterlab_server> []
+```
+[full logfile](https://ytrizja.de/misc/e583f2e5e219b074ab6f2576f7526d35e625d2baac9c90cbb77f482d92341876.log) (the file contains ascii escape characters, so reading using `curl https://ytrizja.de/misc/e583f2e5e219b074ab6f2576f7526d35e625d2baac9c90cbb77f482d92341876.log | less` may be advisable)
+
+### Additional context
+
+### Notify maintainers
+@costrouc
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.49, NixOS, 22.11 (Raccoon), 22.11.20220706.934a622`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.0pre20220706_b0e18df`
+ - nixpkgs: `/etc/nix-flake-channels/nixpkgs`
+```
+(nixpkgs following the `master` branch)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/180491
