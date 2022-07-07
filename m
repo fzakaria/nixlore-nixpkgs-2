@@ -1,91 +1,64 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.python-telegram: init at 0.15.0
-Date: Thu, 07 Jul 2022 21:54:00 +0000
-Message-ID: <180596.patch.8599c7adba2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tg: init at 0.19.0
+Date: Thu, 07 Jul 2022 21:54:01 +0000
+Message-ID: <180596.patch.1ae62d806f84@nixpkgs.nixlore.dev>
 In-Reply-To: <180596@nixpkgs.nixlore.dev>
 References: <180596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180596/commits/8599c7adba2d01bfd48dd3b07cb5b9759913936d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180596/commits/1ae62d806f84dad3d92f12abc5150c75c016b70c
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-telegram/default.nix               | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-telegram/default.nix
+ .../telegram/tg/default.nix                   | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/telegram/tg/default.nix
 
-diff --git a/pkgs/development/python-modules/python-telegram/default.nix b/pkgs/development/python-modules/python-telegram/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tg/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tg/default.nix
 new file mode 100644
-index 000000000000..0809a739be4f
+index 000000000000..0918bfee91e2
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-telegram/default.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, stdenv
-+, fetchpatch
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, setuptools
-+, tdlib
-+}:
++++ b/pkgs/applications/networking/instant-messengers/telegram/tg/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonApplication, fetchFromGitHub, pythonOlder, python-telegram }:
 +
-+buildPythonPackage rec {
-+  pname = "python-telegram";
-+  version = "0.15.0";
-+  disabled = pythonOlder "3.6";
++buildPythonApplication rec {
++  pname = "tg";
++  version = "0.19.0";
++  disabled = pythonOlder "3.8";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-Na2NIiVgYexKbEqjN58hfkgxwFdCTL7Z7D3WEhL4wXA=";
++  src = fetchFromGitHub {
++    owner = "paul-nameless";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-apHd26XnOz5nak+Kz8PJPsonQfTWDyPz7Mi/tWf7zwM=";
 +  };
 +
-+  patches = [
-+    # Search for the system library first, and fallback to the embedded one if the system was not found
-+    (fetchpatch {
-+      url = "https://github.com/alexander-akhmetov/python-telegram/commit/b0af0985910ebb8940cff1b92961387aad683287.patch";
-+      sha256 = "sha256-ZqsntaiC2y9l034gXDMeD2BLO/RcsbBII8FomZ65/24=";
-+    })
-+  ];
++  propagatedBuildInputs = [ python-telegram ];
 +
-+  postPatch = ''
-+    # Remove bundled libtdjson
-+    rm -fr telegram/lib
-+
-+    substituteInPlace telegram/tdjson.py \
-+      --replace "ctypes.util.find_library(\"libtdjson\")" \
-+                "\"${tdlib}/lib/libtdjson${stdenv.hostPlatform.extensions.sharedLibrary}\""
-+  '';
-+
-+  propagatedBuildInputs = [
-+    setuptools
-+  ];
-+
-+  pythonImportsCheck = [
-+    "telegram.client"
-+  ];
++  doCheck = false; # No tests
 +
 +  meta = with lib; {
-+    description = "Python client for the Telegram's tdlib";
-+    homepage = "https://github.com/alexander-akhmetov/python-telegram";
-+    license = licenses.mit;
++    description = "Terminal client for telegram";
++    homepage = "https://github.com/paul-nameless/tg";
++    license = licenses.unlicense;
 +    maintainers = with maintainers; [ sikmir ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0006a47025ef..9f95bca5364d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8741,6 +8741,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5092e04fe974..b59c69500c06 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30348,6 +30348,8 @@ with pkgs;
  
-   python-stdnum = callPackage ../development/python-modules/python-stdnum { };
+   telegram-cli = callPackage ../applications/networking/instant-messengers/telegram/telegram-cli { };
  
-+  python-telegram = callPackage ../development/python-modules/python-telegram { };
++  tg = python3Packages.callPackage ../applications/networking/instant-messengers/telegram/tg { };
 +
-   python-telegram-bot = callPackage ../development/python-modules/python-telegram-bot { };
+   telepathy-gabble = callPackage ../applications/networking/instant-messengers/telepathy/gabble { };
  
-   python-toolbox = callPackage ../development/python-modules/python-toolbox { };
+   telepathy-haze = callPackage ../applications/networking/instant-messengers/telepathy/haze {};
