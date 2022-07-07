@@ -1,66 +1,40 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] goda: init at 0.5.1
-Date: Thu, 07 Jul 2022 11:04:03 +0000
-Message-ID: <180493.patch.4622c4e10331@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python310Packages.azure-eventgrid: 4.8.0 -> 4.9.0
+Date: Thu, 07 Jul 2022 11:04:04 +0000
+Message-ID: <180493.patch.f447c0cad894@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/4622c4e103312c25d50d7864a9766d1475de7d6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/f447c0cad89455b4096131830dede19b5e2213a3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/goda/default.nix | 27 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/tools/goda/default.nix
+ pkgs/development/python-modules/azure-eventgrid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/goda/default.nix b/pkgs/development/tools/goda/default.nix
-new file mode 100644
-index 000000000000..43f78aa70693
---- /dev/null
-+++ b/pkgs/development/tools/goda/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, nix-update-script, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "goda";
-+  version = "0.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "loov";
-+    repo = "goda";
-+    rev = "v${version}";
-+    sha256 = "sha256-tXXUDeqGjv6T2eI/VJ+kwPKJLT7D1nO9BaKN5FHS34I=";
-+  };
-+
-+  vendorSha256 = "sha256-OyQEw6mRrRneo3T8wns0doU4lxJYEoilTd30xctLBJ4=";
-+
-+  passthru.updateScript = nix-update-script {
-+    attrPath = pname;
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/loov/goda";
-+    description = "Go Dependency Analysis toolkit";
-+    maintainers = with maintainers; [ michaeladler ];
-+    license = licenses.mit;
-+    mainProgram = "goda";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0bd1a2186dbb..aeb012220a58 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -426,6 +426,8 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/azure-eventgrid/default.nix b/pkgs/development/python-modules/azure-eventgrid/default.nix
+index 861f9ccd0f9b..99e9198c4fea 100644
+--- a/pkgs/development/python-modules/azure-eventgrid/default.nix
++++ b/pkgs/development/python-modules/azure-eventgrid/default.nix
+@@ -10,7 +10,7 @@
  
-   glade = callPackage ../development/tools/glade { };
+ buildPythonPackage rec {
+   pname = "azure-eventgrid";
+-  version = "4.8.0";
++  version = "4.9.0";
+   format = "setuptools";
  
-+  goda = callPackage ../development/tools/goda { };
-+
-   gojq = callPackage ../development/tools/gojq { };
+   disabled = pythonOlder "3.6";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    hash = "sha256-8jEtTQTUJLSa2iuA/Sgirgcm8kbwWOT11O1n46CLouw=";
++    hash = "sha256-ueuOxhNATK6o/Vue+x5vtP0ac3CQellkuyQmSrq7tqQ=";
+   };
  
-   gpick = callPackage ../tools/misc/gpick { };
+   propagatedBuildInputs = [
