@@ -1,43 +1,87 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pyqt6: init at 6.3.1
-Date: Thu, 07 Jul 2022 17:58:01 +0000
-Message-ID: <177530.rc916144476@nixpkgs.nixlore.dev>
-In-Reply-To: <177530.rc913686012@nixpkgs.nixlore.dev>
-References: <177530@nixpkgs.nixlore.dev> <177530.rc913686012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] various cross and gobject-introspection fixes
+Date: Thu, 07 Jul 2022 18:43:16 +0000
+Message-ID: <177538.rc916181193@nixpkgs.nixlore.dev>
+In-Reply-To: <177538.patch.eb829035c938@nixpkgs.nixlore.dev>
+References: <177538@nixpkgs.nixlore.dev> <177538.patch.eb829035c938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177530#discussion_r916144476
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r916181193
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyqtwebengine/6.x.nix b/pkgs/development/python-modules/pyqtwebengine/6.x.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +    "PyQt6.QtWebEngineQuick"
-> +    "PyQt6.QtWebEngineWidgets"
-> +  ];
-> +
-> +  # help sip to import /build/PyQt6-6.3.0/project.py
-> +  # to enable parallel configure + codegen
-> +  enableParallelBuilding = true;
-> +  configurePhase = ''
+> diff --git a/pkgs/development/libraries/gobject-introspection/wrapper.nix b/pkgs/development/libraries/gobject-introspection/wrapper.nix
+> @@ -7,9 +7,13 @@
+>  
+>  # to build, run
+>  # `nix build ".#pkgsCross.aarch64-multiplatform.buildPackages.gobject-introspection"`
+> -gobject-introspection-unwrapped.overrideAttrs (_previousAttrs: {
+> +gobject-introspection-unwrapped.overrideAttrs (previousAttrs: {
+>    pname = "gobject-introspection-wrapped";
+> -  postFixup = ''
+> +  depsTargetTargetPropagated = [ gobject-introspection-unwrapped ];
 
-this breaks with the default configurePhase
+this will break the cross-compilation of some packages which use gnu configure(because gir will be enabled) but hopefully, many of them just need to be updated and switched over to use meson
 
-&rarr; dontConfigure = true;
-&rarr; preBuild = ''...
+libqrtr-glib and modemmanager is are examples 
 
-```
-unpacking source archive /nix/store/l5na9fqi3ifw0azxz4n8471fw9raa40s-PyQt6-6.3.1.tar.gz
-source root is PyQt6-6.3.1
-setting SOURCE_DATE_EPOCH to timestamp 1655478746 of file PyQt6-6.3.1/PKG-INFO
-patching sources
-applying patch /nix/store/qcpr9jndwqk46csrn3jr4lnqn2v2y58c-pyqt6-fix-find-dbus-python.patch
-patching file project.py
-configuring
-fixing cmake files...
-cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF .....
-CMake Error: The source directory "/build/PyQt6-6.3.1" does not appear to contain CMakeLists.txt.
+```diff
+diff --git a/pkgs/development/libraries/libqrtr-glib/default.nix b/pkgs/development/libraries/libqrtr-glib/default.nix
+index aefc61f1ccf..65bb67386c5 100644
+--- a/pkgs/development/libraries/libqrtr-glib/default.nix
++++ b/pkgs/development/libraries/libqrtr-glib/default.nix
+@@ -1,23 +1,29 @@
+ { lib
+ , stdenv
+-, fetchurl
++, fetchFromGitLab
++, meson
++, mesonEmulatorHook
++, ninja
+ , pkg-config
+ , gobject-introspection
++, glib
+ , gtk-doc
+ , docbook-xsl-nons
+ , docbook_xml_dtd_43
+-, glib
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libqrtr-glib";
+-  version = "1.0.0";
++  version = "1.2.2";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+-  src = fetchurl {
+-    url = "https://www.freedesktop.org/software/libqmi/${pname}-${version}.tar.xz";
+-    sha256 = "MNh5sq3m+PRh3vOmd3VdtcAji6v2iNXIPAOz5qvjXO4=";
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "mobile-broadband";
++    repo = "libqrtr-glib";
++    rev = version;
++    sha256 = "sha256-kHLrOXN6wgBrHqipo2KfAM5YejS0/bp7ziBSpt0s1i0=";
+   };
+ 
+   strictDeps = true;
+@@ -27,11 +33,15 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [
++    meson
++    ninja
+     pkg-config
+     gobject-introspection
+     gtk-doc
+     docbook-xsl-nons
+     docbook_xml_dtd_43
++  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.targetPlatform) [
++    mesonEmulatorHook
+   ];
+ 
+   buildInputs = [
 ```
