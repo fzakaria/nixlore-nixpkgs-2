@@ -1,29 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: init at 0.1.1
-Date: Thu, 07 Jul 2022 16:10:33 +0000
-Message-ID: <180299.rc916053095@nixpkgs.nixlore.dev>
-In-Reply-To: <180299.patch.63a859c83514@nixpkgs.nixlore.dev>
-References: <180299@nixpkgs.nixlore.dev> <180299.patch.63a859c83514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.0.346 -> 0.0.348
+Date: Thu, 07 Jul 2022 16:11:09 +0000
+Message-ID: <180545.merged.1657210269@nixpkgs.nixlore.dev>
+In-Reply-To: <180545@nixpkgs.nixlore.dev>
+References: <180545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180299#discussion_r916053095
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180545
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-> @@ -0,0 +1,19 @@
-> +{ stdenvNoCC, callPackage, lib }:
-> +let
-> +  version = "0.1.1";
-> +  pname = "bun";
-> +  meta = with lib; {
-> +    homepage = "https://bun.sh";
-> +    changelog = "https://github.com/Jarred-Sumner/bun/releases/tag/bun-${version}";
-
-```suggestion
-    changelog = "https://github.com/Jarred-Sumner/bun/releases/tag/bun-v${version}";
-```
-
-missing v prefix
+Merged into master as dd28983a69f96688a1f9f719692ba2724961c4f5.
