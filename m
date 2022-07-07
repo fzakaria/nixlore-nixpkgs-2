@@ -1,41 +1,37 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/24] haskell.packages.ghc923.validity: drop obsolete overrides
-Date: Thu, 07 Jul 2022 12:21:43 +0000
-Message-ID: <180512.patch.72eb38a823b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/24] haskellPackages.monad-validate: drop obsolete override
+Date: Thu, 07 Jul 2022 12:21:44 +0000
+Message-ID: <180512.patch.900632c3a394@nixpkgs.nixlore.dev>
 In-Reply-To: <180512@nixpkgs.nixlore.dev>
 References: <180512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180512/commits/72eb38a823b851cb62cc8e1922f043866a96c581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180512/commits/900632c3a39490fdb13c25ef53ddd351129c3482
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GHC 9.2 compat issue has been fixed in validity 0.12.1.0, allowing
-us to re-enable the test suite as well.
+A package takeover upstream has finally fixed the compat issues we've
+been having.
 ---
- .../haskell-modules/configuration-ghc-9.2.x.nix        | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index 57f4bad82a1b..334b402dae7c 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -155,16 +155,6 @@ self: super: {
-     ] ++ drv.testFlags or [];
-   }) (doJailbreak super.hpack);
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index cbb6abe9daa8..a24b4d74ac9f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -632,12 +632,6 @@ self: super: {
+   # 2022-03-19: Testsuite is failing: https://github.com/puffnfresh/haskell-jwt/issues/2
+   jwt = dontCheck super.jwt;
  
--  validity = pkgs.lib.pipe super.validity [
--    # head.hackage patch
--    (appendPatch (pkgs.fetchpatch {
--      url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/9110e6972b5daf085e19cad41f97920d3ddac499/patches/validity-0.12.0.0.patch";
--      sha256 = "0hzns596dxvyn8irgi7aflx76wak1qi13chkkvl0055pkgykm08f";
--    }))
--    # head.hackage ignores test suite
--    dontCheck
--  ];
+-  # 2022-03-16: ghc 9 support has not been merged: https://github.com/hasura/monad-validate/pull/5
+-  monad-validate = appendPatch (fetchpatch {
+-    url = "https://github.com/hasura/monad-validate/commit/7ba916e23c219a8cd397e2a1801c74682b52fcf0.patch";
+-    sha256 = "sha256-udJ+/2VvfWA5Bm36nftH0sbPNuMkWj8rCh9cNN2f9Zw=";
+-  }) (dontCheck super.monad-validate);
 -
-   # lens >= 5.1 supports 9.2.1
-   lens = doDistribute self.lens_5_1_1;
- 
+   # Build the latest git version instead of the official release. This isn't
+   # ideal, but Chris doesn't seem to make official releases any more.
+   structured-haskell-mode = overrideCabal (drv: {
