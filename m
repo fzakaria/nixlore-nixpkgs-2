@@ -1,38 +1,39 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] dolphin-emu-primehack: 1.0.6 -> 1.0.6a
-Date: Thu, 07 Jul 2022 05:22:49 +0000
-Message-ID: <180424.patch.f009b690eb96@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] mako: 1.6 -> 1.7
+Date: Thu, 07 Jul 2022 05:22:50 +0000
+Message-ID: <180424.patch.6e7b75c2f53d@nixpkgs.nixlore.dev>
 In-Reply-To: <180424@nixpkgs.nixlore.dev>
 References: <180424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/f009b690eb96b595c4a4251427ab2cb73bc1fa30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/6e7b75c2f53d61c62bb9897920bc025504896ef3
 X-GitHub-Login: IceCodeNew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Sumner Evans <me@sumnerevans.com>
 ---
- pkgs/applications/emulators/dolphin-emu/primehack.nix | 4 ++--
+ pkgs/applications/misc/mako/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/emulators/dolphin-emu/primehack.nix b/pkgs/applications/emulators/dolphin-emu/primehack.nix
-index b59001930e61..93ed03097be9 100644
---- a/pkgs/applications/emulators/dolphin-emu/primehack.nix
-+++ b/pkgs/applications/emulators/dolphin-emu/primehack.nix
-@@ -48,13 +48,13 @@
+diff --git a/pkgs/applications/misc/mako/default.nix b/pkgs/applications/misc/mako/default.nix
+index 8f984db7df52..42ca1ef9ae31 100644
+--- a/pkgs/applications/misc/mako/default.nix
++++ b/pkgs/applications/misc/mako/default.nix
+@@ -5,13 +5,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "dolphin-emu-primehack";
--  version = "1.0.6";
-+  version = "1.0.6a";
+   pname = "mako";
+-  version = "1.6";
++  version = "1.7";
  
    src = fetchFromGitHub {
-     owner = "shiiion";
-     repo = "dolphin";
-     rev = version;
--    sha256 = "sha256-ywCh6wiBjXY5baWfu7cBgwc8w8yJaLM3QQ0FATsrweQ=";
-+    sha256 = "sha256-gc4+ofoLKR+cvm+SaWEnGaKrSjWMKq7pF6pEIi75Rtk=";
-     fetchSubmodules = true;
+     owner = "emersion";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-RcPwZ5NeO9vxwPWfgj5x3wVdCYGKumnYT3ngHEAWfW0=";
++    sha256 = "sha256-CT4J7PDmTapQPi2OjXrnS6zqJwkVJTBtmwlZ2lp6f0I=";
    };
  
+   nativeBuildInputs = [ meson ninja pkg-config scdoc wayland-protocols wrapGAppsHook ];
