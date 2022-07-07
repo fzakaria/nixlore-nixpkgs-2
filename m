@@ -1,31 +1,61 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] krb5: preConfigure -> sourceRoot
-Date: Thu, 07 Jul 2022 14:04:54 +0000
-Message-ID: <180531.patch.2b7224c8e07c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] krb5: run hooks and replace subshells with make -C
+Date: Thu, 07 Jul 2022 14:04:55 +0000
+Message-ID: <180531.patch.2736dc901692@nixpkgs.nixlore.dev>
 In-Reply-To: <180531@nixpkgs.nixlore.dev>
 References: <180531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180531/commits/2b7224c8e07c5cb01c2c8f87b0fae280b8c7b7c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180531/commits/2736dc901692f830da02bd6aea47d3495dfd8352
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/kerberos/krb5.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/kerberos/krb5.nix | 25 +++++++++++++-------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-index c1df94fbae43..5f4ae22adbf9 100644
+index 5f4ae22adbf9..ec7c16cb2176 100644
 --- a/pkgs/development/libraries/kerberos/krb5.nix
 +++ b/pkgs/development/libraries/kerberos/krb5.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
-     ++ optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.libc != "bionic" && !(stdenv.hostPlatform.useLLVM or false)) [ keyutils ]
-     ++ optionals (!libOnly) [ openldap libedit ];
+@@ -50,22 +50,29 @@ stdenv.mkDerivation rec {
  
--  preConfigure = "cd ./src";
-+  sourceRoot = "krb5-${version}/src";
+   sourceRoot = "krb5-${version}/src";
  
++  libFolders = [ "util" "include" "lib" "build-tools" ];
++
    buildPhase = optionalString libOnly ''
++    runHook preBuild
++
      MAKE="make -j $NIX_BUILD_CORES -l $NIX_BUILD_CORES"
+-    (cd util; $MAKE)
+-    (cd include; $MAKE)
+-    (cd lib; $MAKE)
+-    (cd build-tools; $MAKE)
++    for folder in $libFolders; do
++      $MAKE -C $folder
++    done
++
++    runHook postBuild
+   '';
+ 
+   installPhase = optionalString libOnly ''
++    runHook preInstall
++
+     mkdir -p "$out"/{bin,sbin,lib/pkgconfig,share/{et,man/man1}} \
+       "$dev"/include/{gssapi,gssrpc,kadm5,krb5}
+-    (cd util; $MAKE install)
+-    (cd include; $MAKE install)
+-    (cd lib; $MAKE install)
+-    (cd build-tools; $MAKE install)
+-    ${postInstall}
++    for folder in $libFolders; do
++      $MAKE -C $folder install
++    done
++
++    runHook postInstall
+   '';
+ 
+   # not via outputBin, due to reference from libkrb5.so
