@@ -1,20 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pontos: 22.7.0 -> 22.7.2
-Date: Thu, 07 Jul 2022 21:36:35 +0000
-Message-ID: <180590.c1178254821@nixpkgs.nixlore.dev>
-In-Reply-To: <180590@nixpkgs.nixlore.dev>
-References: <180590@nixpkgs.nixlore.dev>
+Subject: steamcmd shouldn't depend on X & GUI apps.
+Date: Thu, 07 Jul 2022 21:36:36 +0000
+Message-ID: <180591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180590#issuecomment-1178254821
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180591
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180590` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+steamcmd depends on stream-run which depends on a huge list of GUI only apps and libraries.
 
-  2 packages built:
+### Expected behavior
+steamcmd is a cli app mostly for setting up dedicated servers, so many of these dependencies are just bloat, especially on a space limited VPS.
 
-- python310Packages.pontos
-- python39Packages.pontos
+@hrdinka @abbradar @tadfisher @jonringer @Atemu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/180591
