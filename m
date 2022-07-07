@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argocd: 2.4.2 -> 2.4.4
-Date: Thu, 07 Jul 2022 16:42:35 +0000
-Message-ID: <180552.patch.c56c9449ee9e@nixpkgs.nixlore.dev>
-In-Reply-To: <180552@nixpkgs.nixlore.dev>
-References: <180552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: fix on darwin
+Date: Thu, 07 Jul 2022 16:44:02 +0000
+Message-ID: <180548.c1177914355@nixpkgs.nixlore.dev>
+In-Reply-To: <180548@nixpkgs.nixlore.dev>
+References: <180548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180552/commits/c56c9449ee9e7d9016944de010c81dcd4e92f9d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180548#issuecomment-1177914355
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/argocd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 180548` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-index 212e024b9879..c97d28de8d3d 100644
---- a/pkgs/applications/networking/cluster/argocd/default.nix
-+++ b/pkgs/applications/networking/cluster/argocd/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "argocd";
--  version = "2.4.2";
-+  version = "2.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-cd";
-     rev = "v${version}";
--    sha256 = "sha256-zc99YKh5hNa4oRoKJcGWqNrDb3LqIwXWzYOsmGKVsL8=";
-+    sha256 = "sha256-rmgXsA9rOCUy1HDm09Aq5s8EfkM71We76gffPElnUAU=";
-   };
- 
--  vendorSha256 = "sha256-j/35tvfUCcuFN8NGIjWgna1W0Q4CyhMLcOlepTAUl0w=";
-+  vendorSha256 = "sha256-32cuYIySHtV+PfN2wrqf+p01+F6uBZJN3w2MeDQ8hbI=";
- 
-   # Set target as ./cmd per cli-local
-   # https://github.com/argoproj/argo-cd/blob/master/Makefile#L227
+  1 package built:
+
+- blender
