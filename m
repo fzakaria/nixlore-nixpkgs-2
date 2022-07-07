@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: 0.3.52 -> 0.3.54
-Date: Thu, 07 Jul 2022 16:29:52 +0000
-Message-ID: <179736.c1177896157@nixpkgs.nixlore.dev>
-In-Reply-To: <179736@nixpkgs.nixlore.dev>
-References: <179736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Assorted kernel updates for 2022-06-29
+Date: Thu, 07 Jul 2022 17:58:41 +0000
+Message-ID: <179702.c1178008957@nixpkgs.nixlore.dev>
+In-Reply-To: <179702@nixpkgs.nixlore.dev>
+References: <179702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179736#issuecomment-1177896157
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179702#issuecomment-1178008957
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the noise, accidentally rebased against the wrong branch. Reverted back to the correct state now.
+Huh, why was this not backported?
