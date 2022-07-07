@@ -1,17 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools ca-certificates.crt helper
-Date: Thu, 07 Jul 2022 12:54:15 +0000
-Message-ID: <170906.r1031525423@nixpkgs.nixlore.dev>
-In-Reply-To: <170906@nixpkgs.nixlore.dev>
-References: <170906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-tui: add collection variant patch
+Date: Thu, 07 Jul 2022 15:10:51 +0000
+Message-ID: <170915.c1177767472@nixpkgs.nixlore.dev>
+In-Reply-To: <170915@nixpkgs.nixlore.dev>
+References: <170915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170906#pullrequestreview-1031525423
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170915#issuecomment-1177767472
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/975
