@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uvloop: unbreak on aarch64-darwin
-Date: Thu, 07 Jul 2022 13:58:51 +0000
-Message-ID: <176153.merged.1657202331@nixpkgs.nixlore.dev>
-In-Reply-To: <176153@nixpkgs.nixlore.dev>
-References: <176153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookletimposer: add new package
+Date: Thu, 07 Jul 2022 14:20:26 +0000
+Message-ID: <176272.c1177692693@nixpkgs.nixlore.dev>
+In-Reply-To: <176272@nixpkgs.nixlore.dev>
+References: <176272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176153
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176272#issuecomment-1177692693
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 629b931d695014fa8bfdbcbb6073118fbf8a49b6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/546
