@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] sqlfluff: 1.0.0 -> 1.1.0
-Date: Thu, 07 Jul 2022 05:21:57 +0000
-Message-ID: <180424.patch.6902d29037ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] LibreArp: 2.2 -> 2.4
+Date: Thu, 07 Jul 2022 05:21:58 +0000
+Message-ID: <180424.patch.f06686be1b37@nixpkgs.nixlore.dev>
 In-Reply-To: <180424@nixpkgs.nixlore.dev>
 References: <180424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/6902d29037ee0be1df30093c5f2bca04411fae0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/f06686be1b37d49fcd7b86610ddd35ef7fe43b89
 X-GitHub-Login: IceCodeNew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/database/sqlfluff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/LibreArp/default.nix | 4 ++--
+ pkgs/applications/audio/LibreArp/lv2.nix     | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/database/sqlfluff/default.nix b/pkgs/development/tools/database/sqlfluff/default.nix
-index e51cbe6d1da8..f3a1b95bbbb6 100644
---- a/pkgs/development/tools/database/sqlfluff/default.nix
-+++ b/pkgs/development/tools/database/sqlfluff/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/applications/audio/LibreArp/default.nix b/pkgs/applications/audio/LibreArp/default.nix
+index 2374059e95a8..0736745aaaf4 100644
+--- a/pkgs/applications/audio/LibreArp/default.nix
++++ b/pkgs/applications/audio/LibreArp/default.nix
+@@ -4,13 +4,13 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "sqlfluff";
--  version = "1.0.0";
-+  version = "1.1.0";
+ stdenv.mkDerivation rec {
+   pname = "LibreArp";
+-  version = "2.2";
++  version = "2.4";
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-qJVzeorNojWzJ6TRTFQNNOXLWbHLMTteJaDWUcrz0j0=";
-+    hash = "sha256-6nVNUVvTKwVAQ55y8IunJyEKHN1/pf1BxM3tBqvNFIc=";
+   src = fetchFromGitLab {
+     owner = "LibreArp";
+     repo = "LibreArp";
+     rev = version;
+-    hash = "sha256-jCUT/sflO9L57xRTqNR90RbwJ0uZ+xJVXnB3n+FhWBo=";
++    hash = "sha256-jEpES68NuHhelUq/L46CxEeadk3LbuPZ72JaGDbw8fg=";
+     fetchSubmodules = true;
    };
  
-   propagatedBuildInputs = with python3.pkgs; [
+diff --git a/pkgs/applications/audio/LibreArp/lv2.nix b/pkgs/applications/audio/LibreArp/lv2.nix
+index ce70fd112f2f..b723683b7ec6 100644
+--- a/pkgs/applications/audio/LibreArp/lv2.nix
++++ b/pkgs/applications/audio/LibreArp/lv2.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "LibreArp-lv2";
+-  version = "2.2";
++  version = "2.4";
+ 
+   src = fetchFromGitLab {
+     owner = "LibreArp";
+     repo = "LibreArp";
+     rev = "${version}-lv2";
+-    hash = "sha256-j5SksuhC4ZXXILfOpwXNqIu5fO07a/6tiZ5qUo+p0Ug=";
++    hash = "sha256-x+ZPiU/ZFzrXb8szMS9Ts4JEEyXYpM8CLZHT4lNJWY8=";
+     fetchSubmodules = true;
+   };
+ 
