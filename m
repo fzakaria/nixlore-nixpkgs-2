@@ -1,82 +1,36 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] rare: cleanup
-Date: Thu, 07 Jul 2022 05:21:50 +0000
-Message-ID: <180424.patch.20f946962596@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] osinfo-db: 20220214 -> 20220516
+Date: Thu, 07 Jul 2022 05:21:51 +0000
+Message-ID: <180424.patch.6723b43aa8c9@nixpkgs.nixlore.dev>
 In-Reply-To: <180424@nixpkgs.nixlore.dev>
 References: <180424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/20f946962596c3f99ce5d04f402799aa35f88da1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/6723b43aa8c98a34dfe786b3a0f26c7f65aa0e30
 X-GitHub-Login: IceCodeNew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/rare/default.nix | 30 ++++++++++--------------------
- 1 file changed, 10 insertions(+), 20 deletions(-)
+ pkgs/data/misc/osinfo-db/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/rare/default.nix b/pkgs/games/rare/default.nix
-index 93a6296f6759..d23645242fdf 100644
---- a/pkgs/games/rare/default.nix
-+++ b/pkgs/games/rare/default.nix
-@@ -1,23 +1,23 @@
--{ lib, fetchPypi, buildPythonApplication, makeDesktopItem, copyDesktopItems, qt5
--, pillow, psutil, pypresence, pyqt5, python, qtawesome, requests }:
-+{ lib, fetchFromGitHub, buildPythonApplication, qt5
-+, psutil, pypresence, pyqt5, python, qtawesome, requests }:
+diff --git a/pkgs/data/misc/osinfo-db/default.nix b/pkgs/data/misc/osinfo-db/default.nix
+index 4af6f3b4db40..bde4188154f7 100644
+--- a/pkgs/data/misc/osinfo-db/default.nix
++++ b/pkgs/data/misc/osinfo-db/default.nix
+@@ -8,11 +8,11 @@
  
- buildPythonApplication rec {
-   pname = "rare";
-   version = "1.8.9";
+ stdenv.mkDerivation rec {
+   pname = "osinfo-db";
+-  version = "20220214";
++  version = "20220516";
  
--  src = fetchPypi {
--    inherit version;
--    pname = "Rare";
--    sha256 = "sha256-UEvGwWjr4FCsvyFz6Db3VnhVS6MS3FYzYSucumzOoEA=";
-+  src = fetchFromGitHub {
-+    owner = "Dummerle";
-+    repo = "Rare";
-+    rev = version;
-+    sha256 = "sha256-2l8Id+bA5Ugb8+3ioiZ78dUtDusU8cvZEAMhmYBcJFc=";
-+    fetchSubmodules = true;
+   src = fetchurl {
+     url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-E+bJAOuCAPFmD4oe13Xs7NWgH9skv7bu4c5l3XvP06k=";
++    sha256 = "sha256-1g9p2K/J3MU9dqL7aNVMJtH9w6giuVwYAd5Yw8Zs2m0=";
    };
  
    nativeBuildInputs = [
--    copyDesktopItems
-     qt5.wrapQtAppsHook
-   ];
- 
-   propagatedBuildInputs = [
--    pillow
-     psutil
-     pypresence
-     pyqt5
-@@ -25,17 +25,6 @@ buildPythonApplication rec {
-     requests
-   ];
- 
--  desktopItems = [
--    (makeDesktopItem {
--      name = pname;
--      exec = "rare";
--      icon = "Rare";
--      comment = meta.description;
--      desktopName = "Rare";
--      genericName = "Rare (Epic Games Launcher Open Source Alternative)";
--    })
--  ];
--
-   dontWrapQtApps = true;
- 
-   preBuild = ''
-@@ -44,7 +33,8 @@ buildPythonApplication rec {
-   '';
- 
-   postInstall = ''
--    install -Dm644 $out/${python.sitePackages}/rare/resources/images/Rare.png -t $out/share/pixmaps/
-+    install -Dm644 misc/rare.desktop -t $out/share/applications/
-+    install -Dm644 $out/${python.sitePackages}/rare/resources/images/Rare.png $out/share/pixmaps/rare.png
-   '';
- 
-   preFixup = ''
