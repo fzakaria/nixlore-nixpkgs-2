@@ -1,32 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] `flake.lib.nixosSystem`: Allow `nixpkgs.system` to be set modularly; improve error message
-Date: Thu, 07 Jul 2022 15:34:23 +0000
-Message-ID: <177012.rc916015549@nixpkgs.nixlore.dev>
-In-Reply-To: <177012.rc908467969@nixpkgs.nixlore.dev>
-References: <177012@nixpkgs.nixlore.dev> <177012.rc908467969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apple_sdk_11_0: make available for use on x86_64-darwin
+Date: Thu, 07 Jul 2022 16:13:46 +0000
+Message-ID: <176661.c1177872920@nixpkgs.nixlore.dev>
+In-Reply-To: <176661@nixpkgs.nixlore.dev>
+References: <176661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177012#discussion_r916015549
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176661#issuecomment-1177872920
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-> @@ -280,6 +280,11 @@ in
->      system = mkOption {
->        type = types.str;
->        example = "i686-linux";
-> +      default =
-> +        throwIf
-> +          (opt.system.highestPrio == (lib.mkOptionDefault {}).priority)
-> +          ''The option ${opt.system} has not been set. Please set ${opt.hostPlatform} instead. Note that nixos-generate-config will set it in hardware-configuration.nix.''
-
-@infinisil Could you review again?
-
-I've taken into account your feedback that it's ok to set `system`.
-Setting `hostPlatform` is the default solution for an unset `system` in the case of `nixos-generate-config`-based configurations, so this should be mentioned. Eventually we can deprecate `system` and get rid of this complexity.
-
-The new message is:
-
-`The option nixpkgs.system has not been set. Please set it, or set nixpkgs.hostPlatform instead. Note that recent versions of nixos-generate-config will set the latter for you in hardware-configuration.nix.`
+So far, 225 out of 1619 packages built with 27 failures. I’ve noticed a number of the failures are due to trying to listen on localhost for connections during testing and failing (due to my having `sandbox = relaxed` in `nix.conf`). I did notice that e.g., butler is failing because it cannot find `Cocoa.h`, but it doesn’t declare any Darwin-specific `buildInputs` at all. I assume there will need to be a round of cleanup to fix Darwin build failures due to situations like that.
