@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] stgit: mark as unbroken on darwin
-Date: Thu, 07 Jul 2022 00:16:44 +0000
-Message-ID: <180414.merged.1657153004@nixpkgs.nixlore.dev>
-In-Reply-To: <180414@nixpkgs.nixlore.dev>
-References: <180414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/nixos-manual: improve md-to-db message
+Date: Thu, 07 Jul 2022 00:18:29 +0000
+Message-ID: <180313.r1030834905@nixpkgs.nixlore.dev>
+In-Reply-To: <180313@nixpkgs.nixlore.dev>
+References: <180313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180414
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180313#pullrequestreview-1030834905
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as a2bbab359f6d544f093265592a038ba9eedcd222.
+Approved.
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
