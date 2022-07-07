@@ -1,39 +1,43 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] krb5: 1.19.3 -> 1.20
-Date: Thu, 07 Jul 2022 14:04:52 +0000
-Message-ID: <180531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] krb5: 1.19.3 -> 1.20
+Date: Thu, 07 Jul 2022 14:04:53 +0000
+Message-ID: <180531.patch.cfebc8fc6477@nixpkgs.nixlore.dev>
+In-Reply-To: <180531@nixpkgs.nixlore.dev>
+References: <180531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180531/commits/cfebc8fc6477d65cbb2387a715107a5eae60a298
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 see https://github.com/krb5/krb5/blob/krb5-1.20-final/README#L88 for changes
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180531
-base-commit: 9b45da9a60de2962841923ccdb44c2da7ac89e75
+ pkgs/development/libraries/kerberos/krb5.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
+index bbb11522dee5..c1df94fbae43 100644
+--- a/pkgs/development/libraries/kerberos/krb5.nix
++++ b/pkgs/development/libraries/kerberos/krb5.nix
+@@ -19,16 +19,16 @@ in
+ with lib;
+ stdenv.mkDerivation rec {
+   pname = "${type}krb5";
+-  version = "1.19.3";
++  version = "1.20";
+ 
+   src = fetchurl {
+     url = "https://kerberos.org/dist/krb5/${versions.majorMinor version}/krb5-${version}.tar.gz";
+-    sha256 = "1l6wp58zav37g03n2ig5qr0pslz38gh5cxgigbmxkjfxrxilil2n";
++    sha256 = "sha256-fgIr3TyFGDAXP5+qoAaiMKDg/a1MlT6Fv/S/DaA24S8";
+   };
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  configureFlags = [ "--with-tcl=no" "--localstatedir=/var/lib"]
++  configureFlags = [ "--localstatedir=/var/lib" ]
+     # krb5's ./configure does not allow passing --enable-shared and --enable-static at the same time.
+     # See https://bbs.archlinux.org/viewtopic.php?pid=1576737#p1576737
+     ++ optional staticOnly [ "--enable-static" "--disable-shared" ]
