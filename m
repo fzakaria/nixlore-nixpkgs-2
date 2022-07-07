@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] various cross and gobject-introspection fixes
-Date: Thu, 07 Jul 2022 20:42:20 +0000
-Message-ID: <177538.rc916265232@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jul 2022 20:43:45 +0000
+Message-ID: <177538.rc916266246@nixpkgs.nixlore.dev>
 In-Reply-To: <177538.rc916181193@nixpkgs.nixlore.dev>
 References: <177538@nixpkgs.nixlore.dev> <177538.rc916181193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r916265232
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r916266246
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,8 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -  postFixup = ''
 > +  depsTargetTargetPropagated = [ gobject-introspection-unwrapped ];
 
-> How important is modemmanager for non-phone devices? Is it in the closure of a lot of packages?
-
-It's a dep of networkmanager 
-
-Updating the 2 packages should be simple @jtojnar I can do them here or you can do them in a separate pr
+Ahhh, then it's quite important to get that working too for the full experience. But fine if we defer that, doesn't make sense to do it in this pr
