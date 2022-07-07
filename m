@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireplumber: backport a fix for no sound in VMs
-Date: Thu, 07 Jul 2022 18:31:35 +0000
-Message-ID: <180560.c1178047976@nixpkgs.nixlore.dev>
-In-Reply-To: <180560@nixpkgs.nixlore.dev>
-References: <180560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-22.05] Assorted kernel updates for 2022-06-29
+Date: Thu, 07 Jul 2022 18:31:36 +0000
+Message-ID: <180559.merged.1657218696@nixpkgs.nixlore.dev>
+In-Reply-To: <180559@nixpkgs.nixlore.dev>
+References: <180559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180560#issuecomment-1178047976
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180559
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It not being used is the point, it crashes here: https://gitlab.freedesktop.org/pipewire/wireplumber/-/blob/c16e637c329bc9dda8544b18f5bd47a8d63ee253/src/scripts/monitors/alsa.lua#L169 otherwise
+Merged into release-22.05 as 522afca14a3b23b321eee303f9e66a941485a372.
