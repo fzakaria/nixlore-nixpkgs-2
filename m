@@ -1,38 +1,40 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] voms: 2021-05-04 -> 2022-06-14 & xrootd: 5.4.2 -> 5.4.3
-Date: Thu, 07 Jul 2022 13:51:12 +0000
-Message-ID: <180527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] voms: 2021-05-04 -> 2022-06-14
+Date: Thu, 07 Jul 2022 13:51:13 +0000
+Message-ID: <180527.patch.f5f9bd035109@nixpkgs.nixlore.dev>
+In-Reply-To: <180527@nixpkgs.nixlore.dev>
+References: <180527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180527/commits/f5f9bd035109e85b8b0452ed37d7b6ed439a86ee
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fix build with openssl 3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180527
-base-commit: 3ca3b233fb7c46d756f797f859cb595769391641
+ pkgs/tools/networking/voms/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/voms/default.nix b/pkgs/tools/networking/voms/default.nix
+index 06639a5ef129..35da87481c6d 100644
+--- a/pkgs/tools/networking/voms/default.nix
++++ b/pkgs/tools/networking/voms/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec{
+   pname = "voms-unstable";
+-  version = "2021-05-04";
++  version = "2022-06-14";
+ 
+   src = fetchFromGitHub {
+     owner = "italiangrid";
+     repo = "voms";
+-    rev = "61563152fce3a4e6860dd8ab8ab6e72b7908d8b8";
+-    sha256 = "LNR0G4XrgxqjQmjyaKoZJLNoxtAGiTM93FG3jIU1u+Y=";
++    rev = "8e99bb96baaf197f0f557836e2829084bb1bb00e"; # develop branch
++    hash = "sha256-FG4fHO2lsQ3t/ZaKT9xY+xqdQHfdtzi5ULtxLhdPnss=";
+   };
+ 
+   nativeBuildInputs = [
