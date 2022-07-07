@@ -1,27 +1,15 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jprofiler-agent: init at 13.0.2
-Date: Thu, 07 Jul 2022 09:47:42 +0000
-Message-ID: <179963.rc915681749@nixpkgs.nixlore.dev>
-In-Reply-To: <179963.rc915328555@nixpkgs.nixlore.dev>
-References: <179963@nixpkgs.nixlore.dev> <179963.rc915328555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyradio: 0.8.9.21 -> 0.8.9.22
+Date: Thu, 07 Jul 2022 10:02:18 +0000
+Message-ID: <179991.merged.1657188138@nixpkgs.nixlore.dev>
+In-Reply-To: <179991@nixpkgs.nixlore.dev>
+References: <179991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179963#discussion_r915681749
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179991
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/java/jprofiler/default.nix b/pkgs/development/tools/java/jprofiler/default.nix
-> @@ -1,45 +1,45 @@
-> [...]
-> +, musl
-> +, component ? "ui"
->  }:
->  
->  let
-> -  inherit (stdenv.hostPlatform) system;
-> -  pname = "jprofiler";
-> +  versions = import ./version.nix;
-
-I guess I've found much better naming: artefacts.
+Merged into master as 1d51d94f33762fd653535bb420bbf1f477ca24c2.
