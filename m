@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faustlive: 2.5.10 -> 2.5.11
-Date: Thu, 07 Jul 2022 22:36:56 +0000
-Message-ID: <180601.patch.2b833089916d@nixpkgs.nixlore.dev>
-In-Reply-To: <180601@nixpkgs.nixlore.dev>
-References: <180601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nats-py: 2.1.3 -> 2.1.4
+Date: Thu, 07 Jul 2022 22:37:06 +0000
+Message-ID: <180600.c1178320896@nixpkgs.nixlore.dev>
+In-Reply-To: <180600@nixpkgs.nixlore.dev>
+References: <180600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180601/commits/2b833089916d47c462b1b72c01c851cfae2d4528
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180600#issuecomment-1178320896
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/faust/faustlive.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 180600` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/faust/faustlive.nix b/pkgs/applications/audio/faust/faustlive.nix
-index 67ff0a828573..4ee5ab82e6e4 100644
---- a/pkgs/applications/audio/faust/faustlive.nix
-+++ b/pkgs/applications/audio/faust/faustlive.nix
-@@ -5,12 +5,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "faustlive";
--  version = "2.5.10";
-+  version = "2.5.11";
-   src = fetchFromGitHub {
-     owner = "grame-cncm";
-     repo = "faustlive";
-     rev = version;
--    sha256 = "sha256-yLpIJr6A+NIX9RSGfQXT0O0USuRr0Ni9aUA+mbk31/o=";
-+    sha256 = "sha256-ldn6st3/iIABjEfAwodOnPrI97DygWbnYmvMktlOgrk=";
-     fetchSubmodules = true;
-   };
- 
+  2 packages built:
+
+- python310Packages.nats-py
+- python39Packages.nats-py
