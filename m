@@ -1,15 +1,15 @@
-From: "tanshihaj" <tanshihaj@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Help with building qtbase for aarch64-darwin
-Date: Wed, 06 Jul 2022 07:23:08 +0000
-Message-ID: <174008.c1175872856@nixpkgs.nixlore.dev>
-In-Reply-To: <174008@nixpkgs.nixlore.dev>
-References: <174008@nixpkgs.nixlore.dev>
+Subject: Re: zstd: building contrib fails on riscv64 hardware
+Date: Thu, 07 Jul 2022 01:52:04 +0000
+Message-ID: <173594.c1176952631@nixpkgs.nixlore.dev>
+In-Reply-To: <173594@nixpkgs.nixlore.dev>
+References: <173594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174008#issuecomment-1175872856
-X-GitHub-Login: tanshihaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173594#issuecomment-1176952631
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@busti thank you so much for help, indeed with AVFoundation library now qtbase builds on `aarch64-darwin`. Will do pull-request with fixes now.
+fixed by https://github.com/NixOS/nixpkgs/pull/180028
