@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox guest data loss/corruption after host kernel update
-Date: Thu, 07 Jul 2022 18:50:07 +0000
-Message-ID: <179210.closed.1657219807@nixpkgs.nixlore.dev>
-In-Reply-To: <179210@nixpkgs.nixlore.dev>
-References: <179210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces-scripted: don't bindTo absent network-setup.service
+Date: Thu, 07 Jul 2022 18:54:46 +0000
+Message-ID: <179163.c1178078785@nixpkgs.nixlore.dev>
+In-Reply-To: <179163@nixpkgs.nixlore.dev>
+References: <179163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179210
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179163#issuecomment-1178078785
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/access-boot-log/20171/8
