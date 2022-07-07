@@ -1,38 +1,48 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] libschrift: 0.10.1 -> 0.10.2
-Date: Thu, 07 Jul 2022 11:03:56 +0000
-Message-ID: <180493.patch.a5c867d9fe9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] luna-icons: 2.0 -> 2.1
+Date: Thu, 07 Jul 2022 11:03:57 +0000
+Message-ID: <180493.patch.3bd20fe6f718@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/a5c867d9fe9e4380452628e8f171c26b69fa9d3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/3bd20fe6f718860930c94d36da069366db5d410d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libschrift/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/icons/luna-icons/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libschrift/default.nix b/pkgs/development/libraries/libschrift/default.nix
-index d8093a58deec..443550e8a0a1 100644
---- a/pkgs/development/libraries/libschrift/default.nix
-+++ b/pkgs/development/libraries/libschrift/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/data/icons/luna-icons/default.nix b/pkgs/data/icons/luna-icons/default.nix
+index ed87d6a8ad85..7efc6059bb87 100644
+--- a/pkgs/data/icons/luna-icons/default.nix
++++ b/pkgs/data/icons/luna-icons/default.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, stdenv
++, stdenvNoCC
+ , fetchFromGitHub
+ , gtk3
+ , breeze-icons
+@@ -8,15 +8,15 @@
+ , gitUpdater
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "libschrift";
--  version = "0.10.1";
-+  version = "0.10.2";
+-stdenv.mkDerivation rec {
++stdenvNoCC.mkDerivation rec {
+   pname = "luna-icons";
+-  version = "2.0";
++  version = "2.1";
  
    src = fetchFromGitHub {
-     owner = "tomolt";
+     owner = "darkomarko42";
      repo = pname;
-     rev = "v" + version;
--    sha256 = "0fvji0z6z2al68p07w58l4hc29ds68v71h7z84vxiqhxnsgc0hlv";
-+    sha256 = "01hgvkcb46kr9jzc4ah0js0jy9kr0ll18j2k0c5zil55l3a9rqw1";
+     rev = version;
+-    sha256 = "sha256-aNN7ZoD4hZTw39Rwef4HRHzNzCM6O8Ev+37jZOfzN7s=";
++    sha256 = "sha256-zxaay4hwKgb9WWhPNG/s9JekltAvRNYmObeoTJi6Po0=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
