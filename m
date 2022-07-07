@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python310Packages.aesara: 2.7.4 -> 2.7.5
-Date: Thu, 07 Jul 2022 11:04:37 +0000
-Message-ID: <180493.patch.c7d145203852@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_093/100]_kiln:_0.3.0_=E2=86=92_0.3.2?=
+Date: Thu, 07 Jul 2022 11:04:38 +0000
+Message-ID: <180493.patch.ba60ee5dc3c4@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/c7d145203852f706e587b78cd6e4416343632857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/ba60ee5dc3c4393a438c187724d6f28e5c0dedad
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aesara/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/kiln/default.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aesara/default.nix b/pkgs/development/python-modules/aesara/default.nix
-index 814de3554f61..91ad5de78b5c 100644
---- a/pkgs/development/python-modules/aesara/default.nix
-+++ b/pkgs/development/python-modules/aesara/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/applications/misc/kiln/default.nix b/pkgs/applications/misc/kiln/default.nix
+index 2eb329dd5111..93e65e5fbfe3 100644
+--- a/pkgs/applications/misc/kiln/default.nix
++++ b/pkgs/applications/misc/kiln/default.nix
+@@ -1,29 +1,28 @@
+-{ lib, buildGoModule, fetchFromSourcehut, scdoc }:
++{ lib, buildGoModule, fetchFromSourcehut, scdoc, installShellFiles }:
  
- buildPythonPackage rec {
-   pname = "aesara";
--  version = "2.7.4";
-+  version = "2.7.5";
-   format = "setuptools";
+ buildGoModule rec {
+   pname = "kiln";
+-  version = "0.3.0";
++  version = "0.3.2";
  
-   disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "aesara-devs";
-     repo = "aesara";
-     rev = "refs/tags/rel-${version}";
--    hash = "sha256-gLIBO1AzU8OTCPcZQN1A7vGi3L9fqzCXQsPek/+dsQc=";
-+    hash = "sha256-wx0F7GHfIS2OTnOIlhQAsUAZHm9PncoIG+bn3dsIWrU=";
+   src = fetchFromSourcehut {
+     owner = "~adnano";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-owON9ZNi8BufkeARjC6SwxzM81YJYu+bakhH5quzMrA=";
++    hash = "sha256-PI80td/GV92Msdtive+f+H6FWo7wdaPmPCpwrX3iLlo=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [ scdoc ];
++  nativeBuildInputs = [ scdoc installShellFiles ];
+ 
+   vendorSha256 = "sha256-C1ueL/zmPzFbpNo5BF56/t74nwCUvb2Vu1exssPqOPE=";
+ 
+-  installPhase = ''
+-    runHook preInstall
+-    make PREFIX=$out install
+-    runHook postInstall
++  postInstall = ''
++    scdoc < docs/kiln.1.scd > docs/kiln.1
++    installManPage docs/kiln.1
+   '';
+ 
+   meta = with lib; {
+     description = "A simple static site generator for Gemini";
+-    homepage = "https://git.sr.ht/~adnano/kiln";
++    homepage = "https://kiln.adnano.co/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ sikmir ];
+   };
