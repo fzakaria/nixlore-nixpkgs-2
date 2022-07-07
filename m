@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkSSLCert: 2.33.0 -> 2.34.0
-Date: Thu, 07 Jul 2022 21:48:39 +0000
-Message-ID: <180594.c1178262344@nixpkgs.nixlore.dev>
-In-Reply-To: <180594@nixpkgs.nixlore.dev>
-References: <180594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] konversation: Update/move to KDE Gear
+Date: Thu, 07 Jul 2022 21:52:26 +0000
+Message-ID: <180595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180594#issuecomment-1178262344
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180595
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180594` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- kde: sort apps alphabetically
+- konversation: Update/move to KDE Gear
 
-  1 package built:
+@fridh Do you still (want to) maintain this?
 
-- checkSSLCert
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180595
+base-commit: b3e5f65dcec719ac7a7e000a046ce6176a932543
