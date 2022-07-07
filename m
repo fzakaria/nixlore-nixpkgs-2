@@ -1,42 +1,40 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] virtiofsd: 1.2.0 -> 1.3.0
-Date: Thu, 07 Jul 2022 11:04:36 +0000
-Message-ID: <180493.patch.ae555af60a87@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python310Packages.aesara: 2.7.4 -> 2.7.5
+Date: Thu, 07 Jul 2022 11:04:37 +0000
+Message-ID: <180493.patch.c7d145203852@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/ae555af60a87b55e2ac209cc1c58b7aeff9169e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/c7d145203852f706e587b78cd6e4416343632857
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/misc/virtiofsd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aesara/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/misc/virtiofsd/default.nix b/pkgs/servers/misc/virtiofsd/default.nix
-index 0c60281b0d76..68f60792c21d 100644
---- a/pkgs/servers/misc/virtiofsd/default.nix
-+++ b/pkgs/servers/misc/virtiofsd/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/aesara/default.nix b/pkgs/development/python-modules/aesara/default.nix
+index 814de3554f61..91ad5de78b5c 100644
+--- a/pkgs/development/python-modules/aesara/default.nix
++++ b/pkgs/development/python-modules/aesara/default.nix
+@@ -21,7 +21,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "virtiofsd";
--  version = "1.2.0";
-+  version = "1.3.0";
+ buildPythonPackage rec {
+   pname = "aesara";
+-  version = "2.7.4";
++  version = "2.7.5";
+   format = "setuptools";
  
-   src = fetchFromGitLab {
-     owner = "virtio-fs";
-     repo = "virtiofsd";
-     rev = "v${version}";
--    sha256 = "161z88nx2x2j4q8fbxryv7v63f9aw7wpvl6vg6x4xzllnrw6p607";
-+    sha256 = "sha256-pLlO9M2r80/t7gGpIk+b1pEuSK2g8HxamaaotOmJxXo=";
+   disabled = pythonOlder "3.7";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "aesara-devs";
+     repo = "aesara";
+     rev = "refs/tags/rel-${version}";
+-    hash = "sha256-gLIBO1AzU8OTCPcZQN1A7vGi3L9fqzCXQsPek/+dsQc=";
++    hash = "sha256-wx0F7GHfIS2OTnOIlhQAsUAZHm9PncoIG+bn3dsIWrU=";
    };
  
--  cargoSha256 = "0ma3kaaa4bl11015gxijwzyxhixz947k8byaypmmw0dj9m1vhv77";
-+  cargoSha256 = "sha256-03LnZdtbejkrjnuwCDaeAPVJrLY+4fmt7YOJpBemaVc=";
- 
-   LIBCAPNG_LIB_PATH = "${lib.getLib libcap_ng}/lib";
-   LIBCAPNG_LINK_TYPE =
+   nativeBuildInputs = [
