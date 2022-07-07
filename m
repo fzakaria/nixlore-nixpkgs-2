@@ -1,27 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qremotecontrol-server: 2.4.1 -> unstable-2014-11-05, use Qt5
-Date: Wed, 06 Jul 2022 22:41:38 +0000
-Message-ID: <177662.rc915310186@nixpkgs.nixlore.dev>
-In-Reply-To: <177662.rc902004675@nixpkgs.nixlore.dev>
-References: <177662@nixpkgs.nixlore.dev> <177662.rc902004675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] baserow: init at 1.10.1
+Date: Thu, 07 Jul 2022 14:47:20 +0000
+Message-ID: <177735.c1177732719@nixpkgs.nixlore.dev>
+In-Reply-To: <177735@nixpkgs.nixlore.dev>
+References: <177735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177662#discussion_r915310186
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177735#issuecomment-1177732719
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/qremotecontrol-server/default.nix b/pkgs/servers/misc/qremotecontrol-server/default.nix
-> @@ -1,21 +1,35 @@
-> [...]
-> +, qmake
-> +, wrapQtAppsHook
-> +, qtbase
->  , xorg
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +mkDerivation rec {
-
-Since #108888
+You marked the setuptools_scm comment as resolved but you didn't push the change.
