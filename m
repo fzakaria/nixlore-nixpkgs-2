@@ -1,129 +1,56 @@
-From: "Jairo Llopis" <yajo.sk8@gmail.com>
+From: "Tom Siewert" <tom@siewert.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] openssh_gssapi: 8.4p1 -> 9.0p1
-Date: Thu, 07 Jul 2022 11:03:50 +0000
-Message-ID: <180493.patch.da4c6be0187a@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] hcloud: 1.29.5 -> 1.30.0
+Date: Thu, 07 Jul 2022 11:03:51 +0000
+Message-ID: <180493.patch.72e26a9f5b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <180493@nixpkgs.nixlore.dev>
 References: <180493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/da4c6be0187a694bdeb3efc28b29ee0e4c30702f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180493/commits/72e26a9f5b2bebec3ca84036ac532e9ccd73ffab
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/142999, CVE-2021-28041, CVE-2021-41617, CVE-2016-20012
+* hcloud: 1.29.5 -> 1.30.0
 
-@moduon MT-904
+* hcloud: add fish to shell autocompletion
+
+Co-authored-by: superherointj <5861043+superherointj@users.noreply.github.com>
 ---
- pkgs/tools/networking/openssh/default.nix     | 18 ++++--------
- .../openssh/ssh-copy-id-fix-eof.patch         | 21 --------------
- .../networking/openssh/ssh-keysign-8.4.patch  | 29 -------------------
- 3 files changed, 5 insertions(+), 63 deletions(-)
- delete mode 100644 pkgs/tools/networking/openssh/ssh-copy-id-fix-eof.patch
- delete mode 100644 pkgs/tools/networking/openssh/ssh-keysign-8.4.patch
+ pkgs/development/tools/hcloud/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 022aa22260df..55aec86bee57 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -47,32 +47,24 @@ in
+diff --git a/pkgs/development/tools/hcloud/default.nix b/pkgs/development/tools/hcloud/default.nix
+index e311a4b8107c..1b6489a74c82 100644
+--- a/pkgs/development/tools/hcloud/default.nix
++++ b/pkgs/development/tools/hcloud/default.nix
+@@ -2,16 +2,16 @@
  
-   openssh_gssapi = common rec {
-     pname = "openssh-with-gssapi";
--    version = "8.4p1";
-+    version = "9.0p1";
-     extraDesc = " with GSSAPI support";
+ buildGoModule rec {
+   pname = "hcloud";
+-  version = "1.29.5";
++  version = "1.30.0";
  
-     src = fetchurl {
-       url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
--      sha256 = "091b3pxdlj47scxx6kkf4agkx8c8sdacdxx8m1dw1cby80pd40as";
-+      sha256 = "12m2f9czvgmi7akp7xah6y7mrrpi280a3ksk47iwr7hy2q1475q3";
-     };
- 
-     extraPatches = [
--      ./ssh-keysign-8.4.patch
--
--      # See https://github.com/openssh/openssh-portable/pull/206
--      ./ssh-copy-id-fix-eof.patch
-+      ./ssh-keysign-8.5.patch
- 
-       (fetchpatch {
-         name = "openssh-gssapi.patch";
--        url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%25${version}-2/debian/patches/gssapi.patch";
--        sha256 = "1z1ckzimlkm1dmr9f5fqjnjg28gsqcwx6xka0klak857548d2lp2";
-+        url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%25${version}-1/debian/patches/gssapi.patch";
-+        sha256 = "sha256-VG7+2dfu09nvHWuSAB6sLGMmjRCDCysl/9FR1WSF21k=";
-       })
-     ];
- 
-     extraNativeBuildInputs = [ autoreconfHook ];
--
--    extraMeta.knownVulnerabilities = [
--      "CVE-2021-28041"
--      "CVE-2021-41617"
--    ];
+   src = fetchFromGitHub {
+     owner = "hetznercloud";
+     repo = "cli";
+     rev = "v${version}";
+-    sha256 = "sha256-a+AXWr/60VFdNk+UkDYRXo5ib8LvaCVpjNi1GFrRVho=";
++    sha256 = "sha256-mbMrXPQg5yUhmfJ3ztrXD/NKmwJKkZFFPu+utrsaPEc=";
    };
- }
-diff --git a/pkgs/tools/networking/openssh/ssh-copy-id-fix-eof.patch b/pkgs/tools/networking/openssh/ssh-copy-id-fix-eof.patch
-deleted file mode 100644
-index 4ba2b562f556..000000000000
---- a/pkgs/tools/networking/openssh/ssh-copy-id-fix-eof.patch
-+++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/contrib/ssh-copy-id b/contrib/ssh-copy-id
--index 392f64f..a769077 100644
----- a/contrib/ssh-copy-id
--+++ b/contrib/ssh-copy-id
--@@ -247,7 +247,7 @@ installkeys_sh() {
--   #    the -z `tail ...` checks for a trailing newline. The echo adds one if was missing
--   #    the cat adds the keys we're getting via STDIN
--   #    and if available restorecon is used to restore the SELinux context
---  INSTALLKEYS_SH=$(tr '\t\n' ' ' <<-EOF)
--+  INSTALLKEYS_SH=$(tr '\t\n' ' ' <<-EOF
-- 	cd;
-- 	umask 077;
-- 	mkdir -p $(dirname "${AUTH_KEY_FILE}") &&
--@@ -258,6 +258,7 @@ installkeys_sh() {
-- 	  restorecon -F .ssh ${AUTH_KEY_FILE};
-- 	fi
-- EOF
--+  )
-- 
--   # to defend against quirky remote shells: use 'exec sh -c' to get POSIX;
--   printf "exec sh -c '%s'" "${INSTALLKEYS_SH}"
-diff --git a/pkgs/tools/networking/openssh/ssh-keysign-8.4.patch b/pkgs/tools/networking/openssh/ssh-keysign-8.4.patch
-deleted file mode 100644
-index 7258f4a4db15..000000000000
---- a/pkgs/tools/networking/openssh/ssh-keysign-8.4.patch
-+++ /dev/null
-@@ -1,29 +0,0 @@
--diff --git a/pathnames.h b/pathnames.h
--index cb44caa4..354fdf05 100644
----- a/pathnames.h
--+++ b/pathnames.h
--@@ -124,7 +124,7 @@
-- 
-- /* Location of ssh-keysign for hostbased authentication */
-- #ifndef _PATH_SSH_KEY_SIGN
---#define _PATH_SSH_KEY_SIGN		"/usr/libexec/ssh-keysign"
--+#define _PATH_SSH_KEY_SIGN		"ssh-keysign"
-- #endif
-- 
-- /* Location of ssh-pkcs11-helper to support keys in tokens */
--diff --git a/sshconnect2.c b/sshconnect2.c
--index dffee90b..e9a86e59 100644
----- a/sshconnect2.c
--+++ b/sshconnect2.c
--@@ -1879,7 +1879,7 @@ ssh_keysign(struct ssh *ssh, struct sshkey *key, u_char **sigp, size_t *lenp,
-- 		closefrom(sock + 1);
-- 		debug3("%s: [child] pid=%ld, exec %s",
-- 		    __func__, (long)getpid(), _PATH_SSH_KEY_SIGN);
---		execl(_PATH_SSH_KEY_SIGN, _PATH_SSH_KEY_SIGN, (char *)NULL);
--+		execlp(_PATH_SSH_KEY_SIGN, _PATH_SSH_KEY_SIGN, (char *)NULL);
-- 		fatal("%s: exec(%s): %s", __func__, _PATH_SSH_KEY_SIGN,
-- 		    strerror(errno));
-- 	}
---- 
--2.22.0
--
+ 
+-  vendorSha256 = "sha256-iJnjmfP9BcT+OXotbS2+OSWGxQaMXwdlR1WTi04FesM=";
++  vendorSha256 = "sha256-++uvg/vXRX2lPU4CmqAcLWbsWBXZHXaXO4qXEaq90T4";
+ 
+   ldflags = [
+     "-s" "-w"
+@@ -21,7 +21,7 @@ buildGoModule rec {
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   postInstall = ''
+-    for shell in bash zsh; do
++    for shell in bash fish zsh; do
+       $out/bin/hcloud completion $shell > hcloud.$shell
+       installShellCompletion hcloud.$shell
+     done
