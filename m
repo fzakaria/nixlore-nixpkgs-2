@@ -1,43 +1,31 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] krb5: 1.19.3 -> 1.20
-Date: Thu, 07 Jul 2022 14:04:53 +0000
-Message-ID: <180531.patch.cfebc8fc6477@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] krb5: preConfigure -> sourceRoot
+Date: Thu, 07 Jul 2022 14:04:54 +0000
+Message-ID: <180531.patch.2b7224c8e07c@nixpkgs.nixlore.dev>
 In-Reply-To: <180531@nixpkgs.nixlore.dev>
 References: <180531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180531/commits/cfebc8fc6477d65cbb2387a715107a5eae60a298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180531/commits/2b7224c8e07c5cb01c2c8f87b0fae280b8c7b7c1
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/krb5/krb5/blob/krb5-1.20-final/README#L88 for changes
 ---
- pkgs/development/libraries/kerberos/krb5.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/kerberos/krb5.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-index bbb11522dee5..c1df94fbae43 100644
+index c1df94fbae43..5f4ae22adbf9 100644
 --- a/pkgs/development/libraries/kerberos/krb5.nix
 +++ b/pkgs/development/libraries/kerberos/krb5.nix
-@@ -19,16 +19,16 @@ in
- with lib;
- stdenv.mkDerivation rec {
-   pname = "${type}krb5";
--  version = "1.19.3";
-+  version = "1.20";
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+     ++ optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.libc != "bionic" && !(stdenv.hostPlatform.useLLVM or false)) [ keyutils ]
+     ++ optionals (!libOnly) [ openldap libedit ];
  
-   src = fetchurl {
-     url = "https://kerberos.org/dist/krb5/${versions.majorMinor version}/krb5-${version}.tar.gz";
--    sha256 = "1l6wp58zav37g03n2ig5qr0pslz38gh5cxgigbmxkjfxrxilil2n";
-+    sha256 = "sha256-fgIr3TyFGDAXP5+qoAaiMKDg/a1MlT6Fv/S/DaA24S8";
-   };
+-  preConfigure = "cd ./src";
++  sourceRoot = "krb5-${version}/src";
  
-   outputs = [ "out" "dev" ];
- 
--  configureFlags = [ "--with-tcl=no" "--localstatedir=/var/lib"]
-+  configureFlags = [ "--localstatedir=/var/lib" ]
-     # krb5's ./configure does not allow passing --enable-shared and --enable-static at the same time.
-     # See https://bbs.archlinux.org/viewtopic.php?pid=1576737#p1576737
-     ++ optional staticOnly [ "--enable-static" "--disable-shared" ]
+   buildPhase = optionalString libOnly ''
+     MAKE="make -j $NIX_BUILD_CORES -l $NIX_BUILD_CORES"
