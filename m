@@ -1,13 +1,13 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jprofiler-agent: init at 13.0.2
-Date: Thu, 07 Jul 2022 15:26:17 +0000
-Message-ID: <179963.rc916007152@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jul 2022 15:31:55 +0000
+Message-ID: <179963.rc916012982@nixpkgs.nixlore.dev>
 In-Reply-To: <179963.rc915329460@nixpkgs.nixlore.dev>
 References: <179963@nixpkgs.nixlore.dev> <179963.rc915329460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179963#discussion_r916007152
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179963#discussion_r916012982
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +in stdenv.mkDerivation (finalAttrs: rec {
 
-@azahi I feel that I've missed how can I define used packet (`jprofiler` or `jprofiler-ui`) inside test to use the right path.
+Oh, good point. Okay then.
