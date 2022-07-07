@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Julow" <Julow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-town: use buildGoModule
-Date: Thu, 07 Jul 2022 00:54:48 +0000
-Message-ID: <176200.merged.1657155288@nixpkgs.nixlore.dev>
-In-Reply-To: <176200@nixpkgs.nixlore.dev>
-References: <176200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlformat_0_22_4: init
+Date: Thu, 07 Jul 2022 08:43:18 +0000
+Message-ID: <176130.c1177262364@nixpkgs.nixlore.dev>
+In-Reply-To: <176130@nixpkgs.nixlore.dev>
+References: <176130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176200
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176130#issuecomment-1177262364
+X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8bd76819fb44b189bee48c0e4d5e783dfc80b33.
+This was already being done at https://github.com/NixOS/nixpkgs/pull/175670. (merged long since)
