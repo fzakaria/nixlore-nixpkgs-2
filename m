@@ -1,60 +1,42 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_075/100]_ocamlPackages.chacha:_1.0.0_=E2=86=92_1.1.0?=
-Date: Thu, 07 Jul 2022 05:22:53 +0000
-Message-ID: <180424.patch.b6236dbddb68@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python310Packages.aioconsole: 0.4.1 -> 0.5.0
+Date: Thu, 07 Jul 2022 05:22:54 +0000
+Message-ID: <180424.patch.c4dee2fd10d0@nixpkgs.nixlore.dev>
 In-Reply-To: <180424@nixpkgs.nixlore.dev>
 References: <180424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/b6236dbddb6852a9567588f1a87ba2521bb71e58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180424/commits/c4dee2fd10d0e551cbb91ad8200db23521b949ed
 X-GitHub-Login: IceCodeNew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/chacha/default.nix          | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/aioconsole/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/chacha/default.nix b/pkgs/development/ocaml-modules/chacha/default.nix
-index 21bae79ab5f8..ebd73b519f95 100644
---- a/pkgs/development/ocaml-modules/chacha/default.nix
-+++ b/pkgs/development/ocaml-modules/chacha/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildDunePackage
--, fetchurl
-+, fetchFromGitHub
-+, fetchpatch
- , ocaml
+diff --git a/pkgs/development/python-modules/aioconsole/default.nix b/pkgs/development/python-modules/aioconsole/default.nix
+index b178913c0f59..4156d799ad74 100644
+--- a/pkgs/development/python-modules/aioconsole/default.nix
++++ b/pkgs/development/python-modules/aioconsole/default.nix
+@@ -16,7 +16,7 @@
+ # wrapped to be able to find aioconsole and any other packages.
+ buildPythonPackage rec {
+   pname = "aioconsole";
+-  version = "0.4.1";
++  version = "0.5.0";
+   format = "setuptools";
  
- , alcotest
-@@ -10,16 +11,22 @@
- 
- buildDunePackage rec {
-   pname = "chacha";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
--  src = fetchurl {
--    url = "https://github.com/abeaumont/ocaml-chacha/releases/download/${version}/${pname}-${version}.tbz";
--    sha256 = "sha256-t8dOMQQDpje0QbuOhjSIa3xnXuXcxMVTLENa/rwdgA4=";
-+  src = fetchFromGitHub {
-+    owner = "abeaumont";
-+    repo = "ocaml-chacha";
-+    rev = version;
-+    sha256 = "sha256-PmeiFloU0k3SqOK1VjaliiCEzDzrzyMSasgnO5fJS1k=";
+   disabled = pythonOlder "3.7";
+@@ -24,8 +24,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "vxgmichel";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-OCsao4oerHGpzsoqPP3EXJVs6NZeLNsoaC83k7oX688=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-/20FR7yc2aMA9cL3l7XAL/kak3cBBTniAICLC/TOI+U=";
    };
  
--  useDune2 = true;
-+  # Ensure compatibility with cstruct ≥ 6.1.0
-+  patches = [ (fetchpatch {
-+    url = "https://github.com/abeaumont/ocaml-chacha/commit/fbe4a0a808226229728a68f278adf370251196fd.patch";
-+    sha256 = "sha256-y7X9toFDrgdv3qmFmUs7K7QS+Gy45rRLulKy48m7uqc=";
-+  })];
- 
--  minimumOCamlVersion = "4.02";
-+  minimalOCamlVersion = "4.02";
- 
-   propagatedBuildInputs = [ cstruct mirage-crypto ];
- 
+   checkInputs = [
