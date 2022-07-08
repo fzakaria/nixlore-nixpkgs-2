@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.selenium: fix dependencies
-Date: Fri, 08 Jul 2022 05:27:59 +0000
-Message-ID: <180518.merged.1657258079@nixpkgs.nixlore.dev>
-In-Reply-To: <180518@nixpkgs.nixlore.dev>
-References: <180518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bugdom: 1.3.1 -> 1.3.2
+Date: Fri, 08 Jul 2022 05:52:01 +0000
+Message-ID: <180444.merged.1657259521@nixpkgs.nixlore.dev>
+In-Reply-To: <180444@nixpkgs.nixlore.dev>
+References: <180444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180518
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180444
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 7147d420849a8c014b86a1057e695648c5fb1df8.
+Merged into master as a11e771594e8a411be45130923f6ec4bc3734257.
