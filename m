@@ -1,40 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.elkm1-lib: 2.0.0 -> 2.0.2
-Date: Fri, 08 Jul 2022 19:35:37 +0000
-Message-ID: <180756.patch.a5aa0860b9c5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.elkm1-lib: 2.0.0 -> 2.0.2
+Date: Fri, 08 Jul 2022 19:38:44 +0000
+Message-ID: <180756.c1179306769@nixpkgs.nixlore.dev>
 In-Reply-To: <180756@nixpkgs.nixlore.dev>
 References: <180756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180756/commits/a5aa0860b9c599eee3280fa4899ec0237a1eb260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180756#issuecomment-1179306769
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elkm1-lib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 180756` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/elkm1-lib/default.nix b/pkgs/development/python-modules/elkm1-lib/default.nix
-index 40f9aa451b69..f0815b15c71d 100644
---- a/pkgs/development/python-modules/elkm1-lib/default.nix
-+++ b/pkgs/development/python-modules/elkm1-lib/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "elkm1-lib";
--  version = "2.0.0";
-+  version = "2.0.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "gwww";
-     repo = "elkm1";
-     rev = version;
--    hash = "sha256-o0RQgAP38W7paVJonrfj54y2OhMmTihT9xiipEyNVaM=";
-+    hash = "sha256-2UneQL8LT/zm0iusKay9SxeJClGrDi6yL0lRA8ugUms=";
-   };
- 
-   nativeBuildInputs = [
+  3 packages built:
+
+- home-assistant-component-tests.elkm1
+- python310Packages.elkm1-lib
+- python39Packages.elkm1-lib
