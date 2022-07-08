@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvc: init at 1.6.2
-Date: Fri, 08 Jul 2022 05:23:29 +0000
-Message-ID: <180535.rc916472649@nixpkgs.nixlore.dev>
-In-Reply-To: <180535.rc916378566@nixpkgs.nixlore.dev>
-References: <180535@nixpkgs.nixlore.dev> <180535.rc916378566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.selenium: fix dependencies
+Date: Fri, 08 Jul 2022 05:27:59 +0000
+Message-ID: <180518.merged.1657258079@nixpkgs.nixlore.dev>
+In-Reply-To: <180518@nixpkgs.nixlore.dev>
+References: <180518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180535#discussion_r916472649
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180518
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/nvc/default.nix b/pkgs/applications/science/electronics/nvc/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  buildInputs = [
-> +    llvm
-> +    zlib
-> +  ] ++ (if stdenv.isLinux then [
-> +    elfutils
-> +  ] else [
-> +    libelf
-> +  ]);
-
-Committed.
+Merged into staging-next as 7147d420849a8c014b86a1057e695648c5fb1df8.
