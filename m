@@ -1,21 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiopyarr: 22.6.0 -> 22.7.0
-Date: Fri, 08 Jul 2022 23:38:42 +0000
-Message-ID: <180794.c1179430099@nixpkgs.nixlore.dev>
-In-Reply-To: <180794@nixpkgs.nixlore.dev>
-References: <180794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] pdnsd: fix build
+Date: Fri, 08 Jul 2022 23:44:43 +0000
+Message-ID: <180795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180794#issuecomment-1179430099
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180795
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180794` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.05`, triggered by a label in #180526.
 
-  3 packages built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- home-assistant-component-tests.sonarr
-- python310Packages.aiopyarr
-- python39Packages.aiopyarr
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180795
+base-commit: 2708fb3afb126a5d3b89ab7205358833aa8ffa16
