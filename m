@@ -1,37 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/65] openssl_1_1: 1.1.1p -> 1.1.1q
-Date: Fri, 08 Jul 2022 18:25:45 +0000
-Message-ID: <180752.patch.479cdc7c0f7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/65] Merge release-22.05 into staging-next-22.05
+Date: Fri, 08 Jul 2022 18:25:46 +0000
+Message-ID: <180752.patch.bc9bac58517e@nixpkgs.nixlore.dev>
 In-Reply-To: <180752@nixpkgs.nixlore.dev>
 References: <180752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180752/commits/479cdc7c0f7d94703e9cc86c4582cfe9ea272a78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180752/commits/bc9bac58517ebe706af91787a6820651d31c40fa
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openssl.org/news/secadv/20220705.txt
-
-Fixes: CVE-2022-2097
-(cherry picked from commit 82da6eb46dbbedb12dc740ff54d5c73749df4780)
----
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 8f940b69256e..35f0535f5dd7 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -186,8 +186,8 @@ in {
- 
- 
-   openssl_1_1 = common rec {
--    version = "1.1.1p";
--    sha256 = "sha256-v2G2Kqpmx8djmUKpTeTJroKAwI8X1OrC5EZE2fyKzm8=";
-+    version = "1.1.1q";
-+    sha256 = "sha256-15Oc5hQCnN/wtsIPDi5XAxWKSJpyslB7i9Ub+Mj9EMo=";
-     patches = [
-       ./1.1/nix-ssl-cert-file.patch
- 
+[nixlore: commit bc9bac58517ebe706af91787a6820651d31c40fa is a merge and has no patch of its own.]
