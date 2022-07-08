@@ -1,34 +1,36 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] php80: 8.0.20 -> 8.0.21
-Date: Fri, 08 Jul 2022 16:26:48 +0000
-Message-ID: <180740.patch.b429bc25083c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] php81: 8.1.7 -> 8.1.8
+Date: Fri, 08 Jul 2022 16:26:49 +0000
+Message-ID: <180740.patch.e416f8806d27@nixpkgs.nixlore.dev>
 In-Reply-To: <180740@nixpkgs.nixlore.dev>
 References: <180740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180740/commits/b429bc25083c82510e4505cea74c6c26c2cbd43c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180740/commits/e416f8806d273338effcef70acc3a43b7529fd10
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.php.net/ChangeLog-8.php#8.0.21
+Fixes CVE-2022-31627
+
+https://www.php.net/ChangeLog-8.php#8.1.8
 ---
- pkgs/development/interpreters/php/8.0.nix | 4 ++--
+ pkgs/development/interpreters/php/8.1.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.0.nix b/pkgs/development/interpreters/php/8.0.nix
-index f1ba12e06c02..193eabe6c01f 100644
---- a/pkgs/development/interpreters/php/8.0.nix
-+++ b/pkgs/development/interpreters/php/8.0.nix
+diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
+index c5ffbea888c2..e56ff13864bb 100644
+--- a/pkgs/development/interpreters/php/8.1.nix
++++ b/pkgs/development/interpreters/php/8.1.nix
 @@ -2,8 +2,8 @@
  
  let
    base = callPackage ./generic.nix (_args // {
--    version = "8.0.20";
--    hash = "sha256-y3Zmv2ftn2yYfUg2yvA9SzZFN+anXlbNXJhnYOzC/dg=";
-+    version = "8.0.21";
-+    hash = "sha256-HLd2LR/+zOruuvufbiQTLKI/sUQ8tWMND8z1PwTPoSY=";
+-    version = "8.1.7";
+-    hash = "sha256-uBZ1PrAFUR5pXZCUXCcJPDI2zHPbEmJlbZ+t1z6tfp0=";
++    version = "8.1.8";
++    hash = "sha256-uIFaWgJDFFPUJh41mL0fKFFuTANU8yjBKJDyV4cOTAE=";
    });
  
  in
