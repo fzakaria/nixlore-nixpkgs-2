@@ -1,27 +1,18 @@
-From: "jwijenbergh" <jwijenbergh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-tui: add collection variant patch
-Date: Fri, 08 Jul 2022 12:46:01 +0000
-Message-ID: <170915.rc916781869@nixpkgs.nixlore.dev>
-In-Reply-To: <170915.rc916254476@nixpkgs.nixlore.dev>
-References: <170915@nixpkgs.nixlore.dev> <170915.rc916254476@nixpkgs.nixlore.dev>
+Subject: Re: Document how to work around dynamic linking problems caused by glibc updates
+Date: Fri, 08 Jul 2022 20:52:47 +0000
+Message-ID: <170897.c1179352057@nixpkgs.nixlore.dev>
+In-Reply-To: <170897@nixpkgs.nixlore.dev>
+References: <170897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170915#discussion_r916781869
-X-GitHub-Login: jwijenbergh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170897#issuecomment-1179352057
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/spotify-tui/default.nix b/pkgs/applications/audio/spotify-tui/default.nix
-> @@ -11,7 +11,40 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -  cargoSha256 = "sha256-iucI4/iMF+uXRlnMttobu4xo3IQXq7tGiSSN8eCrLM0=";
-> +  # Use patched rspotify
-> +  cargoPatches = [
-> +    ./Cargo.lock.patch
-> +  ];
-> +  patches = [
-> +    ./Cargo.toml.patch
-> +  ];
+Right now on 22.05 trying to downgrade to 21.05:
 
-As @MoritzBoehme said, we have tried this already
+$ /nix/store/c1gvl27x3jnzc1z842r24xj37b7rlraw-nixos-system-virtualbox-21.05.4678.932ec35ff8a/bin/switch-to-configuration switch
+Can't load '/nix/store/s6rwwwgyh7lyay0l1j33p7ai9l8w6q89-perl-5.32.1-env/lib/perl5/site_perl/5.32.1/x86_64-linux-thread-multi/auto/Net/DBus/[DBus.so](http://dbus.so/)' for module Net::DBus: /nix/store/jsp3h3wpzc842j0rz61m5ly71ak6qgdn-glibc-2.32-54/lib/[libc.so](http://libc.so/).6: version `GLIBC_2.34' not found (required by /nix/store/jl1b87dsbdy1xai0sjfqpmp4fhgy8dv8-xz-5.2.5/lib/[liblzma.so](http://liblzma.so/).5) at /nix/store/wmpankr1aiwv9qd2533fav779yrcicry-perl-5.32.1/lib/perl5/5.32.1/[XSLoader.pm](http://xsloader.pm/) line 93
