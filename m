@@ -1,32 +1,63 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] kissfftFloat: init float version of kissfft from datatype override
-Date: Fri, 08 Jul 2022 15:14:57 +0000
-Message-ID: <180732.patch.56f24b5ef870@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] crossguid: init at unstable-2019-05-29
+Date: Fri, 08 Jul 2022 15:14:58 +0000
+Message-ID: <180732.patch.a1499d28092b@nixpkgs.nixlore.dev>
 In-Reply-To: <180732@nixpkgs.nixlore.dev>
 References: <180732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180732/commits/56f24b5ef87085e55c3f5aa84231de44da6c61f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180732/commits/a1499d28092bbe46062111f4f4afcb8cbebe2d5d
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../libraries/crossguid/default.nix           | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/libraries/crossguid/default.nix
 
+diff --git a/pkgs/development/libraries/crossguid/default.nix b/pkgs/development/libraries/crossguid/default.nix
+new file mode 100644
+index 000000000000..09d07064527a
+--- /dev/null
++++ b/pkgs/development/libraries/crossguid/default.nix
+@@ -0,0 +1,24 @@
++{ lib, stdenv, fetchFromGitHub, cmake, libuuid }:
++
++stdenv.mkDerivation rec {
++  pname = "crossguid";
++  version = "unstable-2019-05-29";
++
++  src = fetchFromGitHub {
++    owner = "graeme-hill";
++    repo = pname;
++    rev = "ca1bf4b810e2d188d04cb6286f957008ee1b7681";
++    hash = "sha256-37tKPDo4lukl/aaDWWSQYfsBNEnDjE7t6OnEZjBhcvQ=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = lib.optional stdenv.isLinux libuuid;
++
++  meta = with lib; {
++    description = "Lightweight cross platform C++ GUID/UUID library";
++    license = licenses.mit;
++    homepage = "https://github.com/graeme-hill/crossguid";
++    maintainers = with maintainers; [ lilyinstarlight ];
++    platforms = platforms.unix;
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9a202cce00eb..e235369283dc 100644
+index e235369283dc..f3e6fce57fac 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20692,6 +20692,9 @@ with pkgs;
-   rtrlib = callPackage ../development/libraries/rtrlib { };
+@@ -17262,6 +17262,8 @@ with pkgs;
  
-   kissfft = callPackage ../development/libraries/kissfft { };
-+  kissfftFloat = kissfft.override {
-+    datatype = "float";
-+  };
+   croaring = callPackage ../development/libraries/croaring { };
  
-   lambdabot = callPackage ../development/tools/haskell/lambdabot {
-     haskellLib = haskell.lib.compose;
++  crossguid = callPackage ../development/libraries/crossguid { };
++
+   cryptopp = callPackage ../development/libraries/crypto++ { };
+ 
+   cryptominisat = callPackage ../applications/science/logic/cryptominisat { };
