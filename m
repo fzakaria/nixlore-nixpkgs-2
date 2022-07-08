@@ -1,24 +1,24 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: add support for pipewire-jack
-Date: Fri, 08 Jul 2022 01:23:58 +0000
-Message-ID: <179179.rc916386772@nixpkgs.nixlore.dev>
-In-Reply-To: <179179.rc916384742@nixpkgs.nixlore.dev>
-References: <179179@nixpkgs.nixlore.dev> <179179.rc916384742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/85] vscode-extensions.ms-python.python: 2022.0.1814523869 -> 2022.9.11791004
+Date: Fri, 08 Jul 2022 03:39:05 +0000
+Message-ID: <179530.r1032367006@nixpkgs.nixlore.dev>
+In-Reply-To: <179530@nixpkgs.nixlore.dev>
+References: <179530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179179#discussion_r916386772
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530#pullrequestreview-1032367006
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -29577,7 +29577,9 @@ with pkgs;
->  
->    rdup = callPackage ../tools/backup/rdup { };
->  
-> -  reaper = callPackage ../applications/audio/reaper { };
-> +  reaper = callPackage ../applications/audio/reaper {
-> +    jackLibrary = libjack; # Another option is "pipewire.jack".
+Changes requested.
 
-Stupid typo - thank you very much!
+@linsui: Debugger does not work here. Tried with both file debugging and pytest test debug to no avail. There most likely is something wrong with the extension packaging.
+
+My env is:
+
+`nix-shell -I nixpkgs=. -p 'vscode-with-extensions.override{ vscodeExtensions = with vscode-extensions; [  ms-python.python ms-python.vscode-pylance ]; }'
+`
+
+I tried with a very simple project (at https://github.com/jraygauthier/jrg-poetry-nix-experiment ).
