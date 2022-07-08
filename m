@@ -1,15 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.polars: init at 0.13.19
-Date: Sun, 03 Jul 2022 22:20:21 +0000
-Message-ID: <167959.c1173181912@nixpkgs.nixlore.dev>
-In-Reply-To: <167959@nixpkgs.nixlore.dev>
-References: <167959@nixpkgs.nixlore.dev>
+Subject: Re: Can we package opencl-amdgpu-pro-icd?
+Date: Fri, 08 Jul 2022 07:56:57 +0000
+Message-ID: <168019.c1178676708@nixpkgs.nixlore.dev>
+In-Reply-To: <168019@nixpkgs.nixlore.dev>
+References: <168019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167959#issuecomment-1173181912
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168019#issuecomment-1178676708
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you share the logs when you have a moment ?
+Are you specifically looking at pre-vega support from the amdgpu-pro package?
+Vega and later is supported by ROCm (actually gfx8+, Polaris and later), so it can be installed with
+```
+hardware.opengl.extraPackages = [
+  rocm-opencl-icd
+];
+```
+and the amdgpu-pro package does exactly that.
+
+Also, that is all open-source :)
