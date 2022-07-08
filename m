@@ -1,10 +1,12 @@
-From: "bdd" <bdd@users.noreply.github.com>
+From: "Berk D. Demir" <bdd@mindcast.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starlark: Patch tests to unbreak on aarch64
-Date: Fri, 08 Jul 2022 00:23:03 +0000
-Message-ID: <180605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starlark: Patch tests to unbreak on aarch64
+Date: Fri, 08 Jul 2022 00:23:04 +0000
+Message-ID: <180605.patch.699a374e8a24@nixpkgs.nixlore.dev>
+In-Reply-To: <180605@nixpkgs.nixlore.dev>
+References: <180605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180605/commits/699a374e8a24edbd3296240f6da5d454e7fb3c21
 X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +17,37 @@ unit test data that doesn't tolerate floating point approximation.
 
 - Unbreaks aarch64-linux
 - Fixes the build for aarch64-darwin
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180605
-base-commit: b39924fc7764c08ae3b51beef9a3518c414cdb7d
+ pkgs/development/interpreters/starlark/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/starlark/default.nix b/pkgs/development/interpreters/starlark/default.nix
+index 10059b34dc2e..c61e511102d7 100644
+--- a/pkgs/development/interpreters/starlark/default.nix
++++ b/pkgs/development/interpreters/starlark/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, buildGoModule }:
++{ stdenv, lib, fetchFromGitHub, buildGoModule, fetchpatch }:
+ buildGoModule rec {
+   pname = "starlark";
+   version = "unstable-2022-03-02";
+@@ -12,10 +12,18 @@ buildGoModule rec {
+ 
+   vendorSha256 = "sha256-lgL5o3MQfZekZ++BNESwV0LeoTxwEZfziQAe99zm4RY=";
+ 
++  patches = [
++    # Fix floating point imprecision issue in the test suite.
++    # https://github.com/google/starlark-go/pull/409
++    (fetchpatch {
++      url = "https://github.com/google/starlark-go/commit/be6ed3bfcc376e5bf6fe2257ae89ddfb00d14e2c.patch";
++      sha256 = "sha256-A0tHPso6SfFn73kICcA9/5n3JHd7hMdQMGty+4L6T4k=";
++    })
++  ];
++
+   ldflags = [ "-s" "-w" ];
+ 
+   meta = with lib; {
+-    broken = (stdenv.isLinux && stdenv.isAarch64);
+     homepage = "https://github.com/google/starlark-go";
+     description = "An interpreter for Starlark, implemented in Go";
+     license = licenses.bsd3;
