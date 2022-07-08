@@ -1,27 +1,15 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.xnu: fix build on aarch64-darwin
-Date: Fri, 08 Jul 2022 13:38:16 +0000
-Message-ID: <179921.rc916825687@nixpkgs.nixlore.dev>
-In-Reply-To: <179921.rc916814773@nixpkgs.nixlore.dev>
-References: <179921@nixpkgs.nixlore.dev> <179921.rc916814773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] skawarePackages.*: Summer 2022 releases
+Date: Fri, 08 Jul 2022 13:57:49 +0000
+Message-ID: <179668.merged.1657288669@nixpkgs.nixlore.dev>
+In-Reply-To: <179668@nixpkgs.nixlore.dev>
+References: <179668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179921#discussion_r916825687
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179668
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
-> @@ -62,18 +69,25 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) ({
-> [...]
->    HOST_GM4 = "m4";
->    MIGCC = "cc";
-> -  ARCHS = "x86_64";
-> +  ARCHS = if stdenv.isx86_64 then "x86_64" else "arm64";
-> +  ARCH_CONFIGS = if stdenv.isx86_64 then "x86_64" else "arm64";
-> +
-> +  # fails on aarch64-darwin because of missing i386 headers
-> +  doInstallCheck = stdenv.isx86_64;
-
-A new list for arm64 is added.
+Merged into master as 0c22b2804c9ea544e89d45b74fc61c7d32d7fca5.
