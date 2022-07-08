@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wire-desktop: linux 3.26.2941 -> 3.27.2944, mac 3.26.4145 -> 3.27.4357
-Date: Fri, 01 Jul 2022 21:47:14 +0000
-Message-ID: <168818.closed.1656712034@nixpkgs.nixlore.dev>
-In-Reply-To: <168818@nixpkgs.nixlore.dev>
-References: <168818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] *: riscv fixes/changes
+Date: Fri, 08 Jul 2022 18:37:27 +0000
+Message-ID: <168826.c1179265023@nixpkgs.nixlore.dev>
+In-Reply-To: <168826@nixpkgs.nixlore.dev>
+References: <168826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168818
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#issuecomment-1179265023
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yes, having *stock unmodified* upstream U-Boot [and tooling] is acceptable and desirable in Nixpkgs. Downstream U-Boot may or may not, I guess it depends on the specifics.
+
+As long as it's understood that it's not meant to be automatically managed by the lifecycle of NIxOS (e.g. no auto-upgrades).
