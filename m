@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/85] vscode-extensions.ms-python.python: 2022.0.1814523869 -> 2022.9.11791004
-Date: Fri, 08 Jul 2022 12:57:20 +0000
-Message-ID: <179530.c1178959759@nixpkgs.nixlore.dev>
-In-Reply-To: <179530@nixpkgs.nixlore.dev>
-References: <179530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-22.05] cacert, nss_latest: * -> 3.80
+Date: Fri, 08 Jul 2022 15:13:37 +0000
+Message-ID: <179343.merged.1657293217@nixpkgs.nixlore.dev>
+In-Reply-To: <179343@nixpkgs.nixlore.dev>
+References: <179343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179530#issuecomment-1178959759
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179343
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that's what I did.
+Merged into staging-22.05 as fc090bb49533745f5d842c41182ae9ff8f2e3df1.
