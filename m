@@ -1,31 +1,66 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/37] opentelemetry-collector: fix vendor hash
-Date: Fri, 08 Jul 2022 11:59:09 +0000
-Message-ID: <180704.patch.5c0377b36bfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/37] go_1_18: Use apple_sdk_11_0.callPackage
+Date: Fri, 08 Jul 2022 11:59:10 +0000
+Message-ID: <180704.patch.69b4db61ed66@nixpkgs.nixlore.dev>
 In-Reply-To: <180704@nixpkgs.nixlore.dev>
 References: <180704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180704/commits/5c0377b36bfeb72a23ca9902beaa3e839145bfd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180704/commits/69b4db61ed66ca292b1999fce79999110be65ae3
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/opentelemetry-collector/contrib.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Go 1.18 requires a newer SDK than the one we build from sources. As a
+workaround we're making use of the SDK we're using for aarch64-darwin.
+This means Go 1.18 will not work on any Darwin systems that don't have
+forwards-compatible SDK versions with the particular package in
+question. We might need to mark Go packages broken based on the macOS
+version rather than just the platform and architecture.
 
-diff --git a/pkgs/tools/misc/opentelemetry-collector/contrib.nix b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-index 720486100215..88a1e71d900e 100644
---- a/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-@@ -16,7 +16,7 @@ buildGoModule rec {
-   };
-   # proxy vendor to avoid hash missmatches between linux and macOS
-   proxyVendor = true;
--  vendorSha256 = "sha256-CzFcSvJCMfS83Semk92XUd9iSX6OjOrDzRUNNLVtpi4=";
-+  vendorSha256 = "sha256-G3sIWkYKYnqDmmwspQNw+8yU/SWBBr8KX7Osae9mXe4=";
+Until we find a better solution, Go packages will need to make sure to
+get all their (Darwin) system dependencies from the `apple_sdk_11_0`,
+this includes dependencies of build tools like `xcbuild`.
+
+For convenience `darwin.apple_sdk_11_0` has a `callPackage` attribute
+which provides the correct `stdenv` and `xcbuild` attributes as
+arguments. This function can be expanded to substitute other necessary
+arguments when they come up.
+---
+ pkgs/top-level/all-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4b9c2055deea..b7a0714708b9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13407,8 +13407,8 @@ with pkgs;
+     buildPackages = buildPackages // { stdenv = buildPackages.gcc8Stdenv; };
+   });
  
-   subPackages = [ "cmd/otelcontribcol" ];
+-  go_1_18 = callPackage ../development/compilers/go/1.18.nix {
+-    inherit (darwin.apple_sdk.frameworks) Security Foundation;
++  go_1_18 = darwin.apple_sdk_11_0.callPackage ../development/compilers/go/1.18.nix {
++    inherit (darwin.apple_sdk_11_0.frameworks) Security Foundation;
+   };
+ 
+   go = go_1_17;
+@@ -21753,7 +21753,7 @@ with pkgs;
+   buildGo117Package = callPackage ../development/go-packages/generic {
+     go = buildPackages.go_1_17;
+   };
+-  buildGo118Package = callPackage ../development/go-packages/generic {
++  buildGo118Package = darwin.apple_sdk_11_0.callPackage ../development/go-packages/generic {
+     go = buildPackages.go_1_18;
+   };
+ 
+@@ -21762,7 +21762,7 @@ with pkgs;
+   buildGo117Module = callPackage ../development/go-modules/generic {
+     go = buildPackages.go_1_17;
+   };
+-  buildGo118Module = callPackage ../development/go-modules/generic {
++  buildGo118Module = darwin.apple_sdk_11_0.callPackage ../development/go-modules/generic {
+     go = buildPackages.go_1_18;
+   };
  
