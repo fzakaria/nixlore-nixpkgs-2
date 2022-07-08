@@ -1,30 +1,38 @@
-From: "Jiajie Chen" <c@jia.je>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] hdfview: add jiegec to maintainers
+Subject: [PATCH 1/1] aws-c-s3: 0.1.39 -> 0.1.42
 Date: Fri, 08 Jul 2022 03:23:24 +0000
-Message-ID: <180613.patch.433b6710665e@nixpkgs.nixlore.dev>
-In-Reply-To: <180613@nixpkgs.nixlore.dev>
-References: <180613@nixpkgs.nixlore.dev>
+Message-ID: <180614.patch.78f7dcac7cea@nixpkgs.nixlore.dev>
+In-Reply-To: <180614@nixpkgs.nixlore.dev>
+References: <180614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180613/commits/433b6710665e99befaa61ce3ab089cd6e99101df
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180614/commits/78f7dcac7ceaafc6d13f12fcff77495e3774fb55
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add jiegec to maintainer list of hdfview.
 ---
- pkgs/tools/misc/hdfview/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/aws-c-s3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/hdfview/default.nix b/pkgs/tools/misc/hdfview/default.nix
-index 9a2ee1f0b66d..23e2a72557f6 100644
---- a/pkgs/tools/misc/hdfview/default.nix
-+++ b/pkgs/tools/misc/hdfview/default.nix
-@@ -63,5 +63,6 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.free; # BSD-like
-     homepage = "https://portal.hdfgroup.org/display/HDFVIEW/HDFView";
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [ jiegec ];
+diff --git a/pkgs/development/libraries/aws-c-s3/default.nix b/pkgs/development/libraries/aws-c-s3/default.nix
+index 398a36019f54..b7645409b98b 100644
+--- a/pkgs/development/libraries/aws-c-s3/default.nix
++++ b/pkgs/development/libraries/aws-c-s3/default.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "aws-c-s3";
+-  version = "0.1.39";
++  version = "0.1.42";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-c-s3";
+     rev = "v${version}";
+-    sha256 = "sha256-UbYh3awI7Y3mJnVQrltU+rZ1TI1TDaMF5TOcvxbzNa8=";
++    sha256 = "sha256-ktjM3J2ksN/u0KsjSz0oy5nNT8uK+HJbGEYdjf+/HIg=";
    };
- }
+ 
+   nativeBuildInputs = [
