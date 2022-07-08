@@ -1,102 +1,87 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.rstcheck-core: init at 1.0.2
-Date: Fri, 08 Jul 2022 23:00:13 +0000
-Message-ID: <180787.patch.ae42114134a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.rstcheck: 5.0.0 -> 6.0.0.post1
+Date: Fri, 08 Jul 2022 23:00:14 +0000
+Message-ID: <180787.patch.eb480037ead3@nixpkgs.nixlore.dev>
 In-Reply-To: <180787@nixpkgs.nixlore.dev>
 References: <180787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180787/commits/ae42114134a2b8c3b4c53a7c6ec01711fe3ca058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180787/commits/eb480037ead352117441133d9ac7748f67a2a432
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rstcheck-core/default.nix  | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/rstcheck-core/default.nix
+ .../python-modules/rstcheck/default.nix       | 25 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rstcheck-core/default.nix b/pkgs/development/python-modules/rstcheck-core/default.nix
-new file mode 100644
-index 000000000000..a867a9434820
---- /dev/null
-+++ b/pkgs/development/python-modules/rstcheck-core/default.nix
-@@ -0,0 +1,63 @@
-+{ lib
-+, buildPythonPackage
-+, docutils
-+, fetchFromGitHub
+diff --git a/pkgs/development/python-modules/rstcheck/default.nix b/pkgs/development/python-modules/rstcheck/default.nix
+index 5bf519e99ec6..b5a3ccefc08c 100644
+--- a/pkgs/development/python-modules/rstcheck/default.nix
++++ b/pkgs/development/python-modules/rstcheck/default.nix
+@@ -1,26 +1,32 @@
+ { lib
+ , buildPythonPackage
++, colorama
+ , docutils
+ , fetchFromGitHub
 +, importlib-metadata
-+, mock
-+, poetry-core
+ , poetry-core
 +, pydantic
-+, pytest-mock
-+, pytestCheckHook
-+, pythonOlder
-+, types-docutils
-+, typing-extensions
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "rstcheck-core";
-+  version = "1.0.2";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
+ , pytestCheckHook
+ , pythonOlder
++, rstcheck-core
++, shellingham
++, typer
+ , types-docutils
+ , typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "rstcheck";
+-  version = "5.0.0";
++  version = "6.0.0.post1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+-    owner = "myint";
 +    owner = "rstcheck";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-XNr+prK9VDP66ZaFvh3Qrx+eJs6mnVO8lvoMC/qrCLs=";
-+  };
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    docutils
-+    importlib-metadata
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-vTUa/eP6/flxRLBuzdHoNoPoGAg6XWwu922az8tLgJM=";
++    hash = "sha256-Ljg1cciT9qKL9xtBxQ8OLygDpV/1yR5XiJOzHrLr6xw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -28,15 +34,28 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
++    colorama
+     docutils
++    rstcheck-core
++    shellingham
+     types-docutils
+     typing-extensions
 +    pydantic
-+    types-docutils
++    typer
++  ] ++ lib.optionals (pythonOlder "3.8") [
 +    typing-extensions
-+  ];
-+
-+  checkInputs = [
-+    mock
-+    pytest-mock
-+    pytestCheckHook
-+  ];
-+
++    importlib-metadata
+   ];
+ 
+   checkInputs = [
+     pytestCheckHook
+   ];
+ 
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
 +      --replace 'types-docutils = ">=0.18, <0.19"' 'types-docutils = ">=0.18"'
 +  '';
 +
-+  pythonImportsCheck = [
-+    "rstcheck_core"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library for checking syntax of reStructuredText";
-+    homepage = "https://github.com/rstcheck/rstcheck-core";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df044ef44b38..80ee4f3a2d80 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9417,6 +9417,8 @@ in {
- 
-   rstcheck = callPackage ../development/python-modules/rstcheck { };
- 
-+  rstcheck-core = callPackage ../development/python-modules/rstcheck-core { };
-+
-   rtmidi-python = callPackage ../development/python-modules/rtmidi-python {
-     inherit (pkgs.darwin.apple_sdk.frameworks) CoreAudio CoreMIDI CoreServices;
-   };
+   pythonImportsCheck = [
+     "rstcheck"
+   ];
