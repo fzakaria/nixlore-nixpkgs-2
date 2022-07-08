@@ -1,36 +1,23 @@
-From: "ajs124" <git@ajs124.de>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] php81: 8.1.7 -> 8.1.8
-Date: Fri, 08 Jul 2022 16:26:49 +0000
-Message-ID: <180740.patch.e416f8806d27@nixpkgs.nixlore.dev>
-In-Reply-To: <180740@nixpkgs.nixlore.dev>
-References: <180740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [22.05] php: 7.4.29 -> 7.4.30, 8.0.19 -> 8.0.20, 8.1.6 -> 8.1.7
+Date: Fri, 08 Jul 2022 16:30:10 +0000
+Message-ID: <180739.r1033142764@nixpkgs.nixlore.dev>
+In-Reply-To: <180739@nixpkgs.nixlore.dev>
+References: <180739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180740/commits/e416f8806d273338effcef70acc3a43b7529fd10
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180739#pullrequestreview-1033142764
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-31627
+Changes requested.
 
-https://www.php.net/ChangeLog-8.php#8.1.8
----
- pkgs/development/interpreters/php/8.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Very good that we backport this, including the PHP 7.4 bump.
 
-diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
-index c5ffbea888c2..e56ff13864bb 100644
---- a/pkgs/development/interpreters/php/8.1.nix
-+++ b/pkgs/development/interpreters/php/8.1.nix
-@@ -2,8 +2,8 @@
- 
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.1.7";
--    hash = "sha256-uBZ1PrAFUR5pXZCUXCcJPDI2zHPbEmJlbZ+t1z6tfp0=";
-+    version = "8.1.8";
-+    hash = "sha256-uIFaWgJDFFPUJh41mL0fKFFuTANU8yjBKJDyV4cOTAE=";
-   });
- 
- in
+However, two things:
+1. Please don't mention github usernames in commit messages, that may cause email notifications to this user in unexpected ways.
+2. Split it up into three separate commits referring to the correct attribute, so in effect the messages should have the titles like: `php74: 7.4.29 -> 7.4.30`, `php80: 8.0.19 -> 8.0.20`, `php81: 8.1.6 -> 8.1.7`.
+
+Even if they are split up and have separate titles, it's still fine to have changelogs and CVE's and such linked in the commit body.
