@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] skawarePackages.*: Summer 2022 releases
-Date: Fri, 08 Jul 2022 13:57:49 +0000
-Message-ID: <179668.merged.1657288669@nixpkgs.nixlore.dev>
-In-Reply-To: <179668@nixpkgs.nixlore.dev>
-References: <179668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] video-trimmer: init at 0.7.1
+Date: Fri, 08 Jul 2022 14:19:31 +0000
+Message-ID: <179817.rc916864649@nixpkgs.nixlore.dev>
+In-Reply-To: <179817.rc916753827@nixpkgs.nixlore.dev>
+References: <179817@nixpkgs.nixlore.dev> <179817.rc916753827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179668
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179817#discussion_r916864649
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c22b2804c9ea544e89d45b74fc61c7d32d7fca5.
+> diff --git a/pkgs/applications/video/video-trimmer/default.nix b/pkgs/applications/video/video-trimmer/default.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    )
+> +  '';
+> +
+> +  postPatch = ''
+> +    chmod +x build-aux/meson/postinstall.py
+> +    patchShebangs build-aux/meson/postinstall.py
+> +  '';
+> +
+
+More commonly the phases overrides are in the bottom, see https://discourse.nixos.org/t/document-attribute-ordering-in-package-expressions/4887.
