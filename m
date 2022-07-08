@@ -1,27 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] authelia: init at 4.37.5
-Date: Fri, 08 Jul 2022 07:00:55 +0000
-Message-ID: <180469.rc916520361@nixpkgs.nixlore.dev>
-In-Reply-To: <180469.rc916379127@nixpkgs.nixlore.dev>
-References: <180469@nixpkgs.nixlore.dev> <180469.rc916379127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.05] ffmpeg: 4.4.1 -> 4.4.2
+Date: Fri, 08 Jul 2022 07:23:23 +0000
+Message-ID: <180399.r1032501845@nixpkgs.nixlore.dev>
+In-Reply-To: <180399@nixpkgs.nixlore.dev>
+References: <180399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r916520361
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180399#pullrequestreview-1032501845
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "authelia";
-> +    repo = "authelia";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-W0xkm/rsFLg34Amx4LuR21+2EsLVSGRa5D7VoM3THgw=";
-> +  };
-> +  vendorSha256 = "sha256-6EVEP7eIwW8rQIoV3N4qjr8HsS6+yTlD3Ox19Y8GL4w=";
+Approved.
 
-No thank you
+I built and tested this on x86_64 NixOS 22.05.
+
+Reviewed-by: ivan <ivan@users.noreply.github.com>
