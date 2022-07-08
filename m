@@ -1,29 +1,46 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terra: 1.0.0-beta5 -> 1.0.4
-Date: Fri, 08 Jul 2022 23:20:40 +0000
-Message-ID: <180777.rc917183829@nixpkgs.nixlore.dev>
-In-Reply-To: <180777.patch.3593e17c89e7@nixpkgs.nixlore.dev>
-References: <180777@nixpkgs.nixlore.dev> <180777.patch.3593e17c89e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tldextract: 3.3.0 -> 3.3.1
+Date: Fri, 08 Jul 2022 23:20:44 +0000
+Message-ID: <180790.c1179424674@nixpkgs.nixlore.dev>
+In-Reply-To: <180790@nixpkgs.nixlore.dev>
+References: <180790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180777#discussion_r917183829
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180790#issuecomment-1179424674
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
-> @@ -30,13 +30,13 @@ let
-> [...]
-> +  version = "1.0.4";
->  
->    src = fetchFromGitHub {
->      owner = "terralang";
->      repo = "terra";
-> -    rev = "bcc5a81649cb91aaaff33790b39c87feb5f7a4c2";
-> -    sha256 = "0jb147vbvix3zvrq6ln321jdxjgr6z68pdrirjp4zqmx78yqlcx3";
-> +    rev = "ab21125914b0a02b27ad5e6197a817638079f235";
+Result of `nixpkgs-review pr 180790` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    rev = "release-${version}";
-```
+  1 package marked as broken and skipped:
+
+- lexicon
+
+  24 packages built:
+
+- corsair (python310Packages.corsair-scan)
+- python310Packages.asyncwhois
+- python310Packages.certauth
+- python310Packages.scrapy
+- python310Packages.scrapy-deltafetch
+- python310Packages.scrapy-fake-useragent
+- python310Packages.scrapy-splash
+- python310Packages.surt
+- python310Packages.tldextract
+- python310Packages.warcio
+- python310Packages.wsgiprox
+- python39Packages.asyncwhois
+- python39Packages.certauth
+- python39Packages.corsair-scan
+- python39Packages.scrapy
+- python39Packages.scrapy-deltafetch
+- python39Packages.scrapy-fake-useragent
+- python39Packages.scrapy-splash
+- python39Packages.surt
+- python39Packages.tldextract
+- python39Packages.warcio
+- python39Packages.wsgiprox
+- qutebrowser
+- sewer
