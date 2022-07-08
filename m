@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kgtkr" <kgtkr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/stage-1: colon-separated multi-device support
-Date: Fri, 01 Jul 2022 21:42:30 +0000
-Message-ID: <156065.closed.1656711750@nixpkgs.nixlore.dev>
-In-Reply-To: <156065@nixpkgs.nixlore.dev>
-References: <156065@nixpkgs.nixlore.dev>
+Subject: Re: Watchman 4.9 is 4+ years old
+Date: Fri, 08 Jul 2022 04:29:00 +0000
+Message-ID: <156177.c1178536189@nixpkgs.nixlore.dev>
+In-Reply-To: <156177@nixpkgs.nixlore.dev>
+References: <156177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156065
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156177#issuecomment-1178536189
+X-GitHub-Login: kgtkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I also want an update for this.
+Other facebook packages from nixpkgs may be helpful.
