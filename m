@@ -1,27 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/alps: init module
-Date: Fri, 08 Jul 2022 14:30:39 +0000
-Message-ID: <180598.rc916875262@nixpkgs.nixlore.dev>
-In-Reply-To: <180598.rc916747262@nixpkgs.nixlore.dev>
-References: <180598@nixpkgs.nixlore.dev> <180598.rc916747262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] gnome.gnome-bluetooth: 42.1 -> 42.2
+Date: Fri, 08 Jul 2022 14:30:51 +0000
+Message-ID: <180723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180598#discussion_r916875262
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180723
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/alps/default.nix b/pkgs/servers/alps/default.nix
-> @@ -15,10 +15,26 @@ buildGoModule rec {
-> [...]
->  
-> +  outputs = [
-> +    "out"
-> +    "public"
-> +  ];
-> +
-> +  ldflags = [
-> +    "-X main.themesPath=${placeholder "public"}/themes"
+Bot-based backport to `release-22.05`, triggered by a label in #180623.
 
-Adding `-s -w` by default would break some programs, see https://github.com/NixOS/nixpkgs/issues/177698
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180723
+base-commit: 428e122b0007a46e33b106e7bb1b6c5754ec13bf
