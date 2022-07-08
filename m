@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-22.05] openssl_1_1: 1.1.1p -> 1.1.1q
-Date: Fri, 08 Jul 2022 08:14:12 +0000
-Message-ID: <180361.merged.1657268052@nixpkgs.nixlore.dev>
-In-Reply-To: <180361@nixpkgs.nixlore.dev>
-References: <180361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport staging-22.05] gnupg: 2.3.4 -> 2.3.6, patches for CVE-2022-34903 and compressed sigs, gpgme: fix test
+Date: Fri, 08 Jul 2022 09:33:33 +0000
+Message-ID: <180339.c1178770738@nixpkgs.nixlore.dev>
+In-Reply-To: <180339@nixpkgs.nixlore.dev>
+References: <180339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180361
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180339#issuecomment-1178770738
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.05 as 6c53d0359d3dcff91c73127fc19beb743f0093da.
+@GrahamcOfBorg build gnupg gpgme
