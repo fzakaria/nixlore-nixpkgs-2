@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.numpyro: 0.9.2 -> 0.10.0
-Date: Fri, 08 Jul 2022 19:05:31 +0000
-Message-ID: <180407.merged.1657307131@nixpkgs.nixlore.dev>
-In-Reply-To: <180407@nixpkgs.nixlore.dev>
-References: <180407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add derivation for ocs-url
+Date: Fri, 08 Jul 2022 20:13:22 +0000
+Message-ID: <180348.c1179328215@nixpkgs.nixlore.dev>
+In-Reply-To: <180348@nixpkgs.nixlore.dev>
+References: <180348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180407
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180348#issuecomment-1179328215
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20a34dde3c5db128dab3ee347c3c25899129e121.
+Works for me as is now. Thank you!
