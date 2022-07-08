@@ -1,39 +1,71 @@
-From: "jocelynthode" <jocelynthode@users.noreply.github.com>
+From: "Jocelyn Thode" <jocelyn.thode@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubectl-node-shell: init at 1.6.0
-Date: Fri, 08 Jul 2022 09:05:22 +0000
-Message-ID: <180670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubectl-node-shell: init at 1.6.0
+Date: Fri, 08 Jul 2022 09:05:23 +0000
+Message-ID: <180670.patch.8ee452b03a00@nixpkgs.nixlore.dev>
+In-Reply-To: <180670@nixpkgs.nixlore.dev>
+References: <180670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180670/commits/8ee452b03a00ded9d4f19cc5a3962f3e6ab4ad1f
 X-GitHub-Login: jocelynthode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180670
-base-commit: 693f7fe18023a6da266be9740514d73b2275249b
+ .../cluster/kubectl-node-shell/default.nix    | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/kubectl-node-shell/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/kubectl-node-shell/default.nix b/pkgs/applications/networking/cluster/kubectl-node-shell/default.nix
+new file mode 100644
+index 000000000000..148d308c4f10
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/kubectl-node-shell/default.nix
+@@ -0,0 +1,32 @@
++{ stdenvNoCC, lib, fetchFromGitHub, bash }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "kubectl-node-shell";
++  version = "1.6.0";
++
++  src = fetchFromGitHub {
++    owner = "kvaps";
++    repo = "kubectl-node-shell";
++    rev = "v${version}";
++    sha256 = "sha256-dAsNgvHgquXdb2HhLDYLk9IALneKkOxQxKb7BD90+1E=";
++  };
++
++  strictDeps = true;
++  buildInputs = [ bash ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -m755 ./kubectl-node_shell -D $out/bin/kubectl-node_shell
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Exec into node via kubectl";
++    homepage = "https://github.com/kvaps/kubectl-node-shell";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1f23345c36a6..3942dee24cb0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28123,6 +28123,8 @@ with pkgs;
+ 
+   kubectl-example = callPackage ../applications/networking/cluster/kubectl-example { };
+ 
++  kubectl-node-shell = callPackage ../applications/networking/cluster/kubectl-node-shell { };
++
+   kubectl-tree = callPackage ../applications/networking/cluster/kubectl-tree { };
+ 
+   kubelogin = callPackage ../applications/networking/cluster/kubelogin { };
