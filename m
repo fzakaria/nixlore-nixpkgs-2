@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] profiles/minimal: reduce size
-Date: Thu, 07 Jul 2022 16:03:56 +0000
-Message-ID: <173661.c1177854575@nixpkgs.nixlore.dev>
-In-Reply-To: <173661@nixpkgs.nixlore.dev>
-References: <173661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: 1.2 -> 1.4
+Date: Fri, 08 Jul 2022 07:50:27 +0000
+Message-ID: <173928.c1178670881@nixpkgs.nixlore.dev>
+In-Reply-To: <173928@nixpkgs.nixlore.dev>
+References: <173928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173661#issuecomment-1177854575
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173928#issuecomment-1178670881
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should have a release notes entry, since it may require changes to people's configurations.
+Did you manage to get any further with this?
