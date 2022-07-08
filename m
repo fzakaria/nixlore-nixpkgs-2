@@ -1,75 +1,43 @@
-From: "Travis A. Everett" <travis.a.everett@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tintin: 2.02.12 -> 2.02.20, adopt
-Date: Fri, 08 Jul 2022 16:30:13 +0000
-Message-ID: <180741.patch.3d55811e1cdd@nixpkgs.nixlore.dev>
-In-Reply-To: <180741@nixpkgs.nixlore.dev>
-References: <180741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.nocrypto: remove at 0.5.4
+Date: Fri, 08 Jul 2022 16:30:28 +0000
+Message-ID: <180742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180741/commits/3d55811e1cddffee2db7a4e487b0ab0ffa93db73
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180742
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update version to match #165797
-- change homepage to the independent project site (which
-  sourceforge now redirects to)
-- update source to github (linked from project site above)
-- get rid of the "option" to exclude tlsSupport per PR feedback
----
- pkgs/games/tintin/default.nix | 29 +++++++++++++----------------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/games/tintin/default.nix b/pkgs/games/tintin/default.nix
-index aac7cf8f6ab4..7add5af64fc7 100644
---- a/pkgs/games/tintin/default.nix
-+++ b/pkgs/games/tintin/default.nix
-@@ -1,24 +1,21 @@
--{ stdenv, fetchurl, lib, zlib, pcre
-+{ stdenv, fetchFromGitHub, lib, zlib, pcre
- , memorymappingHook, memstreamHook
--, tlsSupport ? true, gnutls ? null
--# ^ set { tlsSupport = false; } to reduce closure size by ~= 18.6 MB
-+, gnutls
- }:
- 
--assert tlsSupport -> gnutls != null;
--
- stdenv.mkDerivation rec {
-   pname = "tintin";
--  version = "2.02.12";
-+  version = "2.02.20";
- 
--  src = fetchurl {
--    url    = "mirror://sourceforge/tintin/tintin-${version}.tar.gz";
--    sha256 = "sha256-tvn9TywefNyM/0Fy16gAFJYbA5Q4DO2RgiCdw014GgA=";
-+  src = fetchFromGitHub {
-+    owner = "scandum";
-+    repo = "tintin";
-+    rev = version;
-+    hash = "sha256-H9Cjg/GkyV50pgewv77zOJ8/Op78P9sQmZ5LorO4L+A=";
-   };
- 
--  nativeBuildInputs = lib.optional tlsSupport gnutls.dev;
--  buildInputs = [ zlib pcre ]
--    ++ lib.optionals (stdenv.system == "x86_64-darwin") [ memorymappingHook memstreamHook ]
--    ++ lib.optional tlsSupport gnutls;
-+  buildInputs = [ zlib pcre gnutls ]
-+    ++ lib.optionals (stdenv.system == "x86_64-darwin") [ memorymappingHook memstreamHook ];
- 
-   preConfigure = ''
-     cd src
-@@ -26,9 +23,9 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "A free MUD client for macOS, Linux and Windows";
--    homepage    = "http://tintin.sourceforge.net";
--    license     = licenses.gpl2;
--    maintainers = with maintainers; [ lovek323 ];
-+    homepage    = "https://tintin.mudhalla.net/index.php";
-+    license     = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ abathur ];
-     mainProgram = "tt++";
-     platforms   = platforms.unix;
-   };
+These packages are not maintained upstream, not used in `nixpkgs`, and not compatible with latest `cstruct`.
+
+cc maintainers @fufexan (`noise`) @ehmry (`wodan`)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180742
+base-commit: 50dd61a9ba21cd7c0394942b4e9dbac9b498e41a
