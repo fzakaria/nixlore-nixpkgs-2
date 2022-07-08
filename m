@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca: 42.2 -> 42.3
-Date: Fri, 08 Jul 2022 14:28:36 +0000
-Message-ID: <180673.c1179053262@nixpkgs.nixlore.dev>
-In-Reply-To: <180673@nixpkgs.nixlore.dev>
-References: <180673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/alps: init module
+Date: Fri, 08 Jul 2022 14:29:04 +0000
+Message-ID: <180598.rc916873725@nixpkgs.nixlore.dev>
+In-Reply-To: <180598.rc916747262@nixpkgs.nixlore.dev>
+References: <180598@nixpkgs.nixlore.dev> <180598.rc916747262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180673#issuecomment-1179053262
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180598#discussion_r916873725
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/servers/alps/default.nix b/pkgs/servers/alps/default.nix
+> @@ -15,10 +15,26 @@ buildGoModule rec {
+> [...]
+>  
+> +  outputs = [
+> +    "out"
+> +    "public"
+> +  ];
+> +
+> +  ldflags = [
+> +    "-X main.themesPath=${placeholder "public"}/themes"
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-180673-to-release-22.05 origin/release-22.05
-cd .worktree/backport-180673-to-release-22.05
-git checkout -b backport-180673-to-release-22.05
-ancref=$(git merge-base 42100e31bfa5ad169e7bc7356ad83fe9f817e34e 9e5088a24138561dd9d075b11d0030e0cf05d800)
-git cherry-pick -x $ancref..9e5088a24138561dd9d075b11d0030e0cf05d800
-```
+OT, but why do we set this on every single package with ld flags? Seems like something `buildGoModule` should take care of rather than every author having to remember this.
