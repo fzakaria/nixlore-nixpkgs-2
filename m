@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel-remote: 2.3.7 -> 2.3.8
-Date: Fri, 08 Jul 2022 03:52:22 +0000
-Message-ID: <180617.patch.4a706341b169@nixpkgs.nixlore.dev>
-In-Reply-To: <180617@nixpkgs.nixlore.dev>
-References: <180617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] xdg-desktop-portal-gnome: 42.1 -> 42.3
+Date: Fri, 08 Jul 2022 04:03:12 +0000
+Message-ID: <180618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180617/commits/4a706341b1697868373f4ca717d2974f8541f84b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180618
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/bazel/bazel-remote/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #180490.
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
-index f519ce5233ef..cd5e90af73f3 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "bazel-remote";
--  version = "2.3.7";
-+  version = "2.3.8";
- 
-   src = fetchFromGitHub {
-     owner = "buchgr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-5VxPCfartTRYCmjwNrH7SM0o7IQ4+Tq8Q2IM8hFWyVc=";
-+    sha256 = "sha256-iMVBkmZmjk4w5WN1sPBJQWC5Ktbl3Y6g62IpyGuM0Xg=";
-   };
- 
-   vendorSha256 = "sha256-wXgW7HigMIeUZAcZpm5TH9thfCHmpz+M42toWHgwIYo=";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180618
+base-commit: 6e35c430194e276424a37d2f39987a0e417fa396
