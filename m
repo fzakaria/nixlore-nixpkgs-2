@@ -1,15 +1,15 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update libjxl dependencies, fix static compilation
-Date: Fri, 08 Jul 2022 22:13:50 +0000
-Message-ID: <179102.c1179400512@nixpkgs.nixlore.dev>
-In-Reply-To: <179102@nixpkgs.nixlore.dev>
-References: <179102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] extremetuxracer: 0.8.1 -> 0.8.2
+Date: Fri, 08 Jul 2022 23:39:30 +0000
+Message-ID: <179098.merged.1657323570@nixpkgs.nixlore.dev>
+In-Reply-To: <179098@nixpkgs.nixlore.dev>
+References: <179098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179102#issuecomment-1179400512
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179098
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsStatic.libjxl libjxl
+Merged into master as c2cad4f39eb74861cdca05907f55921abb32e19f.
