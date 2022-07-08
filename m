@@ -1,25 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "DAlperin" <DAlperin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gfold: 4.0.0 -> 4.0.1
-Date: Fri, 08 Jul 2022 17:07:21 +0000
-Message-ID: <180546.c1179200233@nixpkgs.nixlore.dev>
-In-Reply-To: <180546@nixpkgs.nixlore.dev>
-References: <180546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: init at 0.1.1
+Date: Fri, 08 Jul 2022 17:10:13 +0000
+Message-ID: <180299.rc917002001@nixpkgs.nixlore.dev>
+In-Reply-To: <180299.rc916513102@nixpkgs.nixlore.dev>
+References: <180299@nixpkgs.nixlore.dev> <180299.rc916513102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180546#issuecomment-1179200233
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180299#discussion_r917002001
+X-GitHub-Login: DAlperin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW I didn't get to it in time but I would've been happy to approve the PR as of [d74cd24](https://github.com/NixOS/nixpkgs/commit/d74cd24a03ad1e9318ce101750bc9652802ba426) instead.
+> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    homepage = "https://bun.sh";
+> +    changelog = "https://github.com/Jarred-Sumner/bun/releases/tag/bun-v${version}";
+> +    description = "Incredibly fast JavaScript runtime, bundler, transpiler and package manager – all in one";
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> +    longDescription = ''
+> +      All in one fast & easy-to-use tool. Instead of 1,000 node_modules for development, you only need bun.
+> +    '';
+> +    license = licenses.mit;
 
-@shanesveller
-
-I don't know how to remove the extra commit. (Because it's a Bot PR. And couldn't find a way to remove commit in GitHub GUI, if anyone knows how to fix it, let me know.)
-
-Made new PR (to replace this).
-
-Please review the new PR #180746.
-
-Sorry about the trouble.
+fixed
