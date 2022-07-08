@@ -1,18 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] polaris: init at 0.13.5
-Date: Thu, 07 Jul 2022 22:56:48 +0000
-Message-ID: <178052.c1178341764@nixpkgs.nixlore.dev>
-In-Reply-To: <178052@nixpkgs.nixlore.dev>
-References: <178052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nfs: clean-up and RFC42 compliance
+Date: Fri, 08 Jul 2022 04:13:34 +0000
+Message-ID: <177601.rc916448017@nixpkgs.nixlore.dev>
+In-Reply-To: <177601.rc900468587@nixpkgs.nixlore.dev>
+References: <177601@nixpkgs.nixlore.dev> <177601.rc900468587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178052#issuecomment-1178341764
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177601#discussion_r916448017
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good to me.
-Would you mind squashing these into 3 commits ?
-(one fore the maintainer, one for the package, and one for the module and the test)
-From the github UI I can only squash all into 1 commit.
+> diff --git a/nixos/modules/services/network-filesystems/nfsd.nix b/nixos/modules/services/network-filesystems/nfsd.nix
+> @@ -1,175 +1,166 @@
+> [...]
+> -    '';
+> -
+> -    services.rpcbind.enable = true;
+> +    services = {
+> +      nfs.settings = recursiveUpdate
+> +        {
+> +          nfsd = { threads = cfg.nproc; }
+> +            // optionalAttrs (cfg.hostName != null) { host = cfg.hostName; };
+
+How would we declare the options under something declared as `(pkgs.formats.ini).type`?
