@@ -1,33 +1,41 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/65] nss_latest: 3.79 -> 3.80
-Date: Fri, 08 Jul 2022 18:25:10 +0000
-Message-ID: <180752.patch.5e11276cc8cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/65] cacert: 3.77 -> 3.80
+Date: Fri, 08 Jul 2022 18:25:11 +0000
+Message-ID: <180752.patch.6e8e204a5456@nixpkgs.nixlore.dev>
 In-Reply-To: <180752@nixpkgs.nixlore.dev>
 References: <180752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180752/commits/5e11276cc8cfe7ad7e81e76f440121087ceb089a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180752/commits/6e8e204a545649241d0ee63370c0718008f3a617
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_80.rst
-(cherry picked from commit 2999d0186fe8cbbca282ee1964fbcbbf2073c59d)
+(cherry picked from commit 04be37dead641c3d08cc179428e106e01352c907)
 ---
- pkgs/development/libraries/nss/latest.nix | 4 ++--
+ pkgs/data/misc/cacert/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index fa99543eb37a..40f88afed29f 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,6 +5,6 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
+index ecd8a1c3dfd3..0ed4f95f8cf0 100644
+--- a/pkgs/data/misc/cacert/default.nix
++++ b/pkgs/data/misc/cacert/default.nix
+@@ -20,7 +20,7 @@ let
+   blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" blacklist);
+   extraCertificatesBundle = writeText "cacert-extra-certificates-bundle.crt" (lib.concatStringsSep "\n\n" extraCertificateStrings);
  
- import ./generic.nix {
--  version = "3.79";
--  hash = "sha256-698tapZhO2/nCtV56fmD4OlOARAXHPspmdtjPTOUpRQ=";
-+  version = "3.80";
-+  hash = "sha256-wL8f0sfimmsCswliK6r8RD7skMiTS7FV2ku5iYh4S2o=";
- }
+-  srcVersion = "3.77";
++  srcVersion = "3.80";
+   version = if nssOverride != null then nssOverride.version else srcVersion;
+   meta = with lib; {
+     homepage = "https://curl.haxx.se/docs/caextract.html";
+@@ -35,7 +35,7 @@ let
+ 
+     src = if nssOverride != null then nssOverride.src else fetchurl {
+       url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings ["."] ["_"] version}_RTM/src/nss-${version}.tar.gz";
+-      sha256 = "1pfy33b51914sivqyaxdwfd930hzb77gm07z4f57hnyk5xddypl2";
++      sha256 = "sha256-wL8f0sfimmsCswliK6r8RD7skMiTS7FV2ku5iYh4S2o=";
+     };
+ 
+     dontBuild = true;
