@@ -1,13 +1,13 @@
-From: "madonius" <madonius@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/alps: init module
-Date: Fri, 08 Jul 2022 09:31:29 +0000
-Message-ID: <180598.rc916641889@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jul 2022 09:33:06 +0000
+Message-ID: <180598.rc916643430@nixpkgs.nixlore.dev>
 In-Reply-To: <180598.rc916632152@nixpkgs.nixlore.dev>
 References: <180598@nixpkgs.nixlore.dev> <180598.rc916632152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180598#discussion_r916641889
-X-GitHub-Login: madonius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180598#discussion_r916643430
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-X main.themesPath=${src}/themes"
 > +    "-X main.pluginsPath=${src}/plugins"
 
-The plugins seem to be working fine, tbh. As I am not that familiar with alps, I am not sure whether I would know if something wasn't working.
+Or we just leave it as is (as we have been distributing a broken alps anyway).
