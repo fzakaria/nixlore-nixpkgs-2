@@ -1,38 +1,85 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jiajie Chen" <c@jia.je>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-c-s3: 0.1.39 -> 0.1.42
-Date: Fri, 08 Jul 2022 03:23:24 +0000
-Message-ID: <180614.patch.78f7dcac7cea@nixpkgs.nixlore.dev>
-In-Reply-To: <180614@nixpkgs.nixlore.dev>
-References: <180614@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] hdfview: avoid hostname dependency
+Date: Fri, 08 Jul 2022 03:23:25 +0000
+Message-ID: <180613.patch.73ba71eae6d9@nixpkgs.nixlore.dev>
+In-Reply-To: <180613@nixpkgs.nixlore.dev>
+References: <180613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180614/commits/78f7dcac7ceaafc6d13f12fcff77495e3774fb55
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180613/commits/73ba71eae6d90006fc90d17406fcec6cd52a8def
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Jiajie Chen <c@jia.je>
 ---
- pkgs/development/libraries/aws-c-s3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ ...u-false-to-avoid-hostname-dependency.patch | 38 +++++++++++++++++++
+ pkgs/tools/misc/hdfview/default.nix           |  6 ++-
+ 2 files changed, 43 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/misc/hdfview/0001-Hardcode-isUbuntu-false-to-avoid-hostname-dependency.patch
 
-diff --git a/pkgs/development/libraries/aws-c-s3/default.nix b/pkgs/development/libraries/aws-c-s3/default.nix
-index 398a36019f54..b7645409b98b 100644
---- a/pkgs/development/libraries/aws-c-s3/default.nix
-+++ b/pkgs/development/libraries/aws-c-s3/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-s3";
--  version = "0.1.39";
-+  version = "0.1.42";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-c-s3";
-     rev = "v${version}";
--    sha256 = "sha256-UbYh3awI7Y3mJnVQrltU+rZ1TI1TDaMF5TOcvxbzNa8=";
-+    sha256 = "sha256-ktjM3J2ksN/u0KsjSz0oy5nNT8uK+HJbGEYdjf+/HIg=";
+diff --git a/pkgs/tools/misc/hdfview/0001-Hardcode-isUbuntu-false-to-avoid-hostname-dependency.patch b/pkgs/tools/misc/hdfview/0001-Hardcode-isUbuntu-false-to-avoid-hostname-dependency.patch
+new file mode 100644
+index 000000000000..fde26e0dca83
+--- /dev/null
++++ b/pkgs/tools/misc/hdfview/0001-Hardcode-isUbuntu-false-to-avoid-hostname-dependency.patch
+@@ -0,0 +1,38 @@
++From e5eb394458e19ce8f8a231e8b2005c80c64fd426 Mon Sep 17 00:00:00 2001
++From: Jiajie Chen <c@jia.je>
++Date: Fri, 15 Jul 2022 10:13:23 +0800
++Subject: [PATCH] Hardcode isUbuntu=false to avoid hostname dependency.
++
++The original build.xml detects whether the system is ubuntu based on its
++hostname, which is useless in nixpkgs and brings additional dependency.
++
++As suggested by @risicle in #180613, we can simply hardcode isUbuntu to
++false.
++
++Signed-off-by: Jiajie Chen <c@jia.je>
++---
++ build.xml | 8 +++-----
++ 1 file changed, 3 insertions(+), 5 deletions(-)
++
++diff --git a/build.xml b/build.xml
++index c4f0974..15a6078 100644
++--- a/build.xml
+++++ b/build.xml
++@@ -143,11 +143,9 @@
++         </and>
++     </condition>
++ 
++-    <exec executable="hostname" outputproperty="computer.hostname"/>
++-
++-    <condition property="isUbuntu">
++-        <contains string="${computer.hostname}" substring="ubuntu" />
++-    </condition>
+++    <!-- Since we do not package .deb nor .rpm files, we can safely
+++        hardcode isUbuntu = false. -->
+++    <property name="isUbuntu" value="false" />
++ 
++     <!-- Build 64-bit binary.
++        Note: os.arch gives the architecture of the JVM, NOT the OS;
++-- 
++2.36.1
++
+diff --git a/pkgs/tools/misc/hdfview/default.nix b/pkgs/tools/misc/hdfview/default.nix
+index 23e2a72557f6..012ac19c206c 100644
+--- a/pkgs/tools/misc/hdfview/default.nix
++++ b/pkgs/tools/misc/hdfview/default.nix
+@@ -9,10 +9,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-iY/NUifU57aX795eWpaUBflrclF/nfvb3OKZEpD9VqA=";
    };
  
++  patches = [
++    # Hardcode isUbuntu=false to avoid calling hostname to detect os
++    ./0001-Hardcode-isUbuntu-false-to-avoid-hostname-dependency.patch
++  ];
++
    nativeBuildInputs = [
+     ant
+     jdk
+-    nettools # "hostname" required
+     copyDesktopItems
+   ];
+ 
