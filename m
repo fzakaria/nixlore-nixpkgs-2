@@ -1,34 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/37] cod: mark broken
-Date: Fri, 08 Jul 2022 11:58:36 +0000
-Message-ID: <180704.patch.3e55e5ff7e40@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/37] cosign: pin to go 1.17
+Date: Fri, 08 Jul 2022 11:58:37 +0000
+Message-ID: <180704.patch.9f11f3046e13@nixpkgs.nixlore.dev>
 In-Reply-To: <180704@nixpkgs.nixlore.dev>
 References: <180704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180704/commits/3e55e5ff7e4065442aa09b2eb7757f4c3cb2ee36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180704/commits/9f11f3046e137d82b0e4bc603714ca2dad653645
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/cod/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/misc/cod/default.nix b/pkgs/tools/misc/cod/default.nix
-index 12d582f44925..870e32d60c6a 100644
---- a/pkgs/tools/misc/cod/default.nix
-+++ b/pkgs/tools/misc/cod/default.nix
-@@ -27,10 +27,10 @@ buildGoModule rec {
-   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ba43bc09b293..cf09518be018 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2227,6 +2227,7 @@ with pkgs;
  
-   meta = with lib; {
--    broken = stdenv.isDarwin;
-     description = "Tool for generating Bash/Fish/Zsh autocompletions based on `--help` output";
-     homepage = "https://github.com/dim-an/cod/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ SuperSandro2000 ];
-+    broken = true;
+   cosign = callPackage ../tools/security/cosign {
+     inherit (darwin.apple_sdk.frameworks) PCSC;
++    buildGoModule = buildGo117Module;
    };
- }
+ 
+   cozy = callPackage ../applications/audio/cozy { };
