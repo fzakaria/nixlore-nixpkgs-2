@@ -1,34 +1,41 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.hardened: fix for recent Nix
-Date: Fri, 08 Jul 2022 17:06:28 +0000
-Message-ID: <180747.patch.a14da86f2cfe@nixpkgs.nixlore.dev>
-In-Reply-To: <180747@nixpkgs.nixlore.dev>
-References: <180747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnubg: Fix build
+Date: Fri, 08 Jul 2022 17:22:20 +0000
+Message-ID: <180748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180747/commits/a14da86f2cfe5038ed84d3db5663c5138839fa97
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180748
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I know, there's no stable equivalent of nix ping-store.
----
- nixos/tests/hardened.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/tests/hardened.nix b/nixos/tests/hardened.nix
-index 4e2ca4f273a7..ccb858168547 100644
---- a/nixos/tests/hardened.nix
-+++ b/nixos/tests/hardened.nix
-@@ -90,8 +90,8 @@ import ./make-test-python.nix ({ pkgs, ... } : {
- 
-       # Test Nix dæmon usage
-       with subtest("nix-daemon cannot be used by all users"):
--          machine.fail("su -l nobody -s /bin/sh -c 'nix ping-store'")
--          machine.succeed("su -l alice -c 'nix ping-store'")
-+          machine.fail("su -l nobody -s /bin/sh -c 'nix --extra-experimental-features nix-command ping-store'")
-+          machine.succeed("su -l alice -c 'nix --extra-experimental-features nix-command ping-store'")
- 
- 
-       # Test kernel image protection
+Fix build
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180748
+base-commit: ee7e2a5a156f45b0a5022dd5a7a6a010f3acfe21
