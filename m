@@ -1,17 +1,17 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.python-homewizard-energy: 1.0.3 -> 1.1.0
-Date: Fri, 08 Jul 2022 22:56:39 +0000
-Message-ID: <180785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pyezviz: 0.2.0.8 -> 0.2.0.9
+Date: Fri, 08 Jul 2022 22:59:03 +0000
+Message-ID: <180786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180786
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Description of changes
-https://github.com/DCSBL/python-homewizard-energy/releases/tag/v1.1.0
+https://github.com/BaQs/pyEzviz/releases/tag/0.2.0.9
 
 ###### Things done
 
@@ -36,5 +36,5 @@ https://github.com/DCSBL/python-homewizard-energy/releases/tag/v1.1.0
 - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180785
-base-commit: 16c3f5b3eb24656ff453b14a7b49e7af3e973c0a
+GitHub: https://github.com/NixOS/nixpkgs/pull/180786
+base-commit: 9cd306c9eb5b47a44c3a76971eca0938ecfead15
