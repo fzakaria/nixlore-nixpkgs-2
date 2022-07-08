@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] various cross and gobject-introspection fixes
-Date: Fri, 08 Jul 2022 00:12:34 +0000
-Message-ID: <177538.rc916364320@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jul 2022 00:18:59 +0000
+Message-ID: <177538.rc916366301@nixpkgs.nixlore.dev>
 In-Reply-To: <177538.rc916181193@nixpkgs.nixlore.dev>
 References: <177538@nixpkgs.nixlore.dev> <177538.rc916181193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r916364320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r916366301
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,10 @@ Content-Transfer-Encoding: 8bit
 > -  postFixup = ''
 > +  depsTargetTargetPropagated = [ gobject-introspection-unwrapped ];
 
-> Last time I checked, the meson build was still incomplete but feel free to try it.
+also, we will need this for `build == host == target` when `strictDeps = true` if we do not add gobject-introspection to buildInputs
 
-at least arch uses the meson builds for both
+```
+  depsBuildBuild = [
+    pkg-config
+  ];
+```
