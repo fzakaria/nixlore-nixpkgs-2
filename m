@@ -1,23 +1,45 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [22.05] php: 7.4.29 -> 7.4.30, 8.0.19 -> 8.0.20, 8.1.6 -> 8.1.7
-Date: Fri, 08 Jul 2022 16:30:10 +0000
-Message-ID: <180739.r1033142764@nixpkgs.nixlore.dev>
-In-Reply-To: <180739@nixpkgs.nixlore.dev>
-References: <180739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tintin: restore, 2.02.12 -> 2.02.20, adopt
+Date: Fri, 08 Jul 2022 16:30:11 +0000
+Message-ID: <180741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180739#pullrequestreview-1033142764
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180741
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Description of changes
 
-Very good that we backport this, including the PHP 7.4 bump.
+- restore tintin, which was removed by maintainer in #170990
+- complete the dangling update that was pending in #165797
+- adopt the package
+- update the homepage (sourceforge redirects to their own site)
+- update source to github, which is linked from homepage above
 
-However, two things:
-1. Please don't mention github usernames in commit messages, that may cause email notifications to this user in unexpected ways.
-2. Split it up into three separate commits referring to the correct attribute, so in effect the messages should have the titles like: `php74: 7.4.29 -> 7.4.30`, `php80: 8.0.19 -> 8.0.20`, `php81: 8.1.6 -> 8.1.7`.
+###### Things done
 
-Even if they are split up and have separate titles, it's still fine to have changelogs and CVE's and such linked in the commit body.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180741
+base-commit: d54aec3d9af70f1ba585628cdef7d158ec7df139
