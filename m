@@ -1,71 +1,58 @@
 From: "Nathan Parsons" <nathan@parsons.digital>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cnijfilter2: 6.10 -> 6.40
-Date: Fri, 08 Jul 2022 10:01:22 +0000
-Message-ID: <180681.patch.37fea097d207@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Fix compilation error related to duplicate definitions of GET_PROTOCOL
+Date: Fri, 08 Jul 2022 10:01:23 +0000
+Message-ID: <180681.patch.486730707224@nixpkgs.nixlore.dev>
 In-Reply-To: <180681@nixpkgs.nixlore.dev>
 References: <180681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180681/commits/37fea097d207a0a60aba14ef94dc087135536bc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180681/commits/486730707224ea27119f347b3f9b5592c94ad157
 X-GitHub-Login: N-Parsons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Resolves the compilation issue reported at https://github.com/NixOS/nixpkgs/pull/180681#issuecomment-1192304711
+- An identical issue was previously reported in Gentoo: https://bugs.gentoo.org/723186
+- This patch is taken from the solution of Alfredo Tupone (https://gitweb.gentoo.org/repo/gentoo.git/commit/?id=24688d64544b43f2c14be54531ad8764419dde09)
 ---
- .../misc/cups/drivers/cnijfilter2/default.nix | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ pkgs/misc/cups/drivers/cnijfilter2/default.nix     |  4 ++++
+ .../drivers/cnijfilter2/patches/get_protocol.patch | 14 ++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/misc/cups/drivers/cnijfilter2/patches/get_protocol.patch
 
 diff --git a/pkgs/misc/cups/drivers/cnijfilter2/default.nix b/pkgs/misc/cups/drivers/cnijfilter2/default.nix
-index 40a1414cfab3..faa1f9211567 100644
+index faa1f9211567..8390d5e0ba84 100644
 --- a/pkgs/misc/cups/drivers/cnijfilter2/default.nix
 +++ b/pkgs/misc/cups/drivers/cnijfilter2/default.nix
-@@ -4,11 +4,11 @@
- stdenv.mkDerivation {
-   pname = "cnijfilter2";
+@@ -16,6 +16,10 @@ stdenv.mkDerivation {
+     cups glib libxml2 libusb1 libtool
+   ];
  
--  version = "6.10";
-+  version = "6.40";
- 
-   src = fetchzip {
--    url = "https://gdlp01.c-wss.com/gds/1/0100010921/01/cnijfilter2-source-6.10-1.tar.gz";
--    sha256 = "0w121issdjxdv5i9ksa5m23if6pz1r9ql8p894f1pqn16w0kw1ix";
-+    url = "https://gdlp01.c-wss.com/gds/1/0100011381/01/cnijfilter2-source-6.40-1.tar.gz";
-+    sha256 = "3RoG83jLOsdTEmvUkkxb7wa8oBrJA4v1mGtxTGwSowU=";
-   };
- 
-   nativeBuildInputs = [ automake autoconf ];
-@@ -25,7 +25,7 @@ stdenv.mkDerivation {
-   # $out/lib/cups/filter/libcnbpcnclapicom2.so
-   buildPhase = ''
-     mkdir -p $out/lib
--    cp com/libs_bin64/* $out/lib
-+    cp com/libs_bin_x86_64/* $out/lib
-     mkdir -p $out/lib/cups/filter
-     ln -s $out/lib/libcnbpcnclapicom2.so $out/lib/cups/filter
- 
-@@ -51,6 +51,12 @@ stdenv.mkDerivation {
-       make
-     )
- 
-+    (
-+      cd cmdtocanonij3
-+      ./autogen.sh --prefix=$out
-+      make
-+    )
++  patches = [
++    ./patches/get_protocol.patch
++  ];
 +
-     (
-       cd cnijbe2
-       substituteInPlace src/Makefile.am \
-@@ -90,6 +96,11 @@ stdenv.mkDerivation {
-       make install
-     )
- 
-+    (
-+      cd cmdtocanonij3
-+      make install
-+    )
-+
-     (
-       cd cnijbe2
-       make install
+   # lgmon3's --enable-libdir flag is used soley for specifying in which
+   # directory the cnnnet.ini cache file should reside.
+   # NixOS uses /var/cache/cups, and given the name, it seems like a reasonable
+diff --git a/pkgs/misc/cups/drivers/cnijfilter2/patches/get_protocol.patch b/pkgs/misc/cups/drivers/cnijfilter2/patches/get_protocol.patch
+new file mode 100644
+index 000000000000..18cb1ce1d014
+--- /dev/null
++++ b/pkgs/misc/cups/drivers/cnijfilter2/patches/get_protocol.patch
+@@ -0,0 +1,14 @@
++# Resolves the compilation issue reported at https://github.com/NixOS/nixpkgs/pull/180681#issuecomment-1192304711
++# An identical issue was previously reported in Gentoo: https://bugs.gentoo.org/723186
++# This patch is taken from the solution of Alfredo Tupone (https://gitweb.gentoo.org/repo/gentoo.git/commit/?id=24688d64544b43f2c14be54531ad8764419dde09)
++--- a/lgmon3/src/cnijlgmon3.c	2022-07-22 12:44:32.194641628 +0100
+++++ b/lgmon3/src/cnijlgmon3.c	2022-07-22 12:43:53.954817724 +0100
++@@ -55,7 +55,7 @@
++ int (*GET_STATUS)(char *, int, int *, int * , char *);
++ int (*GET_STATUS2)(char *, int, char *, int *, int * , char *, char *);
++ int (*GET_STATUS2_MAINTENANCE)(char *, int, char *, int *, int * , char *, char *);
++-int (*GET_PROTOCOL)(char *, size_t);
+++static int (*GET_PROTOCOL)(char *, size_t);
++ 
++ 
++  int main(int argc, char *argv[])
