@@ -1,40 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.elastic-apm: 6.9.1 -> 6.10.1
-Date: Fri, 08 Jul 2022 19:47:58 +0000
-Message-ID: <180759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.elastic-apm: 6.9.1 -> 6.10.1
+Date: Fri, 08 Jul 2022 19:47:59 +0000
+Message-ID: <180759.patch.638f161e1391@nixpkgs.nixlore.dev>
+In-Reply-To: <180759@nixpkgs.nixlore.dev>
+References: <180759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180759/commits/638f161e1391d2f49370e14ad2fb745d0abd839d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/elastic/apm-agent-python/releases/tag/v6.10.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180759
-base-commit: 0a9f100d7720b4421f5c2680faab568bf34d9fa2
+ .../python-modules/elastic-apm/default.nix          | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/elastic-apm/default.nix b/pkgs/development/python-modules/elastic-apm/default.nix
+index 0d016b92ec3a..f4fea05b4110 100644
+--- a/pkgs/development/python-modules/elastic-apm/default.nix
++++ b/pkgs/development/python-modules/elastic-apm/default.nix
+@@ -6,7 +6,6 @@
+ , certifi
+ , ecs-logging
+ , fetchFromGitHub
+-, fetchpatch
+ , httpx
+ , jinja2
+ , jsonschema
+@@ -29,7 +28,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "elastic-apm";
+-  version = "6.9.1";
++  version = "6.10.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -38,17 +37,9 @@ buildPythonPackage rec {
+     owner = "elastic";
+     repo = "apm-agent-python";
+     rev = "v${version}";
+-    sha256 = "sha256-IaCl39rhsFLQwvQdPcqKruV/Mo3f7WH91UVgMG/cnOc=";
++    hash = "sha256-ql6qBnZXa0JL1qEXj2OzzP3onjYrMx6+Be6K3SDuWf4=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # fix tests with sanic>=22.3.0
+-      url = "https://github.com/elastic/apm-agent-python/commit/114ee6ca998b4d6a5cb075a289af39cb963cf08a.patch";
+-      hash = "sha256-M6yEHjThKDCRQOmR0L94KEt8tUun1tPRULI6PNIlE/8=";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
+     aiohttp
+     blinker
