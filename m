@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dvc-render: 0.0.6 -> 0.0.7
-Date: Fri, 08 Jul 2022 19:06:17 +0000
-Message-ID: <180749.merged.1657307177@nixpkgs.nixlore.dev>
-In-Reply-To: <180749@nixpkgs.nixlore.dev>
-References: <180749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tintin: restore, 2.02.12 -> 2.02.20, adopt
+Date: Fri, 08 Jul 2022 19:11:21 +0000
+Message-ID: <180741.c1179288091@nixpkgs.nixlore.dev>
+In-Reply-To: <180741@nixpkgs.nixlore.dev>
+References: <180741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180749
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180741#issuecomment-1179288091
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a9f100d7720b4421f5c2680faab568bf34d9fa2.
+Force-pushed to update the license, after noticing a discrepancy between what we had it marked as and what homebrew has.
