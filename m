@@ -1,17 +1,27 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: init at 0.1.1
-Date: Fri, 08 Jul 2022 06:51:48 +0000
-Message-ID: <180299.r1032460168@nixpkgs.nixlore.dev>
-In-Reply-To: <180299@nixpkgs.nixlore.dev>
-References: <180299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] authelia: init at 4.37.5
+Date: Fri, 08 Jul 2022 07:00:55 +0000
+Message-ID: <180469.rc916520361@nixpkgs.nixlore.dev>
+In-Reply-To: <180469.rc916379127@nixpkgs.nixlore.dev>
+References: <180469@nixpkgs.nixlore.dev> <180469.rc916379127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180299#pullrequestreview-1032460168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r916520361
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "authelia";
+> +    repo = "authelia";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-W0xkm/rsFLg34Amx4LuR21+2EsLVSGRa5D7VoM3THgw=";
+> +  };
+> +  vendorSha256 = "sha256-6EVEP7eIwW8rQIoV3N4qjr8HsS6+yTlD3Ox19Y8GL4w=";
 
-Looking very good. I'd advise a handful of minor tweaks
+No thank you
