@@ -1,53 +1,25 @@
-From: "Berk D. Demir" <bdd@mindcast.org>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starlark: Patch tests to unbreak on aarch64
-Date: Fri, 08 Jul 2022 00:23:04 +0000
-Message-ID: <180605.patch.699a374e8a24@nixpkgs.nixlore.dev>
-In-Reply-To: <180605@nixpkgs.nixlore.dev>
-References: <180605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] difftastic: 0.29.1 -> 0.30.0
+Date: Fri, 08 Jul 2022 00:28:00 +0000
+Message-ID: <180586.r1032280103@nixpkgs.nixlore.dev>
+In-Reply-To: <180586@nixpkgs.nixlore.dev>
+References: <180586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180605/commits/699a374e8a24edbd3296240f6da5d454e7fb3c21
-X-GitHub-Login: bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180586#pullrequestreview-1032280103
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pull in the patch from the submitted pull request to upstream to fix the
-unit test data that doesn't tolerate floating point approximation.
+Approved.
 
-- Unbreaks aarch64-linux
-- Fixes the build for aarch64-darwin
----
- pkgs/development/interpreters/starlark/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 180586` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/starlark/default.nix b/pkgs/development/interpreters/starlark/default.nix
-index 10059b34dc2e..c61e511102d7 100644
---- a/pkgs/development/interpreters/starlark/default.nix
-+++ b/pkgs/development/interpreters/starlark/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, buildGoModule }:
-+{ stdenv, lib, fetchFromGitHub, buildGoModule, fetchpatch }:
- buildGoModule rec {
-   pname = "starlark";
-   version = "unstable-2022-03-02";
-@@ -12,10 +12,18 @@ buildGoModule rec {
- 
-   vendorSha256 = "sha256-lgL5o3MQfZekZ++BNESwV0LeoTxwEZfziQAe99zm4RY=";
- 
-+  patches = [
-+    # Fix floating point imprecision issue in the test suite.
-+    # https://github.com/google/starlark-go/pull/409
-+    (fetchpatch {
-+      url = "https://github.com/google/starlark-go/commit/be6ed3bfcc376e5bf6fe2257ae89ddfb00d14e2c.patch";
-+      sha256 = "sha256-A0tHPso6SfFn73kICcA9/5n3JHd7hMdQMGty+4L6T4k=";
-+    })
-+  ];
-+
-   ldflags = [ "-s" "-w" ];
- 
-   meta = with lib; {
--    broken = (stdenv.isLinux && stdenv.isAarch64);
-     homepage = "https://github.com/google/starlark-go";
-     description = "An interpreter for Starlark, implemented in Go";
-     license = licenses.bsd3;
+  1 package built:
+
+- difftastic
+
+Works.
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
