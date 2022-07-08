@@ -1,19 +1,19 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qt5: add kde platform theme
-Date: Fri, 08 Jul 2022 19:28:28 +0000
-Message-ID: <180570.r1033308853@nixpkgs.nixlore.dev>
-In-Reply-To: <180570@nixpkgs.nixlore.dev>
-References: <180570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pip-audit: 2.4.0 -> 2.4.1
+Date: Fri, 08 Jul 2022 19:31:22 +0000
+Message-ID: <180754.c1179302063@nixpkgs.nixlore.dev>
+In-Reply-To: <180754@nixpkgs.nixlore.dev>
+References: <180754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180570#pullrequestreview-1033308853
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180754#issuecomment-1179302063
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 180754` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't know why it didn't work in the past, but now I'm fully able to reproduce it working!
+  1 package built:
 
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+- pip-audit
