@@ -1,32 +1,25 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] various cross and gobject-introspection fixes
-Date: Fri, 08 Jul 2022 00:18:59 +0000
-Message-ID: <177538.rc916366301@nixpkgs.nixlore.dev>
-In-Reply-To: <177538.rc916181193@nixpkgs.nixlore.dev>
-References: <177538@nixpkgs.nixlore.dev> <177538.rc916181193@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jul 2022 00:22:55 +0000
+Message-ID: <177538.rc916367519@nixpkgs.nixlore.dev>
+In-Reply-To: <177538.rc916227932@nixpkgs.nixlore.dev>
+References: <177538@nixpkgs.nixlore.dev> <177538.rc916227932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r916366301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#discussion_r916367519
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gobject-introspection/wrapper.nix b/pkgs/development/libraries/gobject-introspection/wrapper.nix
-> @@ -7,9 +7,13 @@
+> diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
+> @@ -120,11 +124,21 @@ stdenv.mkDerivation rec {
+>      rm $out/lib/libregress-1.0${stdenv.targetPlatform.extensions.sharedLibrary}
+>    '';
 >  
->  # to build, run
->  # `nix build ".#pkgsCross.aarch64-multiplatform.buildPackages.gobject-introspection"`
-> -gobject-introspection-unwrapped.overrideAttrs (_previousAttrs: {
-> +gobject-introspection-unwrapped.overrideAttrs (previousAttrs: {
->    pname = "gobject-introspection-wrapped";
-> -  postFixup = ''
-> +  depsTargetTargetPropagated = [ gobject-introspection-unwrapped ];
+> +  # when cross-compiling and using the wrapper then when a package looks up the g_ir_X
+> +  # variable with pkg-config they'll get the host version which can't be run
+> +  # switch the variables to use g_ir_X from path instead of an absolute path
+> +  postFixup = lib.optionalString (!lib.hasSuffix "wrapped" finalAttrs.pname) ''
 
-also, we will need this for `build == host == target` when `strictDeps = true` if we do not add gobject-introspection to buildInputs
-
-```
-  depsBuildBuild = [
-    pkg-config
-  ];
-```
+i think it is fine the way it is
