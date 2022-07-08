@@ -1,39 +1,20 @@
-From: "M. A" <mak@nyantec.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snipe-it: Substitute path to mysqldump
-Date: Fri, 08 Jul 2022 20:59:49 +0000
-Message-ID: <180768.patch.f6c77b183fc8@nixpkgs.nixlore.dev>
-In-Reply-To: <180768@nixpkgs.nixlore.dev>
-References: <180768@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] [Backport release-22.05] Linux kernel updates 2022-07-07
+Date: Fri, 08 Jul 2022 21:00:17 +0000
+Message-ID: <180769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180768/commits/f6c77b183fc8938f9482c67f98cd7f5d7500204c
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180769
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Snipe-IT has an internal command for backup creation
-(i.e. `snipe-it snipeit:backup`) which relies on a hardcoded path to
-the `mysqldump` binary.
----
- pkgs/servers/web-apps/snipe-it/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-22.05`, triggered by a label in #180584.
 
-diff --git a/pkgs/servers/web-apps/snipe-it/default.nix b/pkgs/servers/web-apps/snipe-it/default.nix
-index 02a1ff30d8f9..102db33117bb 100644
---- a/pkgs/servers/web-apps/snipe-it/default.nix
-+++ b/pkgs/servers/web-apps/snipe-it/default.nix
-@@ -1,4 +1,4 @@
--{ pkgs, stdenv, lib, fetchFromGitHub, dataDir ? "/var/lib/snipe-it" }:
-+{ pkgs, stdenv, lib, fetchFromGitHub, dataDir ? "/var/lib/snipe-it", mariadb }:
- 
- let
-   package = (import ./composition.nix {
-@@ -13,6 +13,7 @@ let
-       ln -s ${dataDir}/public/uploads $out/public/uploads
-       ln -s ${dataDir}/bootstrap/cache $out/bootstrap/cache
-       chmod +x $out/artisan
-+      substituteInPlace config/database.php --replace "env('DB_DUMP_PATH', '/usr/local/bin')" "env('DB_DUMP_PATH', '${mariadb}/bin')"
-     '';
-   });
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180769
+base-commit: 71d7a4c037dc4f3e98d5c4a81b941933cf5bf675
