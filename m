@@ -1,41 +1,38 @@
-From: "celestefox" <celestefox@users.noreply.github.com>
+From: "Celeste Fox" <celeste@foxineering.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] melvor-mod-manager: init at 0.4.2
-Date: Fri, 08 Jul 2022 08:18:53 +0000
-Message-ID: <180660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add celestefox
+Date: Fri, 08 Jul 2022 08:18:54 +0000
+Message-ID: <180660.patch.e708994f8785@nixpkgs.nixlore.dev>
+In-Reply-To: <180660@nixpkgs.nixlore.dev>
+References: <180660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180660/commits/e708994f8785b826671277513f883fc1e6f32c99
 X-GitHub-Login: celestefox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Melvor Mod Manager](https://github.com/CherryMace/melvor-mod-manager), "A tool to allow for quick injection of userscripts and browser extensions into the Steam edition of Melvor Idle".
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180660
-base-commit: 6f660b75ec07aa7d91fa600c6bf9f677d33eaff0
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 975f9f166e29..880c386f5d36 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2108,6 +2108,15 @@
+     githubId = 977929;
+     name = "Cody Allen";
+   };
++  celestefox = {
++    name = "Celeste Fox";
++    email = "celeste@foxgirl.tech";
++    github = "celestefox";
++    githubId = 2127318;
++    keys = [{
++      fingerprint = "3CFA E523 AEBA 8362 9A66  5D5E 361D 4D53 3A25 164A";
++    }];
++  };
+   centromere = {
+     email = "nix@centromere.net";
+     github = "centromere";
