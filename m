@@ -1,20 +1,46 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] xdg-desktop-portal-gnome: 42.1 -> 42.3
-Date: Fri, 08 Jul 2022 04:03:12 +0000
-Message-ID: <180618@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_xdg-desktop-portal-gnome:_42.1_=E2=86=92_42.3?=
+Date: Fri, 08 Jul 2022 04:03:13 +0000
+Message-ID: <180618.patch.1d09c1d76984@nixpkgs.nixlore.dev>
+In-Reply-To: <180618@nixpkgs.nixlore.dev>
+References: <180618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180618/commits/1d09c1d76984a0e0f85a3541163cee2d92a575e1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #180490.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome/-/compare/42.1...42.3
+(cherry picked from commit 06189dc2f4b60927673c64e11313417c0bd7833a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180618
-base-commit: 6e35c430194e276424a37d2f39987a0e417fa396
+ .../libraries/xdg-desktop-portal-gnome/default.nix           | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
+index d0f50dee4d58..199994038b5b 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
+@@ -18,11 +18,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xdg-desktop-portal-gnome";
+-  version = "42.1";
++  version = "42.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "doW2aVzZi+gjgXECDByXE8RkfSaAAGyYzo5N+FgxLNI=";
++    sha256 = "TtEFpmfkYyVGcQPcc0bSAj+uwdXsFTvRcxbak49TrOA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -55,6 +55,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Backend implementation for xdg-desktop-portal for the GNOME desktop environment";
++    homepage = "https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome";
+     maintainers = teams.gnome.members;
+     platforms = platforms.linux;
+     license = licenses.lgpl21Plus;
