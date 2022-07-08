@@ -1,19 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add derivation for ocs-url
-Date: Fri, 08 Jul 2022 18:19:09 +0000
-Message-ID: <180348.c1179252666@nixpkgs.nixlore.dev>
-In-Reply-To: <180348@nixpkgs.nixlore.dev>
-References: <180348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.05] ffmpeg: 4.4.1 -> 4.4.2
+Date: Fri, 08 Jul 2022 18:20:19 +0000
+Message-ID: <180399.merged.1657304419@nixpkgs.nixlore.dev>
+In-Reply-To: <180399@nixpkgs.nixlore.dev>
+References: <180399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180348#issuecomment-1179252666
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180399
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180348` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ocs-url
+Merged into staging-22.05 as 5a8165ed7d4b99a10efa138c104e52c5adcf646c.
