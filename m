@@ -1,16 +1,16 @@
-From: "whentze" <whentze@users.noreply.github.com>
+From: "Wanja Hentze" <wanja.hentze@bevuta.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.05] vim: 8.2.4816 -> 8.2.5172
-Date: Fri, 08 Jul 2022 16:51:55 +0000
-Message-ID: <180744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim: 8.2.4816 -> 8.2.5172
+Date: Fri, 08 Jul 2022 16:51:56 +0000
+Message-ID: <180744.patch.263f66ee2a17@nixpkgs.nixlore.dev>
+In-Reply-To: <180744@nixpkgs.nixlore.dev>
+References: <180744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180744/commits/263f66ee2a17b22241aabed0c555347d0a643533
 X-GitHub-Login: whentze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 Fixes the following CVEs:
 https://nvd.nist.gov/vuln/detail/CVE-2022-1927
@@ -44,31 +44,26 @@ https://nvd.nist.gov/vuln/detail/CVE-2022-1771
 https://nvd.nist.gov/vuln/detail/CVE-2022-2208
 
 Changes: https://github.com/vim/vim/compare/v8.2.4816...v8.2.5172
-
-9.0.X exists now, but is not officially released yet. Also, since this is stable, I decided to go with a conservative version bump.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180744
-base-commit: 71d7a4c037dc4f3e98d5c4a81b941933cf5bf675
+ pkgs/applications/editors/vim/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
+index 8c5058658495..a47dd56ea076 100644
+--- a/pkgs/applications/editors/vim/common.nix
++++ b/pkgs/applications/editors/vim/common.nix
+@@ -1,12 +1,12 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "8.2.4816";
++  version = "8.2.5172";
+ 
+   src = fetchFromGitHub {
+     owner = "vim";
+     repo = "vim";
+     rev = "v${version}";
+-    sha256 = "1lgqr3ki50hwkz4vhdyaryirrs99qq4kgkhmpx7ygvn6aj2wapg5";
++    sha256 = "sha256-ycp9K7IpXBFLE9DV9/iQ+N1H7EMD/tP/KGv2VOXoDvE=";
+   };
+ 
+   enableParallelBuilding = true;
