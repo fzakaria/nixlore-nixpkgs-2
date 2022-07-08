@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php8*: 8.0.20 -> 8.0.21, 8.1.7 -> 8.1.8
-Date: Fri, 08 Jul 2022 17:04:38 +0000
-Message-ID: <180740.r1033177150@nixpkgs.nixlore.dev>
-In-Reply-To: <180740@nixpkgs.nixlore.dev>
-References: <180740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gfold: 4.0.0 -> 4.0.1
+Date: Fri, 08 Jul 2022 17:06:25 +0000
+Message-ID: <180746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180740#pullrequestreview-1033177150
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180746
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Closes #180546
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180746
+base-commit: 8487ab4c2589dec8214dfd9b911bfdddee41dcca
