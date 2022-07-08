@@ -1,23 +1,31 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.xnu: fix build on aarch64-darwin
-Date: Fri, 08 Jul 2022 10:55:25 +0000
-Message-ID: <179921.rc916704615@nixpkgs.nixlore.dev>
-In-Reply-To: <179921.rc916674778@nixpkgs.nixlore.dev>
-References: <179921@nixpkgs.nixlore.dev> <179921.rc916674778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] video-trimmer: init at 0.7.1
+Date: Fri, 08 Jul 2022 12:06:33 +0000
+Message-ID: <179817.rc916753429@nixpkgs.nixlore.dev>
+In-Reply-To: <179817.patch.a9bb87ab34b4@nixpkgs.nixlore.dev>
+References: <179817@nixpkgs.nixlore.dev> <179817.patch.a9bb87ab34b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179921#discussion_r916704615
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179817#discussion_r916753429
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
-> @@ -73,7 +84,7 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) ({
->      cat > sdk/usr/local/libexec/availability.pl <<EOF
->        #!$SHELL
->        if [ "\$1" == "--macosx" ]; then
-> -        echo 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10 10.11
-> +        echo 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10 10.11 10.12 10.13 10.14 10.15 11.0
+> diff --git a/pkgs/applications/video/video-trimmer/default.nix b/pkgs/applications/video/video-trimmer/default.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +, blueprint-compiler
+> +, gst_all_1
+> +, ffmpeg-full
+> +, wrapGAppsHook4
+> +, appstream-glib
+> +, desktop-file-utils
+> +}:
+> +stdenv.mkDerivation rec {
 
-I am unsure about this, so I retained the old versions for x86_64-darwin in the new commit.
+```suggestion
+}:
+
+stdenv.mkDerivation rec {
+```
