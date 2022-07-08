@@ -1,15 +1,31 @@
-From: "roosemberth" <roosemberth@users.noreply.github.com>
+From: "Roosemberth Palacios" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add myself as maintainer for git-annex
-Date: Fri, 08 Jul 2022 05:35:50 +0000
-Message-ID: <180635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add myself as maintainer for git-annex
+Date: Fri, 08 Jul 2022 05:35:51 +0000
+Message-ID: <180635.patch.9b702d627041@nixpkgs.nixlore.dev>
+In-Reply-To: <180635@nixpkgs.nixlore.dev>
+References: <180635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180635/commits/9b702d6270418c9d00701a55c6ec98e45f15bda8
 X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180635
-base-commit: f297d1ebd98985e7fd64089dde0906d3829a3f82
+ .../haskell-modules/configuration-hackage2nix/main.yaml         | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 0541d42d9ee1..c10397ec1dd0 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -348,6 +348,8 @@ package-maintainers:
+     - hercules-ci-cnix-store
+     - inline-c
+     - inline-c-cpp
++  roosemberth:
++    - git-annex
+   rvl:
+     - taffybar
+     - arbtt
