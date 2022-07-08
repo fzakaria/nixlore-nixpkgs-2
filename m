@@ -1,32 +1,61 @@
-From: "M. A" <mak@nyantec.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/snipe-it: Add private_uploads to tmpfiles
-Date: Fri, 08 Jul 2022 21:02:19 +0000
-Message-ID: <180770.patch.7ba51f359a1b@nixpkgs.nixlore.dev>
-In-Reply-To: <180770@nixpkgs.nixlore.dev>
-References: <180770@nixpkgs.nixlore.dev>
+Subject: Cross compiling to x86_64-darwin from aarch64-darwin seems broken
+Date: Fri, 08 Jul 2022 21:09:31 +0000
+Message-ID: <180771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180770/commits/7ba51f359a1bf2cbe9a870579ed9e58caa7f8c48
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180771
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Through testing Snipe-IT's backup feature I discovered that it expects
-the `${dataDir}/storage/private_uploads` folder to be present.
----
- nixos/modules/services/web-apps/snipe-it.nix | 1 +
- 1 file changed, 1 insertion(+)
+### Describe the bug
 
-diff --git a/nixos/modules/services/web-apps/snipe-it.nix b/nixos/modules/services/web-apps/snipe-it.nix
-index 842e0715c025..4898d2b15e27 100644
---- a/nixos/modules/services/web-apps/snipe-it.nix
-+++ b/nixos/modules/services/web-apps/snipe-it.nix
-@@ -472,6 +472,7 @@ in {
-       "d ${cfg.dataDir}/storage/framework/views    0700 ${user} ${group} - -"
-       "d ${cfg.dataDir}/storage/logs               0700 ${user} ${group} - -"
-       "d ${cfg.dataDir}/storage/uploads            0700 ${user} ${group} - -"
-+      "d ${cfg.dataDir}/storage/private_uploads    0700 ${user} ${group} - -"
-     ];
- 
-     users = {
+It's currently seemingly impossible to cross compile for x86_64-darwin from aarch64-darwin, since the darwin SDK for x86_64 is old. #176661 provides some way to hack the stdenv to use the correct toolchain, but I have no idea how to integrate it with Rust.
+
+I am testing against master, which should have that patch.
+
+Specifically, I'm trying to build a Rust hello world for x86_64, which is trivial with `cargo build --target x86_64-apple-darwin` but I can't figure out how to get nixpkgs to generate that invocation with the cargoBuildHook. I've tried `pkgsCross.myPackage`, but that's maybe the wrong approach?
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+```
+nix-build --show-trace -A pkgsCross.x86_64-darwin.cargo
+error: don't yet have a `targetPackages.darwin.LibsystemCross for x86_64-apple-darwin
+```
+
+### Expected behavior
+
+Can build rust programs for x86_64-darwin
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@reckenrode 
+@thefloweringash 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+dev/nixpkgs - [master●] » nix-shell -p nix-info --run "nix-info -m"
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.5.0, macOS 12.4`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(root): `"nixpkgs"`
+ - channels(jade): `""`
+ - nixpkgs: `/nix/store/laymyq0d4724hm86igwdbsv0vl1hxfgz-nixpkgs-src`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/180771
