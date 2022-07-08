@@ -1,25 +1,29 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "pxp9" <pxp9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 3.1.0 -> 3.1.1
-Date: Fri, 08 Jul 2022 10:42:40 +0000
-Message-ID: <180540.r1032733732@nixpkgs.nixlore.dev>
-In-Reply-To: <180540@nixpkgs.nixlore.dev>
-References: <180540@nixpkgs.nixlore.dev>
+Subject: Re: Can not Uninstall Gnome-Tour
+Date: Fri, 08 Jul 2022 10:53:23 +0000
+Message-ID: <180503.c1178847413@nixpkgs.nixlore.dev>
+In-Reply-To: <180503@nixpkgs.nixlore.dev>
+References: <180503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180540#pullrequestreview-1032733732
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180503#issuecomment-1178847413
+X-GitHub-Login: pxp9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It works.
+> 
+> ` environment.gnome.excludePackages = with pkgs; [ gnome-tour gnome.yelp ];`
 
-LGTM, the binary works as expected and reports the version correctly:
-
+After doing this commands 
+```bash
+sudo nvim /etc/nixos/configuration.nix # editing that line that works for you 
+sudo nix-channel --update
+sudo nixos-rebuild switch
 ```
-❯ result/bin/fastly version
-Fastly CLI version v3.1.1 (59efd38)
-Built with go version go1.17.11 darwin/amd64
-```
+gnome tour still in my system.
+Do i need to do something more ? @zendo 
+![Screenshot from 2022-07-08 12-56-27](https://user-images.githubusercontent.com/48651252/177979404-fc3f973d-a58e-4499-88e9-1544f6aae0ea.png)
 
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+Maybe that ballon is not Gnome tour but i think it is.
