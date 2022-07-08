@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dismap: 0.3 -> 0.4
-Date: Fri, 08 Jul 2022 07:55:12 +0000
-Message-ID: <180658.patch.e245411416c6@nixpkgs.nixlore.dev>
-In-Reply-To: <180658@nixpkgs.nixlore.dev>
-References: <180658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.24.2+k3s1 -> 1.24.2+k3s2
+Date: Fri, 08 Jul 2022 08:00:52 +0000
+Message-ID: <180638.r1032542394@nixpkgs.nixlore.dev>
+In-Reply-To: <180638@nixpkgs.nixlore.dev>
+References: <180638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180658/commits/e245411416c633cf7f4df8200c963686907e3c79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180638#pullrequestreview-1032542394
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/dismap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/dismap/default.nix b/pkgs/tools/security/dismap/default.nix
-index 57f3795db808..41d00a96cfa6 100644
---- a/pkgs/tools/security/dismap/default.nix
-+++ b/pkgs/tools/security/dismap/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "dismap";
--  version = "0.3";
-+  version = "0.4";
- 
-   src = fetchFromGitHub {
-     owner = "zhzyker";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-WaQdDcBvv4mHdPFAB+spC64YeT3jlfyMYNsTjBILjwA=";
-+    sha256 = "sha256-YjjiS6iLIQvrPS378v2nyrgwWBJ9YtDeNTPz0ze05mU=";
-   };
- 
-   vendorSha256 = "sha256-GnchyE2TswvjYlehhMYesZruTTwyTorfR+17K0RXXFY=";
+nixos test passes, and from the [release notes](https://github.com/k3s-io/k3s/releases/tag/v1.24.2%2Bk3s2), it looks like this patch release fixes a fairly easy to hit crash.
+
+LGTM
+
+Reviewed-by: euank <euank@users.noreply.github.com>
