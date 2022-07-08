@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rotaerk" <Rotaerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse-backup: 1.4.0 -> 1.4.7
-Date: Fri, 08 Jul 2022 06:02:42 +0000
-Message-ID: <180642.patch.d39186531eee@nixpkgs.nixlore.dev>
-In-Reply-To: <180642@nixpkgs.nixlore.dev>
-References: <180642@nixpkgs.nixlore.dev>
+Subject: Re: fcitx5 package sets environment variables incorrectly?
+Date: Fri, 08 Jul 2022 06:05:17 +0000
+Message-ID: <180628.c1178590174@nixpkgs.nixlore.dev>
+In-Reply-To: <180628@nixpkgs.nixlore.dev>
+References: <180628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180642/commits/d39186531eeee59520af328b9bdda67bc95f13da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180628#issuecomment-1178590174
+X-GitHub-Login: Rotaerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/database/clickhouse-backup/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/database/clickhouse-backup/default.nix b/pkgs/development/tools/database/clickhouse-backup/default.nix
-index 239fb50ae40f..2d3cec52af2d 100644
---- a/pkgs/development/tools/database/clickhouse-backup/default.nix
-+++ b/pkgs/development/tools/database/clickhouse-backup/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "clickhouse-backup";
--  version = "1.4.0";
-+  version = "1.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "AlexAkulov";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-NlOYRgCsReEeP/X98fddVRLnTnkqsiwpCg6MpdRcfZ0=";
-+    sha256 = "sha256-1lkG8Rboq6t/hRrdAweo3Kxz9IkukQ39sQSpidFTElw=";
-   };
- 
--  vendorSha256 = "sha256-F+FfZESB/m/2m4RnYzFPs0PL5+8lyxzEwAdHMykrFsw=";
-+  vendorSha256 = "sha256-N4zAdylb7etNknR0/VjIVkuI6kTWlk137HNT03Y2gWs=";
- 
-   postConfigure = ''
-     export CGO_ENABLED=0
+Never mind.  I got it working in spite of that.  So I guess somehow it's appropriate on NixOS to have them set the way they are.
