@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/65] Merge staging-next-22.05 into staging-22.05
-Date: Fri, 08 Jul 2022 18:25:38 +0000
-Message-ID: <180752.patch.7e472328dc7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/65] gnupg: 2.3.4 -> 2.3.6
+Date: Fri, 08 Jul 2022 18:25:39 +0000
+Message-ID: <180752.patch.3352a7915b18@nixpkgs.nixlore.dev>
 In-Reply-To: <180752@nixpkgs.nixlore.dev>
 References: <180752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180752/commits/7e472328dc7d6898959ed3be8d0046bc74b6ea4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180752/commits/3352a7915b18b5bc0059ffe622c34442b321c6ac
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7e472328dc7d6898959ed3be8d0046bc74b6ea4a is a merge and has no patch of its own.]
+(cherry picked from commit 1b2929cd91ad76a9b46555d01beb8a0f84ccb418)
+---
+ pkgs/tools/security/gnupg/23.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/gnupg/23.nix b/pkgs/tools/security/gnupg/23.nix
+index d9ad2d0a276f..3687a1e9582e 100644
+--- a/pkgs/tools/security/gnupg/23.nix
++++ b/pkgs/tools/security/gnupg/23.nix
+@@ -15,11 +15,11 @@ assert guiSupport -> pinentry != null && enableMinimal == false;
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnupg";
+-  version = "2.3.4";
++  version = "2.3.6";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-80aOyvsdf5rXtR/R23rr8XzridLvqKBc8vObTUBUAq4=";
++    sha256 = "sha256-Iff+L8XC8hQYSrBQl37HqOME5Yv64qsJj+xp+Pq9qcE=";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
