@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "prolic" <prolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 22.1.1 -> 22.1.3
-Date: Fri, 08 Jul 2022 18:33:05 +0000
-Message-ID: <180170.merged.1657305185@nixpkgs.nixlore.dev>
-In-Reply-To: <180170@nixpkgs.nixlore.dev>
-References: <180170@nixpkgs.nixlore.dev>
+Subject: Re: cdparanoia fails to cross-build
+Date: Fri, 08 Jul 2022 18:52:57 +0000
+Message-ID: <180188.c1179275560@nixpkgs.nixlore.dev>
+In-Reply-To: <180188@nixpkgs.nixlore.dev>
+References: <180188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180170
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180188#issuecomment-1179275560
+X-GitHub-Login: prolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f67ae0f02d2985d4897295500f2b0ed9b762d24d.
+Sorry for the delay. I could build cdparanoia from nixpkgs master, however I run into further problems. First vulkan-loader (I patched from nixpkgs master and it works) and then kmod (build fails also on nixpkgs master branch). Closing this one and creating a new ticket regarding kmod. Thanks all.
