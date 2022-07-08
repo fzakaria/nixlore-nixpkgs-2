@@ -1,15 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fioctl: 0.25 -> 0.26
-Date: Fri, 08 Jul 2022 16:05:25 +0000
-Message-ID: <180714.merged.1657296325@nixpkgs.nixlore.dev>
-In-Reply-To: <180714@nixpkgs.nixlore.dev>
-References: <180714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] zoom-us: 5.10.{4,6} -> 5.11.1
+Date: Fri, 08 Jul 2022 16:06:46 +0000
+Message-ID: <180738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180714
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180738
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f65b415ffc82e9f89355d0ed6bc8dcff4dfbc2b0.
+Bot-based backport to `release-22.05`, triggered by a label in #178587.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180738
+base-commit: 71d7a4c037dc4f3e98d5c4a81b941933cf5bf675
