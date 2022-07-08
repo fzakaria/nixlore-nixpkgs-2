@@ -1,12 +1,12 @@
 From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] darwin.xnu: fix build on aarch64-darwin
-Date: Fri, 08 Jul 2022 13:28:57 +0000
-Message-ID: <179921.rc916817342@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jul 2022 13:38:16 +0000
+Message-ID: <179921.rc916825687@nixpkgs.nixlore.dev>
 In-Reply-To: <179921.rc916814773@nixpkgs.nixlore.dev>
 References: <179921@nixpkgs.nixlore.dev> <179921.rc916814773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179921#discussion_r916817342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179921#discussion_r916825687
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # fails on aarch64-darwin because of missing i386 headers
 > +  doInstallCheck = stdenv.isx86_64;
 
-Nice catch. Let me try this approach.
+A new list for arm64 is added.
