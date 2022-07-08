@@ -1,48 +1,52 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] git-extras: fix lazy bash-completion loading when loaded through XDG_DATA_DIRS
-Date: Fri, 08 Jul 2022 11:55:04 +0000
-Message-ID: <180702.patch.bf67d1e09d01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.python-swiftclient: fix lazy bash-completion loading when loaded through XDG_DATA_DIRS, install man pages
+Date: Fri, 08 Jul 2022 11:55:05 +0000
+Message-ID: <180702.patch.e9fe7c8aab9d@nixpkgs.nixlore.dev>
 In-Reply-To: <180702@nixpkgs.nixlore.dev>
 References: <180702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180702/commits/bf67d1e09d0192646de77f3182d86984a34a6bcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180702/commits/e9fe7c8aab9d5401104bf3664d5cfcb8c8c2cae5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/git-extras/default.nix          | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ .../python-modules/python-swiftclient/default.nix        | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
-index f0932fde2d5e..6e2377bbec4b 100644
---- a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
-@@ -1,4 +1,10 @@
--{ lib, stdenv, fetchFromGitHub, unixtools, which }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, unixtools
-+, which
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "git-extras";
-@@ -11,6 +17,13 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-Cn7IXMzgg0QIsNIHz+X14Gkmop0UbsSBlGlGkmg71ek=";
+diff --git a/pkgs/development/python-modules/python-swiftclient/default.nix b/pkgs/development/python-modules/python-swiftclient/default.nix
+index 357ba701d18f..bf0149e9e17e 100644
+--- a/pkgs/development/python-modules/python-swiftclient/default.nix
++++ b/pkgs/development/python-modules/python-swiftclient/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonApplication
+ , fetchPypi
++, installShellFiles
+ , mock
+ , openstacksdk
+ , pbr
+@@ -21,6 +22,10 @@ buildPythonApplication rec {
+     hash = "sha256-V7bx/yO0ZoQ4AqaBb0trvGiWtq0F1ld6/udiK+OilTg=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/tj/git-extras/commit/66961ad4911cd0f1a908530f2b725bacc7d198e1.patch";
-+      sha256 = "sha256-iC1lUf/NmuAPADxDWZ2JScHIMgYjIaR0edlGpq0qCOc=";
-+    })
++  nativeBuildInputs = [
++    installShellFiles
 +  ];
 +
-   postPatch = ''
-     patchShebangs check_dependencies.sh
+   propagatedBuildInputs = [
+     pbr
+     python-keystoneclient
+@@ -33,7 +38,9 @@ buildPythonApplication rec {
+   ];
+ 
+   postInstall = ''
+-    install -Dm644 tools/swift.bash_completion $out/share/bash_completion.d/swift
++    installShellCompletion --cmd swift \
++      --bash tools/swift.bash_completion
++    installManPage doc/manpages/*
    '';
+ 
+   checkPhase = ''
