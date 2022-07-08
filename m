@@ -1,22 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] streamdeck-ui: init at 2.0.4
-Date: Fri, 08 Jul 2022 18:39:32 +0000
-Message-ID: <177240.rc917058355@nixpkgs.nixlore.dev>
-In-Reply-To: <177240.patch.23b77ecc9432@nixpkgs.nixlore.dev>
-References: <177240@nixpkgs.nixlore.dev> <177240.patch.23b77ecc9432@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jul 2022 18:39:50 +0000
+Message-ID: <177240.rc917058555@nixpkgs.nixlore.dev>
+In-Reply-To: <177240.patch.db326782c8eb@nixpkgs.nixlore.dev>
+References: <177240@nixpkgs.nixlore.dev> <177240.patch.db326782c8eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177240#discussion_r917058355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177240#discussion_r917058555
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shiboken2/default.nix b/pkgs/development/python-modules/shiboken2/default.nix
-> @@ -1,4 +1,4 @@
-> -{ python, lib, stdenv, pyside2
-> +{ python, pythonPackages, lib, stdenv, pyside2
+> diff --git a/pkgs/development/python-modules/pyside2/default.nix b/pkgs/development/python-modules/pyside2/default.nix
+> @@ -24,14 +24,23 @@ stdenv.mkDerivation rec {
+> [...]
+>    ];
+>    propagatedBuildInputs = [ shiboken2 ];
+>  
+>    dontWrapQtApps = true;
+>  
+> +  postInstall = ''
+> +    cd ../../..
+> +    python setup.py egg_info --build-type=pyside2
 
 ```suggestion
-{ python, lib, stdenv, pyside2
+    ${python.interpreter} setup.py egg_info --build-type=pyside2
 ```
