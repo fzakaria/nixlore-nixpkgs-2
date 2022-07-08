@@ -1,83 +1,40 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] btcpayserver: enable build on darwin
-Date: Fri, 08 Jul 2022 22:49:04 +0000
-Message-ID: <180782.patch.d065eb544021@nixpkgs.nixlore.dev>
-In-Reply-To: <180782@nixpkgs.nixlore.dev>
-References: <180782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubescape: 2.0.160 -> 2.0.161
+Date: Fri, 08 Jul 2022 22:51:13 +0000
+Message-ID: <180783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180782/commits/d065eb5440215a86288914427d22d5050d2ae31d
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180783
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/blockchains/btcpayserver/default.nix | 10 +++++++---
- pkgs/applications/blockchains/nbxplorer/default.nix   | 11 ++++++++---
- 2 files changed, 15 insertions(+), 6 deletions(-)
+###### Description of changes
+https://github.com/armosec/kubescape/releases/tag/v2.0.161
 
-diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
-index cabeb17468c4..26e5e40c2fe5 100644
---- a/pkgs/applications/blockchains/btcpayserver/default.nix
-+++ b/pkgs/applications/blockchains/btcpayserver/default.nix
-@@ -1,4 +1,7 @@
--{ lib, buildDotnetModule, fetchFromGitHub, dotnetCorePackages
-+{ lib
-+, buildDotnetModule
-+, fetchFromGitHub
-+, dotnetCorePackages
- , altcoinSupport ? false }:
- 
- buildDotnetModule rec {
-@@ -19,8 +22,9 @@ buildDotnetModule rec {
- 
-   buildType = if altcoinSupport then "Altcoins-Release" else "Release";
- 
-+  # darwin uses case-insensitive filesystem so these two can be the same file
-   postFixup = ''
--    mv $out/bin/{BTCPayServer,btcpayserver}
-+    mv $out/bin/{BTCPayServer,btcpayserver} || :
-   '';
- 
-   meta = with lib; {
-@@ -28,6 +32,6 @@ buildDotnetModule rec {
-     homepage = "https://btcpayserver.org";
-     maintainers = with maintainers; [ kcalvinalvin erikarvstedt ];
-     license = licenses.mit;
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
-diff --git a/pkgs/applications/blockchains/nbxplorer/default.nix b/pkgs/applications/blockchains/nbxplorer/default.nix
-index 7d0f34492519..f4cc6a26c879 100644
---- a/pkgs/applications/blockchains/nbxplorer/default.nix
-+++ b/pkgs/applications/blockchains/nbxplorer/default.nix
-@@ -1,4 +1,8 @@
--{ lib, buildDotnetModule, fetchFromGitHub, dotnetCorePackages }:
-+{ lib
-+, buildDotnetModule
-+, fetchFromGitHub
-+, dotnetCorePackages
-+}:
- 
- buildDotnetModule rec {
-   pname = "nbxplorer";
-@@ -16,14 +20,15 @@ buildDotnetModule rec {
- 
-   dotnet-runtime = dotnetCorePackages.aspnetcore_6_0;
- 
-+  # darwin uses case-insensitive filesystem so these two can be the same file
-   postFixup = ''
--    mv $out/bin/{NBXplorer,nbxplorer}
-+    mv $out/bin/{NBXplorer,nbxplorer} || :
-   '';
- 
-   meta = with lib; {
-     description = "Minimalist UTXO tracker for HD Cryptocurrency Wallets";
-     maintainers = with maintainers; [ kcalvinalvin erikarvstedt ];
-     license = licenses.mit;
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180783
+base-commit: 9cd306c9eb5b47a44c3a76971eca0938ecfead15
