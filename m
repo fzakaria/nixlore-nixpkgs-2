@@ -1,19 +1,20 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.selenium: fix dependencies
-Date: Fri, 08 Jul 2022 02:15:05 +0000
-Message-ID: <180518.r1032331158@nixpkgs.nixlore.dev>
-In-Reply-To: <180518@nixpkgs.nixlore.dev>
-References: <180518@nixpkgs.nixlore.dev>
+Subject: Re: Can not Uninstall Gnome-Tour
+Date: Fri, 08 Jul 2022 02:18:19 +0000
+Message-ID: <180503.c1178464624@nixpkgs.nixlore.dev>
+In-Reply-To: <180503@nixpkgs.nixlore.dev>
+References: <180503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180518#pullrequestreview-1032331158
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180503#issuecomment-1178464624
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It works.
 
-LGTM codewise. Everything builds and all units tests now pass.
-
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+`  environment.gnome.excludePackages = with pkgs; [
+    gnome-tour
+    gnome.yelp
+  ];`
