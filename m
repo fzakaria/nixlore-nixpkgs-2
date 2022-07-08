@@ -1,15 +1,45 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-22.05] Linux kernel updates 2022-07-07
-Date: Fri, 08 Jul 2022 21:55:14 +0000
-Message-ID: <180769.merged.1657317314@nixpkgs.nixlore.dev>
-In-Reply-To: <180769@nixpkgs.nixlore.dev>
-References: <180769@nixpkgs.nixlore.dev>
+Subject: Sshd Always Killed in Initrd
+Date: Fri, 08 Jul 2022 22:00:44 +0000
+Message-ID: <180776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180769
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180776
+X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 2708fb3afb126a5d3b89ab7205358833aa8ffa16.
+### Describe the bug
+I'm running NixOS unstable. On the page below it says
+
+
+```
+boot.initrd.postMountCommands = ''
+      # Stop sshd cleanly before stage 2.
+      #
+      # If you want to keep it around to debug post-mount SSH issues,
+      # run `touch /.keep_sshd` (either from an SSH session or in
+      # another initrd hook like preDeviceCommands).
+      if ! [ -e /.keep_sshd ]; then
+        pkill -x sshd
+      fi
+    '';
+```
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/initrd-ssh.nix
+
+
+So I put the following code into my configuration, yet initrd sshd continues to be killed during Stage2
+```
+boot.initrd.preDeviceCommands =
+  ''
+    touch /.keep_sshd
+  '';
+```
+
+
+Note:
+I have initrd sshd and the system sshd running on different ports so to not conflict.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/180776
