@@ -1,19 +1,25 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibletime: 3.0.2 -> 3.0.3
-Date: Fri, 08 Jul 2022 10:30:31 +0000
-Message-ID: <180606.c1178826951@nixpkgs.nixlore.dev>
-In-Reply-To: <180606@nixpkgs.nixlore.dev>
-References: <180606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.57.0 -> 1.58.0
+Date: Fri, 08 Jul 2022 10:41:01 +0000
+Message-ID: <180680.r1032732031@nixpkgs.nixlore.dev>
+In-Reply-To: <180680@nixpkgs.nixlore.dev>
+References: <180680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180606#issuecomment-1178826951
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180680#pullrequestreview-1032732031
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The qt package sets redefine `mkDerivation` without regard for the possibility of taking a function as an argument.
+Approved.
 
-These `mkDerivation` functions could be adapted to support it, but all they do is add `wrapQtAppsHook`, so a simpler solution is to just use the normal `mkDerivation` and add `wrapQtAppsHook` yourself. So that's moving away from a form of inheritance (a "hierarchy" of `mkDerivation` functions) to composition, which is better.
+Result of `nixpkgs-review pr 180680` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Actually some packages, including this one, already explicitly list `wrapQtAppsHook`, so they depend on that hook twice (whatever that entails...) and could just switch to `stdenv.mkDerivation`, thereby removing the duplication.
+  1 package built:
+
+- exoscale-cli
+
+Basic commands work.
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
