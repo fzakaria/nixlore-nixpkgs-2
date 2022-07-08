@@ -1,41 +1,76 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crystal2nix: 0.1.1 -> 0.3.0
-Date: Fri, 08 Jul 2022 08:41:24 +0000
-Message-ID: <180663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crystal2nix: 0.1.1 -> 0.3.0
+Date: Fri, 08 Jul 2022 08:41:25 +0000
+Message-ID: <180663.patch.a0890ff27afc@nixpkgs.nixlore.dev>
+In-Reply-To: <180663@nixpkgs.nixlore.dev>
+References: <180663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180663/commits/a0890ff27afc4950db1cbb6fb3e4905597f563bc
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Need this to support !GitHub sources.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180663
-base-commit: e464e032d88fe7716cdd6ccf491206c06ab43b31
+ .../compilers/crystal2nix/default.nix          |  7 +++----
+ .../compilers/crystal2nix/shards.nix           | 18 ++++++++----------
+ 2 files changed, 11 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/compilers/crystal2nix/default.nix b/pkgs/development/compilers/crystal2nix/default.nix
+index b1f36b02090c..3a53525b4771 100644
+--- a/pkgs/development/compilers/crystal2nix/default.nix
++++ b/pkgs/development/compilers/crystal2nix/default.nix
+@@ -2,13 +2,13 @@
+ 
+ crystal.buildCrystalPackage rec {
+   pname = "crystal2nix";
+-  version = "0.1.1";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "peterhoeg";
+     repo = "crystal2nix";
+     rev = "v${version}";
+-    sha256 = "sha256-LKZychkhWy/rVdrP3Yo6g8CL1pGdiZlBykzFjnWh0fg=";
++    hash = "sha256-gb2vgKWVXwYWfUUcFvOLFF0qB4CTBekEllpyKduU1Mo=";
+   };
+ 
+   format = "shards";
+@@ -25,8 +25,7 @@ crystal.buildCrystalPackage rec {
+   # temporarily off. We need the checks to execute the wrapped binary
+   doCheck = false;
+ 
+-  # it requires an internet connection when run
+-  doInstallCheck = false;
++  doInstallCheck = true;
+ 
+   meta = with lib; {
+     description = "Utility to convert Crystal's shard.lock files to a Nix file";
+diff --git a/pkgs/development/compilers/crystal2nix/shards.nix b/pkgs/development/compilers/crystal2nix/shards.nix
+index abfc0f93072d..728aefb80502 100644
+--- a/pkgs/development/compilers/crystal2nix/shards.nix
++++ b/pkgs/development/compilers/crystal2nix/shards.nix
+@@ -1,14 +1,12 @@
+ {
+-  json_mapping = {
+-    owner = "crystal-lang";
+-    repo = "json_mapping.cr";
+-    rev = "v0.1.0";
+-    sha256 = "1qq5vs2085x7cwmp96rrjns0yz9kiz1lycxynfbz5psxll6b8p55";
++  spectator = {
++    url = "https://gitlab.com/arctic-fox/spectator.git";
++    rev = "v0.10.5";
++    sha256 = "1fgjz5vg59h4m25v4fjklimcdn62ngqbchm00kw1160ggjpgpzw2";
+   };
+-  yaml_mapping = {
+-    owner = "crystal-lang";
+-    repo = "yaml_mapping.cr";
+-    rev = "v0.1.0";
+-    sha256 = "02spz1521g59ar6rp0znnr01di766kknbjxjnygs39yn0cmpzqc1";
++  version_from_shard = {
++    url = "https://github.com/hugopl/version_from_shard.git";
++    rev = "v1.2.5";
++    sha256 = "0xizj0q4rd541rwjbx04cjifc2gfx4l5v6q2y7gmd0ndjmkgb8ik";
+   };
+ }
