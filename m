@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugdom: 1.3.1 -> 1.3.2
-Date: Fri, 08 Jul 2022 05:52:01 +0000
-Message-ID: <180444.merged.1657259521@nixpkgs.nixlore.dev>
-In-Reply-To: <180444@nixpkgs.nixlore.dev>
-References: <180444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Shell updates
+Date: Fri, 08 Jul 2022 06:13:49 +0000
+Message-ID: <180418.c1178595770@nixpkgs.nixlore.dev>
+In-Reply-To: <180418@nixpkgs.nixlore.dev>
+References: <180418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180444
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180418#issuecomment-1178595770
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a11e771594e8a411be45130923f6ec4bc3734257.
+Aha! Thanks for the explanation, I saw this in another PR as well and I totally missed that change. Disregard what I said then 😄
