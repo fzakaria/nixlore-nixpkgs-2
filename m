@@ -1,53 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.swift: install man pages
-Date: Fri, 08 Jul 2022 11:55:06 +0000
-Message-ID: <180702.patch.4a05028cd674@nixpkgs.nixlore.dev>
-In-Reply-To: <180702@nixpkgs.nixlore.dev>
-References: <180702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/alps: init module
+Date: Fri, 08 Jul 2022 11:55:38 +0000
+Message-ID: <180598.rc916746091@nixpkgs.nixlore.dev>
+In-Reply-To: <180598.patch.85f088766267@nixpkgs.nixlore.dev>
+References: <180598@nixpkgs.nixlore.dev> <180598.patch.85f088766267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180702/commits/4a05028cd674b710b3912bea43b43cfc584e7601
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180598#discussion_r916746091
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/swift/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +
+> +let
+> +  cfg = config.services.alps;
+> +in {
+> +  options.services.alps = {
+> +    enable = mkEnableOption "alps";
+> +
+> +    port = mkOption {
 
-diff --git a/pkgs/development/python-modules/swift/default.nix b/pkgs/development/python-modules/swift/default.nix
-index e06e7917be18..6457a4521a40 100644
---- a/pkgs/development/python-modules/swift/default.nix
-+++ b/pkgs/development/python-modules/swift/default.nix
-@@ -6,6 +6,7 @@
- , eventlet
- , greenlet
- , iana-etc
-+, installShellFiles
- , libredirect
- , lxml
- , mock
-@@ -35,7 +36,10 @@ buildPythonPackage rec {
-     rm test/functional/s3api/{__init__.py,s3_test_client.py}
-   '';
- 
--  nativeBuildInputs = [ pbr ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    pbr
-+  ];
- 
-   propagatedBuildInputs = [
-     cryptography
-@@ -51,6 +55,10 @@ buildPythonPackage rec {
-     xattr
-   ];
- 
-+  postInstall = ''
-+    installManPage doc/manpages/*
-+  '';
-+
-   checkInputs = [
-     boto3
-     mock
+This too can be simplified as a single option `listenAddress`, which allows for neat shorthand like `:8080`.
