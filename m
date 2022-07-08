@@ -1,39 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/65] libsoup_3: 3.0.6 -> 3.0.7
-Date: Fri, 08 Jul 2022 18:25:21 +0000
-Message-ID: <180752.patch.2371b71b3c6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/65] glib: 2.72.2 -> 2.72.3
+Date: Fri, 08 Jul 2022 18:25:22 +0000
+Message-ID: <180752.patch.3cfa5fd10cfa@nixpkgs.nixlore.dev>
 In-Reply-To: <180752@nixpkgs.nixlore.dev>
 References: <180752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180752/commits/2371b71b3c6d3fb155e8f16beb861c39615cfa7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180752/commits/3cfa5fd10cfab8075c8928f523956dd3c88b6683
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 611212aab44cc5101f5036e7de4c40b493246632)
+(cherry picked from commit 9839f23cbdb85b69cc70b0f59079996fc6bbc3f3)
 ---
- pkgs/development/libraries/libsoup/3.x.nix | 4 ++--
+ pkgs/development/libraries/glib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsoup/3.x.nix b/pkgs/development/libraries/libsoup/3.x.nix
-index c4ab1094cced..2b1c6e68795f 100644
---- a/pkgs/development/libraries/libsoup/3.x.nix
-+++ b/pkgs/development/libraries/libsoup/3.x.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 29a1f642089d..8fb12fc0203a 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -45,11 +45,11 @@ in
  
  stdenv.mkDerivation rec {
-   pname = "libsoup";
--  version = "3.0.6";
-+  version = "3.0.7";
- 
-   outputs = [ "out" "dev" ];
+   pname = "glib";
+-  version = "2.72.2";
++  version = "2.72.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-tF1Z+EC5rPm7Rf1FhU4+9nL1fjq5V0AcOtjXUCrCPaY=";
-+    sha256 = "sha256-69+QzzWZwRrLtoGKnZ4/ydLGjlbrgpuTlilyaD4b98g=";
+     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "eNWZoTPbp/4gNt+o24+2Exq5ZCeD/JV4sHogmVJS0t4=";
++    sha256 = "Sjmi9iS4US1QDVhAFz7af6hfUcEJBS6ugGrOzoXTRfA=";
    };
  
-   nativeBuildInputs = [
+   patches = optionals stdenv.isDarwin [
