@@ -1,31 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add derivation for ocs-url
-Date: Fri, 08 Jul 2022 18:30:43 +0000
-Message-ID: <180348.c1179260570@nixpkgs.nixlore.dev>
-In-Reply-To: <180348@nixpkgs.nixlore.dev>
-References: <180348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.numpyro: 0.9.2 -> 0.10.0
+Date: Fri, 08 Jul 2022 19:05:27 +0000
+Message-ID: <180407.r1033289745@nixpkgs.nixlore.dev>
+In-Reply-To: <180407@nixpkgs.nixlore.dev>
+References: <180407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180348#issuecomment-1179260570
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180407#pullrequestreview-1033289745
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following change gets something that runs for me and shows that I typed invalid URL:
+Approved.
 
-```diff
---- a/pkgs/tools/misc/ocs-url/default.nix
-+++ b/pkgs/tools/misc/ocs-url/default.nix
-@@ -19,9 +19,8 @@ stdenv.mkDerivation rec {
-   ];
+Change looks good to me.
 
-   sourceRoot = "ocs-url";
--  dontWrapQtApps = true;
-
--  buildInputs = with libsForQt5.qt5; [ qtbase qtsvg qtquickcontrols qmake ];
-+  buildInputs = with libsForQt5.qt5; [ qtbase qtsvg qtquickcontrols qmake wrapQtAppsHook ];
-
-   # We are NOT in $sourceRoot here
-   postUnpack = ''
-```
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
