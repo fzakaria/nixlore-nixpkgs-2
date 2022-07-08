@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-bluetooth: 42.1 -> 42.2
-Date: Fri, 08 Jul 2022 14:24:26 +0000
-Message-ID: <180623.merged.1657290266@nixpkgs.nixlore.dev>
-In-Reply-To: <180623@nixpkgs.nixlore.dev>
-References: <180623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/alps: init module
+Date: Fri, 08 Jul 2022 14:24:30 +0000
+Message-ID: <180598.rc916869423@nixpkgs.nixlore.dev>
+In-Reply-To: <180598.rc916632152@nixpkgs.nixlore.dev>
+References: <180598@nixpkgs.nixlore.dev> <180598.rc916632152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180623
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180598#discussion_r916869423
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28ce47092ad45b283c0ae6c0a3d2e34e9c54b302.
+> diff --git a/pkgs/servers/alps/default.nix b/pkgs/servers/alps/default.nix
+> @@ -15,10 +15,26 @@ buildGoModule rec {
+> [...]
+> +  outputs = [
+> +    "out"
+> +    "public"
+> +  ];
+> +
+> +  ldflags = [
+> +    "-X main.themesPath=${src}/themes"
+> +    "-X main.pluginsPath=${src}/plugins"
+
+There's no point in merging a non-functional module though.
