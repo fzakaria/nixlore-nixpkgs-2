@@ -1,24 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "booklearner" <booklearner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alps: fix handling of themes and plugins
-Date: Fri, 08 Jul 2022 12:50:58 +0000
-Message-ID: <180699.rc916785743@nixpkgs.nixlore.dev>
-In-Reply-To: <180699.rc916784353@nixpkgs.nixlore.dev>
-References: <180699@nixpkgs.nixlore.dev> <180699.rc916784353@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jul 2022 12:52:08 +0000
+Message-ID: <180699.r1032869452@nixpkgs.nixlore.dev>
+In-Reply-To: <180699@nixpkgs.nixlore.dev>
+References: <180699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180699#discussion_r916785743
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180699#pullrequestreview-1032869452
+X-GitHub-Login: booklearner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/alps/default.nix b/pkgs/servers/alps/default.nix
-> @@ -13,6 +13,20 @@ buildGoModule rec {
->  
->    vendorSha256 = "sha256-cpY+lYM/nAX3nUaFknrRAavxDk8UDzJkoqFjJ1/KWeg=";
->  
-> +  ldflags = [
-> +    "-X main.themesPath=${placeholder "out"}/share/alps/themes"
-> +    "-X git.sr.ht/~migadu/alps.PluginDir=${placeholder "out"}/share/alps/plugins"
+Approved.
 
-this is not defined in main package.
+LGTM, thanks!
+
+Reviewed-by: booklearner <booklearner@users.noreply.github.com>
