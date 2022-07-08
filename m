@@ -1,17 +1,17 @@
-From: "alpha-bit" <alpha-bit@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krusader does not run, and does not run well...
-Date: Fri, 08 Jul 2022 09:27:25 +0000
-Message-ID: <178445.c1178764605@nixpkgs.nixlore.dev>
-In-Reply-To: <178445@nixpkgs.nixlore.dev>
-References: <178445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 1.9.1 -> 1.11.0
+Date: Fri, 08 Jul 2022 13:57:46 +0000
+Message-ID: <178513.c1179020603@nixpkgs.nixlore.dev>
+In-Reply-To: <178513@nixpkgs.nixlore.dev>
+References: <178513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178445#issuecomment-1178764605
-X-GitHub-Login: alpha-bit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178513#issuecomment-1179020603
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes ::: surely missing dependencies when installed as stand alone.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-O.o ... yet if may not stand alone ::: should be part of a bigger package, and not be able to be installed alone... o.O?... or include all dependencies it needs to run... :) ... as expected from all packages... right?
+https://discourse.nixos.org/t/vscode-cpptools-opendebugad7-is-broken-in-nixpkgs/17581/3
