@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Update libjxl dependencies, fix static compilation
-Date: Fri, 08 Jul 2022 21:02:28 +0000
-Message-ID: <179102.c1179357824@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jul 2022 22:13:50 +0000
+Message-ID: <179102.c1179400512@nixpkgs.nixlore.dev>
 In-Reply-To: <179102@nixpkgs.nixlore.dev>
 References: <179102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179102#issuecomment-1179357824
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179102#issuecomment-1179400512
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build pkgsStatic.libjxl
+@ofborg build pkgsStatic.libjxl libjxl
