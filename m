@@ -1,15 +1,15 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] halide: 10.0.0 -> 14.0.0
-Date: Thu, 07 Jul 2022 22:13:58 +0000
-Message-ID: <180015.c1178286419@nixpkgs.nixlore.dev>
-In-Reply-To: <180015@nixpkgs.nixlore.dev>
-References: <180015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zint: init at 2.11.0
+Date: Fri, 08 Jul 2022 00:53:00 +0000
+Message-ID: <180047.c1178416005@nixpkgs.nixlore.dev>
+In-Reply-To: <180047@nixpkgs.nixlore.dev>
+References: <180047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180015#issuecomment-1178286419
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180047#issuecomment-1178416005
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done!
+https://github.com/NixOS/nixpkgs/pull/180425
