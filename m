@@ -1,59 +1,47 @@
-From: "kilianar" <mail@kilianar.de>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feh: 3.8 -> 3.9
-Date: Sat, 09 Jul 2022 16:33:17 +0000
-Message-ID: <180870.patch.7d69cd5908e9@nixpkgs.nixlore.dev>
-In-Reply-To: <180870@nixpkgs.nixlore.dev>
-References: <180870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] offpunk: remove unused argument `testVersion`
+Date: Sat, 09 Jul 2022 16:34:01 +0000
+Message-ID: <180871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180870/commits/7d69cd5908e92862e449b53509e0d3b9bd07b3b8
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180871
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes some refactoring:
-- fetchFromGitHub instead of fetchurl
-- add patch to fix the failing tests
----
- pkgs/applications/graphics/feh/default.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
-index 9c75742d52ba..3865848ff209 100644
---- a/pkgs/applications/graphics/feh/default.nix
-+++ b/pkgs/applications/graphics/feh/default.nix
-@@ -1,17 +1,27 @@
--{ lib, stdenv, fetchurl, makeWrapper
--, xorg, imlib2, libjpeg, libpng
-+{ lib, stdenv, fetchFromGitHub, makeWrapper
-+, xorg, imlib2, libjpeg, libpng, fetchpatch
- , curl, libexif, jpegexiforient, perl
- , enableAutoreload ? !stdenv.hostPlatform.isDarwin }:
- 
- stdenv.mkDerivation rec {
-   pname = "feh";
--  version = "3.8";
-+  version = "3.9";
- 
--  src = fetchurl {
--    url = "https://feh.finalrewind.org/${pname}-${version}.tar.bz2";
--    sha256 = "1a9bsq5j9sl2drzkab0hdhnamalpaszw9mz2prz6scrr5dak8g3z";
-+  src = fetchFromGitHub {
-+    owner = "derf";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-rgNC4M1TJ5EPeWmVHVzgaxTGLY7CYQf7uOsOn5bkwKE=";
-   };
- 
-+  patches = [
-+    # fix test failure when magic=0 is set
-+    (fetchpatch {
-+      url = "https://github.com/derf/feh/commit/3c1076b31e2e4e3429a5c3d334d555e549fb72d2.patch";
-+      sha256 = "sha256-F9N+N/BAeclyPHQYlO9ZV1U8S1VWfHl/8dMKUqA7DF8=";
-+    })
-+  ];
-+
-   outputs = [ "out" "man" "doc" ];
- 
-   nativeBuildInputs = [ makeWrapper xorg.libXt ];
+On NixOS x86_64:
+
+> error: Function called without required argument "testVersion" at /home/fabian/.cache/nixpkgs-review/pr-180835/nixpkgs/pkgs/applications/networking/browsers/offpunk/default.nix:10
+
+While attempting a nixpkgs-review of a `wayland-protocols` upgrade.
+
+#179888
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180871
+base-commit: 2076461c002c00ca6f46eed10f57a13a1b04a025
