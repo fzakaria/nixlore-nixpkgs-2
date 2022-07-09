@@ -1,19 +1,15 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gbl: fix aarch64-darwin build
-Date: Wed, 06 Jul 2022 15:58:16 +0000
-Message-ID: <175093.c1176400137@nixpkgs.nixlore.dev>
-In-Reply-To: <175093@nixpkgs.nixlore.dev>
-References: <175093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caf: 0.18.5 -> 0.18.6
+Date: Sat, 09 Jul 2022 13:04:53 +0000
+Message-ID: <175151.r1033534431@nixpkgs.nixlore.dev>
+In-Reply-To: <175151@nixpkgs.nixlore.dev>
+References: <175151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175093#issuecomment-1176400137
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175151#pullrequestreview-1033534431
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 175093` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gbl
+Duplicate of #165815
