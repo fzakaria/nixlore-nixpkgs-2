@@ -1,46 +1,33 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.peewee: 3.14.10 -> 3.15.0
-Date: Sat, 09 Jul 2022 22:00:01 +0000
-Message-ID: <180896.patch.3dfd0a00c280@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.ormar: update stale substituteInPlace
+Date: Sat, 09 Jul 2022 22:00:02 +0000
+Message-ID: <180896.patch.db01a66901e4@nixpkgs.nixlore.dev>
 In-Reply-To: <180896@nixpkgs.nixlore.dev>
 References: <180896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180896/commits/3dfd0a00c280d6e51d1e4c3434863bfa0d8a0eac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180896/commits/db01a66901e48cf5210a1ac679cb54592bcb2457
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/peewee/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ormar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/peewee/default.nix b/pkgs/development/python-modules/peewee/default.nix
-index deb7fcde1795..65e1fdd0af5e 100644
---- a/pkgs/development/python-modules/peewee/default.nix
-+++ b/pkgs/development/python-modules/peewee/default.nix
-@@ -10,18 +10,21 @@
- , mysql-connector
- , withPostgres ? false
- , psycopg2
-+, pythonOlder
- }:
+diff --git a/pkgs/development/python-modules/ormar/default.nix b/pkgs/development/python-modules/ormar/default.nix
+index 19f5ebf94c0e..cc028df3233f 100644
+--- a/pkgs/development/python-modules/ormar/default.nix
++++ b/pkgs/development/python-modules/ormar/default.nix
+@@ -70,8 +70,8 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "peewee";
--  version = "3.14.10";
-+  version = "3.15.0";
-   format = "setuptools";
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace 'SQLAlchemy = ">=1.3.18,<=1.4.31"' 'SQLAlchemy = ">=1.3.18"' \
+-      --replace 'databases = ">=0.3.2,!=0.5.0,!=0.5.1,!=0.5.2,!=0.5.3,<=0.5.5"' 'databases = ">=0.5.5"'
++      --replace 'SQLAlchemy = ">=1.3.18,<1.4.39"' 'SQLAlchemy = ">=1.3.18"' \
++      --replace 'databases = ">=0.3.2,!=0.5.0,!=0.5.1,!=0.5.2,!=0.5.3,<0.6.1"' 'databases = ">=0.5.5"'
+   '';
  
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "coleifer";
-     repo = pname;
-     rev = version;
--    hash = "sha256-k3kKAImE1aVlmsSPXpaIkAVspAsAo5Hz6/n7u6+zTzA=";
-+    hash = "sha256-nmqq1RJzHZKp6f0RAxuUAejy04vsupV0IH8dHXM/WVw=";
-   };
- 
-   buildInputs = [
+   disabledTests = [
