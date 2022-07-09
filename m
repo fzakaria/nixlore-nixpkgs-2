@@ -1,15 +1,19 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 12.2.1-41615 -> 17.1.4-51567
-Date: Sat, 09 Jul 2022 12:40:21 +0000
-Message-ID: <179582.c1179536928@nixpkgs.nixlore.dev>
-In-Reply-To: <179582@nixpkgs.nixlore.dev>
-References: <179582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.xnu: fix build on aarch64-darwin
+Date: Sat, 09 Jul 2022 14:38:35 +0000
+Message-ID: <179921.c1179555260@nixpkgs.nixlore.dev>
+In-Reply-To: <179921@nixpkgs.nixlore.dev>
+References: <179921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179582#issuecomment-1179536928
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179921#issuecomment-1179555260
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to confirm that copy-and-paste and changes screen size is working. Or at least at xorg + pantheon.
+Result of `nixpkgs-review pr 179921` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- darwin.xnu
