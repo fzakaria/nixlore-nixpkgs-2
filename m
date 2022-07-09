@@ -1,23 +1,27 @@
 From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: add nixos test
-Date: Sat, 09 Jul 2022 15:43:02 +0000
-Message-ID: <180796.rc917280830@nixpkgs.nixlore.dev>
-In-Reply-To: <180796.rc917276343@nixpkgs.nixlore.dev>
-References: <180796@nixpkgs.nixlore.dev> <180796.rc917276343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: build from source
+Date: Sat, 09 Jul 2022 15:52:36 +0000
+Message-ID: <180798.rc917281631@nixpkgs.nixlore.dev>
+In-Reply-To: <180798.rc917205973@nixpkgs.nixlore.dev>
+References: <180798@nixpkgs.nixlore.dev> <180798.rc917205973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180796#discussion_r917280830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180798#discussion_r917281631
 X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/firefox.nix b/nixos/tests/firefox.nix
-> @@ -1,5 +1,14 @@
-> -import ./make-test-python.nix ({ pkgs, firefoxPackage, ... }: {
-> -  name = "firefox";
-> +import ./make-test-python.nix ({ pkgs, firefoxPackage, ... }:
-> +let firefoxPackage' = firefoxPackage.override (args: {
-> +      extraPrefsFiles = (args.extraPrefsFiles or []) ++ [
+> diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
+> @@ -1,48 +1,40 @@
+> [...]
+> +  doCheck = false;
+> +
+>    passthru.tests.navidrome = nixosTests.navidrome;
+>  
+>    meta = {
+>      description = "Navidrome Music Server and Streamer compatible with Subsonic/Airsonic";
+>      homepage = "https://www.navidrome.org/";
+> -    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 
-Only the wrapper, not the software itself. So this will finish pretty much instantly.
+Updated to fromSource
