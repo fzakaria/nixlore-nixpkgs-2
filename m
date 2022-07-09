@@ -1,30 +1,31 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bun: drop meta.sourceProvenance
-Date: Sat, 09 Jul 2022 22:28:15 +0000
-Message-ID: <180900.patch.5195c8446f8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] maintainers: add longkeyid for DAlperin
+Date: Sat, 09 Jul 2022 22:28:16 +0000
+Message-ID: <180900.patch.72b793cad79a@nixpkgs.nixlore.dev>
 In-Reply-To: <180900@nixpkgs.nixlore.dev>
 References: <180900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180900/commits/5195c8446f8e74c8f99292c4a197c63cd06bfc3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180900/commits/72b793cad79aba6f434b2d334ab39ede78f29a52
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Dov Alperin <DAlperin@users.noreply.github.com>
 ---
- pkgs/development/web/bun/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ maintainers/maintainer-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-index 04124379b147..29cd175392aa 100644
---- a/pkgs/development/web/bun/default.nix
-+++ b/pkgs/development/web/bun/default.nix
-@@ -47,7 +47,6 @@ stdenvNoCC.mkDerivation rec {
-     homepage = "https://bun.sh";
-     changelog = "https://github.com/Jarred-Sumner/bun/releases/tag/bun-v${version}";
-     description = "Incredibly fast JavaScript runtime, bundler, transpiler and package manager – all in one";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     longDescription = ''
-       All in one fast & easy-to-use tool. Instead of 1,000 node_modules for development, you only need bun.
-     '';
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4384a26e5ae9..f12546d56d0e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2748,6 +2748,7 @@
+     githubId = 16063713;
+     name = "Dov Alperin";
+     keys = [{
++      longkeyid = "rsa3072/0x7F2C07B91B52BB61";
+       fingerprint = "4EED 5096 B925 86FA 1101  6673 7F2C 07B9 1B52 BB61";
+     }];
+   };
