@@ -1,15 +1,15 @@
-From: "DAlperin" <DAlperin@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bun: init at 0.1.1
-Date: Sat, 09 Jul 2022 20:31:15 +0000
-Message-ID: <180299.c1179602459@nixpkgs.nixlore.dev>
+Date: Sat, 09 Jul 2022 20:50:51 +0000
+Message-ID: <180299.merged.1657399851@nixpkgs.nixlore.dev>
 In-Reply-To: <180299@nixpkgs.nixlore.dev>
 References: <180299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180299#issuecomment-1179602459
-X-GitHub-Login: DAlperin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180299
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mindavi ofborg seems happy. Can we go ahead and merge. I can update after in a quick follow up.
+Merged into master as c9d04fce5ff679301e2b92cfce347d36b00f0056.
