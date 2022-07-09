@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiopyarr: 22.6.0 -> 22.7.0
-Date: Sat, 09 Jul 2022 09:09:11 +0000
-Message-ID: <180794.merged.1657357751@nixpkgs.nixlore.dev>
-In-Reply-To: <180794@nixpkgs.nixlore.dev>
-References: <180794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: Provide an update script.
+Date: Sat, 09 Jul 2022 09:09:12 +0000
+Message-ID: <180827.rc917245761@nixpkgs.nixlore.dev>
+In-Reply-To: <180827@nixpkgs.nixlore.dev>
+References: <180827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180794
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180827#discussion_r917245761
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb5b0a30238619d76f582325ca57c30254206b10.
+> diff --git a/pkgs/development/interpreters/php/update.sh b/pkgs/development/interpreters/php/update.sh
+> @@ -0,0 +1,6 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -I nixpkgs=../../../../ -i bash -p wget jq
+> +
+> +src=$(wget -qO- "https://www.php.net/releases/active" | jq '[ .[] | to_entries | map( { (.key): {version: .value.version, hash: .value.source[0].sha256, filename: .value.source[0].filename} } ) | add] | add')
+
+Why not just pipe it directly to the file at this point?
