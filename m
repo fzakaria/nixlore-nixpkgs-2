@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] confluent-platform: 7.1.0 -> 7.2.0
-Date: Sat, 09 Jul 2022 06:08:26 +0000
-Message-ID: <180811.patch.1065fb56be0a@nixpkgs.nixlore.dev>
-In-Reply-To: <180811@nixpkgs.nixlore.dev>
-References: <180811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.19.4 -> 0.19.6
+Date: Sat, 09 Jul 2022 06:12:31 +0000
+Message-ID: <180797.r1033484861@nixpkgs.nixlore.dev>
+In-Reply-To: <180797@nixpkgs.nixlore.dev>
+References: <180797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180811/commits/1065fb56be0a73e9bfd7732738cde4da8c37a1fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180797#pullrequestreview-1033484861
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/confluent-platform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/confluent-platform/default.nix b/pkgs/servers/confluent-platform/default.nix
-index 438b877bb271..d1dfdd98c810 100644
---- a/pkgs/servers/confluent-platform/default.nix
-+++ b/pkgs/servers/confluent-platform/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "confluent-platform";
--  version = "7.1.0";
-+  version = "7.2.0";
- 
-   src = fetchurl {
-     url = "https://packages.confluent.io/archive/${lib.versions.majorMinor version}/confluent-${version}.tar.gz";
--    sha256 = "sha256-uoJQQZxUGniMLJk/BwwiNnpgYFcqJ+27GFQLEpsFxCw=";
-+    sha256 = "sha256-TtHPsrkmZ53mNL+/Ru2eHb0RKoXW/xSagrD6HF2s5ew=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Minor update from upstream, mostly dependencies updates and bug fixes.
+
+Binary still good:
+
+```
+ % /nix/store/xm0b8ps929ngnnp13n8np1r5g6jl4s05-atlantis-0.19.6/bin/
+atlantis -h 
+Terraform Pull Request Automation
+
+Usage:
+  atlantis [command]
+
+Available Commands:
+  help        Help about any command
+  server      Start the atlantis server
+  testdrive   Start a guided tour of Atlantis
+  version     Print the current Atlantis version
+
+Flags:
+  -h, --help   help for atlantis
+
+Use "atlantis [command] --help" for more information about a command.
+```
+
+Reviewed-by: jpotier <jpotier@users.noreply.github.com>
