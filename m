@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-monitoring: 2.9.2 -> 2.10.0
-Date: Sat, 09 Jul 2022 03:45:25 +0000
-Message-ID: <180762.r1033475530@nixpkgs.nixlore.dev>
-In-Reply-To: <180762@nixpkgs.nixlore.dev>
-References: <180762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-bigquery-storage: 2.13.2 -> 2.14.0
+Date: Sat, 09 Jul 2022 03:45:27 +0000
+Message-ID: <180757.r1033475534@nixpkgs.nixlore.dev>
+In-Reply-To: <180757@nixpkgs.nixlore.dev>
+References: <180757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180762#pullrequestreview-1033475530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180757#pullrequestreview-1033475534
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 180762 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 180757 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
 
-- python310Packages.google-cloud-monitoring
-- python39Packages.google-cloud-monitoring
+- python310Packages.google-cloud-bigquery
+- python310Packages.google-cloud-bigquery-storage
+- python39Packages.google-cloud-bigquery
+- python39Packages.google-cloud-bigquery-storage
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
