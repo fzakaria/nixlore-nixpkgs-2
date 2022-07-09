@@ -1,67 +1,84 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fuse-7z-ng: unstable-2014-06-08 -> unstable-2018-07-20
-Date: Sat, 09 Jul 2022 09:27:16 +0000
-Message-ID: <180831.patch.cf4c838645dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib7zip: init at unstable-2021-05-26
+Date: Sat, 09 Jul 2022 09:27:17 +0000
+Message-ID: <180831.patch.38a436210bbd@nixpkgs.nixlore.dev>
 In-Reply-To: <180831@nixpkgs.nixlore.dev>
 References: <180831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180831/commits/cf4c838645dd922ab41816fff71d51e4ce91869c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180831/commits/38a436210bbd767db1edb2524e3fe49bf20634b1
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/fuse-7z-ng/default.nix | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ .../development/libraries/lib7zip/default.nix | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/libraries/lib7zip/default.nix
 
-diff --git a/pkgs/tools/filesystems/fuse-7z-ng/default.nix b/pkgs/tools/filesystems/fuse-7z-ng/default.nix
-index 3efca6553a22..b673662ed562 100644
---- a/pkgs/tools/filesystems/fuse-7z-ng/default.nix
-+++ b/pkgs/tools/filesystems/fuse-7z-ng/default.nix
-@@ -1,22 +1,31 @@
--{ lib, stdenv, fetchFromGitHub, fuse, p7zip, autoconf, automake, pkg-config, makeWrapper }:
+diff --git a/pkgs/development/libraries/lib7zip/default.nix b/pkgs/development/libraries/lib7zip/default.nix
+new file mode 100644
+index 000000000000..22ec0341b8d5
+--- /dev/null
++++ b/pkgs/development/libraries/lib7zip/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, fuse
-+, p7zip
 +, cmake
-+, pkg-config
-+, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   pname = "fuse-7z-ng";
--  version = "unstable-2014-06-08";
-+  version = "unstable-2018-07-20";
- 
-   src = fetchFromGitHub {
-     owner = "kedazo";
-     repo = pname;
--    rev = "eb5efb1f304c2b7bc2e0389ba06c9bf2ac4b932c";
--    sha256 = "17v1gcmg5q661b047zxjar735i4d3508dimw1x3z1pk4d1zjhp3x";
-+    rev = "7b28cbdba1c2b51cbe3f4521336a1e833bf9cb97";
-+    sha256 = "sha256-oNljJTTZuO5XgbUwsiKlkoyf0S7AJglKU8fUBeUoyaQ=";
-   };
- 
--  nativeBuildInputs = [ pkg-config makeWrapper autoconf automake ];
-+  nativeBuildInputs = [ pkg-config makeWrapper cmake ];
++, p7zip }:
 +
-   buildInputs = [ fuse ];
- 
--  preConfigure = "./autogen.sh";
-+  #preConfigure = "./autogen.sh";
- 
-   libs = lib.makeLibraryPath [ p7zip ]; # 'cause 7z.so is loaded manually
++stdenv.mkDerivation rec {
++  pname = "lib7zip";
++  version = "unstable-2021-05-26";
 +
-   postInstall = ''
-     wrapProgram $out/bin/${pname} --suffix LD_LIBRARY_PATH : "${libs}/p7zip"
++  src = fetchFromGitHub {
++    owner = "stonewell";
++    repo = "lib7zip";
++    rev = "53abfeb6f1919fce3e65f21e37340153d2e4fe10";
++    sha256 = "sha256-DRnhO+YJjn0qRiPoXgpOv5ujv2knMPSyLxLFPKkziK8=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  cmakeFlags = [
++    "-DP7ZIP_SOURCE_DIR=${p7zip.src}/"
++  ];
++
++  NIX_CFLAGS_COMPILE = [
++    "-Wno-error=misleading-indentation"
++    "-Wno-error=unused-result"
++  ];
++
++  meta = with lib; {
++    inherit (src.meta) homepage;
++    description = "Small configuration file parser library for C";
++    longDescription = ''
++      libConfuse (previously libcfg) is a configuration file parser library
++      written in C. It supports sections and (lists of) values, as well as
++      some other features. It makes it very easy to add configuration file
++      capability to a program using a simple API.
++
++      The goal of libConfuse is not to be the configuration file parser library
++      with a gazillion of features. Instead, it aims to be easy to use and
++      quick to integrate with your code.
++    '';
++    license = licenses.isc;
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4b9c2055deea..69570b0199a3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18487,6 +18487,8 @@ with pkgs;
  
-@@ -35,5 +44,6 @@ stdenv.mkDerivation rec {
-     '';
-     platforms = platforms.linux;
-     license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ onny ];
-   };
- }
+   lib3mf = callPackage ../development/libraries/lib3mf { };
+ 
++  lib7zip = callPackage ../development/libraries/lib7zip { };
++
+   libAfterImage = callPackage ../development/libraries/libAfterImage { };
+ 
+   libaacs = callPackage ../development/libraries/libaacs { };
