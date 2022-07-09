@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cmd2: don't require vim for tests
-Date: Sat, 09 Jul 2022 12:03:33 +0000
-Message-ID: <180842.r1033517682@nixpkgs.nixlore.dev>
-In-Reply-To: <180842@nixpkgs.nixlore.dev>
-References: <180842@nixpkgs.nixlore.dev>
+Subject: Re: nix build fails with logrotate config check error
+Date: Sat, 09 Jul 2022 12:12:25 +0000
+Message-ID: <180734.closed.1657368745@nixpkgs.nixlore.dev>
+In-Reply-To: <180734@nixpkgs.nixlore.dev>
+References: <180734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180842#pullrequestreview-1033517682
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180734
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Closed.
