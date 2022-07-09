@@ -1,28 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xnotify: init at unstable-2022-02-18
-Date: Sat, 09 Jul 2022 17:20:06 +0000
-Message-ID: <178814.r1033554272@nixpkgs.nixlore.dev>
-In-Reply-To: <178814@nixpkgs.nixlore.dev>
-References: <178814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix broken seafile
+Date: Sat, 09 Jul 2022 22:50:03 +0000
+Message-ID: <178873.rc917316228@nixpkgs.nixlore.dev>
+In-Reply-To: <178873.patch.dd8386c453df@nixpkgs.nixlore.dev>
+References: <178873@nixpkgs.nixlore.dev> <178873.patch.dd8386c453df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178814#pullrequestreview-1033554272
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178873#discussion_r917316228
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
+> @@ -213,7 +215,15 @@ in {
+>            installedMinor=$(cat "${seafRoot}/server-setup" | cut -d"-" -f1 | cut -d"." -f2)
+>            pkgMajor=$(echo "${cfg.seafilePackage.version}" | cut -d"." -f1)
+>            pkgMinor=$(echo "${cfg.seafilePackage.version}" | cut -d"." -f2)
+> -          if [ $installedMajor != $pkgMajor ] || [ $installedMinor != $pkgMinor ]; then
+> +
+> +          if [ $installedMajor == $pkgMajor ] && [ $installedMinor == $pkgMinor ]; then
 
-LGTM
-
+```suggestion
+          if [[ $installedMajor == $pkgMajor && $installedMinor == $pkgMinor ]]; then
 ```
-https://github.com/NixOS/nixpkgs/pull/178814
-
-1 package built:
-xnotify
-```
-
-As for the conf argument, I think if a better method gets introduced, we can just merge a later PR. For now, this looks fine.
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+== should be undefined in [ ... ]
