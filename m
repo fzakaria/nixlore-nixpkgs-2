@@ -1,22 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: Provide an update script.
-Date: Sat, 09 Jul 2022 09:13:52 +0000
-Message-ID: <180827.rc917246155@nixpkgs.nixlore.dev>
-In-Reply-To: <180827.rc917245761@nixpkgs.nixlore.dev>
-References: <180827@nixpkgs.nixlore.dev> <180827.rc917245761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.typecode: Fix tests
+Date: Sat, 09 Jul 2022 09:15:22 +0000
+Message-ID: <180664.r1033506932@nixpkgs.nixlore.dev>
+In-Reply-To: <180664@nixpkgs.nixlore.dev>
+References: <180664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180827#discussion_r917246155
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180664#pullrequestreview-1033506932
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/update.sh b/pkgs/development/interpreters/php/update.sh
-> @@ -0,0 +1,6 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -I nixpkgs=../../../../ -i bash -p wget jq
-> +
-> +src=$(wget -qO- "https://www.php.net/releases/active" | jq '[ .[] | to_entries | map( { (.key): {version: .value.version, hash: .value.source[0].sha256, filename: .value.source[0].filename} } ) | add] | add')
+Approved.
 
-At that point just write in in Python or something.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
