@@ -1,39 +1,37 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] v2ray-geoip: 202206230045 -> 202207070057
-Date: Sat, 09 Jul 2022 05:48:31 +0000
-Message-ID: <180809.patch.b85fe98d49c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] v2ray-domain-list-community: 20220624025859 -> 20220708161253
+Date: Sat, 09 Jul 2022 05:48:32 +0000
+Message-ID: <180809.patch.cbee67a9bac7@nixpkgs.nixlore.dev>
 In-Reply-To: <180809@nixpkgs.nixlore.dev>
 References: <180809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180809/commits/b85fe98d49c7a12b925e7ac6a1192a0b03e873fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180809/commits/cbee67a9bac75d0f3c0a591ad2ae9de038a833d1
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/v2ray-geoip/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/data/misc/v2ray-domain-list-community/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/v2ray-geoip/default.nix b/pkgs/data/misc/v2ray-geoip/default.nix
-index e4ab5df75842..790c323e57fc 100644
---- a/pkgs/data/misc/v2ray-geoip/default.nix
-+++ b/pkgs/data/misc/v2ray-geoip/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "v2ray-geoip";
--  version = "202206230045";
-+  version = "202207070057";
- 
-   src = fetchFromGitHub {
-     owner = "v2fly";
-     repo = "geoip";
--    rev = "2e2aba7f3dfb4139e8a882f85350045f2ef522d1";
--    sha256 = "sha256-WFvS51RmkAWivYj0HFAT6S3euJk+GSYLDTN3cmkcCNs=";
-+    rev = "cbabee03cf7b7b60b1167a8a14ba1eba9d9dbb77";
-+    sha256 = "sha256-bWhsV7+aj75nd8NDeb5D5UjvCChhtXq9lpkaZN41wDk=";
-   };
- 
-   installPhase = ''
+diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
+index a5bbb2b5c013..5323348c2f3c 100644
+--- a/pkgs/data/misc/v2ray-domain-list-community/default.nix
++++ b/pkgs/data/misc/v2ray-domain-list-community/default.nix
+@@ -3,12 +3,12 @@
+ let
+   generator = pkgsBuildBuild.buildGoModule rec {
+     pname = "v2ray-domain-list-community";
+-    version = "20220624025859";
++    version = "20220708161253";
+     src = fetchFromGitHub {
+       owner = "v2fly";
+       repo = "domain-list-community";
+       rev = version;
+-      sha256 = "sha256-/4wfTtRsBzOCbx3I3H28tB935xDZPPwHOFFmjiV7kEI=";
++      sha256 = "sha256-RLfb4DmigoQAKp00RHjGKGjQhCHqxSOLNnphiv1ub8s=";
+     };
+     vendorSha256 = "sha256-Igx8yGWWVmVEogvbrosaK13LVs+ZZuYLBNji7iSfzdo=";
+     meta = with lib; {
