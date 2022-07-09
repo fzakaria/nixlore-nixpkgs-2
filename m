@@ -1,36 +1,19 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hqplayerd: 4.31.0 -> 4.32.2
-Date: Sat, 09 Jul 2022 07:04:26 +0000
-Message-ID: <180817.patch.78a851dbf3ea@nixpkgs.nixlore.dev>
-In-Reply-To: <180817@nixpkgs.nixlore.dev>
-References: <180817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix hdfview issue 179793 and bump hdfview to 3.1.4
+Date: Sat, 09 Jul 2022 07:07:01 +0000
+Message-ID: <180613.c1179493455@nixpkgs.nixlore.dev>
+In-Reply-To: <180613@nixpkgs.nixlore.dev>
+References: <180613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180817/commits/78a851dbf3ea920049f5a15a3d3c1e8a2eda23aa
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180613#issuecomment-1179493455
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/hqplayerd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 180613` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/hqplayerd/default.nix b/pkgs/servers/hqplayerd/default.nix
-index 3c4a609b8b5d..26f71e9dcccb 100644
---- a/pkgs/servers/hqplayerd/default.nix
-+++ b/pkgs/servers/hqplayerd/default.nix
-@@ -22,11 +22,11 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "hqplayerd";
--  version = "4.31.0-89";
-+  version = "4.32.2-92";
- 
-   src = fetchurl {
-     url = "https://www.signalyst.eu/bins/${pname}/fc35/${pname}-${version}.fc35.x86_64.rpm";
--    hash = "sha256-L9S3MIbvvBViKSxu0x/GkE/pa61NETtw4vA8xM4rJEg=";
-+    hash = "sha256-chgzu5r35VTSc1xOVTPCWCRrjABOy+vs57SsKOSzvkM=";
-   };
- 
-   unpackPhase = ''
+  1 package built:
+
+- hdfview
