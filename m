@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lib: add strings.toIntBase10 to parse zero-padded strings
-Date: Sat, 09 Jul 2022 10:37:16 +0000
-Message-ID: <173949.rc917253105@nixpkgs.nixlore.dev>
+Date: Sat, 09 Jul 2022 10:37:53 +0000
+Message-ID: <173949.rc917253129@nixpkgs.nixlore.dev>
 In-Reply-To: <173949.patch.ed7117384161@nixpkgs.nixlore.dev>
 References: <173949@nixpkgs.nixlore.dev> <173949.patch.ed7117384161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173949#discussion_r917253105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173949#discussion_r917253129
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,13 @@ Content-Transfer-Encoding: 8bit
 > @@ -745,24 +745,89 @@ rec {
 > [...]
 > +
-> +      # RegEx: Match any leading whitespace, at least one '0', and any trailing whitespace.
-> +      isZero = match "[[:space:]]*0+[[:space:]]*" str == [];
+> +       toIntBase10 "00024"
+> +       => 24
 > +
-> +      # Attempt to parse input
-> +      parsedInput = fromJSON (elemAt strippedInput 0);
-> +    in
-> +      # Value is zero
+> +       toIntBase10 "3.14"
+> +       => error: floating point JSON numbers are not supported
+> +  */
+> +  # Obviously, it is a bit hacky to use fromJSON this way.
 
 ```suggestion
-      # Special case so that we can strip all leading zeroes if non-zero.
 ```
