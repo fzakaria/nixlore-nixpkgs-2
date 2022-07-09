@@ -1,17 +1,15 @@
-From: "bootstrap-prime" <bootstrap-prime@users.noreply.github.com>
+From: "0xd61" <0xd61@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] libfido2: 1.10.0 -> 1.11.0 and refactor to enable NFC support via pcsc
-Date: Sat, 09 Jul 2022 17:55:32 +0000
-Message-ID: <179472.c1179581869@nixpkgs.nixlore.dev>
-In-Reply-To: <179472@nixpkgs.nixlore.dev>
-References: <179472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gf: init at unstable-2022-06-22
+Date: Sat, 09 Jul 2022 19:09:24 +0000
+Message-ID: <179500.c1179592419@nixpkgs.nixlore.dev>
+In-Reply-To: <179500@nixpkgs.nixlore.dev>
+References: <179500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179472#issuecomment-1179581869
-X-GitHub-Login: bootstrap-prime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179500#issuecomment-1179592419
+X-GitHub-Login: 0xd61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this failure, so I'm going to request a re-evaluation.
-edit: looks like I can't do that. guess I'll try force-pushing again?
-oh nvm, I was just impatient.
+@AndersonTorres  thanks for your help!
