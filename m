@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trevex" <trevex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yamlpath: init at 3.6.3
-Date: Tue, 28 Jun 2022 23:54:06 +0000
-Message-ID: <147378.merged.1656460446@nixpkgs.nixlore.dev>
-In-Reply-To: <147378@nixpkgs.nixlore.dev>
-References: <147378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.pop-shell: init
+Date: Sat, 09 Jul 2022 19:54:04 +0000
+Message-ID: <147542.c1179598013@nixpkgs.nixlore.dev>
+In-Reply-To: <147542@nixpkgs.nixlore.dev>
+References: <147542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147378
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147542#issuecomment-1179598013
+X-GitHub-Login: trevex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf0ee81812a21562bb35a3e27e496be0e71688b1.
+@jsravn I set them up manually using home-manager's dconf module (they also include some tweaks):
+https://github.com/trevex/dotfiles/blob/5b3b0e2b9624fbedd1a64d378e18aea6efef6db9/modules/nixos/desktop/gnome/default.nix#L60
