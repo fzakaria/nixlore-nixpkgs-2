@@ -1,15 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.browser-cookie3: 0.16.0 -> 0.16.1
-Date: Sat, 09 Jul 2022 15:12:43 +0000
-Message-ID: <180857.merged.1657379563@nixpkgs.nixlore.dev>
-In-Reply-To: <180857@nixpkgs.nixlore.dev>
-References: <180857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: Provide an update script.
+Date: Sat, 09 Jul 2022 15:14:39 +0000
+Message-ID: <180827.c1179560239@nixpkgs.nixlore.dev>
+In-Reply-To: <180827@nixpkgs.nixlore.dev>
+References: <180827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180857
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180827#issuecomment-1179560239
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 089504d5a02ed283f06cdea4623a6114a44b2270.
+Another note is that I'm against keeping the version and the hash in that
+single JSON file since I like having the version and hash declared in the
+same place as the rest of the extensions and such.
+
+On Sat, Jul 9, 2022, 16:55 ajs124 ***@***.***> wrote:
+
+> The usage of nix hash to-sri is a flakes command and doesn't work on
+> stable nix.
+>
+> Is there a stable nix command that can do this? If not, our best bet is
+> probably just adding --experimental-features nix-command.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/180827#issuecomment-1179557412>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AADQZEQMRERPVUZRMUCPEBDVTGHFFANCNFSM53DB7PUQ>
+> .
+> You are receiving this because your review was requested.Message ID:
+> ***@***.***>
+>
