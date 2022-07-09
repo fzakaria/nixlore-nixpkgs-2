@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glimpse: Drop package and plugins
-Date: Sat, 09 Jul 2022 08:47:41 +0000
-Message-ID: <180544.c1179507101@nixpkgs.nixlore.dev>
-In-Reply-To: <180544@nixpkgs.nixlore.dev>
-References: <180544@nixpkgs.nixlore.dev>
+Subject: Re: `jupyterlab_server` test suite fails
+Date: Sat, 09 Jul 2022 09:35:47 +0000
+Message-ID: <180491.c1179513497@nixpkgs.nixlore.dev>
+In-Reply-To: <180491@nixpkgs.nixlore.dev>
+References: <180491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180544#issuecomment-1179507101
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180491#issuecomment-1179513497
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay I removed the package and plugins :)
+Fix: https://github.com/NixOS/nixpkgs/pull/179564
