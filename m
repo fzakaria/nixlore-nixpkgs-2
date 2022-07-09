@@ -1,41 +1,95 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcaudiolib: 1.1 -> 1.2
-Date: Sat, 09 Jul 2022 14:38:11 +0000
-Message-ID: <180863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcaudiolib: 1.1 -> 1.2
+Date: Sat, 09 Jul 2022 14:38:12 +0000
+Message-ID: <180863.patch.5c09c468587c@nixpkgs.nixlore.dev>
+In-Reply-To: <180863@nixpkgs.nixlore.dev>
+References: <180863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180863/commits/5c09c468587c71be7ba0cc70399dda024f3c8100
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- pcaudiolib: 1.1 -> 1.2
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180863
-base-commit: 8eb14e7e79d6c34a9cce146182bfc8c820d527c2
+ .../libraries/pcaudiolib/default.nix          | 58 +++++++++++++------
+ 1 file changed, 39 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/libraries/pcaudiolib/default.nix b/pkgs/development/libraries/pcaudiolib/default.nix
+index 2cfd0ab58bd1..7730b30b3967 100644
+--- a/pkgs/development/libraries/pcaudiolib/default.nix
++++ b/pkgs/development/libraries/pcaudiolib/default.nix
+@@ -1,33 +1,53 @@
+-{ config, stdenv, lib, fetchFromGitHub
+-, autoconf, automake, which, libtool, pkg-config
+-, portaudio, alsa-lib
+-, pulseaudioSupport ? config.pulseaudio or stdenv.isLinux, libpulseaudio }:
++{ config
++, lib
++, stdenv
++, fetchFromGitHub
++, alsa-lib
++, autoconf
++, automake
++, libpulseaudio
++, libtool
++, pkg-config
++, portaudio
++, which
++, pulseaudioSupport ? config.pulseaudio or stdenv.isLinux
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "pcaudiolib";
+-  version = "1.1";
++  version = "1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "espeak-ng";
+-    repo = "pcaudiolib";
+-    rev = version;
+-    sha256 = "0c55hlqqh0m7bcb3nlgv1s4a22s5bgczr1cakjh3767rjb10khi0";
++    repo = finalAttrs.pname;
++    rev = finalAttrs.version;
++    hash = "sha256-ZG/HBk5DHaZP/H3M01vDr3M2nP9awwsPuKpwtalz3EE=";
+   };
+ 
+-  nativeBuildInputs = [ autoconf automake which libtool pkg-config ];
++  nativeBuildInputs = [
++    autoconf
++    automake
++    libtool
++    pkg-config
++    which
++  ];
+ 
+-  buildInputs = [ portaudio ]
+-    ++ lib.optionals stdenv.isLinux [ alsa-lib ]
+-    ++ lib.optionals pulseaudioSupport [ libpulseaudio ];
++  buildInputs = [
++    portaudio
++  ]
++  ++ lib.optional stdenv.isLinux alsa-lib
++  ++ lib.optional pulseaudioSupport libpulseaudio;
+ 
+-  preConfigure = "./autogen.sh";
++  preConfigure = ''
++    ./autogen.sh
++  '';
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+-    description = "Provides a C API to different audio devices";
+     homepage = "https://github.com/espeak-ng/pcaudiolib";
+-    license = licenses.gpl3;
++    description = "Provides a C API to different audio devices";
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ aske ];
+-    platforms = platforms.all;
++    platforms = platforms.unix;
++    badPlatforms = platforms.darwin;
+   };
+-}
++})
