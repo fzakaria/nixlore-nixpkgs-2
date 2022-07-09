@@ -1,22 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bison: only run install check
-Date: Sat, 09 Jul 2022 19:46:26 +0000
-Message-ID: <180879.rc917302312@nixpkgs.nixlore.dev>
-In-Reply-To: <180879.rc917301107@nixpkgs.nixlore.dev>
-References: <180879@nixpkgs.nixlore.dev> <180879.rc917301107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.nomadnet: 0.2.0 -> 0.2.1, python310Packages.rns: 0.3.10 -> 0.3.11
+Date: Sat, 09 Jul 2022 19:48:09 +0000
+Message-ID: <180885.c1179597210@nixpkgs.nixlore.dev>
+In-Reply-To: <180885@nixpkgs.nixlore.dev>
+References: <180885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180879#discussion_r917302312
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180885#issuecomment-1179597210
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/bison/default.nix b/pkgs/development/tools/parsing/bison/default.nix
-> @@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
->  
->    enableParallelBuilding = true;
->  
-> -  doCheck = true;
+Result of `nixpkgs-review pr 180885` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-sure, sounds good
+  6 packages built:
+
+- python310Packages.lxmf
+- python310Packages.nomadnet
+- python310Packages.rns
+- python39Packages.lxmf
+- python39Packages.nomadnet
+- python39Packages.rns
