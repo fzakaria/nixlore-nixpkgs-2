@@ -1,66 +1,91 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnumake-tokenpool: init at unstable-2022-07-05
-Date: Sat, 09 Jul 2022 21:36:14 +0000
-Message-ID: <180894.patch.e13858b59a37@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nix-build-profiler: init at unstable-2022-07-09
+Date: Sat, 09 Jul 2022 21:36:15 +0000
+Message-ID: <180894.patch.b22a172c4b92@nixpkgs.nixlore.dev>
 In-Reply-To: <180894@nixpkgs.nixlore.dev>
 References: <180894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180894/commits/e13858b59a37c7e48aa0eafca55d1f83f15e77fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180894/commits/b22a172c4b92800cda253c766b8d430f7aad3c2e
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnumake-tokenpool/default.nix             | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/gnumake-tokenpool/default.nix
+ .../nix-build-profiler/default.nix            | 50 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nix-build-profiler/default.nix
 
-diff --git a/pkgs/development/python-modules/gnumake-tokenpool/default.nix b/pkgs/development/python-modules/gnumake-tokenpool/default.nix
+diff --git a/pkgs/development/python-modules/nix-build-profiler/default.nix b/pkgs/development/python-modules/nix-build-profiler/default.nix
 new file mode 100644
-index 000000000000..c92f760383a5
+index 000000000000..c12a554e2638
 --- /dev/null
-+++ b/pkgs/development/python-modules/gnumake-tokenpool/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/nix-build-profiler/default.nix
+@@ -0,0 +1,50 @@
 +{ lib
 +, fetchFromGitHub
 +, buildPythonPackage
++, psutil
++, prefixed
++, gnumake-tokenpool
++, writeText
 +}:
 +
-+buildPythonPackage {
-+  pname = "gnumake-tokenpool";
-+  version = "unstable-2022-07-05";
++buildPythonPackage rec {
++  pname = "nix-build-profiler";
++  version = "unstable-2022-07-09";
 +
 +  src = fetchFromGitHub {
 +    owner = "milahu";
-+    repo = "gnumake-tokenpool";
-+    rev = "54435c300e3b660cc75ffd8d63e518df322e6891";
-+    sha256 = "uHo5fMY7jsjX56gFod3X/seGVt+p8+lBfodGa/oaRsE=";
++    repo = "nix-build-profiler";
++    rev = "24559407783b46a20095813ba1d02ef4ad305089";
++    sha256 = "Iv8TJCFOv7i0+or2ERpgDpEmFbE7Y99UE4ysfv+iGQU=";
 +  };
 +
-+  pythonImportsCheck = [
-+    "gnumake_tokenpool"
++  propagatedBuildInputs = [
++    psutil
++    prefixed
++    gnumake-tokenpool
 +  ];
 +
++  setupHook = writeText "setup-hook.sh" ''
++    startNixBuildProfiler() {
++      echo "Starting nix-build-profiler"
++      nix-build-profiler &
++    }
++    prePhases+=" startNixBuildProfiler"
++  '';
++
 +  meta = with lib; {
-+    description = "jobclient and jobserver for the GNU make tokenpool protocol";
-+    homepage = "https://github.com/milahu/gnumake-tokenpool";
++    description = "Profile CPU and memory usage of nix-build";
++    longDescription = ''
++      Usage:
++
++      ```nix
++      mkDerivation {
++        nativeBuildInputs = [ nix-build-profiler ];
++      }
++      ```
++    '';
++    homepage = "https://github.com/milahu/nix-build-profiler";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ milahu ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2e553cf8addf..832b87bbbbf8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3553,6 +3553,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aef1b0d68b91..63d4ef98b118 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34352,6 +34352,10 @@ with pkgs;
  
-   gntp = callPackage ../development/python-modules/gntp { };
+   nix-simple-deploy = callPackage ../tools/package-management/nix-simple-deploy { };
  
-+  gnumake-tokenpool = callPackage ../development/python-modules/gnumake-tokenpool { };
++  nix-build-profiler = callPackage ../development/python-modules/nix-build-profiler {
++    inherit (python3Packages) buildPythonPackage psutil prefixed gnumake-tokenpool;
++  };
 +
-   gnureadline = callPackage ../development/python-modules/gnureadline { };
+   alejandra = callPackage ../tools/nix/alejandra { };
  
-   goalzero = callPackage ../development/python-modules/goalzero { };
+   nixfmt = haskell.lib.compose.justStaticExecutables haskellPackages.nixfmt;
