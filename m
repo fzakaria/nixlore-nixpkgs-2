@@ -1,15 +1,15 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 12.2.1-41615 -> 17.1.4-51567
-Date: Sat, 09 Jul 2022 10:24:02 +0000
-Message-ID: <179582.c1179519269@nixpkgs.nixlore.dev>
-In-Reply-To: <179582@nixpkgs.nixlore.dev>
-References: <179582@nixpkgs.nixlore.dev>
+Subject: Re: Patching docker dependency of aws-sam-cli 1.52.0 forces docker to be present
+Date: Sat, 09 Jul 2022 12:27:48 +0000
+Message-ID: <179708.c1179535317@nixpkgs.nixlore.dev>
+In-Reply-To: <179708@nixpkgs.nixlore.dev>
+References: <179708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179582#issuecomment-1179519269
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179708#issuecomment-1179535317
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has much more hardcoded paths. Will try to patch everything in a few days.
+Maybe we should package a old version of python3Packages.docker.
