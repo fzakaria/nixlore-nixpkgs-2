@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 3.1.0 -> 3.1.1
-Date: Sat, 09 Jul 2022 13:52:26 +0000
-Message-ID: <180540.merged.1657374746@nixpkgs.nixlore.dev>
-In-Reply-To: <180540@nixpkgs.nixlore.dev>
-References: <180540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: init at 0.1.1
+Date: Sat, 09 Jul 2022 14:07:51 +0000
+Message-ID: <180299.rc917272126@nixpkgs.nixlore.dev>
+In-Reply-To: <180299.rc917267769@nixpkgs.nixlore.dev>
+References: <180299@nixpkgs.nixlore.dev> <180299.rc917267769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180540
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180299#discussion_r917272126
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c9e0c75c7bf036801729fca871d92d868811a0e.
+> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  };
+> +
+> +  sourceRoot = ".";
+> +  unpackCmd = "unzip bun-${dist.shortName}-${dist.arch}.zip";
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +  nativeBuildInputs = if stdenvNoCC.isLinux then [ autoPatchelfHook ] else [];
+> +  buildInputs = [ unzip openssl ];
+
+Right. Adding strictDeps = true sounds good
