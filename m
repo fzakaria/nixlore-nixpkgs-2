@@ -1,40 +1,112 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.geopandas: 0.10.2 -> 0.11.0
-Date: Sat, 09 Jul 2022 21:25:23 +0000
-Message-ID: <180893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.geopandas: 0.10.2 -> 0.11.0
+Date: Sat, 09 Jul 2022 21:25:24 +0000
+Message-ID: <180893.patch.30377e344cae@nixpkgs.nixlore.dev>
+In-Reply-To: <180893@nixpkgs.nixlore.dev>
+References: <180893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180893/commits/30377e344cae9ea1140a13ad11eb48d6c9252640
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/geopandas/geopandas/releases/tag/v0.11.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180893
-base-commit: 796b4aaa0b98be26074ebc6794c6fdc97816d58c
+ .../python-modules/geopandas/default.nix      | 64 +++++++++++--------
+ 1 file changed, 38 insertions(+), 26 deletions(-)
+
+diff --git a/pkgs/development/python-modules/geopandas/default.nix b/pkgs/development/python-modules/geopandas/default.nix
+index 9bacb9fd818c..02601febe6a2 100644
+--- a/pkgs/development/python-modules/geopandas/default.nix
++++ b/pkgs/development/python-modules/geopandas/default.nix
+@@ -1,51 +1,63 @@
+-{ lib, stdenv, buildPythonPackage, fetchFromGitHub, fetchpatch, pythonOlder
+-, pandas, shapely, fiona, pyproj
+-, pytestCheckHook, Rtree }:
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchFromGitHub
++, fiona
++, packaging
++, pandas
++, pyproj
++, pytestCheckHook
++, pythonOlder
++, Rtree
++, shapely
++}:
+ 
+ buildPythonPackage rec {
+   pname = "geopandas";
+-  version = "0.10.2";
+-  disabled = pythonOlder "3.6";
++  version = "0.11.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "geopandas";
+     repo = "geopandas";
+     rev = "v${version}";
+-    sha256 = "14azl3gppqn90k8h4hpjilsivj92k6p1jh7mdr6p4grbww1b7sdq";
++    hash = "sha256-w3F2Uqr/+DdG2Td5YmHdF/LII2y29rQkGK5ooMUcfRk=";
+   };
+ 
+-  patches = [
+-    # Fixes a test, will be included in the next release after 0.10.2
+-    (fetchpatch {
+-      url = "https://github.com/geopandas/geopandas/pull/2219/commits/ac67515c9df745b672cca1669adf05eaf5cb0f3b.patch";
+-      sha256 = "sha256-XcaoFhD6Rq0nfEpMbOJiAWPbaPDrMwFwoyppayq8NHc=";
+-    })
+-    # 5 commits from post 0.10.2 that fix the test suite compatibility with pandas >=1.4
+-    (fetchpatch {
+-      url = "https://github.com/geopandas/geopandas/pull/2289.patch";
+-      sha256 = "sha256-BcZVdaO/DdpZoVGUWaw9etFvvgwizAgrkaBISEOhV4A=";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
+-    pandas
+-    shapely
+     fiona
++    packaging
++    pandas
+     pyproj
++    shapely
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    Rtree
+   ];
+ 
+   doCheck = !stdenv.isDarwin;
++
+   preCheck = ''
+-    # Wants to write test files into $HOME.
+-    export HOME="$TMPDIR"
++    export HOME=$(mktemp -d);
+   '';
+-  checkInputs = [ pytestCheckHook Rtree ];
++
+   disabledTests = [
+-    # requires network access
++    # Requires network access
+     "test_read_file_remote_geojson_url"
+     "test_read_file_remote_zipfile_url"
+   ];
+-  pytestFlagsArray = [ "geopandas" ];
++
++  pytestFlagsArray = [
++    "geopandas"
++  ];
++
++  pythonImportsCheck = [
++    "geopandas"
++  ];
+ 
+   meta = with lib; {
+     description = "Python geospatial data analysis framework";
