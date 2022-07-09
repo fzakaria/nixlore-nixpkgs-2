@@ -1,39 +1,40 @@
-From: "negz" <negz@users.noreply.github.com>
+From: "jmgilman" <jmgilman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 12.2.1-41615 -> 17.1.4-51567
-Date: Sat, 09 Jul 2022 22:00:31 +0000
-Message-ID: <179582.c1179612760@nixpkgs.nixlore.dev>
-In-Reply-To: <179582@nixpkgs.nixlore.dev>
-References: <179582@nixpkgs.nixlore.dev>
+Subject: Re: Fails to build Parcel on macOS (nodePackages.parcel)
+Date: Sat, 09 Jul 2022 22:11:15 +0000
+Message-ID: <179640.c1179613861@nixpkgs.nixlore.dev>
+In-Reply-To: <179640@nixpkgs.nixlore.dev>
+References: <179640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179582#issuecomment-1179612760
-X-GitHub-Login: negz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179640#issuecomment-1179613861
+X-GitHub-Login: jmgilman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@catap Thank you! I copied your changes over per https://github.com/negz/nix/commit/a0d9a599 and now I see `prltimesync` is a child of `prltoolsd`. FWIW I see `prlusmd` running without any errors, but I have no idea what it does.
+This issue is also occurring with `gatsby-cli`. I'm getting a similar error on 22.05:
 
-```console
-$ systemctl status prltoolsd.service
-● prltoolsd.service - Parallels Tools Service
-     Loaded: loaded (/etc/systemd/system/prltoolsd.service; enabled; vendor preset: enabled)
-     Active: active (running) since Sat 2022-07-09 14:55:03 PDT; 1min 54s ago
-   Main PID: 1725899 (.prltoolsd-wrap)
-         IP: 700B in, 980B out
-         IO: 2.4M read, 4.0K written
-      Tasks: 9 (limit: 19088)
-     Memory: 3.9M
-        CPU: 420ms
-     CGroup: /system.slice/prltoolsd.service
-             ├─1725899 /nix/store/lv1qnh1fwd7py5x7qx2nhyawnadphfin-prl-tools-17.1.4-51567/bin/prltoolsd -f
-             ├─1725915 ./prltimesync
-             └─1725916 ./prlusmd
+```
+ > npm ERR! errno ENOENT
+ > npm ERR! lmdb@2.4.0 install: `node-gyp-build-optional-packages`
+ > npm ERR! spawn ENOENT
+ > npm ERR!
+ > npm ERR! Failed at the lmdb@2.4.0 install script.
+ > npm ERR! This is probably not a problem with npm. There is likely additional logging output above.
+ > 
+ > npm ERR! A complete log of this run can be found in:
+ > npm ERR!     /private/tmp/nix-build-gatsby-cli-4.14.0.drv-0/.npm/_logs/2022-07-09T22_08_30_992Z-debug.log
+ > 
 ```
 
-Also FYI I'm running this on an M1 Mac so I can confirm it's all working (at least the non-graphical stuff) on Linux aarch64:
-
-```console
-$ uname -a
-Linux mael 5.18.7 #1-NixOS SMP Sat Jun 25 13:29:48 UTC 2022 aarch64 GNU/Linux
 ```
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.2.0, macOS 12.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"nixpkgs"`
+ - channels(josh): `"darwin"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+ ```
