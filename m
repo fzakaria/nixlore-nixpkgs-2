@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extremetuxracer: 0.8.1 -> 0.8.2
-Date: Fri, 08 Jul 2022 23:39:30 +0000
-Message-ID: <179098.merged.1657323570@nixpkgs.nixlore.dev>
-In-Reply-To: <179098@nixpkgs.nixlore.dev>
-References: <179098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/foliate: add ebook reader module
+Date: Sat, 09 Jul 2022 02:00:01 +0000
+Message-ID: <179387.c1179458442@nixpkgs.nixlore.dev>
+In-Reply-To: <179387@nixpkgs.nixlore.dev>
+References: <179387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179098
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179387#issuecomment-1179458442
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2cad4f39eb74861cdca05907f55921abb32e19f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/977
