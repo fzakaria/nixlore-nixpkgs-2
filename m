@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tts: relax cython constraint
-Date: Sat, 09 Jul 2022 17:55:21 +0000
-Message-ID: <180882.merged.1657389321@nixpkgs.nixlore.dev>
-In-Reply-To: <180882@nixpkgs.nixlore.dev>
-References: <180882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mlkit: 4.5.9 -> 4.6.1
+Date: Sat, 09 Jul 2022 18:05:58 +0000
+Message-ID: <180876.c1179583327@nixpkgs.nixlore.dev>
+In-Reply-To: <180876@nixpkgs.nixlore.dev>
+References: <180876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180882
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180876#issuecomment-1179583327
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 363f20a602fd623294bf6629eba77fcebdad4029.
+Is the `smlpkg` change related to the mlkit version bump?
