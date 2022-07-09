@@ -1,17 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capnproto: 0.10.1 -> 0.10.2
-Date: Sat, 09 Jul 2022 15:02:54 +0000
-Message-ID: <180456.r1033544294@nixpkgs.nixlore.dev>
-In-Reply-To: <180456@nixpkgs.nixlore.dev>
-References: <180456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: init at 0.1.1
+Date: Sat, 09 Jul 2022 15:03:45 +0000
+Message-ID: <180299.rc917277280@nixpkgs.nixlore.dev>
+In-Reply-To: <180299.rc917276618@nixpkgs.nixlore.dev>
+References: <180299@nixpkgs.nixlore.dev> <180299.rc917276618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180456#pullrequestreview-1033544294
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180299#discussion_r917277280
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +  nativeBuildInputs = if stdenvNoCC.isLinux then [ autoPatchelfHook ] else [];
+> +  buildInputs = [ unzip openssl ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm 755 ./bun-${dist.shortName}-${dist.arch}/bun $out/bin
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+an `mkdir -p $out/bin` before the install command solves that
