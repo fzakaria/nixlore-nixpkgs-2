@@ -1,15 +1,29 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromiumDev: 104.0.5112.20 -> 105.0.5148.2
-Date: Sat, 09 Jul 2022 10:05:58 +0000
-Message-ID: <180793.merged.1657361158@nixpkgs.nixlore.dev>
-In-Reply-To: <180793@nixpkgs.nixlore.dev>
-References: <180793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: build from source
+Date: Sat, 09 Jul 2022 10:08:59 +0000
+Message-ID: <180798.rc917250736@nixpkgs.nixlore.dev>
+In-Reply-To: <180798.patch.baed548bcf90@nixpkgs.nixlore.dev>
+References: <180798@nixpkgs.nixlore.dev> <180798.patch.baed548bcf90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180793
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180798#discussion_r917250736
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37d847197431b24bd2183627850916c5cb842005.
+> diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
+> @@ -1,48 +1,40 @@
+> [...]
+> +  version = "0.47.5";
+>  
+> -  nativeBuildInputs = [ makeWrapper ];
+> +  src = fetchFromGitHub {
+> +    owner = "navidrome";
+> +    repo = "navidrome";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-gTvJI+brdEpdpbEcdQycqw15seI+k5dMDVrjY3v6i14=";
+
+```suggestion
+    hash = "sha256-gTvJI+brdEpdpbEcdQycqw15seI+k5dMDVrjY3v6i14=";
+```
