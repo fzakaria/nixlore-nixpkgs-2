@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextinspace: 2.0.3 -> 2.0.5
-Date: Sat, 09 Jul 2022 07:21:54 +0000
-Message-ID: <180821.patch.58d35e01aa02@nixpkgs.nixlore.dev>
-In-Reply-To: <180821@nixpkgs.nixlore.dev>
-References: <180821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.mongomock: 4.0.0 -> 4.1.2
+Date: Sat, 09 Jul 2022 07:25:32 +0000
+Message-ID: <180800.c1179495792@nixpkgs.nixlore.dev>
+In-Reply-To: <180800@nixpkgs.nixlore.dev>
+References: <180800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180821/commits/58d35e01aa029ee430fbd44732265bee236f0269
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180800#issuecomment-1179495792
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/nextinspace/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/applications/science/misc/nextinspace/default.nix b/pkgs/applications/science/misc/nextinspace/default.nix
-index fd7e58183144..8f168ab83839 100644
---- a/pkgs/applications/science/misc/nextinspace/default.nix
-+++ b/pkgs/applications/science/misc/nextinspace/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "nextinspace";
--  version = "2.0.3";
-+  version = "2.0.5";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "not-stirred";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-Macx2pQglB95Bhc939TFVCHd1qvqJsco91EXKCIQLgg=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-CrhzCvIA3YAFsWvdemvK1RLMacsM5RtgMjLeiqz5MwY=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+Result of `nixpkgs-review pr 180800` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+5 packages built:
+
+- pgadmin4
+- python310Packages.flask-security-too
+- python310Packages.mongomock
+- python39Packages.flask-security-too
+- python39Packages.mongomock
