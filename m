@@ -1,19 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] diffoscope: 217 -> 218
-Date: Sat, 09 Jul 2022 13:37:00 +0000
-Message-ID: <180803.r1033537009@nixpkgs.nixlore.dev>
+Date: Sat, 09 Jul 2022 13:37:11 +0000
+Message-ID: <180803.merged.1657373831@nixpkgs.nixlore.dev>
 In-Reply-To: <180803@nixpkgs.nixlore.dev>
 References: <180803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180803#pullrequestreview-1033537009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180803
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into master as d461ed5624dd99a6d4f23df4df02e2740001faba.
