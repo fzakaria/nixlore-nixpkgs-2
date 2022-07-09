@@ -1,17 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stdenv: make stage3.{gmp,mpfr,mpc,isl} do what the comment says
-Date: Sun, 03 Jul 2022 17:22:31 +0000
-Message-ID: <169378.c1173139817@nixpkgs.nixlore.dev>
-In-Reply-To: <169378@nixpkgs.nixlore.dev>
-References: <169378@nixpkgs.nixlore.dev>
+Subject: Re: virt-manager can't use zpool for storage(cant refresh volume list)
+Date: Sat, 09 Jul 2022 13:53:06 +0000
+Message-ID: <169387.c1179548661@nixpkgs.nixlore.dev>
+In-Reply-To: <169387@nixpkgs.nixlore.dev>
+References: <169387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169378#issuecomment-1173139817
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169387#issuecomment-1179548661
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #179961
+on my opinion this but was fixed with https://github.com/NixOS/nixpkgs/pull/178485
+as the op has deleted the account in the meantime, i can not ask for confirmation, but as i had the same issue and virt-manager can now handle zfs pools correctly for me.
+![image](https://user-images.githubusercontent.com/12239057/178108819-25f38960-cf0d-4976-b100-685f3207859c.png)
 
-[Postmortem](https://github.com/NixOS/nixpkgs/pull/179961#issuecomment-1173139734) in case anybody is curious why this happened.
+
+ i can no longer reproduce the issue, so i am closing it.
