@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.mongomock: 4.0.0 -> 4.1.2
-Date: Sat, 09 Jul 2022 09:11:35 +0000
-Message-ID: <180800.merged.1657357895@nixpkgs.nixlore.dev>
-In-Reply-To: <180800@nixpkgs.nixlore.dev>
-References: <180800@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_decoder:_pull_patch_pending_upstream_inclusion_?= =?utf-8?q?for_-fno-common_toolch=E2=80=A6?=
+Date: Sat, 09 Jul 2022 09:11:50 +0000
+Message-ID: <180820.c1179510779@nixpkgs.nixlore.dev>
+In-Reply-To: <180820@nixpkgs.nixlore.dev>
+References: <180820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180800
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180820#issuecomment-1179510779
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2548753965874dde574728e7809ac02a7c951d6e.
+Should probably target staging?
