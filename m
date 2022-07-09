@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] streamdeck-ui: init at 2.0.4
-Date: Sat, 09 Jul 2022 17:28:02 +0000
-Message-ID: <177240.rc917290118@nixpkgs.nixlore.dev>
+Date: Sat, 09 Jul 2022 18:44:54 +0000
+Message-ID: <177240.rc917297087@nixpkgs.nixlore.dev>
 In-Reply-To: <177240.rc917058173@nixpkgs.nixlore.dev>
 References: <177240@nixpkgs.nixlore.dev> <177240.rc917058173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177240#discussion_r917290118
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177240#discussion_r917297087
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    cd ../../..
 > +    python setup.py egg_info --build-type=shiboken2
 
-no, we prefer to use `${python.interpreter}` so that interpreters like `pypy` can be used. Hard coding `python` pretty much vendor locks you into only using cpython. Which is what you want 99% of the time, but hey, why encode assumptions?
+Got it, thanks. Switched this to `${python.interpreter}`.
