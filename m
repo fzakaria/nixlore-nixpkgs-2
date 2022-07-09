@@ -1,39 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pex: 2.1.94 -> 2.1.95
-Date: Sat, 09 Jul 2022 22:02:54 +0000
-Message-ID: <180898.patch.64a4bd8e05a0@nixpkgs.nixlore.dev>
-In-Reply-To: <180898@nixpkgs.nixlore.dev>
-References: <180898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ics: remove myself as maintainer
+Date: Sat, 09 Jul 2022 22:03:10 +0000
+Message-ID: <180840.c1179613068@nixpkgs.nixlore.dev>
+In-Reply-To: <180840@nixpkgs.nixlore.dev>
+References: <180840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180898/commits/64a4bd8e05a00cc6ea8e7fa3bfb2e8ae9196144a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180840#issuecomment-1179613068
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
-index 6a7a9a7745cd..44e4dcf277b7 100644
---- a/pkgs/development/python-modules/pex/default.nix
-+++ b/pkgs/development/python-modules/pex/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "pex";
--  version = "2.1.94";
-+  version = "2.1.95";
-   format = "flit";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-TG73+WAcRjY0NC+n2Q3ASCfTG03dL5yz+QOmY93WmME=";
-+    hash = "sha256-704uEFlVHUEr0tv5OFZ7LbjY2r3bzX9HaE9GAkE+JvY=";
-   };
- 
-   nativeBuildInputs = [
+The bot ignored my PR (https://github.com/NixOS/nixpkgs/pull/180853).
