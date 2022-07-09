@@ -1,41 +1,67 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [DRAFT] fuse-7z-ng: unstable-2014-06-08 -> unstable-2018-07-20
-Date: Sat, 09 Jul 2022 09:27:15 +0000
-Message-ID: <180831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fuse-7z-ng: unstable-2014-06-08 -> unstable-2018-07-20
+Date: Sat, 09 Jul 2022 09:27:16 +0000
+Message-ID: <180831.patch.cf4c838645dd@nixpkgs.nixlore.dev>
+In-Reply-To: <180831@nixpkgs.nixlore.dev>
+References: <180831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180831/commits/cf4c838645dd922ab41816fff71d51e4ce91869c
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-fix build and update package
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180831
-base-commit: ca6a06db475c322f9339298089799a0992399d3a
+ pkgs/tools/filesystems/fuse-7z-ng/default.nix | 22 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/fuse-7z-ng/default.nix b/pkgs/tools/filesystems/fuse-7z-ng/default.nix
+index 3efca6553a22..b673662ed562 100644
+--- a/pkgs/tools/filesystems/fuse-7z-ng/default.nix
++++ b/pkgs/tools/filesystems/fuse-7z-ng/default.nix
+@@ -1,22 +1,31 @@
+-{ lib, stdenv, fetchFromGitHub, fuse, p7zip, autoconf, automake, pkg-config, makeWrapper }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, fuse
++, p7zip
++, cmake
++, pkg-config
++, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "fuse-7z-ng";
+-  version = "unstable-2014-06-08";
++  version = "unstable-2018-07-20";
+ 
+   src = fetchFromGitHub {
+     owner = "kedazo";
+     repo = pname;
+-    rev = "eb5efb1f304c2b7bc2e0389ba06c9bf2ac4b932c";
+-    sha256 = "17v1gcmg5q661b047zxjar735i4d3508dimw1x3z1pk4d1zjhp3x";
++    rev = "7b28cbdba1c2b51cbe3f4521336a1e833bf9cb97";
++    sha256 = "sha256-oNljJTTZuO5XgbUwsiKlkoyf0S7AJglKU8fUBeUoyaQ=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config makeWrapper autoconf automake ];
++  nativeBuildInputs = [ pkg-config makeWrapper cmake ];
++
+   buildInputs = [ fuse ];
+ 
+-  preConfigure = "./autogen.sh";
++  #preConfigure = "./autogen.sh";
+ 
+   libs = lib.makeLibraryPath [ p7zip ]; # 'cause 7z.so is loaded manually
++
+   postInstall = ''
+     wrapProgram $out/bin/${pname} --suffix LD_LIBRARY_PATH : "${libs}/p7zip"
+ 
+@@ -35,5 +44,6 @@ stdenv.mkDerivation rec {
+     '';
+     platforms = platforms.linux;
+     license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ onny ];
+   };
+ }
