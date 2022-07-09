@@ -1,27 +1,15 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: build from source
-Date: Sat, 09 Jul 2022 15:52:36 +0000
-Message-ID: <180798.rc917281631@nixpkgs.nixlore.dev>
-In-Reply-To: <180798.rc917205973@nixpkgs.nixlore.dev>
-References: <180798@nixpkgs.nixlore.dev> <180798.rc917205973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmd: enable on darwin
+Date: Sat, 09 Jul 2022 15:52:48 +0000
+Message-ID: <180855.c1179565272@nixpkgs.nixlore.dev>
+In-Reply-To: <180855@nixpkgs.nixlore.dev>
+References: <180855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180798#discussion_r917281631
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180855#issuecomment-1179565272
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-> @@ -1,48 +1,40 @@
-> [...]
-> +  doCheck = false;
-> +
->    passthru.tests.navidrome = nixosTests.navidrome;
->  
->    meta = {
->      description = "Navidrome Music Server and Streamer compatible with Subsonic/Airsonic";
->      homepage = "https://www.navidrome.org/";
-> -    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-
-Updated to fromSource
+OK, re-targeted back to master.
