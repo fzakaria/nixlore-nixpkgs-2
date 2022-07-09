@@ -1,20 +1,62 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jmgilman" <jmgilman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 3.1.3 -> 3.1.6
-Date: Sat, 09 Jul 2022 22:07:25 +0000
-Message-ID: <180895.c1179613487@nixpkgs.nixlore.dev>
-In-Reply-To: <180895@nixpkgs.nixlore.dev>
-References: <180895@nixpkgs.nixlore.dev>
+Subject: nodePackages.gatsby-cli fails to build on aarch64-darwin
+Date: Sat, 09 Jul 2022 22:18:45 +0000
+Message-ID: <180899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180895#issuecomment-1179613487
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180899
+X-GitHub-Login: jmgilman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180895` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
+Steps to reproduce the behavior:
 
-  2 packages built:
+1. Create the following flake:
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/22.05";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
 
-- python310Packages.peaqevcore
-- python39Packages.peaqevcore
+  outputs = { self, nixpkgs, flake-utils }:
+    flake-utils.lib.eachDefaultSystem (system:
+      let pkgs = nixpkgs.legacyPackages.${system};
+      in
+      {
+        devShell = pkgs.mkShell {
+          buildInputs = [
+            pkgs.nodePackages.gatsby-cli
+          ];
+        };
+      });
+}
+```
+2. Run `nix develop`
+
+### Build log
+[See logs here](https://gist.github.com/jmgilman/40464c28c58b07e2a4c3b3d4dced5b07).
+
+### Additional context
+Might be related to #179640. It's failing on unstable as well.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.2.0, macOS 12.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"nixpkgs"`
+ - channels(josh): `"darwin"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/180899
