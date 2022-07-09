@@ -1,24 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry2nix: 1.30.0 -> 1.31.0
-Date: Sat, 09 Jul 2022 12:02:30 +0000
-Message-ID: <180843.rc917259949@nixpkgs.nixlore.dev>
-In-Reply-To: <180843.patch.076be1052437@nixpkgs.nixlore.dev>
-References: <180843@nixpkgs.nixlore.dev> <180843.patch.076be1052437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cmd2: don't require vim for tests
+Date: Sat, 09 Jul 2022 12:03:33 +0000
+Message-ID: <180842.r1033517682@nixpkgs.nixlore.dev>
+In-Reply-To: <180842@nixpkgs.nixlore.dev>
+References: <180842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180843#discussion_r917259949
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180842#pullrequestreview-1033517682
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
-> @@ -591,6 +597,13 @@
->    "json-schema-for-humans": [
->      "poetry-core"
->    ],
-> +  "jsonschema": [
-> +    { "buildSystem": "hatchling", "from": "4.6.0" },
-> +    { "buildSystem": "hatch-vcs", "from": "4.6.0" }
+Approved.
 
-Is one of those supposed to be `until`?
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
