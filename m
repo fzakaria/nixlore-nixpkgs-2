@@ -1,91 +1,44 @@
-From: "Milan Hauth" <milahu@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-build-profiler: init at unstable-2022-07-09
-Date: Sat, 09 Jul 2022 21:36:15 +0000
-Message-ID: <180894.patch.b22a172c4b92@nixpkgs.nixlore.dev>
-In-Reply-To: <180894@nixpkgs.nixlore.dev>
-References: <180894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imlib2: 1.8.1 -> 1.9.1
+Date: Sat, 09 Jul 2022 21:39:34 +0000
+Message-ID: <180860.c1179610494@nixpkgs.nixlore.dev>
+In-Reply-To: <180860@nixpkgs.nixlore.dev>
+References: <180860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180894/commits/b22a172c4b92800cda253c766b8d430f7aad3c2e
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180860#issuecomment-1179610494
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nix-build-profiler/default.nix            | 50 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/nix-build-profiler/default.nix
+This causes `feh` to fail its tests on macos 10.15 (cherry-picked to master for testing):
 
-diff --git a/pkgs/development/python-modules/nix-build-profiler/default.nix b/pkgs/development/python-modules/nix-build-profiler/default.nix
-new file mode 100644
-index 000000000000..c12a554e2638
---- /dev/null
-+++ b/pkgs/development/python-modules/nix-build-profiler/default.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, fetchFromGitHub
-+, buildPythonPackage
-+, psutil
-+, prefixed
-+, gnumake-tokenpool
-+, writeText
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "nix-build-profiler";
-+  version = "unstable-2022-07-09";
-+
-+  src = fetchFromGitHub {
-+    owner = "milahu";
-+    repo = "nix-build-profiler";
-+    rev = "24559407783b46a20095813ba1d02ef4ad305089";
-+    sha256 = "Iv8TJCFOv7i0+or2ERpgDpEmFbE7Y99UE4ysfv+iGQU=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    psutil
-+    prefixed
-+    gnumake-tokenpool
-+  ];
-+
-+  setupHook = writeText "setup-hook.sh" ''
-+    startNixBuildProfiler() {
-+      echo "Starting nix-build-profiler"
-+      nix-build-profiler &
-+    }
-+    prePhases+=" startNixBuildProfiler"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Profile CPU and memory usage of nix-build";
-+    longDescription = ''
-+      Usage:
-+
-+      ```nix
-+      mkDerivation {
-+        nativeBuildInputs = [ nix-build-profiler ];
-+      }
-+      ```
-+    '';
-+    homepage = "https://github.com/milahu/nix-build-profiler";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ milahu ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aef1b0d68b91..63d4ef98b118 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34352,6 +34352,10 @@ with pkgs;
- 
-   nix-simple-deploy = callPackage ../tools/package-management/nix-simple-deploy { };
- 
-+  nix-build-profiler = callPackage ../development/python-modules/nix-build-profiler {
-+    inherit (python3Packages) buildPythonPackage psutil prefixed gnumake-tokenpool;
-+  };
-+
-   alejandra = callPackage ../tools/nix/alejandra { };
- 
-   nixfmt = haskell.lib.compose.justStaticExecutables haskellPackages.nixfmt;
+```
+#   Failed test 'stderr_like: src/feh --list test/ok/gif test/ok/jpg test/ok/png test/ok/pnm test/fail/gif test/fail/jpg test/fail/png test/fail/pnm, (?^:feh WARNING: test/fail/... \- No Imlib2 loader for that file format\n)'
+#   at test/feh.t line 104.  
+#                   'feh WARNING: While loading test/fail/pnm - Unknown error (15)
+# feh WARNING: While loading test/fail/png - Unknown error (15)
+# feh WARNING: While loading test/fail/jpg - Unknown error (15)
+# feh WARNING: While loading test/fail/gif - Unknown error (15)
+# '
+#     doesn't match '(?^:feh WARNING: test/fail/... \- No Imlib2 loader for that file format\n)'
+```
+...
+```
+test/feh.t ..... 62/73 # Looks like you failed 10 tests of 73.
+test/feh.t ..... Dubious, test returned 10 (wstat 2560, 0xa00)
+Failed 10/73 subtests 
+test/mandoc.t .. # mandoc not installed, test skipped. This is NOT fatal.
+test/mandoc.t .. ok
+
+Test Summary Report
+-------------------
+test/feh.t   (Wstat: 2560 Tests: 73 Failed: 10)
+  Failed tests:  23, 26, 29, 32, 35, 38, 41, 44, 47, 53
+  Non-zero exit status: 10
+Files=2, Tests=74,  1 wallclock secs ( 0.04 usr  0.01 sys +  0.41 cusr  0.43 csys =  0.89 CPU)
+Result: FAIL
+```
+
+Could imlib2 have just changed the error it returns?
