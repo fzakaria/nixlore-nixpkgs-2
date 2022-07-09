@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: build from source
-Date: Sat, 09 Jul 2022 15:57:19 +0000
-Message-ID: <180798.c1179565884@nixpkgs.nixlore.dev>
-In-Reply-To: <180798@nixpkgs.nixlore.dev>
-References: <180798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: Provide an update script.
+Date: Sat, 09 Jul 2022 16:03:42 +0000
+Message-ID: <180827.c1179566755@nixpkgs.nixlore.dev>
+In-Reply-To: <180827@nixpkgs.nixlore.dev>
+References: <180827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180798#issuecomment-1179565884
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180827#issuecomment-1179566755
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ERRO[0007] Could not find `index.html` template          error="open index.html: file does not exist" requestId=nyx/r0OiTXJ8Ai-000002
+> Another note is that I'm against keeping the version and the hash in that
+> single JSON file since I like having the version and hash declared in the
+> same place as the rest of the extensions and such.
 
-As expected, we also need a source build for the web components.
+What do you have in mind then ? How would you see the thing ideally ?
