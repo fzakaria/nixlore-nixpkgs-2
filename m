@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 5.10.4.2845 -> 5.10.6.3192 on x86_64-linux
-Date: Fri, 08 Jul 2022 15:23:45 +0000
-Message-ID: <174281.c1179109674@nixpkgs.nixlore.dev>
-In-Reply-To: <174281@nixpkgs.nixlore.dev>
-References: <174281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: 16.2.7 -> 16.2.9
+Date: Sat, 09 Jul 2022 12:06:07 +0000
+Message-ID: <174430.c1179532305@nixpkgs.nixlore.dev>
+In-Reply-To: <174430@nixpkgs.nixlore.dev>
+References: <174430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174281#issuecomment-1179109674
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174430#issuecomment-1179532305
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #180735 for `release-22.05`.
+Rebased against master and reran all tests. looks good to me.
