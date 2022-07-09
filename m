@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.regenmaschine: 2022.06.1 -> 2022.07.0
-Date: Sat, 09 Jul 2022 03:48:21 +0000
-Message-ID: <180765.r1033475728@nixpkgs.nixlore.dev>
-In-Reply-To: <180765@nixpkgs.nixlore.dev>
-References: <180765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.rns: 0.3.9 -> 0.3.10
+Date: Sat, 09 Jul 2022 03:51:51 +0000
+Message-ID: <180767.r1033475940@nixpkgs.nixlore.dev>
+In-Reply-To: <180767@nixpkgs.nixlore.dev>
+References: <180767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180765#pullrequestreview-1033475728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180767#pullrequestreview-1033475940
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,13 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 180765 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 180767 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
 
-- home-assistant-component-tests.rainmachine
-- python310Packages.regenmaschine
-- python39Packages.regenmaschine
+- python310Packages.lxmf
+- python310Packages.nomadnet
+- python310Packages.rns
+- python39Packages.lxmf
+- python39Packages.nomadnet
+- python39Packages.rns
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
