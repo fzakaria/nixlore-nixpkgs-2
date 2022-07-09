@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.nocrypto: remove at 0.5.4
-Date: Sat, 09 Jul 2022 12:24:03 +0000
-Message-ID: <180742.merged.1657369443@nixpkgs.nixlore.dev>
-In-Reply-To: <180742@nixpkgs.nixlore.dev>
-References: <180742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] logrotate: fix config check without sandbox
+Date: Sat, 09 Jul 2022 12:26:54 +0000
+Message-ID: <180850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180742
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180850
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4cb9de838b79c6022ae24ba9473fda9b2ce5f7c.
+Bot-based backport to `release-22.05`, triggered by a label in #180778.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180850
+base-commit: febe67fb0f6b56724500f3dfe2be0cb36b769738
