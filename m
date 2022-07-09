@@ -1,27 +1,15 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "fx-chun" <fx-chun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: build from source
-Date: Sat, 09 Jul 2022 20:46:55 +0000
-Message-ID: <180798.rc917307103@nixpkgs.nixlore.dev>
-In-Reply-To: <180798.rc917258853@nixpkgs.nixlore.dev>
-References: <180798@nixpkgs.nixlore.dev> <180798.rc917258853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux/kernel/manual-config: apply randstruct patch only if < 5.19
+Date: Sat, 09 Jul 2022 20:48:14 +0000
+Message-ID: <180750.c1179604557@nixpkgs.nixlore.dev>
+In-Reply-To: <180750@nixpkgs.nixlore.dev>
+References: <180750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180798#discussion_r917307103
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180750#issuecomment-1179604557
+X-GitHub-Login: fx-chun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-> @@ -1,48 +1,40 @@
-> [...]
->    passthru.tests.navidrome = nixosTests.navidrome;
->  
->    meta = {
->      description = "Navidrome Music Server and Streamer compatible with Subsonic/Airsonic";
->      homepage = "https://www.navidrome.org/";
-> -    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
->      license = licenses.gpl3Only;
->      platforms = [ "x86_64-linux" "aarch64-linux" ];
-
-Expanded to platforms.linux
+Should we reapply it to `scripts/gen-randstruct-seed.sh`? Looks like it was moved.
