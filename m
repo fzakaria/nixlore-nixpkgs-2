@@ -1,43 +1,30 @@
-From: =?utf-8?q?Sebastian_Reu=C3=9Fe?= <seb@schattenkopie.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sgrep: add smoke test
-Date: Sat, 09 Jul 2022 16:50:24 +0000
-Message-ID: <180874.patch.37681056c20e@nixpkgs.nixlore.dev>
-In-Reply-To: <180874@nixpkgs.nixlore.dev>
-References: <180874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.holoviews: 1.14.9 -> 1.15.0
+Date: Sat, 09 Jul 2022 16:59:57 +0000
+Message-ID: <180869.r1033552868@nixpkgs.nixlore.dev>
+In-Reply-To: <180869@nixpkgs.nixlore.dev>
+References: <180869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180874/commits/37681056c20e48fdbca2e0c4701fe4d09d2afbc6
-X-GitHub-Login: eigengrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180869#pullrequestreview-1033552868
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/sgrep/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/text/sgrep/default.nix b/pkgs/tools/text/sgrep/default.nix
-index d7dc04645c33..f3d23d166696 100644
---- a/pkgs/tools/text/sgrep/default.nix
-+++ b/pkgs/tools/text/sgrep/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, lib, m4, makeWrapper }:
-+{ stdenv, sgrep, fetchurl, runCommand, lib, m4, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   pname = "sgrep";
-@@ -16,6 +16,14 @@ stdenv.mkDerivation rec {
-       --prefix PATH : ${lib.makeBinPath [ m4 ]}
-   '';
- 
-+  passthru.tests.smokeTest = runCommand "test-sgrep" { } ''
-+    expr='"<foo>" __ "</foo>"'
-+    data="<foo>1</foo><bar>2</bar>"
-+    ${sgrep}/bin/sgrep "$expr" <<<$data >$out
-+    read result <$out
-+    [[ $result = 1 ]]
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://www.cs.helsinki.fi/u/jjaakkol/sgrep.html";
-     description = "A grep for structured text formats such as XML";
+LGTM
+
+Result of nixpkgs-review pr 180869 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
+
+- python310Packages.datashader
+- python310Packages.holoviews
+- python310Packages.hvplot
+- python310Packages.nbsmoke
+- python39Packages.datashader
+- python39Packages.holoviews
+- python39Packages.hvplot
+- python39Packages.nbsmoke
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
