@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [22.05] Unbreak conan (upgrade pyjwt, conan)
-Date: Sat, 09 Jul 2022 11:08:43 +0000
-Message-ID: <178579.c1179525308@nixpkgs.nixlore.dev>
-In-Reply-To: <178579@nixpkgs.nixlore.dev>
-References: <178579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xnotify: init at unstable-2022-02-18
+Date: Sat, 09 Jul 2022 13:13:41 +0000
+Message-ID: <178814.c1179543365@nixpkgs.nixlore.dev>
+In-Reply-To: <178814@nixpkgs.nixlore.dev>
+References: <178814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178579#issuecomment-1179525308
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178814#issuecomment-1179543365
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pyjwt update [isn't liked by homeassistant](https://hydra.nixos.org/build/183293075).  There might be more, though all hopefully trivial to resolve.  /cc e.g. @mweinelt I guess and /cc PR #180752
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/978
