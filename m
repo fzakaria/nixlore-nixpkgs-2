@@ -1,27 +1,22 @@
-From: "xbreak" <xbreak@users.noreply.github.com>
+From: "sigprof" <sigprof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: evolution-ews: Crashes in GNOME
-Date: Tue, 05 Jul 2022 08:23:18 +0000
-Message-ID: <140853.c1174765367@nixpkgs.nixlore.dev>
-In-Reply-To: <140853@nixpkgs.nixlore.dev>
-References: <140853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-bin: HTTPS for homepage and updateScript
+Date: Sun, 10 Jul 2022 21:50:47 +0000
+Message-ID: <140658.c1179806173@nixpkgs.nixlore.dev>
+In-Reply-To: <140658@nixpkgs.nixlore.dev>
+References: <140658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140853#issuecomment-1174765367
-X-GitHub-Login: xbreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140658#issuecomment-1179806173
+X-GitHub-Login: sigprof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue is still present on NixOS 22.05.
+Maybe that obscure `xidel` tool should finally be replaced with something like this:
+```sh
+curl --silent -o "$HOME/index.html" "$url"
 
+xmllint --html --xpath '//a/text()' "$HOME/index.html" | \
+  ...
 ```
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.49, NixOS, 22.05 (Quokka), 22.05.1322.915f5a5b3cc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(test) `"home-manager-22.05.tar.gz, nixpkgs-unstable"`
- - channels(root): `"nixos-22.05.1322.915f5a5b3cc"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+This code would require `libxml2.bin` instead of `xidel`.
