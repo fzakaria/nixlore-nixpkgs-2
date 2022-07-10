@@ -1,43 +1,35 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sdnotify-wrapper: mark as Linux-only
-Date: Sun, 10 Jul 2022 03:40:41 +0000
-Message-ID: <180921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdnotify-wrapper: mark as Linux-only
+Date: Sun, 10 Jul 2022 03:40:42 +0000
+Message-ID: <180921.patch.8211c55ec208@nixpkgs.nixlore.dev>
+In-Reply-To: <180921@nixpkgs.nixlore.dev>
+References: <180921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180921/commits/8211c55ec20824602f43a1c8aeba9dd7d413e6c3
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Set platforms to only linux.
-
-The derivation is in pkgs/os-specific/linux.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It's in pkgs/os-specific/linux.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180921
-base-commit: d603763bcda8db13a568d5c38ae492f6c73f0e4f
+ pkgs/os-specific/linux/sdnotify-wrapper/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/sdnotify-wrapper/default.nix b/pkgs/os-specific/linux/sdnotify-wrapper/default.nix
+index c6122910922f..b4b6a7f42a7e 100644
+--- a/pkgs/os-specific/linux/sdnotify-wrapper/default.nix
++++ b/pkgs/os-specific/linux/sdnotify-wrapper/default.nix
+@@ -12,10 +12,9 @@ in runCommandCC "sdnotify-wrapper" {
+    outputs = [ "bin" "doc" "out" ];
+ 
+    meta = {
+-     broken = stdenv.isDarwin;
+      homepage = "https://skarnet.org/software/misc/sdnotify-wrapper.c";
+      description = "Use systemd sd_notify without having to link against libsystemd";
+-     platforms = lib.platforms.all;
++     platforms = lib.platforms.linux;
+      license = lib.licenses.isc;
+      maintainers = with lib.maintainers; [ Profpatsch ];
+    };
