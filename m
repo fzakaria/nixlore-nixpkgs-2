@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt `mkDerivation` is slightly broken, redundant and should be deprecated
-Date: Sun, 10 Jul 2022 15:04:52 +0000
-Message-ID: <180841.c1179745170@nixpkgs.nixlore.dev>
-In-Reply-To: <180841@nixpkgs.nixlore.dev>
-References: <180841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspberrypi-bootloader: Update doc URL for config.txt options
+Date: Sun, 10 Jul 2022 15:05:18 +0000
+Message-ID: <180991.r1033648481@nixpkgs.nixlore.dev>
+In-Reply-To: <180991@nixpkgs.nixlore.dev>
+References: <180991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180841#issuecomment-1179745170
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180991#pullrequestreview-1033648481
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it is on its way out, so we should probably then just clean up the remaining expressions.
-
-Is it possible to just change every occurrence of `mkDerivation` to `stdenv.mkDerivation`, then?
+Looks good
