@@ -1,17 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] untrunc-anthwlock: fix build on darwin and ensure optimized builds
-Date: Sun, 10 Jul 2022 11:48:55 +0000
-Message-ID: <180924.r1033626825@nixpkgs.nixlore.dev>
-In-Reply-To: <180924@nixpkgs.nixlore.dev>
-References: <180924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] coan: fix build on darwin
+Date: Sun, 10 Jul 2022 11:51:35 +0000
+Message-ID: <180981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180924#pullrequestreview-1033626825
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180981
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #180925.
 
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180981
+base-commit: 22ea849b5fc9dc3f9e013598259b943c0fe4755b
