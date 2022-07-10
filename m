@@ -1,78 +1,79 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/20] rustpython: fix build on x86_64-darwin
-Date: Sun, 10 Jul 2022 04:54:23 +0000
-Message-ID: <180931.patch.b6f49f880620@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/20] bullet-roboschool: fix build on x86_64-darwin
+Date: Sun, 10 Jul 2022 04:54:24 +0000
+Message-ID: <180931.patch.aba4ef7c613a@nixpkgs.nixlore.dev>
 In-Reply-To: <180931@nixpkgs.nixlore.dev>
 References: <180931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180931/commits/b6f49f880620d93630c25c0500da493f20d64469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180931/commits/aba4ef7c613abe4f66da4838d51aa358a7d57d63
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../interpreters/python/default.nix           |  4 ++--
- .../python/rustpython/default.nix             | 19 ++++++++++---------
- 2 files changed, 12 insertions(+), 11 deletions(-)
+ .../bullet/argument-outside-range.patch       | 26 +++++++++++++++++++
+ .../libraries/bullet/roboschool-fork.nix      | 10 ++++---
+ 2 files changed, 32 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/libraries/bullet/argument-outside-range.patch
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index b3775c3d42ab..5760beeb4396 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -299,8 +299,8 @@ in {
-     inherit passthruFun;
-   };
+diff --git a/pkgs/development/libraries/bullet/argument-outside-range.patch b/pkgs/development/libraries/bullet/argument-outside-range.patch
+new file mode 100644
+index 000000000000..a1ac363cfa4d
+--- /dev/null
++++ b/pkgs/development/libraries/bullet/argument-outside-range.patch
+@@ -0,0 +1,26 @@
++diff --git a/src/Bullet3Common/b3Vector3.h b/src/Bullet3Common/b3Vector3.h
++index 50504c7f7..dee61c400 100644
++--- a/src/Bullet3Common/b3Vector3.h
+++++ b/src/Bullet3Common/b3Vector3.h
++@@ -39,7 +39,7 @@ subject to the following restrictions:
++ #endif
++ 
++ 
++-#define B3_SHUFFLE(x,y,z,w) ((w)<<6 | (z)<<4 | (y)<<2 | (x))
+++#define B3_SHUFFLE(x, y, z, w) (((w) << 6 | (z) << 4 | (y) << 2 | (x)) & 0xff)
++ //#define b3_pshufd_ps( _a, _mask ) (__m128) _mm_shuffle_epi32((__m128i)(_a), (_mask) )
++ #define b3_pshufd_ps( _a, _mask ) _mm_shuffle_ps((_a), (_a), (_mask) )
++ #define b3_splat3_ps( _a, _i ) b3_pshufd_ps((_a), B3_SHUFFLE(_i,_i,_i, 3) )
++diff --git a/src/LinearMath/btVector3.h b/src/LinearMath/btVector3.h
++index 8d0b73f88..f3be485da 100644
++--- a/src/LinearMath/btVector3.h
+++++ b/src/LinearMath/btVector3.h
++@@ -39,7 +39,7 @@ subject to the following restrictions:
++ #endif
++ 
++ 
++-#define BT_SHUFFLE(x,y,z,w) ((w)<<6 | (z)<<4 | (y)<<2 | (x))
+++#define BT_SHUFFLE(x, y, z, w) (((w) << 6 | (z) << 4 | (y) << 2 | (x)) & 0xff)
++ //#define bt_pshufd_ps( _a, _mask ) (__m128) _mm_shuffle_epi32((__m128i)(_a), (_mask) )
++ #define bt_pshufd_ps( _a, _mask ) _mm_shuffle_ps((_a), (_a), (_mask) )
++ #define bt_splat3_ps( _a, _i ) bt_pshufd_ps((_a), BT_SHUFFLE(_i,_i,_i, 3) )
+diff --git a/pkgs/development/libraries/bullet/roboschool-fork.nix b/pkgs/development/libraries/bullet/roboschool-fork.nix
+index ac8433fc77ac..c78d9c5bd6d5 100644
+--- a/pkgs/development/libraries/bullet/roboschool-fork.nix
++++ b/pkgs/development/libraries/bullet/roboschool-fork.nix
+@@ -21,7 +21,12 @@ stdenv.mkDerivation {
+   buildInputs = lib.optionals stdenv.isLinux [ libGLU libGL freeglut ]
+     ++ lib.optionals stdenv.isDarwin [ Cocoa OpenGL ];
  
--  rustpython = callPackage ./rustpython/default.nix {
--    inherit (darwin.apple_sdk.frameworks) SystemConfiguration;
-+  rustpython = darwin.apple_sdk_11_0.callPackage ./rustpython/default.nix {
-+    inherit (darwin.apple_sdk_11_0.frameworks) SystemConfiguration;
-   };
- 
- })
-diff --git a/pkgs/development/interpreters/python/rustpython/default.nix b/pkgs/development/interpreters/python/rustpython/default.nix
-index ad4382203223..4ba69d6552e6 100644
---- a/pkgs/development/interpreters/python/rustpython/default.nix
-+++ b/pkgs/development/interpreters/python/rustpython/default.nix
-@@ -4,6 +4,7 @@
- , fetchFromGitHub
- , SystemConfiguration
- , python3
-+, fetchpatch
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -17,6 +18,15 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "sha256-YwGfXs3A5L/18mHnnWubPU3Y8EI9uU3keJ2HJnnTwv0=";
-   };
- 
+-  patches = [ ./gwen-narrowing.patch ];
 +  patches = [
-+    # Patched needed because this version does not build with recent versions of Rust.
-+    # See: https://github.com/RustPython/RustPython/issues/3614
-+    (fetchpatch {
-+      url = "https://github.com/RustPython/RustPython/commit/61f7d241c0d7acca626a8e932b71e8ac5871362d.patch";
-+      hash = "sha256-+2xlu+/etzCxkP/6Z1n+FwsAM6m+uPCriOoYuEI1j1U=";
-+    })
++    ./gwen-narrowing.patch
++    # Fixes `error: argument value 10880 is outside the valid range [0, 255] [-Wargument-outside-range]` on Darwin.
++    # Adapted from the fork’s upstream since the fork itself has not been updated.
++    ./argument-outside-range.patch
 +  ];
-+
-   cargoHash = "sha256-T85kiPG80oZ4mwpb8Ag40wDHKx2Aens+gM7NGXan5lM=";
  
-   # freeze the stdlib into the rustpython binary
-@@ -31,14 +41,5 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://rustpython.github.io";
-     license = licenses.mit;
-     maintainers = with maintainers; [ prusnak ];
--
--    # TODO: Remove once nixpkgs uses newer SDKs that supports '*at' functions.
--    # Probably macOS SDK 10.13 or later. Check the current version in
--    # .../os-specific/darwin/apple-sdk/default.nix
--    #
--    # From the build logs:
--    #
--    # > Undefined symbols for architecture x86_64: "_utimensat"
--    broken = stdenv.isDarwin && stdenv.isx86_64;
+   postPatch = lib.optionalString stdenv.isDarwin ''
+     sed -i 's/FIND_PACKAGE(OpenGL)//' CMakeLists.txt
+@@ -51,8 +56,5 @@ stdenv.mkDerivation {
+     homepage = "http://bulletphysics.org";
+     license = licenses.zlib;
+     platforms = platforms.unix;
+-    # /tmp/nix-build-bullet-2019-03-27.drv-0/source/src/Bullet3Common/b3Vector3.h:297:7: error: argument value 10880 is outside the valid range [0, 255] [-Wargument-outside-range]
+-    #                 y = b3_splat_ps(y, 0x80);
+-    broken = (stdenv.isDarwin && stdenv.isx86_64);
    };
  }
