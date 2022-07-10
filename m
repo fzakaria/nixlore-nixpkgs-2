@@ -1,30 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-22.05] bun: init at 0.1.1
-Date: Sun, 10 Jul 2022 04:36:45 +0000
-Message-ID: <180900.rc917338169@nixpkgs.nixlore.dev>
-In-Reply-To: <180900.patch.5195c8446f8e@nixpkgs.nixlore.dev>
-References: <180900@nixpkgs.nixlore.dev> <180900.patch.5195c8446f8e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coan: fix build on darwin
+Date: Sun, 10 Jul 2022 04:38:26 +0000
+Message-ID: <180925.c1179654912@nixpkgs.nixlore.dev>
+In-Reply-To: <180925@nixpkgs.nixlore.dev>
+References: <180925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180900#discussion_r917338169
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180925#issuecomment-1179654912
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://bun.sh";
-> +    changelog = "https://github.com/Jarred-Sumner/bun/releases/tag/bun-v${version}";
-> +    description = "Incredibly fast JavaScript runtime, bundler, transpiler and package manager – all in one";
-> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+Result of `nixpkgs-review pr 180925` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-As ofborg pointed out we don't have #161098 in 22.05
+  1 package built:
 
-```suggestion
-```
+- coan
