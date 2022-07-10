@@ -1,27 +1,43 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jtag-remote-server: init at unstable-2022-06-09
-Date: Sun, 10 Jul 2022 17:35:50 +0000
-Message-ID: <180810.rc917425739@nixpkgs.nixlore.dev>
-In-Reply-To: <180810.patch.72259eaf9b32@nixpkgs.nixlore.dev>
-References: <180810@nixpkgs.nixlore.dev> <180810.patch.72259eaf9b32@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] aqbanking: 6.3.0 -> 6.5.0; gwenhyfar: 5.6.0 -> 5.9.0; libchipcard: 5.0.4 -> 5.1.6
+Date: Sun, 10 Jul 2022 17:40:20 +0000
+Message-ID: <181002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180810#discussion_r917425739
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181002
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/jtag-remote-server/default.nix b/pkgs/development/embedded/jtag-remote-server/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    rev = "917d8d298423ba1aa6e75aa92e009b7f27f74a57";
-> +    hash = "sha256-Jy0OyRgn9SYpjP3HYWPvRirfxXk4/vMYvZuI3XpPtBw=";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake pkg-config ];
-> +  buildInputs = [ libftdi1 ];
-> +
-> +  meta = with lib; {
+###### Description of changes
 
-Would you mind setting `meta.platforms` as well?
+https://www.aquamaniac.de/rdm/news/32
+https://www.aquamaniac.de/rdm/news/31
+https://www.aquamaniac.de/rdm/news/30
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181002
+base-commit: 3137fb373e36e39f605d44f97cb0f7807deefd1c
