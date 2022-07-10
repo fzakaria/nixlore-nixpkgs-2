@@ -1,41 +1,74 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-public-api: init 0.12.2
-Date: Sun, 10 Jul 2022 08:51:36 +0000
-Message-ID: <180943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-public-api: init 0.12.2
+Date: Sun, 10 Jul 2022 08:51:37 +0000
+Message-ID: <180943.patch.a2d05bac4024@nixpkgs.nixlore.dev>
+In-Reply-To: <180943@nixpkgs.nixlore.dev>
+References: <180943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180943/commits/a2d05bac402454f365a3afa0143ac18e2cf464d9
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ .../tools/rust/cargo-public-api/default.nix   | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/cargo-public-api/default.nix
 
-This tool only works on nightly rust, should it be somehow marked? I can compile it with stable rust (AFAICS), but it does not run if no nightly toolchain is installed.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/180943
-base-commit: dee4dc75398acdbe0fdf8e2091ab7c38d386cd72
+diff --git a/pkgs/development/tools/rust/cargo-public-api/default.nix b/pkgs/development/tools/rust/cargo-public-api/default.nix
+new file mode 100644
+index 000000000000..ef4f8dcb2fb2
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-public-api/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, rustPlatform
++, fetchCrate
++, pkg-config
++, openssl
++, stdenv
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-public-api";
++  version = "0.12.2";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-ZpzR6A9mV6ARz2+SedVtLjNANOEj8Ks09AWcQooltug=";
++  };
++
++  cargoSha256 = "sha256-8BZ1fPzRSJysyLCmoMxk+8xOfmfIs7viHFCeSfnxvt8=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
++
++  # Tests fail
++  doCheck = false;
++
++  meta = with lib; {
++    description = "List and diff the public API of Rust library crates between releases and commits. Detect breaking API changes and semver violations";
++    homepage = "https://github.com/Enselic/cargo-public-api";
++    license = licenses.mit;
++    maintainers = with maintainers; [ matthiasbeyer ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1c384a14b817..afd824ad93c1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14142,6 +14142,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  cargo-public-api = callPackage ../development/tools/rust/cargo-public-api { };
++
+   crate2nix = callPackage ../development/tools/rust/crate2nix { };
+ 
+   convco = callPackage ../development/tools/convco {
