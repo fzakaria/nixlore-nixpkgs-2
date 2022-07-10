@@ -1,19 +1,19 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: use Apple SDK 11 for all darwin systems
-Date: Sun, 10 Jul 2022 08:52:28 +0000
-Message-ID: <180941.c1179686025@nixpkgs.nixlore.dev>
-In-Reply-To: <180941@nixpkgs.nixlore.dev>
-References: <180941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.panflute: 2.1.3 -> 2.1.5
+Date: Sun, 10 Jul 2022 08:55:42 +0000
+Message-ID: <180905.r1033609904@nixpkgs.nixlore.dev>
+In-Reply-To: <180905@nixpkgs.nixlore.dev>
+References: <180905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180941#issuecomment-1179686025
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180905#pullrequestreview-1033609904
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180941` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- sumneko-lua-language-server
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
