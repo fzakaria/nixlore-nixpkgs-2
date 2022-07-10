@@ -1,49 +1,79 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tdlib-purple: init at 0.8.1, telegram-purple: remove
-Date: Sun, 10 Jul 2022 10:08:04 +0000
-Message-ID: <180957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] telegram-purple: remove
+Date: Sun, 10 Jul 2022 10:08:05 +0000
+Message-ID: <180957.patch.99ebc20c1ec7@nixpkgs.nixlore.dev>
+In-Reply-To: <180957@nixpkgs.nixlore.dev>
+References: <180957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180957/commits/99ebc20c1ec7e7e96f85d6354a2e1162074d3def
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-From https://github.com/majn/telegram-purple:
-> telegram-purple is now totally broken, as is every [libtgl](https://github.com/vysheng/tgl)-based application. Please use [tdlib-purple](https://github.com/ars3niy/tdlib-purple) instead.
-> This project is abandoned.
-
-(Just in case, libtgl is not updated since 2016.)
-
-tdlib-purple is based on tdlib (official library for building Telegram clients).
-
-Voip support disabled, since [libtgvoip](https://github.com/telegramdesktop/libtgvoip) is not packaged for nixpkgs.
-
-Previous PR #108181
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180957
-base-commit: cbfd288fd1494dca775019fe4973d190e920fdd0
+ .../telegram-purple/default.nix               | 41 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 2 files changed, 42 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/pidgin-plugins/telegram-purple/default.nix
+
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/telegram-purple/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/telegram-purple/default.nix
+deleted file mode 100644
+index 6f7aab564fac..000000000000
+--- a/pkgs/applications/networking/instant-messengers/pidgin-plugins/telegram-purple/default.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, pidgin, libwebp, libgcrypt, gettext } :
+-
+-stdenv.mkDerivation rec {
+-  pname = "telegram-purple";
+-  version = "1.3.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "majn";
+-    repo = "telegram-purple";
+-    rev = "v${version}";
+-    sha256 = "sha256-14VzCMvzAEmye0N98r+P+ub5CeA9vu8c/xqefuWVI10=";
+-  };
+-
+-  NIX_CFLAGS_COMPILE = "-Wno-error=cast-function-type";
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ pidgin libwebp libgcrypt gettext ];
+-
+-  preConfigure = ''
+-    sed -i "s|/etc/telegram-purple/server.tglpub|$out/lib/purple-2/server.tglpub|g" telegram-purple.c
+-    echo "#define GIT_COMMIT \"${builtins.substring 0 10 src.rev}\"" > commit.h
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/lib/purple-2/
+-    cp bin/*.so $out/lib/purple-2/ #*/
+-    cp tg-server.tglpub $out/lib/purple-2/server.tglpub
+-    mkdir -p $out/pixmaps/pidgin/protocols/{16,22,48}
+-    cp imgs/telegram16.png $out/pixmaps/pidgin/protocols/16
+-    cp imgs/telegram22.png $out/pixmaps/pidgin/protocols/22
+-    cp imgs/telegram48.png $out/pixmaps/pidgin/protocols/48
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/majn/telegram-purple";
+-    description = "Telegram for Pidgin / libpurple";
+-    license = licenses.gpl2;
+-    maintainers = [ maintainers.jagajaga ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c05be7583114..cd6c144fd129 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29468,7 +29468,6 @@ with pkgs;
+ 
+   purple-xmpp-http-upload = callPackage ../applications/networking/instant-messengers/pidgin-plugins/purple-xmpp-http-upload { };
+ 
+-  telegram-purple = callPackage ../applications/networking/instant-messengers/pidgin-plugins/telegram-purple { };
+ 
+   toxprpl = callPackage ../applications/networking/instant-messengers/pidgin-plugins/tox-prpl {
+     libtoxcore = libtoxcore-new;
