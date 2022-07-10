@@ -1,15 +1,15 @@
-From: "snicket2100" <snicket2100@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymodes: init at 2.11
-Date: Sun, 10 Jul 2022 10:07:09 +0000
-Message-ID: <180829.c1179697307@nixpkgs.nixlore.dev>
-In-Reply-To: <180829@nixpkgs.nixlore.dev>
-References: <180829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.panflute: 2.1.3 -> 2.1.5
+Date: Sun, 10 Jul 2022 10:08:04 +0000
+Message-ID: <180905.merged.1657447684@nixpkgs.nixlore.dev>
+In-Reply-To: <180905@nixpkgs.nixlore.dev>
+References: <180905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180829#issuecomment-1179697307
-X-GitHub-Login: snicket2100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180905
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @fabaff, I have applied all of your comments.
+Merged into master as 5f43d8b088d3771274bcfb69d3c7435b1121ac88.
