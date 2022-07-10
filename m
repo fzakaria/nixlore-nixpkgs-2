@@ -1,42 +1,46 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] odyssey: 1.2 -> 1.3
-Date: Sun, 10 Jul 2022 18:22:06 +0000
-Message-ID: <181008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] odyssey: 1.2 -> 1.3
+Date: Sun, 10 Jul 2022 18:22:07 +0000
+Message-ID: <181008.patch.0f77809f6e45@nixpkgs.nixlore.dev>
+In-Reply-To: <181008@nixpkgs.nixlore.dev>
+References: <181008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181008/commits/0f77809f6e45efed9dd6c22bfa98e108c69cf228
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 https://github.com/yandex/odyssey/releases/tag/1.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181008
-base-commit: 9204ccd1c9677596751b18badcf653d5435d2475
+ pkgs/tools/misc/odyssey/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/odyssey/default.nix b/pkgs/tools/misc/odyssey/default.nix
+index f154cffa9c6b..f0a59e1d0aae 100644
+--- a/pkgs/tools/misc/odyssey/default.nix
++++ b/pkgs/tools/misc/odyssey/default.nix
+@@ -1,18 +1,18 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, openssl, postgresql }:
++{ lib, stdenv, fetchFromGitHub, cmake, openssl, postgresql, zstd }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "odyssey";
+-  version = "1.2";
++  version = "1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "yandex";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-wxENqB9CmRVsQY9jTPUlpdiXpuqoU/2hRCY41f9uH3A=";
++    sha256 = "sha256-1ALTKRjpKmmFcAuhmgpcbJBkNuUlTyau8xWDRHh7gf0=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ openssl postgresql ];
++  buildInputs = [ openssl postgresql zstd ];
+   cmakeFlags = [ "-DPQ_LIBRARY=${postgresql.lib}/lib" ];
+ 
+   installPhase = ''
