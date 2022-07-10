@@ -1,58 +1,40 @@
-From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] voms: default to symlink $out/etc to /etc
-Date: Sun, 10 Jul 2022 19:12:19 +0000
-Message-ID: <181010.patch.f0b4a5da4780@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] xrootd: 5.4.2 -> 5.4.3
+Date: Sun, 10 Jul 2022 19:12:20 +0000
+Message-ID: <181010.patch.e2e8e3818606@nixpkgs.nixlore.dev>
 In-Reply-To: <181010@nixpkgs.nixlore.dev>
 References: <181010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181010/commits/f0b4a5da478003f11da0aaaa38be02afacd4e4d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181010/commits/e2e8e38186060cf7af23bcb813c0506afc2ca965
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fix build with openssl 3
 ---
- pkgs/tools/networking/voms/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/tools/networking/xrootd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/voms/default.nix b/pkgs/tools/networking/voms/default.nix
-index 2dd5643e740b..a16648b9a833 100644
---- a/pkgs/tools/networking/voms/default.nix
-+++ b/pkgs/tools/networking/voms/default.nix
-@@ -11,6 +11,10 @@
- , gsoap
- , openssl
- , zlib
-+  # Configuration overridable with .override
-+  # If not null, the builder will
-+  # move "$out/etc" to "$out/etc.orig" and symlink "$out/etc" to externalEtc.
-+, externalEtc ? "/etc"
- }:
+diff --git a/pkgs/tools/networking/xrootd/default.nix b/pkgs/tools/networking/xrootd/default.nix
+index 0dc5c7a5eb04..17e9f660ac0d 100644
+--- a/pkgs/tools/networking/xrootd/default.nix
++++ b/pkgs/tools/networking/xrootd/default.nix
+@@ -20,14 +20,14 @@
  
- stdenv.mkDerivation rec{
-@@ -24,6 +28,10 @@ stdenv.mkDerivation rec{
-     hash = "sha256-FG4fHO2lsQ3t/ZaKT9xY+xqdQHfdtzi5ULtxLhdPnss=";
+ stdenv.mkDerivation rec {
+   pname = "xrootd";
+-  version = "5.4.2";
++  version = "5.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "xrootd";
+     repo = "xrootd";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "sha256-k6uAJbUhpwnRrSeGn4JQiHDBrGJNQDf5vG2a+je5ByU=";
++    hash = "sha256-BlMYm4ffSpUxqMjlDVZC59KOuLvwsk/BeBB3VBjAwjs=";
    };
  
-+  passthru = {
-+    inherit externalEtc;
-+  };
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     bison
-@@ -59,6 +67,13 @@ stdenv.mkDerivation rec{
-     "--with-gsoap-wsdl2h=${gsoap}/bin/wsdl2h"
-   ];
- 
-+  postFixup = ''
-+    ${lib.optionalString (externalEtc != null) ''
-+      mv "$out"/etc{,.orig}
-+      ln -s ${lib.escapeShellArg externalEtc} "$out/etc"
-+    ''}
-+  '';
-+
-   meta = with lib; {
-     description = "The C/C++ VOMS server, client and APIs v2.x";
-     homepage = "https://italiangrid.github.io/voms/";
+   outputs = [ "bin" "out" "dev" "man" ];
