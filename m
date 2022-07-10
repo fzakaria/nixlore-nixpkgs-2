@@ -1,41 +1,32 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "Ivan Jager" <aij+git@mrph.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raspberrypi-bootloader: Update doc URL for config.txt options
-Date: Sun, 10 Jul 2022 15:01:58 +0000
-Message-ID: <180991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raspberrypi-bootloader: Update doc URL for config.txt options
+Date: Sun, 10 Jul 2022 15:01:59 +0000
+Message-ID: <180991.patch.34aa4fe7a9b4@nixpkgs.nixlore.dev>
+In-Reply-To: <180991@nixpkgs.nixlore.dev>
+References: <180991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180991/commits/34aa4fe7a9b48c7e81c56f6f3f758726c619cf80
 X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The old URL was redirecting to more generic Rasbperry Pi documentation.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180991
-base-commit: 3ea8ed7d7e3fcba3d8e9286175077544c6f5faf9
+ nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
+index 1023361f0b1f..367feb5e88ec 100644
+--- a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
++++ b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
+@@ -86,7 +86,7 @@ in
+         type = types.nullOr types.lines;
+         description = ''
+           Extra options that will be appended to <literal>/boot/config.txt</literal> file.
+-          For possible values, see: https://www.raspberrypi.org/documentation/configuration/config-txt/
++          For possible values, see: https://www.raspberrypi.com/documentation/computers/config_txt.html
+         '';
+       };
+     };
