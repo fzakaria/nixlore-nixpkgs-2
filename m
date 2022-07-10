@@ -1,50 +1,149 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/20]_x86=5F64-darwin:_fix_packages_that_won=E2=80=99t_?= =?utf-8?q?build?=
-Date: Sun, 10 Jul 2022 04:54:14 +0000
-Message-ID: <180931@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] apple_sdk_11_0: refactoring and bug fixes
+Date: Sun, 10 Jul 2022 04:54:15 +0000
+Message-ID: <180931.patch.a051cd4c159f@nixpkgs.nixlore.dev>
+In-Reply-To: <180931@nixpkgs.nixlore.dev>
+References: <180931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180931/commits/a051cd4c159f5e63d2fc94e82c8ede5dbccc380b
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#176661 allows x86_64-darwin to use the 11.0 SDK. This PR fixes most packages that were flagged as broken on x86_64darwin. It also reworks the MoltenVK derivation to build without needing Xcode (and bumps it because that patch has been sitting in my queue along with the Xcode build change). There are two exceptions:
-
-- Go packages. These are being done in another PR (either #180704 or as part of #179622).
-- Qt. The Qt derivation is pretty big, so I left it alone.
-- SDL2. This causes a _lot_ of rebuilds. I’m going to submit the fix upstream and reference the patch in a separate PR against staging. Depending on the result of `nixpkgs-review`, I will probably include fixes to broken packages that depend on SDL2.
-- MoltenVK. Moved to #180988. That PR will fix broken packages that use Vulkan.
-
-I also updated the SDK-specific `callPackage` to make it more robust. It also now provides a couple of GCC stdenvs and `rustPlatform`.
-
-Sandboxing is set to relaxed. I had to add a `sandboxProfile` to ccl to let it build with sandboxing.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Fix incorrect `LibsystemCross` definition;
+- Refactor SDK-specific `stdenv` and `callPackage` to a separate file;
+- Fix definition of `hostPlatform` and `buildPlatform` to prevent
+  misidentification as a cross-compilation environment; and
+- Add `rustPlatform` and GCC stdenvs to `callPackages`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180931
-base-commit: 3ea8ed7d7e3fcba3d8e9286175077544c6f5faf9
+ .../darwin/apple-sdk-11.0/default.nix         | 37 ++----------
+ .../apple-sdk-11.0/pkg-compatibility.nix      | 60 +++++++++++++++++++
+ 2 files changed, 65 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/os-specific/darwin/apple-sdk-11.0/pkg-compatibility.nix
+
+diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
+index b29a36177a82..ef1c71796ced 100644
+--- a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenvNoCC, fetchurl, newScope, lib, pkgs
++{ stdenvNoCC, fetchurl, newScope, lib, pkgs, buildPackages, targetPackages
+ , stdenv, overrideCC
+ , xar, cpio, python3, pbzx }:
+ 
+@@ -46,7 +46,7 @@ let
+     inherit MacOSX-SDK;
+ 
+     Libsystem = callPackage ./libSystem.nix {};
+-    LibsystemCross = pkgs.darwin.Libsystem;
++    LibsystemCross = packages.Libsystem;
+     libcharset = callPackage ./libcharset.nix {};
+     libunwind = callPackage ./libunwind.nix {};
+     libnetwork = callPackage ./libnetwork.nix {};
+@@ -55,35 +55,8 @@ let
+     # questionable aliases
+     configd = pkgs.darwin.apple_sdk.frameworks.SystemConfiguration;
+     IOKit = pkgs.darwin.apple_sdk.frameworks.IOKit;
+-
+-    callPackage = newScope (lib.optionalAttrs stdenv.isDarwin rec {
+-      inherit (pkgs.darwin.apple_sdk_11_0) stdenv;
+-      darwin = pkgs.darwin.overrideScope (_: prev: {
+-        inherit (prev.darwin.apple_sdk_11_0) Libsystem LibsystemCross libcharset libunwind objc4 configd IOKit Security;
+-        apple_sdk = prev.darwin.apple_sdk_11_0;
+-        CF = prev.darwin.apple_sdk_11_0.CoreFoundation;
+-      });
+-      xcodebuild = pkgs.xcbuild.override {
+-        inherit (pkgs.darwin.apple_sdk_11_0.frameworks) CoreServices CoreGraphics ImageIO;
+-        inherit stdenv;
+-      };
+-      xcbuild = xcodebuild;
+-    });
+-
+-    stdenv =
+-      let
+-        clang = stdenv.cc.override {
+-          bintools = stdenv.cc.bintools.override { libc = packages.Libsystem; };
+-          libc = packages.Libsystem;
+-        };
+-      in
+-      if stdenv.isAarch64 then stdenv
+-      else
+-        (overrideCC stdenv clang).override {
+-          targetPlatform = stdenv.targetPlatform // {
+-            darwinMinVersion = "10.12";
+-            darwinSdkVersion = "11.0";
+-          };
+-        };
++  } // import ./pkg-compatibility.nix {
++    inherit lib pkgs stdenv;
++    darwinPackages = packages;
+   };
+ in packages
+diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/pkg-compatibility.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/pkg-compatibility.nix
+new file mode 100644
+index 000000000000..8cfa7af71f44
+--- /dev/null
++++ b/pkgs/os-specific/darwin/apple-sdk-11.0/pkg-compatibility.nix
+@@ -0,0 +1,60 @@
++{ darwinPackages
++, lib
++, pkgs
++, stdenv
++}:
++
++# Provides overriden stdenv and gccStdenvs plus a callPackage with additional packages that have
++# been overriden to use this SDK instead of the standard one for the target Darwin architecture.
++# This is set up so it should default to the standard stdenv and package environment on non-Darwin
++# platforms. On platforms where this SDK is the default, it should also pass through.
++let
++  needsOverrides = stdenv.isDarwin && stdenv.isx86_64;
++
++  overrideDarwinVersion = platform: darwinMinVersion: darwinSdkVersion: platform // {
++    inherit darwinMinVersion darwinSdkVersion;
++  };
++
++  overridePlatformDarwinVersions = stdenv: darwinMinVersion: darwinSdkVersion: stdenv.override {
++    buildPlatform = overrideDarwinVersion stdenv.buildPlatform darwinMinVersion darwinSdkVersion;
++    hostPlatform = overrideDarwinVersion stdenv.hostPlatform darwinMinVersion darwinSdkVersion;
++    targetPlatform = overrideDarwinVersion stdenv.targetPlatform darwinMinVersion darwinSdkVersion;
++  };
++
++  nixpkgsFun = newArgs: import ./../../../.. (pkgs // newArgs);
++
++  sdkPkgs =
++    if !needsOverrides then pkgs
++    else
++      nixpkgsFun {
++        overlays = [
++          (_: _: {
++            inherit (darwinPackages) stdenv;
++            darwin = pkgs.darwin.overrideScope (_: prev: {
++              inherit (prev.apple_sdk_11_0) Libsystem LibsystemCross libcharset libunwind objc4 configd IOKit Security;
++              apple_sdk = prev.apple_sdk_11_0;
++              CF = prev.apple_sdk_11_0.CoreFoundation;
++            });
++          })
++        ];
++      };
++in
++{
++  callPackage =
++    pkgs.newScope (lib.optionalAttrs needsOverrides {
++      inherit (sdkPkgs) gccStdenv gcc10Stdenv gcc11Stdenv rustPlatform darwin xcbuild xcodebuild;
++      inherit (darwinPackages) stdenv;
++    });
++
++  inherit (sdkPkgs) gccStdenv gcc10StdenvCompat gcc11Stdenv;
++
++  stdenv =
++    let
++      clang = stdenv.cc.override rec {
++        bintools = stdenv.cc.bintools.override { inherit libc; };
++        libc = darwinPackages.Libsystem;
++      };
++    in
++    if !needsOverrides then stdenv
++    else overridePlatformDarwinVersions (pkgs.overrideCC stdenv clang) "10.12" "11.0";
++}
