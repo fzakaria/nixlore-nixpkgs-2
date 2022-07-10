@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "theRookieCoder" <theRookieCoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifcopenshell: 210410 -> 220707
-Date: Sun, 10 Jul 2022 16:34:34 +0000
-Message-ID: <180993.c1179759684@nixpkgs.nixlore.dev>
-In-Reply-To: <180993@nixpkgs.nixlore.dev>
-References: <180993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] `ferium`: Update description and homepage
+Date: Sun, 10 Jul 2022 16:36:17 +0000
+Message-ID: <180996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180993#issuecomment-1179759684
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180996
+X-GitHub-Login: theRookieCoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build
+###### Description of changes
+
+Update the description and homepage of the ferium package
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180996
+base-commit: 135b6bf9ff14a02a1827eae7d1bd92c08419b389
