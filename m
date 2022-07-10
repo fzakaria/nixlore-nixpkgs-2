@@ -1,53 +1,65 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeql: 2.8.5 -> 2.10.0
-Date: Sun, 10 Jul 2022 12:47:12 +0000
-Message-ID: <180984.patch.50e68e5f4309@nixpkgs.nixlore.dev>
-In-Reply-To: <180984@nixpkgs.nixlore.dev>
-References: <180984@nixpkgs.nixlore.dev>
+Subject: Re: acme/letsencrypt: Obtaining `extraDomainNames` certs fails if nginx default server is configured
+Date: Sun, 10 Jul 2022 12:55:41 +0000
+Message-ID: <180980.c1179723811@nixpkgs.nixlore.dev>
+In-Reply-To: <180980@nixpkgs.nixlore.dev>
+References: <180980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180984/commits/50e68e5f4309654302c4cb6718333a72e10d585e
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180980#issuecomment-1179723811
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/codeql/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+I use this NixOS config as a workaround instead, restricting the `return 404` (that was before on the `server` level) to be inside `location /`:
+```nix
+{
+  services.nginx = {
+    enable = true;
+    virtualHosts = {
 
-diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-index 22bfbcae9181..7fdbb22099e4 100644
---- a/pkgs/development/tools/analysis/codeql/default.nix
-+++ b/pkgs/development/tools/analysis/codeql/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.8.5";
-+  version = "2.10.0";
- 
-   dontConfigure = true;
-   dontBuild = true;
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    sha256 = "sha256-HZJBqm196RgWR/14mfrLYQlU+4W3t0b4TXme04XkfKw=";
-+    sha256 = "sha256-kKQsPxyAdtCDV8x6Upl2e3NUzB7I8gMBogPyCfEMLMU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -34,7 +34,11 @@ stdenv.mkDerivation rec {
- 
-     ln -sf $out/codeql/tools/linux64/lib64trace.so $out/codeql/tools/linux64/libtrace.so
- 
--    sed -i 's%\$CODEQL_DIST/tools/\$CODEQL_PLATFORM/java%\${jdk11}%g' $out/codeql/codeql
-+    # Many extractors use CODEQL_DIST + CODEQL_PLATFORM to resolve Java home
-+    for path in $out/codeql/tools/{linux,osx}64/java{,-aarch64}; do
-+      rm -rf "$path"
-+      ln -s ${jdk11} "$path"
-+    done
- 
-     ln -s $out/codeql/codeql $out/bin/
-   '';
+      # Configure dummy default servers that return `404 Not Found`.
+      # Without this, an arbitrary vhost will be picked for answering requests
+      # that do not match any configured vhost (namely, the first one rendered into `nginx.conf`)!
+      # See:
+      #     https://serverfault.com/questions/420351/best-way-to-prevent-default-server
+      # We must allow the `/.well-known/acme-challenge` to not break LetsEncrypt ACME `extraDomainNames`, see issue:
+      #     acme/letsencrypt: Obtaining extraDomainNames certs fails if nginx default server is configured
+      # (https://github.com/NixOS/nixpkgs/issues/180980).
+      # The root is the default of `security.acme.certs.<name>.webroot`, see:
+      # * https://github.com/NixOS/nixpkgs/blob/09b76341b3eb1e3f72ebfc29c7fe04c20bdb92de/nixos/modules/security/acme/default.nix#L468
+      # * https://github.com/NixOS/nixpkgs/blob/71d7a4c037dc4f3e98d5c4a81b941933cf5bf675/nixos/modules/services/web-servers/nginx/default.nix#L280
+      "defaultDummy404" = {
+        default = true;
+        serverName = "_";
+        locations."/".extraConfig = "return 404;";
+        locations."/.well-known/acme-challenge".root = "/var/lib/acme/acme-challenge";
+      };
+      "defaultDummy404ssl" =
+        let
+          # A self-signed certificate, just to render "Not Found" messages.
+          snakeoilCert = pkgs.runCommand "nginx-snakeoil-cert" { buildInputs = [ pkgs.openssl ]; } ''
+            mkdir "$out"
+            openssl req -newkey rsa:4096 -x509 -sha256 -days 36500 -subj '/CN=Snakeoil CA' -nodes -out "$out/cert.pem" -keyout "$out/cert.key"
+          '';
+        in
+          # Note: Enabling this catch-all SSL dummy default_server breaks HTTPS clients without SNI, see
+          #   https://trac.nginx.org/nginx/ticket/195#comment:11
+          # That's OK for us, as we require SNI anyway since we run multiple domains on the same IP.
+          # That's also why we use `proxy_ssl_server_name on;` for all `proxy_pass` settings.
+          {
+            default = true;
+            serverName = "_";
+            locations."/".extraConfig = "return 404;";
+            locations."/.well-known/acme-challenge".root = "/var/lib/acme/acme-challenge";
+            # Dummy SSL config
+            onlySSL = true;
+            sslCertificate = "${snakeoilCert}/cert.pem";
+            sslCertificateKey = "${snakeoilCert}/cert.key";
+          };
+
+    };
+  };
+}
+```
