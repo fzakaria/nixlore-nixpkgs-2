@@ -1,15 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhugetlbfs: fix build with recent Glibc
-Date: Sun, 10 Jul 2022 09:33:57 +0000
-Message-ID: <180048.merged.1657445637@nixpkgs.nixlore.dev>
-In-Reply-To: <180048@nixpkgs.nixlore.dev>
-References: <180048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordchatexporter-cli: 2.34.1 -> 2.35
+Date: Sun, 10 Jul 2022 16:27:29 +0000
+Message-ID: <179968.r1033656263@nixpkgs.nixlore.dev>
+In-Reply-To: <179968@nixpkgs.nixlore.dev>
+References: <179968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180048
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179968#pullrequestreview-1033656263
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbfd288fd1494dca775019fe4973d190e920fdd0.
+Approved.
+
+Result of `nixpkgs-review pr 179968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- discordchatexporter-cli
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
