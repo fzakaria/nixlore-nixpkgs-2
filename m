@@ -1,40 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sun, 10 Jul 2022 09:11:41 +0000
-Message-ID: <180948.patch.accc93f1dc7a@nixpkgs.nixlore.dev>
-In-Reply-To: <180948@nixpkgs.nixlore.dev>
-References: <180948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-public-api: init 0.12.2
+Date: Sun, 10 Jul 2022 09:11:48 +0000
+Message-ID: <180943.rc917365442@nixpkgs.nixlore.dev>
+In-Reply-To: <180943.rc917365066@nixpkgs.nixlore.dev>
+References: <180943@nixpkgs.nixlore.dev> <180943.rc917365066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180948/commits/accc93f1dc7a5d0863601f40fba19b5303e06042
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180943#discussion_r917365442
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/rust/cargo-public-api/default.nix b/pkgs/development/tools/rust/cargo-public-api/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  buildInputs = [ openssl ];
+> +
+> +  # Tests fail
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "List and diff the public API of Rust library crates between releases and commits. Detect breaking API changes and semver violations";
+> +    homepage = "https://github.com/elic/cargo-public-api";
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 1c65fce6e7fe..0fb57ef07f70 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2917,7 +2917,8 @@
-     "uscis" = ps: with ps; [
-     ]; # missing inputs: uscisstatus
-     "usgs_earthquakes_feed" = ps: with ps; [
--    ]; # missing inputs: aio_geojson_usgs_earthquakes
-+      aio-geojson-usgs-earthquakes
-+    ];
-     "utility_meter" = ps: with ps; [
-       croniter
-     ];
-@@ -3803,6 +3804,7 @@
-     "uptime"
-     "uptimerobot"
-     "usb"
-+    "usgs_earthquakes_feed"
-     "utility_meter"
-     "uvc"
-     "vacuum"
+Thanks for catching that.
+
+I guess this happened by fat-fingering something and because neovim currently has issues with visual artifacts, I missed the error. :cry:
