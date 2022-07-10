@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.onebuddy: init at 2021-04-01
-Date: Fri, 08 Jul 2022 15:42:06 +0000
-Message-ID: <146450.closed.1657294926@nixpkgs.nixlore.dev>
-In-Reply-To: <146450@nixpkgs.nixlore.dev>
-References: <146450@nixpkgs.nixlore.dev>
+Subject: Re: Using MacOS SDK 11.0 on x86
+Date: Sun, 10 Jul 2022 18:09:12 +0000
+Message-ID: <146385.c1179773714@nixpkgs.nixlore.dev>
+In-Reply-To: <146385@nixpkgs.nixlore.dev>
+References: <146385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146450
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146385#issuecomment-1179773714
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The 11.0 SDK is now available on x86_64-darwin with the merging of #176661.
