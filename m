@@ -1,78 +1,47 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] aspino: fix build on x86_64-darwin
-Date: Sun, 10 Jul 2022 04:54:19 +0000
-Message-ID: <180931.patch.dca10278a3a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] bigloo: fix build on x86_64-darwin
+Date: Sun, 10 Jul 2022 04:54:20 +0000
+Message-ID: <180931.patch.1c3209ce533b@nixpkgs.nixlore.dev>
 In-Reply-To: <180931@nixpkgs.nixlore.dev>
 References: <180931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180931/commits/dca10278a3a2c7b46e6198896beccabcedb56181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180931/commits/1c3209ce533bbe78d6d368c549e9fa26cda978b3
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/aspino/default.nix  |  8 ++++++--
- .../science/logic/aspino/pointer-comparison.patch   | 13 +++++++++++++
- pkgs/top-level/all-packages.nix                     |  2 +-
- 3 files changed, 20 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/science/logic/aspino/pointer-comparison.patch
+ pkgs/development/compilers/bigloo/default.nix | 4 ----
+ pkgs/top-level/all-packages.nix               | 2 +-
+ 2 files changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/aspino/default.nix b/pkgs/applications/science/logic/aspino/default.nix
-index a9e39b3daf33..cacf76e65ac7 100644
---- a/pkgs/applications/science/logic/aspino/default.nix
-+++ b/pkgs/applications/science/logic/aspino/default.nix
-@@ -20,6 +20,12 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/compilers/bigloo/default.nix b/pkgs/development/compilers/bigloo/default.nix
+index 03cf8f206fc1..d61d34276a30 100644
+--- a/pkgs/development/compilers/bigloo/default.nix
++++ b/pkgs/development/compilers/bigloo/default.nix
+@@ -54,10 +54,6 @@ stdenv.mkDerivation rec {
+     license     = lib.licenses.gpl2Plus;
+     platforms   = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ thoughtpolice ];
+-    # dyld: Library not loaded: /nix/store/w3liqjlrcmzc0sf2kgwjprqgqwqx8z47-libunistring-1.0/lib/libunistring.2.dylib
+-    #  Referenced from: /private/tmp/nix-build-bigloo-4.4b.drv-0/bigloo-4.4b/bin/bigloo
+-    #  Reason: Incompatible library version: bigloo requires version 5.0.0 or later, but libunistring.2.dylib provides version 4.0.0
+-    broken      = (stdenv.isDarwin && stdenv.isx86_64);
  
-   buildInputs = [ zlib boost ];
- 
-+  patches = [
-+    # Fixes the following error when built with Clang:
-+    # error: ordered comparison between pointer and zero ('unsigned int *' and 'int')
-+    ./pointer-comparison.patch
-+  ];
-+
-   postPatch = ''
-     substituteInPlace Makefile \
-       --replace "GCC = g++" "GCC = c++"
-@@ -47,7 +53,5 @@ stdenv.mkDerivation {
-     homepage = "https://alviano.net/software/maxino/";
-     # See pkgs/applications/science/logic/glucose/default.nix
-     badPlatforms = [ "aarch64-linux" ];
--    # src/MaxSatSolver.cc:280:62: error: ordered comparison between pointer and zero ('unsigned int *' and 'int')
--    broken = (stdenv.isDarwin && stdenv.isx86_64); # broken since 2019-05-07 on hydra
-   };
- }
-diff --git a/pkgs/applications/science/logic/aspino/pointer-comparison.patch b/pkgs/applications/science/logic/aspino/pointer-comparison.patch
-new file mode 100644
-index 000000000000..8ea91ac28465
---- /dev/null
-+++ b/pkgs/applications/science/logic/aspino/pointer-comparison.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/MaxSatSolver.cc b/src/MaxSatSolver.cc
-+index 9e32dac..261032d 100644
-+--- a/src/MaxSatSolver.cc
-++++ b/src/MaxSatSolver.cc
-+@@ -277,7 +277,7 @@ void MaxSatSolver::bce() {
-+                 else {
-+                     for(int j = 0; j < softLiterals.size(); j++) {
-+                         if(var(softLiterals[j]) == i) {
-+-                            if(occ[i][sign(softLiterals[j])] > 0) {
-++                            if(occ[i][sign(softLiterals[j])] > (unsigned int *)0) {
-+ //                                cout << "Pure literal: " << mkLit(i, occ[i][1].size() == 0) << endl;
-+                                 addClause(mkLit(i, occ[i][1].size() == 0));
-+                                 weights[i] = 0;
+     longDescription = ''
+       Bigloo is a Scheme implementation devoted to one goal: enabling
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df744395b418..b99da4386c80 100644
+index b99da4386c80..fd31b769fe06 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -33735,7 +33735,7 @@ with pkgs;
-   alt-ergo = callPackage ../applications/science/logic/alt-ergo {};
+@@ -12567,7 +12567,7 @@ with pkgs;
  
-   aspino = callPackage ../applications/science/logic/aspino {
--    stdenv = gcc10StdenvCompat;
-+    stdenv = darwin.apple_sdk_11_0.gcc10StdenvCompat;
-   };
+   beekeeper-studio = callPackage ../development/tools/database/beekeeper-studio { };
  
-   beluga = callPackage ../applications/science/logic/beluga {};
+-  bigloo = callPackage ../development/compilers/bigloo { };
++  bigloo = darwin.apple_sdk_11_0.callPackage ../development/compilers/bigloo { };
+ 
+   binaryen = callPackage ../development/compilers/binaryen {
+     nodejs = nodejs-slim;
