@@ -1,102 +1,62 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.atomicwrites: 1.4.0 -> 1.4.1
-Date: Sun, 10 Jul 2022 12:27:27 +0000
-Message-ID: <180975.c1179719309@nixpkgs.nixlore.dev>
-In-Reply-To: <180975@nixpkgs.nixlore.dev>
-References: <180975@nixpkgs.nixlore.dev>
+Subject: PipeWire doesn't load correct default configuration
+Date: Sun, 10 Jul 2022 12:45:36 +0000
+Message-ID: <180983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180975#issuecomment-1179719309
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180983
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180975` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+This issue is probably hardware dependent, so I'll say what's wrong on my end.
 
-  3 packages marked as broken and skipped:
+On my laptop, there is an audio option (from `alsamixer`) called Auto-Mute that should be `Disabled`.
 
-- gimpPlugins.exposureBlend
-- glimpsePlugins.exposureBlend
-- scribus_1_4
+If I use PulseAudio, it's `Disabled`.
+If I use PipeWire with a system that isn't NixOS (tested Fedora and EndeavourOS, both from live USB), it's `Disabled`.
+If I use PipeWire with NixOS, it's `Enabled`, on every boot, even if I change it (as a workaround I can launch a command on every boot to disable it, but I shouldn't have to do it).
 
-  15 packages failed to build:
+I thought it was a problem with PipeWire, but seeing that the other two OSes have the correct behavior, it's probably a NixOS problem.
 
-- glimpse (glimpsePlugins.gimp)
-- glimpse-with-plugins
-- glimpsePlugins.bimp
-- glimpsePlugins.farbfeld
-- glimpsePlugins.fourier
-- glimpsePlugins.gap
-- glimpsePlugins.gimplensfun
-- glimpsePlugins.lightning
-- glimpsePlugins.lqrPlugin
-- glimpsePlugins.resynthesizer
-- glimpsePlugins.texturize
-- glimpsePlugins.waveletSharpen
-- neard
-- todoman
-- toppler
+### Steps To Reproduce
+Steps to reproduce the behavior (on my end, because other cards might actually want Auto-Mute `Enabled`):
+1. [Enable PipeWire](https://nixos.wiki/wiki/PipeWire#Enabling_PipeWire);
+2. Open `alsamixer`;
+3. Select the relevant sound card (F6);
+4. Auto-Mute is `Enabled`.
 
-  60 packages built:
+### Expected behavior
+On my end, Auto-Mute should be `Disabled`.
 
-- arch-install-scripts
-- asn2quickder
-- bash-preexec
-- bashup-events32
-- bashup-events44
-- bats
-- chirp
-- corrscope
-- dgoss
-- fahcontrol
-- fehlstart
-- gimp (gimpPlugins.gimp)
-- gimp-with-plugins
-- gimpPlugins.bimp
-- gimpPlugins.farbfeld
-- gimpPlugins.fourier
-- gimpPlugins.gap
-- gimpPlugins.gimplensfun
-- gimpPlugins.gmic (glimpsePlugins.gmic)
-- gimpPlugins.lightning
-- gimpPlugins.lqrPlugin
-- gimpPlugins.resynthesizer
-- gimpPlugins.texturize
-- gimpPlugins.waveletSharpen
-- gnome2.gnome_python
-- gnome2.python_rsvg (gnome2.gnome_python_desktop)
-- keybinder
-- khal
-- khard
-- lbdb
-- lxpanel (lxde.lxpanel)
-- mathlibtools (python310Packages.mathlibtools)
-- matrix-commander
-- mirage-im
-- mons
-- opsdroid
-- pantalaimon
-- pantalaimon-headless
-- pdf2odt
-- pyditz
-- python310Packages.atomicwrites
-- python310Packages.fpyutils
-- python310Packages.matrix-nio
-- python310Packages.md-toc
-- python310Packages.mypy-boto3-builder
-- spyder (python310Packages.spyder)
-- vdirsyncer (python310Packages.vdirsyncer)
-- python39Packages.atomicwrites
-- python39Packages.fpyutils
-- python39Packages.mathlibtools
-- python39Packages.matrix-nio
-- python39Packages.md-toc
-- python39Packages.spyder
-- python39Packages.vdirsyncer
-- quickder
-- resholve
-- shunit2
-- sx
-- weechatScripts.weechat-matrix
-- yadm
+### Additional context
+Here's every possible log that might be useful.
+
+- `alsa-info` from PulseAudio+NixOS: [alsa-info-pulse.txt](https://github.com/NixOS/nixpkgs/files/9079055/alsa-info-pulse.txt)
+- `alsa-info` from PipeWire+NixOS (the problematic one):  [alsa-info-pipe.txt](https://github.com/NixOS/nixpkgs/files/9079057/alsa-info-pipe.txt)
+- `alsa-info` from PipeWire+Fedora [alsa-info-fedora.txt](https://github.com/NixOS/nixpkgs/files/9079058/alsa-info-fedora.txt)
+- `pw-dump` from NixOS: [pw-dump.txt](https://github.com/NixOS/nixpkgs/files/9079059/pw-dump.txt)
+- `pw-dump` from Fedora: [pw-dump-fedora.txt](https://github.com/NixOS/nixpkgs/files/9079060/pw-dump-fedora.txt)
+
+Probably relevant to #102547.
+
+### Notify maintainers
+@Kranzes 
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.9-zen1, NixOS, 22.11 (Raccoon), 22.11pre390234.2770cc0b1e8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(root): `"nixos"`
+ - channels(user): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/180983
