@@ -1,27 +1,15 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peroxide: init at 0.5.0
-Date: Sun, 10 Jul 2022 20:41:31 +0000
-Message-ID: <181013.rc917444307@nixpkgs.nixlore.dev>
-In-Reply-To: <181013.rc917443096@nixpkgs.nixlore.dev>
-References: <181013@nixpkgs.nixlore.dev> <181013.rc917443096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyialarm: 1.9.0 -> 2.0.0
+Date: Sun, 10 Jul 2022 20:48:45 +0000
+Message-ID: <180965.merged.1657486125@nixpkgs.nixlore.dev>
+In-Reply-To: <180965@nixpkgs.nixlore.dev>
+References: <180965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181013#discussion_r917444307
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180965
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/peroxide.nix b/nixos/modules/services/networking/peroxide.nix
-> @@ -0,0 +1,180 @@
-> [...]
-> +
-> +      preStart = (optionalString cfg.selfSignedCert.enable ''
-> +        # Create a self-signed certificate if no certificate exists.
-> +        if ! test -e ${cfg.stateDir}/key.pem && ! test -e ${cfg.stateDir}/cert.pem; then
-> +          (cd ${cfg.stateDir} && \
-> +            ${pkgs.peroxide}/bin/peroxide-cfg -action gen-x509 \
-> +              -x509-org ${cfg.selfSignedCert.organization} \
-> +              -x509-cn ${cfg.selfSignedCert.hostname})
-
-I'm not sure about this.  It will suppress any error from `cd` and exit early with a "success" return code, which is not what we want, is it?
+Merged into master as 07ee401f59f79f35ed5834becd499d1490c4be02.
