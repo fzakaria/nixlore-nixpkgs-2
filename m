@@ -1,47 +1,47 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] neatvnc: 0.4.0 -> 0.5.1
-Date: Sun, 10 Jul 2022 09:03:37 +0000
-Message-ID: <180947.patch.cc6b603b6b39@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wayvnc: 0.4.1 -> 0.5.0
+Date: Sun, 10 Jul 2022 09:03:38 +0000
+Message-ID: <180947.patch.6ff9229f84a4@nixpkgs.nixlore.dev>
 In-Reply-To: <180947@nixpkgs.nixlore.dev>
 References: <180947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180947/commits/cc6b603b6b3965cddcf39ce58764b429773d0c43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180947/commits/6ff9229f84a4d6abf8603944a5e16a6d6e97f14c
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/neatvnc/default.nix | 8 ++++----
+ pkgs/applications/networking/remote/wayvnc/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/neatvnc/default.nix b/pkgs/development/libraries/neatvnc/default.nix
-index 980424b7fd48..728e4bf4272a 100644
---- a/pkgs/development/libraries/neatvnc/default.nix
-+++ b/pkgs/development/libraries/neatvnc/default.nix
+diff --git a/pkgs/applications/networking/remote/wayvnc/default.nix b/pkgs/applications/networking/remote/wayvnc/default.nix
+index 21244a1859b1..e24c41039487 100644
+--- a/pkgs/applications/networking/remote/wayvnc/default.nix
++++ b/pkgs/applications/networking/remote/wayvnc/default.nix
 @@ -1,20 +1,20 @@
- { lib, stdenv, fetchFromGitHub, meson, pkg-config, ninja
--, pixman, gnutls, libdrm, libjpeg_turbo, zlib, aml
-+, pixman, gnutls, libdrm, libjpeg_turbo, zlib, aml, mesa, ffmpeg
+ { lib, stdenv, fetchFromGitHub, meson, pkg-config, ninja, scdoc, wayland-scanner
+-, pixman, libxkbcommon, wayland, neatvnc, libdrm, libX11, aml, pam
++, pixman, libxkbcommon, wayland, neatvnc, libdrm, libX11, aml, pam, mesa
  }:
  
  stdenv.mkDerivation rec {
-   pname = "neatvnc";
--  version = "0.4.0";
-+  version = "0.5.1";
+   pname = "wayvnc";
+-  version = "0.4.1";
++  version = "0.5.0";
  
    src = fetchFromGitHub {
      owner = "any1";
      repo = pname;
      rev = "v${version}";
--    sha256 = "1wpq1vyjqra877vwc3n4i0c1dyhmabyn993cslf1k142ikyc0a8w";
-+    sha256 = "sha256-hdfiF3CUosOksx+Fze54kPfDqS9hvXWmCBB1VQ4uyiQ=";
+-    sha256 = "0cws9jfnmxqycmlyllvvqzw4jsbrwwk10v9gy8wifv3c61rwgdkk";
++    sha256 = "sha256-/OKkQKt43lR0UCmQeSDMl1hXh03k+dX3UweigMWEUx4=";
    };
  
-   nativeBuildInputs = [ meson pkg-config ninja ];
--  buildInputs = [ pixman gnutls libdrm libjpeg_turbo zlib aml ];
-+  buildInputs = [ pixman gnutls libdrm libjpeg_turbo zlib aml mesa ffmpeg ];
+   nativeBuildInputs = [ meson pkg-config ninja scdoc wayland-scanner ];
+-  buildInputs = [ pixman libxkbcommon wayland neatvnc libdrm libX11 aml pam ];
++  buildInputs = [ pixman libxkbcommon wayland neatvnc libdrm libX11 aml pam mesa ];
  
    meta = with lib; {
-     description = "A VNC server library";
+     description = "A VNC server for wlroots based Wayland compositors";
