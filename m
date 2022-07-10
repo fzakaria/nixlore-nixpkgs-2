@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwatch: 0.3.6 -> 0.3.7
-Date: Sun, 10 Jul 2022 11:20:59 +0000
-Message-ID: <180268.merged.1657452059@nixpkgs.nixlore.dev>
-In-Reply-To: <180268@nixpkgs.nixlore.dev>
-References: <180268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: 1.12.1 -> 1.12.2
+Date: Sun, 10 Jul 2022 11:26:07 +0000
+Message-ID: <180083.c1179709566@nixpkgs.nixlore.dev>
+In-Reply-To: <180083@nixpkgs.nixlore.dev>
+References: <180083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180268
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180083#issuecomment-1179709566
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 247d6818d05f50101a594c94240561d30b968d90.
+This will need to be retargeted at `staging`. Please refer to https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging to see how to do it with minimal disruption.
