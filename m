@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotenv-linter: fix build on darwin
-Date: Sun, 10 Jul 2022 18:08:17 +0000
-Message-ID: <180922.merged.1657476497@nixpkgs.nixlore.dev>
-In-Reply-To: <180922@nixpkgs.nixlore.dev>
-References: <180922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.unidiff: 0.7.3 -> 0.7.4
+Date: Sun, 10 Jul 2022 18:09:27 +0000
+Message-ID: <181003.merged.1657476567@nixpkgs.nixlore.dev>
+In-Reply-To: <181003@nixpkgs.nixlore.dev>
+References: <181003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180922
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181003
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 993d4345a76f305cc6dc38f07272418336ef5099.
+Merged into master as 7e21516253c645d838a710b291e6c26c76c38702.
