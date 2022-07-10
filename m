@@ -1,41 +1,47 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/lxqt: add a module for the lxqt portal
-Date: Sun, 10 Jul 2022 15:34:15 +0000
-Message-ID: <180992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lxqt.xdg-desktop-portal-lxqt: allow extra qt styles
+Date: Sun, 10 Jul 2022 15:34:16 +0000
+Message-ID: <180992.patch.3fd82bba7f3a@nixpkgs.nixlore.dev>
+In-Reply-To: <180992@nixpkgs.nixlore.dev>
+References: <180992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180992/commits/3fd82bba7f3a80d106136f34fe1325db1a7ebcf1
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Qt style plugins should be included in `buildInputs` to be available in the lxqt portal. Otherwise only the default Qt styles can be used.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Qt style plugins should be included in buildInputs to be available in
+the portal.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180992
-base-commit: c03f82e558571b47da6b42af5adc036f28c93526
+ pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix b/pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix
+index bda71c00e621..5ba1193a8c7c 100644
+--- a/pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix
++++ b/pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix
+@@ -4,8 +4,10 @@
+ , cmake
+ , kwindowsystem
+ , libfm-qt
++, lxqt-qtplugin
+ , qtx11extras
+ , lxqtUpdateScript
++, extraQtStyles ? []
+ }:
+ 
+ mkDerivation rec {
+@@ -26,8 +28,10 @@ mkDerivation rec {
+   buildInputs = [
+     kwindowsystem
+     libfm-qt
++    lxqt-qtplugin
+     qtx11extras
+-  ];
++  ]
++  ++ extraQtStyles;
+ 
+   passthru.updateScript = lxqtUpdateScript { inherit pname version src; };
+ 
