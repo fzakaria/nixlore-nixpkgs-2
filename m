@@ -1,42 +1,45 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.unidiff: 0.7.3 -> 0.7.4
-Date: Sun, 10 Jul 2022 17:44:25 +0000
-Message-ID: <181003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.unidiff: 0.7.3 -> 0.7.4
+Date: Sun, 10 Jul 2022 17:44:26 +0000
+Message-ID: <181003.patch.4578f6997d03@nixpkgs.nixlore.dev>
+In-Reply-To: <181003@nixpkgs.nixlore.dev>
+References: <181003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181003/commits/4578f6997d035a88bda8d515a1599f15f84601f9
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 https://github.com/matiasb/python-unidiff/releases/tag/v0.7.4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181003
-base-commit: 3137fb373e36e39f605d44f97cb0f7807deefd1c
+ pkgs/development/python-modules/unidiff/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/unidiff/default.nix b/pkgs/development/python-modules/unidiff/default.nix
+index 4c776070ae6e..8fe8a760cf09 100644
+--- a/pkgs/development/python-modules/unidiff/default.nix
++++ b/pkgs/development/python-modules/unidiff/default.nix
+@@ -1,14 +1,18 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ lib, buildPythonPackage, fetchPypi, python }:
+ 
+ buildPythonPackage rec {
+   pname = "unidiff";
+-  version = "0.7.3";
++  version = "0.7.4";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-1fLlOpoA2zIkqMNjSbU4Dg4i0a7GxpSxT7lIPuk8YgU=";
++    sha256 = "2bbcbc986e1fb97f04b1d7b864aa6002ab02f4d8a996bf03aa6e5a81447d1fc5";
+   };
+ 
++  checkPhase = ''
++    ${python.interpreter} -m unittest discover -s tests/
++  '';
++
+   pythonImportsCheck = [ "unidiff" ];
+ 
+   meta = with lib; {
