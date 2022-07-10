@@ -1,41 +1,39 @@
-From: "snicket2100" <snicket2100@users.noreply.github.com>
+From: "snicket2100" <57048005+snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kaffeine: enable v4l support
-Date: Sun, 10 Jul 2022 10:23:52 +0000
-Message-ID: <180963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kaffeine: libv4l dependency added
+Date: Sun, 10 Jul 2022 10:23:53 +0000
+Message-ID: <180963.patch.fa5005f9452c@nixpkgs.nixlore.dev>
+In-Reply-To: <180963@nixpkgs.nixlore.dev>
+References: <180963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180963/commits/fa5005f9452c11d0b7a5f57bceeff19c13099483
 X-GitHub-Login: snicket2100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-libv4l dependency added for libdvbv5, enables the "Digital TV" feature
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+for libdvbv5, enables the "Digital TV" feature
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180963
-base-commit: d20e08cfcbb9c608f558a5c5dfa32941f34298a8
+ pkgs/applications/video/kaffeine/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/video/kaffeine/default.nix b/pkgs/applications/video/kaffeine/default.nix
+index 6cbce01f61f6..02263f46e0f4 100644
+--- a/pkgs/applications/video/kaffeine/default.nix
++++ b/pkgs/applications/video/kaffeine/default.nix
+@@ -5,6 +5,7 @@
+ , cmake
+ , extra-cmake-modules
+ , libvlc
++, libv4l
+ , libX11
+ , kidletime
+ , kdelibs4support
+@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     libvlc
++    libv4l
+     libX11
+     kidletime
+     qtx11extras
