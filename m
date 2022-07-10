@@ -1,22 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: build from source
-Date: Sun, 10 Jul 2022 16:18:35 +0000
-Message-ID: <180798.rc917417005@nixpkgs.nixlore.dev>
-In-Reply-To: <180798.patch.baed548bcf90@nixpkgs.nixlore.dev>
-References: <180798@nixpkgs.nixlore.dev> <180798.patch.baed548bcf90@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.softlayer: 5.9.9 -> 6.1.0
+Date: Sun, 10 Jul 2022 16:24:37 +0000
+Message-ID: <180676.r1033656032@nixpkgs.nixlore.dev>
+In-Reply-To: <180676@nixpkgs.nixlore.dev>
+References: <180676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180798#discussion_r917417005
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180676#pullrequestreview-1033656032
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-> @@ -1,50 +1,61 @@
-> -{ lib, stdenv, fetchurl, ffmpeg, ffmpegSupport ? true, makeWrapper, nixosTests }:
-> +{ callPackage, buildGoModule, fetchFromGitHub, lib, pkg-config, stdenv, ffmpeg, taglib, zlib, ffmpegSupport ? true, makeWrapper, nixosTests }:
->  
->  with lib;
+Approved.
 
-This was the lib I was proposing to get rid off.
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
