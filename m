@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/20]_x86=5F64-darwin:_fix_packages_that_won?= =?utf-8?q?=E2=80=99t_build?=
-Date: Sun, 10 Jul 2022 13:46:44 +0000
-Message-ID: <180931.rc917398805@nixpkgs.nixlore.dev>
-In-Reply-To: <180931@nixpkgs.nixlore.dev>
-References: <180931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlformat_0_23_0: init
+Date: Sun, 10 Jul 2022 13:49:13 +0000
+Message-ID: <180949.merged.1657460953@nixpkgs.nixlore.dev>
+In-Reply-To: <180949@nixpkgs.nixlore.dev>
+References: <180949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180931#discussion_r917398805
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180949
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/moltenvk/default.nix b/pkgs/os-specific/darwin/moltenvk/default.nix
-> @@ -1,42 +1,34 @@
-> [...]
-> -  buildInputs = [
-> -    AppKit
-> -    Foundation
-> -    Metal
-> -    QuartzCore
-> -  ];
-> +  buildInputs = [ AppKit Foundation Metal QuartzCore cereal ]
-> +    ++ builtins.attrValues finalAttrs.passthru;
-
-```suggestion
-    ++ lib.attrValues finalAttrs.passthru;
-```
+Merged into master as 49548cace627e0ac5dbfda31c5100f669c27324d.
