@@ -1,22 +1,19 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/20]_x86=5F64-darwin:_fix_packages_that_won?= =?utf-8?q?=E2=80=99t_build?=
-Date: Sun, 10 Jul 2022 19:31:06 +0000
-Message-ID: <180931.rc917437274@nixpkgs.nixlore.dev>
-In-Reply-To: <180931.patch.73a2a1c694b8@nixpkgs.nixlore.dev>
-References: <180931@nixpkgs.nixlore.dev> <180931.patch.73a2a1c694b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imlib2: 1.8.1 -> 1.9.1
+Date: Sun, 10 Jul 2022 19:32:03 +0000
+Message-ID: <180860.c1179785150@nixpkgs.nixlore.dev>
+In-Reply-To: <180860@nixpkgs.nixlore.dev>
+References: <180860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180931#discussion_r917437274
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180860#issuecomment-1179785150
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/squashfs-tools-ng/default.nix b/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
-> @@ -21,17 +21,5 @@ stdenv.mkDerivation rec {
->      license = licenses.gpl3Plus;
->      maintainers = with maintainers; [ qyliss ];
->      platforms = platforms.unix;
-> -
+Building feh 3.8 worked fine, but in the meanwhile the version on master was bumped to 3.9 (https://github.com/NixOS/nixpkgs/commit/7d69cd5908e92862e449b53509e0d3b9bd07b3b8) and now the tests are failing for me too.
 
-`utimensat` will be in the stdenv bump to 10.13, TODO?
+As you have guessed, the failing tests try to load empty images and the returned error message should match a given one.
+
+Changing the [hard coded warning](https://github.com/derf/feh/blob/master/test/feh.t#L50) in `postPatch` would solve this issue.
