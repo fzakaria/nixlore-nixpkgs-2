@@ -1,55 +1,72 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] google-amber: fix build on Darwin
-Date: Sun, 10 Jul 2022 14:11:25 +0000
-Message-ID: <180988.patch.3580e419eae9@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] binocle: fix build on Darwin
+Date: Sun, 10 Jul 2022 14:11:26 +0000
+Message-ID: <180988.patch.3c695f159a71@nixpkgs.nixlore.dev>
 In-Reply-To: <180988@nixpkgs.nixlore.dev>
 References: <180988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180988/commits/3580e419eae9db9357b02ea35da0a0a7430abdbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180988/commits/3c695f159a7124f5355c1b2ee58b39f7b594218c
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/amber/default.nix | 3 +++
- pkgs/top-level/all-packages.nix       | 4 +++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/binocle/default.nix | 14 ++++++++++++--
+ pkgs/top-level/all-packages.nix            |  4 +++-
+ 2 files changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/graphics/amber/default.nix b/pkgs/tools/graphics/amber/default.nix
-index 4e1948ce87fb..c6b4a2c22293 100644
---- a/pkgs/tools/graphics/amber/default.nix
-+++ b/pkgs/tools/graphics/amber/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/applications/misc/binocle/default.nix b/pkgs/applications/misc/binocle/default.nix
+index ccb748fe3a62..6a999790635a 100644
+--- a/pkgs/applications/misc/binocle/default.nix
++++ b/pkgs/applications/misc/binocle/default.nix
+@@ -3,6 +3,13 @@
+ , rustPlatform
  , fetchFromGitHub
- , cmake
- , pkg-config
-+, cctools
- , python3
- , vulkan-headers
+ , makeWrapper
++, AppKit
++, CoreFoundation
++, CoreGraphics
++, CoreVideo
++, Foundation
++, Metal
++, QuartzCore
+ , xorg
  , vulkan-loader
-@@ -63,6 +64,8 @@ stdenv.mkDerivation rec {
-     cmake
-     pkg-config
-     python3
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    cctools
+ }:
+@@ -24,7 +31,11 @@ rustPlatform.buildRustPackage rec {
+     makeWrapper
    ];
  
-   # Tests are disabled so we do not have to pull in googletest and more dependencies
+-  postInstall = ''
++  buildInputs = lib.optionals stdenv.isDarwin [
++    AppKit CoreFoundation CoreGraphics CoreVideo Foundation Metal QuartzCore
++  ];
++
++  postInstall = lib.optionalString (!stdenv.isDarwin) ''
+     wrapProgram $out/bin/binocle \
+       --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath (with xorg; [ libX11 libXcursor libXi libXrandr ] ++ [ vulkan-loader ])}
+   '';
+@@ -34,6 +45,5 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/sharkdp/binocle";
+     license = with licenses; [ asl20 /* or */ mit ];
+     maintainers = with maintainers; [ SuperSandro2000 ];
+-    broken = stdenv.isDarwin;
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b9744515feda..cebeaae90902 100644
+index cebeaae90902..c5565a377743 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2484,7 +2484,9 @@ with pkgs;
+@@ -2044,7 +2044,9 @@ with pkgs;
  
-   gtklp = callPackage ../tools/misc/gtklp { };
+   betterdiscord-installer = callPackage ../tools/misc/betterdiscord-installer { };
  
--  google-amber = callPackage ../tools/graphics/amber { };
-+  google-amber = callPackage ../tools/graphics/amber {
-+    inherit (darwin) cctools;
+-  binocle = callPackage ../applications/misc/binocle { };
++  binocle = callPackage ../applications/misc/binocle {
++    inherit (darwin.apple_sdk.frameworks) AppKit CoreFoundation CoreGraphics CoreVideo Foundation Metal QuartzCore;
 +  };
  
-   hakrawler = callPackage ../tools/security/hakrawler { };
+   bitwise = callPackage ../tools/misc/bitwise { };
  
