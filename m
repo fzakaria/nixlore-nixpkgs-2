@@ -1,32 +1,41 @@
-From: "Melvyn" <melvyn2@brcok.tk>
+From: "wackbyte" <wackbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add `bash` to netdata service path
-Date: Sun, 10 Jul 2022 23:28:18 +0000
-Message-ID: <181021.patch.ef6d6d4c4ae3@nixpkgs.nixlore.dev>
-In-Reply-To: <181021@nixpkgs.nixlore.dev>
-References: <181021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rojo: init at 7.2.1
+Date: Sun, 10 Jul 2022 23:30:50 +0000
+Message-ID: <181022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181021/commits/ef6d6d4c4ae396b9cd4b3a7cb9d61067ff5dcb11
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181022
+X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `bash` binary is needed for running some plugins, notably the alarm notify plugins. If the binary isn't in the path, alarms notifications aren't sent and the netdata error log instead contains `/usr/bin/env: 'bash': No such file or directory`.
----
- nixos/modules/services/monitoring/netdata.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-index 489dd337bb7c..5c6cbd33899d 100644
---- a/nixos/modules/services/monitoring/netdata.nix
-+++ b/nixos/modules/services/monitoring/netdata.nix
-@@ -186,7 +186,7 @@ in {
-       description = "Real time performance monitoring";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
--      path = (with pkgs; [ curl gawk iproute2 which procps ])
-+      path = (with pkgs; [ curl gawk iproute2 which procps bash ])
-         ++ lib.optional cfg.python.enable (pkgs.python3.withPackages cfg.python.extraPackages)
-         ++ lib.optional config.virtualisation.libvirtd.enable (config.virtualisation.libvirtd.package);
-       environment = {
+[Rojo](https://github.com/rojo-rbx/rojo) is a project management tool for Roblox.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181022
+base-commit: c0a9e4715643f5e71446e6938be77dab810bf990
