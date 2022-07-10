@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-22.05] nixos/ipfs: Only set ReadWritePaths when hardened
-Date: Sun, 10 Jul 2022 15:59:00 +0000
-Message-ID: <179463.c1179754055@nixpkgs.nixlore.dev>
-In-Reply-To: <179463@nixpkgs.nixlore.dev>
-References: <179463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-development: init at {0.0.202,0.0.8759}
+Date: Sun, 10 Jul 2022 16:43:10 +0000
+Message-ID: <179212.c1179760988@nixpkgs.nixlore.dev>
+In-Reply-To: <179212@nixpkgs.nixlore.dev>
+References: <179212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179463#issuecomment-1179754055
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179212#issuecomment-1179760988
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thanks for the reviews everyone, I've added all suggestions :+1: 
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/549
+@winterqt would you mind testing the aarch64-darwin support?
