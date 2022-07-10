@@ -1,32 +1,17 @@
-From: "Ivan Jager" <aij+git@mrph.org>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raspberrypi-bootloader: Update doc URL for config.txt options
-Date: Sun, 10 Jul 2022 15:01:59 +0000
-Message-ID: <180991.patch.34aa4fe7a9b4@nixpkgs.nixlore.dev>
-In-Reply-To: <180991@nixpkgs.nixlore.dev>
-References: <180991@nixpkgs.nixlore.dev>
+Subject: Re: Qt `mkDerivation` is slightly broken, redundant and should be deprecated
+Date: Sun, 10 Jul 2022 15:04:52 +0000
+Message-ID: <180841.c1179745170@nixpkgs.nixlore.dev>
+In-Reply-To: <180841@nixpkgs.nixlore.dev>
+References: <180841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180991/commits/34aa4fe7a9b48c7e81c56f6f3f758726c619cf80
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180841#issuecomment-1179745170
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old URL was redirecting to more generic Rasbperry Pi documentation.
----
- nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> I think it is on its way out, so we should probably then just clean up the remaining expressions.
 
-diff --git a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
-index 1023361f0b1f..367feb5e88ec 100644
---- a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
-+++ b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
-@@ -86,7 +86,7 @@ in
-         type = types.nullOr types.lines;
-         description = ''
-           Extra options that will be appended to <literal>/boot/config.txt</literal> file.
--          For possible values, see: https://www.raspberrypi.org/documentation/configuration/config-txt/
-+          For possible values, see: https://www.raspberrypi.com/documentation/computers/config_txt.html
-         '';
-       };
-     };
+Is it possible to just change every occurrence of `mkDerivation` to `stdenv.mkDerivation`, then?
