@@ -1,17 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix hdfview issue 179793 and bump hdfview to 3.1.4
-Date: Sun, 10 Jul 2022 17:24:13 +0000
-Message-ID: <180613.c1179767252@nixpkgs.nixlore.dev>
-In-Reply-To: <180613@nixpkgs.nixlore.dev>
-References: <180613@nixpkgs.nixlore.dev>
+Subject: Re: PipeWire doesn't load correct default configuration
+Date: Sun, 10 Jul 2022 17:27:48 +0000
+Message-ID: <180983.c1179767842@nixpkgs.nixlore.dev>
+In-Reply-To: <180983@nixpkgs.nixlore.dev>
+References: <180983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180613#issuecomment-1179767252
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180983#issuecomment-1179767842
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am also willing to maintain this package since there are no maintainers listed.
+> Relevant upstream discussion: https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/1228
 
-Suggest you add yourself then https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers
+It is _kinda_ relevant (I do have a comment there), but I don't think these two issues are really connected.
