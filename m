@@ -1,35 +1,43 @@
-From: "Dines97" <Dines97@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: python310Packages.langcodes: "ModuleNotFoundError: No module named 'language_data'"
-Date: Sun, 10 Jul 2022 14:08:07 +0000
-Message-ID: <180712.c1179736000@nixpkgs.nixlore.dev>
-In-Reply-To: <180712@nixpkgs.nixlore.dev>
-References: <180712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] moltenvk: refactor, update, and fix breakage
+Date: Sun, 10 Jul 2022 14:11:19 +0000
+Message-ID: <180988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180712#issuecomment-1179736000
-X-GitHub-Login: Dines97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180988
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I realized that I can share even more information. Full error text:
-```
-➜  demo python main.py
-en-US
+###### Description of changes
 
-Looking up language names now requires the `language_data` package.
+This PR is split off from #180931. It focuses on the MoltenVK changes to make it build without requiring Xcode and to fix any packages that are failing to build on Darwin.
 
-Install it with:
-    pip install language_data
-Or as an optional feature of langcodes:
-    pip install langcodes[data]
+- MoltenVK 1.1.10 changelog: https://github.com/KhronosGroup/MoltenVK/releases/tag/v1.1.10
 
-Traceback (most recent call last):
-  File "/home/denis/demo/main.py", line 5, in <module>
-    print(language.territory_name())
-  File "/nix/store/rbsjwvm1608sb0s29sxxz7fizagkmwrc-python3-3.10.4-env/lib/python3.10/site-packages/langcodes/__init__.py", line 1094, in territory_name
-    return self._get_name('territory', language, max_distance)
-  File "/nix/store/rbsjwvm1608sb0s29sxxz7fizagkmwrc-python3-3.10.4-env/lib/python3.10/site-packages/langcodes/__init__.py", line 853, in _get_name
-    from language_data.names import code_to_names
-ModuleNotFoundError: No module named 'language_data'
-```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180988
+base-commit: 955e844ded6857edd852d45e40fe12d6bc096a92
