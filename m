@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 3.5 -> 3.6
-Date: Sun, 10 Jul 2022 15:56:05 +0000
-Message-ID: <180939.c1179753631@nixpkgs.nixlore.dev>
-In-Reply-To: <180939@nixpkgs.nixlore.dev>
-References: <180939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bayespy: Fix tests
+Date: Sun, 10 Jul 2022 15:58:49 +0000
+Message-ID: <180667.c1179754025@nixpkgs.nixlore.dev>
+In-Reply-To: <180667@nixpkgs.nixlore.dev>
+References: <180667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180939#issuecomment-1179753631
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180667#issuecomment-1179754025
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like we disable PHP at build time
+@risicle Fixed it, thank you :)
