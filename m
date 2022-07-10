@@ -1,43 +1,58 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] bsnes-hd: fix build on Darwin
-Date: Sun, 10 Jul 2022 04:54:16 +0000
-Message-ID: <180931.patch.adc00b5363dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/20] vengi-tools: fix build on x86_64-darwin
+Date: Sun, 10 Jul 2022 04:54:17 +0000
+Message-ID: <180931.patch.59b1e6fa57ae@nixpkgs.nixlore.dev>
 In-Reply-To: <180931@nixpkgs.nixlore.dev>
 References: <180931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180931/commits/adc00b5363ddfff9195dd303717a7d2ed06b428e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180931/commits/59b1e6fa57ae818f765ddcec56df27a94d0e7eae
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/bsnes/bsnes-hd/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/applications/graphics/vengi-tools/default.nix | 7 ++++---
+ pkgs/top-level/all-packages.nix                    | 4 ++--
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/emulators/bsnes/bsnes-hd/default.nix b/pkgs/applications/emulators/bsnes/bsnes-hd/default.nix
-index 641018969949..6a59a075381a 100644
---- a/pkgs/applications/emulators/bsnes/bsnes-hd/default.nix
-+++ b/pkgs/applications/emulators/bsnes/bsnes-hd/default.nix
-@@ -44,7 +44,9 @@ stdenv.mkDerivation {
+diff --git a/pkgs/applications/graphics/vengi-tools/default.nix b/pkgs/applications/graphics/vengi-tools/default.nix
+index fb44d36f62a6..24299295b513 100644
+--- a/pkgs/applications/graphics/vengi-tools/default.nix
++++ b/pkgs/applications/graphics/vengi-tools/default.nix
+@@ -72,7 +72,10 @@ stdenv.mkDerivation rec {
+     "-DGAMES=OFF"
+     "-DMAPVIEW=OFF"
+     "-DAIDEBUG=OFF"
+-  ] ++ lib.optional stdenv.isDarwin "-DCORESERVICES_LIB=${CoreServices}";
++  ] ++ lib.optionals stdenv.isDarwin [
++   "-DCORESERVICES_LIB=${CoreServices}"
++   "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.14"
++  ];
  
-   enableParallelBuilding = true;
- 
--  makeFlags = [ "-C" "bsnes" "hiro=gtk3" "prefix=$(out)" ];
-+  makeFlags = [ "-C" "bsnes" "prefix=$(out)" ]
-+    ++ lib.optionals stdenv.isLinux [ "hiro=gtk3" ]
-+    ++ lib.optionals stdenv.isDarwin [ "hiro=cocoa" ];
- 
-   # https://github.com/bsnes-emu/bsnes/issues/107
-   preFixup = ''
-@@ -59,9 +61,6 @@ stdenv.mkDerivation {
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ stevebob ];
-     platforms = platforms.unix;
--    # ../nall/traits.hpp:19:14: error: no member named 'is_floating_point_v' in namespace 'std'; did you mean 'is_floating_point'?
--    #   using std::is_floating_point_v;
--    broken = (stdenv.isDarwin && stdenv.isx86_64);
-     mainProgram = "bsnes";
+   # Set the data directory for each executable. We cannot set it at build time
+   # with the PKGDATADIR cmake variable because each executable needs a specific
+@@ -106,7 +109,5 @@ stdenv.mkDerivation rec {
+     license = [ licenses.mit licenses.cc-by-sa-30 ];
+     maintainers = with maintainers; [ fgaz ];
+     platforms = platforms.all;
+-    # Requires SDK 10.14 https://github.com/NixOS/nixpkgs/issues/101229
+-    broken = stdenv.isDarwin && stdenv.isx86_64;
    };
  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1c384a14b817..a889beebd68d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30724,8 +30724,8 @@ with pkgs;
+ 
+   vdpauinfo = callPackage ../tools/X11/vdpauinfo { };
+ 
+-  vengi-tools = callPackage ../applications/graphics/vengi-tools {
+-    inherit (darwin.apple_sdk.frameworks) Carbon CoreServices OpenCL;
++  vengi-tools = darwin.apple_sdk_11_0.callPackage ../applications/graphics/vengi-tools {
++    inherit (darwin.apple_sdk_11_0.frameworks) Carbon CoreServices OpenCL;
+   };
+ 
+   verbiste = callPackage ../applications/misc/verbiste {
