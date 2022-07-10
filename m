@@ -1,39 +1,64 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bolliedelayxt.lv2: init at unstable-2017-10-25
-Date: Sun, 10 Jul 2022 16:43:01 +0000
-Message-ID: <180997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bolliedelayxt.lv2: init at unstable-2017-11-02
+Date: Sun, 10 Jul 2022 16:43:02 +0000
+Message-ID: <180997.patch.847f05202c60@nixpkgs.nixlore.dev>
+In-Reply-To: <180997@nixpkgs.nixlore.dev>
+References: <180997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180997/commits/847f05202c60219201c46ea9794c26a09d043c5c
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180997
-base-commit: 06d72f12b73f44783f1d5187031071e22a00977a
+ .../audio/bolliedelayxt.lv2/default.nix       | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/audio/bolliedelayxt.lv2/default.nix
+
+diff --git a/pkgs/applications/audio/bolliedelayxt.lv2/default.nix b/pkgs/applications/audio/bolliedelayxt.lv2/default.nix
+new file mode 100644
+index 000000000000..7ea601dcd923
+--- /dev/null
++++ b/pkgs/applications/audio/bolliedelayxt.lv2/default.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchFromGitHub, lv2 }:
++
++stdenv.mkDerivation  rec {
++  pname = "bolliedelayxt.lv2";
++  version = "unstable-2017-11-02";
++
++  src = fetchFromGitHub {
++    owner = "MrBollie";
++    repo = pname;
++    rev = "49c488523c8fb71cb2222d41f9f66ee0cb6b6d82";
++    sha256 = "sha256-7GM3YccN22JQdQ5ng9HFs9R6Ex/d+XP/khTQsgbGcAw=";
++  };
++
++  buildInputs = [ lv2 ];
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = with lib; {
++    description = "A flexible LV2 delay plugin";
++    homepage = "https://github.com/MrBollie/bolliedelayxt.lv2";
++    license = licenses.gpl3Plus;
++    maintainers = [ maintainers.magnetophon ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 802cb1ccf30b..7cbac3536802 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2172,6 +2172,8 @@ with pkgs;
+ 
+   bmap-tools = callPackage ../tools/misc/bmap-tools { };
+ 
++  bolliedelayxt-lv2 = callPackage ../applications/audio/bolliedelayxt.lv2 { };
++
+   bonnmotion = callPackage ../development/tools/misc/bonnmotion { };
+ 
+   bonnie = callPackage ../tools/filesystems/bonnie {
