@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steampipe: 0.13.4 -> 0.15.0
-Date: Sun, 10 Jul 2022 13:51:48 +0000
-Message-ID: <180775.c1179733067@nixpkgs.nixlore.dev>
-In-Reply-To: <180775@nixpkgs.nixlore.dev>
-References: <180775@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/20]_x86=5F64-darwin:_fix_packages_that_won?= =?utf-8?q?=E2=80=99t_build?=
+Date: Sun, 10 Jul 2022 13:59:06 +0000
+Message-ID: <180931.rc917400505@nixpkgs.nixlore.dev>
+In-Reply-To: <180931.rc917398805@nixpkgs.nixlore.dev>
+References: <180931@nixpkgs.nixlore.dev> <180931.rc917398805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180775#issuecomment-1179733067
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180931#discussion_r917400505
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please dot the go version override in top-level the next time so it can be easily dropped with when it is no longer required.
+> diff --git a/pkgs/os-specific/darwin/moltenvk/default.nix b/pkgs/os-specific/darwin/moltenvk/default.nix
+> @@ -1,42 +1,34 @@
+> [...]
+> -  buildInputs = [
+> -    AppKit
+> -    Foundation
+> -    Metal
+> -    QuartzCore
+> -  ];
+> +  buildInputs = [ AppKit Foundation Metal QuartzCore cereal ]
+> +    ++ builtins.attrValues finalAttrs.passthru;
+
+Thanks. I integrated both this and the other suggestion into the commit and folded the Co-authored-by annotation into the commit .
