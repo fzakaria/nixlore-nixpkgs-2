@@ -1,58 +1,50 @@
-From: "D Anzorge" <d.anzorge@gmail.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] streamlink: 3.2.0 -> 5.0.1
-Date: Sun, 10 Jul 2022 02:19:57 +0000
-Message-ID: <180910.patch.2034a3da5a01@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.versioningit: move patching to postPatch
+Date: Sun, 10 Jul 2022 02:19:58 +0000
+Message-ID: <180910.patch.453efa3153cc@nixpkgs.nixlore.dev>
 In-Reply-To: <180910@nixpkgs.nixlore.dev>
 References: <180910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180910/commits/2034a3da5a0107070fc420bcce04c3de39d74892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180910/commits/453efa3153cc5ce9b782b45861abba60876db10f
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://github.com/streamlink/streamlink/releases/tag/4.0.0
-- https://github.com/streamlink/streamlink/releases/tag/4.0.1
-- https://github.com/streamlink/streamlink/releases/tag/4.1.0
-- https://github.com/streamlink/streamlink/releases/tag/4.2.0
-- https://github.com/streamlink/streamlink/releases/tag/4.3.0
-- https://github.com/streamlink/streamlink/releases/tag/5.0.0
-- https://github.com/streamlink/streamlink/releases/tag/5.0.1
-
-Streamlink switched to the pyproject format in 4.0.0
 ---
- pkgs/applications/video/streamlink/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/versioningit/default.nix        | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/video/streamlink/default.nix b/pkgs/applications/video/streamlink/default.nix
-index 415790b4c11c..9f2487734f02 100644
---- a/pkgs/applications/video/streamlink/default.nix
-+++ b/pkgs/applications/video/streamlink/default.nix
-@@ -6,11 +6,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "streamlink";
--  version = "3.2.0";
-+  version = "5.0.1";
-+  format = "pyproject";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-l3DS2DhExTeKc+FBMNy3YKvIVlZsqgpB/FuXoN7V2SY=";
-+    hash = "sha256-PKRioPBhTV6i3ckQgcKuhQFmpBvUQE4o3FLej8qx4mM=";
+diff --git a/pkgs/development/python-modules/versioningit/default.nix b/pkgs/development/python-modules/versioningit/default.nix
+index 74cccb73cb5b..5f058d5f1b15 100644
+--- a/pkgs/development/python-modules/versioningit/default.nix
++++ b/pkgs/development/python-modules/versioningit/default.nix
+@@ -25,6 +25,13 @@ buildPythonPackage rec {
+     hash = "sha256-gJfiYNm99nZYW9gTO/e1//rDeox2KWJVtC2Gy1EqsuM=";
    };
  
-   checkInputs = with python3Packages; [
-@@ -20,6 +21,10 @@ python3Packages.buildPythonApplication rec {
-     freezegun
++  postPatch = ''
++    substituteInPlace tox.ini \
++      --replace "--cov=versioningit" "" \
++      --replace "--cov-config=tox.ini" "" \
++      --replace "--no-cov-on-fail" ""
++  '';
++
+   propagatedBuildInputs = [
+     packaging
+     setuptools
+@@ -47,13 +54,6 @@ buildPythonPackage rec {
+     "test_editable_mode"
    ];
  
-+  nativeBuildInputs = with python3Packages; [
-+    versioningit
-+  ];
-+
-   propagatedBuildInputs = (with python3Packages; [
-     isodate
-     lxml
+-  preCheck = ''
+-    substituteInPlace tox.ini \
+-      --replace "--cov=versioningit" "" \
+-      --replace "--cov-config=tox.ini" "" \
+-      --replace "--no-cov-on-fail" ""
+-  '';
+-
+   pythonImportsCheck = [
+     "versioningit"
+   ];
