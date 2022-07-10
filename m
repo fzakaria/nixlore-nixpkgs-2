@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-extensions.ms-vscode.cpptools: not work
-Date: Thu, 07 Jul 2022 13:55:31 +0000
-Message-ID: <166797.closed.1657202131@nixpkgs.nixlore.dev>
-In-Reply-To: <166797@nixpkgs.nixlore.dev>
-References: <166797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saw: init at 0.2.2
+Date: Sun, 10 Jul 2022 00:39:40 +0000
+Message-ID: <166956.c1179629481@nixpkgs.nixlore.dev>
+In-Reply-To: <166956@nixpkgs.nixlore.dev>
+References: <166956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166797
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166956#issuecomment-1179629481
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`testVersion` should be replaced by `testers.testVersion`.
