@@ -1,45 +1,31 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.unidiff: 0.7.3 -> 0.7.4
-Date: Sun, 10 Jul 2022 17:44:26 +0000
-Message-ID: <181003.patch.4578f6997d03@nixpkgs.nixlore.dev>
-In-Reply-To: <181003@nixpkgs.nixlore.dev>
-References: <181003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdlib-purple: init at 0.8.1, telegram-purple: remove
+Date: Sun, 10 Jul 2022 17:44:46 +0000
+Message-ID: <180957.c1179770313@nixpkgs.nixlore.dev>
+In-Reply-To: <180957@nixpkgs.nixlore.dev>
+References: <180957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181003/commits/4578f6997d035a88bda8d515a1599f15f84601f9
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180957#issuecomment-1179770313
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matiasb/python-unidiff/releases/tag/v0.7.4
----
- pkgs/development/python-modules/unidiff/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+> not sure if we want to alias telegram-purple?
 
-diff --git a/pkgs/development/python-modules/unidiff/default.nix b/pkgs/development/python-modules/unidiff/default.nix
-index 4c776070ae6e..8fe8a760cf09 100644
---- a/pkgs/development/python-modules/unidiff/default.nix
-+++ b/pkgs/development/python-modules/unidiff/default.nix
-@@ -1,14 +1,18 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib, buildPythonPackage, fetchPypi, python }:
- 
- buildPythonPackage rec {
-   pname = "unidiff";
--  version = "0.7.3";
-+  version = "0.7.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-1fLlOpoA2zIkqMNjSbU4Dg4i0a7GxpSxT7lIPuk8YgU=";
-+    sha256 = "2bbcbc986e1fb97f04b1d7b864aa6002ab02f4d8a996bf03aa6e5a81447d1fc5";
-   };
- 
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest discover -s tests/
-+  '';
-+
-   pythonImportsCheck = [ "unidiff" ];
- 
-   meta = with lib; {
+Currently even sha256 of telegram-purple is broken:
+```
+source> trying https://github.com/majn/telegram-purple/archive/v1.3.1.tar.gz
+source>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+source>                                  Dload  Upload   Total   Spent    Left  Speed
+source>   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+source> 100  195k    0  195k    0     0   106k      0 --:--:--  0:00:01 --:--:--  319k
+source> unpacking source archive /build/v1.3.1.tar.gz
+error: hash mismatch in fixed-output derivation '/nix/store/h7zs5wx0ijq6211xz4bhkymmziy1jxnc-source.drv':
+         specified: sha256-14VzCMvzAEmye0N98r+P+ub5CeA9vu8c/xqefuWVI10=
+            got:    sha256-0OvpC2n9FQfa55Mty7Vm9TzyhVqdq1yAae0vcW4cW+U=
+error: 1 dependencies of derivation '/nix/store/0abgv564cwnnra1x0ps50yml05znrwyq-telegram-purple-1.3.1.drv' failed to build
+```
+So I guess nobody actually use it.
+And tdlib-purple is not 1-to-1 replacement for telegram-purple, it's another implementation with some features still missed (e.g. retrieving history on first login), so I don't think we need alias for it.
