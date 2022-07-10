@@ -1,38 +1,19 @@
-From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notepad-next: 0.5.2 -> 0.5.3
-Date: Sun, 10 Jul 2022 09:22:31 +0000
-Message-ID: <180951.patch.032655547ad1@nixpkgs.nixlore.dev>
-In-Reply-To: <180951@nixpkgs.nixlore.dev>
-References: <180951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.hardened: disable dhcpcd privsep
+Date: Sun, 10 Jul 2022 09:26:05 +0000
+Message-ID: <180747.c1179691637@nixpkgs.nixlore.dev>
+In-Reply-To: <180747@nixpkgs.nixlore.dev>
+References: <180747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180951/commits/032655547ad188e054f8a7c3a4b779df0f9abf32
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180747#issuecomment-1179691637
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/notepad-next/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Once the correct solution is found
+> 
+> How will we remember this? Maybe create an issue and reference it in a TODO comment?
 
-diff --git a/pkgs/applications/editors/notepad-next/default.nix b/pkgs/applications/editors/notepad-next/default.nix
-index aaa751ea503c..06d5997af1e8 100644
---- a/pkgs/applications/editors/notepad-next/default.nix
-+++ b/pkgs/applications/editors/notepad-next/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "notepad-next";
--  version = "0.5.2";
-+  version = "0.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "dail8859";
-     repo = "NotepadNext";
-     rev = "v${version}";
--    sha256 = "sha256-LyUV85wW6FGlkV0qSIfkLMHpXXj1qvRnGZuYy8ASwZ8=";
-+    sha256 = "sha256-9VbtSpWiSVNRydqpTJ0Zd2/9mXy18Drl6q61BHZ0zrs=";
-     # External dependencies - https://github.com/dail8859/NotepadNext/issues/135
-     fetchSubmodules = true;
-   };
+I think we'll remember because every time somebody tries to use a non-default malloc implementation on the default NixOS install, they'll get an eval failure.  I think that's a lot more visible than any TODO comment, don't you?  There is also an issue, https://github.com/NixOS/nixpkgs/issues/151696.
