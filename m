@@ -1,17 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-development: init at {0.0.202,0.0.8759}
-Date: Sun, 10 Jul 2022 18:46:28 +0000
-Message-ID: <179212.c1179779227@nixpkgs.nixlore.dev>
-In-Reply-To: <179212@nixpkgs.nixlore.dev>
-References: <179212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Install nvidia-driver libraries needed by Proton to support DLSS
+Date: Sun, 10 Jul 2022 21:37:27 +0000
+Message-ID: <179355.r1033680169@nixpkgs.nixlore.dev>
+In-Reply-To: <179355@nixpkgs.nixlore.dev>
+References: <179355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179212#issuecomment-1179779227
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179355#pullrequestreview-1033680169
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's still pointing to a `callPackage` line.
+Approved.
 
-Oops, guess i did miss something :sweat_smile: Should be good now.
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
