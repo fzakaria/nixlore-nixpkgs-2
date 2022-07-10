@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zoedsoupe" <zoedsoupe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulkan disabled in chromium: Couldn't open libvulkan.so.1
-Date: Thu, 23 Jun 2022 11:30:56 +0000
-Message-ID: <150398.c1164295322@nixpkgs.nixlore.dev>
-In-Reply-To: <150398@nixpkgs.nixlore.dev>
-References: <150398@nixpkgs.nixlore.dev>
+Subject: Re: Update ly to 0.5.0
+Date: Sun, 10 Jul 2022 00:45:14 +0000
+Message-ID: <150515.c1179630037@nixpkgs.nixlore.dev>
+In-Reply-To: <150515@nixpkgs.nixlore.dev>
+References: <150515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150398#issuecomment-1164295322
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150515#issuecomment-1179630037
+X-GitHub-Login: zoedsoupe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/modify-chromium-command-provide-path-to-dynamic-library/19906/2
+any updates here? I'm interested to help
