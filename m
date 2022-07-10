@@ -1,27 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] moltenvk: refactor, update, and fix breakage
-Date: Sun, 10 Jul 2022 18:33:12 +0000
-Message-ID: <180988.c1179777411@nixpkgs.nixlore.dev>
-In-Reply-To: <180988@nixpkgs.nixlore.dev>
-References: <180988@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_kotlin{-native}:_1.7.0_=E2=86=92_1.7.10?=
+Date: Sun, 10 Jul 2022 18:33:44 +0000
+Message-ID: <180774.merged.1657478024@nixpkgs.nixlore.dev>
+In-Reply-To: <180774@nixpkgs.nixlore.dev>
+References: <180774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180988#issuecomment-1179777411
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180774
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180988` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  9 packages built:
-
-- binocle
-- ddnet
-- google-amber
-- libplacebo
-- ncnn
-- realesrgan-ncnn-vulkan
-- vulkan-loader
-- vulkan-tools
-- wgpu-utils
+Merged into master as 46b20743b1fba93a57f77c872700b642d8fc8830.
