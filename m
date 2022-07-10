@@ -1,42 +1,32 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] steam/fhsenv.nix: Add libindicator-gtk2 and libdbusmenu-gtk2
-Date: Sun, 10 Jul 2022 23:42:58 +0000
-Message-ID: <181023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] steam/fhsenv.nix: Add libindicator-gtk2 and libdbusmenu-gtk2
+Date: Sun, 10 Jul 2022 23:42:59 +0000
+Message-ID: <181023.patch.07f87860f530@nixpkgs.nixlore.dev>
+In-Reply-To: <181023@nixpkgs.nixlore.dev>
+References: <181023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181023/commits/07f87860f530406a3a1bb581ca9c8712b9d89cc1
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #181018
-
-###### Description of changes
-Adds two missing libraries to the steam fhs env
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes steam tray icon showing up but not being interactable
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181023
-base-commit: c196afc04e3be2566dbbd12cef3b0f0aadbe9b31
+ pkgs/games/steam/fhsenv.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index 86c04b5757a2..96b67e2f2645 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -195,6 +195,8 @@ in buildFHSUserEnv rec {
+     SDL2_ttf
+     SDL2_mixer
+     libappindicator-gtk2
++    libindicator-gtk2
++    libdbusmenu-gtk2
+     libcaca
+     libcanberra
+     libgcrypt
