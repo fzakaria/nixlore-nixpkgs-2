@@ -1,35 +1,43 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehmgc: refactor
-Date: Sun, 10 Jul 2022 03:46:30 +0000
-Message-ID: <180889.r1033587096@nixpkgs.nixlore.dev>
-In-Reply-To: <180889@nixpkgs.nixlore.dev>
-References: <180889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotenv-linter: fix build on darwin
+Date: Sun, 10 Jul 2022 03:47:59 +0000
+Message-ID: <180922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180889#pullrequestreview-1033587096
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180922
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-guile still fails (cherry-picked to master and tested native build, x86_64-linux), note that this is [experimental release](https://github.com/ivmai/bdwgc/commit/47e9106c17b72e9ee5501308f69ea94531e798b3) and previously reverted in https://github.com/NixOS/nixpkgs/pull/152145#issuecomment-1001133645
-```
-Making all in libguile
-make[2]: Entering directory '/build/guile-2.2.7/libguile'
-  GEN      libpath.h
-  SNARF  alist.x
-In file included from ../libguile/bdw-gc.h:47,
-                 from ../libguile/gc.h:156,
-                 from ../libguile/pairs.h:28,
-                 from ../libguile/_scm.h:74,
-                 from alist.c:25:
-/nix/store/iw749gq7s1szysr688llqc65d2k2r8a5-boehm-gc-8.2.0-dev/include/gc/gc.h:1784:11: fatal error: gc_pthread_redirects.h: No such file or directory
- 1784 | # include "gc_pthread_redirects.h"
-      |           ^~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-make[2]: *** [Makefile:4264: alist.x] Error 1
-make[2]: Leaving directory '/build/guile-2.2.7/libguile'
-make[1]: *** [Makefile:1857: all-recursive] Error 1
-make[1]: Leaving directory '/build/guile-2.2.7'
-make: *** [Makefile:1743: all] Error 2
-```
+###### Description of changes
+
+Add missing Security framework as input.
+
+Marked as broken by #173671 I think, should be backported.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180922
+base-commit: 32c03367eb584e13fd16cb35ea268c482103b8e3
