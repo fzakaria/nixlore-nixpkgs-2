@@ -1,31 +1,41 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "conradev" <conradev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdlib-purple: init at 0.8.1, telegram-purple: remove
-Date: Sun, 10 Jul 2022 17:44:46 +0000
-Message-ID: <180957.c1179770313@nixpkgs.nixlore.dev>
-In-Reply-To: <180957@nixpkgs.nixlore.dev>
-References: <180957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password-gui-beta: 8.8.0-165.BETA -> 8.8.0-215.BETA
+Date: Sun, 10 Jul 2022 17:47:18 +0000
+Message-ID: <181004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180957#issuecomment-1179770313
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181004
+X-GitHub-Login: conradev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> not sure if we want to alias telegram-purple?
+###### Description of changes
 
-Currently even sha256 of telegram-purple is broken:
-```
-source> trying https://github.com/majn/telegram-purple/archive/v1.3.1.tar.gz
-source>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-source>                                  Dload  Upload   Total   Spent    Left  Speed
-source>   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-source> 100  195k    0  195k    0     0   106k      0 --:--:--  0:00:01 --:--:--  319k
-source> unpacking source archive /build/v1.3.1.tar.gz
-error: hash mismatch in fixed-output derivation '/nix/store/h7zs5wx0ijq6211xz4bhkymmziy1jxnc-source.drv':
-         specified: sha256-14VzCMvzAEmye0N98r+P+ub5CeA9vu8c/xqefuWVI10=
-            got:    sha256-0OvpC2n9FQfa55Mty7Vm9TzyhVqdq1yAae0vcW4cW+U=
-error: 1 dependencies of derivation '/nix/store/0abgv564cwnnra1x0ps50yml05znrwyq-telegram-purple-1.3.1.drv' failed to build
-```
-So I guess nobody actually use it.
-And tdlib-purple is not 1-to-1 replacement for telegram-purple, it's another implementation with some features still missed (e.g. retrieving history on first login), so I don't think we need alias for it.
+I updated the 1Password GUI Beta to the latest version, as well as added support for `aarch64-linux`. Support for `aarch64` won't be ready for `default` until 8.8.0 is released.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181004
+base-commit: 3518b4ac5a0a9dfdff7efb77eea87b4ebe0b4b06
