@@ -1,35 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sshs init at 3.2.0
-Date: Sun, 10 Jul 2022 18:22:13 +0000
-Message-ID: <180959.rc917430520@nixpkgs.nixlore.dev>
-In-Reply-To: <180959.patch.190a8c326c5c@nixpkgs.nixlore.dev>
-References: <180959@nixpkgs.nixlore.dev> <180959.patch.190a8c326c5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigal: fix build on darwin
+Date: Sun, 10 Jul 2022 18:22:49 +0000
+Message-ID: <180926.merged.1657477369@nixpkgs.nixlore.dev>
+In-Reply-To: <180926@nixpkgs.nixlore.dev>
+References: <180926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180959#discussion_r917430520
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180926
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sshs/default.nix b/pkgs/development/tools/sshs/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "D9doNVb2sTnzM8tF8cSJbIoaIYjGurkUHEyhcE3OqQg=";
-> +  };
-> +
-> +  vendorSha256 = "QWFz85bOrTnPGum5atccB5hKeATlZvDAt32by+DO/Fo=";
-> +
-> +  meta = with lib; {
-
-This will allow for updating via [nixpkgs-update](https://github.com/ryantm/nixpkgs-update).
-
-```suggestion
-  passthru.updateScript = nix-update-script {
-    attrPath = pname;
-  };
-
-  meta = with lib; {
-```
+Merged into master as fb3672f9bd6fcd3c4f709acda82e40d2c284940c.
