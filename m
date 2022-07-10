@@ -1,41 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_source-highlight:_fix_lazy_bash-completion_loading_?= =?utf-8?q?when_loaded_throug=E2=80=A6?=
-Date: Sun, 10 Jul 2022 16:33:14 +0000
-Message-ID: <180995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] source-highlight: fix lazy bash-completion loading when loaded through XDG_DATA_DIRS
+Date: Sun, 10 Jul 2022 16:33:15 +0000
+Message-ID: <180995.patch.e93e25267049@nixpkgs.nixlore.dev>
+In-Reply-To: <180995@nixpkgs.nixlore.dev>
+References: <180995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180995/commits/e93e2526704994da12eb759e0882d58a8527d0da
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…h XDG_DATA_DIRS
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180995
-base-commit: cd2bab453cfc8b6c85c687e0df625aeb2199ad43
+ pkgs/tools/text/source-highlight/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/text/source-highlight/default.nix b/pkgs/tools/text/source-highlight/default.nix
+index 289740854f2e..c8a775e64459 100644
+--- a/pkgs/tools/text/source-highlight/default.nix
++++ b/pkgs/tools/text/source-highlight/default.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [
+     "--with-boost=${boost.out}"
+-    "--with-bash-completion=${placeholder "out"}/share/bash_completion.d"
++    "--with-bash-completion=${placeholder "out"}/share/bash-completion/completions"
+   ];
+ 
+   doCheck = true;
