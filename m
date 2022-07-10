@@ -1,17 +1,19 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sshs init at 3.2.0
-Date: Sun, 10 Jul 2022 18:27:15 +0000
-Message-ID: <180959.r1033665575@nixpkgs.nixlore.dev>
-In-Reply-To: <180959@nixpkgs.nixlore.dev>
-References: <180959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aqbanking: 6.3.0 -> 6.5.0; gwenhyfar: 5.6.0 -> 5.9.0; libchipcard: 5.0.4 -> 5.1.6
+Date: Sun, 10 Jul 2022 18:27:41 +0000
+Message-ID: <181002.r1033666129@nixpkgs.nixlore.dev>
+In-Reply-To: <181002@nixpkgs.nixlore.dev>
+References: <181002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180959#pullrequestreview-1033665575
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181002#pullrequestreview-1033666129
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please follow [contribution guidelines](https://nixos.org/manual/nixpkgs/stable/#chap-submitting-changes), especially how to format commits and commit messages. In short, in your case there must be only two commits: one for `foo: init at bar` and one for `maintainers: add baz`.
+Haven't tested this, but LGTM.
+
+Reviewed-by: aszlig <aszlig@users.noreply.github.com>
