@@ -1,16 +1,32 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libhandy: 1.6.2 -> 1.6.3
-Date: Sun, 10 Jul 2022 13:13:43 +0000
-Message-ID: <180936.c1179726902@nixpkgs.nixlore.dev>
-In-Reply-To: <180936@nixpkgs.nixlore.dev>
-References: <180936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-userdbd: add option to enable
+Date: Sun, 10 Jul 2022 13:19:24 +0000
+Message-ID: <180952.c1179727773@nixpkgs.nixlore.dev>
+In-Reply-To: <180952@nixpkgs.nixlore.dev>
+References: <180952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180936#issuecomment-1179726902
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180952#issuecomment-1179727773
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Joined the Matrix room... Just noticed there is also 1.6.3
-https://gitlab.gnome.org/GNOME/libhandy/-/compare/1.6.2...1.6.3
+Bit off topic but pam_systemd already supports systemd-userdb. Why a new
+pam module?
+
+On Sun, 10 Jul 2022, 11:33 Erin, ***@***.***> wrote:
+
+> (My motivation for this is that I have a PAM module
+> <https://github.com/erincandescent/pam_sduserdb> which depends upon
+> userdbd)
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/180952#issuecomment-1179692654>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAEZNI2NDWNU3DLBLRV4TIDVTKKHVANCNFSM53EXLFPQ>
+> .
+> You are receiving this because your review was requested.Message ID:
+> ***@***.***>
+>
