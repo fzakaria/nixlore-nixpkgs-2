@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tsm-client: 8.1.14.0 -> 8.1.15.0 & fix patching rpath with autoPatchelf
-Date: Fri, 08 Jul 2022 01:57:45 +0000
-Message-ID: <172372.c1178452192@nixpkgs.nixlore.dev>
-In-Reply-To: <172372@nixpkgs.nixlore.dev>
-References: <172372@nixpkgs.nixlore.dev>
+Subject: Re: switch libressl to libressl_3_5 and remove libressl_3_4
+Date: Sun, 10 Jul 2022 11:30:17 +0000
+Message-ID: <172151.closed.1657452617@nixpkgs.nixlore.dev>
+In-Reply-To: <172151@nixpkgs.nixlore.dev>
+References: <172151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172372#issuecomment-1178452192
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172151
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #180607 for `release-22.05`.
+Closed.
