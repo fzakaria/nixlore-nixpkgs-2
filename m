@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odyssey: 1.2 -> 1.3
-Date: Sun, 10 Jul 2022 21:19:25 +0000
-Message-ID: <181008.merged.1657487965@nixpkgs.nixlore.dev>
-In-Reply-To: <181008@nixpkgs.nixlore.dev>
-References: <181008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix-cli: 2.2.1 -> 2.3.0
+Date: Sun, 10 Jul 2022 21:20:38 +0000
+Message-ID: <180703.merged.1657488038@nixpkgs.nixlore.dev>
+In-Reply-To: <180703@nixpkgs.nixlore.dev>
+References: <180703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180703
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c52da21d1b86d601d66b2a4d5a196ef787b973bd.
+Merged into master as 3c0f7b6d0ba3df8f7feb916a654c63edfec1bb3c.
