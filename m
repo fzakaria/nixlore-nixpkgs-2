@@ -1,15 +1,17 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cjose: 0.6.1 -> 0.6.2 (fork)
-Date: Sun, 10 Jul 2022 11:18:34 +0000
-Message-ID: <180125.c1179708469@nixpkgs.nixlore.dev>
-In-Reply-To: <180125@nixpkgs.nixlore.dev>
-References: <180125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwatch: 0.3.6 -> 0.3.7
+Date: Sun, 10 Jul 2022 11:20:45 +0000
+Message-ID: <180268.r1033624091@nixpkgs.nixlore.dev>
+In-Reply-To: <180268@nixpkgs.nixlore.dev>
+References: <180268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180125#issuecomment-1179708469
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180268#pullrequestreview-1033624091
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was thinking of something like "C library for Javascript Object Signing and Encryption. This is a maintained fork of the original project."
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
