@@ -1,41 +1,88 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] signalbackup-tools: use Apple SDK 11 for all darwin systems
-Date: Sun, 10 Jul 2022 08:27:08 +0000
-Message-ID: <180940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] signalbackup-tools: use Apple SDK 11 for all darwin systems
+Date: Sun, 10 Jul 2022 08:27:09 +0000
+Message-ID: <180940.patch.e4106d474541@nixpkgs.nixlore.dev>
+In-Reply-To: <180940@nixpkgs.nixlore.dev>
+References: <180940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180940/commits/e4106d474541d6ab3304f4f8ff03185c769bbe1f
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Use Apple SDK 11.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/180940
-base-commit: 33be3debd5f2121d0815ca3ba1bb556c615b4bb3
+ .../apple-sdk-missing-utimensat.patch         | 34 -------------------
+ .../signalbackup-tools/default.nix            |  3 --
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 1 insertion(+), 38 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/signalbackup-tools/apple-sdk-missing-utimensat.patch
+
+diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/apple-sdk-missing-utimensat.patch b/pkgs/applications/networking/instant-messengers/signalbackup-tools/apple-sdk-missing-utimensat.patch
+deleted file mode 100644
+index 61474d0ab4fc..000000000000
+--- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/apple-sdk-missing-utimensat.patch
++++ /dev/null
+@@ -1,34 +0,0 @@
+-diff --git a/signalbackup/setfiletimestamp.cc b/signalbackup/setfiletimestamp.cc
+-index f53a168..d2d1c5e 100644
+---- a/signalbackup/setfiletimestamp.cc
+-+++ b/signalbackup/setfiletimestamp.cc
+-@@ -21,24 +21,23 @@
+-
+- #if !defined(_WIN32) && !defined(__MINGW64__)
+-
+--#include <fcntl.h>
+--#include <sys/stat.h>
+-+#include <sys/time.h>
+-
+- bool SignalBackup::setFileTimeStamp(std::string const &file, long long int time_usec) const
+- {
+--  struct timespec ntimes[] =
+-+  struct timeval ntimes[] =
+-   {
+-     {                                   // ntimes[0] =
+-       time_usec / 1000,                 // tv_sec, seconds
+--      (time_usec % 1000) * 1000         // tv_usec, nanoseconds
+-+      static_cast<int>(time_usec)       // tv_usec, nanoseconds
+-     },
+-     {                                   // ntimes[1] =
+-       time_usec / 1000,                 // tv_sec, seconds
+--      (time_usec % 1000) * 1000         // tv_usec, nanoseconds
+-+      static_cast<int>(time_usec)       // tv_usec, nanoseconds
+-     }
+-   };
+-
+--  return (utimensat(AT_FDCWD, file.c_str(), ntimes, 0) == 0);
+-+  return (utimes(file.c_str(), ntimes) == 0);
+- }
+-
+- #else // this is poorly tested, I don't have windows
+diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+index adbe34207c02..a78dbe3bc371 100644
+--- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+@@ -11,9 +11,6 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-vFq9NvQboqGVzwiH2KPhT6jsdY5i2oKIgEaZKfBsb/o=";
+   };
+ 
+-  # Remove when Apple SDK is >= 10.13
+-  patches = lib.optional (stdenv.system == "x86_64-darwin") ./apple-sdk-missing-utimensat.patch;
+-
+   buildInputs = [ openssl sqlite ];
+   buildFlags = [
+     "-Wall"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1c384a14b817..d2576a5cf427 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10505,7 +10505,7 @@ with pkgs;
+ 
+   sigil = libsForQt5.callPackage ../applications/editors/sigil { };
+ 
+-  signalbackup-tools = callPackage ../applications/networking/instant-messengers/signalbackup-tools { };
++  signalbackup-tools = darwin.apple_sdk_11_0.callPackage ../applications/networking/instant-messengers/signalbackup-tools { };
+ 
+   signald = callPackage ../applications/networking/instant-messengers/signald { };
+ 
