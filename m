@@ -1,17 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.aioaladdinconnect: init 0.1.20
-Date: Sun, 10 Jul 2022 11:20:51 +0000
-Message-ID: <180958.c1179708760@nixpkgs.nixlore.dev>
-In-Reply-To: <180958@nixpkgs.nixlore.dev>
-References: <180958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.graphite_{api,beacon}: remove due to lack of maintenance
+Date: Sun, 10 Jul 2022 11:32:53 +0000
+Message-ID: <180950.r1033625336@nixpkgs.nixlore.dev>
+In-Reply-To: <180950@nixpkgs.nixlore.dev>
+References: <180950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180958#issuecomment-1179708760
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180950#pullrequestreview-1033625336
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> AIOAladdinConnect==0.1.21
+Approved.
 
-Thanks
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
