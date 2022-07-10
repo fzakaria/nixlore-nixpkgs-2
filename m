@@ -1,21 +1,39 @@
-From: "graysonhead" <graysonhead@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: avahi / nssmdns working inconsistently
-Date: Sun, 10 Jul 2022 02:37:50 +0000
-Message-ID: <180883.c1179642932@nixpkgs.nixlore.dev>
-In-Reply-To: <180883@nixpkgs.nixlore.dev>
-References: <180883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ventoy-bin: 1.0.77 -> 1.0.78
+Date: Sun, 10 Jul 2022 03:04:50 +0000
+Message-ID: <180911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180883#issuecomment-1179642932
-X-GitHub-Login: graysonhead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180911
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for fun I swapped out nss-mdns for `v0.15.1` from this repository: https://github.com/lathiat/nss-mdns .
+###### Description of changes
 
-This fixed my issue and also considerably sped up resolution of mdns hostnames.
+###### Things done
 
-I'd make a PR to update it right now, but in addition to switching the provider of the package source (I'm not sure if there is any additional review that is needed for this in nixos)  I had to disable the patch made by @r-burns regarding musl support, and I'm not familiar enough with musl to know why it was needed in the first place and if it is still needed with this version.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-For context, this is what my current override looks like: https://github.com/graysonhead/nixos-configs/commit/dec05fae021dd9042a68e73f776b47fc91ca290b
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180911
+base-commit: 7802f1b6479d6f04bea5cc94e8290ea61e210ecf
