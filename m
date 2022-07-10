@@ -1,43 +1,59 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] aqbanking: 6.3.0 -> 6.5.0; gwenhyfar: 5.6.0 -> 5.9.0; libchipcard: 5.0.4 -> 5.1.6
-Date: Sun, 10 Jul 2022 17:40:20 +0000
-Message-ID: <181002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] aqbanking: 6.3.0 -> 6.5.0
+Date: Sun, 10 Jul 2022 17:40:21 +0000
+Message-ID: <181002.patch.1e68a02e4aeb@nixpkgs.nixlore.dev>
+In-Reply-To: <181002@nixpkgs.nixlore.dev>
+References: <181002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181002/commits/1e68a02e4aeb4bdcd65882bc0aab20d04bc78651
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.aquamaniac.de/rdm/news/32
-https://www.aquamaniac.de/rdm/news/31
-https://www.aquamaniac.de/rdm/news/30
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181002
-base-commit: 3137fb373e36e39f605d44f97cb0f7807deefd1c
+ pkgs/development/libraries/aqbanking/default.nix |  4 ++--
+ pkgs/development/libraries/aqbanking/sources.nix | 10 +++++++---
+ 2 files changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/aqbanking/default.nix b/pkgs/development/libraries/aqbanking/default.nix
+index 2db69f8028c4..102703107c48 100644
+--- a/pkgs/development/libraries/aqbanking/default.nix
++++ b/pkgs/development/libraries/aqbanking/default.nix
+@@ -3,14 +3,14 @@
+ }:
+ 
+ let
+-  inherit ((import ./sources.nix).aqbanking) sha256 releaseId version;
++  inherit ((import ./sources.nix).aqbanking) hash releaseId version;
+ in stdenv.mkDerivation rec {
+   pname = "aqbanking";
+   inherit version;
+ 
+   src = fetchurl {
+     url = "https://www.aquamaniac.de/rdm/attachments/download/${releaseId}/${pname}-${version}.tar.gz";
+-    inherit sha256;
++    inherit hash;
+   };
+ 
+   # Set the include dir explicitly, this fixes a build error when building
+diff --git a/pkgs/development/libraries/aqbanking/sources.nix b/pkgs/development/libraries/aqbanking/sources.nix
+index 60f61324e650..615071b2574c 100644
+--- a/pkgs/development/libraries/aqbanking/sources.nix
++++ b/pkgs/development/libraries/aqbanking/sources.nix
+@@ -5,7 +5,11 @@
+   libchipcard.version = "5.0.4";
+   libchipcard.sha256 = "0fj2h39ll4kiv28ch8qgzdbdbnzs8gl812qnm660bw89rynpjnnj";
+   libchipcard.releaseId = "158";
+-  aqbanking.version = "6.3.0";
+-  aqbanking.sha256 = "1k2mhdnk0jc0inq1hmp74m3y7azxrjm8r07x5k1pp4ic0yi5vs50";
+-  aqbanking.releaseId = "372";
++
++  # https://www.aquamaniac.de/rdm/projects/aqbanking/files
++  aqbanking = {
++    version = "6.5.0";
++    hash = "sha256-TS076ghulq2ntoGSBtTrQWjOt+Mtzppo3Gxuq8yetj4=";
++    releaseId = "435";
++  };
+ }
