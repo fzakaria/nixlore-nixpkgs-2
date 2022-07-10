@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signalbackup-tools: use Apple SDK 11 for all darwin systems
-Date: Sun, 10 Jul 2022 08:29:57 +0000
-Message-ID: <180940.c1179682754@nixpkgs.nixlore.dev>
-In-Reply-To: <180940@nixpkgs.nixlore.dev>
-References: <180940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.05] bun: init at 0.1.1
+Date: Sun, 10 Jul 2022 08:34:52 +0000
+Message-ID: <180900.merged.1657442092@nixpkgs.nixlore.dev>
+In-Reply-To: <180900@nixpkgs.nixlore.dev>
+References: <180900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180940#issuecomment-1179682754
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180900
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180940` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- signalbackup-tools
+Merged into release-22.05 as 78a2a6ae19f2c7d669800470c4169e4d45d62964.
