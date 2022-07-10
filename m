@@ -1,57 +1,85 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.atomicwrites: 1.4.0 -> 1.4.1
-Date: Sun, 10 Jul 2022 11:01:28 +0000
-Message-ID: <180975.patch.d7746d55c5f1@nixpkgs.nixlore.dev>
-In-Reply-To: <180975@nixpkgs.nixlore.dev>
-References: <180975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] python3Packages.cmd2: don't require vim for tests
+Date: Sun, 10 Jul 2022 11:01:54 +0000
+Message-ID: <180956.c1179705843@nixpkgs.nixlore.dev>
+In-Reply-To: <180956@nixpkgs.nixlore.dev>
+References: <180956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180975/commits/d7746d55c5f19372ad4d5a96ecc0bd5d0c32c29a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180956#issuecomment-1179705843
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/atomicwrites/default.nix    | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 180956` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/atomicwrites/default.nix b/pkgs/development/python-modules/atomicwrites/default.nix
-index 5335c044cd27..a657f6e3cf40 100644
---- a/pkgs/development/python-modules/atomicwrites/default.nix
-+++ b/pkgs/development/python-modules/atomicwrites/default.nix
-@@ -1,21 +1,29 @@
--{ lib, buildPythonPackage, fetchPypi, pytest }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
- 
- buildPythonPackage rec {
-   pname = "atomicwrites";
--  version = "1.4.0";
-+  version = "1.4.1";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ae70396ad1a434f9c7046fd2dd196fc04b12f9e91ffb859164193be8b6168a7a";
-+    sha256 = "sha256-gbLJBxpJNnp/dwFw5e7Iy2ZWfPu8jHPSDOXKSo1xzxE=";
-   };
- 
-   # Tests depend on pytest but atomicwrites is a dependency of pytest
-   doCheck = false;
--  checkInputs = [ pytest ];
-+
-+  pythonImportsCheck = [
-+    "atomicwrites"
-+  ];
- 
-   meta = with lib; {
-     description = "Atomic file writes on POSIX";
--    homepage = "https://pypi.python.org/pypi/atomicwrites";
-+    homepage = "https://python-atomicwrites.readthedocs.io/";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ matthiasbeyer ];
-   };
- }
+  2 packages marked as broken and skipped:
+
+- python310Packages.optuna
+- python39Packages.optuna
+
+  62 packages built:
+
+- ceph (ceph-dev)
+- ceph-client
+- ceph-csi
+- expliot
+- faraday-cli
+- libceph
+- openstackclient (python39Packages.python-openstackclient)
+- python310Packages.angrcli
+- python310Packages.cliff
+- python310Packages.cmd2
+- python310Packages.hacking
+- python310Packages.keystoneauth1
+- python310Packages.openstacksdk
+- python310Packages.osc-lib
+- python310Packages.oslo-concurrency
+- python310Packages.oslo-config
+- python310Packages.oslo-context
+- python310Packages.oslo-db
+- python310Packages.oslo-i18n
+- python310Packages.oslo-log
+- python310Packages.oslo-serialization
+- python310Packages.oslo-utils
+- python310Packages.python-cinderclient
+- python310Packages.python-glanceclient
+- python310Packages.python-heatclient
+- python310Packages.python-ironicclient
+- python310Packages.python-keystoneclient
+- python310Packages.python-manilaclient
+- python310Packages.python-novaclient
+- python310Packages.python-openstackclient
+- python310Packages.python-swiftclient
+- python310Packages.stestr
+- python310Packages.subunit2sql
+- python310Packages.tempest
+- python39Packages.angrcli
+- python39Packages.cliff
+- python39Packages.cmd2
+- python39Packages.hacking
+- python39Packages.keystoneauth1
+- python39Packages.openstacksdk
+- python39Packages.osc-lib
+- python39Packages.oslo-concurrency
+- python39Packages.oslo-config
+- python39Packages.oslo-context
+- python39Packages.oslo-db
+- python39Packages.oslo-i18n
+- python39Packages.oslo-log
+- python39Packages.oslo-serialization
+- python39Packages.oslo-utils
+- python39Packages.python-cinderclient
+- python39Packages.python-glanceclient
+- python39Packages.python-heatclient
+- python39Packages.python-ironicclient
+- python39Packages.python-keystoneclient
+- python39Packages.python-manilaclient
+- python39Packages.python-novaclient
+- swiftclient (python39Packages.python-swiftclient)
+- python39Packages.stestr
+- python39Packages.subunit2sql
+- python39Packages.tempest
+- qemu_full
+- sambaFull (samba4Full)
