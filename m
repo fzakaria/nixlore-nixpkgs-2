@@ -1,15 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypi-bootloader: Update doc URL for config.txt options
-Date: Sun, 10 Jul 2022 21:09:43 +0000
-Message-ID: <180991.merged.1657487383@nixpkgs.nixlore.dev>
-In-Reply-To: <180991@nixpkgs.nixlore.dev>
-References: <180991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peroxide: init at 0.5.0
+Date: Sun, 10 Jul 2022 21:10:05 +0000
+Message-ID: <181013.rc917447003@nixpkgs.nixlore.dev>
+In-Reply-To: <181013.rc917443158@nixpkgs.nixlore.dev>
+References: <181013@nixpkgs.nixlore.dev> <181013.rc917443158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180991
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181013#discussion_r917447003
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6b0888a866f085a3b7216c06d58dcc38a7b9267.
+> diff --git a/nixos/modules/services/networking/peroxide.nix b/nixos/modules/services/networking/peroxide.nix
+> @@ -0,0 +1,180 @@
+> [...]
+> +              The cache directory for peroxide.
+> +
+> +              <warning>
+> +                This <emphasis>must</emphasis> be a subdirectory of
+> +                <xref linked="opt-services.peroxide.stateDir"/>
+> +              </warning>
+> +            '';
+> +          };
+
+Me neither, now that you mentioned it.  We still need to set the `CacheDir` peroxide setting because the default won't work on NixOS, but I have moved it to outside the user-configurable options.
