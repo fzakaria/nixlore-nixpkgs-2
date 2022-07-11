@@ -1,27 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbfeeder: init at 1.0.8
-Date: Mon, 11 Jul 2022 12:13:49 +0000
-Message-ID: <180697.r1034237392@nixpkgs.nixlore.dev>
-In-Reply-To: <180697@nixpkgs.nixlore.dev>
-References: <180697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alfis: 0.7.3 -> 0.7.4
+Date: Mon, 11 Jul 2022 12:14:13 +0000
+Message-ID: <181029.merged.1657541653@nixpkgs.nixlore.dev>
+In-Reply-To: <181029@nixpkgs.nixlore.dev>
+References: <181029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180697#pullrequestreview-1034237392
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181029
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 180697` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- rbfeeder
-
-Don't have the antenna connected to verify results, but it starts and seems to work.
-
-I dug into the darwin version and it seems to be properly b0rked right now, so it's up to you if you want to keep my suggestion. I may submit a patch and link it into the build one day.
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+Merged into master as a097ce11c05d0a7c6e8ba4328f3556477919ecfb.
