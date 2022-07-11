@@ -1,118 +1,87 @@
 From: "Soham S Gumaste" <sgumas2@uic.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] realmd: init at 0.17.0
-Date: Mon, 11 Jul 2022 19:14:48 +0000
-Message-ID: <181145.patch.36cdbc2ce36c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/realmd: init at 0.17.0
+Date: Mon, 11 Jul 2022 19:14:49 +0000
+Message-ID: <181145.patch.0f3c07d6d749@nixpkgs.nixlore.dev>
 In-Reply-To: <181145@nixpkgs.nixlore.dev>
 References: <181145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181145/commits/36cdbc2ce36cd836a08516ead3b3fc910627c30f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181145/commits/0f3c07d6d749b90b85f37396a79e59c05c43b0dd
 X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/realmd/default.nix | 79 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 81 insertions(+)
- create mode 100644 pkgs/os-specific/linux/realmd/default.nix
+ nixos/modules/module-list.nix           |  1 +
+ nixos/modules/services/admin/realmd.nix | 49 +++++++++++++++++++++++++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 nixos/modules/services/admin/realmd.nix
 
-diff --git a/pkgs/os-specific/linux/realmd/default.nix b/pkgs/os-specific/linux/realmd/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2a6ca202024b..1da177ad54e6 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -323,6 +323,7 @@
+   ./services/admin/pgadmin.nix
+   ./services/admin/salt/master.nix
+   ./services/admin/salt/minion.nix
++  ./services/admin/realmd.nix
+   ./services/amqp/activemq/default.nix
+   ./services/amqp/rabbitmq.nix
+   ./services/audio/alsa.nix
+diff --git a/nixos/modules/services/admin/realmd.nix b/nixos/modules/services/admin/realmd.nix
 new file mode 100644
-index 000000000000..22de4f2bae6b
+index 000000000000..122d4006f09a
 --- /dev/null
-+++ b/pkgs/os-specific/linux/realmd/default.nix
-@@ -0,0 +1,79 @@
-+{ stdenv
-+, fetchFromGitLab
-+, openldap
-+, libkrb5
-+, packagekit
-+, polkit
-+, libxslt
-+, intltool
-+, glib
-+, pkg-config
-+, systemd
-+, autoreconfHook
-+, samba
-+, adcli
-+, oddjob
-+, sssd
-+, bash
-+}:
++++ b/nixos/modules/services/admin/realmd.nix
+@@ -0,0 +1,49 @@
++{ config, pkgs, lib, ... }:
 +
-+stdenv.mkDerivation rec {
++with lib;
 +
-+  pname = "realmd";
-+  version = "0.17.0";
++let
++  pkg = pkgs.realmd;
++  cfg = config.services.realmd;
++in
++{
++  options.services.realmd = {
++    enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Enable the realmd service which allows using `realm` to join
++        machines to AD/LDAP domains.
++      '';
++    };
 +
-+  srcs = fetchFromGitLab {
-+    domain = "gitlab.freedesktop.org";
-+    owner = pname;
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1c6q2a86kk2f1akzc36nh52hfwsmmc0mbp6ayyjxj4zsyk9zx5bf";
++    configText = mkOption {
++      type = types.lines;
++      default = "";
++      description = "The verbatim contents of config file /etc/realmd.conf";
++    };
 +  };
 +
-+  # I dont know how to include this as a shell script.
-+  preConfigure = ''
-+    substituteInPlace service/realmd-defaults.conf \
-+    --replace "/usr/sbin/winbindd" "${samba}/sbin/winbindd"
-+    substituteInPlace service/realmd-defaults.conf \
-+    --replace "/usr/bin/net" "${samba}/sbin/net"
-+    substituteInPlace service/realmd-defaults.conf \
-+    --replace "/usr/sbin/adcli" "${adcli}/bin/adcli"
-+    substituteInPlace service/realmd-defaults.conf \
-+    --replace "/bin/bash" "${bash}/bin/bash"
-+    substituteInPlace service/realmd-redhat.conf \
-+    --replace "/usr/sbin/winbindd" "${samba}/sbin/winbindd"
-+    substituteInPlace service/realmd-redhat.conf \
-+    --replace "/usr/bin/wbinfo" "${samba}/bin/wbinfo"
-+    substituteInPlace service/realmd-redhat.conf \
-+    --replace "/usr/bin/net" "${samba}/sbin/net"
-+    substituteInPlace service/realmd-redhat.conf \
-+    --replace "/usr/sbin/authconfig" "${samba}/sbin/authconfig"
-+    substituteInPlace service/realmd-redhat.conf \
-+    --replace "/usr/sbin/adcli" "${adcli}/bin/adcli"
-+    substituteInPlace service/realmd-redhat.conf \
-+    --replace "/usr/sbin/oddjobd" "${oddjob}/sbin/oddjobd"
-+    substituteInPlace service/realmd-redhat.conf \
-+    --replace "/usr/libexec/oddjob/mkhomedir" "${oddjob}/libexec/oddjob/mkhomedir"
-+    substituteInPlace service/realmd-redhat.conf \
-+    --replace "/usr/sbin/sssd" "${sssd}/sbin/sssd"
-+    substituteInPlace service/realmd-redhat.conf \
-+    --replace "/usr/sbin/sss_cache" "${sssd}/sbin/sss_cache"
-+    substituteInPlace service/realmd-redhat.conf \
-+    --replace "/usr/bin/sh" "${bash}/bin/bash"
-+    substituteInPlace service/realmd-redhat.conf \
-+    --replace "/usr/bin/systemctl" "${systemd}/bin/systemctl"
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.realmd pkgs.oddjob pkgs.adcli ];
++    systemd.packages = [ pkgs.realmd pkgs.oddjob pkgs.packagekit ];
 +
-+    cp service/realmd-redhat.conf service/realmd-nixos.conf
-+  '';
++    systemd.services.realmd = {
++      wantedBy = ["multi-user.target"];
++      after = ["network.target"];
++      description = "Realm and Domain Configuration";
++      enable = true;
++      documentation = ["man:realm(8)" "man:realmd.conf(5)"];
++      serviceConfig = {
++        Type = "dbus";
++        BusName = "org.freedesktop.realmd";
++        ExecStart = "${pkgs.realmd}/libexec/realmd";
++      };
++    };
 +
-+  nativeBuildInputs = [ autoreconfHook pkg-config];
-+  buildInputs =
-+    [ openldap libkrb5 polkit libxslt intltool glib systemd];
-+
-+  configureFlags = [
-+    "--with-distro=nixos"
-+    "--disable-doc"
-+    "--sysconfdir=${placeholder "out"}/etc"
-+    "--with-systemd-unit-dir=${placeholder "out"}/share/systemd"
-+  ];
++    environment.etc."realmd.conf" = {
++      target = "realmd.conf";
++      source = pkgs.writeText "realmd.conf" "${cfg.configText}";
++    };
++  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b1a53d77944..51e53139ccbb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12769,6 +12769,8 @@ with pkgs;
- 
-   reveal-md = callPackage ../tools/text/reveal-md { };
- 
-+  realmd = callPackage ../os-specific/linux/realmd { };
-+
-   rewritefs = callPackage ../os-specific/linux/rewritefs { };
- 
-   rdiff-backup = callPackage ../tools/backup/rdiff-backup { };
