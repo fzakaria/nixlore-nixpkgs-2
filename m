@@ -1,47 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wapiti: 3.1.2 -> 3.1.3
-Date: Mon, 11 Jul 2022 19:48:00 +0000
-Message-ID: <181150.patch.31cffb8d364f@nixpkgs.nixlore.dev>
-In-Reply-To: <181150@nixpkgs.nixlore.dev>
-References: <181150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/top-level/release-cross.nix: add Hydra jobs for pkgsCross.platform.nixStatic
+Date: Mon, 11 Jul 2022 19:48:04 +0000
+Message-ID: <181151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181150/commits/31cffb8d364f0217c41e443d253d78ea24956be4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181151
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/wapiti/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/wapiti/default.nix b/pkgs/tools/security/wapiti/default.nix
-index 72e7f6f70a09..4769db4816ef 100644
---- a/pkgs/tools/security/wapiti/default.nix
-+++ b/pkgs/tools/security/wapiti/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "wapiti";
--  version = "3.1.2";
-+  version = "3.1.3";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "wapiti-scanner";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-nGAG+7FqEktc55i5Q2urKh52vm/i6kX4kvS2AVUAUjA=";
-+    sha256 = "sha256-alrJVe4Miarkk8BziC8Y333b3swJ4b4oQpP2WAdT2rc=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
-@@ -30,6 +30,7 @@ python3.pkgs.buildPythonApplication rec {
-     loguru
-     Mako
-     markupsafe
-+    mitmproxy
-     six
-     sqlalchemy
-     tld
+This commit causes Hydra to build `nixStatic` on non-NixOS platforms for which nixStatic is known to build correctly.
+
+Providing Hydra builds of `nixStatic` on these platforms allows users to bootstrap their local nixpkgs system without either having to:
+
+a. Trust binaries that came from a source other than Hydra or
+
+b. Fight with their host distribution to satisfy all of nix's large    set of build dependencies (this is not easy!)
+
+Currently there are two platforms in this set: mips64el-linux-gnuabi64 and powerpc64le-linux-gnu.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (`=buildPlatform`)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181151
+base-commit: 3cc18bf489401989b415e2f49c13696ea1b628aa
