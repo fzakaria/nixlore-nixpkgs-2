@@ -1,41 +1,55 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_enarx: init at 5.19-rc5-enarx-5
-Date: Mon, 11 Jul 2022 11:11:39 +0000
-Message-ID: <181081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kernel: port randstruct patch to 5.19
+Date: Mon, 11 Jul 2022 11:11:40 +0000
+Message-ID: <181081.patch.2ca71ec06d4d@nixpkgs.nixlore.dev>
+In-Reply-To: <181081@nixpkgs.nixlore.dev>
+References: <181081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181081/commits/2ca71ec06d4dcedbdc441ef0ebeaea635f7649d2
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-Package https://github.com/enarx/linux, which includes patches for Intel SGX (already in-tree, but requires the patch-set to actually be used) and AMD SEV-SNP (#181079)
-
-This has been built on top of 22.05, not on top of latest `master`, but I assume that should be fine.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Roman Volosatovs <roman@profian.com>
+Signed-off-by: Roman Volosatovs <rvolosatovs@riseup.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181081
-base-commit: bad39490e9f108654904872d00ccb1a22d75d450
+ pkgs/os-specific/linux/kernel/manual-config.nix     |  3 ++-
+ .../linux/kernel/randstruct-provide-seed-5.19.patch | 13 +++++++++++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/linux/kernel/randstruct-provide-seed-5.19.patch
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 910541f0ba60..acf965d99507 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -114,7 +114,8 @@ let
+       patches =
+         map (p: p.patch) kernelPatches
+         # Required for deterministic builds along with some postPatch magic.
+-        ++ optional (lib.versionAtLeast version "4.13") ./randstruct-provide-seed.patch
++        ++ optional (lib.versionAtLeast version "4.13" && lib.versionOlder version "5.19") ./randstruct-provide-seed.patch
++        ++ optional (lib.versionAtLeast version "5.19") ./randstruct-provide-seed-5.19.patch
+         # Fixes determinism by normalizing metadata for the archive of kheaders
+         ++ optional (lib.versionAtLeast version "5.2" && lib.versionOlder version "5.4") ./gen-kheaders-metadata.patch;
+ 
+diff --git a/pkgs/os-specific/linux/kernel/randstruct-provide-seed-5.19.patch b/pkgs/os-specific/linux/kernel/randstruct-provide-seed-5.19.patch
+new file mode 100644
+index 000000000000..5ca897a76bf6
+--- /dev/null
++++ b/pkgs/os-specific/linux/kernel/randstruct-provide-seed-5.19.patch
+@@ -0,0 +1,13 @@
++diff --git a/scripts/gen-randstruct-seed.sh b/scripts/gen-randstruct-seed.sh
++index 61017b36c464..7bb494dd2e18 100755
++--- a/scripts/gen-randstruct-seed.sh
+++++ b/scripts/gen-randstruct-seed.sh
++@@ -1,7 +1,7 @@
++ #!/bin/sh
++ # SPDX-License-Identifier: GPL-2.0
++ 
++-SEED=$(od -A n -t x8 -N 32 /dev/urandom | tr -d ' \n')
+++SEED="NIXOS_RANDSTRUCT_SEED"
++ echo "$SEED" > "$1"
++ HASH=$(echo -n "$SEED" | sha256sum | cut -d" " -f1)
++ echo "#define RANDSTRUCT_HASHED_SEED \"$HASH\"" > "$2"
