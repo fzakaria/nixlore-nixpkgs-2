@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "v3eil" <v3eil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvscode-server: 1.62.3 -> 1.63.2
-Date: Mon, 11 Jul 2022 01:31:48 +0000
-Message-ID: <152266.closed.1657503108@nixpkgs.nixlore.dev>
-In-Reply-To: <152266@nixpkgs.nixlore.dev>
-References: <152266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: init at 17.4.3
+Date: Mon, 11 Jul 2022 14:00:41 +0000
+Message-ID: <152113.c1180446267@nixpkgs.nixlore.dev>
+In-Reply-To: <152113@nixpkgs.nixlore.dev>
+References: <152113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152266
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152113#issuecomment-1180446267
+X-GitHub-Login: v3eil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can we get the Studio version too? The installation process is the same you don't need a product key until you are starting to program.
