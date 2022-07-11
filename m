@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt `mkDerivation` is slightly broken, redundant and should be deprecated
-Date: Mon, 11 Jul 2022 07:55:13 +0000
-Message-ID: <180841.c1180081149@nixpkgs.nixlore.dev>
-In-Reply-To: <180841@nixpkgs.nixlore.dev>
-References: <180841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssl: Support `no-deprecated` & `no-tests`
+Date: Mon, 11 Jul 2022 08:00:23 +0000
+Message-ID: <180611.c1180085266@nixpkgs.nixlore.dev>
+In-Reply-To: <180611@nixpkgs.nixlore.dev>
+References: <180611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180841#issuecomment-1180081149
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180611#issuecomment-1180085266
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I think it is on its way out, so we should probably then just clean up the remaining expressions.
-> 
-> Is it possible to just change every occurrence of `mkDerivation` to `stdenv.mkDerivation`, then?
-
-Yes
+Something has gone wrong with your "openssl: Support sskipskippingthe tests" commit message.  What's the reason for disabling the tests, just a faster build?
