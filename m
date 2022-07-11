@@ -1,43 +1,60 @@
-From: "3nprob" <3nprob@users.noreply.github.com>
+From: "3nprob" <3nprob@example.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boot.initrd: Add fsckOptions option
-Date: Mon, 11 Jul 2022 09:13:19 +0000
-Message-ID: <181067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boot.initrd: add fsckOptions option
+Date: Mon, 11 Jul 2022 09:13:20 +0000
+Message-ID: <181067.patch.69c7da1bcd8c@nixpkgs.nixlore.dev>
+In-Reply-To: <181067@nixpkgs.nixlore.dev>
+References: <181067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181067/commits/69c7da1bcd8cbe9d90f2ca50e52cbadc24221b3b
 X-GitHub-Login: 3nprob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds new option `boot.initrd.fsckOptions` (defaults to current `-V -a`).
-
-Useful e.g. to temporarily force a check (`-f`) or do some cleanup (`-p`, `-D`).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181067
-base-commit: 836daa7b457e18618ffd63978a265120bfda6204
+ nixos/modules/system/boot/stage-1-init.sh |  2 +-
+ nixos/modules/system/boot/stage-1.nix     | 10 +++++++++-
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
+index 337064034efb..fbd6f49df8b5 100644
+--- a/nixos/modules/system/boot/stage-1-init.sh
++++ b/nixos/modules/system/boot/stage-1-init.sh
+@@ -320,7 +320,7 @@ checkFS() {
+ 
+     echo "checking $device..."
+ 
+-    fsck -V -a "$device"
++    fsck @fsckOptions@ "$device"
+     fsckResult=$?
+ 
+     if test $(($fsckResult | 2)) = $fsckResult; then
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index e35ccff29078..e07a763008c9 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -343,7 +343,7 @@ let
+ 
+     inherit (config.system.build) earlyMountScript;
+ 
+-    inherit (config.boot.initrd) checkJournalingFS verbose
++    inherit (config.boot.initrd) checkJournalingFS fsckOptions verbose
+       preLVMCommands preDeviceCommands postDeviceCommands postMountCommands preFailCommands kernelModules;
+ 
+     resumeDevices = map (sd: if sd ? device then sd.device else "/dev/disk/by-label/${sd.label}")
+@@ -527,6 +527,14 @@ in
+       '';
+     };
+ 
++    boot.initrd.fsckOptions = mkOption {
++      default = "-V -a";
++      type = types.separatedString " ";
++      description = ''
++        Command-line options to pass to <command>fsck</command>.
++      '';
++    };
++
+     boot.initrd.preLVMCommands = mkOption {
+       default = "";
+       type = types.lines;
