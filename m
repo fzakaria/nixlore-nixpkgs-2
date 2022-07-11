@@ -1,36 +1,19 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add --arg supportedSystems '[builtins.currentSystem]'
-Date: Mon, 11 Jul 2022 20:11:02 +0000
-Message-ID: <181157.patch.60fbfadd5b14@nixpkgs.nixlore.dev>
-In-Reply-To: <181157@nixpkgs.nixlore.dev>
-References: <181157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitleaks: 8.8.11 -> 8.8.12
+Date: Mon, 11 Jul 2022 20:21:56 +0000
+Message-ID: <181152.c1180831061@nixpkgs.nixlore.dev>
+In-Reply-To: <181152@nixpkgs.nixlore.dev>
+References: <181152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181157/commits/60fbfadd5b14207ae6f851d1f43990904ab5dcb8
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181152#issuecomment-1180831061
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/release-cross.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 181152` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index d87dcdc3e84e..8e951611bbc0 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -1,11 +1,11 @@
- /* This file defines some basic smoke tests for cross compilation.
-    Individual jobs can be tested by running:
- 
--   $ nix-build pkgs/top-level/release-cross.nix -A <jobname>.<package>
-+   $ nix-build pkgs/top-level/release-cross.nix -A <jobname>.<package> --arg supportedSystems '[builtins.currentSystem]'
- 
-    e.g.
- 
--   $ nix-build pkgs/top-level/release-cross.nix -A crossMingw32.nixUnstable
-+   $ nix-build pkgs/top-level/release-cross.nix -A crossMingw32.nixUnstable --arg supportedSystems '[builtins.currentSystem]'
- */
- 
- { # The platforms *from* which we cross compile.
+  1 package built:
+
+- gitleaks
