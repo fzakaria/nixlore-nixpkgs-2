@@ -1,15 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] meson: 0.61.2 -> 0.63.0
-Date: Mon, 11 Jul 2022 22:15:56 +0000
-Message-ID: <181132.c1180921999@nixpkgs.nixlore.dev>
-In-Reply-To: <181132@nixpkgs.nixlore.dev>
-References: <181132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.05] hdf5: 1.12.1 -> 1.12.2
+Date: Mon, 11 Jul 2022 22:16:18 +0000
+Message-ID: <181138.r1035007084@nixpkgs.nixlore.dev>
+In-Reply-To: <181138@nixpkgs.nixlore.dev>
+References: <181138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181132#issuecomment-1180921999
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181138#pullrequestreview-1035007084
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to come from https://github.com/mesonbuild/meson/pull/9287, se we can fix it by setting hardeningDisable, but that doesn't seem great, especially since it's only needed for the tests. Ideas?
+Approved.
+
+Built `.*hdf5.*` and `.*netcdf.*` packages along with `gdal` `highfive` `opencv` on macos 10.15 & nixos x86_64. Package builds, nixos aarch64. `pkgsMusl` variant builds.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
