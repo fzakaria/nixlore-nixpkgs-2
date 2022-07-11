@@ -1,41 +1,45 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: =?utf-8?q?Kristoffer_F=C3=B8llesdal?= <kfollesdal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azure-functions-core-tools: 3.0.3785 -> 4.0.4736
-Date: Mon, 11 Jul 2022 15:33:35 +0000
-Message-ID: <181126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azure-functions-core-tools: 3.0.3785 -> 4.0.4736
+Date: Mon, 11 Jul 2022 15:33:36 +0000
+Message-ID: <181126.patch.581f79afa8c5@nixpkgs.nixlore.dev>
+In-Reply-To: <181126@nixpkgs.nixlore.dev>
+References: <181126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181126/commits/581f79afa8c56597bbf03923e17ffcf5b1732ce2
 X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update azure-functions-core-tools: 3.0.3785 -> 4.0.4629
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181126
-base-commit: 715fa052ab6a688cf6700fd489b56906fe975ad5
+ .../tools/azure-functions-core-tools/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/azure-functions-core-tools/default.nix b/pkgs/development/tools/azure-functions-core-tools/default.nix
+index 6693d83e1f14..542249a450fc 100644
+--- a/pkgs/development/tools/azure-functions-core-tools/default.nix
++++ b/pkgs/development/tools/azure-functions-core-tools/default.nix
+@@ -16,11 +16,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "azure-functions-core-tools";
+-  version = "3.0.3785";
++  version = "4.0.4736";
+ 
+   src = fetchurl {
+     url = "https://github.com/Azure/${pname}/releases/download/${version}/Azure.Functions.Cli.linux-x64.${version}.zip";
+-    sha256 = "sha256-NdTEFQaG8eFengjzQr51ezehIHFvQZqmrjpjWk4vZKo=";
++    sha256 = "sha256-9b93nqvaMUjMfmB8WoVuQBHOEfFwkq94cAOfdTGD6WA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+-    cp -prd *.dll *.so gozip func $out/bin
++    cp -prd * $out/bin
+     patchelf \
+       --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+       --set-rpath "${libPath}" "$out/bin/func"
