@@ -1,15 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "linux-kernel: disable BTF on 32-bit platforms on kernels 5.15+"
-Date: Mon, 11 Jul 2022 10:05:58 +0000
-Message-ID: <181031.c1180205924@nixpkgs.nixlore.dev>
-In-Reply-To: <181031@nixpkgs.nixlore.dev>
-References: <181031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat: 3.5 -> 3.6
+Date: Mon, 11 Jul 2022 10:28:55 +0000
+Message-ID: <180939.c1180227535@nixpkgs.nixlore.dev>
+In-Reply-To: <180939@nixpkgs.nixlore.dev>
+References: <180939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181031#issuecomment-1180205924
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180939#issuecomment-1180227535
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for testing!
+ℹ️ I'm able to compile and run weechat on aarch64-darwin
