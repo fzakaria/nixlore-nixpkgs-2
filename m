@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 3.5 -> 3.6
-Date: Mon, 11 Jul 2022 10:28:55 +0000
-Message-ID: <180939.c1180227535@nixpkgs.nixlore.dev>
-In-Reply-To: <180939@nixpkgs.nixlore.dev>
-References: <180939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] voms: 2021-05-04 -> 2022-06-14 and fixes & xrootd: 5.4.2 -> 5.4.3
+Date: Mon, 11 Jul 2022 11:16:45 +0000
+Message-ID: <181010.merged.1657538205@nixpkgs.nixlore.dev>
+In-Reply-To: <181010@nixpkgs.nixlore.dev>
+References: <181010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180939#issuecomment-1180227535
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181010
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ℹ️ I'm able to compile and run weechat on aarch64-darwin
+Merged into master as bad39490e9f108654904872d00ccb1a22d75d450.
