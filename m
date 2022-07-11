@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zeek: 4.2.2 -> 5.1.2
-Date: Mon, 11 Jul 2022 07:37:32 +0000
-Message-ID: <180653.c1180066774@nixpkgs.nixlore.dev>
-In-Reply-To: <180653@nixpkgs.nixlore.dev>
-References: <180653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl8189fs: init at 2022-05-20
+Date: Mon, 11 Jul 2022 07:45:44 +0000
+Message-ID: <181033.c1180073414@nixpkgs.nixlore.dev>
+In-Reply-To: <181033@nixpkgs.nixlore.dev>
+References: <181033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180653#issuecomment-1180066774
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181033#issuecomment-1180073414
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Converted to draft because split outputs are actually desirable. I don't know how to find the problematic references though.
+This definitely needs its own meta at least, I'm not keen on being on the maintainer list for something I can't use (and the description etc would also be wrong) :p other than that I _think_ this should be fair enough as an approach.
