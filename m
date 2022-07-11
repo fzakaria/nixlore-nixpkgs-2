@@ -1,41 +1,78 @@
-From: "centromere" <centromere@users.noreply.github.com>
+From: "Alex Wied" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.nfc: 0.1.0 -> 0.1.1
-Date: Mon, 11 Jul 2022 03:22:25 +0000
-Message-ID: <181039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.nfc: 0.1.0 -> 0.1.1
+Date: Mon, 11 Jul 2022 03:22:26 +0000
+Message-ID: <181039.patch.b5631096fa5e@nixpkgs.nixlore.dev>
+In-Reply-To: <181039@nixpkgs.nixlore.dev>
+References: <181039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181039/commits/b5631096fa5e4ff350b5dd231c2094242ca2a585
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump to 0.1.1.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181039
-base-commit: 2fd68ed7533c7eaef89fe4e9035a815679a197fa
+ .../haskell-modules/configuration-hackage2nix/broken.yaml  | 1 -
+ .../haskell-modules/configuration-hackage2nix/main.yaml    | 2 ++
+ pkgs/development/haskell-modules/configuration-nix.nix     | 7 +++++++
+ pkgs/development/haskell-modules/hackage-packages.nix      | 3 +--
+ 4 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 79765953e2e2..e9006eaf6af5 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3537,7 +3537,6 @@ broken-packages:
+   - newtype-th
+   - next-ref
+   - nextstep-plist
+-  - nfc
+   - NGrams
+   - niagra
+   - nibblestring
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index a79e09403710..d06853aed97a 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -163,6 +163,8 @@ package-maintainers:
+     - spago
+     - stack
+     - termonad
++  centromere:
++    - nfc
+   dalpd:
+     - ghc-vis
+     - svgcairo
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 09336b009cf0..43ceacadb61d 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -973,6 +973,13 @@ self: super: builtins.intersectAttrs super {
+     '';
+   }) super.jacinda;
+ 
++  nfc = overrideCabal (drv: {
++    isExecutable = true;
++    executableHaskellDepends = with self; drv.executableHaskellDepends or [] ++ [ base base16-bytestring bytestring ];
++    configureFlags = drv.configureFlags or [] ++ [ "-fbuild-examples" ];
++    enableSeparateBinOutput = true;
++  }) super.nfc;
++
+ # haskell-language-server plugins all use the same test harness so we give them what we want in this loop.
+ } // pkgs.lib.mapAttrs
+   (_: overrideCabal (drv: {
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 90ae511dee2b..63de07558c6e 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -200158,8 +200158,7 @@ self: {
+        libraryToolDepends = [ c2hs ];
+        description = "libnfc bindings";
+        license = lib.licenses.publicDomain;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
++       maintainers = [ lib.maintainers.centromere ];
+      }) {inherit (pkgs) libnfc;};
+ 
+   "ngram" = callPackage
