@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpuid: 20220224 -> 20220620
-Date: Mon, 11 Jul 2022 15:49:41 +0000
-Message-ID: <180473.merged.1657554581@nixpkgs.nixlore.dev>
-In-Reply-To: <180473@nixpkgs.nixlore.dev>
-References: <180473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: fix build on certain platforms
+Date: Mon, 11 Jul 2022 17:03:37 +0000
+Message-ID: <180478.r1034669029@nixpkgs.nixlore.dev>
+In-Reply-To: <180478@nixpkgs.nixlore.dev>
+References: <180478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180473
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180478#pullrequestreview-1034669029
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6afbca1e996ceb906baa0163a4a3cf99766bee32.
+Approved.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
