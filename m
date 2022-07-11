@@ -1,163 +1,26 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono: 6.12.0.122 -> 6.12.0.182
-Date: Mon, 11 Jul 2022 08:39:20 +0000
-Message-ID: <181051.c1180122745@nixpkgs.nixlore.dev>
-In-Reply-To: <181051@nixpkgs.nixlore.dev>
-References: <181051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.nfc: 0.1.0 -> 0.1.1
+Date: Mon, 11 Jul 2022 09:13:03 +0000
+Message-ID: <181039.rc917712968@nixpkgs.nixlore.dev>
+In-Reply-To: <181039.patch.b5631096fa5e@nixpkgs.nixlore.dev>
+References: <181039@nixpkgs.nixlore.dev> <181039.patch.b5631096fa5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181051#issuecomment-1180122745
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181039#discussion_r917712968
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -959,6 +959,16 @@ self: super: builtins.intersectAttrs super {
+>      '';
+>    }) super.jacinda;
+>  
+> +  nfc = overrideCabal (drv: {
+> +    isExecutable = true;
+> +    executableHaskellDepends = with pkgs.haskellPackages; [ base base16-bytestring bytestring ];
 
-  3 packages marked as broken and skipped:
-
-- steam-run-native
-- supertux-editor
-- ue4
-
-  4 packages failed to build:
-
-- python310Packages.pythonnet
-- snapdragon-profiler
-- steam-tui
-- steamcmd
-
-  132 packages built:
-
-- ArchiSteamFarm
-- alttpr-opentracker
-- appindicator-sharp
-- avrdudess
-- azure-functions-core-tools
-- baget
-- bless
-- boogie
-- bottles
-- btcpayserver
-- ckan
-- convchain
-- dafny
-- dbus-sharp-1_0
-- dbus-sharp-glib-1_0
-- dbus-sharp-glib-2_0
-- depotdownloader
-- diffoscope
-- discordchatexporter-cli
-- dotnetPackages.FuzzyLogicLibrary
-- dotnetPackages.MaxMindDb
-- dotnetPackages.MaxMindGeoIP2
-- dotnetPackages.MonoAddins
-- dotnetPackages.MonoNat
-- dotnetPackages.NUnit
-- dotnetPackages.NUnit3
-- dotnetPackages.NUnitConsole
-- dotnetPackages.NUnitRunners
-- dotnetPackages.NewtonsoftJson
-- dotnetPackages.Nuget
-- dotnetPackages.OpenNAT
-- dotnetPackages.Paket
-- dotnetPackages.RestSharp
-- dotnetPackages.SharpFont
-- dotnetPackages.SharpZipLib
-- dotnetPackages.SmartIrc4net
-- dotnetPackages.StyleCopMSBuild
-- dotnetPackages.StyleCopPlusMSBuild
-- dotnetbuildhelpers
-- duplicati
-- eventstore
-- famistudio
-- formula
-- foundationdb
-- foundationdb51
-- foundationdb52
-- foundationdb60
-- fsharp
-- gio-sharp
-- github-runner
-- gtk-sharp-2_0
-- gtk-sharp-3_0
-- gtk-sharp-beans
-- haxePackages.hxcs
-- hyena
-- inklecate
-- jackett
-- jellyfin
-- juniper
-- keepass
-- keepass-charactercopy
-- keepass-keeagent
-- keepass-keepasshttp
-- keepass-keepassrpc
-- keepass-keetraytotp
-- keepass-otpkeyprov
-- keepass-qrcodeview
-- kodiPackages.steam-launcher
-- lidarr
-- lutris
-- midisheetmusic
-- minigalaxy
-- mission-planner
-- mono
-- mono-addins
-- msbuild
-- natural-docs
-- nbxplorer
-- netcoredbg
-- notify-sharp
-- omnisharp-roslyn
-- openra
-- openraPackages.engines.bleed
-- openraPackages.engines.playtest
-- openraPackages.mods.ca
-- openraPackages.mods.d2
-- openraPackages.mods.dr
-- openraPackages.mods.gen
-- openraPackages.mods.kknd
-- openraPackages.mods.mw
-- openraPackages.mods.ra2
-- openraPackages.mods.raclassic
-- openraPackages.mods.rv
-- openraPackages.mods.sp
-- openraPackages.mods.ss
-- openraPackages.mods.ura
-- openraPackages.mods.yr
-- opentabletdriver
-- osu-lazer
-- pash
-- picoscope
-- pinta
-- playonlinux
-- protontricks
-- prowlarr
-- python-language-server
-- python310Packages.foundationdb51
-- python310Packages.foundationdb52
-- python310Packages.foundationdb60
-- python310Packages.foundationdb61
-- python39Packages.foundationdb51
-- python39Packages.foundationdb52
-- python39Packages.foundationdb60
-- python39Packages.foundationdb61
-- python39Packages.pythonnet
-- radarr
-- rnote
-- roslyn
-- ryujinx
-- sonarr
-- sparkleshare
-- steam
-- steam-run
-- syntex
-- taglib-sharp
-- vintagestory
-- vscode-extensions.ms-dotnettools.csharp
-- wasabibackend
-- wavefunctioncollapse
-- webkit2-sharp
-- wpsoffice
-- xivlauncher
+```suggestion
+    executableHaskellDepends = with self; old.executableHaskellDepends or [] ++ [ base base16-bytestring bytestring ];
+```
