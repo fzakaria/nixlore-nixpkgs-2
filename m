@@ -1,43 +1,81 @@
-From: "mariaa144" <mariaa144@users.noreply.github.com>
+From: "Maria" <tuy_mearly@aleeas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] check_smartmon: init at 1.0.1
-Date: Mon, 11 Jul 2022 21:08:32 +0000
-Message-ID: <181162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] check_smartmon: init at 1.0.1
+Date: Mon, 11 Jul 2022 21:08:33 +0000
+Message-ID: <181162.patch.7a5b32624216@nixpkgs.nixlore.dev>
+In-Reply-To: <181162@nixpkgs.nixlore.dev>
+References: <181162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181162/commits/7a5b32624216b9b6e752386b45e6abce5258be8c
 X-GitHub-Login: mariaa144
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds the check-smartmon package and mariaa144 as a maintainer.
-
-Please let me know if I missed anything.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181162
-base-commit: feeb878d42ed911c15da3e6031d8ef9b554cd259
+ .../monitoring/nagios/plugins/smartmon.nix    | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/nagios/plugins/smartmon.nix
+
+diff --git a/pkgs/servers/monitoring/nagios/plugins/smartmon.nix b/pkgs/servers/monitoring/nagios/plugins/smartmon.nix
+new file mode 100644
+index 000000000000..42554cfafe99
+--- /dev/null
++++ b/pkgs/servers/monitoring/nagios/plugins/smartmon.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, python3
++, smartmontools
++}:
++
++stdenv.mkDerivation rec {
++  pname = "check_smartmon";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner  = "driehuis";
++    repo   = "Nagios_check_smartmon";
++    rev    = version;
++    sha256 = "tiIeFiHdDgqoeznk9XdCE7owIMnnsQ0fmtj8foFoUD8=";
++  };
++
++  buildInputs = [
++    (python3.withPackages (pp: [ pp.psutil ]))
++    smartmontools
++  ];
++
++  postPatch = ''
++    patchShebangs check_smartmon.py
++    substituteInPlace check_smartmon.py \
++      --replace '"/usr/sbin/smartctl"' '"${smartmontools}/bin/smartctl"'
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm 755 check_smartmon.py $out/bin/check_smartmon
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A Nagios-Plugin that uses smartmontools to check disk health status and temperature";
++    homepage = "https://github.com/driehuis/Nagios_check_smartmon";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ mariaa144 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 499612fd435d..2a285a853bf9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22742,6 +22742,8 @@ with pkgs;
+ 
+   check-openvpn = callPackage ../servers/monitoring/plugins/openvpn.nix { };
+ 
++  check_smartmon = callPackage ../servers/monitoring/nagios/plugins/smartmon.nix { };
++
+   checkSSLCert = callPackage ../servers/monitoring/nagios/plugins/check_ssl_cert.nix { };
+ 
+   check_systemd = callPackage ../servers/monitoring/nagios/plugins/check_systemd.nix { };
