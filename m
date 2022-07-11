@@ -1,38 +1,39 @@
 From: "Alex Griffin" <a@ajgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] darkman: Add missing runHooks
-Date: Mon, 11 Jul 2022 21:33:18 +0000
-Message-ID: <181164.patch.6054a0b9c918@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] darkman: Add updateScript
+Date: Mon, 11 Jul 2022 21:33:19 +0000
+Message-ID: <181164.patch.e73d4cd59f09@nixpkgs.nixlore.dev>
 In-Reply-To: <181164@nixpkgs.nixlore.dev>
 References: <181164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181164/commits/6054a0b9c91822a86fbfd5568e85379608c8b1d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181164/commits/e73d4cd59f094d8c536a6b8d986944d7ed3f4e91
 X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/darkman/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/misc/darkman/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/darkman/default.nix b/pkgs/applications/misc/darkman/default.nix
-index 67e7b65925d3..7020899eb452 100644
+index 7020899eb452..2ad33838bec5 100644
 --- a/pkgs/applications/misc/darkman/default.nix
 +++ b/pkgs/applications/misc/darkman/default.nix
-@@ -24,11 +24,15 @@ buildGoModule rec {
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitLab, buildGoModule, scdoc }:
++{ lib, fetchFromGitLab, buildGoModule, scdoc, nix-update-script }:
+ 
+ buildGoModule rec {
+   pname = "darkman";
+@@ -35,6 +35,10 @@ buildGoModule rec {
+     runHook postInstall
    '';
  
-   buildPhase = ''
-+    runHook preBuild
-     make build
-+    runHook postBuild
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-     make DESTDIR=$out PREFIX=/ install
-+    runHook postInstall
-   '';
- 
++  passthru.updateScript = nix-update-script {
++    attrPath = pname;
++  };
++
    meta = with lib; {
+     description =
+       "Framework for dark-mode and light-mode transitions on Linux desktop";
