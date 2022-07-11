@@ -1,41 +1,68 @@
-From: "axgfn" <axgfn@users.noreply.github.com>
+From: "Alex Griffin" <a@ajgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xmonadctl: init at 0.17.0
-Date: Mon, 11 Jul 2022 21:11:28 +0000
-Message-ID: <181163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xmonadctl: init at 0.17.0
+Date: Mon, 11 Jul 2022 21:11:29 +0000
+Message-ID: <181163.patch.6a5c14570fe2@nixpkgs.nixlore.dev>
+In-Reply-To: <181163@nixpkgs.nixlore.dev>
+References: <181163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181163/commits/6a5c14570fe2ff0f46d2ec4b4b13c6631af6cdfc
 X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add `xmonadctl`, a simple script to send commands to a running instance of xmonad. (Note that XMonad must first be configured to listen for commands using the `XMonad.Hooks.ServerMode` module.)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181163
-base-commit: 20390cad8a470ba2fffe95524db0a308384f70c0
+ .../window-managers/xmonad/xmonadctl.nix      | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/xmonad/xmonadctl.nix
+
+diff --git a/pkgs/applications/window-managers/xmonad/xmonadctl.nix b/pkgs/applications/window-managers/xmonad/xmonadctl.nix
+new file mode 100644
+index 000000000000..12b6805f7e00
+--- /dev/null
++++ b/pkgs/applications/window-managers/xmonad/xmonadctl.nix
+@@ -0,0 +1,27 @@
++{ stdenv, lib, fetchFromGitHub, ghcWithPackages, ... }:
++
++let xmonadctlEnv = ghcWithPackages (self: [ self.xmonad-contrib self.X11 ]);
++in stdenv.mkDerivation rec {
++  pname = "xmonadctl";
++  version = "0.17.0";
++
++  src = fetchFromGitHub {
++    owner = "xmonad";
++    repo = "xmonad-contrib";
++    rev = "v${version}";
++    sha256 = "142ycg7dammq98drimv6xbih8dla9qindxds9fgkspmrrils3sar";
++  };
++
++  installPhase = ''
++    mkdir -p $out/bin
++    ${xmonadctlEnv}/bin/ghc -o $out/bin/xmonadctl \
++      --make scripts/xmonadctl.hs
++  '';
++
++  meta = with lib; {
++    description = "Send commands to a running instance of xmonad";
++    homepage = "https://github.com/xmonad/xmonad-contrib";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.ajgrf ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 68e87cf43748..f56b8db93644 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31324,6 +31324,10 @@ with pkgs;
+     packages = _: [ haskellPackages.xmonad-contrib ];
+   };
+ 
++  xmonadctl = callPackage ../applications/window-managers/xmonad/xmonadctl.nix {
++    inherit (haskellPackages) ghcWithPackages;
++  };
++
+   xmonad_log_applet = callPackage ../applications/window-managers/xmonad/log-applet {
+     inherit (xfce) libxfce4util xfce4-panel;
+   };
