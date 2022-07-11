@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.jupytext: 1.13.8 -> 1.14.0
-Date: Mon, 11 Jul 2022 16:57:03 +0000
-Message-ID: <181136.patch.a6ec23497e18@nixpkgs.nixlore.dev>
-In-Reply-To: <181136@nixpkgs.nixlore.dev>
-References: <181136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] hdf5_1_10: 1.10.6 -> 1.10.9
+Date: Mon, 11 Jul 2022 17:04:43 +0000
+Message-ID: <181137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181136/commits/a6ec23497e1899667e8d5e7549bc5fa01d08219c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181137
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupytext/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #180085.
 
-diff --git a/pkgs/development/python-modules/jupytext/default.nix b/pkgs/development/python-modules/jupytext/default.nix
-index a7a7d48c9d1d..f5b84d21ffb7 100644
---- a/pkgs/development/python-modules/jupytext/default.nix
-+++ b/pkgs/development/python-modules/jupytext/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "jupytext";
--  version = "1.13.8";
-+  version = "1.14.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "mwouts";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-ebe5sQJxA8QE6eJp6vPUyMaEvZUPqzCmQ6damzo1BVo=";
-+    sha256 = "sha256-a/dvY7MLCjYGOvsCC5tiIIJpApNriRtBN63VK+McEVw=";
-   };
- 
-   buildInputs = [
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181137
+base-commit: ca337cf2e7ef53f2e198d1aa5a52e6d3efba6a30
