@@ -1,84 +1,31 @@
-From: "Jan Solanti" <jhs@psonet.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] pipewire: 0.3.53 -> 0.3.54
-Date: Mon, 11 Jul 2022 16:20:18 +0000
-Message-ID: <181133.patch.844f03a9dd7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] krb5: preConfigure -> sourceRoot
+Date: Mon, 11 Jul 2022 16:20:19 +0000
+Message-ID: <181133.patch.2b7224c8e07c@nixpkgs.nixlore.dev>
 In-Reply-To: <181133@nixpkgs.nixlore.dev>
 References: <181133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181133/commits/844f03a9dd7ef3e4f1bd3e15d2fac74cafaccac4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181133/commits/2b7224c8e07c5cb01c2c8f87b0fae280b8c7b7c1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/pipewire/daemon/minimal.conf.json      |  2 ++
- pkgs/development/libraries/pipewire/default.nix     | 13 ++-----------
- 2 files changed, 4 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/kerberos/krb5.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/desktops/pipewire/daemon/minimal.conf.json b/nixos/modules/services/desktops/pipewire/daemon/minimal.conf.json
-index c7f58fd5799a..0f1ebe5749c6 100644
---- a/nixos/modules/services/desktops/pipewire/daemon/minimal.conf.json
-+++ b/nixos/modules/services/desktops/pipewire/daemon/minimal.conf.json
-@@ -91,6 +91,7 @@
-         "adapter.auto-port-config": {
-           "mode": "dsp",
-           "monitor": false,
-+          "control": false,
-           "position": "unknown"
-         }
-       }
-@@ -109,6 +110,7 @@
-         "adapter.auto-port-config": {
-           "mode": "dsp",
-           "monitor": false,
-+          "control": false,
-           "position": "unknown"
-         }
-       }
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 316e412e497e..1f7790294dd1 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -2,7 +2,6 @@
- , lib
- , buildPackages
- , fetchFromGitLab
--, fetchpatch
- , removeReferencesTo
- , python3
- , meson
-@@ -70,7 +69,7 @@ let
+diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
+index c1df94fbae43..5f4ae22adbf9 100644
+--- a/pkgs/development/libraries/kerberos/krb5.nix
++++ b/pkgs/development/libraries/kerberos/krb5.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+     ++ optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.libc != "bionic" && !(stdenv.hostPlatform.useLLVM or false)) [ keyutils ]
+     ++ optionals (!libOnly) [ openldap libedit ];
  
-   self = stdenv.mkDerivation rec {
-     pname = "pipewire";
--    version = "0.3.53";
-+    version = "0.3.54";
+-  preConfigure = "cd ./src";
++  sourceRoot = "krb5-${version}/src";
  
-     outputs = [
-       "out"
-@@ -88,7 +87,7 @@ let
-       owner = "pipewire";
-       repo = "pipewire";
-       rev = version;
--      sha256 = "sha256-mIrBuJ+Lf5kw7xQ6TQ2mRVrdlhyzG0mw0hK9Y7kR1a4=";
-+      sha256 = "sha256-EFkx/K5v4f7clFguiU1xFt9VacSHeVksRye73rOjPPI=";
-     };
- 
-     patches = [
-@@ -104,14 +103,6 @@ let
-       ./0090-pipewire-config-template-paths.patch
-       # Place SPA data files in lib output to avoid dependency cycles
-       ./0095-spa-data-dir.patch
--
--      # audioconvert: ensure temp buffers are large enough
--      # Fixes a segfault in mpv
--      # Remove when updating past 0.3.53
--      (fetchpatch {
--        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/9af94508886b19bb398f4e2a777447ca42907c2f.patch";
--        sha256 = "sha256-kmtEAWfA1FrmzSwCcGqvoOreY59kmLRQeByxyrSr8tA=";
--      })
-     ];
- 
-     nativeBuildInputs = [
+   buildPhase = optionalString libOnly ''
+     MAKE="make -j $NIX_BUILD_CORES -l $NIX_BUILD_CORES"
