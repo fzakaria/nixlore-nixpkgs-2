@@ -1,42 +1,25 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_texlab:_4.0.0_=E2=86=92_4.2.0?=
-Date: Mon, 11 Jul 2022 19:39:12 +0000
-Message-ID: <181149.patch.5c31d448135d@nixpkgs.nixlore.dev>
-In-Reply-To: <181149@nixpkgs.nixlore.dev>
-References: <181149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa-demos: 8.4.0 -> 8.5.0
+Date: Mon, 11 Jul 2022 19:43:19 +0000
+Message-ID: <181090.r1034841382@nixpkgs.nixlore.dev>
+In-Reply-To: <181090@nixpkgs.nixlore.dev>
+References: <181090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181149/commits/5c31d448135def548262b042f4a4a6caef90b205
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181090#pullrequestreview-1034841382
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/texlab/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
-index a051087bdd2f..229c2b68f62b 100644
---- a/pkgs/development/tools/misc/texlab/default.nix
-+++ b/pkgs/development/tools/misc/texlab/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "texlab";
--  version = "4.0.0";
-+  version = "4.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "latex-lsp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-hRY1cJFakbq6pU2TKql+eVWvKtNDzVIQkE5BbRW5n5A=";
-+    sha256 = "sha256-oYM+OAYjQ8aNAryg0Cthj14BsxMFnOtz38XdUQZZolk=";
-   };
- 
--  cargoSha256 = "sha256-VwB02FfoAKL0fEvpvpxfkAR6PcWZFK/d5aVOtUq7f10=";
-+  cargoSha256 = "sha256-TDGiqC9eNIJfLTc1R3nvE84rAsVE8jtTaeQbVNMeVgg=";
- 
-   outputs = [ "out" "man" ];
- 
+At least these programs worked in 8.4.0 but fail to find their data files in 8.5.0:
+
+`copypix`, `dissolve`, `drawpix`, `engine`, `fbo_firecube`, `fire`, `geartrain`, `gloss`, `ipers`, `isosurf`, `lodbias`, `multiarb`, `projtex`, `readpix`, `reflect`, `teapot`, `terrain`, `texcyl`, `textures`, `tunnel`, `tunnel2`, `winpos`.
+
+The error message suggests that some path variable is misconfigured with a missing trailing slash (and perhaps needs to be absolute).
+
+```
+Couldn't read share/mesa-demosarch.rgb
+```
