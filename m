@@ -1,19 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: fix build failure due to wrong install args
-Date: Mon, 11 Jul 2022 05:57:32 +0000
-Message-ID: <181047.r1033828438@nixpkgs.nixlore.dev>
-In-Reply-To: <181047@nixpkgs.nixlore.dev>
-References: <181047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems/parse.nix: mkSkeletonFromList: improve readability
+Date: Mon, 11 Jul 2022 06:07:19 +0000
+Message-ID: <180964.c1180002323@nixpkgs.nixlore.dev>
+In-Reply-To: <180964@nixpkgs.nixlore.dev>
+References: <180964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181047#pullrequestreview-1033828438
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180964#issuecomment-1180002323
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, built on NixOS x86_64
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+@sternenseemann should be added as a reviewer here.
