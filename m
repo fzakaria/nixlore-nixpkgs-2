@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.nfc: 0.1.0 -> 0.1.1
-Date: Mon, 11 Jul 2022 09:13:03 +0000
-Message-ID: <181039.rc917712968@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jul 2022 09:13:30 +0000
+Message-ID: <181039.rc917713417@nixpkgs.nixlore.dev>
 In-Reply-To: <181039.patch.b5631096fa5e@nixpkgs.nixlore.dev>
 References: <181039@nixpkgs.nixlore.dev> <181039.patch.b5631096fa5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181039#discussion_r917712968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181039#discussion_r917713417
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,8 @@ Content-Transfer-Encoding: 8bit
 > +  nfc = overrideCabal (drv: {
 > +    isExecutable = true;
 > +    executableHaskellDepends = with pkgs.haskellPackages; [ base base16-bytestring bytestring ];
+> +    configureFlags = [ "-fbuild-examples" ];
 
 ```suggestion
-    executableHaskellDepends = with self; old.executableHaskellDepends or [] ++ [ base base16-bytestring bytestring ];
+    configureFlags = old.configureFlags or [] ++ [ "-fbuild-examples" ];
 ```
