@@ -1,15 +1,15 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "mhhf" <mhhf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] streamlink: 3.2.0 -> 4.1.0; pythonPackages.versioningit: init at 1.1.1
-Date: Sun, 10 Jul 2022 02:20:16 +0000
-Message-ID: <171179.closed.1657419616@nixpkgs.nixlore.dev>
-In-Reply-To: <171179@nixpkgs.nixlore.dev>
-References: <171179@nixpkgs.nixlore.dev>
+Subject: Re: Bisected Regression: XWayland Broken
+Date: Mon, 11 Jul 2022 18:56:15 +0000
+Message-ID: <171320.c1180753989@nixpkgs.nixlore.dev>
+In-Reply-To: <171320@nixpkgs.nixlore.dev>
+References: <171320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171179
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171320#issuecomment-1180753989
+X-GitHub-Login: mhhf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Same here with sway
