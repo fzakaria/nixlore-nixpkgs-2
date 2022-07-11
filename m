@@ -1,12 +1,12 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] gnatboot: 4.1 -> 11.2.0-4
-Date: Mon, 11 Jul 2022 20:14:32 +0000
-Message-ID: <177579.rc918312388@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jul 2022 20:15:05 +0000
+Message-ID: <177579.rc918312881@nixpkgs.nixlore.dev>
 In-Reply-To: <177579.rc918181306@nixpkgs.nixlore.dev>
 References: <177579@nixpkgs.nixlore.dev> <177579.rc918181306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177579#discussion_r918312388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177579#discussion_r918312881
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  dontStrip = 1;
 > +  propagatedNativeBuildInputs = [
 
-autoPatchElfHook only operates on this derivation right? I'd expect those deps in nativeBuildInputs should be enough if they're all patched into the RPATH
+Otherwise they are propagated to _all_ derivations depending on gnatboot.
