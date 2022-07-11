@@ -1,43 +1,95 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.gapi-ocaml:_0.4.2_=E2=86=92_0.4.3?=
-Date: Mon, 11 Jul 2022 06:51:01 +0000
-Message-ID: <181055@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.gapi-ocaml:_0.4.2_=E2=86=92_0.4.3?=
+Date: Mon, 11 Jul 2022 06:51:02 +0000
+Message-ID: <181055.patch.af422a94448c@nixpkgs.nixlore.dev>
+In-Reply-To: <181055@nixpkgs.nixlore.dev>
+References: <181055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181055/commits/af422a94448c4fdc726356d0ebd89a60341f85cd
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes & compatibility with latest `yojson`: https://github.com/astrada/gapi-ocaml/releases/tag/v0.4.3
-
-cc maintainer @bennofs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181055
-base-commit: 3217a8b0c25af95da14d73085ad6bacd5683bf5d
+ .../networking/google-drive-ocamlfuse/default.nix  |  4 ++--
+ .../ocaml-modules/gapi-ocaml/default.nix           | 14 ++++++--------
+ pkgs/top-level/ocaml-packages.nix                  |  2 +-
+ 3 files changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
+index 02df4313f7fc..eb677eb00ded 100644
+--- a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
++++ b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
+@@ -1,5 +1,5 @@
+ { lib, buildDunePackage, fetchFromGitHub
+-, ocaml_extlib, ocamlfuse, gapi_ocaml, ocaml_sqlite3
++, ocaml_extlib, ocamlfuse, gapi-ocaml, ocaml_sqlite3
+ , tiny_httpd
+ , ounit
+ }:
+@@ -18,7 +18,7 @@ buildDunePackage rec {
+   doCheck = true;
+   checkInputs = [ ounit ];
+ 
+-  buildInputs = [ ocaml_extlib ocamlfuse gapi_ocaml ocaml_sqlite3 tiny_httpd ];
++  buildInputs = [ ocaml_extlib ocamlfuse gapi-ocaml ocaml_sqlite3 tiny_httpd ];
+ 
+   meta = {
+     inherit (src.meta) homepage;
+diff --git a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
+index c417d94e2947..f9e566eb0494 100644
+--- a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
++++ b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
+@@ -1,31 +1,29 @@
+ { lib, fetchFromGitHub, buildDunePackage, ocaml
+ , cryptokit, ocamlnet, ocurl, yojson
+-, ounit
++, ounit2
+ }:
+ 
+ buildDunePackage rec {
+   pname = "gapi-ocaml";
+-  version = "0.4.2";
++  version = "0.4.3";
+ 
+-  useDune2 = true;
+-
+-  minimumOCamlVersion = "4.02";
++  minimalOCamlVersion = "4.02";
+ 
+   src = fetchFromGitHub {
+     owner = "astrada";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-imicHOlNjPHHW/lcWRJmURafYZFe/6J3efKPJcel8J8=";
++    sha256 = "sha256-V0GB9Bd06IdcI5PDFHGVZ0Y/qi7tTs/4ITqPXUOxCLs=";
+   };
+ 
+   propagatedBuildInputs = [ cryptokit ocamlnet ocurl yojson ];
+ 
+   doCheck = lib.versionAtLeast ocaml.version "4.04";
+-  checkInputs = [ ounit ];
++  checkInputs = [ ounit2 ];
+ 
+   meta = {
+     description = "OCaml client for google services";
+-    homepage = "http://gapi-ocaml.forge.ocamlcore.org";
++    inherit (src.meta) homepage;
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ bennofs ];
+   };
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 55817beb5c87..2d8bd67a25ef 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -549,7 +549,7 @@ let
+ 
+     dypgen = callPackage ../development/ocaml-modules/dypgen { };
+ 
+-    gapi_ocaml = callPackage ../development/ocaml-modules/gapi-ocaml { };
++    gapi-ocaml = callPackage ../development/ocaml-modules/gapi-ocaml { };
+ 
+     gen_js_api = callPackage ../development/ocaml-modules/gen_js_api { };
+ 
