@@ -1,297 +1,87 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] treewide: glxinfo -> mesa-demos
-Date: Mon, 11 Jul 2022 12:18:22 +0000
-Message-ID: <181094.patch.12d0dd8b72fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] glxinfo: replace with an alias to mesa-demos
+Date: Mon, 11 Jul 2022 12:18:23 +0000
+Message-ID: <181094.patch.5be9c07ad024@nixpkgs.nixlore.dev>
 In-Reply-To: <181094@nixpkgs.nixlore.dev>
 References: <181094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181094/commits/12d0dd8b72fd17594e8acd067d1d55437b2860e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181094/commits/5be9c07ad024028678aa50e7a9e3dd8903baa86a
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/android-studio/common.nix | 4 ++--
- pkgs/applications/misc/corectrl/default.nix         | 6 +++---
- pkgs/applications/misc/lutris/default.nix           | 4 ++--
- pkgs/applications/misc/playonlinux/default.nix      | 4 ++--
- pkgs/applications/video/kodi/unwrapped.nix          | 6 +++---
- pkgs/development/mobile/androidenv/tools/25.nix     | 2 +-
- pkgs/games/grapejuice/default.nix                   | 4 ++--
- pkgs/games/steam/default.nix                        | 2 +-
- pkgs/games/steam/fhsenv.nix                         | 4 ++--
- pkgs/tools/graphics/mangohud/default.nix            | 4 ++--
- pkgs/tools/system/inxi/default.nix                  | 4 ++--
- pkgs/top-level/all-packages.nix                     | 2 +-
- 12 files changed, 23 insertions(+), 23 deletions(-)
+ pkgs/tools/graphics/glxinfo/default.nix | 35 -------------------------
+ pkgs/top-level/aliases.nix              |  1 +
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 1 insertion(+), 37 deletions(-)
+ delete mode 100644 pkgs/tools/graphics/glxinfo/default.nix
 
-diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
-index 25dffad43bb9..d152360f4d4a 100644
---- a/pkgs/applications/editors/android-studio/common.nix
-+++ b/pkgs/applications/editors/android-studio/common.nix
-@@ -13,7 +13,6 @@
- , file
- , fontsConf
- , git
--, glxinfo
- , gnugrep
- , gnused
- , gnutar
-@@ -36,6 +35,7 @@
- , libXrender
- , libXtst
- , makeWrapper
-+, mesa-demos
- , ncurses5
- , nspr
- , nss
-@@ -95,7 +95,7 @@ let
- 
-           # For Android emulator
-           file
--          glxinfo
-+          mesa-demos
-           pciutils
-           setxkbmap
- 
-diff --git a/pkgs/applications/misc/corectrl/default.nix b/pkgs/applications/misc/corectrl/default.nix
-index b976ea890747..98c05e2db896 100644
---- a/pkgs/applications/misc/corectrl/default.nix
-+++ b/pkgs/applications/misc/corectrl/default.nix
-@@ -6,7 +6,7 @@
- , kauth
- , libdrm
- , hwdata
--, glxinfo
-+, mesa-demos
- , procps
- , util-linux
- , vulkan-tools
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec{
-     karchive
-     kauth
-     libdrm
--    glxinfo
-+    mesa-demos
-     procps
-     util-linux
-     vulkan-tools
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec{
- 
-   cmakeFlags = [ "-DWITH_PCI_IDS_PATH=${hwdata}/share/hwdata/pci.ids" ];
- 
--  runtimeDeps = [ hwdata glxinfo vulkan-tools util-linux procps ];
-+  runtimeDeps = [ hwdata mesa-demos vulkan-tools util-linux procps ];
-   binPath = lib.makeBinPath runtimeDeps;
- 
-   dontWrapQtApps = true;
-diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
-index 58946f227ee2..5a4b9bfec33e 100644
---- a/pkgs/applications/misc/lutris/default.nix
-+++ b/pkgs/applications/misc/lutris/default.nix
-@@ -37,7 +37,7 @@
- , xrandr
- , pciutils
- , psmisc
--, glxinfo
-+, mesa-demos
- , vulkan-tools
- , xboxdrv
- , pulseaudio
-@@ -56,7 +56,7 @@ let
-     xrandr
-     pciutils
-     psmisc
--    glxinfo
-+    mesa-demos
-     vulkan-tools
-     xboxdrv
-     pulseaudio
-diff --git a/pkgs/applications/misc/playonlinux/default.nix b/pkgs/applications/misc/playonlinux/default.nix
-index 669f25e1509e..98e6015fa523 100644
---- a/pkgs/applications/misc/playonlinux/default.nix
-+++ b/pkgs/applications/misc/playonlinux/default.nix
-@@ -3,10 +3,10 @@
- , fetchurl
- , cabextract
- , gettext
--, glxinfo
- , gnupg
- , icoutils
- , imagemagick
-+, mesa-demos
- , netcat-gnu
- , p7zip
- , python3
-@@ -37,10 +37,10 @@ let
-     cabextract
-     python
-     gettext
--    glxinfo
-     gnupg
-     icoutils
-     imagemagick
-+    mesa-demos
-     netcat-gnu
-     p7zip
-     unzip
-diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-index a37e5c92e241..b99da7339fe6 100644
---- a/pkgs/applications/video/kodi/unwrapped.nix
-+++ b/pkgs/applications/video/kodi/unwrapped.nix
-@@ -12,7 +12,7 @@
- , libogg, libvorbis, flac, libxslt
- , lzo, libcdio, libmodplug, libass, libbluray, libudfread
- , sqlite, libmysqlclient, nasm, gnutls, libva, libdrm
--, curl, bzip2, zip, unzip, glxinfo
-+, curl, bzip2, zip, unzip, mesa-demos
- , libcec, libcec_platform, dcadec, libuuid
- , libcrossguid, libmicrohttpd
- , bluez, doxygen, giflib, glib, harfbuzz, lcms2, libidn, libpthreadstubs, libtasn1
-@@ -129,7 +129,7 @@ in stdenv.mkDerivation {
-       libogg libvorbis flac libxslt systemd
-       lzo libcdio libmodplug libass libbluray libudfread
-       sqlite libmysqlclient avahi lame
--      curl bzip2 zip unzip glxinfo
-+      curl bzip2 zip unzip mesa-demos
-       libcec libcec_platform dcadec libuuid
-       libgcrypt libgpg-error libunistring
-       libcrossguid libplist
-@@ -228,7 +228,7 @@ in stdenv.mkDerivation {
-     postInstall = ''
-       for p in $(ls $out/bin/) ; do
-         wrapProgram $out/bin/$p \
--          --prefix PATH ":" "${lib.makeBinPath ([ python3Packages.python glxinfo ]
-+          --prefix PATH ":" "${lib.makeBinPath ([ python3Packages.python mesa-demos ]
-             ++ lib.optional x11Support xdpyinfo ++ lib.optional sambaSupport samba)}" \
-           --prefix LD_LIBRARY_PATH ":" "${lib.makeLibraryPath
-               ([ curl systemd libmad libvdpau libcec libcec_platform libass ]
-diff --git a/pkgs/development/mobile/androidenv/tools/25.nix b/pkgs/development/mobile/androidenv/tools/25.nix
-index 5ce21a2fee3e..2ac57fce0924 100644
---- a/pkgs/development/mobile/androidenv/tools/25.nix
-+++ b/pkgs/development/mobile/androidenv/tools/25.nix
-@@ -46,7 +46,7 @@ deployAndroidPackage {
- 
-     ${lib.optionalString (os == "linux") ''
-       wrapProgram $PWD/emulator \
--        --prefix PATH : ${pkgs.file}/bin:${pkgs.glxinfo}/bin:${pkgs.pciutils}/bin \
-+        --prefix PATH : ${pkgs.file}/bin:${pkgs.mesa-demos}/bin:${pkgs.pciutils}/bin \
-         --set QT_XKB_CONFIG_ROOT ${pkgs.xkeyboard_config}/share/X11/xkb \
-         --set QTCOMPOSE ${pkgs.xorg.libX11.out}/share/X11/locale
-     ''}
-diff --git a/pkgs/games/grapejuice/default.nix b/pkgs/games/grapejuice/default.nix
-index 901045f750ff..66284fe977ae 100644
---- a/pkgs/games/grapejuice/default.nix
-+++ b/pkgs/games/grapejuice/default.nix
-@@ -13,7 +13,7 @@
- , gettext
- , winetricks
- , wine
--, glxinfo
-+, mesa-demos
- }:
- 
- python3Packages.buildPythonApplication rec  {
-@@ -56,7 +56,7 @@ python3Packages.buildPythonApplication rec  {
- 
-   makeWrapperArgs = [
-     "\${gappsWrapperArgs[@]}"
--    "--prefix PATH : ${lib.makeBinPath [ xdg-user-dirs xdg-utils wine winetricks pciutils glxinfo ]}"
-+    "--prefix PATH : ${lib.makeBinPath [ xdg-user-dirs xdg-utils wine winetricks pciutils mesa-demos ]}"
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/games/steam/default.nix b/pkgs/games/steam/default.nix
-index 430a2b3a67de..98728df2b2b3 100644
---- a/pkgs/games/steam/default.nix
-+++ b/pkgs/games/steam/default.nix
-@@ -15,7 +15,7 @@ let
-     steam-runtime-wrapped = callPackage ./runtime-wrapped.nix { };
-     steam = callPackage ./steam.nix { };
-     steam-fhsenv = callPackage ./fhsenv.nix {
--      glxinfo-i686 = pkgsi686Linux.glxinfo;
-+      mesa-demos-i686 = pkgsi686Linux.mesa-demos;
-       steam-runtime-wrapped-i686 =
-         if self.steamArch == "amd64"
-         then pkgsi686Linux.${steamPackagesAttr}.steam-runtime-wrapped
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index 86c04b5757a2..647ee6d4401a 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -1,4 +1,4 @@
--{ config, lib, writeScript, buildFHSUserEnv, steam, glxinfo-i686
-+{ config, lib, writeScript, buildFHSUserEnv, steam, mesa-demos-i686
- , steam-runtime-wrapped, steam-runtime-wrapped-i686 ? null
- , extraPkgs ? pkgs: [ ] # extra packages to add to targetPkgs
- , extraLibraries ? pkgs: [ ] # extra packages to add to multiPkgs
-@@ -227,7 +227,7 @@ in buildFHSUserEnv rec {
-   runScript = writeScript "steam-wrapper.sh" ''
-     #!${runtimeShell}
-     if [ -f /host/etc/NIXOS ]; then   # Check only useful on NixOS
--      ${glxinfo-i686}/bin/glxinfo >/dev/null 2>&1
-+      ${mesa-demos-i686}/bin/glxinfo >/dev/null 2>&1
-       # If there was an error running glxinfo, we know something is wrong with the configuration
-       if [ $? -ne 0 ]; then
-         cat <<EOF > /dev/stderr
-diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
-index cdbe39ee38cf..c3dc84f29048 100644
---- a/pkgs/tools/graphics/mangohud/default.nix
-+++ b/pkgs/tools/graphics/mangohud/default.nix
-@@ -6,7 +6,7 @@
- , coreutils
- , curl
- , gawk
--, glxinfo
-+, mesa-demos
- , gnugrep
- , gnused
- , lsof
-@@ -76,10 +76,10 @@ in stdenv.mkDerivation rec {
-         coreutils
-         curl
-         gawk
--        glxinfo
-         gnugrep
-         gnused
-         lsof
-+        mesa-demos
-         xdg-utils
-       ];
- 
-diff --git a/pkgs/tools/system/inxi/default.nix b/pkgs/tools/system/inxi/default.nix
-index b03a7c14a7d6..f99a633f6398 100644
---- a/pkgs/tools/system/inxi/default.nix
-+++ b/pkgs/tools/system/inxi/default.nix
-@@ -4,7 +4,7 @@
- , withRecommendedSystemPrograms ? withRecommends, util-linuxMinimal, dmidecode
- , file, hddtemp, iproute2, ipmitool, usbutils, kmod, lm_sensors, smartmontools
- , binutils, tree, upower, pciutils
--, withRecommendedDisplayInformationPrograms ? withRecommends, glxinfo, xorg
-+, withRecommendedDisplayInformationPrograms ? withRecommends, mesa-demos, xorg
- }:
- 
- let
-@@ -16,7 +16,7 @@ let
-   ];
-   recommendedDisplayInformationPrograms = lib.optionals
-     withRecommendedDisplayInformationPrograms
--    ([ glxinfo ] ++ (with xorg; [ xdpyinfo xprop xrandr ]));
-+    ([ mesa-demos ] ++ (with xorg; [ xdpyinfo xprop xrandr ]));
-   programs = [ ps dnsutils ] # Core programs
-     ++ recommendedSystemPrograms
-     ++ recommendedDisplayInformationPrograms;
+diff --git a/pkgs/tools/graphics/glxinfo/default.nix b/pkgs/tools/graphics/glxinfo/default.nix
+deleted file mode 100644
+index 0dcf30fda156..000000000000
+--- a/pkgs/tools/graphics/glxinfo/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib, stdenv, fetchurl, libGL, libX11 }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "glxinfo";
+-  version = "8.4.0";
+-
+-  src = fetchurl {
+-    url = "ftp://ftp.freedesktop.org/pub/mesa/demos/mesa-demos-${version}.tar.bz2";
+-    sha256 = "0zgzbz55a14hz83gbmm0n9gpjnf5zadzi2kjjvkn6khql2a9rs81";
+-  };
+-
+-  buildInputs = [ libX11 libGL ];
+-
+-  dontConfigure = true;
+-
+-  buildPhase = "
+-    $CC src/xdemos/{glxinfo.c,glinfo_common.c} -o glxinfo -lGL -lX11
+-    $CC src/xdemos/glxgears.c -o glxgears -lGL -lX11 -lm
+-    $CC src/egl/opengles2/es2_info.c -o es2_info -lEGL -lGLESv2 -lX11
+-    $CC src/egl/opengles2/es2gears.c src/egl/eglut/{eglut.c,eglut_x11.c} -o es2gears -Isrc/egl/eglut -lEGL -lGLESv2 -lX11 -lm
+-    $CC src/egl/opengl/eglinfo.c -o eglinfo -lEGL -lGLESv2 -lX11
+-  ";
+-
+-  installPhase = "
+-    install -Dm 555 -t $out/bin glx{info,gears} es2{_info,gears} eglinfo
+-  ";
+-
+-  meta = with lib; {
+-    description = "Test utilities for OpenGL";
+-    homepage = "https://www.mesa3d.org/";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ abbradar ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index bf0a61c3c2e8..14b75fa1e0ea 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -486,6 +486,7 @@ mapAliases ({
+   gitinspector = throw "gitinspector has been removed because it doesn't work with python3"; # Added 2022-01-12
+   gksu = throw "gksu has been removed"; # Added 2022-01-16
+   glib_networking = throw "'glib_networking' has been renamed to/replaced by 'glib-networking'"; # Converted to throw 2022-02-22
++  glxinfo = mesa-demos; # Added 2022-07-11
+   gmailieer = lieer; # Added 2020-04-19
+   gmic_krita_qt = gmic-qt-krita; # Added 2019-09-07
+   gmvault = throw "gmvault has been removed because it is unmaintained, mostly broken, and insecure"; # Added 2021-03-08
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 142456c9637b..f0d07519b8b2 100644
+index f0d07519b8b2..c88b8930a9c1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17396,7 +17396,7 @@ with pkgs;
-       libvdpau-va-gl
-       vaapiVdpau
-       beignet
--      glxinfo
-+      mesa-demos
-       vdpauinfo;
-   };
+@@ -6694,8 +6694,6 @@ with pkgs;
  
+   glogg = libsForQt5.callPackage ../tools/text/glogg { };
+ 
+-  glxinfo = callPackage ../tools/graphics/glxinfo { };
+-
+   gmrender-resurrect = callPackage ../tools/networking/gmrender-resurrect {
+     inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav;
+   };
