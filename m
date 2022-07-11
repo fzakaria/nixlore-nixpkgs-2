@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "anakryiko" <anakryiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cairo: add patch to fix crashes on darwin
-Date: Mon, 11 Jul 2022 16:14:08 +0000
-Message-ID: <178551.merged.1657556048@nixpkgs.nixlore.dev>
-In-Reply-To: <178551@nixpkgs.nixlore.dev>
-References: <178551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages: unbreak new kernels on 32-bit platforms
+Date: Mon, 11 Jul 2022 21:39:57 +0000
+Message-ID: <178256.c1180896965@nixpkgs.nixlore.dev>
+In-Reply-To: <178256@nixpkgs.nixlore.dev>
+References: <178256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178551
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178256#issuecomment-1180896965
+X-GitHub-Login: anakryiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 23cc562c5346bc69d4b758d98edea5180a6a1ed4.
+So the issue was in underlying libelf version, is that right? cc @acmel, seems like the issue was resolved
