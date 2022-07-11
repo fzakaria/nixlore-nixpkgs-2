@@ -1,43 +1,56 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hexedit: 1.2.13 -> 1.6
-Date: Mon, 11 Jul 2022 10:33:45 +0000
-Message-ID: <181074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hexedit: 1.2.13 -> 1.6
+Date: Mon, 11 Jul 2022 10:33:46 +0000
+Message-ID: <181074.patch.b30074d27479@nixpkgs.nixlore.dev>
+In-Reply-To: <181074@nixpkgs.nixlore.dev>
+References: <181074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181074/commits/b30074d274794462f642587a3e82e42a05f5c834
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-First bump in nixpkgs since 2013. Upstream has started using GitHub since, so use it as the preferred way to fetch source.
-
-Also adopting this package as maintainer since I use it fairly frequently.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181074
-base-commit: 6afbca1e996ceb906baa0163a4a3cf99766bee32
+ pkgs/applications/editors/hexedit/default.nix | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/editors/hexedit/default.nix b/pkgs/applications/editors/hexedit/default.nix
+index 56b721842a36..238bc905f713 100644
+--- a/pkgs/applications/editors/hexedit/default.nix
++++ b/pkgs/applications/editors/hexedit/default.nix
+@@ -1,20 +1,24 @@
+-{ lib, stdenv, fetchurl, ncurses }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, ncurses }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "hexedit";
+-  version = "1.2.13";
++  version = "1.6";
+ 
+-  src = fetchurl {
+-    url = "http://rigaux.org/${pname}-${version}.src.tgz";
+-    sha256 = "1mwdp1ikk64cqmagnrrps5jkn3li3n47maiqh2qc1xbp1ains4ka";
++  src = fetchFromGitHub {
++    owner = "pixel";
++    repo = "hexedit";
++    rev = version;
++    sha256 = "sha256-fIgPbr7qmxyEga2YaAD0+NBM8LeDm/tVAq99ub7aiAI=";
+   };
+ 
++  nativeBuildInputs = [ autoreconfHook ];
+   buildInputs = [ ncurses ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "View and edit files in hexadecimal or in ASCII";
+-    homepage = "http://prigaux.chez.com/hexedit.html";
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.unix;
++    homepage = "http://rigaux.org/hexedit.html";
++    license = licenses.gpl2Plus;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ delroth ];
+   };
+ }
