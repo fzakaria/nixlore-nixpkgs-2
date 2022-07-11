@@ -1,34 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packaging request: voms-clients
-Date: Mon, 11 Jul 2022 16:24:34 +0000
-Message-ID: <181134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-07-11
+Date: Mon, 11 Jul 2022 16:28:18 +0000
+Message-ID: <181133.c1180619096@nixpkgs.nixlore.dev>
+In-Reply-To: <181133@nixpkgs.nixlore.dev>
+References: <181133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181134
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181133#issuecomment-1180619096
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-_Relevant VOMS client suite in Java_
-
-Comparison to `voms`:
-| | voms | voms-clients |
-|-|-|-|
-| version number | 2.x | 3.x |
-| language | C++ | Java |
-| providing | server, client, C/C++ API | client |
-| VOMS client used on LXPLUS | :x: | :o: |
-
-Problem encountered: I have no experience packaging a Maven-based Java application, nor can I find an example in Nixpkgs.
-
-**Metadata**
-
-* homepage URL: https://github.com/italiangrid/voms-clients
-* source URL: https://github.com/italiangrid/voms-clients
-* license: asl20
-* platforms: unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/181134
+Can we hold this off for a bit, I really want https://github.com/NixOS/nixpkgs/pull/180868 to go in.
