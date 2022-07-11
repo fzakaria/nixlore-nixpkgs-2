@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove unused "system tarball" modules
-Date: Mon, 11 Jul 2022 20:41:48 +0000
-Message-ID: <181024.c1180849422@nixpkgs.nixlore.dev>
-In-Reply-To: <181024@nixpkgs.nixlore.dev>
-References: <181024@nixpkgs.nixlore.dev>
+Subject: Re: Error: unsupported locales detected
+Date: Mon, 11 Jul 2022 21:12:22 +0000
+Message-ID: <180935.c1180875177@nixpkgs.nixlore.dev>
+In-Reply-To: <180935@nixpkgs.nixlore.dev>
+References: <180935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181024#issuecomment-1180849422
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180935#issuecomment-1180875177
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With the kernels pinned to 3.4 or 3.10 it doesn't seem very likely anyone ever did much with this in the last years.
-
-My thoughts exactly.
+I made a fix for the installer to use the default locale format, that way any issues surrounding #179486 shouldn't be broken by more changes down the line. I'll make a PR soon once I finish some more testing
