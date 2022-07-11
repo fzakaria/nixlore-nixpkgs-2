@@ -1,41 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.tatsu: 5.8.0 -> 5.8.1
-Date: Mon, 11 Jul 2022 12:19:41 +0000
-Message-ID: <181095.patch.b89b1fddb5da@nixpkgs.nixlore.dev>
-In-Reply-To: <181095@nixpkgs.nixlore.dev>
-References: <181095@nixpkgs.nixlore.dev>
+Subject: rrsync: perl replaced with python since rsync 3.2.4
+Date: Mon, 11 Jul 2022 12:29:41 +0000
+Message-ID: <181096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181095/commits/b89b1fddb5da103c37817902d278e87d9bf0584d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181096
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tatsu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/tatsu/default.nix b/pkgs/development/python-modules/tatsu/default.nix
-index b2a719a020b8..a78952b1e493 100644
---- a/pkgs/development/python-modules/tatsu/default.nix
-+++ b/pkgs/development/python-modules/tatsu/default.nix
-@@ -5,15 +5,15 @@
- 
- buildPythonPackage rec {
-   pname = "tatsu";
--  version = "5.8.0";
-+  version = "5.8.1";
-   # upstream only supports 3.10+
-   disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "neogeny";
-     repo = "TatSu";
--    rev = "v${version}";
--    sha256 = "sha256-spTIHiyspjrIV8DKR7YNpNTNO9SlcLOROuABhmu3ckA=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-2zEpP1WATqzAo0HsBGdjjk/RoliyIim1OltPoJTlxIU=";
-   };
- 
-   nativeBuildInputs = [ pytest-runner ];
+Since [rsync v3.2.4](https://download.samba.org/pub/rsync/NEWS#3.2.4), `rrsync` (helper utility for chroot'ed rsync) relies on `python3` instead of `perl`. This was not changed [in the derivation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/sync/rsync/rrsync.nix), making it use the `/usr/bin/env python3` shebang.
+
+As the default sshd configuration has no `python3` in its path, this obviously fails to work.
+
+### Steps To Reproduce
+```
+$ nix-shell --pure -p rrsync --command "rrsync --help"
+/usr/bin/env: 'python3': No such file or directory
+```
+
+### Expected behavior
+rrsync should be able to run.
+
+### Additional context
+
+I'll probably try and fix it in around ~8 hours, if nobody else solves this before.
+
+Also from the release notes:
+> If the rrsync script is installed, its package should be changed to depend on python3 and the (suggested but not mandatory) python3 braceexpand lib.
+
+### Notify maintainers
+@ehmry @kampfschlaefer
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.25, NixOS, 22.11 (Raccoon), 22.11.20220618.e0a4226`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/181096
