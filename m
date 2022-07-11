@@ -1,36 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] openssl_1_1: 1.1.1p -> 1.1.1q
-Date: Mon, 11 Jul 2022 16:19:54 +0000
-Message-ID: <181133.patch.82da6eb46dbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] coreutils: enable /proc/uptime support when cross-compiling
+Date: Mon, 11 Jul 2022 16:19:55 +0000
+Message-ID: <181133.patch.03d159b493e7@nixpkgs.nixlore.dev>
 In-Reply-To: <181133@nixpkgs.nixlore.dev>
 References: <181133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181133/commits/82da6eb46dbbedb12dc740ff54d5c73749df4780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181133/commits/03d159b493e7d3d08bd06d2a816f5c68567f2c20
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openssl.org/news/secadv/20220705.txt
-
-Fixes: CVE-2022-2097
+/proc/uptime support can't be detected automatically when cross-compiling, so
+it is disabled by default. This causes extremely large uptime values (e.g.
+19167 days) on systems without RTCs because the boot time is set to the
+epoch.
 ---
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/coreutils/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 0017691d0b45..74e5d318bcb6 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -186,8 +186,8 @@ in {
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index f6d2591716e1..da6df5221410 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -118,7 +118,12 @@ stdenv.mkDerivation rec {
+       # TODO(19b98110126fde7cbb1127af7e3fe1568eacad3d): Needed for fstatfs() I
+       # don't know why it is not properly detected cross building with glibc.
+       "fu_cv_sys_stat_statfs2_bsize=yes"
+-    ];
++    ]
++    # /proc/uptime is available on Linux and produces accurate results even if
++    # the boot time is set to the epoch because the system has no RTC. We
++    # explicitly enable it for cases where it can't be detected automatically,
++    # such as when cross-compiling.
++    ++ optional stdenv.hostPlatform.isLinux "gl_cv_have_proc_uptime=yes";
  
- 
-   openssl_1_1 = common rec {
--    version = "1.1.1p";
--    sha256 = "sha256-v2G2Kqpmx8djmUKpTeTJroKAwI8X1OrC5EZE2fyKzm8=";
-+    version = "1.1.1q";
-+    sha256 = "sha256-15Oc5hQCnN/wtsIPDi5XAxWKSJpyslB7i9Ub+Mj9EMo=";
-     patches = [
-       ./1.1/nix-ssl-cert-file.patch
- 
+   # The tests are known broken on Cygwin
+   # (http://article.gmane.org/gmane.comp.gnu.core-utils.bugs/19025),
