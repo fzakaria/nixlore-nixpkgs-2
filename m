@@ -1,75 +1,118 @@
-From: "polykernel" <polykernel@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pythonPackages.selenium: FileNotFoundError: [Errno 2] No such file or directory, 'getAttribute.js'
-Date: Mon, 11 Jul 2022 02:47:22 +0000
-Message-ID: <181035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dmidecode: 3.2 -> 3.4
+Date: Mon, 11 Jul 2022 03:03:26 +0000
+Message-ID: <181036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181035
-X-GitHub-Login: polykernel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181036
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The selenium python bindings includes additional build artifacts(i.e javascript file) in its build process which are depended on for certain functionality. However, these files are not included when building with setuptools as they are built by bazel and copied into the source. This result in errors at runtime when certain functions are called which requires loading the javascript files. For instance, `get_attribute` and `is_displayed`.
+###### Description of changes
 
-This seems to be caused by the version bump 3.141.0 -> 4.2.0  in https://github.com/NixOS/nixpkgs/commit/8466ac2820966da53ff0d8aafbb01380cab195e4 as prior versions are built using the sdist tarball on PyPi which include the necessary build artifacts. Version 4.0.0 do not have corresponding sdist tarball available as reported in https://github.com/SeleniumHQ/selenium/issues/9917 and subsequent version also do not seem to have them.
+Update dmidecode to its latest release. We skipped 3.3 (released back in 2020) presumably because there's no maintainer for this package. I adopted the package along the way to try and keep it a bit more up to date in the future.
 
-Relevant files: https://github.com/SeleniumHQ/selenium/blob/7b1c6461f618fefcb8fec4a972bc7ec1abb47c34/py/BUILD.bazel#L84-L107
-
-### Steps To Reproduce
-Rough reproducible example:
-```py
-  #!/usr/bin/env nix-shell
-  #!nix-shell -i python3 -p "python39.withPackages(ps: [ ps.selenium ])"
-  #!nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/87e7965bbcdbac3d103e3ed14ff04f719a4f7a58.tar.gz
-  from selenium import webdriver
-  from selenium.webdriver.firefox.options import Options
-  from selenium.webdriver.common.by import By
-  
-  options = Options()
-  options.headless = True
-  
-  driver = webdriver.Firefox(options=options)
-  driver.get("https://quotes.toscrape.com/")
-  element = driver.find_element(By.XPATH, "//div[@class='quote']")
-  print(element.get_attribute("innerHTML"))
-  driver.quit()
+Changelog
 ```
-  Error log```
-    Traceback (most recent call last):
-      File "/home/user/test.py", line 11, in <module>
-        print(element.get_attribute("innerHTML"))
-      File "/nix/store/nlcjwyijydldr02ynhsa9kv5wvxs44b3-python3-3.9.13-env/lib/python3.9/site-packages/selenium/webdriver/remote/webelement.py", line 172, in get_attribute
-        _load_js()
-      File "/nix/store/nlcjwyijydldr02ynhsa9kv5wvxs44b3-python3-3.9.13-env/lib/python3.9/site-packages/selenium/webdriver/remote/webelement.py", line 45, in _load_js
-        getAttribute_js = pkgutil.get_data(_pkg, 'getAttribute.js').decode('utf8')
-      File "/nix/store/r8hi2lpzycparplcq0y663c43866f9bz-python3-3.9.13/lib/python3.9/pkgutil.py", line 639, in get_data
-        return loader.get_data(resource_name)
-      File "<frozen importlib._bootstrap_external>", line 1039, in get_data
-    FileNotFoundError: [Errno 2] No such file or directory: '/nix/store/nlcjwyijydldr02ynhsa9kv5wvxs44b3-python3-3.9.13-env/lib/python3.9/site-packages/selenium/webdriver/remote/getAttribute.js'
-  ```
-### Expected behavior
-The javascript build artifacts are present in the python environment and the `get_attribute` function call completes successfully.
+Version 3.4 (Mon Jun 27 2022)
+  - Support for SMBIOS 3.4.0. This includes new memory device types, new
+    processor upgrades, new slot types and characteristics, decoding of memory
+    module extended speed, new system slot types, new processor characteristics
+    and new format of Processor ID.
+  - Support for SMBIOS 3.5.0. This includes new processor upgrades, BIOS
+    characteristics, new slot characteristics, new on-board device types, new
+    pointing device interface types, and a new record type (type 45 -
+    Firmware Inventory Information).
+  - Decode HPE OEM records 194, 199, 203, 236, 237, 238 and 240.
+  - Bug fixes:
+    Fix OEM vendor name matching
+    Fix ASCII filtering of strings
+    Fix crash with option -u
+  - Minor improvements:
+    Skip details of uninstalled memory modules
+    Don't display the raw CPU ID in quiet mode
+    Improve the formatting of the manual pages
 
-### Additional context
-According to https://github.com/SeleniumHQ/selenium/issues/10083#issuecomment-982068916, the recommended way to build from source is invoking `bazel build //py:selenium-wheel` on the source repository. I am not familiar with bazel and the python packaging framework in Nixpkgs but would it be possible to utilize bazel in the selenium build process?
-
-### Notify maintainers
-
-@jraygauthier @SuperSandro2000
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.9, NixOS, 22.11 (Raccoon), 22.11.20220708.b39924f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.9.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Version 3.3 (Wed Oct 14 2020)
+  - [BUILD] Allow overriding build settings from the environment.
+  - [COMPATIBILITY] Document how the UUID fields are interpreted.
+  - [PORTABILITY] Don't use memcpy on /dev/mem on arm64.
+  - [PORTABILITY] Only scan /dev/mem for entry point on x86.
+  - Support for SMBIOS 3.3.0. This includes new processor names, new port
+    connector types, and new memory device form factors, types and
+    technologies.
+  - Add bios-revision, firmware-revision and system-sku-number to -s option.
+  - Use the most appropriate unit for cache size.
+  - Decode system slot base bus width and peers.
+  - Important bug fixes:
+    Fix Redfish Hostname print length
+    Fix formatting of TPM table output
+    Fix System Slot Information for PCIe SSD
+    Don't choke on invalid processor voltage
+  - Use the most appropriate unit for cache size.
 ```
+Output diff between 3.2 / 3.4 on my system
+```
+@@ -1,4 +1,4 @@
+-# dmidecode 3.2
++# dmidecode 3.4
+ Getting SMBIOS data from sysfs.
+ SMBIOS 2.8 present.
+ 64 structures occupying 3074 bytes.
+@@ -73,8 +73,8 @@
+ 	Configuration: Enabled, Not Socketed, Level 3
+ 	Operational Mode: Write Back
+ 	Location: Internal
+-	Installed Size: 4096 kB
+-	Maximum Size: 4096 kB
++	Installed Size: 4 MB
++	Maximum Size: 4 MB
+ 	Supported SRAM Types:
+ 		Synchronous
+ 	Installed SRAM Type: Synchronous
+@@ -159,7 +159,7 @@
+ 	Error Information Handle: Not Provided
+ 	Total Width: 64 bits
+ 	Data Width: 64 bits
+-	Size: 8192 MB
++	Size: 8 GB
+ 	Form Factor: Chip
+ 	Set: None
+ 	Locator: ChannelA
+@@ -183,7 +183,7 @@
+ 	Error Information Handle: Not Provided
+ 	Total Width: 64 bits
+ 	Data Width: 64 bits
+-	Size: 8192 MB
++	Size: 8 GB
+ 	Form Factor: SODIMM
+ 	Set: None
+ 	Locator: ChannelB
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/181035
+GitHub: https://github.com/NixOS/nixpkgs/pull/181036
+base-commit: f904e3562aabca382d12f8471ca2330b3f82899a
