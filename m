@@ -1,31 +1,37 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] wayland-protocols: disable fortify hardening, when tests are enabled
-Date: Mon, 11 Jul 2022 16:18:39 +0000
-Message-ID: <181132.patch.eb39320957b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] libcamera: disable fortify hardening
+Date: Mon, 11 Jul 2022 16:18:40 +0000
+Message-ID: <181132.patch.7f4b03f3ed5c@nixpkgs.nixlore.dev>
 In-Reply-To: <181132@nixpkgs.nixlore.dev>
 References: <181132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181132/commits/eb39320957b5f2e18cdb9cc9abca922cb1037480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181132/commits/7f4b03f3ed5c840cb33c253f043e8e33b6993183
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wayland/protocols.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/libcamera/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
-index 9857217b8e77..995192d769b5 100644
---- a/pkgs/development/libraries/wayland/protocols.nix
-+++ b/pkgs/development/libraries/wayland/protocols.nix
-@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/libcamera/default.nix b/pkgs/development/libraries/libcamera/default.nix
+index 37acf1fc8f03..babd4368b95a 100644
+--- a/pkgs/development/libraries/libcamera/default.nix
++++ b/pkgs/development/libraries/libcamera/default.nix
+@@ -76,11 +76,13 @@ stdenv.mkDerivation {
+     "-Dv4l2=true"
+     "-Dqcam=disabled"
+     "-Dlc-compliance=disabled" # tries unconditionally to download gtest when enabled
+-    ];
++  ];
  
-   mesonFlags = [ "-Dtests=${lib.boolToString doCheck}" ];
+   # Fixes error on a deprecated declaration
+   NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
  
-+  hardeningDisable = lib.optional doCheck "fortify";
++  hardeningDisable = [ "fortify" ];
 +
-   meta = {
-     description = "Wayland protocol extensions";
-     longDescription = ''
+   # Silence fontconfig warnings about missing config
+   FONTCONFIG_FILE = makeFontsConf { fontDirectories = []; };
+ 
