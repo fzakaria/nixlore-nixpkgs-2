@@ -1,17 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bada-bib: 0.6.2 -> 0.7.2
-Date: Mon, 11 Jul 2022 07:26:17 +0000
-Message-ID: <180296.r1033903372@nixpkgs.nixlore.dev>
-In-Reply-To: <180296@nixpkgs.nixlore.dev>
-References: <180296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i18n: normalise locale codeset names in supportedLocales
+Date: Mon, 11 Jul 2022 10:10:21 +0000
+Message-ID: <180368.c1180210240@nixpkgs.nixlore.dev>
+In-Reply-To: <180368@nixpkgs.nixlore.dev>
+References: <180368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180296#pullrequestreview-1033903372
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180368#issuecomment-1180210240
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+Perhaps do the normalization before enforcing uniqueness?
