@@ -1,17 +1,16 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifcopenshell: 210410 -> 220707
-Date: Mon, 11 Jul 2022 18:33:41 +0000
-Message-ID: <180993.c1180734658@nixpkgs.nixlore.dev>
-In-Reply-To: <180993@nixpkgs.nixlore.dev>
-References: <180993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kde/frameworks: 5.95 -> 5.96
+Date: Mon, 11 Jul 2022 18:51:38 +0000
+Message-ID: <180967.c1180750375@nixpkgs.nixlore.dev>
+In-Reply-To: <180967@nixpkgs.nixlore.dev>
+References: <180967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180993#issuecomment-1180734658
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180967#issuecomment-1180750375
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> so far this PR LGTM. ofborg logs are not loading for me but I wild guess would be to check for Werror or similar compiler flags.
-
-I'm unable to build the package locally because my internal memory is too low ^^ Has ofborg build the package successfully? Where can I see the logs?
+@peterhoeg Yes, it has been working fine so far from what I could test.
+![Yes](https://user-images.githubusercontent.com/587021/178336909-3f60ddab-3f54-41b8-971e-4484f5d48f0e.png)
