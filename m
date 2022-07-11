@@ -1,79 +1,40 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "leifhelm" <leifhelm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waybar: 0.9.12 -> 0.9.13
-Date: Mon, 11 Jul 2022 17:53:23 +0000
-Message-ID: <181140.patch.a8c50d44b682@nixpkgs.nixlore.dev>
-In-Reply-To: <181140@nixpkgs.nixlore.dev>
-References: <181140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio: 1.1.59 -> 1.1.61
+Date: Mon, 11 Jul 2022 17:59:09 +0000
+Message-ID: <181141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181140/commits/a8c50d44b68273bb5efef7d2bd632834277d7469
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181141
+X-GitHub-Login: leifhelm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added upower support, enabled by default
+###### Description of changes
+Update Factorio to 1.1.61
 
-(cherry picked from commit ffe324d8bd63cb03f8cfaaa8f4de61efb4bb6ec3)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/waybar/default.nix | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-index 01b7af16409d..0053b8d873d8 100644
---- a/pkgs/applications/misc/waybar/default.nix
-+++ b/pkgs/applications/misc/waybar/default.nix
-@@ -25,18 +25,19 @@
- , swaySupport     ? true,  sway
- , mpdSupport      ? true,  libmpdclient
- , rfkillSupport   ? true
-+, upowerSupport   ? true, upower
- , withMediaPlayer ? false, glib, gobject-introspection, python3, python38Packages, playerctl
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "waybar";
--  version = "0.9.12";
-+  version = "0.9.13";
- 
-   src = fetchFromGitHub {
-     owner = "Alexays";
-     repo = "Waybar";
-     rev = version;
--    sha256 = "sha256-NQ/d+eXmc+GRxl5zby97S4U/YQnsRWGpwNZZL0Sqby8=";
-+    sha256 = "sha256-Uzg2IrCDD8uUdGAveA8IjvonJnnnobOrAgjGG1kQ3pU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -52,14 +53,15 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = with lib;
-     [ wayland wlroots gtkmm3 libsigcxx jsoncpp spdlog gtk-layer-shell howard-hinnant-date libxkbcommon ]
--    ++ optional  traySupport  libdbusmenu-gtk3
--    ++ optional  pulseSupport libpulseaudio
--    ++ optional  sndioSupport sndio
--    ++ optional  nlSupport    libnl
--    ++ optional  udevSupport  udev
--    ++ optional  evdevSupport libevdev
--    ++ optional  swaySupport  sway
--    ++ optional  mpdSupport   libmpdclient;
-+    ++ optional  traySupport   libdbusmenu-gtk3
-+    ++ optional  pulseSupport  libpulseaudio
-+    ++ optional  sndioSupport  sndio
-+    ++ optional  nlSupport     libnl
-+    ++ optional  udevSupport   udev
-+    ++ optional  evdevSupport  libevdev
-+    ++ optional  swaySupport   sway
-+    ++ optional  mpdSupport    libmpdclient
-+    ++ optional  upowerSupport upower;
- 
-   checkInputs = [ catch2 ];
-   doCheck = runTests;
-@@ -74,6 +76,7 @@ stdenv.mkDerivation rec {
-       libudev = udevSupport;
-       mpd = mpdSupport;
-       rfkill = rfkillSupport;
-+      upower_glib = upowerSupport;
-       tests = runTests;
-     }
-   ) ++ [
+GitHub: https://github.com/NixOS/nixpkgs/pull/181141
+base-commit: 49546f4413ff5a7b4c46b9c56f0ef9cc8a106449
