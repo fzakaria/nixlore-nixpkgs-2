@@ -1,46 +1,48 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "Jiajie Chen" <c@jia.je>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mono: 6.12.0.122 -> 6.12.0.182
-Date: Mon, 11 Jul 2022 06:15:20 +0000
-Message-ID: <181051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mono: 6.12.0.122 -> 6.12.0.182
+Date: Mon, 11 Jul 2022 06:15:21 +0000
+Message-ID: <181051.patch.600133b85557@nixpkgs.nixlore.dev>
+In-Reply-To: <181051@nixpkgs.nixlore.dev>
+References: <181051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181051/commits/600133b855579cf4067136c5e505695fb060a1ed
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.mono-project.com/docs/about-mono/releases/6.12.0.182/
-https://www.mono-project.com/docs/about-mono/releases/6.12.0.174/
-
-This pr should fix issue #151720 and #173216.
-
-Mono4/5 is still broken on aarch64-darwin. Maybe we can simplify the broken check to `version < 6`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181051
-base-commit: 641ce01ee98834d2c4dce1e2315f8c38944b2379
+ pkgs/development/compilers/mono/6.nix       | 4 ++--
+ pkgs/development/compilers/mono/generic.nix | 3 +--
+ 2 files changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/mono/6.nix b/pkgs/development/compilers/mono/6.nix
+index 1a7297af918e..8de3d92ab056 100644
+--- a/pkgs/development/compilers/mono/6.nix
++++ b/pkgs/development/compilers/mono/6.nix
+@@ -2,8 +2,8 @@
+ 
+ callPackage ./generic.nix ({
+   inherit Foundation libobjc;
+-  version = "6.12.0.122";
++  version = "6.12.0.182";
+   srcArchiveSuffix = "tar.xz";
+-  sha256 = "sha256-KcJ3Zg/F51ExB67hy/jFBXyTcKTN/tovx4G+aYbYnSM=";
++  sha256 = "sha256-VzZqarTztezxEdSFSAMWFbOhANuHxnn8AG6Mik79lCQ=";
+   enableParallelBuilding = true;
+ })
+diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
+index e79a06cae7f5..8336f76b5253 100644
+--- a/pkgs/development/compilers/mono/generic.nix
++++ b/pkgs/development/compilers/mono/generic.nix
+@@ -76,8 +76,7 @@ stdenv.mkDerivation rec {
+   inherit enableParallelBuilding;
+ 
+   meta = with lib; {
+-    # Per nixpkgs#151720 the build failures for aarch64-darwin are fixed upstream, but a
+-    # stable release with the fix is not available yet.
++    # Per nixpkgs#151720 the build failures for aarch64-darwin are fixed since 6.12.0.129
+     broken = stdenv.isDarwin && stdenv.isAarch64 && lib.versionOlder version "6.12.0.129";
+     homepage = "https://mono-project.com/";
+     description = "Cross platform, open source .NET development framework";
