@@ -1,83 +1,42 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bun: add update-script
-Date: Mon, 11 Jul 2022 15:36:48 +0000
-Message-ID: <181127.patch.aab480ef35fe@nixpkgs.nixlore.dev>
-In-Reply-To: <181127@nixpkgs.nixlore.dev>
-References: <181127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] standardnotes: 3.11.1 -> 3.23.69
+Date: Mon, 11 Jul 2022 15:38:28 +0000
+Message-ID: <181128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181127/commits/aab480ef35feb286c2fca4365e68368c9262ff0e
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181128
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/development/web/bun/default.nix   |  1 +
- pkgs/development/web/bun/update-script | 44 ++++++++++++++++++++++++++
- 2 files changed, 45 insertions(+)
- create mode 100755 pkgs/development/web/bun/update-script
+###### Description of changes
+Update standardnotes to 3.23.69.
 
-diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-index dcfad88bdcbe..2647b14e2658 100644
---- a/pkgs/development/web/bun/default.nix
-+++ b/pkgs/development/web/bun/default.nix
-@@ -42,6 +42,7 @@ stdenvNoCC.mkDerivation rec {
-     install -Dm 755 ./bun $out/bin/bun
-     runHook postInstall
-   '';
-+  passthru.updateScript = ./update-script;
- 
-   meta = with lib; {
-     homepage = "https://bun.sh";
-diff --git a/pkgs/development/web/bun/update-script b/pkgs/development/web/bun/update-script
-new file mode 100755
-index 000000000000..e3d939708691
---- /dev/null
-+++ b/pkgs/development/web/bun/update-script
-@@ -0,0 +1,44 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl jq gawk
-+# vim:ft=bash
-+
-+set -eu -o pipefail
-+
-+LATEST_VERSION=$(curl https://api.github.com/repos/oven-sh/bun/releases/latest | jq .tag_name -r | sed 's;bun-v\([0-9]*\.[0-9]*\.[0-9]*\);\1;g')
-+
-+# nix-instantiate --eval --json -E $(
-+NIX_DIST=$(cat default.nix | awk '
-+BEGIN {
-+DIST=0
-+}
-+
-+/dists = / {
-+print "{"
-+DIST=1
-+}
-+
-+/dist = / {
-+DIST=0
-+}
-+
-+DIST==1 {
-+    print $0
-+}
-+
-+END {
-+print "}"
-+}
-+')
-+echo $NIX_DIST
-+DIST_JSON=$(nix-instantiate --eval --json --strict -E "$NIX_DIST")
-+echo $DIST_JSON
-+
-+for target in $(echo $DIST_JSON | jq '.dists | keys | join("\n")' -r); do
-+    ARCH=$(echo $DIST_JSON | jq ".dists.\"$target\".arch" -r)
-+    OS=$(echo $DIST_JSON | jq ".dists.\"$target\".shortName" -r)
-+    SHA256=$(echo $DIST_JSON | jq ".dists.\"$target\".sha256" -r)
-+    sed -i "s;$SHA256;$(nix-prefetch-url "https://github.com/Jarred-Sumner/bun-releases-for-updater/releases/download/bun-v$LATEST_VERSION/bun-$OS-$ARCH.zip");g" default.nix
-+    echo "$ARCH $OS $SHA256"
-+done
-+
-+sed -i "s;version = \"[^\"]*\";version = \"$LATEST_VERSION\";g" default.nix
+Manually tested on NixOS x86_64.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181128
+base-commit: 6afbca1e996ceb906baa0163a4a3cf99766bee32
