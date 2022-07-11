@@ -1,19 +1,23 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "239" <239@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sgx_psw,sgx_sdk: 2.16 -> 2.17
-Date: Mon, 11 Jul 2022 11:34:52 +0000
-Message-ID: <181083.c1180300112@nixpkgs.nixlore.dev>
-In-Reply-To: <181083@nixpkgs.nixlore.dev>
-References: <181083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcloud: 1.9.7 -> 1.9.9
+Date: Mon, 11 Jul 2022 11:36:28 +0000
+Message-ID: <181087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181083#issuecomment-1180300112
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181087
+X-GitHub-Login: 239
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, interesting, `aesmd` execution fails with:
-```
-aesm_service[6322]: Bundle#3 start failed: libsgx_pce_logic.so.1: cannot open shared object file: No such file or directory
-aesm_service[6322]: aesm_service: error: Fail to start service.
-```
+### 1.9.9 (17/02/2022)
+- Fixed login failure on some Linux distributions
+- Fixed Google login error
+- Other fixes and improvements
+
+### 1.9.8 (13/10/2021)
+- Fixed high CPU usage
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181087
+base-commit: bad39490e9f108654904872d00ccb1a22d75d450
