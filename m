@@ -1,15 +1,15 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Flutter: 2.10.1->3.0.4
-Date: Wed, 06 Jul 2022 01:01:27 +0000
-Message-ID: <173200.c1175651779@nixpkgs.nixlore.dev>
-In-Reply-To: <173200@nixpkgs.nixlore.dev>
-References: <173200@nixpkgs.nixlore.dev>
+Subject: Re: mono fails to build on aarch64-darwin
+Date: Mon, 11 Jul 2022 06:00:52 +0000
+Message-ID: <173216.c1179998038@nixpkgs.nixlore.dev>
+In-Reply-To: <173216@nixpkgs.nixlore.dev>
+References: <173216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173200#issuecomment-1175651779
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173216#issuecomment-1179998038
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NANASHI0X74 it seems it's still happening sha mismatch on firmare-updater
+See issue #151720
