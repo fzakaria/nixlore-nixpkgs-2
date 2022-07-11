@@ -1,34 +1,15 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "whentze" <whentze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gohugo can't start
-Date: Mon, 11 Jul 2022 14:13:17 +0000
-Message-ID: <181113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody: use lua 5.2
+Date: Mon, 11 Jul 2022 14:13:54 +0000
+Message-ID: <181112.c1180463967@nixpkgs.nixlore.dev>
+In-Reply-To: <181112@nixpkgs.nixlore.dev>
+References: <181112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181113
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181112#issuecomment-1180463967
+X-GitHub-Login: whentze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The `hugo` tool does not work anymore:
-```
-$ nix run nixpkgs#hugo server
-Error: failed to download modules: binary with name "go" not found
-```
-(same for a nix shell)
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix run nixpkgs#hugo server`
-
-### Expected behavior
-
-I expect hugo to work directly
-
-### Notify maintainers
-
-@schneefux @Br1ght0ne @Frostman
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/181113
+@florianjacob you originally put in that compat lua version. Do you know if we can indeed get rid of it now?
