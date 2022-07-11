@@ -1,22 +1,15 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peroxide: init at 0.5.0
-Date: Mon, 11 Jul 2022 07:04:38 +0000
-Message-ID: <181013.rc917603184@nixpkgs.nixlore.dev>
-In-Reply-To: <181013.rc917442693@nixpkgs.nixlore.dev>
-References: <181013@nixpkgs.nixlore.dev> <181013.rc917442693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdlib-purple: init at 0.8.1, telegram-purple: remove
+Date: Mon, 11 Jul 2022 07:16:49 +0000
+Message-ID: <180957.merged.1657523809@nixpkgs.nixlore.dev>
+In-Reply-To: <180957@nixpkgs.nixlore.dev>
+References: <180957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181013#discussion_r917603184
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180957
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -354,6 +354,7 @@ in
->        webdav = 322;
->        pipewire = 323;
->        rstudio-server = 324;
-> +      peroxide = 325;
-
-Done
+Merged into master as 965a6d4cb348932bb1db107eeb22a7c9da3ca833.
