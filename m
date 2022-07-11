@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl: better check that withPerl=false prevents perl reference
-Date: Mon, 11 Jul 2022 13:47:39 +0000
-Message-ID: <156776.rc917954378@nixpkgs.nixlore.dev>
-In-Reply-To: <156776.patch.366421efdb73@nixpkgs.nixlore.dev>
-References: <156776@nixpkgs.nixlore.dev> <156776.patch.366421efdb73@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jul 2022 15:51:15 +0000
+Message-ID: <156776.rc918097587@nixpkgs.nixlore.dev>
+In-Reply-To: <156776.rc917954378@nixpkgs.nixlore.dev>
+References: <156776@nixpkgs.nixlore.dev> <156776.rc917954378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156776#discussion_r917954378
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156776#discussion_r918097587
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    disallowedReferences = [ buildPackages.perl ]
 > +      ++ lib.optional (!withPerl) perl;
 
-Would this make sense?
-```suggestion
-    disallowedReferences = lib.optional ((buildPackages.perl != perl) || !withPerl) [ buildPackages.perl ];
-```
+Not exactly; you always don't want build perl (assuming it's different from runtime perl), but you also don't want runtime perl if !withPerl
