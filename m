@@ -1,40 +1,37 @@
 From: "Alex Griffin" <a@ajgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nyxt: 2.2.3 -> 2.2.4
-Date: Mon, 11 Jul 2022 20:27:46 +0000
-Message-ID: <181159.patch.d7360f5b445d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nyxt: Disable WEBKIT_FORCE_SANDBOX
+Date: Mon, 11 Jul 2022 20:27:47 +0000
+Message-ID: <181159.patch.a92b7bec95b0@nixpkgs.nixlore.dev>
 In-Reply-To: <181159@nixpkgs.nixlore.dev>
 References: <181159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181159/commits/d7360f5b445d2a678f02983975d64035d6d2e548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181159/commits/a92b7bec95b0c4eb224ff23a4aa2695998f5550a
 X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This environment variable is now set in the development master branch,
+and the browser won't run without it.
 ---
- pkgs/development/lisp-modules/lisp-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/nyxt/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/lisp-modules/lisp-packages.nix b/pkgs/development/lisp-modules/lisp-packages.nix
-index fe31e2ba348b..cb4ebba3ff49 100644
---- a/pkgs/development/lisp-modules/lisp-packages.nix
-+++ b/pkgs/development/lisp-modules/lisp-packages.nix
-@@ -125,7 +125,7 @@ let lispPackages = rec {
-   };
-   nyxt = pkgs.lispPackages.buildLispPackage rec {
-     baseName = "nyxt";
--    version = "2.2.3";
-+    version = "2.2.4";
+diff --git a/pkgs/applications/networking/browsers/nyxt/default.nix b/pkgs/applications/networking/browsers/nyxt/default.nix
+index 7c1cb7f04a71..9f12663eb771 100644
+--- a/pkgs/applications/networking/browsers/nyxt/default.nix
++++ b/pkgs/applications/networking/browsers/nyxt/default.nix
+@@ -38,6 +38,12 @@ stdenv.mkDerivation rec {
+       cp -f $src/lib/common-lisp/nyxt/assets/nyxt_''${i}x''${i}.png "$out/share/icons/hicolor/''${i}x''${i}/apps/nyxt.png"
+     done
  
-     description = "Browser";
- 
-@@ -203,7 +203,7 @@ let lispPackages = rec {
-       owner = "atlas-engineer";
-       repo = "nyxt";
-       rev = "${version}";
--      sha256 = "1v1szbj44pwxh3k70fvg78xjfkab29dqnlafa722sppdyqd06cqp";
-+      sha256 = "12l7ir3q29v06jx0zng5cvlbmap7p709ka3ik6x29lw334qshm9b";
-     };
- 
-     packageName = "nyxt";
++    # REMOVE ME on update. This environment variable is now set in the development
++    # master branch, so this won't be necessary in future releases.
++    gappsWrapperArgs+=(
++      --set WEBKIT_FORCE_SANDBOX 0
++    )
++
+     mkdir -p $out/bin && makeWrapper $src/bin/nyxt $out/bin/nyxt \
+       --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${GST_PLUGIN_SYSTEM_PATH_1_0}" \
+       --argv0 nyxt "''${gappsWrapperArgs[@]}"
