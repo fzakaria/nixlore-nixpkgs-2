@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "ailin-nemui" <ailin-nemui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glimpse: Drop package and plugins
-Date: Mon, 11 Jul 2022 13:05:14 +0000
-Message-ID: <180544.merged.1657544714@nixpkgs.nixlore.dev>
-In-Reply-To: <180544@nixpkgs.nixlore.dev>
-References: <180544@nixpkgs.nixlore.dev>
+Subject: Re: irssi 1.4.1 fails to build on darwin arm64
+Date: Mon, 11 Jul 2022 13:11:13 +0000
+Message-ID: <180308.c1180391798@nixpkgs.nixlore.dev>
+In-Reply-To: <180308@nixpkgs.nixlore.dev>
+References: <180308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180544
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180308#issuecomment-1180391798
+X-GitHub-Login: ailin-nemui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63d729665c2835be0c507ced648ccc024620afb6.
+could you try replacing AR with a wrapper that calls `ar "$@" && ranlib -c "$2"` as outlined in https://stackoverflow.com/a/26581710 ? This might be a meson limitation where it is lacking some support for darwin archives
