@@ -1,12 +1,12 @@
 From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fprintd-tod: fix build
-Date: Mon, 11 Jul 2022 14:34:06 +0000
-Message-ID: <180253.rc918009503@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jul 2022 14:44:48 +0000
+Message-ID: <180253.rc918021462@nixpkgs.nixlore.dev>
 In-Reply-To: <180253.rc916901873@nixpkgs.nixlore.dev>
 References: <180253@nixpkgs.nixlore.dev> <180253.rc916901873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180253#discussion_r918009503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180253#discussion_r918021462
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    postPatch = ''
 > +      ${postPatch}
 
-I added `inherit (oldAttrs) meta`, although I don't expect this to change anything. After all `fprintd-tod` is some kind of overlay over `fprintd`. Do you think I should make this more fine-grained?
+Turns out that `inherit (oldAttrs) meta` is completely useless because it obviously doesn't update `meta.position`. I've added some metadata and myself as maintainer.
