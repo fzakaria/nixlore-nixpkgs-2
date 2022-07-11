@@ -1,21 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove unused "system tarball" modules
-Date: Mon, 11 Jul 2022 22:42:48 +0000
-Message-ID: <181024.c1180974954@nixpkgs.nixlore.dev>
-In-Reply-To: <181024@nixpkgs.nixlore.dev>
-References: <181024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui-beta: 8.8.0-165.BETA -> 8.8.0-215.BETA
+Date: Mon, 11 Jul 2022 22:46:25 +0000
+Message-ID: <181004.rc918407019@nixpkgs.nixlore.dev>
+In-Reply-To: <181004.patch.f6c47e501ae8@nixpkgs.nixlore.dev>
+References: <181004@nixpkgs.nixlore.dev> <181004.patch.f6c47e501ae8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181024#issuecomment-1180974954
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181004#discussion_r918407019
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we might be using this (cc @dasJ). This is where `system.build.tarball` comes from, right?
+> diff --git a/pkgs/applications/misc/1password-gui/beta.nix b/pkgs/applications/misc/1password-gui/beta.nix
+> @@ -44,12 +44,19 @@ let
+> [...]
+> -  };
+> +  src =
+> +    if stdenv.hostPlatform.system == "aarch64-linux" then
+> +      fetchurl {
+> +        url = "https://downloads.1password.com/linux/tar/beta/aarch64/1password-${version}.arm64.tar.gz";
+> +        sha256 = "sha256-LqZAewI6dU9lalVL6A/oPUopS8HZ09SZpRrurVq2wKI=";
+> +      }
+> +    else
 
-However, we don't depend on this being in nixpkgs like this, AFAICT.
-
-@Mindavi do you mean `nixpkgs.tarball`? That's something else entirely.
-
-Edit: nvm, just read some more code, we call `nixos/lib/make-system-tarball.nix` directly, so disregard.
+while you're at it, maybe support macOS downloads as well?
