@@ -1,19 +1,15 @@
-From: "lightdiscord" <lightdiscord@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam/fhsenv.nix: Add libindicator-gtk2 and libdbusmenu-gtk2
-Date: Mon, 11 Jul 2022 17:23:49 +0000
-Message-ID: <181023.r1034692014@nixpkgs.nixlore.dev>
-In-Reply-To: <181023@nixpkgs.nixlore.dev>
-References: <181023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: remove unused "system tarball" modules
+Date: Mon, 11 Jul 2022 17:34:45 +0000
+Message-ID: <181024.c1180682169@nixpkgs.nixlore.dev>
+In-Reply-To: <181024@nixpkgs.nixlore.dev>
+References: <181024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181023#pullrequestreview-1034692014
-X-GitHub-Login: lightdiscord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181024#issuecomment-1180682169
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This change makes the tray icon interactive on my end, thanks!
-
-Reviewed-by: lightdiscord <lightdiscord@users.noreply.github.com>
+With the kernels pinned to 3.4 or 3.10 it doesn't seem very likely anyone ever did much with this in the last years.
