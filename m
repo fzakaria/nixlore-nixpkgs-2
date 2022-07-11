@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastjet-contrib: explicitly set 'configurePlatforms = [ ];'
-Date: Mon, 11 Jul 2022 07:51:35 +0000
-Message-ID: <181062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastjet-contrib: explicitly set 'configurePlatforms = [ ];'
+Date: Mon, 11 Jul 2022 07:51:36 +0000
+Message-ID: <181062.patch.ab2a022c33ee@nixpkgs.nixlore.dev>
+In-Reply-To: <181062@nixpkgs.nixlore.dev>
+References: <181062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181062/commits/ab2a022c33ee1d5b3e369946712a3b5c8cacebed
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,31 +19,23 @@ fails as:
     configure flags: --prefix=/nix/store/mzfdbr6ygxw23w3fdnzbghjd819b5x72-fastjet-contrib-1.048 --build=x86_64-unknown-linux-gnu --host=x86_64-unknown-linux-gnu
     Error: --build=x86_64-unknown-linux-gnu: unrecognised argument
     Use fastjet-config --help for more information
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181062
-base-commit: 046654cdde0456eda9662904207d6e277a40f3cd
+ .../libraries/physics/fastjet-contrib/default.nix            | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/physics/fastjet-contrib/default.nix b/pkgs/development/libraries/physics/fastjet-contrib/default.nix
+index 9f1b396e4759..7bb28825d242 100644
+--- a/pkgs/development/libraries/physics/fastjet-contrib/default.nix
++++ b/pkgs/development/libraries/physics/fastjet-contrib/default.nix
+@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
+     patchShebangs ./configure ./utils/check.sh ./utils/install-sh
+   '';
+ 
++  # Written in shell manually, does not support autoconf-style
++  # --build=/--host= options:
++  #   Error: --build=x86_64-unknown-linux-gnu: unrecognised argument
++  configurePlatforms = [ ];
++
+   enableParallelBuilding = true;
+ 
+   doCheck = true;
