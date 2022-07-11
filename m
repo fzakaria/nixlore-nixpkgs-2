@@ -1,39 +1,31 @@
 From: "Alex Griffin" <a@ajgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] darkman: Add updateScript
-Date: Mon, 11 Jul 2022 21:33:19 +0000
-Message-ID: <181164.patch.e73d4cd59f09@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] darkman: Don't use DESTDIR
+Date: Mon, 11 Jul 2022 21:33:20 +0000
+Message-ID: <181164.patch.f67553a26fda@nixpkgs.nixlore.dev>
 In-Reply-To: <181164@nixpkgs.nixlore.dev>
 References: <181164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181164/commits/e73d4cd59f094d8c536a6b8d986944d7ed3f4e91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181164/commits/f67553a26fda4ae49a0667f6de8227f5f4402418
 X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/darkman/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/darkman/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/darkman/default.nix b/pkgs/applications/misc/darkman/default.nix
-index 7020899eb452..2ad33838bec5 100644
+index 2ad33838bec5..d529b4597acb 100644
 --- a/pkgs/applications/misc/darkman/default.nix
 +++ b/pkgs/applications/misc/darkman/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitLab, buildGoModule, scdoc }:
-+{ lib, fetchFromGitLab, buildGoModule, scdoc, nix-update-script }:
+@@ -31,7 +31,7 @@ buildGoModule rec {
  
- buildGoModule rec {
-   pname = "darkman";
-@@ -35,6 +35,10 @@ buildGoModule rec {
+   installPhase = ''
+     runHook preInstall
+-    make DESTDIR=$out PREFIX=/ install
++    make PREFIX=$out install
      runHook postInstall
    '';
  
-+  passthru.updateScript = nix-update-script {
-+    attrPath = pname;
-+  };
-+
-   meta = with lib; {
-     description =
-       "Framework for dark-mode and light-mode transitions on Linux desktop";
