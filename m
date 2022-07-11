@@ -1,45 +1,64 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <claudio.bley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gephi: 0.9.2 -> 0.9.6
-Date: Mon, 11 Jul 2022 14:50:30 +0000
-Message-ID: <181123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gephi: 0.9.2 -> 0.9.6
+Date: Mon, 11 Jul 2022 14:50:31 +0000
+Message-ID: <181123.patch.16a1651a4aff@nixpkgs.nixlore.dev>
+In-Reply-To: <181123@nixpkgs.nixlore.dev>
+References: <181123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181123/commits/16a1651a4affd59157722e5488091d5e267d3465
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-New upstream release.
-
-Follow-up release from 0.9.3, 0.9.4 and 0.9.5 with bugfixes.
-
-See https://github.com/gephi/gephi/releases/tag/v0.9.6
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Gephi now requies Java 11+.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181123
-base-commit: 4e87ee3d6a601b6f40a33299c784974f54753e15
+ pkgs/applications/science/misc/gephi/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                  | 4 +---
+ 2 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/gephi/default.nix b/pkgs/applications/science/misc/gephi/default.nix
+index f945e909308b..bb17fcc9c283 100644
+--- a/pkgs/applications/science/misc/gephi/default.nix
++++ b/pkgs/applications/science/misc/gephi/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, fetchFromGitHub, jdk, maven, javaPackages }:
+ 
+ let
+-  version = "0.9.2";
++  version = "0.9.6";
+ 
+   src = fetchFromGitHub {
+     owner = "gephi";
+     repo = "gephi";
+     rev = "v${version}";
+-    sha256 = "0kqp2nvnsb55j1axb6hk0mlw5alyaiyb70z0mdybhpqqxyw2da2r";
++    sha256 = "sha256-3+tOwcE7TUeexJCugFsx9SgsKeb7ApNqbMEIi9QaKPE=";
+   };
+ 
+   # perform fake build to make a fixed-output derivation out of the files downloaded from maven central (120MB)
+@@ -24,7 +24,7 @@ let
+     installPhase = ''find $out/.m2 -type f -regex '.+\(\.lastUpdated\|resolver-status\.properties\|_remote\.repositories\)' -delete'';
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    outputHash = "1p7yf97dn0nvr005cbs6vdk3i341s8fya4kfccj8qqad2qgxflif";
++    outputHash = "sha256-kIPsZN0alRAgiMbckQnMWKOKtCZ37D/6MgT17VYcr+s=";
+   };
+ in
+ stdenv.mkDerivation {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6242b1ec4f96..0b71943bf7c4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17629,9 +17629,7 @@ with pkgs;
+   gecode_6 = qt5.callPackage ../development/libraries/gecode { };
+   gecode = gecode_6;
+ 
+-  gephi = callPackage ../applications/science/misc/gephi {
+-    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+-  };
++  gephi = callPackage ../applications/science/misc/gephi { };
+ 
+   gegl = callPackage ../development/libraries/gegl {
+     inherit (darwin.apple_sdk.frameworks) OpenCL;
