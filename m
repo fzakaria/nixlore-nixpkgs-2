@@ -1,17 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: changed color argument handling
-Date: Mon, 11 Jul 2022 11:34:47 +0000
-Message-ID: <181072.r1034195357@nixpkgs.nixlore.dev>
-In-Reply-To: <181072@nixpkgs.nixlore.dev>
-References: <181072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sgx_psw,sgx_sdk: 2.16 -> 2.17
+Date: Mon, 11 Jul 2022 11:34:52 +0000
+Message-ID: <181083.c1180300112@nixpkgs.nixlore.dev>
+In-Reply-To: <181083@nixpkgs.nixlore.dev>
+References: <181083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181072#pullrequestreview-1034195357
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181083#issuecomment-1180300112
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Hmm, interesting, `aesmd` execution fails with:
+```
+aesm_service[6322]: Bundle#3 start failed: libsgx_pce_logic.so.1: cannot open shared object file: No such file or directory
+aesm_service[6322]: aesm_service: error: Fail to start service.
+```
