@@ -1,81 +1,116 @@
 From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mono: 6.12.0.122 -> 6.12.0.182
-Date: Mon, 11 Jul 2022 08:23:55 +0000
-Message-ID: <181051.c1180107886@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jul 2022 08:39:20 +0000
+Message-ID: <181051.c1180122745@nixpkgs.nixlore.dev>
 In-Reply-To: <181051@nixpkgs.nixlore.dev>
 References: <181051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181051#issuecomment-1180107886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181051#issuecomment-1180122745
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 181051` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  11 packages marked as broken and skipped:
+  3 packages marked as broken and skipped:
 
-- formula
-- python310Packages.foundationdb51
-- python310Packages.foundationdb52
-- python310Packages.foundationdb60
-- python310Packages.foundationdb61
-- python39Packages.foundationdb51
-- python39Packages.foundationdb52
-- python39Packages.foundationdb60
-- python39Packages.foundationdb61
+- steam-run-native
 - supertux-editor
 - ue4
 
-  1 package blacklisted:
+  4 packages failed to build:
 
-- tests.writers
+- python310Packages.pythonnet
+- snapdragon-profiler
+- steam-tui
+- steamcmd
 
-  1 package failed to build:
-
-- depotdownloader
-
-  64 packages built:
+  132 packages built:
 
 - ArchiSteamFarm
+- alttpr-opentracker
+- appindicator-sharp
 - avrdudess
 - azure-functions-core-tools
 - baget
-- boogie (dotnetPackages.Boogie)
+- bless
+- boogie
+- bottles
 - btcpayserver
 - ckan
 - convchain
-- dafny (dotnetPackages.Dafny)
+- dafny
 - dbus-sharp-1_0
 - dbus-sharp-glib-1_0
 - dbus-sharp-glib-2_0
+- depotdownloader
+- diffoscope
+- discordchatexporter-cli
+- dotnetPackages.FuzzyLogicLibrary
+- dotnetPackages.MaxMindDb
+- dotnetPackages.MaxMindGeoIP2
+- dotnetPackages.MonoAddins
+- dotnetPackages.MonoNat
+- dotnetPackages.NUnit
+- dotnetPackages.NUnit3
+- dotnetPackages.NUnitConsole
+- dotnetPackages.NUnitRunners
+- dotnetPackages.NewtonsoftJson
+- dotnetPackages.Nuget
+- dotnetPackages.OpenNAT
+- dotnetPackages.Paket
+- dotnetPackages.RestSharp
+- dotnetPackages.SharpFont
+- dotnetPackages.SharpZipLib
+- dotnetPackages.SmartIrc4net
+- dotnetPackages.StyleCopMSBuild
+- dotnetPackages.StyleCopPlusMSBuild
+- dotnetbuildhelpers
 - duplicati
+- eventstore
+- famistudio
+- formula
+- foundationdb
+- foundationdb51
+- foundationdb52
+- foundationdb60
 - fsharp
 - gio-sharp
 - github-runner
 - gtk-sharp-2_0
 - gtk-sharp-3_0
 - gtk-sharp-beans
-- haskellPackages.clr-bindings
-- haskellPackages.clr-host
 - haxePackages.hxcs
 - hyena
+- inklecate
 - jackett
 - jellyfin
 - juniper
 - keepass
+- keepass-charactercopy
+- keepass-keeagent
+- keepass-keepasshttp
+- keepass-keepassrpc
+- keepass-keetraytotp
+- keepass-otpkeyprov
+- keepass-qrcodeview
+- kodiPackages.steam-launcher
 - lidarr
+- lutris
 - midisheetmusic
+- minigalaxy
 - mission-planner
-- mono (mono6)
+- mono
 - mono-addins
 - msbuild
+- natural-docs
 - nbxplorer
 - netcoredbg
 - notify-sharp
 - omnisharp-roslyn
-- openra (openraPackages.engines.release)
+- openra
 - openraPackages.engines.bleed
 - openraPackages.engines.playtest
 - openraPackages.mods.ca
@@ -92,13 +127,37 @@ Result of `nixpkgs-review pr 181051` run on aarch64-linux [1](https://github.com
 - openraPackages.mods.ura
 - openraPackages.mods.yr
 - opentabletdriver
+- osu-lazer
 - pash
+- picoscope
 - pinta
+- playonlinux
+- protontricks
 - prowlarr
+- python-language-server
+- python310Packages.foundationdb51
+- python310Packages.foundationdb52
+- python310Packages.foundationdb60
+- python310Packages.foundationdb61
+- python39Packages.foundationdb51
+- python39Packages.foundationdb52
+- python39Packages.foundationdb60
+- python39Packages.foundationdb61
+- python39Packages.pythonnet
 - radarr
 - rnote
 - roslyn
+- ryujinx
 - sonarr
+- sparkleshare
+- steam
+- steam-run
 - syntex
 - taglib-sharp
+- vintagestory
+- vscode-extensions.ms-dotnettools.csharp
+- wasabibackend
 - wavefunctioncollapse
+- webkit2-sharp
+- wpsoffice
+- xivlauncher
