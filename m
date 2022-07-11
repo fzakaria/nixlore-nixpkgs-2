@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: fix bluetooth for system-wide configuration
-Date: Mon, 11 Jul 2022 13:38:56 +0000
-Message-ID: <181026.merged.1657546736@nixpkgs.nixlore.dev>
-In-Reply-To: <181026@nixpkgs.nixlore.dev>
-References: <181026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifcopenshell: 210410 -> 220707
+Date: Mon, 11 Jul 2022 13:52:11 +0000
+Message-ID: <180993.c1180437129@nixpkgs.nixlore.dev>
+In-Reply-To: <180993@nixpkgs.nixlore.dev>
+References: <180993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180993#issuecomment-1180437129
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2f14dd31a02ca8a1345081ee8d42426effbc6d6.
+so far this PR LGTM. ofborg logs are not loading for me but I wild guess would be to check for Werror or similar compiler flags.
