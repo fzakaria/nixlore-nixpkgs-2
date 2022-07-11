@@ -1,58 +1,66 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] colord: make the daemon disablable
-Date: Mon, 11 Jul 2022 16:19:03 +0000
-Message-ID: <181133.patch.46339db687cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] buildRubyGem: fix bundix cross
+Date: Mon, 11 Jul 2022 16:19:04 +0000
+Message-ID: <181133.patch.a720bc44c23c@nixpkgs.nixlore.dev>
 In-Reply-To: <181133@nixpkgs.nixlore.dev>
 References: <181133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181133/commits/46339db687cb7daf92af20db1c14152ade29c4a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181133/commits/a720bc44c23c80a49dab05c7907c2e58681b425d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can't build the daemon in pkgsMusl, because rustc does not support
-dynamic Musl targets[1].  But it still makes sense to support the rest
-of colord, because an application should still be able to link against
-it to talk to a colord daemon built in some other way (e.g. provided
-by a different distro).
+allows building bundix but most ruby gems still fail with
 
-[1]: https://github.com/NixOS/nixpkgs/issues/179242
+```
+++ gem install --local --force --http-proxy http://nodtd.invalid --ignore-dependencies --install-dir /nix/store/...-ruby-aarch64-unknown-linux-gnu2.7.6-nio4r-2.5.8-aarch64-unknown-linux-gnu/lib/ruby/gems/2.7.0
+--build-root / --backtrace --no-env-shebang -N /nix/store/...-nio4r-2.5.8.gem --
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 8: require: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 9: require: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 10: require: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 12: required_version: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 14: unless: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 15: abort: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 16: end: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 18: args: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 20: begin: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 21: Gem::GemRunner.new.run: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 22: rescue: command not found
+/nix/store/...-ruby-aarch64-unknown-linux-gnu-2.7.6/bin/gem: line 23: exit: e.exit_code: numeric argument required
+```
 ---
- pkgs/tools/misc/colord/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/ruby-modules/gem/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
-index 079f75c4ca86..77d06a6848ac 100644
---- a/pkgs/tools/misc/colord/default.nix
-+++ b/pkgs/tools/misc/colord/default.nix
-@@ -26,6 +26,7 @@
- , docbook_xml_dtd_412
- , gtk-doc
- , libxslt
-+, enableDaemon ? !stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isStatic
- }:
+diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
+index 7ba8c70a9805..649d33c46461 100644
+--- a/pkgs/development/ruby-modules/gem/default.nix
++++ b/pkgs/development/ruby-modules/gem/default.nix
+@@ -35,6 +35,7 @@ lib.makeOverridable (
+ , namePrefix ? (let
+     rubyName = builtins.parseDrvName ruby.name;
+   in "${rubyName.name}${rubyName.version}-")
++, nativeBuildInputs ? []
+ , buildInputs ? []
+ , meta ? {}
+ , patches ? []
+@@ -87,11 +88,15 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
+   inherit dontStrip;
+   inherit type;
  
- stdenv.mkDerivation rec {
-@@ -56,6 +57,7 @@ stdenv.mkDerivation rec {
-     "-Dlibcolordcompat=true"
-     "-Dsane=true"
-     "-Dvapi=true"
-+    "-Ddaemon=${lib.boolToString enableDaemon}"
-     "-Ddaemon_user=colord"
-   ];
+-  buildInputs = [
++  nativeBuildInputs = [
+     ruby makeWrapper
+   ] ++ lib.optionals (type == "git") [ gitMinimal ]
+     ++ lib.optionals (type != "gem") [ bundler ]
+-    ++ lib.optional stdenv.isDarwin darwin.libobjc
++    ++ nativeBuildInputs;
++
++  buildInputs = [
++    ruby
++  ] ++ lib.optionals stdenv.isDarwin [ darwin.libobjc ]
+     ++ buildInputs;
  
-@@ -83,10 +85,11 @@ stdenv.mkDerivation rec {
-     gusb
-     lcms2
-     libgudev
--    polkit
-     sane-backends
-     sqlite
-     systemd
-+  ] ++ lib.optionals enableDaemon [
-+    polkit
-   ];
- 
-   postInstall = ''
+   #name = builtins.trace (attrs.name or "no attr.name" ) "${namePrefix}${gemName}-${version}";
