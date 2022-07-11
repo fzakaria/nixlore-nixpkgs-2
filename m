@@ -1,193 +1,67 @@
-From: "Wanja Zaeske" <wanja.zaeske@dlr.de>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solo-python: 0.0.31 -> 0.1.1
-Date: Mon, 11 Jul 2022 18:03:07 +0000
-Message-ID: <181142.patch.cf3f70c03dea@nixpkgs.nixlore.dev>
-In-Reply-To: <181142@nixpkgs.nixlore.dev>
-References: <181142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zig: fix compilation on Darwin AArch64
+Date: Mon, 11 Jul 2022 18:19:06 +0000
+Message-ID: <181143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181142/commits/cf3f70c03dea453adfc24aae2838b0aa1d21cb66
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181143
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this also renames `solo-python` to `solo1-cli`
----
- .../python-modules/solo-python/default.nix    | 62 ----------------
- .../python-modules/solo1-cli/default.nix      | 70 +++++++++++++++++++
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 +-
- 4 files changed, 72 insertions(+), 63 deletions(-)
- delete mode 100644 pkgs/development/python-modules/solo-python/default.nix
- create mode 100644 pkgs/development/python-modules/solo1-cli/default.nix
+On macOS AArch64, Zig's zig0 build is failing with the following error:
 
-diff --git a/pkgs/development/python-modules/solo-python/default.nix b/pkgs/development/python-modules/solo-python/default.nix
-deleted file mode 100644
-index 4e4a807729cf..000000000000
---- a/pkgs/development/python-modules/solo-python/default.nix
-+++ /dev/null
-@@ -1,62 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, pythonOlder
--, click
--, cryptography
--, ecdsa
--, fido2
--, intelhex
--, pyserial
--, pyusb
--, requests
--}:
--
-- buildPythonPackage rec {
--  pname = "solo-python";
--  version = "0.0.31";
--  format = "flit";
--
--  disabled = pythonOlder "3.6";
--
--  src = fetchFromGitHub {
--    owner = "solokeys";
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-OguAHeNpom+zthREzdhejy5HJUIumrtwB0WJAwUNiSA=";
--  };
--
--  patchPhase = ''
--    sed -i '/fido2/c\"fido2",' pyproject.toml
--  '';
--
--  propagatedBuildInputs = [
--    click
--    cryptography
--    ecdsa
--    fido2
--    intelhex
--    pyserial
--    pyusb
--    requests
--  ];
--
--  preBuild = ''
--    export HOME=$TMPDIR
--  '';
--
--  pythonImportsCheck = [
--    "solo"
--    "solo.cli"
--    "solo.commands"
--    "solo.fido2"
--    "solo.operations"
--  ];
--
--  meta = with lib; {
--    description = "Python tool and library for SoloKeys";
--    homepage = "https://github.com/solokeys/solo-python";
--    maintainers = with maintainers; [ wucke13 ];
--    license = with licenses; [ asl20 mit ];
--  };
--}
-diff --git a/pkgs/development/python-modules/solo1-cli/default.nix b/pkgs/development/python-modules/solo1-cli/default.nix
-new file mode 100644
-index 000000000000..f4c1bfcfed3d
---- /dev/null
-+++ b/pkgs/development/python-modules/solo1-cli/default.nix
-@@ -0,0 +1,70 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, fetchPypi
-+, pythonOlder
-+, click
-+, cryptography
-+, ecdsa
-+, fido2
-+, intelhex
-+, pyserial
-+, pyusb
-+, requests
-+}:
-+
-+let
-+  # TODO remove this once https://github.com/solokeys/solo1-cli/issues/157 is addressed
-+  fido2-old = fido2.overrideAttrs (x: rec {
-+    version = "0.9.3";
-+    src = fetchPypi {
-+      inherit (x) pname;
-+      inherit version;
-+      sha256 = "sha256-tF6JphCc/Lfxu1E3dqotZAjpXEgi+DolORi5RAg0Zuw=";
-+    };
-+  });
-+in
-+buildPythonPackage rec {
-+  pname = "solo1-cli";
-+  version = "0.1.1";
-+  format = "flit";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "solokeys";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-XVPYr7JwxeZfZ68+vQ7a7MNiAfJ2bvMbM3R1ryVJ+OU=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    click
-+    cryptography
-+    ecdsa
-+    fido2-old
-+    intelhex
-+    pyserial
-+    pyusb
-+    requests
-+  ];
-+
-+  preBuild = ''
-+    export HOME=$TMPDIR
-+  '';
-+
-+  pythonImportsCheck = [
-+    "solo"
-+    "solo.cli"
-+    "solo.commands"
-+    "solo.fido2"
-+    "solo.operations"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python tool and library for SoloKeys";
-+    homepage = "https://github.com/solokeys/solo-python";
-+    maintainers = with maintainers; [ wucke13 ];
-+    license = with licenses; [ asl20 mit ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 6f9f6accd927..dae2915ca13e 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -152,6 +152,7 @@ mapAliases ({
-   pytestrunner = pytest-runner; # added 2021-01-04
-   python-igraph = igraph; # added 2021-11-11
-   python-lz4 = lz4; # added 2018-06-01
-+  solo-python = solo1-cli; # added 2022-07-11
-   python_magic = python-magic; # added 2022-05-07
-   python_mimeparse = python-mimeparse; # added 2021-10-31
-   python-language-server = throw "python-language-server is no longer maintained, use the python-lsp-server community fork instead."; # Added 2022-08-03
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eb4600bcaaec..789726cf688b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10276,7 +10276,7 @@ in {
- 
-   solc-select = callPackage ../development/python-modules/solc-select { };
- 
--  solo-python = disabledIf (!pythonAtLeast "3.6") (callPackage ../development/python-modules/solo-python { });
-+  solo1-cli = disabledIf (!pythonAtLeast "3.6") (callPackage ../development/python-modules/solo1-cli { });
- 
-   somajo = callPackage ../development/python-modules/somajo { };
- 
+    Undefined symbols for architecture arm64:
+      "operator delete[](void*)", referenced from:
+          lld::elf::Configuration::~Configuration() in liblldELF.a(Driver.cpp.o)
+          ...
+      "operator delete(void*)", referenced from:
+          _ZigLLVMGetNativeFeatures in libzigcpp.a(zig_llvm.cpp.o)
+          ...
+      "operator new[](unsigned long)", referenced from:
+          bigint_unsigned_division(BigInt const*, BigInt const*, BigInt*, BigInt*) in libzigstage1.a(bigint.cpp.o)
+          ...
+      "operator new(unsigned long)", referenced from:
+          _ZigLLVMTargetMachineEmitToFile in libzigcpp.a(zig_llvm.cpp.o)
+          ...
+      "operator new(unsigned long, std::nothrow_t const&)", referenced from:
+          _ZigLLVMTargetMachineEmitToFile in libzigcpp.a(zig_llvm.cpp.o)
+          ...
+    ld: symbol(s) not found for architecture arm64
+    clang-13: error: linker command failed with exit code 1 (use -v to see invocation)
+
+This is because libc++ is selected during linking, but the libc++abi
+isn't linked. Link libc++abi to fix the errors.
+
+I think macOS x86_64 is still failing for a different reason.
+
+###### Description of changes
+
+HELP: Do I need to document somewhere that libc++abi was added to all libc++-using builds? This patch affects more than just the zig package.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181143
+base-commit: 49546f4413ff5a7b4c46b9c56f0ef9cc8a106449
