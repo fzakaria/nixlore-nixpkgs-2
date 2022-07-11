@@ -1,15 +1,15 @@
-From: "piousdeer" <piousdeer@users.noreply.github.com>
+From: "v3eil" <v3eil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_bottles:_creating_a_non-custom_bottle_gets_stuck_on_"Settin?= =?utf-8?q?g_Windows_version=E2=80=A6"?=
-Date: Fri, 08 Jul 2022 11:05:37 +0000
-Message-ID: <167179.closed.1657278337@nixpkgs.nixlore.dev>
-In-Reply-To: <167179@nixpkgs.nixlore.dev>
-References: <167179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davinci-resolve.beta: init at 17.4.6
+Date: Mon, 11 Jul 2022 14:59:46 +0000
+Message-ID: <167113.c1180520614@nixpkgs.nixlore.dev>
+In-Reply-To: <167113@nixpkgs.nixlore.dev>
+References: <167113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167179
-X-GitHub-Login: piousdeer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167113#issuecomment-1180520614
+X-GitHub-Login: v3eil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Good job guy. I really appreciate that there are volunteers in the world to do this. I would help if I could. I can't wait for the beta and studio version.
