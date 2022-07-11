@@ -1,17 +1,23 @@
-From: "ic4-y" <ic4-y@users.noreply.github.com>
+From: "esclear" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: broadcom_sta still fails to build (again, again) on kernel 5.18
-Date: Mon, 11 Jul 2022 16:18:28 +0000
-Message-ID: <177798.c1180609092@nixpkgs.nixlore.dev>
-In-Reply-To: <177798@nixpkgs.nixlore.dev>
-References: <177798@nixpkgs.nixlore.dev>
+Subject: Re: Scanning with utsushi results in SIGPIPE after upgrade to 22.05
+Date: Mon, 11 Jul 2022 16:29:46 +0000
+Message-ID: <177572.c1180620680@nixpkgs.nixlore.dev>
+In-Reply-To: <177572@nixpkgs.nixlore.dev>
+References: <177572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177798#issuecomment-1180609092
-X-GitHub-Login: ic4-y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177572#issuecomment-1180620680
+X-GitHub-Login: esclear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So in order to get my wifi up and running again, I ended up with `boot.kernelPackages = pkgs.linuxPackages;` instead of `pkgs.linuxPackages_latest` and using `boot.blacklistedKernelModules = [ "b43" "bcma" ];` in order to block these modules from loading. Because otherwise I had to unload those and then reload `wl` to get wifi going again. I have no idea why I now all of a sudden I had to do this blacklisting, but it is what it is...
+As I had amassed quite a backlog of documents to scan, I started a nix shell with the utsushi version I used previously, using the following command:
+```
+nix-shell -p utsushi -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/b0249fdf998d782e1058b0cf3239091e59e393ef.tar.gz
+```
+This works.
 
-p.s. I still can't build `broadcom_sta` with `pkgs.linuxPackages_latest`. However I am not using the unstable branch for my basic system config. So the reason might be hidden there, I haven't tested this.
+However, this is only a workaround, as this means that I need to use the `utsushi` interface for scanning, which is somewhat cumbersome to use and this also pulls in a lot of old packages via the dependencies.
+
+I'd be happy to try out anything at this point.
