@@ -1,41 +1,61 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtl8189fs: init at 2022-05-20
-Date: Mon, 11 Jul 2022 02:02:39 +0000
-Message-ID: <181033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtl8189fs: init at 2022-05-20
+Date: Mon, 11 Jul 2022 02:02:40 +0000
+Message-ID: <181033.patch.174344338ca8@nixpkgs.nixlore.dev>
+In-Reply-To: <181033@nixpkgs.nixlore.dev>
+References: <181033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181033/commits/174344338ca8722b03e129520c8efa4f0e6982a1
 X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I've probably structured this badly but it works great.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181033
-base-commit: 6cce09ce7f12e039318168ccfb0344426e17eec8
+ pkgs/os-specific/linux/rtl8189fs/default.nix | 22 ++++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix             |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/rtl8189fs/default.nix
+
+diff --git a/pkgs/os-specific/linux/rtl8189fs/default.nix b/pkgs/os-specific/linux/rtl8189fs/default.nix
+new file mode 100644
+index 000000000000..c1fe5e9733fa
+--- /dev/null
++++ b/pkgs/os-specific/linux/rtl8189fs/default.nix
+@@ -0,0 +1,22 @@
++{ lib, kernel, rtl8189es, fetchFromGitHub }:
++
++# rtl8189fs is a branch of the rtl8189es driver
++rtl8189es.overrideAttrs (drv: rec {
++  name = "rtl8189fs-${kernel.version}-${version}";
++  version = "2022-05-20";
++
++  src = fetchFromGitHub {
++    owner = "jwrdegoede";
++    repo = "rtl8189ES_linux";
++    rev = "71500c28164369800041d1716ac513457179ce93";
++    sha256 = "sha256-JTv+ssSv5toNcZ5wR6p0Cywdk87z9Bdq0ftU0ekr/98=";
++  };
++
++  meta = with lib; {
++    description = "Driver for Realtek rtl8189fs";
++    homepage = "https://github.com/jwrdegoede/rtl8189ES_linux/tree/rtl8189fs";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ puffnfresh ];
++  };
++})
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index fe258c7f49ac..56be9add0ba1 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -374,6 +374,8 @@ in {
+ 
+     rtl8189es = callPackage ../os-specific/linux/rtl8189es { };
+ 
++    rtl8189fs = callPackage ../os-specific/linux/rtl8189fs { };
++
+     rtl8723bs = callPackage ../os-specific/linux/rtl8723bs { };
+ 
+     rtl8812au = callPackage ../os-specific/linux/rtl8812au { };
