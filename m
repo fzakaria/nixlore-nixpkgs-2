@@ -1,38 +1,19 @@
-From: "Ingolf Wagner" <contact@ingolf-wagner.de>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terranix: 2.5.3 -> 2.5.4
-Date: Mon, 11 Jul 2022 04:22:50 +0000
-Message-ID: <181044.patch.1547a2b7cbdc@nixpkgs.nixlore.dev>
-In-Reply-To: <181044@nixpkgs.nixlore.dev>
-References: <181044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigal: fix build on darwin
+Date: Mon, 11 Jul 2022 04:23:54 +0000
+Message-ID: <180926.c1179951669@nixpkgs.nixlore.dev>
+In-Reply-To: <180926@nixpkgs.nixlore.dev>
+References: <180926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181044/commits/1547a2b7cbdc51ed331fc9dabde3de00674355ff
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180926#issuecomment-1179951669
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/terranix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Are you using stable?
 
-diff --git a/pkgs/applications/networking/cluster/terranix/default.nix b/pkgs/applications/networking/cluster/terranix/default.nix
-index 98ce3c474ff2..2f6890b4c699 100644
---- a/pkgs/applications/networking/cluster/terranix/default.nix
-+++ b/pkgs/applications/networking/cluster/terranix/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "terranix";
--  version = "2.5.3";
-+  version = "2.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "mrVanDalo";
-     repo = "terranix";
-     rev = version;
--    sha256 = "sha256-Jhq0pkyF1KWJ6HgeWLoRfIxo7QHvOwwXzsIxZQgQtK4=";
-+    sha256 = "sha256-zctvB0zpPY2C1HkMyEK6NFNuPVNGcU9b8gv9HafBd2A=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+I'm sorry, I don't understand the question. I build on top of `master`.
+
+Or it was supposed to be in another of my PR that you merged/reviewed, I guess #180923 (that failed to backport) or #180914 (not building on ofborg).
