@@ -1,21 +1,19 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sgrep: init at 1.94a
-Date: Mon, 11 Jul 2022 05:32:25 +0000
-Message-ID: <180874.rc917554738@nixpkgs.nixlore.dev>
-In-Reply-To: <180874.patch.37681056c20e@nixpkgs.nixlore.dev>
-References: <180874@nixpkgs.nixlore.dev> <180874.patch.37681056c20e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "linux-kernel: disable BTF on 32-bit platforms on kernels 5.15+"
+Date: Mon, 11 Jul 2022 05:34:46 +0000
+Message-ID: <181031.r1033814860@nixpkgs.nixlore.dev>
+In-Reply-To: <181031@nixpkgs.nixlore.dev>
+References: <181031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180874#discussion_r917554738
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181031#pullrequestreview-1033814860
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/sgrep/default.nix b/pkgs/tools/text/sgrep/default.nix
-> @@ -0,0 +1,40 @@
-> +{ stdenv, fetchurl, runCommand, lib, m4, makeWrapper }:
-> +let
-> +  sgrep = stdenv.mkDerivation rec {
+Approved.
 
-`let` isn't needed here, just start with `stdenv.mkDerivation`.
+Looks good, confirmed for i686 by OfBorg.  It would be nice to get confirmation for armv7 again, too.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
