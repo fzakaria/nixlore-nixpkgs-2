@@ -1,13 +1,13 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl: better check that withPerl=false prevents perl reference
-Date: Mon, 11 Jul 2022 15:51:15 +0000
-Message-ID: <156776.rc918097587@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jul 2022 16:30:21 +0000
+Message-ID: <156776.rc918134713@nixpkgs.nixlore.dev>
 In-Reply-To: <156776.rc917954378@nixpkgs.nixlore.dev>
 References: <156776@nixpkgs.nixlore.dev> <156776.rc917954378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156776#discussion_r918097587
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156776#discussion_r918134713
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    disallowedReferences = [ buildPackages.perl ]
 > +      ++ lib.optional (!withPerl) perl;
 
-Not exactly; you always don't want build perl (assuming it's different from runtime perl), but you also don't want runtime perl if !withPerl
+The absence of runtime `perl` in the closure when `withPerl == false` can be always validated by inspecting the Nix expression itself. We don't expect to silently break that.
