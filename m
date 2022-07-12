@@ -1,28 +1,37 @@
-From: "Further" <55025025+ifurther@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] rrsync: clean unused part
-Date: Tue, 12 Jul 2022 23:28:46 +0000
-Message-ID: <181295.patch.c19c7d96c52c@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python310Packages.types-setuptools: 62.6.0 -> 62.6.1
+Date: Tue, 12 Jul 2022 23:28:47 +0000
+Message-ID: <181295.patch.6c9b83723188@nixpkgs.nixlore.dev>
 In-Reply-To: <181295@nixpkgs.nixlore.dev>
 References: <181295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/c19c7d96c52c4b37e6c608e34d4159c93b84967e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/6c9b837231884843ee563fa6e77bf24da8f2ab0f
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/sync/rsync/rrsync.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/types-setuptools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/sync/rsync/rrsync.nix b/pkgs/applications/networking/sync/rsync/rrsync.nix
-index 1754eab0f257..c18f454d87ce 100644
---- a/pkgs/applications/networking/sync/rsync/rrsync.nix
-+++ b/pkgs/applications/networking/sync/rsync/rrsync.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, python3, rsync, fetchpatch }:
-+{ stdenv, python3, rsync }:
+diff --git a/pkgs/development/python-modules/types-setuptools/default.nix b/pkgs/development/python-modules/types-setuptools/default.nix
+index 19708ad5733d..be41acffdd6f 100644
+--- a/pkgs/development/python-modules/types-setuptools/default.nix
++++ b/pkgs/development/python-modules/types-setuptools/default.nix
+@@ -5,12 +5,12 @@
  
- stdenv.mkDerivation {
-   pname = "rrsync";
+ buildPythonPackage rec {
+   pname = "types-setuptools";
+-  version = "62.6.0";
++  version = "62.6.1";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-x3oytRZ7ng2Zwfezm39aPsABxxCZMd1jxRZS+eRmPQc=";
++    sha256 = "sha256-r/2WijpyGOHJbxgG60V/QCfqyAOzyq3cz5ik5XdrFyQ=";
+   };
+ 
+   # Module doesn't have tests
