@@ -1,39 +1,41 @@
-From: "Further" <55025025+ifurther@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] rrsync: fixed python3 and add braceexpand module
-Date: Tue, 12 Jul 2022 23:28:38 +0000
-Message-ID: <181295.patch.9d7d8c11ebc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] trivy: 0.29.1 -> 0.29.2
+Date: Tue, 12 Jul 2022 23:28:39 +0000
+Message-ID: <181295.patch.819ea69a4655@nixpkgs.nixlore.dev>
 In-Reply-To: <181295@nixpkgs.nixlore.dev>
 References: <181295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/9d7d8c11ebc7f055b212859a17671683996129be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/819ea69a46554af1575464783d357ff87ee446cb
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/sync/rsync/rrsync.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/tools/admin/trivy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/sync/rsync/rrsync.nix b/pkgs/applications/networking/sync/rsync/rrsync.nix
-index c205890f77ec..1754eab0f257 100644
---- a/pkgs/applications/networking/sync/rsync/rrsync.nix
-+++ b/pkgs/applications/networking/sync/rsync/rrsync.nix
-@@ -1,11 +1,13 @@
--{ lib, stdenv, fetchurl, python, rsync, fetchpatch }:
-+{ lib, stdenv, fetchurl, python3, rsync, fetchpatch }:
+diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
+index 7488ad331bcb..121c854f929e 100644
+--- a/pkgs/tools/admin/trivy/default.nix
++++ b/pkgs/tools/admin/trivy/default.nix
+@@ -6,15 +6,15 @@
  
- stdenv.mkDerivation {
-   pname = "rrsync";
-   inherit (rsync) version srcs;
+ buildGoModule rec {
+   pname = "trivy";
+-  version = "0.29.1";
++  version = "0.29.2";
  
--  buildInputs = [ rsync python ];
--
-+  buildInputs = [
-+    rsync
-+    (python3.withPackages (pythonPackages: with pythonPackages; [ braceexpand ]))
-+  ];
-   # Skip configure and build phases.
-   # We just want something from the support directory
-   dontConfigure = true;
+   src = fetchFromGitHub {
+     owner = "aquasecurity";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-L1MjPgypKWVTdR16grloRY1JoJ6giXqihsWFa8yWXd0=";
++    sha256 = "sha256-IZ94kYnZ1iNX4sgYF/XvRNvycXJ4fNmRwFgSpYcSopU=";
+   };
+-  vendorSha256 = "sha256-wM8OOOVw8Pb37/JMpz0AWbpJyHeDBQ0+DO15AiDduUU=";
++  vendorSha256 = "sha256-C1dOeVt+ocqj3s3tSXn8B/vHTRRWj8XU5RWmlQ0lZdA=";
+ 
+   excludedPackages = "misc";
+ 
