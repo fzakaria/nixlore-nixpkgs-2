@@ -1,23 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] standardnotes: 3.11.1 -> 3.23.69
-Date: Tue, 12 Jul 2022 05:02:08 +0000
-Message-ID: <181128.r1035214313@nixpkgs.nixlore.dev>
-In-Reply-To: <181128@nixpkgs.nixlore.dev>
-References: <181128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers: switch to go_1_18
+Date: Tue, 12 Jul 2022 05:19:19 +0000
+Message-ID: <181177.c1181325993@nixpkgs.nixlore.dev>
+In-Reply-To: <181177@nixpkgs.nixlore.dev>
+References: <181177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181128#pullrequestreview-1035214313
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181177#issuecomment-1181325993
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 181128` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- standardnotes
-
-Reviewed-by: chuangzhu <chuangzhu@users.noreply.github.com>
+@ofborg build terraform-full
