@@ -1,29 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] renpy: init at 8.0.0
-Date: Tue, 12 Jul 2022 13:15:55 +0000
-Message-ID: <179990.rc918956442@nixpkgs.nixlore.dev>
-In-Reply-To: <179990.patch.b151a79d106b@nixpkgs.nixlore.dev>
-References: <179990@nixpkgs.nixlore.dev> <179990.patch.b151a79d106b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] postgresql: Remove dev dependencies from closure
+Date: Tue, 12 Jul 2022 14:03:44 +0000
+Message-ID: <179962.rc919014102@nixpkgs.nixlore.dev>
+In-Reply-To: <179962.patch.8f215822a179@nixpkgs.nixlore.dev>
+References: <179962@nixpkgs.nixlore.dev> <179962.patch.8f215822a179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179990#discussion_r918956442
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179962#discussion_r919014102
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/renpy/default.nix b/pkgs/development/interpreters/renpy/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    official = False
-> +    nightly = False
-> +    EOF
-> +  '';
+> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+> @@ -87,6 +98,10 @@ let
+>        ./patches/hardcode-pgxs-path.patch
+>        ./patches/specify_pkglibdir_at_runtime.patch
+>        ./patches/findstring.patch
 > +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    python module/setup.py build --parallel=$NIX_BUILD_CORES
+> +      # Remove references to output paths from configure flags
+> +      # recorded in the software.
+> +      ./patches/remove-refs-from-configure-flags.patch
 
-```suggestion
-    ${python.interpreter} module/setup.py build --parallel=$NIX_BUILD_CORES
-```
+instead of patching `configure.ac`, can't we patch `configure` or maybe `confdefs.h` in `postConfigure`?
