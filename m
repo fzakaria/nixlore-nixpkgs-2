@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] netdata: update build options, build with jemalloc
-Date: Tue, 12 Jul 2022 13:00:48 +0000
-Message-ID: <179848.merged.1657630848@nixpkgs.nixlore.dev>
-In-Reply-To: <179848@nixpkgs.nixlore.dev>
-References: <179848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 250.4 -> 251.3
+Date: Tue, 12 Jul 2022 13:19:06 +0000
+Message-ID: <179681.rc918959924@nixpkgs.nixlore.dev>
+In-Reply-To: <179681.rc915521423@nixpkgs.nixlore.dev>
+References: <179681@nixpkgs.nixlore.dev> <179681.rc915521423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179848
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179681#discussion_r918959924
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b7a01a6ea32740777ebd6396bffb369fe618d0b.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -163,28 +163,13 @@ stdenv.mkDerivation {
+> [...]
+> +    ./0014-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
+> +    ./0015-kmod-static-nodes.service-Update-ConditionFileNotEmp.patch
+> +    ./0016-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
+> +    ./0017-pkg-config-derive-prefix-from-prefix.patch
+> +    ./0018-inherit-systemd-environment-when-calling-generators.patch
+>    ] ++ lib.optional stdenv.hostPlatform.isMusl (
+>      let
+>        oe-core = fetchzip {
+
+[Yes](https://git.openembedded.org/openembedded-core/commit/meta/recipes-core/systemd?id=3275cc6c2ecfd70ba134b49363c9cecbb0c2c0b2)
