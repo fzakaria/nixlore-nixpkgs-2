@@ -1,15 +1,15 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Realmd missing from SSSD
-Date: Mon, 11 Jul 2022 19:05:37 +0000
-Message-ID: <180043.c1180762135@nixpkgs.nixlore.dev>
-In-Reply-To: <180043@nixpkgs.nixlore.dev>
-References: <180043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi.packages.invidious: init at 0.1.0+matrix.1
+Date: Tue, 12 Jul 2022 00:32:39 +0000
+Message-ID: <180014.merged.1657585959@nixpkgs.nixlore.dev>
+In-Reply-To: <180014@nixpkgs.nixlore.dev>
+References: <180014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180043#issuecomment-1180762135
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180014
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@s1341 Thanks for linking me to that. I actually began work on packaging realmd and I'll make sure to refer to this seemingly dead (?) PR. I'll keep this issue open till realmd is merged
+Merged into master as d4862a2236fe064cb589db4ddce867ffd7b25901.
