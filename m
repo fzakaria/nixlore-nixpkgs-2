@@ -1,32 +1,49 @@
-From: "Evgeny Zemtsov" <eze@resoptima.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuget-to-nix: enable default netrc
-Date: Tue, 12 Jul 2022 14:32:53 +0000
-Message-ID: <181236.patch.8d79dfe6f0a9@nixpkgs.nixlore.dev>
-In-Reply-To: <181236@nixpkgs.nixlore.dev>
-References: <181236@nixpkgs.nixlore.dev>
+Subject: NetworkManager doesn't start up automatically when NetworkManager-wait-online is disabled
+Date: Tue, 12 Jul 2022 14:33:07 +0000
+Message-ID: <181237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181236/commits/8d79dfe6f0a9b6d8d0540889644904e07980af02
-X-GitHub-Login: ezemtsov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181237
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable default netrc for curl command. Otherwise this doesn't work for private repositories that require authentication.
----
- pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+The NetworkManager service doesn't start automatically.
+I need to manually start it  each time with: `sudo systemctl start NetworkManager.service`
+### Additional context
+I can see this in my system journal:
+```
+Jul 12 16:16:18 nixos-wlaptop systemd[1]: Reached target Network.
+Jul 12 16:16:18 nixos-wlaptop systemd[1]: Started Network Manager.
+Jul 12 16:16:18 nixos-wlaptop systemd[1]: Started Network Manager Script Dispatcher Service.
+Jul 12 16:16:18 nixos-wlaptop systemd[1]: network-local-commands.service: Job network-local-commands.service/start failed with result 'dependency'.
+Jul 12 16:16:18 nixos-wlaptop systemd[1]: Dependency failed for Extra networking commands..
+Jul 12 16:16:18 nixos-wlaptop systemd[1]: network-local-commands.service: Bound to unit network-setup.service, but unit isn't active.
+Jul 12 16:16:18 nixos-wlaptop systemd[1]: Starting Network Manager...
+Jul 12 16:16:18 nixos-wlaptop systemd[1]: Starting Network Manager Script Dispatcher Service...
+Jul 12 16:16:18 nixos-wlaptop systemd[1]: Reached target All Network Interfaces (deprecated).
+```
+I am using sway, and I have `networking.networkmanager.enable = true;` in my configuration.nix.
+I have also disabled: ` systemd.services.NetworkManager-wait-online.enable = false;` for a faster boot.
+### Notify maintainers
+ @jtojnar @domenkozar @obadz @maxeaubrey
 
-diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-index 879a87b3341c..d3796f88e449 100755
---- a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-+++ b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-@@ -25,7 +25,7 @@ while read pkg_spec; do
- 
-   pkg_src="$(jq --raw-output '.source' "$(dirname "$pkg_spec")/.nupkg.metadata")"
-   if [[ $pkg_src != https://api.nuget.org/* ]]; then
--    pkg_source_url="${nuget_sources_cache[$pkg_src]:=$(curl --fail "$pkg_src" | jq --raw-output '.resources[] | select(."@type" == "PackageBaseAddress/3.0.0")."@id"')}"
-+    pkg_source_url="${nuget_sources_cache[$pkg_src]:=$(curl -n --fail "$pkg_src" | jq --raw-output '.resources[] | select(."@type" == "PackageBaseAddress/3.0.0")."@id"')}"
-     pkg_url="$pkg_source_url${pkg_name,,}/${pkg_version,,}/${pkg_name,,}.${pkg_version,,}.nupkg"
-     echo "  (fetchNuGet { pname = \"$pkg_name\"; version = \"$pkg_version\"; sha256 = \"$pkg_sha256\"; url = \"$pkg_url\"; })" >> ${tmpfile}
-   else
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.1-xanmod1, NixOS, 22.11 (Raccoon), 22.11pre390948.5f43d8b088d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(root): `"home-manager, nixos"`
+ - channels(quantmint): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/181237
