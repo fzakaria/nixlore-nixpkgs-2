@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zen-kernels: linux_zen, linux_lqx: 5.18.10 -> 5.18.11
-Date: Tue, 12 Jul 2022 21:41:18 +0000
-Message-ID: <181215.merged.1657662078@nixpkgs.nixlore.dev>
-In-Reply-To: <181215@nixpkgs.nixlore.dev>
-References: <181215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-remote: disable tests
+Date: Tue, 12 Jul 2022 21:42:06 +0000
+Message-ID: <181190.c1182526867@nixpkgs.nixlore.dev>
+In-Reply-To: <181190@nixpkgs.nixlore.dev>
+References: <181190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181215
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181190#issuecomment-1182526867
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afa42e164b6c324535383859d96c8eaf8124b995.
+Maybe change to doCheck = !stdenv.isDarwin instead.
