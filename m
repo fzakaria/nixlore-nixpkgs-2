@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] init Vim horizon theme plugin
-Date: Fri, 08 Jul 2022 15:45:27 +0000
-Message-ID: <175615.c1179132976@nixpkgs.nixlore.dev>
-In-Reply-To: <175615@nixpkgs.nixlore.dev>
-References: <175615@nixpkgs.nixlore.dev>
+Subject: Re: Migrate modules docs to markdown
+Date: Tue, 12 Jul 2022 19:44:38 +0000
+Message-ID: <175586.c1182391175@nixpkgs.nixlore.dev>
+In-Reply-To: <175586@nixpkgs.nixlore.dev>
+References: <175586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175615#issuecomment-1179132976
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175586#issuecomment-1182391175
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you update ? I usually ask to drop the `vimPlugins: update` as it makes reviewing harder/creates more conflicts
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/ideas-to-make-it-easier-to-contribute-to-the-documentation/20312/1
