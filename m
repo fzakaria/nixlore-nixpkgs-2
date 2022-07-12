@@ -1,41 +1,34 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] nixVersions.nix_2_9: 2.9.1 -> 2.9.2
-Date: Tue, 12 Jul 2022 02:07:11 +0000
-Message-ID: <181180.patch.8404dc74ef97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] nixVersions.nix_2_10: init at 2.10.2
+Date: Tue, 12 Jul 2022 02:07:12 +0000
+Message-ID: <181180.patch.778863cbaa3a@nixpkgs.nixlore.dev>
 In-Reply-To: <181180@nixpkgs.nixlore.dev>
 References: <181180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181180/commits/8404dc74ef972c37009be6b20086ab7bd5e45f21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181180/commits/778863cbaa3a94e63f1114f2129300ce8ca0c1a1
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/tools/package-management/nix/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 24e93a6d66e2..d9faa079cfb6 100644
+index d9faa079cfb6..68b8b4d4f6d9 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -87,16 +87,8 @@ in lib.makeExtensible (self: {
+@@ -91,6 +91,11 @@ in lib.makeExtensible (self: {
+     sha256 = "sha256-uZCaBo9rdWRO/AlQMvVVjpAwzYijB2H5KKQqde6eHkg=";
    };
  
-   nix_2_9 = common {
--    version = "2.9.1";
--    sha256 = "sha256-qNL3lQPBsnStkru3j1ajN/H+knXI+X3dku8/dBfSw3g=";
--    patches = [
--      # add missing --git-dir flags
--      # remove once 2.9.2 is out
--      (fetchpatch {
--        url = "https://github.com/NixOS/nix/commit/1a994cc35b33dcfd484e7a96be0e76e23bfb9029.patch";
--        sha256 = "sha256-7rDlqWRSVPijbvrTm4P+YykbMWyJryorXqGLEgg8/Wo=";
--      })
--    ];
-+    version = "2.9.2";
-+    sha256 = "sha256-uZCaBo9rdWRO/AlQMvVVjpAwzYijB2H5KKQqde6eHkg=";
-   };
- 
++  nix_2_10 = common {
++    version = "2.10.2";
++    sha256 = "sha256-/8zlkXoZEZd+LgJq5xw8h+u2STqeKLrGTARZklE3CP8=";
++  };
++
    stable = self.nix_2_9;
+ 
+   unstable = self.stable;
