@@ -1,50 +1,45 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-embed: 0.12.0 -> 0.13.0
-Date: Tue, 12 Jul 2022 13:42:34 +0000
-Message-ID: <181230.patch.fa0e27d25bbe@nixpkgs.nixlore.dev>
-In-Reply-To: <181230@nixpkgs.nixlore.dev>
-References: <181230@nixpkgs.nixlore.dev>
+Subject: Re: libressl fails to build on aarch64-darwin
+Date: Tue, 12 Jul 2022 13:45:18 +0000
+Message-ID: <181187.c1181780275@nixpkgs.nixlore.dev>
+In-Reply-To: <181187@nixpkgs.nixlore.dev>
+References: <181187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181230/commits/fa0e27d25bbe1df0440bf59ebaa873d2c04ef3c1
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181187#issuecomment-1181780275
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-embed/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Hydra build status reveals that it is broken for 3.5.x:
 
-diff --git a/pkgs/development/tools/rust/cargo-embed/default.nix b/pkgs/development/tools/rust/cargo-embed/default.nix
-index 70b34dc35062..03eecf8a31ba 100644
---- a/pkgs/development/tools/rust/cargo-embed/default.nix
-+++ b/pkgs/development/tools/rust/cargo-embed/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-embed";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "probe-rs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1is58n8y5lvnvzkbnh3gfk3r3f2r1w4l2qjdp2k8373apxzjxdvr";
-+    sha256 = "sha256-UlQ7KJmzPWu0vVsYPIkYeqkFFhxe7mEMfUVN7iMaUw0=";
-   };
- 
--  cargoSha256 = "0kalwigck9lf734zdpzg01sf2zzyrgdgq2rg3qj7hy94gfxlsk63";
-+  cargoSha256 = "sha256-RkYX5z764Kkr0xK7yYQ0lCw0/7KpmdJmKWqLzwkj4hs=";
- 
-   nativeBuildInputs = [ pkg-config rustfmt ];
-   buildInputs = [ libusb1 libftdi1 ] ++ lib.optionals stdenv.isDarwin [ AppKit ];
-@@ -32,6 +32,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://probe.rs/";
-     changelog = "https://github.com/probe-rs/cargo-embed/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ asl20 /* or */ mit ];
--    maintainers = with maintainers; [ fooker ];
-+    maintainers = with maintainers; [ fooker newam ];
-   };
- }
+```
+Build Status for libressl.aarch64-darwin on nixpkgs/nixpkgs-unstable-aarch64-darwin
+✖ (Failed) libressl-3.5.3 from 2022-07-10 - https://hydra.nixos.org/build/183488247
+
+Last Builds:
+✔ libressl-3.4.3 from 2022-07-08 - https://hydra.nixos.org/build/183139218
+✔ libressl-3.4.3 from 2022-06-29 - https://hydra.nixos.org/build/182097985
+✔ libressl-3.4.3 from 2022-06-19 - https://hydra.nixos.org/build/180842136
+✔ libressl-3.4.3 from 2022-06-03 - https://hydra.nixos.org/build/179165929
+✔ libressl-3.4.3 from 2022-05-24 - https://hydra.nixos.org/build/178149238
+✔ libressl-3.4.3 from 2022-05-18 - https://hydra.nixos.org/build/177217643
+✔ libressl-3.4.3 from 2022-05-09 - https://hydra.nixos.org/build/176215389
+✔ libressl-3.4.3 from 2022-05-09 - https://hydra.nixos.org/build/176154914
+✔ libressl-3.4.3 from 2022-05-02 - https://hydra.nixos.org/build/175390157
+
+Build Status for libressl_3_5.aarch64-darwin on nixpkgs/nixpkgs-unstable-aarch64-darwin
+✖ (Failed) libressl-3.5.3 from 2022-07-10 - https://hydra.nixos.org/build/183488105
+
+Last Builds:
+✖ (Failed) libressl-3.5.2 from 2022-07-08 - https://hydra.nixos.org/build/183124019
+✖ (Failed) libressl-3.5.2 from 2022-06-29 - https://hydra.nixos.org/build/182105534
+✖ (Failed) libressl-3.5.2 from 2022-06-28 - https://hydra.nixos.org/build/180840778
+✖ (Failed) libressl-3.5.2 from 2022-06-03 - https://hydra.nixos.org/build/179162785
+✖ (Failed) libressl-3.5.2 from 2022-05-28 - https://hydra.nixos.org/build/178141752
+✖ (Failed) libressl-3.5.2 from 2022-05-17 - https://hydra.nixos.org/build/177199137
+✖ (Failed) libressl-3.5.2 from 2022-05-09 - https://hydra.nixos.org/build/176215593
+✖ (Failed) libressl-3.5.2 from 2022-05-09 - https://hydra.nixos.org/build/176146054
+
+```
