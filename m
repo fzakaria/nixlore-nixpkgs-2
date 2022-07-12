@@ -1,40 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Alexandre Acebedo" <alexandre@acebedo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] ntl: explicitly set 'configurePlatforms = [ ];'
-Date: Tue, 12 Jul 2022 23:28:31 +0000
-Message-ID: <181295.patch.662813256c08@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] papirus-icon-theme: changed color argument handling
+Date: Tue, 12 Jul 2022 23:28:32 +0000
+Message-ID: <181295.patch.64c1e5af0f16@nixpkgs.nixlore.dev>
 In-Reply-To: <181295@nixpkgs.nixlore.dev>
 References: <181295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/662813256c0852b535c1b2de06da54d066e89b83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/64c1e5af0f16d4931cd2ab5844a2f996158a6a41
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build with config.configurePlatformsByDefault = true
-fails as:
-
-    $ nix build -f. ntl --arg config '{ configurePlatformsByDefault = true; }' -L
-    ...
-    Error: unrecognized option: --build=x86_64-unknown-linux-gnu
 ---
- pkgs/development/libraries/ntl/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/data/icons/papirus-icon-theme/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/ntl/default.nix b/pkgs/development/libraries/ntl/default.nix
-index f204ae68fb52..9335bec35ce8 100644
---- a/pkgs/development/libraries/ntl/default.nix
-+++ b/pkgs/development/libraries/ntl/default.nix
-@@ -35,6 +35,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/data/icons/papirus-icon-theme/default.nix b/pkgs/data/icons/papirus-icon-theme/default.nix
+index d00da5cf478d..c3f8cb86ab54 100644
+--- a/pkgs/data/icons/papirus-icon-theme/default.nix
++++ b/pkgs/data/icons/papirus-icon-theme/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchurl, gtk3, pantheon, breeze-icons, gnome-icon-theme, hicolor-icon-theme, papirus-folders, color ? "blue" }:
++{ lib, stdenv, fetchFromGitHub, fetchurl, gtk3, pantheon, breeze-icons, gnome-icon-theme, hicolor-icon-theme, papirus-folders, color ? null }:
  
-   dontAddPrefix = true; # DEF_PREFIX instead
+ stdenv.mkDerivation rec {
+   pname = "papirus-icon-theme";
+@@ -28,8 +28,8 @@ stdenv.mkDerivation rec {
+     mv {,e}Papirus* $out/share/icons
  
-+  # Written in perl, does not support autoconf-style
-+  # --build=/--host= options:
-+  #   Error: unrecognized option: --build=x86_64-unknown-linux-gnu
-+  configurePlatforms = [ ];
-+
-   # reference: http://shoup.net/ntl/doc/tour-unix.html
-   configureFlags = [
-     "DEF_PREFIX=$(out)"
+     for theme in $out/share/icons/*; do
+-      ${papirus-folders}/bin/papirus-folders -t $theme -o -C ${color}
+-      gtk-update-icon-cache $theme
++      ${lib.optionalString (color != null) "${papirus-folders}/bin/papirus-folders -t $theme -o -C ${color}"}
++      gtk-update-icon-cache --force $theme
+     done
+ 
+     runHook postInstall
