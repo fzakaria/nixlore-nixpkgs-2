@@ -1,34 +1,26 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "axgfn" <axgfn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.ristretto: 0.12.2 -> 0.12.3
-Date: Tue, 12 Jul 2022 22:37:45 +0000
-Message-ID: <181292.patch.829b778aa249@nixpkgs.nixlore.dev>
-In-Reply-To: <181292@nixpkgs.nixlore.dev>
-References: <181292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xmonadctl: init at 0.17.0
+Date: Tue, 12 Jul 2022 22:55:10 +0000
+Message-ID: <181163.rc919496517@nixpkgs.nixlore.dev>
+In-Reply-To: <181163.rc918803367@nixpkgs.nixlore.dev>
+References: <181163@nixpkgs.nixlore.dev> <181163.rc918803367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181292/commits/829b778aa2492cc25561247772cf2da8c4676cdb
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181163#discussion_r919496517
+X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/xfce/applications/ristretto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/window-managers/xmonad/xmonadctl.nix b/pkgs/applications/window-managers/xmonad/xmonadctl.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, lib, fetchFromGitHub, ghcWithPackages, ... }:
+> +
+> +let xmonadctlEnv = ghcWithPackages (self: [ self.xmonad-contrib self.X11 ]);
+> +in stdenv.mkDerivation rec {
+> +  pname = "xmonadctl";
+> +  version = "0.17.0";
+> +
+> +  src = fetchFromGitHub {
 
-diff --git a/pkgs/desktops/xfce/applications/ristretto/default.nix b/pkgs/desktops/xfce/applications/ristretto/default.nix
-index 281cc78a0ba2..6a092fce88c6 100644
---- a/pkgs/desktops/xfce/applications/ristretto/default.nix
-+++ b/pkgs/desktops/xfce/applications/ristretto/default.nix
-@@ -4,9 +4,9 @@
- mkXfceDerivation {
-   category = "apps";
-   pname = "ristretto";
--  version = "0.12.2";
-+  version = "0.12.3";
- 
--  sha256 = "sha256-OIt92DpDAZpy/fAOauGnzsufUi+y3Ag7KblZ5EUGuyQ=";
-+  sha256 = "sha256-Tkjl01OD6yDbKAHzZVRG7c7KnP0MURmsc0d0DbcFuFk=";
- 
-   buildInputs = [ glib gtk3 libexif libxfce4ui libxfce4util xfconf ];
- 
+This is now already done upstream and will be included in the next release. With any luck, `xmonadctl` will only ever need to be updated once (for the 0.18.0 release or whatever the next version number is).
