@@ -1,23 +1,15 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: 1.1.59 -> 1.1.61
-Date: Tue, 12 Jul 2022 12:32:39 +0000
-Message-ID: <181141.c1181703873@nixpkgs.nixlore.dev>
-In-Reply-To: <181141@nixpkgs.nixlore.dev>
-References: <181141@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"release:_add_tests.packageTestsForChann?= =?utf-8?q?elBlockers.curl.withCh=E2=80=A6?=
+Date: Tue, 12 Jul 2022 12:33:06 +0000
+Message-ID: <181214.c1181704318@nixpkgs.nixlore.dev>
+In-Reply-To: <181214@nixpkgs.nixlore.dev>
+References: <181214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181141#issuecomment-1181703873
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181214#issuecomment-1181704318
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 181141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- factorio (factorio-experimental)
-
-  1 package built:
-
-- factorio-headless (factorio-headless-experimental)
+wrong branch
