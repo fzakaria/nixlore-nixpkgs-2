@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python310Packages.meilisearch: 0.18.3 -> 0.19.0
-Date: Tue, 12 Jul 2022 23:29:09 +0000
-Message-ID: <181295.patch.1ea04d956737@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] haskell.packages.ghc923.validity: drop obsolete overrides
+Date: Tue, 12 Jul 2022 23:29:10 +0000
+Message-ID: <181295.patch.72eb38a823b8@nixpkgs.nixlore.dev>
 In-Reply-To: <181295@nixpkgs.nixlore.dev>
 References: <181295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/1ea04d956737f1b4656a5006a22b7858df751270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/72eb38a823b851cb62cc8e1922f043866a96c581
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The GHC 9.2 compat issue has been fixed in validity 0.12.1.0, allowing
+us to re-enable the test suite as well.
 ---
- pkgs/development/python-modules/meilisearch/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../haskell-modules/configuration-ghc-9.2.x.nix        | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/meilisearch/default.nix b/pkgs/development/python-modules/meilisearch/default.nix
-index b7f0f049db70..5b2acecf6369 100644
---- a/pkgs/development/python-modules/meilisearch/default.nix
-+++ b/pkgs/development/python-modules/meilisearch/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+index 57f4bad82a1b..334b402dae7c 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+@@ -155,16 +155,6 @@ self: super: {
+     ] ++ drv.testFlags or [];
+   }) (doJailbreak super.hpack);
  
- buildPythonPackage rec {
-   pname = "meilisearch";
--  version = "0.18.3";
-+  version = "0.19.0";
-   format = "setuptools";
+-  validity = pkgs.lib.pipe super.validity [
+-    # head.hackage patch
+-    (appendPatch (pkgs.fetchpatch {
+-      url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/9110e6972b5daf085e19cad41f97920d3ddac499/patches/validity-0.12.0.0.patch";
+-      sha256 = "0hzns596dxvyn8irgi7aflx76wak1qi13chkkvl0055pkgykm08f";
+-    }))
+-    # head.hackage ignores test suite
+-    dontCheck
+-  ];
+-
+   # lens >= 5.1 supports 9.2.1
+   lens = doDistribute self.lens_5_1_1;
  
-   disabled = pythonOlder "3.7";
-@@ -15,8 +15,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "meilisearch";
-     repo = "meilisearch-python";
--    rev = "v${version}";
--    hash = "sha256-Ym3AbIEf8eMSrtP8W1dPXqL0mTVN2bd8hlxdFhW/dkQ=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-ky5Z1bu+JFpnSGfzaEB6g/nl/F/QJQGVpgb+Jf/o/tM=";
-   };
- 
-   propagatedBuildInputs = [
