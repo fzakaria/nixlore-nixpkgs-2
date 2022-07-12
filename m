@@ -1,15 +1,15 @@
 From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_077/100]_Merge_pull_request_#181244_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python3.10-meili=E2=80=A6?=
-Date: Tue, 12 Jul 2022 23:29:22 +0000
-Message-ID: <181295.patch.e49581e3aff8@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] Merge pull request #181210 from fabaff/sentry-sdk-bump
+Date: Tue, 12 Jul 2022 23:29:23 +0000
+Message-ID: <181295.patch.b19d431c67cc@nixpkgs.nixlore.dev>
 In-Reply-To: <181295@nixpkgs.nixlore.dev>
 References: <181295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/e49581e3aff89b3c09f09c8af9d3f7088a30b7ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/b19d431c67cc7c226db271db39b6b7e8cdfc3545
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e49581e3aff89b3c09f09c8af9d3f7088a30b7ee is a merge and has no patch of its own.]
+[nixlore: commit b19d431c67cc7c226db271db39b6b7e8cdfc3545 is a merge and has no patch of its own.]
