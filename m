@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.zigpy-znp: 0.8.0 -> 0.8.1
-Date: Tue, 12 Jul 2022 13:34:24 +0000
-Message-ID: <181228.patch.a18260a6ec00@nixpkgs.nixlore.dev>
-In-Reply-To: <181228@nixpkgs.nixlore.dev>
-References: <181228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntl: explicitly set 'configurePlatforms = [ ];'
+Date: Tue, 12 Jul 2022 13:35:00 +0000
+Message-ID: <181061.r1035820684@nixpkgs.nixlore.dev>
+In-Reply-To: <181061@nixpkgs.nixlore.dev>
+References: <181061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181228/commits/a18260a6ec00b043972e8467cbe51428118061d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181061#pullrequestreview-1035820684
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zigpy-znp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
-index a37f22a386a3..789a152b6220 100644
---- a/pkgs/development/python-modules/zigpy-znp/default.nix
-+++ b/pkgs/development/python-modules/zigpy-znp/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "zigpy-znp";
--  version = "0.8.0";
-+  version = "0.8.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -26,8 +26,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-sGwZL2AOCEWO9xl3HPHBGEFQ5NVk6CeuX9lt8ez8MFE=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-GKdhzmSQZ+D7o9OJZ5880mRI1mIcckW+dY5DnP7zIuo=";
-   };
- 
-   propagatedBuildInputs = [
+Thanks!
+
+Reviewed-by: collares <collares@users.noreply.github.com>
