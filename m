@@ -1,19 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: fix registry.issuer setting
-Date: Mon, 11 Jul 2022 20:33:45 +0000
-Message-ID: <180149.r1034899777@nixpkgs.nixlore.dev>
-In-Reply-To: <180149@nixpkgs.nixlore.dev>
-References: <180149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-basic-release-checks: check for case-insensitive path conflicts
+Date: Tue, 12 Jul 2022 01:05:04 +0000
+Message-ID: <180091.merged.1657587904@nixpkgs.nixlore.dev>
+In-Reply-To: <180091@nixpkgs.nixlore.dev>
+References: <180091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180149#pullrequestreview-1034899777
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180091
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+Merged into master as d632b9657c7dd5c994e5cdf0bc71cb016f63efa1.
