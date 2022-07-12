@@ -1,15 +1,15 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coqeal:_1.1.0_=E2=86=92_1.1.1?=
-Date: Tue, 12 Jul 2022 13:54:23 +0000
-Message-ID: <180717.c1181790876@nixpkgs.nixlore.dev>
-In-Reply-To: <180717@nixpkgs.nixlore.dev>
-References: <180717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphia: 2.2 -> 3.0
+Date: Tue, 12 Jul 2022 14:00:59 +0000
+Message-ID: <180745.c1181798657@nixpkgs.nixlore.dev>
+In-Reply-To: <180745@nixpkgs.nixlore.dev>
+References: <180745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180717#issuecomment-1181790876
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180745#issuecomment-1181798657
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl I'm preparing a bigger PR switching to mathcomp 1.15 #180779 (reworking https://github.com/NixOS/nixpkgs/pull/179700), which should in particular include this update. I see no objection to merging the current PR ahead of my own.
+Thank you!
