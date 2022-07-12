@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cssutils: 2.4.2 -> 2.5.0
-Date: Tue, 12 Jul 2022 16:37:13 +0000
-Message-ID: <181248.patch.62840ca1d90c@nixpkgs.nixlore.dev>
-In-Reply-To: <181248@nixpkgs.nixlore.dev>
-References: <181248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: cabal2json
+Date: Tue, 12 Jul 2022 16:43:06 +0000
+Message-ID: <181242.rc919191475@nixpkgs.nixlore.dev>
+In-Reply-To: <181242.patch.debde0dfbe27@nixpkgs.nixlore.dev>
+References: <181242@nixpkgs.nixlore.dev> <181242.patch.debde0dfbe27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181248/commits/62840ca1d90c6255b838abe54d0f4c303d4f66af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242#discussion_r919191475
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cssutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+> @@ -139,4 +139,10 @@ self: super: {
+>    # Not possible to build in the main GHC 9.0 package set
+>    # https://github.com/awakesecurity/spectacle/issues/49
+>    spectacle = doDistribute (markUnbroken super.spectacle);
+> +
+> +  # fails on missing doccheck dependency on ghc < 9.0
+> +  autodocodec = dontCheck super.autodocodec;
 
-diff --git a/pkgs/development/python-modules/cssutils/default.nix b/pkgs/development/python-modules/cssutils/default.nix
-index c4f0d9849ff8..0e2fbb601eeb 100644
---- a/pkgs/development/python-modules/cssutils/default.nix
-+++ b/pkgs/development/python-modules/cssutils/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "cssutils";
--  version = "2.4.2";
-+  version = "2.5.0";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-h3gYv6lmjMU1dz9G5rakbeKENhkSEXQbP3tKqmTZr7s=";
-+    hash = "sha256-1H5N1nsowm/5oeVBEV3u05YX/5JlERxtJQD3qBcHeVs=";
-   };
- 
-   nativeBuildInputs = [
+This should do the trick, the issue is just that the test suite is marked not buildable for GHC >= 9.0, so cabal2nix can't generate the dependencies for it.
+
+```suggestion
+  autodocodec = addBuildDepends [ self.doctest ] super.autodocodec;
+```
