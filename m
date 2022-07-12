@@ -1,15 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] meson: 0.61.2 -> 0.63.0
-Date: Tue, 12 Jul 2022 13:45:20 +0000
-Message-ID: <181132.c1181780330@nixpkgs.nixlore.dev>
-In-Reply-To: <181132@nixpkgs.nixlore.dev>
-References: <181132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webex: init at 42.8.0.22907
+Date: Tue, 12 Jul 2022 13:49:03 +0000
+Message-ID: <181211.c1181784536@nixpkgs.nixlore.dev>
+In-Reply-To: <181211@nixpkgs.nixlore.dev>
+References: <181211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181132#issuecomment-1181780330
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181211#issuecomment-1181784536
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried to resolve it on Meson side: https://github.com/mesonbuild/meson/pull/10593
+Thank you for such a quick review, @SuperSandro2000!
+
+I added all your suggestions.
+I just learnt about `passthru.updateScript`, so moved `update.sh` script there. Also used `update-source-version` to update version, url, and checksum in `webex.nix` file.
