@@ -1,22 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: cabal2json
-Date: Tue, 12 Jul 2022 21:44:07 +0000
-Message-ID: <181242.rc919451640@nixpkgs.nixlore.dev>
-In-Reply-To: <181242.rc919181705@nixpkgs.nixlore.dev>
-References: <181242@nixpkgs.nixlore.dev> <181242.rc919181705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] release-cross.nix: explain how to run jobs individually
+Date: Tue, 12 Jul 2022 21:45:18 +0000
+Message-ID: <181157.merged.1657662318@nixpkgs.nixlore.dev>
+In-Reply-To: <181157@nixpkgs.nixlore.dev>
+References: <181157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242#discussion_r919451640
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181157
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2566,6 +2566,10 @@ self: super: {
->      lsp = self.lsp_1_5_0_0;
->    };
->  
-> +  autodocodec-yaml = super.autodocodec-yaml.override {
-
-Okay, nice.
+Merged into master as b0be4224f743e4b9bf1a420f4f18f3c27ba2a9a5.
