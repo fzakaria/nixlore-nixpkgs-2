@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphia: 2.2 -> 3.0
-Date: Tue, 12 Jul 2022 14:01:03 +0000
-Message-ID: <180745.merged.1657634463@nixpkgs.nixlore.dev>
-In-Reply-To: <180745@nixpkgs.nixlore.dev>
-References: <180745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulip-term: 0.6.0 -> 0.7.0
+Date: Tue, 12 Jul 2022 14:06:00 +0000
+Message-ID: <180708.c1181804425@nixpkgs.nixlore.dev>
+In-Reply-To: <180708@nixpkgs.nixlore.dev>
+References: <180708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180708#issuecomment-1181804425
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2349dd5cb24516730e811929f99a4dca453f4000.
+Thank you!
