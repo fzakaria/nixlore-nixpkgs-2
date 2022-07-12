@@ -1,95 +1,44 @@
-From: "DavHau" <hsngrmpf+github@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages: unbreak autodocodec, autdocodec-yaml, cabal2json
-Date: Tue, 12 Jul 2022 15:16:30 +0000
-Message-ID: <181242.patch.debde0dfbe27@nixpkgs.nixlore.dev>
-In-Reply-To: <181242@nixpkgs.nixlore.dev>
-References: <181242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: fix fallout from 'cmake/setup-hook.sh: Don't skip build-RPATH'
+Date: Tue, 12 Jul 2022 15:22:44 +0000
+Message-ID: <181243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242/commits/debde0dfbe2713721d52e64f5eef48bd600e96be
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181243
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix  | 4 ++++
- .../haskell-modules/configuration-ghc-8.10.x.nix           | 7 +++++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml  | 2 --
- pkgs/development/haskell-modules/hackage-packages.nix      | 4 ----
- 4 files changed, 11 insertions(+), 6 deletions(-)
+f7414e2b3ac69f220e19b1ef9ddfe8d64650c5ca
+https://github.com/NixOS/nixpkgs/pull/108496
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 50c88622c46b..aebf93ddf0cc 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2586,6 +2586,10 @@ self: super: {
-   # https://github.com/klapaucius/vector-hashtables/issues/11
-   vector-hashtables = doJailbreak super.vector-hashtables;
- 
-+  autodocodec-yaml = super.autodocodec-yaml.override {
-+    safe-coloured-text = super.safe-coloured-text_0_2_0_1;
-+  };
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super // (let
-   # We need to build purescript with these dependencies and thus also its reverse
-   # dependencies to avoid version mismatches in their dependency closure.
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index 48972849cf6a..5ebc8d3855c0 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -139,4 +139,11 @@ self: super: {
-   # Not possible to build in the main GHC 9.0 package set
-   # https://github.com/awakesecurity/spectacle/issues/49
-   spectacle = doDistribute (markUnbroken super.spectacle);
-+
-+  # missing test dependency, because cabal2nix interprets cabal file with ghc-9
-+  autodocodec = addBuildDepends [ self.doctest ] super.autodocodec;
-+
-+  # Enabling the test suite triggers a dependency hell.
-+  # This override will likely be obsolete starting with Stackage LTS 20
-+  cabal2json = dontCheck super.cabal2json;
- }
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 4e968b09d85d..e926dac171e8 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -262,7 +262,6 @@ broken-packages:
-   - authenticate-ldap
-   - authinfo-hs
-   - auto
--  - autodocodec-yaml
-   - autom
-   - autonix-deps
-   - autopack
-@@ -523,7 +522,6 @@ broken-packages:
-   - cabal2doap
-   - cabal2ebuild
-   - cabal2ghci
--  - cabal2json
-   - cabal-audit
-   - cabal-auto-expose
-   - cabal-bundle-clib
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 17164e19532d..f9500d5d3e00 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -37430,8 +37430,6 @@ self: {
-        ];
-        description = "Autodocodec interpreters for yaml";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "autoexporter" = callPackage
-@@ -52204,9 +52202,7 @@ self: {
-        testToolDepends = [ sydtest-discover ];
-        description = "Turn a .cabal file into a .json file";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "cabal2json";
--       broken = true;
-      }) {};
- 
-   "cabal2nix" = callPackage
+###### Description of changes
+
+Some of these can be fixed by updating the package ( at least metis can be )
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181243
+base-commit: 23ba30cb5cdb259c30f9cd52ec752360bfcf98f4
