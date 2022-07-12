@@ -1,17 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `documentation.nixos.includeAllModules = true` causes infinite recursion
-Date: Tue, 12 Jul 2022 13:18:23 +0000
-Message-ID: <181009.c1181750472@nixpkgs.nixlore.dev>
-In-Reply-To: <181009@nixpkgs.nixlore.dev>
-References: <181009@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coqeal:_1.1.0_=E2=86=92_1.1.1?=
+Date: Tue, 12 Jul 2022 13:54:23 +0000
+Message-ID: <180717.c1181790876@nixpkgs.nixlore.dev>
+In-Reply-To: <180717@nixpkgs.nixlore.dev>
+References: <180717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181009#issuecomment-1181750472
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180717#issuecomment-1181790876
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think you need something like this #181222
-
-Sorry, but I don't understand. Where would I put that?
+@vbgl I'm preparing a bigger PR switching to mathcomp 1.15 #180779 (reworking https://github.com/NixOS/nixpkgs/pull/179700), which should in particular include this update. I see no objection to merging the current PR ahead of my own.
