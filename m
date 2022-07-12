@@ -1,63 +1,92 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/documentation: Remove systemd/initrd dependency
-Date: Tue, 12 Jul 2022 12:37:40 +0000
-Message-ID: <181222.patch.ec3e1c6a3a19@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/documentation: Add unit test
+Date: Tue, 12 Jul 2022 12:37:41 +0000
+Message-ID: <181222.patch.9aa588ecc394@nixpkgs.nixlore.dev>
 In-Reply-To: <181222@nixpkgs.nixlore.dev>
 References: <181222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181222/commits/ec3e1c6a3a19e1eaf14d8697e99922c192129574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181222/commits/9aa588ecc394f140681a0d68b635b3cf45ade411
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working towards a unit-testable documentation module.
 ---
- nixos/modules/misc/version.nix               | 11 ++++++-----
- nixos/modules/system/boot/systemd/initrd.nix |  3 +++
- 2 files changed, 9 insertions(+), 5 deletions(-)
+ .../misc/documentation/test-dummy.chapter.xml |  0
+ nixos/modules/misc/documentation/test.nix     | 49 +++++++++++++++++++
+ nixos/tests/all-tests.nix                     |  1 +
+ 3 files changed, 50 insertions(+)
+ create mode 100644 nixos/modules/misc/documentation/test-dummy.chapter.xml
+ create mode 100644 nixos/modules/misc/documentation/test.nix
 
-diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-index 67719c1d49c7..49cc87a21b17 100644
---- a/nixos/modules/misc/version.nix
-+++ b/nixos/modules/misc/version.nix
-@@ -45,6 +45,12 @@ in
-     (mkRenamedOptionModule [ "system" "nixosLabel" ] [ "system" "nixos" "label" ])
-   ];
- 
-+  options.boot.initrd.osRelease = mkOption {
-+    internal = true;
-+    readOnly = true;
-+    default = initrdRelease;
+diff --git a/nixos/modules/misc/documentation/test-dummy.chapter.xml b/nixos/modules/misc/documentation/test-dummy.chapter.xml
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/nixos/modules/misc/documentation/test.nix b/nixos/modules/misc/documentation/test.nix
+new file mode 100644
+index 000000000000..1eaa63b1fb6c
+--- /dev/null
++++ b/nixos/modules/misc/documentation/test.nix
+@@ -0,0 +1,49 @@
++{ nixosLib, pkgsModule, runCommand }:
++
++let
++  sys = nixosLib.evalModules rec {
++    modules = [
++      pkgsModule
++      ../documentation.nix
++      ../version.nix
++
++      ({ lib, someArg, ... }: {
++        # Make sure imports from specialArgs are respected
++        imports = [ someArg.myModule ];
++
++        # TODO test this
++        meta.doc = ./test-dummy.chapter.xml;
++      })
++
++      {
++        _module.args = {
++          baseModules = [
++            ../documentation.nix
++            ../version.nix
++          ];
++          extraModules = [ ];
++          inherit modules;
++        };
++        documentation.nixos.includeAllModules = true;
++      }
++    ];
++    specialArgs.someArg.myModule = { lib, ... }: {
++      options.foobar = lib.mkOption {
++        type = lib.types.str;
++        description = "The foobar option was added via specialArgs";
++        default = "qux";
++      };
++    };
 +  };
 +
-   options.system = {
- 
-     nixos.version = mkOption {
-@@ -143,11 +149,6 @@ in
-       "os-release".text = attrsToText osReleaseContents;
-     };
- 
--    boot.initrd.systemd.contents = {
--      "/etc/os-release".source = initrdRelease;
--      "/etc/initrd-release".source = initrdRelease;
--    };
--
-     # We have to use `warnings` because when warning in the default of the option
-     # the warning would also be shown when building the manual since the manual
-     # has to evaluate the default.
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index cdec7f532917..b49312c924b5 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -359,6 +359,9 @@ in {
-         '';
-         "/etc/modprobe.d/debian.conf".source = pkgs.kmod-debian-aliases;
- 
-+        "/etc/os-release".source = config.boot.initrd.osRelease;
-+        "/etc/initrd-release".source = config.boot.initrd.osRelease;
++in
++runCommand "documentation-check"
++{
++  inherit (sys.config.system.build.manual) optionsJSON;
++} ''
++  json="$optionsJSON/share/doc/nixos/options.json"
++  echo checking $json
 +
-       };
- 
-       storePaths = [
++  grep 'The foobar option was added via specialArgs' <"$json" >/dev/null
++  touch $out
++''
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 5164451cbe03..7602bc04cfe2 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -127,6 +127,7 @@ in {
+   docker-tools-cross = handleTestOn ["x86_64-linux" "aarch64-linux"] ./docker-tools-cross.nix {};
+   docker-tools-overlay = handleTestOn ["x86_64-linux"] ./docker-tools-overlay.nix {};
+   documize = handleTest ./documize.nix {};
++  documentation = pkgs.callPackage ../modules/misc/documentation/test.nix { inherit nixosLib; };
+   doh-proxy-rust = handleTest ./doh-proxy-rust.nix {};
+   dokuwiki = handleTest ./dokuwiki.nix {};
+   domination = handleTest ./domination.nix {};
