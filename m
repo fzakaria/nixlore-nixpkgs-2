@@ -1,102 +1,95 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] graphia: 2.2 -> 3.0
-Date: Tue, 12 Jul 2022 23:29:03 +0000
-Message-ID: <181295.patch.2349dd5cb245@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] zulip-term: 0.6.0 -> 0.7.0
+Date: Tue, 12 Jul 2022 23:29:04 +0000
+Message-ID: <181295.patch.d7da02c1e094@nixpkgs.nixlore.dev>
 In-Reply-To: <181295@nixpkgs.nixlore.dev>
 References: <181295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/2349dd5cb24516730e811929f99a4dca453f4000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/d7da02c1e0948229a13d98559da7c955231102c9
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/graphia/breakpad-sigstksz.patch      | 13 +++++++++++
- .../science/misc/graphia/default.nix          | 22 +++++++++++++++----
- pkgs/top-level/all-packages.nix               |  6 ++++-
- 3 files changed, 36 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/applications/science/misc/graphia/breakpad-sigstksz.patch
+ .../instant-messengers/zulip-term/default.nix | 24 +++++++++++--------
+ .../zulip-term/pytest-executable-name.patch   | 13 ----------
+ 2 files changed, 14 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/zulip-term/pytest-executable-name.patch
 
-diff --git a/pkgs/applications/science/misc/graphia/breakpad-sigstksz.patch b/pkgs/applications/science/misc/graphia/breakpad-sigstksz.patch
-new file mode 100644
-index 000000000000..6e90faf9f037
---- /dev/null
-+++ b/pkgs/applications/science/misc/graphia/breakpad-sigstksz.patch
-@@ -0,0 +1,13 @@
-+diff --git a/source/thirdparty/breakpad/src/client/linux/handler/exception_handler.cc b/source/thirdparty/breakpad/src/client/linux/handler/exception_handler.cc
-+index ca353c4099..499be0a986 100644
-+--- a/source/thirdparty/breakpad/src/client/linux/handler/exception_handler.cc
-++++ b/source/thirdparty/breakpad/src/client/linux/handler/exception_handler.cc
-+@@ -138,7 +138,7 @@ void InstallAlternateStackLocked() {
-+   // SIGSTKSZ may be too small to prevent the signal handlers from overrunning
-+   // the alternative stack. Ensure that the size of the alternative stack is
-+   // large enough.
-+-  static const unsigned kSigStackSize = std::max(16384, SIGSTKSZ);
-++  const unsigned kSigStackSize = std::max<unsigned>(16384, SIGSTKSZ);
-+ 
-+   // Only set an alternative stack if there isn't already one, or if the current
-+   // one is too small.
-diff --git a/pkgs/applications/science/misc/graphia/default.nix b/pkgs/applications/science/misc/graphia/default.nix
-index 30677d6067e9..c397e19fcf0c 100644
---- a/pkgs/applications/science/misc/graphia/default.nix
-+++ b/pkgs/applications/science/misc/graphia/default.nix
-@@ -1,22 +1,36 @@
--{ stdenv, lib, cmake, fetchFromGitHub
--, wrapQtAppsHook, qtbase, qtquickcontrols2, qtgraphicaleffects
-+{ stdenv
-+, lib
-+, cmake
-+, fetchFromGitHub
-+, wrapQtAppsHook
-+, qtbase
-+, qtquickcontrols2
-+, qtgraphicaleffects
- }:
+diff --git a/pkgs/applications/networking/instant-messengers/zulip-term/default.nix b/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
+index 1775ce9a4817..ad16c84c6989 100644
+--- a/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
+@@ -7,30 +7,28 @@
  
- stdenv.mkDerivation rec {
-   pname = "graphia";
--  version = "2.2";
-+  version = "3.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "zulip-term";
+-  version = "0.6.0";
++  version = "0.7.0";
  
+   # no tests on PyPI
    src = fetchFromGitHub {
-     owner = "graphia-app";
-     repo = "graphia";
+     owner = "zulip";
+     repo = "zulip-terminal";
      rev = version;
--    sha256 = "sha256:05givvvg743sawqy2vhljkfgn5v1s907sflsnsv11ddx6x51na1w";
-+    sha256 = "sha256-9JIVMtu8wlux7vIapOQQIemE7ehIol2XZuIvwLfB8fY=";
+-    sha256 = "sha256-nlvZaGMVRRCu8PZHxPWjNSxkqhZs0T/tE1js/3pDUFk=";
++    sha256 = "sha256-ZouUU4p1FSGMxPuzDo5P971R+rDXpBdJn2MqvkJO+Fw=";
    };
  
-+  patches = [
-+    # Fix for a breakpad incompatibility with glibc>2.33
-+    # https://github.com/pytorch/pytorch/issues/70297
-+    # https://github.com/google/breakpad/commit/605c51ed96ad44b34c457bbca320e74e194c317e
-+    ./breakpad-sigstksz.patch
+-  patches = [
+-    ./pytest-executable-name.patch
+-  ];
+-
+   propagatedBuildInputs = with python3.pkgs; [
+-    urwid
+-    zulip
+-    urwid-readline
+     beautifulsoup4
+     lxml
+-    typing-extensions
++    pygments
++    pyperclip
+     python-dateutil
+     pytz
++    typing-extensions
+     tzlocal
++    urwid
++    urwid-readline
++    zulip
+   ];
+ 
+   checkInputs = [
+@@ -45,6 +43,12 @@ python3.pkgs.buildPythonApplication rec {
+     "--prefix" "PATH" ":" (lib.makeBinPath [ libnotify ])
+   ];
+ 
++  disabledTests = [
++    # IndexError: list index out of range
++    "test_main_multiple_notify_options"
++    "test_main_multiple_autohide_options"
 +  ];
 +
-   nativeBuildInputs = [
-     cmake
-     wrapQtAppsHook
-   ];
-+
-   buildInputs = [
-     qtbase
-     qtquickcontrols2
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a402c72dbb0c..45039c4cf52d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17745,7 +17745,11 @@ with pkgs;
- 
-   ghcid = haskellPackages.ghcid.bin;
- 
--  graphia = libsForQt5.callPackage ../applications/science/misc/graphia { };
-+  graphia = libsForQt514.callPackage ../applications/science/misc/graphia {
-+    # Using gcc 10 because this fails to build with gcc 11
-+    # Error similar to this https://github.com/RPCS3/rpcs3/issues/10291
-+    stdenv = gcc10Stdenv;
-+  };
- 
-   icon-lang = callPackage ../development/interpreters/icon-lang { };
- 
+   meta = with lib; {
+     description = "Zulip's official terminal client";
+     homepage = "https://github.com/zulip/zulip-terminal";
+diff --git a/pkgs/applications/networking/instant-messengers/zulip-term/pytest-executable-name.patch b/pkgs/applications/networking/instant-messengers/zulip-term/pytest-executable-name.patch
+deleted file mode 100644
+index 4602a254ab88..000000000000
+--- a/pkgs/applications/networking/instant-messengers/zulip-term/pytest-executable-name.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/tests/cli/test_run.py b/tests/cli/test_run.py
+-index 459aa82..c6e434e 100644
+---- a/tests/cli/test_run.py
+-+++ b/tests/cli/test_run.py
+-@@ -180,7 +180,7 @@ def test_main_multiple_autohide_options(capsys, options):
+-         assert str(e.value) == "2"
+-     captured = capsys.readouterr()
+-     lines = captured.err.strip('\n')
+--    lines = lines.split("pytest: ", 1)[1]
+-+    lines = lines.split("__main__.py: ", 1)[1]
+-     expected = ("error: argument {}: not allowed "
+-                 "with argument {}".format(options[1], options[0]))
+-     assert lines == expected
