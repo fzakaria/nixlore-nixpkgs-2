@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: 250.4 -> 251.3
-Date: Tue, 12 Jul 2022 13:19:06 +0000
-Message-ID: <179681.rc918959924@nixpkgs.nixlore.dev>
+Date: Tue, 12 Jul 2022 13:20:39 +0000
+Message-ID: <179681.rc918961629@nixpkgs.nixlore.dev>
 In-Reply-To: <179681.rc915521423@nixpkgs.nixlore.dev>
 References: <179681@nixpkgs.nixlore.dev> <179681.rc915521423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179681#discussion_r918959924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179681#discussion_r918961629
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      let
 >        oe-core = fetchzip {
 
-[Yes](https://git.openembedded.org/openembedded-core/commit/meta/recipes-core/systemd?id=3275cc6c2ecfd70ba134b49363c9cecbb0c2c0b2)
+Usually I'd plan on updating the Musl patches myself after the main systemd PR was merged (to avoid friction, since most of our systemd maintainers don't want to have to think about Musl), but you could also incorporate them into this PR if you'd prefer.
