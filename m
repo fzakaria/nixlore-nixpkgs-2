@@ -1,43 +1,40 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "Jiajie Chen" <c@jia.je>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libressl: fix build on aarch64-darwin
-Date: Tue, 12 Jul 2022 14:39:03 +0000
-Message-ID: <181239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libressl: fix build on aarch64-darwin
+Date: Tue, 12 Jul 2022 14:39:04 +0000
+Message-ID: <181239.patch.c77489d52433@nixpkgs.nixlore.dev>
+In-Reply-To: <181239@nixpkgs.nixlore.dev>
+References: <181239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181239/commits/c77489d524339f28b805f0643413d37db1e3074a
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Apply upstream pr to fix endian.h detection on aarch64-darwin. We can hold this pr until the upstream pr is merged.
+Apply upstream pr to fix endian.h detection on aarch64-darwin.
 
 Fix issue #181187.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181239
-base-commit: b3d94a92737806020c3fc13c558f32cad0726a2a
+ pkgs/development/libraries/libressl/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
+index 8ec7b2b87f5f..82974fe07283 100644
+--- a/pkgs/development/libraries/libressl/default.nix
++++ b/pkgs/development/libraries/libressl/default.nix
+@@ -92,5 +92,14 @@ in {
+   libressl_3_5 = generic {
+     version = "3.5.3";
+     hash = "sha256-OrXl6u9pziDGsXDuZNeFtCI19I8uYrCV/KXXtmcriyg=";
++
++    patches = [
++      # Fix endianness detection on aarch64-darwin, issue #181187
++      (fetchpatch {
++        name = "fix-endian-header-detection.patch";
++        url = "https://patch-diff.githubusercontent.com/raw/libressl-portable/portable/pull/771.patch";
++        sha256 = "sha256-in5U6+sl0HB9qMAtUL6Py4X2rlv0HsqRMIQhhM1oThE=";
++      })
++    ];
+   };
+ }
