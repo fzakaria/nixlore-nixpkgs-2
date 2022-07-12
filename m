@@ -1,135 +1,41 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] haskellPackages: mark builds failing on hydra as broken
-Date: Tue, 12 Jul 2022 22:21:54 +0000
-Message-ID: <181288.patch.fdbcbdab9484@nixpkgs.nixlore.dev>
-In-Reply-To: <181288@nixpkgs.nixlore.dev>
-References: <181288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-settings: 4.16.2 -> 4.16.3
+Date: Tue, 12 Jul 2022 22:24:10 +0000
+Message-ID: <181289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181288/commits/fdbcbdab948463c86a35f7345508d6cbaa8df82e
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181289
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration-hackage2nix/broken.yaml             |  5 +++++
- .../configuration-hackage2nix/transitive-broken.yaml  |  1 +
- pkgs/development/haskell-modules/hackage-packages.nix | 11 +++++++++++
- 3 files changed, 17 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 414a006ad25a..ea6e6dd95171 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -2153,6 +2153,7 @@ broken-packages:
-   - heist-emanote
-   - helic
-   - helisp
-+  - helix
-   - hell
-   - helm
-   - help-esb
-@@ -4328,6 +4329,7 @@ broken-packages:
-   - relacion
-   - relapse
-   - relevant-time
-+  - reload
-   - remark
-   - remarks
-   - remote
-@@ -4660,6 +4662,7 @@ broken-packages:
-   - simple-form
-   - simple-genetic-algorithm
-   - SimpleH
-+  - SimpleServer
-   - simple-index
-   - simpleirc
-   - simple-log
-@@ -4790,6 +4793,7 @@ broken-packages:
-   - sodium
-   - soegtk
-   - softfloat-hs
-+  - solga
-   - sonic-visualiser
-   - Sonnex
-   - SoOSiM
-@@ -5579,6 +5583,7 @@ broken-packages:
-   - wai-request-spec
-   - wai-responsible
-   - wai-router
-+  - wai-routes
-   - wai-secure-cookies
-   - wai-session-alt
-   - wai-session-mysql
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-index 2aee2c552019..d3dc29c78fe7 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-@@ -3656,6 +3656,7 @@ dont-distribute-packages:
-  - sock2stream
-  - socket-io
-  - sockets
-+ - solga-swagger
-  - solr
-  - souffle-dsl
-  - sounddelay
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index ab798dbf9d4b..40299e1a230a 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -19277,7 +19277,9 @@ self: {
-        ];
-        description = "A simple static file server, for when apache is overkill";
-        license = lib.licenses.mit;
-+       hydraPlatforms = lib.platforms.none;
-        mainProgram = "simpleserver";
-+       broken = true;
-      }) {};
- 
-   "SimpleTableGenerator" = callPackage
-@@ -133489,6 +133491,8 @@ self: {
-        ];
-        description = "Web development micro framework for haskell with typesafe URLs";
-        license = lib.licenses.mit;
-+       hydraPlatforms = lib.platforms.none;
-+       broken = true;
-      }) {};
- 
-   "hell" = callPackage
-@@ -237580,7 +237584,9 @@ self: {
-        ];
-        description = "A web based Haskell IDE";
-        license = lib.licenses.bsd3;
-+       hydraPlatforms = lib.platforms.none;
-        mainProgram = "reload-exe";
-+       broken = true;
-      }) {};
- 
-   "reloto" = callPackage
-@@ -260854,6 +260860,8 @@ self: {
-        ];
-        description = "Simple typesafe web routing";
-        license = lib.licenses.mit;
-+       hydraPlatforms = lib.platforms.none;
-+       broken = true;
-      }) {};
- 
-   "solga-swagger" = callPackage
-@@ -260871,6 +260879,7 @@ self: {
-        ];
-        description = "Swagger generation for Solga";
-        license = lib.licenses.mit;
-+       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "solr" = callPackage
-@@ -299122,6 +299131,8 @@ self: {
-        ];
-        description = "Typesafe URLs for Wai applications";
-        license = lib.licenses.mit;
-+       hydraPlatforms = lib.platforms.none;
-+       broken = true;
-      }) {};
- 
-   "wai-routing" = callPackage
+Update to version [4.16.3](https://gitlab.xfce.org/xfce/xfce4-settings/-/tags/xfce4-settings-4.16.3)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181289
+base-commit: dbe1337750f324137ca2ba78f20a3be00e16481a
