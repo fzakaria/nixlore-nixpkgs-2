@@ -1,44 +1,62 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] helmfile: 0.144.0 -> 0.145.2
-Date: Tue, 12 Jul 2022 20:36:20 +0000
-Message-ID: <181267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] helmfile: 0.144.0 -> 0.145.2
+Date: Tue, 12 Jul 2022 20:36:21 +0000
+Message-ID: <181267.patch.37e4ff1b4c05@nixpkgs.nixlore.dev>
+In-Reply-To: <181267@nixpkgs.nixlore.dev>
+References: <181267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181267/commits/37e4ff1b4c05431c821cd9ce1a77619f4ca49a7e
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Update `src` to reflect the new repository (see https://github.com/roboll/helmfile/issues/1824)
-- Update `meta` to better match upstream
-- 0.144.0 -> 0.145.2
-- Add bash and zsh completion
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Update src to helmfile/helmfile https://github.com/roboll/helmfile/issues/1824
+- Update meta to better match upstream
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181267
-base-commit: a25b6fe9dac1ca0a813f3ed35c168fbd0207f89c
+ .../networking/cluster/helmfile/default.nix    | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/helmfile/default.nix b/pkgs/applications/networking/cluster/helmfile/default.nix
+index 14cb38d60ce2..b6df4e8c158c 100644
+--- a/pkgs/applications/networking/cluster/helmfile/default.nix
++++ b/pkgs/applications/networking/cluster/helmfile/default.nix
+@@ -2,26 +2,30 @@
+ 
+ buildGoModule rec {
+   pname = "helmfile";
+-  version = "0.144.0";
++  version = "0.145.2";
+ 
+   src = fetchFromGitHub {
+-    owner = "roboll";
++    owner = "helmfile";
+     repo = "helmfile";
+     rev = "v${version}";
+-    sha256 = "sha256-mfRPrgnOXqfmbpvaIxJNkgkdTEJKcFycrgFmQ7YDvTU=";
++    sha256 = "sha256-ipGMGby7qUoFJNc+7+Gq+JaBUdxm19NwhklWsTpslVI=";
+   };
+ 
+-  vendorSha256 = "sha256-ddf3m0DGsjubzp/aERvhfJ51UKKSNMC1Xu7ybyif8HA=";
++  vendorSha256 = "sha256-031Xdr3u35uirDBZhExdh8PMAZa1gfMTC2II8VMbr6Q=";
+ 
+   doCheck = false;
+ 
+   subPackages = [ "." ];
+ 
+-  ldflags = [ "-s" "-w" "-X github.com/roboll/helmfile/pkg/app/version.Version=${version}" ];
++  ldflags = [ "-s" "-w" "-X github.com/helmfile/helmfile/pkg/app/version.Version=${version}" ];
+ 
+   meta = {
+-    description = "Deploy Kubernetes Helm charts";
+-    homepage = "https://github.com/roboll/helmfile";
++    description = "Declarative spec for deploying Helm charts";
++    longDescription = ''
++      Declaratively deploy your Kubernetes manifests, Kustomize configs,
++      and charts as Helm releases in one shot.
++    '';
++    homepage = "https://helmfile.readthedocs.io/";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ pneumaticat yurrriq ];
+     platforms = lib.platforms.unix;
