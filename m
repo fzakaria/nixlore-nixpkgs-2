@@ -1,81 +1,61 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "Robert Vollmert" <rob@vllmrt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] fprintd-tod: fix build
-Date: Tue, 12 Jul 2022 23:28:35 +0000
-Message-ID: <181295.patch.f4710680afea@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] haskellPackages: unbreak configurator-pg, hasql-implicits
+Date: Tue, 12 Jul 2022 23:28:36 +0000
+Message-ID: <181295.patch.643697757d0a@nixpkgs.nixlore.dev>
 In-Reply-To: <181295@nixpkgs.nixlore.dev>
 References: <181295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/f4710680afea5f958d81c6412f43cefcfc47bb26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/643697757d0a452b2cfe70b77d551159e00ddfa0
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/fprintd/tod.nix | 44 ++++++++++++++++++++++++-----
- 1 file changed, 37 insertions(+), 7 deletions(-)
+ .../haskell-modules/configuration-hackage2nix/broken.yaml     | 2 --
+ pkgs/development/haskell-modules/hackage-packages.nix         | 4 ----
+ 2 files changed, 6 deletions(-)
 
-diff --git a/pkgs/tools/security/fprintd/tod.nix b/pkgs/tools/security/fprintd/tod.nix
-index 4900124f8d19..e1c836e76b25 100644
---- a/pkgs/tools/security/fprintd/tod.nix
-+++ b/pkgs/tools/security/fprintd/tod.nix
-@@ -1,21 +1,51 @@
--{ fetchFromGitLab
-+{ lib
-+, fetchFromGitLab
-+, fetchpatch
- , fprintd
- , libfprint-tod
- }:
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 67c5b5255fa8..de79f8327914 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -821,7 +821,6 @@ broken-packages:
+   - config-parser
+   - Configurable
+   - configuration
+-  - configurator-pg
+   - config-value-getopt
+   - confsolve
+   - congruence-relation
+@@ -2073,7 +2072,6 @@ broken-packages:
+   - hasql-cursor-transaction
+   - hasql-explain-tests
+   - hasql-generic
+-  - hasql-implicits
+   - hasql-resource-pool
+   - hasql-simple
+   - hasql-streams-example
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 5164288da8da..a92a81ef7b9e 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -65760,8 +65760,6 @@ self: {
+        ];
+        description = "Reduced parser for configurator-ng config files";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
  
--(fprintd.override { libfprint = libfprint-tod; }).overrideAttrs (oldAttrs:
--  let
-+(fprintd.override { libfprint = libfprint-tod; }).overrideAttrs (oldAttrs: rec {
-     pname = "fprintd-tod";
-     version = "1.90.9";
--  in
--  {
--    inherit pname version;
+   "confsolve" = callPackage
+@@ -129688,8 +129686,6 @@ self: {
+        ];
+        description = "Implicit definitions for Hasql, such as default codecs for standard types";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
  
-     src = fetchFromGitLab {
-       domain = "gitlab.freedesktop.org";
-       owner = "libfprint";
--      repo = "${oldAttrs.pname}";
-+      repo = "fprintd";
-       rev = "v${version}";
-       sha256 = "sha256-rOTVThHOY/Q2IIu2RGiv26UE2V/JFfWWnfKZQfKl5Mg=";
-     };
-+
-+    patches = oldAttrs.patches or [] ++ [
-+      (fetchpatch {
-+        name = "use-more-idiomatic-correct-embedded-shell-scripting";
-+        url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/f4256533d1ffdc203c3f8c6ee42e8dcde470a93f.patch";
-+        sha256 = "sha256-4uPrYEgJyXU4zx2V3gwKKLaD6ty0wylSriHlvKvOhek=";
-+      })
-+      (fetchpatch {
-+        name = "remove-pointless-copying-of-files-into-build-directory";
-+        url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/2c34cef5ef2004d8479475db5523c572eb409a6b.patch";
-+        sha256 = "sha256-2pZBbMF1xjoDKn/jCAIldbeR2JNEVduXB8bqUrj2Ih4=";
-+      })
-+      (fetchpatch {
-+        name = "build-Do-not-use-positional-arguments-in-i18n.merge_file";
-+        url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/50943b1bd4f18d103c35233f0446ce7a31d1817e.patch";
-+        sha256 = "sha256-ANkAq6fr0VRjkS0ckvf/ddVB2mH4b2uJRTI4H8vPPes=";
-+      })
-+    ];
-+
-+    postPatch = oldAttrs.postPatch or "" + ''
-+      # part of "remove-pointless-copying-of-files-into-build-directory" but git-apply doesn't handle renaming
-+      mv src/device.xml src/net.reactivated.Fprint.Device.xml
-+      mv src/manager.xml src/net.reactivated.Fprint.Manager.xml
-+    '';
-+
-+    meta = {
-+      homepage = "https://fprint.freedesktop.org/";
-+      description = "fprintd built with libfprint-tod to support Touch OEM Drivers";
-+      license = lib.licenses.gpl2Plus;
-+      platforms = lib.platforms.linux;
-+      maintainers = with lib.maintainers; [ hmenke ];
-+    };
-   })
+   "hasql-interpolate" = callPackage
