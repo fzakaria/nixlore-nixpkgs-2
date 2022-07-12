@@ -1,55 +1,97 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] zls: unstable-2021-06-06 -> 0.9.0
-Date: Tue, 12 Jul 2022 23:29:43 +0000
-Message-ID: <181295.patch.05285cab55df@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] zig_0_8_1: remove
+Date: Tue, 12 Jul 2022 23:29:44 +0000
+Message-ID: <181295.patch.8b4718e7365e@nixpkgs.nixlore.dev>
 In-Reply-To: <181295@nixpkgs.nixlore.dev>
 References: <181295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/05285cab55df12e71edd5b41c7b5991d420e07c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/8b4718e7365e7a912e604d0342c2a6363bab7036
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/zls/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix        | 4 +---
- 2 files changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/zig/0.8.1.nix | 57 ------------------------
+ pkgs/top-level/all-packages.nix          |  3 --
+ 2 files changed, 60 deletions(-)
+ delete mode 100644 pkgs/development/compilers/zig/0.8.1.nix
 
-diff --git a/pkgs/development/tools/zls/default.nix b/pkgs/development/tools/zls/default.nix
-index 0fbe7bc31140..a48dbf9e30f9 100644
---- a/pkgs/development/tools/zls/default.nix
-+++ b/pkgs/development/tools/zls/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zls";
--  version = "unstable-2021-06-06";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "zigtools";
-     repo = pname;
--    rev = "39d87188647bd8c8eed304ee18f2dd1df6942f60";
--    sha256 = "sha256-22N508sVkP1OLySAijhtTPzk2fGf+FVnX9LTYRbRpB4=";
-+    rev = version;
-+    sha256 = "sha256-MVo21qNCZop/HXBqrPcosGbRY+W69KNCc1DfnH47GsI=";
-     fetchSubmodules = true;
-   };
- 
+diff --git a/pkgs/development/compilers/zig/0.8.1.nix b/pkgs/development/compilers/zig/0.8.1.nix
+deleted file mode 100644
+index 385b68a79291..000000000000
+--- a/pkgs/development/compilers/zig/0.8.1.nix
++++ /dev/null
+@@ -1,57 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, cmake
+-, llvmPackages
+-, libxml2
+-, zlib
+-}:
+-
+-let
+-  inherit (llvmPackages) stdenv;
+-in
+-stdenv.mkDerivation rec {
+-  pname = "zig";
+-  version = "0.8.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "ziglang";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-zMSOH8ZWcvzHRwOgGIbLO9Q6jf1P5QL5KCMD+frp+JA=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    llvmPackages.llvm.dev
+-  ];
+-  buildInputs = [
+-    libxml2
+-    zlib
+-  ] ++ (with llvmPackages; [
+-    libclang
+-    lld
+-    llvm
+-  ]);
+-
+-  preBuild = ''
+-    export HOME=$TMPDIR;
+-  '';
+-
+-  doCheck = true;
+-  checkPhase = ''
+-    runHook preCheck
+-    ./zig test --cache-dir "$TMPDIR" -I $src/test $src/test/behavior.zig
+-    runHook postCheck
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://ziglang.org/";
+-    description =
+-      "General-purpose programming language and toolchain for maintaining robust, optimal, and reusable software";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ andrewrk AndersonTorres ];
+-    platforms = platforms.unix;
+-    broken = stdenv.isDarwin; # See https://github.com/NixOS/nixpkgs/issues/86299
+-  };
+-}
+-
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 45039c4cf52d..29c117cd82a7 100644
+index 29c117cd82a7..fa162d3d0eeb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16855,9 +16855,7 @@ with pkgs;
- 
-   ytt = callPackage ../development/tools/ytt {};
- 
--  zls = callPackage ../development/tools/zls {
--    zig = zig_0_8_1;
+@@ -21676,9 +21676,6 @@ with pkgs;
+   zig = callPackage ../development/compilers/zig {
+     llvmPackages = llvmPackages_13;
+   };
+-  zig_0_8_1 = callPackage ../development/compilers/zig/0.8.1.nix {
+-    llvmPackages = llvmPackages_12;
 -  };
-+  zls = callPackage ../development/tools/zls { };
  
-   zydis = callPackage ../development/libraries/zydis { };
+   zimlib = callPackage ../development/libraries/zimlib { };
  
