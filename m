@@ -1,62 +1,26 @@
-From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
+From: "axgfn" <axgfn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-wifi-hotspot: fix path
-Date: Tue, 12 Jul 2022 18:39:42 +0000
-Message-ID: <181257.patch.483cd130d952@nixpkgs.nixlore.dev>
-In-Reply-To: <181257@nixpkgs.nixlore.dev>
-References: <181257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xmonadctl: init at 0.17.0
+Date: Tue, 12 Jul 2022 18:52:42 +0000
+Message-ID: <181163.rc919302984@nixpkgs.nixlore.dev>
+In-Reply-To: <181163.rc918803367@nixpkgs.nixlore.dev>
+References: <181163@nixpkgs.nixlore.dev> <181163.rc918803367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181257/commits/483cd130d9522fa83bd275945b57d2e30e7caf8d
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181163#discussion_r919302984
+X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/linux-wifi-hotspot/default.nix      | 26 +++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/window-managers/xmonad/xmonadctl.nix b/pkgs/applications/window-managers/xmonad/xmonadctl.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, lib, fetchFromGitHub, ghcWithPackages, ... }:
+> +
+> +let xmonadctlEnv = ghcWithPackages (self: [ self.xmonad-contrib self.X11 ]);
+> +in stdenv.mkDerivation rec {
+> +  pname = "xmonadctl";
+> +  version = "0.17.0";
+> +
+> +  src = fetchFromGitHub {
 
-diff --git a/pkgs/os-specific/linux/linux-wifi-hotspot/default.nix b/pkgs/os-specific/linux/linux-wifi-hotspot/default.nix
-index a29fe923f60d..e5e4e1dca87a 100644
---- a/pkgs/os-specific/linux/linux-wifi-hotspot/default.nix
-+++ b/pkgs/os-specific/linux/linux-wifi-hotspot/default.nix
-@@ -14,7 +14,15 @@
- , iproute2
- , flock
- , iptables
--, gawk }:
-+, gawk
-+, coreutils
-+, gnugrep
-+, gnused
-+, kmod
-+, networkmanager
-+, procps
-+}:
-+
- 
- stdenv.mkDerivation rec {
-   pname = "linux-wifi-hotspot";
-@@ -56,7 +64,21 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     wrapProgram $out/bin/create_ap \
-       --prefix PATH : ${lib.makeBinPath [
--          hostapd getopt iw which dnsmasq iproute2 flock iptables gawk
-+          coreutils
-+          dnsmasq
-+          flock
-+          gawk
-+          getopt
-+          gnugrep
-+          gnused
-+          hostapd
-+          iproute2
-+          iptables
-+          iw
-+          kmod
-+          networkmanager
-+          procps
-+          which
-         ]}
- 
-     wrapProgram $out/bin/wihotspot-gui \
+Sure, I'll open up an issue for this. I would note, though, that this script is extremely simple and will likely continue to work fine even if it's not updated in sync with xmonad-contrib.
