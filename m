@@ -1,17 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zen-kernels: linux_zen, linux_lqx: 5.18.10 -> 5.18.11
-Date: Tue, 12 Jul 2022 17:36:59 +0000
-Message-ID: <181215.c1182083916@nixpkgs.nixlore.dev>
-In-Reply-To: <181215@nixpkgs.nixlore.dev>
-References: <181215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] realmd: init
+Date: Tue, 12 Jul 2022 17:40:36 +0000
+Message-ID: <181145.c1182092721@nixpkgs.nixlore.dev>
+In-Reply-To: <181145@nixpkgs.nixlore.dev>
+References: <181145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181215#issuecomment-1182083916
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181145#issuecomment-1182092721
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since you did the last 2+ updates in this package, are you not interested in being a maintainer for it @PedroHLC.
-
-If I ever need to do something more than just bumping it, I'll add my name to it.
+I'll try to work on `oddjob` and `oddjob-mkhomedir` tomorrow.
