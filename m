@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] nengo-gui: 0.4.8 -> 0.4.9
-Date: Tue, 12 Jul 2022 23:28:07 +0000
-Message-ID: <181295.patch.2582a1bfce61@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] pylode: 2.12.0 -> 2.13.3
+Date: Tue, 12 Jul 2022 23:28:08 +0000
+Message-ID: <181295.patch.cd2e7aea4765@nixpkgs.nixlore.dev>
 In-Reply-To: <181295@nixpkgs.nixlore.dev>
 References: <181295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/2582a1bfce61aae0c6f98d6b37d0bfa9ec41d8e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/cd2e7aea476553360dcbca5c9dc83d7970fdf97c
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/machine-learning/nengo-gui/default.nix          | 6 +++---
+ pkgs/misc/pylode/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/machine-learning/nengo-gui/default.nix b/pkgs/applications/science/machine-learning/nengo-gui/default.nix
-index 6380f25177cb..9a100c03293e 100644
---- a/pkgs/applications/science/machine-learning/nengo-gui/default.nix
-+++ b/pkgs/applications/science/machine-learning/nengo-gui/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/misc/pylode/default.nix b/pkgs/misc/pylode/default.nix
+index b37ff2366694..581baf0e9c80 100644
+--- a/pkgs/misc/pylode/default.nix
++++ b/pkgs/misc/pylode/default.nix
+@@ -5,7 +5,7 @@
  
- python3Packages.buildPythonPackage rec {
-   pname = "nengo-gui";
--  version = "0.4.8";
-+  version = "0.4.9";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "pylode";
+-  version = "2.12.0";
++  version = "2.13.3";
+   format = "setuptools";
  
+   disabled = python3.pythonOlder "3.6";
+@@ -13,8 +13,8 @@ python3.pkgs.buildPythonApplication rec {
    src = fetchFromGitHub {
-     owner = "nengo";
-     repo = "nengo-gui";
--    rev = "v${version}";
--    sha256 = "1awb0h2l6yifb77zah7a4qzxqvkk4ac5fynangalidr10sk9rzk3";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-aBi4roe9pqPmpbW5zrbDoIvyH5mTKgIzL2O5j1+VBMY=";
+     owner = "RDFLib";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-X/YiJduAJNiceIrlCFwD2PFiMn3HVlzr9NzyDvYcql8=";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-AtqkxnpEL+580S/iKCaRcsQO6LLYhkJxyNx6fi3atbE=";
    };
  
-   propagatedBuildInputs = with python3Packages; [ nengo ];
+   propagatedBuildInputs = with python3.pkgs; [
