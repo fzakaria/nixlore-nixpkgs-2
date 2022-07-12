@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.wingpanel-indicator-notifications: 6.0.5 -> 6.0.6
-Date: Tue, 12 Jul 2022 16:51:10 +0000
-Message-ID: <181179.c1182008040@nixpkgs.nixlore.dev>
-In-Reply-To: <181179@nixpkgs.nixlore.dev>
-References: <181179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] pantheon.wingpanel-indicator-notifications: 6.0.5 -> 6.0.6
+Date: Tue, 12 Jul 2022 16:51:27 +0000
+Message-ID: <181249.c1182008224@nixpkgs.nixlore.dev>
+In-Reply-To: <181249@nixpkgs.nixlore.dev>
+References: <181249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181179#issuecomment-1182008040
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181249#issuecomment-1182008224
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #181249 for `release-22.05`.
+@ofborg test pantheon
