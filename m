@@ -1,18 +1,28 @@
-From: "tm-drtina" <tm-drtina@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.apache-airflow: 2.2.4 -> 2.3.3
-Date: Tue, 12 Jul 2022 15:59:16 +0000
-Message-ID: <181234.c1181946165@nixpkgs.nixlore.dev>
-In-Reply-To: <181234@nixpkgs.nixlore.dev>
-References: <181234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixVersions.nix_2_10: init at 2.10.0
+Date: Tue, 12 Jul 2022 16:15:47 +0000
+Message-ID: <181180.c1181969890@nixpkgs.nixlore.dev>
+In-Reply-To: <181180@nixpkgs.nixlore.dev>
+References: <181180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181234#issuecomment-1181946165
-X-GitHub-Login: tm-drtina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181180#issuecomment-1181969890
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is upgrading jupytext too, but I cannot find any place where it is used by airflow, unless I am missing something.
+> Please split into three commits when the blocker is resolved.
+>
+>     1. `nixVersions.nix_2_9: 2.9.1 -> 2.9.2`
+>
+>     2. `nixVersions.nix_2_10: init at <VERSION>`
+>
+>     3. `nix: 2.9 -> 2.10`
+>
+>
+> I don't know if we actually have a convention for the last one. cc @lovesegfault
 
-Airflow upgrade required update `markdown-it-py` version `2.0.1` -> `2.1.0` which is a dependency of `jupytext` and broke some tests.
-All necessary changes were made in the first commit, the second one was resolving an issue from nixpkgs-review
+Yup, I agree that's how it should be done.
+
+This is also missing an update to fallback paths.
