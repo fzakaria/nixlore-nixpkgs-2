@@ -1,38 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-pyyaml: 6.0.8 -> 6.0.9
-Date: Tue, 12 Jul 2022 11:14:01 +0000
-Message-ID: <181209.patch.05525621ab26@nixpkgs.nixlore.dev>
-In-Reply-To: <181209@nixpkgs.nixlore.dev>
-References: <181209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-redis: 4.3.2 -> 4.3.3
+Date: Tue, 12 Jul 2022 11:15:24 +0000
+Message-ID: <181208.c1181632602@nixpkgs.nixlore.dev>
+In-Reply-To: <181208@nixpkgs.nixlore.dev>
+References: <181208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181209/commits/05525621ab2666cd62d43add22e7cec3e70e44fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181208#issuecomment-1181632602
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-pyyaml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 181208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/types-pyyaml/default.nix b/pkgs/development/python-modules/types-pyyaml/default.nix
-index 113e2bd88778..e2c74aa1a466 100644
---- a/pkgs/development/python-modules/types-pyyaml/default.nix
-+++ b/pkgs/development/python-modules/types-pyyaml/default.nix
-@@ -5,13 +5,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-pyyaml";
--  version = "6.0.8";
-+  version = "6.0.9";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     pname = "types-PyYAML";
-     inherit version;
--    sha256 = "0f349hmw597f2gcja445fsrlnfzb0dj7fy62g8wcbydlgcvmsjfr";
-+    sha256 = "sha256-M651yEuPYf3fDGPpx+VX252xaUrTwu6GKOxe/rtaXps=";
-   };
- 
-   # Module doesn't have tests
+  2 packages built:
+
+- python310Packages.types-redis
+- python39Packages.types-redis
