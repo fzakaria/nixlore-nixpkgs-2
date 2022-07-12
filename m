@@ -1,23 +1,25 @@
 From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: skip fsck for bind mounts
-Date: Tue, 12 Jul 2022 14:16:01 +0000
-Message-ID: <180008.rc919028316@nixpkgs.nixlore.dev>
-In-Reply-To: <180008.patch.db4fdd6247ec@nixpkgs.nixlore.dev>
-References: <180008@nixpkgs.nixlore.dev> <180008.patch.db4fdd6247ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] postgresql: Remove dev dependencies from closure
+Date: Tue, 12 Jul 2022 14:23:30 +0000
+Message-ID: <179962.rc919037138@nixpkgs.nixlore.dev>
+In-Reply-To: <179962.rc919014102@nixpkgs.nixlore.dev>
+References: <179962@nixpkgs.nixlore.dev> <179962.rc919014102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180008#discussion_r919028316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179962#discussion_r919037138
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-> @@ -280,7 +280,8 @@ in
->      environment.etc.fstab.text =
->        let
->          fsToSkipCheck = [ "none" "bindfs" "btrfs" "zfs" "tmpfs" "nfs" "vboxsf" "glusterfs" "apfs" ];
-> -        skipCheck = fs: fs.noCheck || fs.device == "none" || builtins.elem fs.fsType fsToSkipCheck;
-> +        isBindMount = fs: any (o: o == "bind") fs.options;
+> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+> @@ -87,6 +98,10 @@ let
+>        ./patches/hardcode-pgxs-path.patch
+>        ./patches/specify_pkglibdir_at_runtime.patch
+>        ./patches/findstring.patch
+> +
+> +      # Remove references to output paths from configure flags
+> +      # recorded in the software.
+> +      ./patches/remove-refs-from-configure-flags.patch
 
-couldn't this just be `builtins.elem "bind" fs.options`?
+fair enough
