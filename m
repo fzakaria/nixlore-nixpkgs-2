@@ -1,34 +1,25 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: winePackages.{unstable,staging}: 7.10 -> 7.12
-Date: Tue, 12 Jul 2022 19:08:07 +0000
-Message-ID: <181260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuget-to-nix: enable default netrc
+Date: Tue, 12 Jul 2022 19:11:13 +0000
+Message-ID: <181236.r1036343982@nixpkgs.nixlore.dev>
+In-Reply-To: <181236@nixpkgs.nixlore.dev>
+References: <181236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181260
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181236#pullrequestreview-1036343982
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Approved.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+Thanks, I've just updated the commit title.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Result of `nixpkgs-review pr 181236` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-###### Project name
-`nix search` name: winePackages.{unstable,staging}
+  1 package built:
 
-current version: 7.10
-desired version: 7.12
+- nuget-to-nix
 
-###### Notify maintainers
-
-maintainers:
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/181260
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
