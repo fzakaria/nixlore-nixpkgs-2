@@ -1,34 +1,38 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] nixVersions.nix_2_10: init at 2.10.2
-Date: Tue, 12 Jul 2022 02:07:12 +0000
-Message-ID: <181180.patch.778863cbaa3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] nixVersions.nix_2_10: workaround for installcheck
+Date: Tue, 12 Jul 2022 02:07:13 +0000
+Message-ID: <181180.patch.18c07ad1507b@nixpkgs.nixlore.dev>
 In-Reply-To: <181180@nixpkgs.nixlore.dev>
 References: <181180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181180/commits/778863cbaa3a94e63f1114f2129300ce8ca0c1a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181180/commits/18c07ad1507b0e6229e83447817b2356abb1d213
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/package-management/nix/common.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index d9faa079cfb6..68b8b4d4f6d9 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -91,6 +91,11 @@ in lib.makeExtensible (self: {
-     sha256 = "sha256-uZCaBo9rdWRO/AlQMvVVjpAwzYijB2H5KKQqde6eHkg=";
-   };
+diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+index 25684ef3a7ae..0d42c9e2c71a 100644
+--- a/pkgs/tools/package-management/nix/common.nix
++++ b/pkgs/tools/package-management/nix/common.nix
+@@ -11,6 +11,7 @@ let
+   atLeast24 = lib.versionAtLeast version "2.4pre";
+   atLeast25 = lib.versionAtLeast version "2.5pre";
+   atLeast27 = lib.versionAtLeast version "2.7pre";
++  atLeast210 = lib.versionAtLeast version "2.10pre";
+ in
+ { stdenv
+ , autoconf-archive
+@@ -176,6 +177,7 @@ self = stdenv.mkDerivation {
+   installFlags = [ "sysconfdir=$(out)/etc" ];
  
-+  nix_2_10 = common {
-+    version = "2.10.2";
-+    sha256 = "sha256-/8zlkXoZEZd+LgJq5xw8h+u2STqeKLrGTARZklE3CP8=";
-+  };
-+
-   stable = self.nix_2_9;
+   doInstallCheck = true;
++  installCheckTarget = if atLeast210 then "installcheck" else null;
  
-   unstable = self.stable;
+   # socket path becomes too long otherwise
+   preInstallCheck = lib.optionalString stdenv.isDarwin ''
