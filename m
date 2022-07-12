@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.meilisearch: 0.18.3 -> 0.19.0
-Date: Tue, 12 Jul 2022 15:32:54 +0000
-Message-ID: <181244.patch.1ea04d956737@nixpkgs.nixlore.dev>
-In-Reply-To: <181244@nixpkgs.nixlore.dev>
-References: <181244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.54 -> 0.3.55, V4L2 fixes
+Date: Tue, 12 Jul 2022 15:41:18 +0000
+Message-ID: <181216.rc919126005@nixpkgs.nixlore.dev>
+In-Reply-To: <181216.rc919055259@nixpkgs.nixlore.dev>
+References: <181216@nixpkgs.nixlore.dev> <181216.rc919055259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181244/commits/1ea04d956737f1b4656a5006a22b7858df751270
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181216#discussion_r919126005
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/meilisearch/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+> @@ -69,13 +69,14 @@ let
+> [...]
+> +    version = "0.3.55";
+>  
+>      outputs = [
+>        "out"
+>        "lib"
+>        "pulse"
+>        "jack"
+> +      "v4l2"
 
-diff --git a/pkgs/development/python-modules/meilisearch/default.nix b/pkgs/development/python-modules/meilisearch/default.nix
-index b7f0f049db70..5b2acecf6369 100644
---- a/pkgs/development/python-modules/meilisearch/default.nix
-+++ b/pkgs/development/python-modules/meilisearch/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "meilisearch";
--  version = "0.18.3";
-+  version = "0.19.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,8 +15,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "meilisearch";
-     repo = "meilisearch-python";
--    rev = "v${version}";
--    hash = "sha256-Ym3AbIEf8eMSrtP8W1dPXqL0mTVN2bd8hlxdFhW/dkQ=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-ky5Z1bu+JFpnSGfzaEB6g/nl/F/QJQGVpgb+Jf/o/tM=";
-   };
- 
-   propagatedBuildInputs = [
+About what exactly?
