@@ -1,21 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poac: init at 0.4.1
-Date: Tue, 12 Jul 2022 01:22:44 +0000
-Message-ID: <178258.c1181209078@nixpkgs.nixlore.dev>
-In-Reply-To: <178258@nixpkgs.nixlore.dev>
-References: <178258@nixpkgs.nixlore.dev>
+Subject: Re: krusader does not run, and does not run well...
+Date: Tue, 12 Jul 2022 03:49:02 +0000
+Message-ID: <178445.c1181282595@nixpkgs.nixlore.dev>
+In-Reply-To: <178445@nixpkgs.nixlore.dev>
+References: <178445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178258#issuecomment-1181209078
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178445#issuecomment-1181282595
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it possible to describe the above process in a nix file?
+> should be part of a bigger package, and not be able to be installed alone…
 
-Yes, it is. You should fetch the file, via some `fetch???` function, and "manually" copy the file to the desired location. Below is an example:
-
-https://github.com/NixOS/nixpkgs/blob/d632b9657c7dd5c994e5cdf0bc71cb016f63efa1/pkgs/desktops/arcan/arcan/default.nix#L120
-
-Even better, you can create a new package `cpm: init at ???` and then use it as an input of your expression.
+It doesn’t declare all its dependencies, which it should. Running KDE applications on !NixOS isn’t very well tested which is why this has slipped through the cracks. We have issues with other applications as well (amarok comes to mind).
