@@ -1,17 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bzip2: 1.0.6.0.2 -> 1.0.8
-Date: Tue, 12 Jul 2022 10:05:47 +0000
-Message-ID: <181198.c1181571408@nixpkgs.nixlore.dev>
-In-Reply-To: <181198@nixpkgs.nixlore.dev>
-References: <181198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixVersions.nix_2_10: init at 2.10.0
+Date: Tue, 12 Jul 2022 10:06:21 +0000
+Message-ID: <181180.c1181571956@nixpkgs.nixlore.dev>
+In-Reply-To: <181180@nixpkgs.nixlore.dev>
+References: <181180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181198#issuecomment-1181571408
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181180#issuecomment-1181571956
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works well enough to build libarchive (which also builds Python and curl) on x86_64-linux at least.
+Please split into three commits when the blocker is resolved.
 
-Edit: both normal and static
+1. `nixVersions.nix_2_9: 2.9.1 -> 2.9.2`
+2. `nixVersions.nix_2_10: init at <VERSION>`
+3. `nix: 2.9 -> 2.10`
+
+I don't know if we actually have a convention for the last one.
+cc @lovesegfault
