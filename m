@@ -1,50 +1,35 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] nixVersions.nix_2_10: add patch for flaky tests
-Date: Tue, 12 Jul 2022 02:07:14 +0000
-Message-ID: <181180.patch.f08a2bd56605@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] nix-fallback-paths.nix: Update to 2.10.2
+Date: Tue, 12 Jul 2022 02:07:15 +0000
+Message-ID: <181180.patch.c543c996a9f3@nixpkgs.nixlore.dev>
 In-Reply-To: <181180@nixpkgs.nixlore.dev>
 References: <181180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181180/commits/f08a2bd56605e80c51f3585788230c0b521b6f45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181180/commits/c543c996a9f38b6a57b53af70b007ad9a86e14f6
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix/default.nix        |  1 +
- .../package-management/nix/patches/flaky-tests.patch | 12 ++++++++++++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/tools/package-management/nix/patches/flaky-tests.patch
+ nixos/modules/installer/tools/nix-fallback-paths.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 68b8b4d4f6d9..c50cdbde7dd7 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -94,6 +94,7 @@ in lib.makeExtensible (self: {
-   nix_2_10 = common {
-     version = "2.10.2";
-     sha256 = "sha256-/8zlkXoZEZd+LgJq5xw8h+u2STqeKLrGTARZklE3CP8=";
-+    patches = [ ./patches/flaky-tests.patch ];
-   };
- 
-   stable = self.nix_2_9;
-diff --git a/pkgs/tools/package-management/nix/patches/flaky-tests.patch b/pkgs/tools/package-management/nix/patches/flaky-tests.patch
-new file mode 100644
-index 000000000000..3684b09f6ffa
---- /dev/null
-+++ b/pkgs/tools/package-management/nix/patches/flaky-tests.patch
-@@ -0,0 +1,12 @@
-+diff --git a/mk/run_test.sh b/mk/run_test.sh
-+index 7e95df2ac..58420c317 100755
-+--- a/mk/run_test.sh
-++++ b/mk/run_test.sh
-+@@ -27,7 +27,6 @@ run_test "$1"
-+ # appear randomly without anyone knowing why.
-+ # See https://github.com/NixOS/nix/issues/3605 for more info
-+ if [[ $status -ne 0 && $status -ne 99 && \
-+-    "$(uname)" == "Darwin" && \
-+     "$log" =~ "unexpected EOF reading a line" \
-+ ]]; then
-+     echo "$post_run_msg [${yellow}FAIL$normal] (possibly flaky, so will be retried)"
+diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
+index bd09724ebfa2..2df7b1ae2d2d 100644
+--- a/nixos/modules/installer/tools/nix-fallback-paths.nix
++++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
+@@ -1,7 +1,7 @@
+ {
+-  x86_64-linux = "/nix/store/6g4fla3vkcxihph282a0v3cd10709y7c-nix-2.9.1";
+-  i686-linux = "/nix/store/j143221z44469zx21f5m9a47x7y1jpr5-nix-2.9.1";
+-  aarch64-linux = "/nix/store/c4z3vy1sgm49la8bvmdrrpssgk4iw2nk-nix-2.9.1";
+-  x86_64-darwin = "/nix/store/cqdwb7khf6zg94bz7lnvfjqx6z775qaw-nix-2.9.1";
+-  aarch64-darwin = "/nix/store/1brkxcs287n1px2i4fq39l7h51hjv0f8-nix-2.9.1";
++  x86_64-linux = "/nix/store/qx384jvdjk2vzd2wpr9pmkcimk12g3as-nix-2.10.2";
++  i686-linux = "/nix/store/8mhknp6flnlnbj11zmskb3972ia1mdl5-nix-2.10.2";
++  aarch64-linux = "/nix/store/digzqw2vgdsg0fdzf7qlwbl4xii9i458-nix-2.10.2";
++  x86_64-darwin = "/nix/store/w62jxmpvjykw707qr9s5nxi90r35xqmd-nix-2.10.2";
++  aarch64-darwin = "/nix/store/6pjrn22f57n854x88a9kkbqnxw1yai73-nix-2.10.2";
+ }
