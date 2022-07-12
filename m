@@ -1,20 +1,26 @@
-From: "ifurther" <ifurther@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rrsync: change perl script to python script
-Date: Tue, 12 Jul 2022 10:18:43 +0000
-Message-ID: <181139.rc918800536@nixpkgs.nixlore.dev>
-In-Reply-To: <181139.rc918410302@nixpkgs.nixlore.dev>
-References: <181139@nixpkgs.nixlore.dev> <181139.rc918410302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xmonadctl: init at 0.17.0
+Date: Tue, 12 Jul 2022 10:22:09 +0000
+Message-ID: <181163.rc918803367@nixpkgs.nixlore.dev>
+In-Reply-To: <181163.patch.2ae2e9500d12@nixpkgs.nixlore.dev>
+References: <181163@nixpkgs.nixlore.dev> <181163.patch.2ae2e9500d12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181139#discussion_r918800536
-X-GitHub-Login: ifurther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181163#discussion_r918803367
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sync/rsync/rrsync.nix b/pkgs/applications/networking/sync/rsync/rrsync.nix
-> @@ -1,11 +1,13 @@
-> -{ lib, stdenv, fetchurl, perl, rsync, fetchpatch }:
-> +{ lib, stdenv, fetchurl, python3, rsync, fetchpatch }:
+> diff --git a/pkgs/applications/window-managers/xmonad/xmonadctl.nix b/pkgs/applications/window-managers/xmonad/xmonadctl.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, lib, fetchFromGitHub, ghcWithPackages, ... }:
+> +
+> +let xmonadctlEnv = ghcWithPackages (self: [ self.xmonad-contrib self.X11 ]);
+> +in stdenv.mkDerivation rec {
+> +  pname = "xmonadctl";
+> +  version = "0.17.0";
+> +
+> +  src = fetchFromGitHub {
 
-OK, I fixed, thanks @ajs124 @CRTified
+Can you ask upstream to include xmonadctl.hs as part of `extra-source-files` that would really simplify keeping this updated.
