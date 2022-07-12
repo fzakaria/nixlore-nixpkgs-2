@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] drone-runner-docker: 1.8.0 -> 1.8.1
-Date: Tue, 12 Jul 2022 23:28:06 +0000
-Message-ID: <181295.patch.fed2a91f4102@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] nengo-gui: 0.4.8 -> 0.4.9
+Date: Tue, 12 Jul 2022 23:28:07 +0000
+Message-ID: <181295.patch.2582a1bfce61@nixpkgs.nixlore.dev>
 In-Reply-To: <181295@nixpkgs.nixlore.dev>
 References: <181295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/fed2a91f4102c5d162b0c37e2621cb77092a2cd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/2582a1bfce61aae0c6f98d6b37d0bfa9ec41d8e7
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../continuous-integration/drone-runner-docker/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../science/machine-learning/nengo-gui/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix b/pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix
-index fa2957be986d..bff410bdc922 100644
---- a/pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix
-+++ b/pkgs/development/tools/continuous-integration/drone-runner-docker/default.nix
+diff --git a/pkgs/applications/science/machine-learning/nengo-gui/default.nix b/pkgs/applications/science/machine-learning/nengo-gui/default.nix
+index 6380f25177cb..9a100c03293e 100644
+--- a/pkgs/applications/science/machine-learning/nengo-gui/default.nix
++++ b/pkgs/applications/science/machine-learning/nengo-gui/default.nix
 @@ -2,13 +2,13 @@
  
- buildGoModule rec {
-   pname = "drone-runner-docker";
--  version = "1.8.0";
-+  version = "1.8.1";
+ python3Packages.buildPythonPackage rec {
+   pname = "nengo-gui";
+-  version = "0.4.8";
++  version = "0.4.9";
  
    src = fetchFromGitHub {
-     owner = "drone-runners";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-F04h9kwrVvQEenzw1QTeNnQun9tHzu8HT24gNEMcRro=";
-+    sha256 = "sha256-3SbvnW+mCwaBCF77rAnDMqZRHX9wDCjXvFGq9w0E5Qw=";
+     owner = "nengo";
+     repo = "nengo-gui";
+-    rev = "v${version}";
+-    sha256 = "1awb0h2l6yifb77zah7a4qzxqvkk4ac5fynangalidr10sk9rzk3";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-aBi4roe9pqPmpbW5zrbDoIvyH5mTKgIzL2O5j1+VBMY=";
    };
  
-   vendorSha256 = "sha256-E18ykjQc1eoHpviYok+NiLaeH01UMQmigl9JDwtR+zo=";
+   propagatedBuildInputs = with python3Packages; [ nengo ];
