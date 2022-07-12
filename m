@@ -1,75 +1,43 @@
-From: "Yurii Izorkin" <izorkin@elven.pw>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] netdata: update build options, build with jemalloc (#179848)
-Date: Tue, 12 Jul 2022 23:28:56 +0000
-Message-ID: <181295.patch.2b7a01a6ea32@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] gh: 2.13.0 -> 2.14.0
+Date: Tue, 12 Jul 2022 23:28:57 +0000
+Message-ID: <181295.patch.5723e473bee7@nixpkgs.nixlore.dev>
 In-Reply-To: <181295@nixpkgs.nixlore.dev>
 References: <181295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/2b7a01a6ea32740777ebd6396bffb369fe618d0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/5723e473bee7e5ec3abc3f13edf75fca7cfd8234
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/cli/cli/releases/tag/v2.14.0
 ---
- pkgs/tools/system/netdata/default.nix | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ .../version-management/git-and-tools/gh/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index 7db1472431e5..0d5b7e23c121 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -1,12 +1,15 @@
- { lib, stdenv, callPackage, fetchFromGitHub, autoreconfHook, pkg-config, makeWrapper
- , CoreFoundation, IOKit, libossp_uuid
- , nixosTests
--, curl, libcap, libuuid, lm_sensors, zlib, protobuf
-+, curl, jemalloc, libuv, zlib
-+, libcap, libuuid, lm_sensors, protobuf
- , withCups ? false, cups
--, withDBengine ? true, libuv, lz4, judy
-+, withDBengine ? true, judy, lz4
- , withIpmi ? (!stdenv.isDarwin), freeipmi
- , withNetfilter ? (!stdenv.isDarwin), libmnl, libnetfilter_acct
- , withCloud ? (!stdenv.isDarwin), json_c
-+, withConnPubSub ? false, google-cloud-cpp, grpc
-+, withConnPrometheus ? false, snappy
- , withSsl ? true, openssl
- , withDebug ? false
- }:
-@@ -30,14 +33,17 @@ in stdenv.mkDerivation rec {
-   strictDeps = true;
+diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+index 37ceaaff514c..46dc53d9fdd7 100644
+--- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+@@ -2,16 +2,16 @@
  
-   nativeBuildInputs = [ autoreconfHook pkg-config makeWrapper protobuf ];
--  buildInputs = [ curl.dev zlib.dev protobuf ]
-+  buildInputs = [ curl.dev jemalloc libuv zlib.dev ]
-     ++ optionals stdenv.isDarwin [ CoreFoundation IOKit libossp_uuid ]
-     ++ optionals (!stdenv.isDarwin) [ libcap.dev libuuid.dev ]
-     ++ optionals withCups [ cups ]
--    ++ optionals withDBengine [ libuv lz4.dev judy ]
-+    ++ optionals withDBengine [ judy lz4.dev ]
-     ++ optionals withIpmi [ freeipmi ]
-     ++ optionals withNetfilter [ libmnl libnetfilter_acct ]
-     ++ optionals withCloud [ json_c ]
-+    ++ optionals withConnPubSub [ google-cloud-cpp grpc ]
-+    ++ optionals withConnPrometheus [ snappy ]
-+    ++ optionals (withCloud || withConnPrometheus) [ protobuf ]
-     ++ optionals withSsl [ openssl.dev ];
+ buildGoModule rec {
+   pname = "gh";
+-  version = "2.13.0";
++  version = "2.14.0";
  
-   patches = [
-@@ -92,9 +98,11 @@ in stdenv.mkDerivation rec {
-     "--localstatedir=/var"
-     "--sysconfdir=/etc"
-     "--disable-ebpf"
--  ] ++ optionals withCloud [
--    "--enable-cloud"
--    "--with-aclk-ng"
-+    "--with-jemalloc=${jemalloc}"
-+  ] ++ optional (!withDBengine) [
-+    "--disable-dbengine"
-+  ] ++ optional (!withCloud) [
-+    "--disable-cloud"
-   ];
+   src = fetchFromGitHub {
+     owner = "cli";
+     repo = "cli";
+     rev = "v${version}";
+-    sha256 = "sha256-9FWmEujTUWexyqNQVagU/U9AyOZJdWL5y4Q0ZHRBxcc=";
++    sha256 = "sha256-1IpYy8d+Gmd2cWIAIMXv0lpDkSc8SflklQFu1mP72Yo=";
+   };
  
-   postFixup = ''
+-  vendorSha256 = "sha256-a/+Dj66zT/W8rxvvXnJSdoyYhajMY1T3kEbrpC24tMU=";
++  vendorSha256 = "sha256-yhUP6BaR2xloy3/g7pKhn5ljwTEm8XwPaOiZCIfIM7E=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
