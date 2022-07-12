@@ -1,40 +1,76 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zulip-term: fix tests
-Date: Tue, 12 Jul 2022 14:26:16 +0000
-Message-ID: <181233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zulip-term: fix tests
+Date: Tue, 12 Jul 2022 14:26:17 +0000
+Message-ID: <181233.patch.8a00be470cf8@nixpkgs.nixlore.dev>
+In-Reply-To: <181233@nixpkgs.nixlore.dev>
+References: <181233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181233/commits/8a00be470cf8dbc9b27dddf3a94c1aaf30157815
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-The patch shouldn't have been removed in https://github.com/NixOS/nixpkgs/pull/180708.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181233
-base-commit: ab12fba5a97b4e799a24280e14699ab5e089f647
+ .../instant-messengers/zulip-term/default.nix | 10 ++++-----
+ .../zulip-term/pytest-executable-name.patch   | 22 +++++++++++++++++++
+ 2 files changed, 26 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/applications/networking/instant-messengers/zulip-term/pytest-executable-name.patch
+
+diff --git a/pkgs/applications/networking/instant-messengers/zulip-term/default.nix b/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
+index ad16c84c6989..cf48ba4420e6 100644
+--- a/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
+@@ -17,6 +17,10 @@ python3.pkgs.buildPythonApplication rec {
+     sha256 = "sha256-ZouUU4p1FSGMxPuzDo5P971R+rDXpBdJn2MqvkJO+Fw=";
+   };
+ 
++  patches = [
++    ./pytest-executable-name.patch
++  ];
++
+   propagatedBuildInputs = with python3.pkgs; [
+     beautifulsoup4
+     lxml
+@@ -43,12 +47,6 @@ python3.pkgs.buildPythonApplication rec {
+     "--prefix" "PATH" ":" (lib.makeBinPath [ libnotify ])
+   ];
+ 
+-  disabledTests = [
+-    # IndexError: list index out of range
+-    "test_main_multiple_notify_options"
+-    "test_main_multiple_autohide_options"
+-  ];
+-
+   meta = with lib; {
+     description = "Zulip's official terminal client";
+     homepage = "https://github.com/zulip/zulip-terminal";
+diff --git a/pkgs/applications/networking/instant-messengers/zulip-term/pytest-executable-name.patch b/pkgs/applications/networking/instant-messengers/zulip-term/pytest-executable-name.patch
+new file mode 100644
+index 000000000000..a816993b8c4b
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/zulip-term/pytest-executable-name.patch
+@@ -0,0 +1,22 @@
++diff --git a/tests/cli/test_run.py b/tests/cli/test_run.py
++index 1452cfd..0a21c09 100644
++--- a/tests/cli/test_run.py
+++++ b/tests/cli/test_run.py
++@@ -240,7 +240,7 @@ def test_main_multiple_autohide_options(
++ 
++     captured = capsys.readouterr()
++     lines = captured.err.strip("\n")
++-    lines = lines.split("pytest: ", 1)[1]
+++    lines = lines.split("__main__.py: ", 1)[1]
++     expected = f"error: argument {options[1]}: not allowed with argument {options[0]}"
++     assert lines == expected
++ 
++@@ -277,7 +277,7 @@ def test_main_multiple_notify_options(
++ 
++     captured = capsys.readouterr()
++     lines = captured.err.strip("\n")
++-    lines = lines.split("pytest: ", 1)[1]
+++    lines = lines.split("__main__.py: ", 1)[1]
++     expected = f"error: argument {options[1]}: not allowed with argument {options[0]}"
++     assert lines == expected
++ 
