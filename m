@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam/fhsenv.nix: Add libindicator-gtk2 and libdbusmenu-gtk2
-Date: Tue, 12 Jul 2022 12:57:48 +0000
-Message-ID: <181023.rc918937610@nixpkgs.nixlore.dev>
-In-Reply-To: <181023.patch.b924df32660b@nixpkgs.nixlore.dev>
-References: <181023@nixpkgs.nixlore.dev> <181023.patch.b924df32660b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal2nix: 0.1.1 -> 0.3.0
+Date: Tue, 12 Jul 2022 13:00:11 +0000
+Message-ID: <180663.merged.1657630811@nixpkgs.nixlore.dev>
+In-Reply-To: <180663@nixpkgs.nixlore.dev>
+References: <180663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181023#discussion_r918937610
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180663
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-> @@ -195,6 +195,8 @@ in buildFHSUserEnv rec {
->      SDL2_ttf
->      SDL2_mixer
->      libappindicator-gtk2
-> +    libindicator-gtk2
-> +    libdbusmenu-gtk2
-
-```suggestion
-    libdbusmenu-gtk2
-    libindicator-gtk2
-```
+Merged into master as de29ce21e9f9626e34aca2795db8f5a11a3b162f.
