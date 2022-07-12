@@ -1,15 +1,23 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agi: 3.1.0-dev-20220314 -> 3.1.0-dev-20220627
-Date: Tue, 12 Jul 2022 19:20:01 +0000
-Message-ID: <181028.merged.1657653601@nixpkgs.nixlore.dev>
-In-Reply-To: <181028@nixpkgs.nixlore.dev>
-References: <181028@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/20]_x86=5F64-darwin:_fix_packages_that_won?= =?utf-8?q?=E2=80=99t_build?=
+Date: Tue, 12 Jul 2022 19:21:22 +0000
+Message-ID: <180931.rc919324153@nixpkgs.nixlore.dev>
+In-Reply-To: <180931.rc917439568@nixpkgs.nixlore.dev>
+References: <180931@nixpkgs.nixlore.dev> <180931.rc917439568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181028
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180931#discussion_r919324153
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4353938ac7c3f91ad7dcefba16c51df392cf5555.
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
+> @@ -46,7 +46,7 @@ let
+>      inherit MacOSX-SDK;
+>  
+>      Libsystem = callPackage ./libSystem.nix {};
+> -    LibsystemCross = pkgs.darwin.Libsystem;
+> +    LibsystemCross = packages.Libsystem;
+
+Ah. It’s not currently different on aarch64-darwin, so I propagated that here. I assume it works because Apple’s SDK is naturally cross-capable.
