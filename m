@@ -1,39 +1,55 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zls: unstable-2021-06-06 -> 0.9.0, zig_0_8_1: remove
-Date: Tue, 12 Jul 2022 07:26:14 +0000
-Message-ID: <181193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zls: unstable-2021-06-06 -> 0.9.0
+Date: Tue, 12 Jul 2022 07:26:15 +0000
+Message-ID: <181193.patch.11de23178fbf@nixpkgs.nixlore.dev>
+In-Reply-To: <181193@nixpkgs.nixlore.dev>
+References: <181193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181193/commits/11de23178fbf56894169cd5be279c9f3da6ea56b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181193
-base-commit: df8f580137e9120ffc60b2cc85d62fcc928c2eab
+ pkgs/development/tools/zls/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix        | 4 +---
+ 2 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/zls/default.nix b/pkgs/development/tools/zls/default.nix
+index 0fbe7bc31140..a48dbf9e30f9 100644
+--- a/pkgs/development/tools/zls/default.nix
++++ b/pkgs/development/tools/zls/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zls";
+-  version = "unstable-2021-06-06";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zigtools";
+     repo = pname;
+-    rev = "39d87188647bd8c8eed304ee18f2dd1df6942f60";
+-    sha256 = "sha256-22N508sVkP1OLySAijhtTPzk2fGf+FVnX9LTYRbRpB4=";
++    rev = version;
++    sha256 = "sha256-MVo21qNCZop/HXBqrPcosGbRY+W69KNCc1DfnH47GsI=";
+     fetchSubmodules = true;
+   };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 847a1ad4dc0e..f43670f9c612 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16855,9 +16855,7 @@ with pkgs;
+ 
+   ytt = callPackage ../development/tools/ytt {};
+ 
+-  zls = callPackage ../development/tools/zls {
+-    zig = zig_0_8_1;
+-  };
++  zls = callPackage ../development/tools/zls { };
+ 
+   zydis = callPackage ../development/libraries/zydis { };
+ 
