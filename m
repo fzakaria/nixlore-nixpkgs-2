@@ -1,17 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_yabridge,_yabridgectl:_3.8.1_=E2=86=92_4.0.2?=
-Date: Tue, 12 Jul 2022 17:32:20 +0000
-Message-ID: <181135.r1036228175@nixpkgs.nixlore.dev>
-In-Reply-To: <181135@nixpkgs.nixlore.dev>
-References: <181135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zen-kernels: linux_zen, linux_lqx: 5.18.10 -> 5.18.11
+Date: Tue, 12 Jul 2022 17:36:59 +0000
+Message-ID: <181215.c1182083916@nixpkgs.nixlore.dev>
+In-Reply-To: <181215@nixpkgs.nixlore.dev>
+References: <181215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181135#pullrequestreview-1036228175
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181215#issuecomment-1182083916
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Since you did the last 2+ updates in this package, are you not interested in being a maintainer for it @PedroHLC.
 
-Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
+If I ever need to do something more than just bumping it, I'll add my name to it.
