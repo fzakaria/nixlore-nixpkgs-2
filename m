@@ -1,27 +1,50 @@
-From: "ethindp" <ethindp@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gnatboot: 4.1 -> 11.2.0-4
-Date: Mon, 11 Jul 2022 22:43:50 +0000
-Message-ID: <177579.rc918405809@nixpkgs.nixlore.dev>
-In-Reply-To: <177579.rc918181306@nixpkgs.nixlore.dev>
-References: <177579@nixpkgs.nixlore.dev> <177579.rc918181306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: make dugite use the `git` in nixpkgs
+Date: Tue, 12 Jul 2022 08:57:46 +0000
+Message-ID: <177704.rc918723896@nixpkgs.nixlore.dev>
+In-Reply-To: <177704.rc906755169@nixpkgs.nixlore.dev>
+References: <177704@nixpkgs.nixlore.dev> <177704.rc906755169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177579#discussion_r918405809
-X-GitHub-Login: ethindp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177704#discussion_r918723896
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gnatboot/default.nix b/pkgs/development/compilers/gnatboot/default.nix
-> @@ -1,55 +1,51 @@
-> [...]
-> -    throw "Platform not supported";
-> +  src = fetchzip {
-> +    url = "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnat-${version}/gnat-x86_64-linux-${version}.tar.gz";
-> +    hash = "sha256-8fMBJp6igH+Md5jE4LMubDmC4GLt4A+bZG/Xcz2LAJQ=";
-> +  };
+> diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
+> @@ -29,6 +28,12 @@ stdenv.mkDerivation rec {
+>      cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
+>      cp -a ${appimageContents}/Logseq.desktop $out/share/applications/${pname}.desktop
 >  
-> -  dontStrip = 1;
-> +  propagatedNativeBuildInputs = [
+> +    # remove the `git` in `dugite` because we want the `git` in `nixpkgs`
+> +    chmod +w -R $out/share/${pname}/resources/app/node_modules/dugite/git
+> +    chmod +w $out/share/${pname}/resources/app/node_modules/dugite
+> +    rm -rf $out/share/${pname}/resources/app/node_modules/dugite/git
+> +    chmod -w $out/share/${pname}/resources/app/node_modules/dugite
 
-I tried that in the initial testing of it before I sent this PR in and it didn't work properly for some reason. I altered `default.nix` as suggested and it seems to work this time... Not sure what changed.
+yep, it is required:
+
+```
+rm: cannot remove '/nix/store/70w6g7i1rzx1qwxg6b6iifsb25igrbbn-logseq-0.7.0/share/logseq/resources/app/node_modules/dugite/git/libexec/git-core/git-unpack-file': Permission denied
+rm: cannot remove '/nix/store/70w6g7i1rzx1qwxg6b6iifsb25igrbbn-logseq-0.7.0/share/logseq/resources/app/node_modules/dugite/git/libexec/git-core/git-diff-tree': Permission denied
+rm: cannot remove '/nix/store/70w6g7i1rzx1qwxg6b6iifsb25igrbbn-logseq-0.7.0/share/logseq/resources/app/node_modules/dugite/git/libexec/git-core/git-gc': Permission denied
+rm: cannot remove '/nix/store/70w6g7i1rzx1qwxg6b6iifsb25igrbbn-logseq-0.7.0/share/logseq/resources/app/node_modules/dugite/git/libexec/git-core/git-difftool--helper': Permission denied
+rm: cannot remove '/nix/store/70w6g7i1rzx1qwxg6b6iifsb25igrbbn-logseq-0.7.0/share/logseq/resources/app/node_modules/dugite/git/libexec/git-core/git-fmt-merge-msg': Permission denied
+rm: cannot remove '/nix/store/70w6g7i1rzx1qwxg6b6iifsb25igrbbn-logseq-0.7.0/share/logseq/resources/app/node_modules/dugite/git/libexec/git-core/git-bundle': Permission denied
+rm: cannot remove '/nix/store/70w6g7i1rzx1qwxg6b6iifsb25igrbbn-logseq-0.7.0/share/logseq/resources/app/node_modules/dugite/git/libexec/git-core/git-index-pack': Permission denied
+rm: cannot remove '/nix/store/70w6g7i1rzx1qwxg6b6iifsb25igrbbn-logseq-0.7.0/share/logseq/resources/app/node_modules/dugite/git/libexec/git-core/git-read-tree': Permission denied
+rm: cannot remove '/nix/store/70w6g7i1rzx1qwxg6b6iifsb25igrbbn-logseq-0.7.0/share/logseq/resources/app/node_modules/dugite/git/ssl/cacert.pem': Permission denied
+rm: cannot remove '/nix/store/70w6g7i1rzx1qwxg6b6iifsb25igrbbn-logseq-0.7.0/share/logseq/resources/app/node_modules/dugite/git/bin/git': Permission denied
+error: builder for '/nix/store/ipkkn0y1r0gcyyyp2passxr32pjybzlv-logseq-0.7.0.drv' failed with exit code 1;
+```
+
+however:
+
+```suggestion
+    chmod +w -R $out/share/${pname}/resources/app/node_modules/dugite
+    rm -rf $out/share/${pname}/resources/app/node_modules/dugite/git
+    chmod -w $out/share/${pname}/resources/app/node_modules/dugite
+```
+
+should do the same thing in 3 lines rather than 4, no?
