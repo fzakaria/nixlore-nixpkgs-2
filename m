@@ -1,27 +1,30 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `documentation.nixos.includeAllModules = true` causes infinite recursion
-Date: Tue, 12 Jul 2022 08:52:19 +0000
-Message-ID: <181009.c1181498670@nixpkgs.nixlore.dev>
+Date: Tue, 12 Jul 2022 09:38:24 +0000
+Message-ID: <181009.c1181545091@nixpkgs.nixlore.dev>
 In-Reply-To: <181009@nixpkgs.nixlore.dev>
 References: <181009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181009#issuecomment-1181498670
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181009#issuecomment-1181545091
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm still not able to reproduce the hostName error
+Thanks for the explanation, I was able to reproduce it. The `lollypops` module has no `enable` option because it has only very minimal config and is only there to define options, this is [all it does](https://github.com/pinpox/lollypops/blob/main/module.nix#L108-L110)
+```nix
+  config = {
+     environment.systemPackages = with pkgs; [ rsync ];
+  };
+```
+I think putting that behind an enable option would not make much difference?
 
-added a comment to the gist with a config that does reproduce.
+The infinite recursion still persists e.g. on kartoffel. I added: `restic-exporter.nixosModules.default` below [this line](https://github.com/pinpox/nixos/blob/main/flake.nix#L154) and removed the import in all other places.
 
-> How did you reproduce the error in the kartoffel configuration?
+I don't want to bother you too much, but don't really know where else to ask and think this might be helpful for other users using flake with modules:
+Since there is a `nixosModules."<name>" = { config }: { options = {}; config = {}; }; ` output in the flake [output schema](https://nixos.wiki/wiki/Flakes#Output_schema) spec, how are modules defined here supposed to be used? I don't mind rewriting parts of my config or of the lollypops module to do things The Correct Way™ but would like to make module separate from my system configuration so it can be imported and reused as a separate problem and don't know how to do that without using specialArgs or without creating a circular dependency. Just relying non-strict evaluation, hoping parts of the config won't be evaluated sound dangerous.
 
-added `documentation.nixos.includeAllModules = true` to `kartoffel/configuration.nix` and ran `nix eval --raw .#nixosConfigurations.kartoffel.config.system.build.toplevel`
+If you have any pointers on how to refactor this or tips on how to organise it better, that would be awesome.
 
-> Can you elaborate on what you mean by that?
-
-in your case you are passing a module in through `specialArgs`, but there's a circular dependency if you fully evaluate `options` because each module argument can be sourced *either* from `specialArgs` *or* from `_module.args`. once you start strictly evaluating this construct you get a circular dependency, which breaks stuff. in the normal system build that's not a problem because it's largely not strict, but the docs build is strict in large parts of the `options` tree.
-
-not really sure what a better way to do this is though, except not doing it. modules should all have an `enable` option that removes their entire configuration unless set, once you've got that you can import all the modules all the time (like nixos itself does) without needing specialArgs at all.
+Lastly, is there any way to just exclude the lollypops module from the documentation to avoid conflicts? While not a real solution it would at least work around the problem for now, but I suspect this problem might occur in other modules in the future with more people using imported flake modules.
