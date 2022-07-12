@@ -1,36 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_gajim:_1.4.3_=E2=86=92_1.4.6?=
-Date: Tue, 12 Jul 2022 07:21:52 +0000
-Message-ID: <181192.patch.fa748c2e5d50@nixpkgs.nixlore.dev>
-In-Reply-To: <181192@nixpkgs.nixlore.dev>
-References: <181192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] pcre2: 10.39 -> 10.40
+Date: Tue, 12 Jul 2022 07:22:44 +0000
+Message-ID: <181125.merged.1657610564@nixpkgs.nixlore.dev>
+In-Reply-To: <181125@nixpkgs.nixlore.dev>
+References: <181125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181192/commits/fa748c2e5d509a30b3c7fbcc1f21de7668250048
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181125
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/gajim/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-index 7c18ebf763c8..9725676da027 100644
---- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-@@ -22,11 +22,11 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "gajim";
--  version = "1.4.3";
-+  version = "1.4.6";
- 
-   src = fetchurl {
-     url = "https://gajim.org/downloads/${lib.versions.majorMinor version}/gajim-${version}.tar.gz";
--    sha256 = "sha256:0n6v96pwgds8655877fjgsphq4rd4gb9mz7cbqp4nkd4m7kvr3xv";
-+    sha256 = "sha256-iiZ2Nv6voq67+OJ26hk+3JQSKevx9ti8s6DreSAsQk8=";
-   };
- 
-   buildInputs = [
+Merged into staging-22.05 as 302de15ce75802b3c7a6a3bee29e91764807a427.
