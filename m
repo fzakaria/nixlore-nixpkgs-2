@@ -1,15 +1,34 @@
-From: "centromere" <centromere@users.noreply.github.com>
+From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] Merge pull request #181156 from fabaff/trivy-bump
-Date: Tue, 12 Jul 2022 23:29:30 +0000
-Message-ID: <181295.patch.abf6c8c0dccd@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] linux_zen: 5.18.10-zen1 -> 5.18.11-zen1
+Date: Tue, 12 Jul 2022 23:29:31 +0000
+Message-ID: <181295.patch.2c994cf1c736@nixpkgs.nixlore.dev>
 In-Reply-To: <181295@nixpkgs.nixlore.dev>
 References: <181295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/abf6c8c0dccdb7dd2be34b8efeb38400c4f22277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181295/commits/2c994cf1c73698ea343d74b8eb1fe1b25a2ceb1f
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit abf6c8c0dccdb7dd2be34b8efeb38400c4f22277 is a merge and has no patch of its own.]
+---
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 10245a00a9b8..e0dd7304da55 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -4,9 +4,9 @@ let
+   # comments with variant added for update script
+   # ./update-zen.py zen
+   zenVariant = {
+-    version = "5.18.10"; #zen
++    version = "5.18.11"; #zen
+     suffix = "zen1"; #zen
+-    sha256 = "0kqzs3g9w1sfin61sapc403pc65acsy18qk8ldkhzhjzv90fw4im"; #zen
++    sha256 = "11dp4wxn4ilndzpp16aazf7569w3r46qh31f5lhbryqwfpa8vzb1"; #zen
+     isLqx = false;
+   };
+   # ./update-zen.py lqx
