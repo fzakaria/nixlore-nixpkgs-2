@@ -1,30 +1,17 @@
-From: "pxp9" <pxp9@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can not Uninstall Gnome-Tour
-Date: Tue, 12 Jul 2022 10:33:20 +0000
-Message-ID: <180503.c1181596693@nixpkgs.nixlore.dev>
-In-Reply-To: <180503@nixpkgs.nixlore.dev>
-References: <180503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lp_solve: fix build on aarch64-darwin
+Date: Tue, 12 Jul 2022 10:59:12 +0000
+Message-ID: <180450.c1181618348@nixpkgs.nixlore.dev>
+In-Reply-To: <180450@nixpkgs.nixlore.dev>
+References: <180450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180503#issuecomment-1181596693
-X-GitHub-Login: pxp9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180450#issuecomment-1181618348
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After waiting for being in Nixos 22.05,
-Writing this in configuration.nix
-```nix
-environment.gnome.excludePackages = with pkgs; [
-gnome-tour
-];
-```
-And executing.
-```bash
-sudo nixos-rebuild switch --upgrade
-```
-That deleted Gnome-tour from my system.
-Thank you for your support.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@bobby285271 
-@zendo
+https://discourse.nixos.org/t/prs-already-reviewed/2617/550
