@@ -1,18 +1,21 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages: unbreak new kernels on 32-bit platforms
-Date: Mon, 11 Jul 2022 23:14:01 +0000
-Message-ID: <178256.c1181042758@nixpkgs.nixlore.dev>
-In-Reply-To: <178256@nixpkgs.nixlore.dev>
-References: <178256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poac: init at 0.4.1
+Date: Tue, 12 Jul 2022 01:22:44 +0000
+Message-ID: <178258.c1181209078@nixpkgs.nixlore.dev>
+In-Reply-To: <178258@nixpkgs.nixlore.dev>
+References: <178258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178256#issuecomment-1181042758
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178258#issuecomment-1181209078
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, didn't realize who I was talking to, sorry: to clarify, I can confirm only changing the libelf provider from libelf to elfutils fixed it, keeping the libbpf/pahole versions identical.
+> Is it possible to describe the above process in a nix file?
 
+Yes, it is. You should fetch the file, via some `fetch???` function, and "manually" copy the file to the desired location. Below is an example:
 
-@vcunat btw that repology page shows libelf isn't packaged on debian >= 9 (they're at 11 or 12? so dropped ~6 years ago) nor any rhel/fedora, stable suse or alpine > 3.9 release (wet-finger 3 years ago). That'd tend to say it's probably possible to get around without it :)
+https://github.com/NixOS/nixpkgs/blob/d632b9657c7dd5c994e5cdf0bc71cb016f63efa1/pkgs/desktops/arcan/arcan/default.nix#L120
+
+Even better, you can create a new package `cpm: init at ???` and then use it as an input of your expression.
