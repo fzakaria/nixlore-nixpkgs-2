@@ -1,76 +1,41 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] terraform-providers: switch to go_1_18
-Date: Tue, 12 Jul 2022 01:48:51 +0000
-Message-ID: <181177.patch.aa2330c36474@nixpkgs.nixlore.dev>
-In-Reply-To: <181177@nixpkgs.nixlore.dev>
-References: <181177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github/CODEOWNERS: remove non-committer
+Date: Tue, 12 Jul 2022 01:51:05 +0000
+Message-ID: <181178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181177/commits/aa2330c36474d27b1e82756fd28e59b52fd02a5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181178
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/terraform-providers/default.nix   | 23 +++++++++++++------
- pkgs/top-level/all-packages.nix               |  4 +++-
- 2 files changed, 19 insertions(+), 8 deletions(-)
+Resolves github warning that the file contains errors: cbf736eb3906fd1d4c3efba40d3846140a616b9b
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 8aeb11e9fbc9..e89af8de6b62 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
- , buildGoModule
--, buildGo118Module
-+, buildGo117Module
- , fetchFromGitHub
- , callPackage
- , config
-@@ -59,13 +59,22 @@ let
-   # These are the providers that don't fall in line with the default model
-   special-providers =
-     {
--      brightbox = automated-providers.brightbox.override { mkProviderGoModule = buildGo118Module; };
--      hcloud = automated-providers.hcloud.override { mkProviderGoModule = buildGo118Module; };
--      # mkisofs needed to create ISOs holding cloud-init data,
--      # and wrapped to terraform via deecb4c1aab780047d79978c636eeb879dd68630
-+      # go-module vendor fails with 1.18
-+      buildkite = automated-providers.buildkite.override { mkProviderGoModule = buildGo117Module; };
-+      # go-module vendor fails with 1.18
-+      checkly = automated-providers.checkly.override { mkProviderGoModule = buildGo117Module; };
-+      # mkisofs needed to create ISOs holding cloud-init data and wrapped to terraform via deecb4c1aab780047d79978c636eeb879dd68630
-       libvirt = automated-providers.libvirt.overrideAttrs (_: { propagatedBuildInputs = [ cdrtools ]; });
--      linode = automated-providers.linode.override { mkProviderGoModule = buildGo118Module; };
--      utils = automated-providers.utils.override { mkProviderGoModule = buildGo118Module; };
-+      # fails to build on x86_64-darwin with 1.18
-+      lxd = automated-providers.lxd.override { mkProviderGoModule = buildGo117Module; };
-+      # fails to build on x86_64-darwin with 1.18
-+      netlify = automated-providers.netlify.override { mkProviderGoModule = buildGo117Module; };
-+      # fails to build on x86_64-darwin with 1.18
-+      pass = automated-providers.pass.override { mkProviderGoModule = buildGo117Module; };
-+      # fails to build on x86_64-darwin with 1.18
-+      skytap = automated-providers.skytap.override { mkProviderGoModule = buildGo117Module; };
-+      # fails to build on x86_64-{darwin,linux} with 1.18
-+      tencentcloud = automated-providers.tencentcloud.override { mkProviderGoModule = buildGo117Module; };
-     };
- 
-   # Put all the providers we not longer support in this list.
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 34f47973d92f..847a1ad4dc0e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35224,7 +35224,9 @@ with pkgs;
-   terraform-full = terraform.full;
- 
-   terraform-providers = recurseIntoAttrs (
--    callPackage ../applications/networking/cluster/terraform-providers { }
-+    callPackage ../applications/networking/cluster/terraform-providers {
-+      buildGoModule = buildGo118Module;
-+    }
-   );
- 
-   terraforming = callPackage ../applications/networking/cluster/terraforming { };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181178
+base-commit: d632b9657c7dd5c994e5cdf0bc71cb016f63efa1
