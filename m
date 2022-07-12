@@ -1,10 +1,12 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] folly: expose fmt and boost libs
-Date: Tue, 12 Jul 2022 00:56:15 +0000
-Message-ID: <181173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] folly: expose fmt and boost libs
+Date: Tue, 12 Jul 2022 00:56:16 +0000
+Message-ID: <181173.patch.a07dfe10cf20@nixpkgs.nixlore.dev>
+In-Reply-To: <181173@nixpkgs.nixlore.dev>
+References: <181173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181173/commits/a07dfe10cf2036130e774bbbb013be6786d40885
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,31 +19,25 @@ This is needed because the folly-config.cmake
 will use `find_package` on these dependencies,
 thus downstream packages should avoid potential
 abi issues.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181173
-base-commit: edd709dcfc0e15e6b8b50c0dc320a6d16654b6f2
+ pkgs/development/libraries/folly/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
+index 8cc763f229d6..7ef84111471d 100644
+--- a/pkgs/development/libraries/folly/default.nix
++++ b/pkgs/development/libraries/folly/default.nix
+@@ -55,6 +55,13 @@ stdenv.mkDerivation rec {
+   NIX_CFLAGS_COMPILE = [ "-DFOLLY_MOBILE=${if follyMobile then "1" else "0"}" "-fpermissive" ];
+   cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
+ 
++  # folly-config.cmake, will `find_package` these, thus there should be
++  # a way to ensure abi compatibility.
++  passthru = {
++    inherit boost;
++    fmt = fmt_8;
++  };
++
+   meta = with lib; {
+     description = "An open-source C++ library developed and used at Facebook";
+     homepage = "https://github.com/facebook/folly";
