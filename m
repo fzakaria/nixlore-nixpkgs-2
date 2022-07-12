@@ -1,21 +1,22 @@
-From: "ken-matsui" <ken-matsui@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poac: init at 0.4.1
-Date: Tue, 12 Jul 2022 12:35:19 +0000
-Message-ID: <178258.c1181706489@nixpkgs.nixlore.dev>
-In-Reply-To: <178258@nixpkgs.nixlore.dev>
-References: <178258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffcast: fix cross-compilation
+Date: Tue, 12 Jul 2022 20:25:06 +0000
+Message-ID: <178351.c1182468296@nixpkgs.nixlore.dev>
+In-Reply-To: <178351@nixpkgs.nixlore.dev>
+References: <178351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178258#issuecomment-1181706489
-X-GitHub-Login: ken-matsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178351#issuecomment-1182468296
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres 
+Result of `nixpkgs-review pr 178351` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thank you!
+  2 packages built:
 
-> Even better, you can create a new package `cpm: init at ???` and then use it as an input of your expression.
+- ffcast
+- xrectsel
 
-Can I assume that it will be used as a cache (do the above process under the CPM's nix file), or should it just provide a `CPM.cmake` file?
+Cross-compilation is ongoing...
