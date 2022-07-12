@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_source-highlight:_fix_lazy_bash-completion_load?= =?utf-8?q?ing_when_loaded_throug=E2=80=A6?=
-Date: Tue, 12 Jul 2022 11:55:57 +0000
-Message-ID: <180995.merged.1657626957@nixpkgs.nixlore.dev>
-In-Reply-To: <180995@nixpkgs.nixlore.dev>
-References: <180995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polaris-web: build-50 -> build-54
+Date: Tue, 12 Jul 2022 12:37:01 +0000
+Message-ID: <180823.r1035730556@nixpkgs.nixlore.dev>
+In-Reply-To: <180823@nixpkgs.nixlore.dev>
+References: <180823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180995
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180823#pullrequestreview-1035730556
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b77d1e2add22d7ba6fd1616f5af03b3791dc95ed.
+Approved.
+
+I skimmed the polaris-web diff checking if it expects any api changes in polaris, which i believe it does not. It runs well on my setup, and i tested the new functionality.
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
