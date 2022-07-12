@@ -1,37 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-redis: 4.3.2 -> 4.3.3
-Date: Tue, 12 Jul 2022 11:10:35 +0000
-Message-ID: <181208.patch.354cd9ea0086@nixpkgs.nixlore.dev>
-In-Reply-To: <181208@nixpkgs.nixlore.dev>
-References: <181208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.bayesian-optimization: Fix broken tests
+Date: Tue, 12 Jul 2022 11:11:03 +0000
+Message-ID: <181205.r1035624521@nixpkgs.nixlore.dev>
+In-Reply-To: <181205@nixpkgs.nixlore.dev>
+References: <181205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181208/commits/354cd9ea0086815fe6a00db500b443600e71215c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181205#pullrequestreview-1035624521
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/types-redis/default.nix b/pkgs/development/python-modules/types-redis/default.nix
-index 4e2d5950efa3..f1ce15b68227 100644
---- a/pkgs/development/python-modules/types-redis/default.nix
-+++ b/pkgs/development/python-modules/types-redis/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-redis";
--  version = "4.3.2";
-+  version = "4.3.3";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-oZNQj6poxT3sRcwwUV6rlMMxMlr4oMPIAJX2Dyq22qY=";
-+    sha256 = "sha256-064pr/eZk2HJ+XlJi9LiV/ky9ikbh2qsC0S18AEGxuE=";
-   };
- 
-   # Module doesn't have tests
+Reviewed-by: juliendehos <juliendehos@users.noreply.github.com>
