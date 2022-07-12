@@ -1,17 +1,23 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sonic-pi: 3.3.1 -> 4.0.3
-Date: Tue, 12 Jul 2022 16:18:40 +0000
-Message-ID: <180732.c1181976120@nixpkgs.nixlore.dev>
-In-Reply-To: <180732@nixpkgs.nixlore.dev>
-References: <180732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam/fhsenv.nix: Add libindicator-gtk2 and libdbusmenu-gtk2
+Date: Tue, 12 Jul 2022 16:48:43 +0000
+Message-ID: <181023.rc919196502@nixpkgs.nixlore.dev>
+In-Reply-To: <181023.rc918483183@nixpkgs.nixlore.dev>
+References: <181023@nixpkgs.nixlore.dev> <181023.rc918483183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180732#issuecomment-1181976120
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181023#discussion_r919196502
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just pushed the 4.0.1 update and added the patches to devendor aubio and qscintilla (~~which will be upstreamed soon~~ - PRs have been merged) and the PR to move most of the vendored dependency-building to the CMake build-time rather than in the `linux-prebuild.sh` script
+> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+> @@ -195,6 +195,8 @@ in buildFHSUserEnv rec {
+>      SDL2_ttf
+>      SDL2_mixer
+>      libappindicator-gtk2
+> +    libindicator-gtk2
+> +    libdbusmenu-gtk2
 
-In addition, I also added a `checkPhase` which run the same tests as the GitHub Actions CI workflow that Sonic Pi uses to run tests
+Thanks for doing that for me @SuperSandro2000 !
