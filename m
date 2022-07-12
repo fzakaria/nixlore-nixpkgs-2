@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] postgresql: Remove dev dependencies from closure
-Date: Tue, 12 Jul 2022 20:20:02 +0000
-Message-ID: <179962.c1182464062@nixpkgs.nixlore.dev>
-In-Reply-To: <179962@nixpkgs.nixlore.dev>
-References: <179962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phrase-cli: 2.4.4 -> 2.4.12
+Date: Tue, 12 Jul 2022 20:43:08 +0000
+Message-ID: <180024.merged.1657658588@nixpkgs.nixlore.dev>
+In-Reply-To: <180024@nixpkgs.nixlore.dev>
+References: <180024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179962#issuecomment-1182464062
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180024
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build postgresql_10 postgresql_11 postgresql_12 postgresql_13 postgresql_14
+Merged into master as a25b6fe9dac1ca0a813f3ed35c168fbd0207f89c.
