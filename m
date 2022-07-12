@@ -1,27 +1,15 @@
 From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] WIP: upgrade faust from qt4 to qt5
-Date: Tue, 12 Jul 2022 12:42:45 +0000
-Message-ID: <180387.rc918922337@nixpkgs.nixlore.dev>
-In-Reply-To: <180387.patch.d42e429910e0@nixpkgs.nixlore.dev>
-References: <180387@nixpkgs.nixlore.dev> <180387.patch.d42e429910e0@nixpkgs.nixlore.dev>
+Date: Tue, 12 Jul 2022 12:43:41 +0000
+Message-ID: <180387.r1035737706@nixpkgs.nixlore.dev>
+In-Reply-To: <180387@nixpkgs.nixlore.dev>
+References: <180387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180387#discussion_r918922337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180387#pullrequestreview-1035737706
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/faust/faust2alqt.nix b/pkgs/applications/audio/faust/faust2alqt.nix
-> @@ -1,15 +1,37 @@
-> [...]
->    ];
->  
-> +  dontWrapQtApps = true;
-> +
-> +  # Wrap the binary coming out of the the compilation script, so it knows QT_PLUGIN_PATH
-> +  wrapBinary = writeText "wrapBinary" ''
-> +    source ${makeWrapper}/nix-support/setup-hook
-> +    for p in $FILES; do
-
-skimming the script this gets appended to, I saw something like `$BINARIES`. why are we using FILES and not that?
+How do I test this? I don't really understand this software.
