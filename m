@@ -1,41 +1,53 @@
-From: "WhyNotHugo" <WhyNotHugo@users.noreply.github.com>
+From: "Hugo Osvaldo Barrera" <hugo@barrera.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.hare-vim: init at 2022-07-02
-Date: Tue, 12 Jul 2022 16:27:17 +0000
-Message-ID: <181246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.hare-vim: init at 2022-07-02
+Date: Tue, 12 Jul 2022 16:27:18 +0000
+Message-ID: <181246.patch.bfb4f73e5572@nixpkgs.nixlore.dev>
+In-Reply-To: <181246@nixpkgs.nixlore.dev>
+References: <181246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181246/commits/bfb4f73e5572f22e77e0e9c74f8be2c7b141f7fd
 X-GitHub-Login: WhyNotHugo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added a new vim plugin: hare-vim
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181246
-base-commit: 518e2f8fffc008e96b48507400899fcca9399576
+ pkgs/applications/editors/vim/plugins/generated.nix   | 11 +++++++++++
+ .../applications/editors/vim/plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index e78c3e6b5567..4a6c186148a6 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -3346,6 +3346,17 @@ final: prev:
+     meta.homepage = "https://github.com/junegunn/gv.vim/";
+   };
+ 
++  hare-vim = buildVimPluginFrom2Nix {
++    pname = "hare.vim";
++    version = "2022-07-02";
++    src = fetchgit {
++            url = "https://git.sr.ht/~sircmpwn/hare.vim";
++            rev = "5c758cdbbabd6e4ba92bced9428cd1fa4212f003";
++            sha256 = "0l1q9x1n30h32zfnd2krg3frywydfmb8ic05619pylamnyh4w918";
++        };
++    meta.homepage = "https://git.sr.ht/~sircmpwn/hare.vim";
++  };
++
+   harpoon = buildVimPluginFrom2Nix {
+     pname = "harpoon";
+     version = "2022-05-08";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 6dbc0a635cbd..da13e93f2e61 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -280,6 +280,7 @@ https://github.com/sainnhe/gruvbox-material/,,
+ https://github.com/ellisonleao/gruvbox.nvim/,,
+ https://github.com/sjl/gundo.vim/,,
+ https://github.com/junegunn/gv.vim/,,
++https://git.sr.ht/~sircmpwn/hare.vim,HEAD,
+ https://github.com/ThePrimeagen/harpoon/,,
+ https://github.com/neovimhaskell/haskell-vim/,,
+ https://github.com/travitch/hasksyn/,,
