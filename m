@@ -1,39 +1,67 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixos/documentation: Forward the specialArgs
-Date: Tue, 12 Jul 2022 12:37:36 +0000
-Message-ID: <181222.patch.e135c417bbaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixos/documentation: Make extraModules configurable
+Date: Tue, 12 Jul 2022 12:37:37 +0000
+Message-ID: <181222.patch.9a0b26b21626@nixpkgs.nixlore.dev>
 In-Reply-To: <181222@nixpkgs.nixlore.dev>
 References: <181222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181222/commits/e135c417bbaaaf29184004b132c74ae120ea17e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181222/commits/9a0b26b216264d6187b4b5dba5c51c5b50d825a9
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is necessary when generating the complete documenation for
-configurations that import modules from the module arguments.
 ---
- nixos/modules/misc/documentation.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/misc/documentation.nix | 13 +++++++++----
+ nixos/modules/module-list.nix        |  1 +
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-index b031ff2f2be2..0f82fa0472a1 100644
+index 0f82fa0472a1..b390da997772 100644
 --- a/nixos/modules/misc/documentation.nix
 +++ b/nixos/modules/misc/documentation.nix
-@@ -1,4 +1,4 @@
--{ config, options, lib, pkgs, utils, modules, baseModules, extraModules, modulesPath, ... }:
-+{ config, options, lib, pkgs, utils, modules, baseModules, extraModules, modulesPath, specialArgs, ... }:
+@@ -7,9 +7,6 @@ let
+   cfg = config.documentation;
+   allOpts = options;
  
- with lib;
+-  /* Modules for which to show options even when not imported. */
+-  extraDocModules = [ ../virtualisation/qemu-vm.nix ];
+-
+   canCacheDocs = m:
+     let
+       f = import m;
+@@ -23,7 +20,7 @@ let
  
-@@ -41,7 +41,7 @@ let
-           modules = [ {
-             _module.check = false;
-           } ] ++ docModules.eager;
--          specialArgs = {
-+          specialArgs = specialArgs // {
-             pkgs = scrubDerivations "pkgs" pkgs;
-             # allow access to arbitrary options for eager modules, eg for getting
-             # option types from lazy modules
+   docModules =
+     let
+-      p = partition canCacheDocs (baseModules ++ extraDocModules);
++      p = partition canCacheDocs (baseModules ++ cfg.nixos.extraModules);
+     in
+       {
+         lazy = p.right;
+@@ -236,6 +233,14 @@ in
+         '';
+       };
+ 
++      nixos.extraModules = mkOption {
++        type = types.listOf types.raw;
++        default = [];
++        description = ''
++          Modules for which to show options even when not imported.
++        '';
++      };
++
+       nixos.options.splitBuild = mkOption {
+         type = types.bool;
+         default = true;
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 034d6ba1f582..7865c4e03a6b 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1283,4 +1283,5 @@
+   ./virtualisation/waydroid.nix
+   ./virtualisation/xen-dom0.nix
+   ./virtualisation/xe-guest-utilities.nix
++  { documentation.nixos.extraModules = [ ./virtualisation/qemu-vm.nix ]; }
+ ]
