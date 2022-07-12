@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-iot: 2.5.1 -> 2.6.0
-Date: Tue, 12 Jul 2022 21:14:43 +0000
-Message-ID: <181275.patch.5f2c50c7df5e@nixpkgs.nixlore.dev>
-In-Reply-To: <181275@nixpkgs.nixlore.dev>
-References: <181275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.9 -> 9.2.10
+Date: Tue, 12 Jul 2022 21:15:28 +0000
+Message-ID: <181274.c1182507672@nixpkgs.nixlore.dev>
+In-Reply-To: <181274@nixpkgs.nixlore.dev>
+References: <181274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181275/commits/5f2c50c7df5e5c8eef6c323e719aa9b4f94b2c63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181274#issuecomment-1182507672
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-cloud-iot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 181274` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-iot/default.nix b/pkgs/development/python-modules/google-cloud-iot/default.nix
-index 77dd863f2b52..33da23b93ff4 100644
---- a/pkgs/development/python-modules/google-cloud-iot/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-iot/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-iot";
--  version = "2.5.1";
-+  version = "2.6.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Y71v505bwXEV1u28WFAHs12Qx0tKY7BDjFCc+oBgZcw=";
-+    sha256 = "sha256-XfF4+F4+LmRyxn8Zs3gI2RegFb3Y+uoAinEqcLeWCGM=";
-   };
- 
-   propagatedBuildInputs = [ grpc-google-iam-v1 google-api-core libcst proto-plus ];
+  16 packages built:
+
+- python310Packages.ailment
+- python310Packages.angr
+- python310Packages.angrcli
+- python310Packages.angrop
+- python310Packages.archinfo
+- python310Packages.claripy
+- python310Packages.cle
+- python310Packages.pyvex
+- python39Packages.ailment
+- python39Packages.angr
+- python39Packages.angrcli
+- python39Packages.angrop
+- python39Packages.archinfo
+- python39Packages.claripy
+- python39Packages.cle
+- python39Packages.pyvex
