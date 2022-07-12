@@ -1,31 +1,19 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zen-kernels: add pedrohlc as maintainer
-Date: Tue, 12 Jul 2022 12:06:56 +0000
-Message-ID: <181215.patch.c2fa5569a0a5@nixpkgs.nixlore.dev>
-In-Reply-To: <181215@nixpkgs.nixlore.dev>
-References: <181215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.29.1 -> 0.29.2
+Date: Tue, 12 Jul 2022 12:12:38 +0000
+Message-ID: <181156.c1181684276@nixpkgs.nixlore.dev>
+In-Reply-To: <181156@nixpkgs.nixlore.dev>
+References: <181156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181215/commits/c2fa5569a0a575e9ac3f8551f20bbcc6e9eb18be
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181156#issuecomment-1181684276
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 181156` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index caf4cee54808..1e9ca540ea9f 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -32,7 +32,7 @@ let
- 
-     extraMeta = {
-       branch = lib.versions.majorMinor version + "/master";
--      maintainers = with lib.maintainers; [ atemu andresilva psydvl ];
-+      maintainers = with lib.maintainers; [ atemu andresilva pedrohlc psydvl ];
-       description = "Built using the best configuration and kernel sources for desktop, multimedia, and gaming workloads." +
-         lib.optionalString isLqx " (Same as linux_zen but less aggressive release schedule)";
-     };
+  1 package built:
+
+- trivy
