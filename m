@@ -1,40 +1,20 @@
-From: "Jiajie Chen" <c@jia.je>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libressl: fix build on aarch64-darwin
-Date: Tue, 12 Jul 2022 14:39:04 +0000
-Message-ID: <181239.patch.c77489d52433@nixpkgs.nixlore.dev>
-In-Reply-To: <181239@nixpkgs.nixlore.dev>
-References: <181239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] fprintd-tod: fix build
+Date: Tue, 12 Jul 2022 14:39:15 +0000
+Message-ID: <181240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181239/commits/c77489d524339f28b805f0643413d37db1e3074a
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181240
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply upstream pr to fix endian.h detection on aarch64-darwin.
+Bot-based backport to `release-22.05`, triggered by a label in #180253.
 
-Fix issue #181187.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/development/libraries/libressl/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index 8ec7b2b87f5f..82974fe07283 100644
---- a/pkgs/development/libraries/libressl/default.nix
-+++ b/pkgs/development/libraries/libressl/default.nix
-@@ -92,5 +92,14 @@ in {
-   libressl_3_5 = generic {
-     version = "3.5.3";
-     hash = "sha256-OrXl6u9pziDGsXDuZNeFtCI19I8uYrCV/KXXtmcriyg=";
-+
-+    patches = [
-+      # Fix endianness detection on aarch64-darwin, issue #181187
-+      (fetchpatch {
-+        name = "fix-endian-header-detection.patch";
-+        url = "https://patch-diff.githubusercontent.com/raw/libressl-portable/portable/pull/771.patch";
-+        sha256 = "sha256-in5U6+sl0HB9qMAtUL6Py4X2rlv0HsqRMIQhhM1oThE=";
-+      })
-+    ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/181240
+base-commit: b8720c8492d2ad2f892a6e0a0064d6da2969aba4
