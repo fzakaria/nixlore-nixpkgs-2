@@ -1,63 +1,23 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "danielphan2003" <danielphan2003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono: 6.12.0.122 -> 6.12.0.182
-Date: Wed, 13 Jul 2022 01:12:55 +0000
-Message-ID: <181051.c1182652578@nixpkgs.nixlore.dev>
-In-Reply-To: <181051@nixpkgs.nixlore.dev>
-References: <181051@nixpkgs.nixlore.dev>
+Subject: Re: Package request: swhkd
+Date: Wed, 13 Jul 2022 01:14:03 +0000
+Message-ID: <180942.c1182653135@nixpkgs.nixlore.dev>
+In-Reply-To: <180942@nixpkgs.nixlore.dev>
+References: <180942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181051#issuecomment-1182652578
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180942#issuecomment-1182653135
+X-GitHub-Login: danielphan2003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 181051` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+I have a WIP here https://github.com/danielphan2003/flk/tree/4ec3c59ed5d3ab1f9d7341dc9d6197c9f84adc37/pkgs/applications/window-managers/swhkd. Here is some TODOs:
+- [ ] Get swhkd to terminate without needing sudo (`pkill -HUP swhkd` doesn't help)
+- [ ] Add a proper module
+- [ ] Set specific keyboards to listen to (`swhkd --device ...`)
+- [ ] Notice if swhkd doesn't work after USB devices have changed and restart the service automatically (`serviceConfig.Restart = "always"`?)
+- [ ] Double check how the polkit action is installed
+- [ ] Clean up chmods and path substituting commands
 
-  2 packages marked as broken and skipped:
-
-- python310Packages.pythonnet
-- python39Packages.pythonnet
-
-  3 packages failed to build:
-
-- haxePackages.hxcs
-- jellyfin
-- netcoredbg
-
-  34 packages built:
-
-- boogie
-- ckan
-- dafny
-- dotnetPackages.FuzzyLogicLibrary
-- dotnetPackages.MaxMindDb
-- dotnetPackages.MaxMindGeoIP2
-- dotnetPackages.MonoNat
-- dotnetPackages.NUnit
-- dotnetPackages.NUnit3
-- dotnetPackages.NUnitConsole
-- dotnetPackages.NUnitRunners
-- dotnetPackages.NewtonsoftJson
-- dotnetPackages.Nuget
-- dotnetPackages.OpenNAT
-- dotnetPackages.Paket
-- dotnetPackages.RestSharp
-- dotnetPackages.SharpFont
-- dotnetPackages.SharpZipLib
-- dotnetPackages.SmartIrc4net
-- dotnetPackages.StyleCopMSBuild
-- dotnetPackages.StyleCopPlusMSBuild
-- dotnetbuildhelpers
-- duplicati
-- formula
-- fsharp
-- jackett
-- lidarr
-- mission-planner
-- mono
-- natural-docs
-- omnisharp-roslyn
-- pash
-- sonarr
-- vintagestory
+Even though it is kinda stable enough for me, I would love to have any suggestions for progress.
