@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "iosmanthus" <iosmanthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.23.3 -> 1.23.4
-Date: Wed, 13 Jul 2022 08:52:21 +0000
-Message-ID: <181332.c1182950804@nixpkgs.nixlore.dev>
-In-Reply-To: <181332@nixpkgs.nixlore.dev>
-References: <181332@nixpkgs.nixlore.dev>
+Subject: Re: Telegram on Wayland doesnt use system cursor theme.
+Date: Wed, 13 Jul 2022 08:53:26 +0000
+Message-ID: <181176.c1182951892@nixpkgs.nixlore.dev>
+In-Reply-To: <181176@nixpkgs.nixlore.dev>
+References: <181176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181332#issuecomment-1182950804
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181176#issuecomment-1182951892
+X-GitHub-Login: iosmanthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 181332` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- deno
+Same issue is encountered in xorg + i3. I currently pinned `tdesktop` package to commit: 0c3bf3a5c3ab6be29138b88900c417660a284fbd to workaround this issue.
