@@ -1,24 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] postgresql: Remove dev dependencies from closure
-Date: Wed, 13 Jul 2022 14:14:09 +0000
-Message-ID: <179962.rc920132509@nixpkgs.nixlore.dev>
-In-Reply-To: <179962.rc920015540@nixpkgs.nixlore.dev>
-References: <179962@nixpkgs.nixlore.dev> <179962.rc920015540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django: fix build with gdal and use correct geos version
+Date: Wed, 13 Jul 2022 20:22:10 +0000
+Message-ID: <179985.c1183640865@nixpkgs.nixlore.dev>
+In-Reply-To: <179985@nixpkgs.nixlore.dev>
+References: <179985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179962#discussion_r920132509
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179985#issuecomment-1183640865
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/4.2.nix b/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/4.2.nix
-> @@ -0,0 +1,42 @@
-> +{ lib, stdenv, fetchurl, unzip }:
-> +
-> +let
-> +
-> +  src = fetchurl {
-> +    url = "http://www.oasis-open.org/docbook/sgml/4.2/docbook-4.2.zip";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This is fixed version of an ancient standard, there will be no updates.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/993
