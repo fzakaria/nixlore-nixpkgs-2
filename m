@@ -1,27 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/aesmd: add qcnl config
-Date: Wed, 13 Jul 2022 15:12:41 +0000
-Message-ID: <181347.rc920201291@nixpkgs.nixlore.dev>
-In-Reply-To: <181347.rc920082620@nixpkgs.nixlore.dev>
-References: <181347@nixpkgs.nixlore.dev> <181347.rc920082620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emscriptenStdenv: document .emscriptencache
+Date: Wed, 13 Jul 2022 15:15:51 +0000
+Message-ID: <181363.c1183354056@nixpkgs.nixlore.dev>
+In-Reply-To: <181363@nixpkgs.nixlore.dev>
+References: <181363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181347#discussion_r920201291
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181363#issuecomment-1183354056
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/aesmd.nix b/nixos/modules/services/security/aesmd.nix
-> @@ -148,8 +252,16 @@ in
-> [...]
->              # Hardcoded path AESM_CONFIG_FILE in psw/ae/aesm_service/source/utils/aesm_config.cpp
-> -            "${configFile}:/etc/aesmd.conf"
-> -          ];
-> +            "${aesmdConfigFile}:/etc/aesmd.conf"
-> +          ]
-> +          ++ optional (!isNull cfg.qcnl.settings) (let
-> +            toSnakeCase = replaceStrings upperChars (map (s: "_${s}") lowerChars);
-> +            qcnlConfig = builtins.toJSON (mapAttrs' (name: value: nameValuePair (toSnakeCase name) value) (filterAttrs (n: v: !isNull v) cfg.qcnl.settings));
-
-Fine for me 👍🏻
+@pca006132
