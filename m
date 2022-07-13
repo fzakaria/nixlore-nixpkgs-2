@@ -1,17 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/61] go,goBuildModules: bump default go version to 1.18
-Date: Tue, 12 Jul 2022 21:35:57 +0000
-Message-ID: <179622.c1182522493@nixpkgs.nixlore.dev>
-In-Reply-To: <179622@nixpkgs.nixlore.dev>
-References: <179622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (craftos-pc): 2.4.5 -> 2.6.6
+Date: Wed, 13 Jul 2022 05:08:31 +0000
+Message-ID: <179753.c1182772067@nixpkgs.nixlore.dev>
+In-Reply-To: <179753@nixpkgs.nixlore.dev>
+References: <179753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179622#issuecomment-1182522493
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179753#issuecomment-1182772067
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Those failed due to a full disk ...
+Result of `nixpkgs-review pr 179753` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No. I have checked several of them and they are actually broken.
+  1 package built:
+
+- craftos-pc
