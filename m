@@ -1,15 +1,15 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] realmd: init
-Date: Wed, 13 Jul 2022 14:19:56 +0000
-Message-ID: <181145.c1183287374@nixpkgs.nixlore.dev>
-In-Reply-To: <181145@nixpkgs.nixlore.dev>
-References: <181145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] haskellPackages: update stackage and hackage
+Date: Wed, 13 Jul 2022 14:23:23 +0000
+Message-ID: <181288.c1183291677@nixpkgs.nixlore.dev>
+In-Reply-To: <181288@nixpkgs.nixlore.dev>
+References: <181288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181145#issuecomment-1183287374
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181288#issuecomment-1183291677
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/181366
+`error: attribute 'brick_0_71_1' missing`
