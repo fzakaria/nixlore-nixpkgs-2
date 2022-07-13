@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] remote-touchpad: 1.2.0 -> 1.2.1
-Date: Wed, 13 Jul 2022 12:01:00 +0000
-Message-ID: <178377.merged.1657713660@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jul 2022 12:06:12 +0000
+Message-ID: <178377.c1183138442@nixpkgs.nixlore.dev>
 In-Reply-To: <178377@nixpkgs.nixlore.dev>
 References: <178377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178377
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178377#issuecomment-1183138442
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b133dacbf69c71e723457ca92af264a4ee7d0c89.
+Successfully created backport PR #181356 for `release-22.05`.
