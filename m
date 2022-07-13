@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-22.05] nixos/ipfs: Only set ReadWritePaths when hardened
-Date: Tue, 12 Jul 2022 23:01:31 +0000
-Message-ID: <179463.merged.1657666891@nixpkgs.nixlore.dev>
-In-Reply-To: <179463@nixpkgs.nixlore.dev>
-References: <179463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hadoop: security updates
+Date: Wed, 13 Jul 2022 06:38:38 +0000
+Message-ID: <179461.merged.1657694318@nixpkgs.nixlore.dev>
+In-Reply-To: <179461@nixpkgs.nixlore.dev>
+References: <179461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179463
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179461
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as c944d18cbd2a3360b9cd6f8ef9d1103161b234df.
+Merged into master as 5f49efd32fad03e7bbc694f9f5f3f6b02125e14b.
