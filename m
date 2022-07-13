@@ -1,19 +1,20 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keyd: init at 2.4.1
-Date: Wed, 13 Jul 2022 16:15:24 +0000
-Message-ID: <181361.c1183419694@nixpkgs.nixlore.dev>
-In-Reply-To: <181361@nixpkgs.nixlore.dev>
-References: <181361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] vmware-horizon-client: use legacy UI
+Date: Wed, 13 Jul 2022 16:18:37 +0000
+Message-ID: <181376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181361#issuecomment-1183419694
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181376
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 181361` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.05`, triggered by a label in #181369.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- keyd
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181376
+base-commit: 365e1b3a859281cf11b94f87231adeabbdd878a2
