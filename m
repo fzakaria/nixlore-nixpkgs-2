@@ -1,67 +1,15 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libevent: fix build with libressl 3.5.x
-Date: Wed, 13 Jul 2022 16:02:37 +0000
-Message-ID: <181375.patch.a59654ade0f1@nixpkgs.nixlore.dev>
-In-Reply-To: <181375@nixpkgs.nixlore.dev>
-References: <181375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keyd: init at 2.4.1
+Date: Wed, 13 Jul 2022 16:10:47 +0000
+Message-ID: <181361.c1183414932@nixpkgs.nixlore.dev>
+In-Reply-To: <181361@nixpkgs.nixlore.dev>
+References: <181361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181375/commits/a59654ade0f13498c7dc907f320d80790b0bb9b4
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181361#issuecomment-1183414932
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libevent/default.nix            | 23 +++++++++++--------
- 1 file changed, 13 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/libraries/libevent/default.nix b/pkgs/development/libraries/libevent/default.nix
-index 24ded54d8e97..bd5edec68a06 100644
---- a/pkgs/development/libraries/libevent/default.nix
-+++ b/pkgs/development/libraries/libevent/default.nix
-@@ -1,9 +1,8 @@
- { lib, stdenv, fetchurl, findutils, fixDarwinDylibNames
--, sslSupport? true, openssl
-+, sslSupport ? true, openssl
-+, fetchpatch
- }:
- 
--assert sslSupport -> openssl != null;
--
- stdenv.mkDerivation rec {
-   pname = "libevent";
-   version = "2.1.12";
-@@ -13,6 +12,14 @@ stdenv.mkDerivation rec {
-     sha256 = "1fq30imk8zd26x8066di3kpc5zyfc5z6frr3zll685zcx4dxxrlj";
-   };
- 
-+  patches = [
-+    # Don't define BIO_get_init() for LibreSSL 3.5+
-+    (fetchpatch {
-+      url = "https://github.com/libevent/libevent/commit/883630f76cbf512003b81de25cd96cb75c6cf0f9.patch";
-+      sha256 = "sha256-VPJqJUAovw6V92jpqIXkIR1xYGbxIWxaHr8cePWI2SU=";
-+    })
-+  ];
-+
-   preConfigure = lib.optionalString (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11") ''
-     MACOSX_DEPLOYMENT_TARGET=10.16
-   '';
-@@ -27,14 +34,10 @@ stdenv.mkDerivation rec {
-     ++ lib.optional sslSupport "openssl"
-     ;
- 
--  nativeBuildInputs = []
--    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
--    ;
-+  nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
- 
--  buildInputs = []
--    ++ lib.optional sslSupport openssl
--    ++ lib.optional stdenv.isCygwin findutils
--    ;
-+  buildInputs = lib.optional sslSupport openssl
-+    ++ lib.optional stdenv.isCygwin findutils;
- 
-   doCheck = false; # needs the net
- 
+Please take a look at https://github.com/NixOS/nixpkgs/pull/158793 (and https://github.com/NixOS/nixpkgs/pull/158489 before that). I agree that we can merge the package now and the module later, but would be nice to also get the module working.
