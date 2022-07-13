@@ -1,17 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "hab25" <hab25@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] qt6: init at 6.2.0
-Date: Thu, 05 May 2022 08:51:39 +0000
-Message-ID: <141883.c1118317863@nixpkgs.nixlore.dev>
-In-Reply-To: <141883@nixpkgs.nixlore.dev>
-References: <141883@nixpkgs.nixlore.dev>
+Subject: Re: Can't run JetBrains products.
+Date: Wed, 13 Jul 2022 00:35:35 +0000
+Message-ID: <141625.c1182634385@nixpkgs.nixlore.dev>
+In-Reply-To: <141625@nixpkgs.nixlore.dev>
+References: <141625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#issuecomment-1118317863
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141625#issuecomment-1182634385
+X-GitHub-Login: hab25
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closing in favor of #169296 
-
-keeping the branch [qt-6-init](https://github.com/milahu/nixpkgs/tree/qt-6-init)
+unstale
