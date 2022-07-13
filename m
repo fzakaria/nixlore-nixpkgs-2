@@ -1,41 +1,15 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cachix-agent: allow restarts now that deployments are subprocesses
-Date: Wed, 13 Jul 2022 14:17:18 +0000
-Message-ID: <181367.patch.c46a3dc50aa7@nixpkgs.nixlore.dev>
-In-Reply-To: <181367@nixpkgs.nixlore.dev>
-References: <181367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] realmd: init
+Date: Wed, 13 Jul 2022 14:19:56 +0000
+Message-ID: <181145.c1183287374@nixpkgs.nixlore.dev>
+In-Reply-To: <181145@nixpkgs.nixlore.dev>
+References: <181145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181367/commits/c46a3dc50aa7c89cca3fd7245d84c0dcb7f4de1c
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181145#issuecomment-1183287374
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/system/cachix-agent/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/system/cachix-agent/default.nix b/nixos/modules/services/system/cachix-agent/default.nix
-index 3d2e9bc374ba..ed37c5784ce1 100644
---- a/nixos/modules/services/system/cachix-agent/default.nix
-+++ b/nixos/modules/services/system/cachix-agent/default.nix
-@@ -52,12 +52,15 @@ in {
-       path = [ config.nix.package ];
-       wantedBy = [ "multi-user.target" ];
- 
--      # don't restart while changing
--      restartIfChanged = false;
-+      # Cachix requires $USER to be set
-+      environment.USER = "root";
-+
-+      # don't stop the service if the unit disappears
-       unitConfig.X-StopOnRemoval = false;
- 
--      environment.USER = "root";
-       serviceConfig = {
-+        # we don't want to kill children processes as those are deployments
-+        KillMode = "process";
-         Restart = "on-failure";
-         EnvironmentFile = cfg.credentialsFile;
-         ExecStart = "${cfg.package}/bin/cachix ${lib.optionalString cfg.verbose "--verbose"} deploy agent ${cfg.name} ${if cfg.profile != null then profile else ""}";
+https://github.com/NixOS/nixpkgs/pull/181366
