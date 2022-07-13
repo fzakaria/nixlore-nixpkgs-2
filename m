@@ -1,15 +1,27 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adcli: init at 0.9.1
-Date: Wed, 13 Jul 2022 04:28:17 +0000
-Message-ID: <181261.c1182752807@nixpkgs.nixlore.dev>
-In-Reply-To: <181261@nixpkgs.nixlore.dev>
-References: <181261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-sso-cli: wrap with xdg-utils
+Date: Wed, 13 Jul 2022 04:40:06 +0000
+Message-ID: <181089.rc919640372@nixpkgs.nixlore.dev>
+In-Reply-To: <181089.rc919369777@nixpkgs.nixlore.dev>
+References: <181089@nixpkgs.nixlore.dev> <181089.rc919369777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181261#issuecomment-1182752807
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181089#discussion_r919640372
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks great. Works as expected.
+> diff --git a/pkgs/tools/admin/aws-sso-cli/default.nix b/pkgs/tools/admin/aws-sso-cli/default.nix
+> @@ -1,25 +1,33 @@
+> [...]
+> -      homepage = "https://github.com/synfinatic/aws-sso-cli";
+> -      description = "AWS SSO CLI is a secure replacement for using the aws configure sso wizard";
+> -      license = licenses.gpl3Plus;
+> -      maintainers = with maintainers; [ devusb ];
+> -      mainProgram = "aws-sso";
+> -    };
+> +  postInstall = ''
+> +    makeWrapper $out/bin/cmd $out/bin/aws-sso \
+
+Could you explain your concern in more details? I mean the wrapper with the proper name is there and it executes the binary setting the required PATH variable, why does the binary name matter? `makeWrapper` renames the binary anyway, doesn't it? 🤔
