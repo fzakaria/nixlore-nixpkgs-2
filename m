@@ -1,186 +1,140 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python310Packages.dm-haiku: 0.0.6 -> 0.0.7
-Date: Wed, 13 Jul 2022 07:51:05 +0000
-Message-ID: <181326.patch.1aa61cfccadb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python310Packages.bsuite: init at 0.3.5
+Date: Wed, 13 Jul 2022 07:51:06 +0000
+Message-ID: <181326.patch.2b2eb63ca0fa@nixpkgs.nixlore.dev>
 In-Reply-To: <181326@nixpkgs.nixlore.dev>
 References: <181326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181326/commits/1aa61cfccadba0e85b58201f7833c3f15a79101a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181326/commits/2b2eb63ca0fa01252decd2e8af0d59daa80d0f43
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dm-haiku/default.nix       | 59 ++++++----------
- .../python-modules/dm-haiku/tests.nix         | 68 +++++++++++++++++++
- 2 files changed, 89 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/development/python-modules/dm-haiku/tests.nix
+ .../python-modules/bsuite/default.nix         | 101 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 103 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bsuite/default.nix
 
-diff --git a/pkgs/development/python-modules/dm-haiku/default.nix b/pkgs/development/python-modules/dm-haiku/default.nix
-index 2c4c24b93670..87de983330c2 100644
---- a/pkgs/development/python-modules/dm-haiku/default.nix
-+++ b/pkgs/development/python-modules/dm-haiku/default.nix
-@@ -1,66 +1,49 @@
- { buildPythonPackage
--, chex
--, cloudpickle
--, dill
--, dm-tree
- , fetchFromGitHub
--, jaxlib
--, jmp
-+, callPackage
- , lib
--, pytest-xdist
--, pytestCheckHook
-+, jmp
- , tabulate
--, tensorflow
-+, jaxlib
- }:
- 
- buildPythonPackage rec {
-   pname = "dm-haiku";
--  version = "0.0.6";
-+  version = "0.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "deepmind";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-qvKMeGPiWXvvyV+GZdTWdsC6Wp08AmP8nDtWk7sZtqM=";
-+    hash = "sha256-Qa3g3vOPZJt/wBjjuZHAcFUz/gwN/yvirV/8V9CnIko=";
-   };
- 
--  propagatedBuildInputs = [
--    jmp
--    tabulate
-+  outputs = [
-+    "out"
-+    "testsout"
-   ];
- 
--  checkInputs = [
--    chex
--    cloudpickle
--    dill
--    dm-tree
-+  propagatedBuildInputs = [
-     jaxlib
--    pytest-xdist
--    pytestCheckHook
--    tensorflow
-+    jmp
-+    tabulate
-   ];
- 
-   pythonImportsCheck = [
-     "haiku"
-   ];
- 
--  disabledTestPaths = [
--    # These tests require `bsuite` which isn't packaged in `nixpkgs`.
--    "examples/impala_lite_test.py"
--    "examples/impala/actor_test.py"
--    "examples/impala/learner_test.py"
--    # This test breaks on multiple cases with TF-related errors,
--    # likely that's the reason the upstream uses TF-nightly for tests?
--    # `nixpkgs` doesn't have the corresponding TF version packaged.
--    "haiku/_src/integration/jax2tf_test.py"
--    # `TypeError: lax.conv_general_dilated requires arguments to have the same dtypes, got float32, float16`.
--    "haiku/_src/integration/numpy_inputs_test.py"
--  ];
-+  postInstall = ''
-+    mkdir $testsout
-+    cp -R examples $testsout/examples
-+  '';
- 
--  disabledTests = [
--    # See https://github.com/deepmind/dm-haiku/issues/366.
--    "test_jit_Recurrent"
--  ];
-+  # check in passthru.tests.pytest to escape infinite recursion with bsuite
-+  doCheck = false;
-+
-+  passthru.tests = {
-+    pytest = callPackage ./tests.nix { };
-+  };
- 
-   meta = with lib; {
-     description = "Haiku is a simple neural network library for JAX developed by some of the authors of Sonnet.";
-diff --git a/pkgs/development/python-modules/dm-haiku/tests.nix b/pkgs/development/python-modules/dm-haiku/tests.nix
+diff --git a/pkgs/development/python-modules/bsuite/default.nix b/pkgs/development/python-modules/bsuite/default.nix
 new file mode 100644
-index 000000000000..93a4f3cd4795
+index 000000000000..c577e6142f44
 --- /dev/null
-+++ b/pkgs/development/python-modules/dm-haiku/tests.nix
-@@ -0,0 +1,68 @@
-+{ stdenv
++++ b/pkgs/development/python-modules/bsuite/default.nix
+@@ -0,0 +1,101 @@
++{ lib
++, fetchPypi
 +, buildPythonPackage
-+, dm-haiku
-+, chex
-+, cloudpickle
-+, dill
-+, dm-tree
-+, jaxlib
-+, pytest-xdist
-+, pytestCheckHook
-+, tensorflow
-+, bsuite
 +, frozendict
++, termcolor
++, matplotlib
++, gym
++, pandas
++, scipy
++, absl-py
 +, dm-env
++, plotnine
 +, scikitimage
-+, rlax
-+, distrax
++, dm-tree
++, patsy
 +, tensorflow-probability
-+, optax }:
++, dm-haiku
++, statsmodels
++, mizani
++, trfl
++, optax
++, pytestCheckHook
++, dm-sonnet }:
 +
 +buildPythonPackage rec {
-+  pname = "dm-haiku-tests";
-+  inherit (dm-haiku) version;
++  pname = "bsuite";
++  version = "0.3.5";
 +
-+  src = dm-haiku.testsout;
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-ak9McvXl7Nz5toUaPaRaJek9lurxiQiIW209GnZEjX0=";
++  };
 +
-+  dontBuild = true;
-+  dontInstall = true;
-+
-+  checkInputs = [
-+    bsuite
-+    chex
-+    cloudpickle
-+    dill
-+    distrax
++  buildInputs = [
++    absl-py
 +    dm-env
-+    dm-haiku
 +    dm-tree
 +    frozendict
-+    jaxlib
-+    pytest-xdist
-+    pytestCheckHook
-+    optax
-+    rlax
++    gym
++    matplotlib
++    mizani
++    pandas
++    patsy
++    plotnine
 +    scikitimage
-+    tensorflow
++    scipy
++    statsmodels
++    termcolor
++  ];
++
++  checkInputs = [
++    dm-haiku
++    dm-sonnet
++    optax
++    pytestCheckHook
 +    tensorflow-probability
++    trfl
++  ];
++
++  pythonImportsCheck = [
++    "bsuite"
++  ];
++
++  disabledTestPaths = [
++    # Disabled because tests require module rlax but this results in infinite
++    # recursion error
++    "bsuite/baselines/jax/actor_critic/run_test.py"
++    "bsuite/baselines/jax/actor_critic_rnn/run_test.py"
++    "bsuite/baselines/jax/boot_dqn/run_test.py"
++    "bsuite/baselines/jax/dqn/run_test.py"
 +  ];
 +
 +  disabledTests = [
-+    # See https://github.com/deepmind/dm-haiku/issues/366.
-+    "test_jit_Recurrent"
-+    # Assertion errors
-+    "test_connect_conv_padding_function_same0"
-+    "test_connect_conv_padding_function_valid0"
-+    "test_connect_conv_padding_function_same1"
-+    "test_connect_conv_padding_function_same2"
-+    "test_connect_conv_padding_function_valid1"
-+    "test_connect_conv_padding_function_valid2"
-+    "test_invalid_axis_ListString"
-+    "test_invalid_axis_String"
-+    "test_simple_case"
-+    "test_simple_case_with_scale"
-+    "test_slice_axis"
-+    "test_zero_inputs"
++    # Tests require network connection
++    "test_run9"
++    "test_longer_action_sequence"
++    "test_reset"
++    "test_step_after_reset"
++    "test_step_on_fresh_environment"
++    "test_longer_action_sequence"
++    "test_reset"
++    "test_step_after_reset"
++    "test_step_on_fresh_environment"
++    "test_longer_action_sequence"
++    "test_reset"
++    "test_step_after_reset"
++    "test_step_on_fresh_environment"
++    "test_logger"
++    "test_episode_truncation"
 +  ];
 +
++  meta = with lib; {
++    description = ''
++      Core RL Behaviour Suite. A collection of reinforcement learning
++      experiments
++    '';
++    homepage = "https://github.com/deepmind/bsuite";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ onny ];
++  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index df044ef44b38..219f4a635db9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1424,6 +1424,8 @@ in {
+ 
+   bson = callPackage ../development/python-modules/bson { };
+ 
++  bsuite = callPackage ../development/python-modules/bsuite { };
++
+   btchip = callPackage ../development/python-modules/btchip { };
+ 
+   bt-proximity = callPackage ../development/python-modules/bt-proximity { };
