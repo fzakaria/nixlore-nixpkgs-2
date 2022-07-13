@@ -1,34 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5.15: restore the version override
-Date: Wed, 13 Jul 2022 11:58:57 +0000
-Message-ID: <181355.patch.9b817daa229d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.15: restore the version override
+Date: Wed, 13 Jul 2022 11:59:23 +0000
+Message-ID: <181355.merged.1657713563@nixpkgs.nixlore.dev>
 In-Reply-To: <181355@nixpkgs.nixlore.dev>
 References: <181355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181355/commits/9b817daa229d574db77e37f1d1b03c96fe6dd088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181355
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am bad at this.
----
- pkgs/development/libraries/qt-5/5.15/srcs.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/qt-5/5.15/srcs.nix b/pkgs/development/libraries/qt-5/5.15/srcs.nix
-index 353eff10f259..5ca033816181 100644
---- a/pkgs/development/libraries/qt-5/5.15/srcs.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/srcs.nix
-@@ -2,7 +2,9 @@
- 
- let
-   version = "5.15.5";
--  overrides = {};
-+  overrides = {
-+    qtscript.version = "5.15.4";
-+  };
- 
-   mk = name: args:
-     let
+Merged into staging as 9a9222d0a60aa6a21308ca69142db69d80f7854b.
