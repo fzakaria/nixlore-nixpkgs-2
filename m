@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hadoop: security updates
-Date: Wed, 13 Jul 2022 11:59:19 +0000
-Message-ID: <179461.c1183131953@nixpkgs.nixlore.dev>
-In-Reply-To: <179461@nixpkgs.nixlore.dev>
-References: <179461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] eventstore: 5.0.8 -> 21.10.5, refactor to use buildDotnetModule
+Date: Wed, 13 Jul 2022 12:18:24 +0000
+Message-ID: <179187.rc920009069@nixpkgs.nixlore.dev>
+In-Reply-To: <179187.rc912892621@nixpkgs.nixlore.dev>
+References: <179187@nixpkgs.nixlore.dev> <179187.rc912892621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179461#issuecomment-1183131953
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179187#discussion_r920009069
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/servers/nosql/eventstore/default.nix b/pkgs/servers/nosql/eventstore/default.nix
+> @@ -1,72 +1,79 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "EventStore";
+>      repo = "EventStore";
+>      rev = "oss-v${version}";
+> -    sha256 = "021m610gzmrp2drywl1q3y6xxpy4qayn580d855ag952z9s6w9nj";
+> +    sha256 = "sha256-uUDjTGCiQgXmvOUsujIA0JkGQGuw9U4zLKDP1WIFq1o=";
+> +    leaveDotGit = true;
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-179461-to-release-22.05 origin/release-22.05
-cd .worktree/backport-179461-to-release-22.05
-git checkout -b backport-179461-to-release-22.05
-ancref=$(git merge-base e94f1b45efd69a6ad89b28dd4944a2bc6e825007 136574f2a3bb8800344cc7e14f21589cb858ecba)
-git cherry-pick -x $ancref..136574f2a3bb8800344cc7e14f21589cb858ecba
-```
+Could we hardcode that to a version with fake-git? leaving .git in is not great for reproducibility.
