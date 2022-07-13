@@ -1,36 +1,43 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] hadoop: security updates
-Date: Wed, 13 Jul 2022 11:13:18 +0000
-Message-ID: <181344.c1183090664@nixpkgs.nixlore.dev>
-In-Reply-To: <181344@nixpkgs.nixlore.dev>
-References: <181344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos: Pulse without pulseaudio
+Date: Wed, 13 Jul 2022 11:15:21 +0000
+Message-ID: <181350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181344#issuecomment-1183090664
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181350
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-shell -p nixpkgs-review --run "nixpkgs-review pr 181344"
-$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs release-22.05:refs/nixpkgs-review/0 pull/181344/head:refs/nixpkgs-review/1
-$ git worktree add /home/illustris/.cache/nixpkgs-review/pr-181344-2/nixpkgs 365e1b3a859281cf11b94f87231adeabbdd878a2
-Preparing worktree (detached HEAD 365e1b3a859)
-Updating files: 100% (30663/30663), done.
-HEAD is now at 365e1b3a859 Merge #180752: staging-next-22.05 - iteration 4
-$ git merge --no-commit --no-ff 8eee2ef95db2f820aa6c6f75f01e9f1010bda2cd
-Automatic merge went well; stopped before committing as requested
-$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/illustris/.cache/nixpkgs-review/pr-181344-2/build.nix
+###### Description of changes
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/181344
+Make NixOS not care what implements the pulseaudio protocol.
 
-2 packages marked as broken and skipped:
-spark2 spark_2_4
+On XFCE this adds the volume control panel widget to systems that run pipewire with pulse enabled.
 
-10 packages built:
-hadoop hadoop2 hadoop_3_2 pig python310Packages.dask-yarn python310Packages.skein python39Packages.dask-yarn python39Packages.skein spark spark_3_1
+###### Things done
 
-$ nix-shell /home/illustris/.cache/nixpkgs-review/pr-181344-2/shell.nix
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181350
+base-commit: ab82a9612aa45284d4adf69ee81871a389669a9e
