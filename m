@@ -1,60 +1,23 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vmware-horizon-client: use legacy UI
-Date: Wed, 13 Jul 2022 15:03:27 +0000
-Message-ID: <181369.patch.3e5fba739b6c@nixpkgs.nixlore.dev>
-In-Reply-To: <181369@nixpkgs.nixlore.dev>
-References: <181369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emscripten: 3.1.14 -> 3.1.15
+Date: Wed, 13 Jul 2022 15:09:42 +0000
+Message-ID: <181362.c1183347113@nixpkgs.nixlore.dev>
+In-Reply-To: <181362@nixpkgs.nixlore.dev>
+References: <181362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181369/commits/3e5fba739b6c8785dc8ba696af79cbab176c3204
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181362#issuecomment-1183347113
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../remote/vmware-horizon-client/default.nix           | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 181362` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
-index f3461a426586..fa082b745a29 100644
---- a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
-+++ b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
-@@ -18,7 +18,9 @@ let
- 
-   # For USB support, ensure that /var/run/vmware/<YOUR-UID>
-   # exists and is owned by you. Then run vmware-usbarbitrator as root.
--  bins = [ "vmware-view" "vmware-usbarbitrator" ];
-+  bins = [ "vmware-view" "vmware-view-legacy" "vmware-usbarbitrator" ];
-+
-+  mainProgram = "vmware-view-legacy";
- 
-   # This forces the default GTK theme (Adwaita) because Horizon is prone to
-   # UI usability issues when using non-default themes, such as Adwaita-dark.
-@@ -30,7 +32,7 @@ let
-   '';
- 
-   vmwareHorizonClientFiles = stdenv.mkDerivation {
--    name = "vmwareHorizonClientFiles";
-+    pname = "vmware-horizon-files";
-     inherit version;
-     src = fetchurl {
-       url = "https://download3.vmware.com/software/CART23FQ1_LIN_2203_TARBALL/VMware-Horizon-Client-Linux-2203-8.5.0-19586897.tar.gz";
-@@ -104,7 +106,7 @@ let
-     name = "vmware-view";
-     desktopName = "VMware Horizon Client";
-     icon = "${vmwareHorizonClientFiles}/share/icons/vmware-view.png";
--    exec = "${vmwareFHSUserEnv "vmware-view"}/bin/vmware-view %u";
-+    exec = "${vmwareFHSUserEnv mainProgram}/bin/${mainProgram} %u";
-     mimeTypes = [ "x-scheme-handler/vmware-view" ];
-   };
- 
-@@ -131,7 +133,7 @@ stdenv.mkDerivation {
-   passthru.updateScript = ./update.sh;
- 
-   meta = with lib; {
--    mainProgram = "vmware-view";
-+    inherit mainProgram;
-     description = "Allows you to connect to your VMware Horizon virtual desktop";
-     homepage = "https://www.vmware.com/go/viewclients";
-     license = licenses.unfree;
+  1 package marked as broken and skipped:
+
+- open-music-kontrollers.mephisto
+
+  1 package built:
+
+- emscripten
