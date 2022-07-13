@@ -1,40 +1,42 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cachix: 0.7.0 -> 0.8.0
-Date: Wed, 13 Jul 2022 17:35:52 +0000
-Message-ID: <181378.patch.627eebdb8757@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cachix-agent: allow restarts now that deployments are subprocesses
+Date: Wed, 13 Jul 2022 17:35:53 +0000
+Message-ID: <181378.patch.e97b836f99ed@nixpkgs.nixlore.dev>
 In-Reply-To: <181378@nixpkgs.nixlore.dev>
 References: <181378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181378/commits/627eebdb8757db3e6908ed30e4ebf974120783d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181378/commits/e97b836f99ed69403eb798b6c0c32c06369265bb
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit c46a3dc50aa7c89cca3fd7245d84c0dcb7f4de1c)
 ---
- .../haskell-modules/configuration-common.nix          | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ nixos/modules/services/system/cachix-agent/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index bcce6189a755..5778c87501b0 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2561,6 +2561,17 @@ self: super: {
-   # 2022-03-16: strict upper bounds https://github.com/monadfix/shower/issues/18
-   shower = doJailbreak (dontCheck super.shower);
+diff --git a/nixos/modules/services/system/cachix-agent/default.nix b/nixos/modules/services/system/cachix-agent/default.nix
+index 3d2e9bc374ba..ed37c5784ce1 100644
+--- a/nixos/modules/services/system/cachix-agent/default.nix
++++ b/nixos/modules/services/system/cachix-agent/default.nix
+@@ -52,12 +52,15 @@ in {
+       path = [ config.nix.package ];
+       wantedBy = [ "multi-user.target" ];
  
-+  cachix = overrideCabal (drv: {
-+    version = "0.8.0";
-+    src = pkgs.fetchFromGitHub {
-+      owner = "cachix";
-+      repo = "cachix";
-+      rev = "v0.8.0";
-+      sha256 = "sha256-Dt8CtBh077c7fqCySASr3vR2cmVr3EZWJhibZkfZqRk=";
-+    };
-+    postUnpack = "sourceRoot=$sourceRoot/cachix";
-+  }) super.cachix;
+-      # don't restart while changing
+-      restartIfChanged = false;
++      # Cachix requires $USER to be set
++      environment.USER = "root";
 +
-   # The shipped Setup.hs file is broken.
-   csv = overrideCabal (drv: { preCompileBuildDriver = "rm Setup.hs"; }) super.csv;
++      # don't stop the service if the unit disappears
+       unitConfig.X-StopOnRemoval = false;
  
+-      environment.USER = "root";
+       serviceConfig = {
++        # we don't want to kill children processes as those are deployments
++        KillMode = "process";
+         Restart = "on-failure";
+         EnvironmentFile = cfg.credentialsFile;
+         ExecStart = "${cfg.package}/bin/cachix ${lib.optionalString cfg.verbose "--verbose"} deploy agent ${cfg.name} ${if cfg.profile != null then profile else ""}";
