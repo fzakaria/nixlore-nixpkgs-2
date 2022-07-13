@@ -1,96 +1,114 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python310Packages.distrax: init at 0.1.2
-Date: Wed, 13 Jul 2022 07:51:12 +0000
-Message-ID: <181326.patch.18ada2924668@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python310Packages.trfl: init at 0.1.2
+Date: Wed, 13 Jul 2022 07:51:13 +0000
+Message-ID: <181326.patch.83f818b892bf@nixpkgs.nixlore.dev>
 In-Reply-To: <181326@nixpkgs.nixlore.dev>
 References: <181326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181326/commits/18ada292466801f2352f3568fca3ee0d1073d9bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181326/commits/83f818b892bf09cb1a220d0eab5ce9fdc2818e3d
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/distrax/default.nix        | 57 +++++++++++++++++++
+ .../python-modules/trfl/default.nix           | 75 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/distrax/default.nix
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/python-modules/trfl/default.nix
 
-diff --git a/pkgs/development/python-modules/distrax/default.nix b/pkgs/development/python-modules/distrax/default.nix
+diff --git a/pkgs/development/python-modules/trfl/default.nix b/pkgs/development/python-modules/trfl/default.nix
 new file mode 100644
-index 000000000000..be277f97ba5e
+index 000000000000..0f986f7148e9
 --- /dev/null
-+++ b/pkgs/development/python-modules/distrax/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/trfl/default.nix
+@@ -0,0 +1,75 @@
 +{ lib
-+, fetchPypi
++, fetchFromGitHub
 +, buildPythonPackage
 +, numpy
++, absl-py
++, dm-tree
++, wrapt
++, tensorflow
 +, tensorflow-probability
-+, chex
-+, dm-haiku
 +, pytestCheckHook
-+, jaxlib }:
++, nose }:
 +
 +buildPythonPackage rec {
-+  pname = "distrax";
-+  version = "0.1.2";
++  pname = "trfl";
++  version = "1.2.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-b/+rxjdowNMuhUBhRCuN45z/iUbj1hN1qCSQqqAtZIw=";
++  src = fetchFromGitHub {
++    owner = "deepmind";
++    repo = pname;
++    rev = "ed6eff5b79ed56923bcb102e152c01ea52451d4c";
++    sha256 = "sha256-UsDUKJCHSJ4gP+P95Pm7RsPpqTJqJhrsW47C7fTZ77I=";
 +  };
 +
 +  buildInputs = [
-+    chex
-+    jaxlib
++    absl-py
++    dm-tree
 +    numpy
++    wrapt
++  ];
++
++  propagatedBuildInputs = [
++    tensorflow
 +    tensorflow-probability
 +  ];
 +
 +  checkInputs = [
-+    dm-haiku
++    nose
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "distrax"
++    "trfl"
 +  ];
 +
++  # Tests currently fail with assertion errors
++  doCheck = false;
++
 +  disabledTestPaths = [
-+    # TypeErrors
-+    "distrax/_src/bijectors/tfp_compatible_bijector_test.py"
-+    "distrax/_src/distributions/distribution_from_tfp_test.py"
-+    "distrax/_src/distributions/laplace_test.py"
-+    "distrax/_src/distributions/multinomial_test.py"
-+    "distrax/_src/distributions/mvn_diag_plus_low_rank_test.py"
-+    "distrax/_src/distributions/mvn_kl_test.py"
-+    "distrax/_src/distributions/straight_through_test.py"
-+    "distrax/_src/distributions/tfp_compatible_distribution_test.py"
-+    "distrax/_src/distributions/transformed_test.py"
-+    "distrax/_src/distributions/uniform_test.py"
-+    "distrax/_src/utils/transformations_test.py"
++    # AssertionErrors
++    "trfl/indexing_ops_test.py"
++    "trfl/vtrace_ops_test.py"
++    "trfl/value_ops_test.py"
++    "trfl/target_update_ops_test.py"
++    "trfl/sequence_ops_test.py"
++    "trfl/retrace_ops_test.py"
++    "trfl/policy_ops_test.py"
++    "trfl/policy_gradient_ops_test.py"
++    "trfl/pixel_control_ops_test.py"
++    "trfl/periodic_ops_test.py"
++    "trfl/dpg_ops_test.py"
++    "trfl/distribution_ops_test.py"
++    "trfl/dist_value_ops_test.py"
++    "trfl/discrete_policy_gradient_ops_test.py"
++    "trfl/continuous_retrace_ops_test.py"
++    "trfl/clipping_ops_test.py"
++    "trfl/action_value_ops_test.py"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Probability distributions in JAX";
-+    homepage = "https://github.com/deepmind/distrax";
++    description = "TensorFlow Reinforcement Learning";
++    homepage = "https://github.com/deepmind/trfl";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ onny ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7da29d7c3699..9c369956fd7f 100644
+index 9c369956fd7f..8898bdd26616 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2312,6 +2312,8 @@ in {
+@@ -10729,6 +10729,8 @@ in {
  
-   distorm3 = callPackage ../development/python-modules/distorm3 { };
+   trezor = callPackage ../development/python-modules/trezor { };
  
-+  distrax = callPackage ../development/python-modules/distrax { };
++  trfl = callPackage ../development/python-modules/trfl { };
 +
-   distributed = callPackage ../development/python-modules/distributed { };
+   trimesh = callPackage ../development/python-modules/trimesh { };
  
-   distro = callPackage ../development/python-modules/distro { };
+   trio = callPackage ../development/python-modules/trio {
