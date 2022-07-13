@@ -1,27 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-sso-cli: wrap with xdg-utils
-Date: Wed, 13 Jul 2022 12:28:39 +0000
-Message-ID: <181089.rc920018595@nixpkgs.nixlore.dev>
-In-Reply-To: <181089.rc919369777@nixpkgs.nixlore.dev>
-References: <181089@nixpkgs.nixlore.dev> <181089.rc919369777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] realmd: init
+Date: Wed, 13 Jul 2022 12:28:49 +0000
+Message-ID: <181145.c1183161305@nixpkgs.nixlore.dev>
+In-Reply-To: <181145@nixpkgs.nixlore.dev>
+References: <181145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181089#discussion_r920018595
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181145#issuecomment-1183161305
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/aws-sso-cli/default.nix b/pkgs/tools/admin/aws-sso-cli/default.nix
-> @@ -1,25 +1,33 @@
-> [...]
-> -      homepage = "https://github.com/synfinatic/aws-sso-cli";
-> -      description = "AWS SSO CLI is a secure replacement for using the aws configure sso wizard";
-> -      license = licenses.gpl3Plus;
-> -      maintainers = with maintainers; [ devusb ];
-> -      mainProgram = "aws-sso";
-> -    };
-> +  postInstall = ''
-> +    makeWrapper $out/bin/cmd $out/bin/aws-sso \
+I managed to get the oddjob stuff installed, but can't get it to run properly.... It appears to fail at registering the dbus service.
 
-makeWrapper doesn't rename the binary instead it creates a shell script that points to the binary
+Oh. I think I was trying to register it twice...
