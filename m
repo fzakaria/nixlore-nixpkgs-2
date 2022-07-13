@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.15: restore the version override
-Date: Wed, 13 Jul 2022 11:59:23 +0000
-Message-ID: <181355.merged.1657713563@nixpkgs.nixlore.dev>
-In-Reply-To: <181355@nixpkgs.nixlore.dev>
-References: <181355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] remote-touchpad: 1.2.0 -> 1.2.1
+Date: Wed, 13 Jul 2022 12:06:10 +0000
+Message-ID: <181356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181355
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181356
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9a9222d0a60aa6a21308ca69142db69d80f7854b.
+Bot-based backport to `release-22.05`, triggered by a label in #178377.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181356
+base-commit: 365e1b3a859281cf11b94f87231adeabbdd878a2
