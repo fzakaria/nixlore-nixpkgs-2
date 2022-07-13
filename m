@@ -1,15 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] haskellPackages: update stackage and hackage
-Date: Tue, 12 Jul 2022 22:13:54 +0000
-Message-ID: <180512.merged.1657664034@nixpkgs.nixlore.dev>
-In-Reply-To: <180512@nixpkgs.nixlore.dev>
-References: <180512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtbase: Fix build for aarch64-darwin
+Date: Wed, 13 Jul 2022 09:47:13 +0000
+Message-ID: <180327.rc919875852@nixpkgs.nixlore.dev>
+In-Reply-To: <180327.patch.940b020fe73f@nixpkgs.nixlore.dev>
+References: <180327@nixpkgs.nixlore.dev> <180327.patch.940b020fe73f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180512
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180327#discussion_r919875852
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23d63a525216c41721c381a94cf1567caac1f5af.
+> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+> @@ -53,6 +53,8 @@ let
+>        ./qtbase.patch.d/0009-qtbase-qtpluginpath.patch
+>        ./qtbase.patch.d/0010-qtbase-assert.patch
+>        ./qtbase.patch.d/0011-fix-header_module.patch
+> +    ] ++ lib.optional (stdenv.isDarwin && stdenv.isAarch64) [
+> +      ./qtbase.patch.d/0002-qtbase-mac-arm64.patch
+
+Could we fix this universally and apply the patch all the time?
