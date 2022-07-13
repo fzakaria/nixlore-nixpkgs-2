@@ -1,41 +1,179 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] lua-packages: fix eval failure when cross-compiling
-Date: Wed, 13 Jul 2022 01:43:49 +0000
-Message-ID: <181302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] lua-packages: fix eval failure when cross-compiling
+Date: Wed, 13 Jul 2022 01:43:50 +0000
+Message-ID: <181302.patch.4a2577554602@nixpkgs.nixlore.dev>
+In-Reply-To: <181302@nixpkgs.nixlore.dev>
+References: <181302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181302/commits/4a257755460272f8a2287c7afdcd4f332a9c44fb
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see commit messages
+remove the inherit line did not work
 
-###### Description of changes
+fixes mpv for example
 
-###### Things done
+nix-repl> pkgsCross.aarch64-multiplatform.lua.withPackages (ps: with ps; [ luasocket ])
+error: attribute 'runtimeShell' missing
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+       at /home/artturin/nixgits/my-nixpkgs/pkgs/top-level/all-packages.nix:849:17:
 
+          848|       substitutions = {
+          849|         shell = targetPackages.runtimeShell;
+             |                 ^
+          850|         passthru.tests = tests.makeWrapper;
+
+       … while evaluating the attribute 'shell' of the derivation 'hook'
+
+       at /home/artturin/nixgits/my-nixpkgs/pkgs/stdenv/generic/make-derivation.nix:270:7:
+
+          269|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          270|       name =
+             |       ^
+          271|         let
+
+       … while evaluating 'optionalString'
+
+       at /home/artturin/nixgits/my-nixpkgs/lib/strings.nix:203:5:
+
+          202|     # String to return if condition is true
+          203|     string: if cond then string else "";
+             |     ^
+          204|
+
+       … from call site
+
+       at /home/artturin/nixgits/my-nixpkgs/pkgs/build-support/trivial-builders.nix:536:12:
+
+          535|         cp ${script} $out/nix-support/setup-hook
+          536|       '' + lib.optionalString (deps != []) ''
+             |            ^
+          537|         printWords ${toString deps} > $out/nix-support/propagated-build-inputs
+
+       … while evaluating the attribute 'buildCommand' of the derivation 'hook'
+
+       at /home/artturin/nixgits/my-nixpkgs/pkgs/stdenv/generic/make-derivation.nix:270:7:
+
+          269|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          270|       name =
+             |       ^
+          271|         let
+
+       … while evaluating anonymous lambda
+
+       at /home/artturin/nixgits/my-nixpkgs/lib/lists.nix:646:25:
+
+          645|    */
+          646|   unique = foldl' (acc: e: if elem e acc then acc else acc ++ [ e ]) [];
+             |                         ^
+          647|
+
+       … from call site
+
+       at /home/artturin/nixgits/my-nixpkgs/pkgs/development/interpreters/lua-5/build-lua-package.nix:105:27:
+
+          104|   # example externalDeps': [ { name = "CRYPTO"; dep = pkgs.openssl; } ]
+          105|   externalDepsGenerated = lib.unique (lib.filter (drv: !drv ? luaModule) (
+             |                           ^
+          106|     luarocksDrv.nativeBuildInputs ++ luarocksDrv.propagatedBuildInputs ++ luarocksDrv.buildInputs)
+
+       … while evaluating 'generateLuarocksConfig'
+
+       at /home/artturin/nixgits/my-nixpkgs/pkgs/development/lua-modules/lib.nix:83:28:
+
+           82|   */
+           83|   generateLuarocksConfig = {
+             |                            ^
+           84|     externalDeps
+
+       … from call site
+
+       at /home/artturin/nixgits/my-nixpkgs/pkgs/development/interpreters/lua-5/build-lua-package.nix:85:23:
+
+           84|   luarocks_content = let
+           85|     generatedConfig = lua.pkgs.lib.generateLuarocksConfig {
+             |                       ^
+           86|       externalDeps = externalDeps ++ externalDepsGenerated;
+
+       … while evaluating the attribute 'configurePhase' of the derivation 'lua5.2-luasocket-3.0.0-1-aarch64-unknown-linux-gnu'
+
+       at /home/artturin/nixgits/my-nixpkgs/pkgs/stdenv/generic/make-derivation.nix:270:7:
+
+          269|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          270|       name =
+             |       ^
+          271|         let
+
+       … while evaluating anonymous lambda
+
+       at /home/artturin/nixgits/my-nixpkgs/lib/lists.nix:646:25:
+
+          645|    */
+          646|   unique = foldl' (acc: e: if elem e acc then acc else acc ++ [ e ]) [];
+             |                         ^
+          647|
+
+       … from call site
+
+       at /home/artturin/nixgits/my-nixpkgs/pkgs/development/lua-modules/lib.nix:5:6:
+
+            4|     modules =  filter hasLuaModule drvs;
+            5|   in unique ([lua] ++ modules ++ concatLists (catAttrs "requiredLuaModules" modules));
+             |      ^
+            6|   # Check whether a derivation provides a lua module.
+
+       … while evaluating 'requiredLuaModules'
+
+       at /home/artturin/nixgits/my-nixpkgs/pkgs/development/lua-modules/lib.nix:3:24:
+
+            2| let
+            3|   requiredLuaModules = drvs: with lib; let
+             |                        ^
+            4|     modules =  filter hasLuaModule drvs;
+
+       … from call site
+
+       at /home/artturin/nixgits/my-nixpkgs/pkgs/development/interpreters/lua-5/wrapper.nix:13:14:
+
+           12|   env = let
+           13|     paths =  requiredLuaModules (extraLibs ++ [ lua ] );
+             |              ^
+           14|   in buildEnv {
+
+       … while evaluating the attribute 'passAsFile'
+
+       at /home/artturin/nixgits/my-nixpkgs/pkgs/build-support/buildenv/default.nix:77:5:
+
+           76|     # XXX: The size is somewhat arbitrary
+           77|     passAsFile = if builtins.stringLength pkgs >= 128*1024 then [ "pkgs" ] else [ ];
+             |     ^
+           78|   }
+
+       … while evaluating the attribute 'passAsFile' of the derivation 'lua-aarch64-unknown-linux-gnu-5.2.4-env'
+
+       at /home/artturin/nixgits/my-nixpkgs/pkgs/stdenv/generic/make-derivation.nix:270:7:
+
+          269|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          270|       name =
+             |       ^
+          271|         let
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181302
-base-commit: b2d57db6c205073942c6c7bb621135d0a0ca91a5
+ pkgs/top-level/lua-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index cb963bb1b177..53e534811bfc 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -60,7 +60,7 @@ in
+   # wraps programs in $out/bin with valid LUA_PATH/LUA_CPATH
+   wrapLua = callPackage ../development/interpreters/lua-5/wrap-lua.nix {
+     inherit lua lib;
+-    inherit (pkgs) makeSetupHook makeWrapper;
++    inherit (pkgs.buildPackages) makeSetupHook makeWrapper;
+   };
+ 
+   luarocks = callPackage ../development/tools/misc/luarocks/default.nix {
