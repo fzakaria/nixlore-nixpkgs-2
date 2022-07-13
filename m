@@ -1,15 +1,17 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] vmware-horizon-client: use legacy UI
-Date: Wed, 13 Jul 2022 17:21:19 +0000
-Message-ID: <181376.c1183485577@nixpkgs.nixlore.dev>
-In-Reply-To: <181376@nixpkgs.nixlore.dev>
-References: <181376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vault: 1.10.4 -> 1.11.0
+Date: Wed, 13 Jul 2022 17:28:55 +0000
+Message-ID: <181327.r1037728520@nixpkgs.nixlore.dev>
+In-Reply-To: <181327@nixpkgs.nixlore.dev>
+References: <181327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181376#issuecomment-1183485577
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181327#pullrequestreview-1037728520
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. Built and ran on nixos 22.05
+Approved.
+
+Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
