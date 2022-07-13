@@ -1,20 +1,22 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hadoop: security updates
-Date: Wed, 13 Jul 2022 12:35:22 +0000
-Message-ID: <179461.c1183167985@nixpkgs.nixlore.dev>
-In-Reply-To: <179461@nixpkgs.nixlore.dev>
-References: <179461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 4.4.1 -> 4.4.2
+Date: Wed, 13 Jul 2022 13:43:08 +0000
+Message-ID: <179507.rc920095467@nixpkgs.nixlore.dev>
+In-Reply-To: <179507.rc920014281@nixpkgs.nixlore.dev>
+References: <179507@nixpkgs.nixlore.dev> <179507.rc920014281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179461#issuecomment-1183167985
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179507#discussion_r920095467
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, okay. I'm not sure what the best way to fix this is. We could make it pull the default version from x86 like:
-```
-version = if hasAttr stdenv.system versions then versions.${stdenv.system} else versions.x86_64-linux;
-```
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -238,8 +238,7 @@ stdenv.mkDerivation rec {
+>        a corporation.
+>      '';
+>      license = licenses.gpl3;
+> -    platforms = platforms.all;
 
-Is `--available` ignoring meta.platforms expected?
+Isn't `platforms.all` redundant? Why would platforms by default exclude aarch64-linux?
