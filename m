@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mapnik: 3.1.0 -> unstable-2022-04-14
-Date: Tue, 12 Jul 2022 16:09:54 +0000
-Message-ID: <146039.rc919156012@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jul 2022 12:32:16 +0000
+Message-ID: <146039.rc920021952@nixpkgs.nixlore.dev>
 In-Reply-To: <146039.rc919044927@nixpkgs.nixlore.dev>
 References: <146039@nixpkgs.nixlore.dev> <146039.rc919044927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146039#discussion_r919156012
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146039#discussion_r920021952
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # pythonImportsCheck = [ "mapnik" ];
 
-Not sure why I introduced it, but the current reason is that it just fails. It also fails when I try to import the module by hand. It looks like the necessary files don't get installed. Not sure how to proceed here.
+Sounds like the module is not usable and we need to fix that before we can merge.
