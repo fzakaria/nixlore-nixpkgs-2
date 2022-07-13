@@ -1,44 +1,22 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dotnet: using nuget packages with native binaries in them
-Date: Wed, 13 Jul 2022 15:30:04 +0000
-Message-ID: <181373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsWithPackages: Rely on package.el for autoloads
+Date: Wed, 13 Jul 2022 15:32:13 +0000
+Message-ID: <181174.c1183372821@nixpkgs.nixlore.dev>
+In-Reply-To: <181174@nixpkgs.nixlore.dev>
+References: <181174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181373
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181174#issuecomment-1183372821
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I am in favor of this.
 
-Some NuGet packages include native binaries inside of them for various purposes - ie. see [Grpc.Tools](https://www.nuget.org/packages/Grpc.Tools).
+In my initial PR https://github.com/NixOS/nixpkgs/pull/168954, I was showing which command works with the the code and not before. There, I was using the `-Q` flag of emacs instead of reseting the HOME variable to a new empty path. The flag disables the use of `package.el` and therefore the builtin autoload feature was not used, and I expected that no such feature exists and therefore I implemented my own attempt.
 
-Using them in NixOS is currently impossible, since these binaries are compiled for a normal FHS linux system, and fail on NixOS.
+So it is better to remove that code and use the `package.el` version instead. Thank you for getting to the bottom of this and sorry that I caused this trouble. At least I learned a little bit about the emacs init system 😶.
 
-Two additional features are needed for usage of such binaries to improve in NixOS:
 
-1. Support in `buildDotnetModule`
-
-   `buildDotnetModule` should automatically run `patchelf` on all found binaries in 
-    the restored nuget dependencies. This would allow easy support in `nixpkgs`
-
-2. Support when running bare `dotnet` command
-
-    This one is a lot more trickier. When running native `dotnet` command (outside the 
-    scope of a Nix build), `patchelf` should automatically patch restored nuget packages.
-
-     This is a lower priority feature, mainly aimed at developer egonomics. It would 
-     be also a lot harder to implement. Ideas welcome.
-
-### Steps to reproduce
-
-Try to create and build any .NET project that uses nuget packages with native binaries
-(ie. `eventstore`)
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/181373
+Notify Maintainer: @adisbladis
