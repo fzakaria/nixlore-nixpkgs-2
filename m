@@ -1,17 +1,27 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] warpd: init at 1.3.2
-Date: Wed, 13 Jul 2022 16:49:43 +0000
-Message-ID: <181300.r1037660997@nixpkgs.nixlore.dev>
-In-Reply-To: <181300@nixpkgs.nixlore.dev>
-References: <181300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adcli: init at 0.9.1
+Date: Wed, 13 Jul 2022 16:51:55 +0000
+Message-ID: <181261.rc920303761@nixpkgs.nixlore.dev>
+In-Reply-To: <181261.patch.dd927c3f52aa@nixpkgs.nixlore.dev>
+References: <181261@nixpkgs.nixlore.dev> <181261.patch.dd927c3f52aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181300#pullrequestreview-1037660997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181261#discussion_r920303761
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/adcli/default.nix b/pkgs/os-specific/linux/adcli/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  version = "0.9.1";
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "gitlab.freedesktop.org";
+> +    owner = "realmd";
+> +    repo = pname;
+> +    rev = version;
+> +    sha1 = "sha1-Po8xO07E7rDZqxvzRDJj6TbeZzQ=";
 
-Please consult [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) for commits and commit messages. In short, you should have two separate commits: one for adding yourself in the maintainers list, and one for the package itself. You should also squash all commits related the package, especially stuff like `fix typo` and etc.
+Please use SHA256.
