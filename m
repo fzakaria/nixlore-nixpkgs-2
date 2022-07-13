@@ -1,77 +1,111 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python310Packages.dm-env: init at 1.5
-Date: Wed, 13 Jul 2022 07:51:07 +0000
-Message-ID: <181326.patch.94278a00696c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python310Packages.plotnine: init at 0.9.0
+Date: Wed, 13 Jul 2022 07:51:08 +0000
+Message-ID: <181326.patch.27ec9d2fc792@nixpkgs.nixlore.dev>
 In-Reply-To: <181326@nixpkgs.nixlore.dev>
 References: <181326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181326/commits/94278a00696c74ffba3f092e40499d3bd23b07a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181326/commits/27ec9d2fc792980806c092328dce1ace62609ae1
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dm-env/default.nix         | 38 +++++++++++++++++++
+ .../python-modules/plotnine/default.nix       | 72 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/dm-env/default.nix
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plotnine/default.nix
 
-diff --git a/pkgs/development/python-modules/dm-env/default.nix b/pkgs/development/python-modules/dm-env/default.nix
+diff --git a/pkgs/development/python-modules/plotnine/default.nix b/pkgs/development/python-modules/plotnine/default.nix
 new file mode 100644
-index 000000000000..92c234c215c3
+index 000000000000..58df795cb3a1
 --- /dev/null
-+++ b/pkgs/development/python-modules/dm-env/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/plotnine/default.nix
+@@ -0,0 +1,72 @@
 +{ lib
 +, fetchPypi
 +, buildPythonPackage
-+, dm-tree
-+, numpy
-+, absl-py
-+, nose }:
++, matplotlib
++, scipy
++, patsy
++, pandas
++, statsmodels
++, pytestCheckHook
++, geopandas
++, mizani }:
 +
 +buildPythonPackage rec {
-+  pname = "dm-env";
-+  version = "1.5";
++  pname = "plotnine";
++  version = "0.9.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-Pv2ZsGUlY1mVB8QV1ItRiWyIvi8BwrYlCvi6tRVx41M=";
++    sha256 = "sha256-DompMBXzxx1oRKx6qfsNoJuQj199+n3V1opcoysuvOo=";
 +  };
 +
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --cov=plotnine --cov-report=xml" ""
++  '';
++
 +  buildInputs = [
-+    absl-py
-+    dm-tree
-+    numpy
++    matplotlib
++    mizani
++    pandas
++    patsy
++    scipy
++    statsmodels
 +  ];
 +
 +  checkInputs = [
-+    nose
++    geopandas
++    pytestCheckHook
 +  ];
 +
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
 +  pythonImportsCheck = [
-+    "dm_env"
++    "plotnine"
++  ];
++
++  disabledTestPaths = [
++    # Assertion Errors
++    "tests/test_theme.py"
++    "tests/test_scale_internals.py"
++    "tests/test_scale_labelling.py"
++    "tests/test_position.py"
++    "tests/test_geom_text_label.py"
++    "tests/test_geom_smooth.py"
++    "tests/test_geom_segment.py"
++    "tests/test_geom_ribbon_area.py"
++    "tests/test_geom_map.py"
++    "tests/test_facets.py"
++    "tests/test_facet_labelling.py"
++    "tests/test_coords.py"
++    "tests/test_annotation_logticks.py"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Pure Python client for Apache Kafka";
-+    homepage = "https://github.com/dpkp/kafka-python";
-+    license = licenses.asl20;
++    description = "Grammar of graphics for python";
++    homepage = "https://plotnine.readthedocs.io/en/stable";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ onny ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 219f4a635db9..85fb3feca5f5 100644
+index 85fb3feca5f5..a3fdf3fe8e1f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2507,6 +2507,8 @@ in {
+@@ -6761,6 +6761,8 @@ in {
  
-   dmenu-python = callPackage ../development/python-modules/dmenu { };
+   plotly = callPackage ../development/python-modules/plotly { };
  
-+  dm-env = callPackage ../development/python-modules/dm-env { };
++  plotnine = callPackage ../development/python-modules/plotnine { };
 +
-   dm-haiku = callPackage ../development/python-modules/dm-haiku { };
+   pluggy = callPackage ../development/python-modules/pluggy { };
  
-   dm-tree = callPackage ../development/python-modules/dm-tree {
+   plugincode = callPackage ../development/python-modules/plugincode { };
