@@ -1,17 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/mxisd: allow passing secrets
-Date: Wed, 13 Jul 2022 17:21:14 +0000
-Message-ID: <181377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/mxisd: allow passing secrets
+Date: Wed, 13 Jul 2022 17:21:15 +0000
+Message-ID: <181377.patch.d54d70f16615@nixpkgs.nixlore.dev>
+In-Reply-To: <181377@nixpkgs.nixlore.dev>
+References: <181377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181377/commits/d54d70f16615992b8005e7bec4b0d77954a95346
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Description of changes
 
 Suppose you want to provide a LDAP-based directory search to your
 homeserver via a service-user with a bind-password. To make sure that
@@ -32,28 +31,42 @@ and the following setting in the Nix expression:
 
     services.mxisd.environmentFile = "/runs/ecrets/mxisd";
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit aa25ce7aa1a89618e4257fd46c7d20879f54c728)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181377
-base-commit: bee8b6b38900aece7cb6d0908e64d98813e2bf5a
+ nixos/modules/services/networking/mxisd.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/mxisd.nix b/nixos/modules/services/networking/mxisd.nix
+index 803f0689d1fd..267c605040ea 100644
+--- a/nixos/modules/services/networking/mxisd.nix
++++ b/nixos/modules/services/networking/mxisd.nix
+@@ -46,6 +46,15 @@ in {
+         description = "The mxisd/ma1sd package to use";
+       };
+ 
++      environmentFile = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          Path to an environment-file which may contain secrets to be
++          substituted via <package>envsubst</package>.
++        '';
++      };
++
+       dataDir = mkOption {
+         type = types.str;
+         default = "/var/lib/mxisd";
+@@ -118,7 +127,12 @@ in {
+         Type = "simple";
+         User = "mxisd";
+         Group = "mxisd";
+-        ExecStart = "${cfg.package}/bin/${executable} -c ${configFile}";
++        EnvironmentFile = mkIf (cfg.environmentFile != null) cfg.environmentFile;
++        ExecStart = "${cfg.package}/bin/${executable} -c ${cfg.dataDir}/mxisd-config.yaml";
++        ExecStartPre = "${pkgs.writeShellScript "mxisd-substitute-secrets" ''
++          ${pkgs.envsubst}/bin/envsubst -o ${cfg.dataDir}/mxisd-config.yaml \
++            -i ${configFile}
++        ''}";
+         WorkingDirectory = cfg.dataDir;
+         Restart = "on-failure";
+       };
