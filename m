@@ -1,25 +1,45 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "virchau13" <virchau13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobject-introspection: override pkg-config variables in a setup hook
-Date: Wed, 13 Jul 2022 23:41:53 +0000
-Message-ID: <181413.rc920595458@nixpkgs.nixlore.dev>
-In-Reply-To: <181413.rc920595263@nixpkgs.nixlore.dev>
-References: <181413@nixpkgs.nixlore.dev> <181413.rc920595263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] polymc: add stdenv.cc.cc.lib to GAME_LIBRARY_PATH
+Date: Wed, 13 Jul 2022 23:44:44 +0000
+Message-ID: <181416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181413#discussion_r920595458
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181416
+X-GitHub-Login: virchau13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gobject-introspection/wrapper.nix b/pkgs/development/libraries/gobject-introspection/wrapper.nix
-> @@ -28,5 +28,20 @@ gobject-introspection-unwrapped.overrideAttrs (previousAttrs: {
->        chmod +x "$dev/bin/g-ir-compiler"
->        chmod +x "$dev/bin/g-ir-scanner"
->      )
-> +  ''
-> +  # when cross-compiling and using the wrapper then when a package looks up the g_ir_X
-> +  # variable with pkg-config they'll get the host version which can't be run
-> +  # switch the variables to use g_ir_X from path instead of an absolute path
+###### Description of changes
 
-join the cross-compilation room on matrix https://matrix.to/#/#cross-compiling:nixos.org
+Some Minecraft mods (like DiscordRichPresence) require libstdc++.
+This commit adds stdenv.cc.cc.lib to $GAME_LIBRARY_PATH so that these
+mods function correctly.
+
+This mirrors PolyMC/PolyMC#904.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181416
+base-commit: 8d28fdd57af396b622beeaf22450996e7c824bcd
