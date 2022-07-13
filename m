@@ -1,39 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.zipp: 3.8.0 -> 3.8.1
-Date: Wed, 13 Jul 2022 12:26:31 +0000
-Message-ID: <181359.patch.614a4d2bd55c@nixpkgs.nixlore.dev>
-In-Reply-To: <181359@nixpkgs.nixlore.dev>
-References: <181359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ddclient: don't leak password in process listings
+Date: Wed, 13 Jul 2022 12:27:51 +0000
+Message-ID: <181197.c1183160368@nixpkgs.nixlore.dev>
+In-Reply-To: <181197@nixpkgs.nixlore.dev>
+References: <181197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181359/commits/614a4d2bd55c6beaa23212fc730d7e13fb8bd6ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181197#issuecomment-1183160368
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zipp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Oh, yeah, good catch.
 
-diff --git a/pkgs/development/python-modules/zipp/default.nix b/pkgs/development/python-modules/zipp/default.nix
-index ba3ea107ea02..e773960730f6 100644
---- a/pkgs/development/python-modules/zipp/default.nix
-+++ b/pkgs/development/python-modules/zipp/default.nix
-@@ -9,14 +9,14 @@
- 
- let zipp = buildPythonPackage rec {
-   pname = "zipp";
--  version = "3.8.0";
-+  version = "3.8.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Vr+Krbg8JNtsS1d+E943TM+2faIHi+uh0DfBeYC/Q60=";
-+    sha256 = "sha256-BbRfHuj4B9DMkoSFykCgfLSRzwkv9YfA35yx/RVISNI=";
-   };
- 
-   nativeBuildInputs = [
+Also FYI I am the upstream developer of ddclient.
