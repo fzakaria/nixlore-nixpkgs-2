@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wakeonlan: 0.41 -> 0.42
-Date: Wed, 13 Jul 2022 09:38:31 +0000
-Message-ID: <181255.rc919867540@nixpkgs.nixlore.dev>
-In-Reply-To: <181255.patch.c17e97b121c6@nixpkgs.nixlore.dev>
-References: <181255@nixpkgs.nixlore.dev> <181255.patch.c17e97b121c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: 7.2.1 -> 7.3.1
+Date: Wed, 13 Jul 2022 09:48:38 +0000
+Message-ID: <181290.rc919877235@nixpkgs.nixlore.dev>
+In-Reply-To: <181290.patch.14306d781262@nixpkgs.nixlore.dev>
+References: <181290@nixpkgs.nixlore.dev> <181290.patch.14306d781262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181255#discussion_r919867540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181290#discussion_r919877235
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wakeonlan/default.nix b/pkgs/tools/networking/wakeonlan/default.nix
-> @@ -2,18 +2,20 @@
-> [...]
-> +    sha256 = "sha256-zCOpp5iNrWwh2knBGWhiEyG9IPAnFRwH5jJLEVLBISM=";
->    };
+> diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
+> @@ -100,6 +99,7 @@ stdenv.mkDerivation rec {
 >  
->    outputs = [ "out" ];
->  
->    nativeBuildInputs = [ installShellFiles ];
-> +  # checkInputs = [ perl534Packages.TestPerlCritic perl534Packages.TestPod perl534Packages.TestPodCoverage ];
-> +  doCheck = false;  # Missing package for https://github.com/genio/test-spelling to run tests
+>    makeWrapperArgs = [
+>      "--prefix PATH : ${lib.makeBinPath [ffmpeg]}"
+> +    "--prefix LD_LIBRARY_PATH : ${pulseaudio}/lib"
 
-That is a spell checker and we don't run linter or coverage checks.
+Can we avoid this? Setting LD_LIBRARY_PATH is not that pure.
