@@ -1,46 +1,39 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remote-touchpad: 1.2.0 -> 1.2.1
-Date: Wed, 13 Jul 2022 12:06:11 +0000
-Message-ID: <181356.patch.8c84f398fa2e@nixpkgs.nixlore.dev>
-In-Reply-To: <181356@nixpkgs.nixlore.dev>
-References: <181356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gammu: 1.40.0 -> 1.42.0
+Date: Wed, 13 Jul 2022 12:10:55 +0000
+Message-ID: <181357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181356/commits/8c84f398fa2e9e5f7ce03fb0fc074ee22fbd81a5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181357
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3eca010b04d93a531002154c005a638af8c65ed)
----
- pkgs/tools/inputmethods/remote-touchpad/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+Update to latest upstream release [1.42.0](https://github.com/gammu/gammu/releases/tag/1.42.0).
 
-diff --git a/pkgs/tools/inputmethods/remote-touchpad/default.nix b/pkgs/tools/inputmethods/remote-touchpad/default.nix
-index 4df476eb5cd8..c07cff71def6 100644
---- a/pkgs/tools/inputmethods/remote-touchpad/default.nix
-+++ b/pkgs/tools/inputmethods/remote-touchpad/default.nix
-@@ -9,19 +9,19 @@
- 
- buildGoModule rec {
-   pname = "remote-touchpad";
--  version = "1.2.0";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "unrud";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-GjXcQyv55yJSAFeNNB+YeCVWav7vMGo/d1FCPoujYjA=";
-+    sha256 = "sha256-A7/NLopJkIXwS5rAsf7J6tDL10kNOKCoyAj0tCTW6jQ=";
-   };
- 
-   buildInputs = [ libX11 libXi libXt libXtst ];
-   tags = [ "portal,x11" ];
- 
--  vendorSha256 = "sha256-WG8OjtfVemtmHkrMg4O0oofsjtFKmIvcmCn9AYAGIrc=";
-+  vendorSha256 = "sha256-UbDbUjC8R6LcYUPVWZID5dtu5tCV4NB268K6qTXYmZY=";
- 
-   meta = with lib; {
-     description = "Control mouse and keyboard from the webbrowser of a smartphone.";
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181357
+base-commit: 64bc1e49bd6f64c3aa260f9b9e090668481892d2
