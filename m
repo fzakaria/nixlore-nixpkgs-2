@@ -1,71 +1,25 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pyqt6: init at 6.3.1
-Date: Wed, 13 Jul 2022 14:09:26 +0000
-Message-ID: <177530.c1183275076@nixpkgs.nixlore.dev>
-In-Reply-To: <177530@nixpkgs.nixlore.dev>
-References: <177530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] various cross and gobject-introspection fixes
+Date: Wed, 13 Jul 2022 19:21:13 +0000
+Message-ID: <177538.c1183590275@nixpkgs.nixlore.dev>
+In-Reply-To: <177538@nixpkgs.nixlore.dev>
+References: <177538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177530#issuecomment-1183275076
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177538#issuecomment-1183590275
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao ~~this looks like a bug in your patch for cmake in qt6~~
-edit:
-sorry for the noise, this is an upstream bug in qtdeclarative-6.3.1/src/qml/Qt6QmlMacros.cmake
-
-/nix/store/4y3ag0gkg382is1rkzldr8b379wpfp74-qtdeclarative-6.3.1-dev/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake
-
-function(_qt_internal_scan_qml_imports target imports_file_var when_to_scan)
+Bisect claims that `gtk2` broke after a83d2f7c918a5badab204d57d8620adb926e618b `gobject-introspection: cross improvements`:
 
 ```
-_qt_additional_packages_prefix_paths =
+$ nix build -f. gtk2 -L
 ...
-/nix/store/4y3ag0gkg382is1rkzldr8b379wpfp74-qtdeclarative-6.3.1-dev/lib/cmake
-/nix/store/j4ik6hsadspyc27qxjh7j9s5rfn8dyri-qtdeclarative-6.3.1/lib/cmake
-...
+gtk+> /nix/store/8654x8g2margswljbh3ij0igrc1pjsgk-bash-5.1-p16/bin/bash ../libtool  --tag=CC   --mode=link gcc  -g -O2 -Wall   -o gtk-query-immodules-2.0 queryimmodules.o libgtk-x11-2.0.la ../gdk/libgdk-x11-2.0.la -L/nix/store/535wq6figrik76fmspaiapfjcy6xrf4m-glib-2.72.3/lib -L/nix/store/779k62xg35wfzv2q4dwckwsynvbpiy0b-cairo-1.16.0/lib -L/nix/store/a2wiqncws9mxip7fhpgkajlvf1b84mr9-fontconfig-2.14.0-lib/lib -L/nix/store/8dw752h4pylsyayvhh3aw0l997z7rsgy-freetype-2.12.1/lib -L/nix/store/c6r69sd1mllpwbzx3ph2nw8q0qrh2pw0-libX11-1.7.2/lib -L/nix/store/spfdx0w0lxr3l3i0bmzblpwq2mnkr9b0-pango-1.50.8/lib -L/nix/store/wr0dap7b491ffyih71082kfbyg5bvq03-harfbuzz-3.3.2/lib -L/nix/store/p5wa5gw2bdnbi7vhbplv27isjs0qwd6r-gdk-pixbuf-2.42.8/lib -L/nix/store/gx4njfl6agha6027xc5j4l72li5yhwjd-atk-2.38.0/lib -L/nix/store/d8khm2x0z5h6sfw7j748zdhwkyd37195-libXcomposite-0.4.5/lib -L/nix/store/jvyxyv38krzzlf32bbys53abgjcqdrbq-libXfixes-6.0.0/lib -lpangocairo-1.0 -lX11 -lXfixes -lXcomposite -latk-1.0 -lcairo -lgdk_pixbuf-2.0 -lgio-2.0 -lpangoft2-1.0 -lpango-1.0 -lgobject-2.0 -lglib-2.0 -lharfbuzz -lfontconfig -lfreetype -lm -L/nix/store/535wq6figrik76fmspaiapfjcy6xrf4m-glib-2.72.3/lib -Wl,--export-dynamic -lgmodule-2.0 -pthread -lglib-2.0
+gtk+> libtool: link: gcc -g -O2 -Wall -o .libs/gtk-query-immodules-2.0 queryimmodules.o -Wl,--export-dynamic -pthread  ./.libs/libgtk-x11-2.0.so -L/nix/store/535wq6figrik76fmspaiapfjcy6xrf4m-glib-2.72.3/lib -L/nix/store/779k62xg35wfzv2q4dwckwsynvbpiy0b-cairo-1.16.0/lib -L/nix/store/a2wiqncws9mxip7fhpgkajlvf1b84mr9-fontconfig-2.14.0-lib/lib -L/nix/store/8dw752h4pylsyayvhh3aw0l997z7rsgy-freetype-2.12.1/lib -L/nix/store/crjxnwvgs72xzcs0m6k2fnmim789iwcr-libXext-1.3.4/lib -L/nix/store/h16zw3jsph1zf6nflrm2891hvvj7z4qq-libXrender-0.9.10/lib -L/nix/store/c6r69sd1mllpwbzx3ph2nw8q0qrh2pw0-libX11-1.7.2/lib -L/nix/store/spfdx0w0lxr3l3i0bmzblpwq2mnkr9b0-pango-1.50.8/lib -L/nix/store/wr0dap7b491ffyih71082kfbyg5bvq03-harfbuzz-3.3.2/lib -L/nix/store/p5wa5gw2bdnbi7vhbplv27isjs0qwd6r-gdk-pixbuf-2.42.8/lib -L/nix/store/lisd2wjbn49cywfzn5nw5hhdf05fw9a4-libXrandr-1.5.2/lib -L/nix/store/d8khm2x0z5h6sfw7j748zdhwkyd37195-libXcomposite-0.4.5/lib -L/nix/store/jvyxyv38krzzlf32bbys53abgjcqdrbq-libXfixes-6.0.0/lib -L/nix/store/d5bhm5i8yxwmsl1yhkx21qa38yrba8aa-libXi-1.8/lib -L/nix/store/az6znxinzgf32166q5ffzap7aqc6qv68-libXcursor-1.2.0/lib -L/nix/store/jfax7gnc9dlv8v28bb30j1v4bq7pmiy7-libXinerama-1.1.4/lib -L/nix/store/afagaghllr39jhf5lm2cd9n7xjisxrdc-zlib-1.2.12/lib -L/nix/store/41hqainfl7zr1f9vwxjby1khzgvmxg25-bzip2-1.0.8/lib -L/nix/store/z0b6wn3bb60b2fwhxqwbj6xb8q8im46c-libpng-apng-1.6.37/lib -L/nix/store/gx4njfl6agha6027xc5j4l72li5yhwjd-atk-2.38.0/lib /build/gtk+-2.24.33/gdk/.libs/libgdk-x11-2.0.so ../gdk/.libs/libgdk-x11-2.0.so /nix/store/h16zw3jsph1zf6nflrm2891hvvj7z4qq-libXrender-0.9.10/lib/libXrender.so /nix/store/jfax7gnc9dlv8v28bb30j1v4bq7pmiy7-libXinerama-1.1.4/lib/libXinerama.so /nix/store/d5bhm5i8yxwmsl1yhkx21qa38yrba8aa-libXi-1.8/lib/libXi.so /nix/store/lisd2wjbn49cywfzn5nw5hhdf05fw9a4-libXrandr-1.5.2/lib/libXrandr.so /nix/store/az6znxinzgf32166q5ffzap7aqc6qv68-libXcursor-1.2.0/lib/libXcursor.so /nix/store/crjxnwvgs72xzcs0m6k2fnmim789iwcr-libXext-1.3.4/lib/libXext.so -lpangocairo-1.0 /nix/store/c6r69sd1mllpwbzx3ph2nw8q0qrh2pw0-libX11-1.7.2/lib/libX11.so /nix/store/jvyxyv38krzzlf32bbys53abgjcqdrbq-libXfixes-6.0.0/lib/libXfixes.so /nix/store/d8khm2x0z5h6sfw7j748zdhwkyd37195-libXcomposite-0.4.5/lib/libXcomposite.so -latk-1.0 /nix/store/779k62xg35wfzv2q4dwckwsynvbpiy0b-cairo-1.16.0/lib/libcairo.so -lgdk_pixbuf-2.0 -lgio-2.0 -lpangoft2-1.0 -lpango-1.0 -lgobject-2.0 -lharfbuzz /nix/store/a2wiqncws9mxip7fhpgkajlvf1b84mr9-fontconfig-2.14.0-lib/lib/libfontconfig.so /nix/store/8dw752h4pylsyayvhh3aw0l997z7rsgy-freetype-2.12.1/lib/libfreetype.so /nix/store/41hqainfl7zr1f9vwxjby1khzgvmxg25-bzip2-1.0.8/lib/libbz2.so /nix/store/z0b6wn3bb60b2fwhxqwbj6xb8q8im46c-libpng-apng-1.6.37/lib/libpng16.so -lz -lpthread -lm -lgmodule-2.0 -lglib-2.0 -pthread -Wl,-rpath -Wl,/nix/store/6z1cpyikmab56b4816pi8jls0d68w3ds-gtk+-2.24.33/lib -Wl,-rpath -Wl,/nix/store/h16zw3jsph1zf6nflrm2891hvvj7z4qq-libXrender-0.9.10/lib -Wl,-rpath -Wl,/nix/store/jfax7gnc9dlv8v28bb30j1v4bq7pmiy7-libXinerama-1.1.4/lib -Wl,-rpath -Wl,/nix/store/d5bhm5i8yxwmsl1yhkx21qa38yrba8aa-libXi-1.8/lib -Wl,-rpath -Wl,/nix/store/lisd2wjbn49cywfzn5nw5hhdf05fw9a4-libXrandr-1.5.2/lib -Wl,-rpath -Wl,/nix/store/az6znxinzgf32166q5ffzap7aqc6qv68-libXcursor-1.2.0/lib -Wl,-rpath -Wl,/nix/store/crjxnwvgs72xzcs0m6k2fnmim789iwcr-libXext-1.3.4/lib -Wl,-rpath -Wl,/nix/store/c6r69sd1mllpwbzx3ph2nw8q0qrh2pw0-libX11-1.7.2/lib -Wl,-rpath -Wl,/nix/store/jvyxyv38krzzlf32bbys53abgjcqdrbq-libXfixes-6.0.0/lib -Wl,-rpath -Wl,/nix/store/d8khm2x0z5h6sfw7j748zdhwkyd37195-libXcomposite-0.4.5/lib -Wl,-rpath -Wl,/nix/store/779k62xg35wfzv2q4dwckwsynvbpiy0b-cairo-1.16.0/lib -Wl,-rpath -Wl,/nix/store/a2wiqncws9mxip7fhpgkajlvf1b84mr9-fontconfig-2.14.0-lib/lib -Wl,-rpath -Wl,/nix/store/8dw752h4pylsyayvhh3aw0l997z7rsgy-freetype-2.12.1/lib -Wl,-rpath -Wl,/nix/store/41hqainfl7zr1f9vwxjby1khzgvmxg25-bzip2-1.0.8/lib -Wl,-rpath -Wl,/nix/store/z0b6wn3bb60b2fwhxqwbj6xb8q8im46c-libpng-apng-1.6.37/lib
+gtk+> make[4]: *** No rule to make target 'g-ir-scanner', needed by 'Gtk-2.0.gir'.  Stop.
+gtk+> make[4]: Leaving directory '/build/gtk+-2.24.33/gtk'
+gtk+> make[3]: *** [Makefile:5541: all-recursive] Error 1
 ```
-
-but these paths should not have the `/lib/cmake` suffix
-
-also, this foreach loop is broken:
-
-```cmake
-# /nix/store/4y3ag0gkg382is1rkzldr8b379wpfp74-qtdeclarative-6.3.1-dev/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake
-
-foreach(root IN ITEMS "/nix/store/j4ik6hsadspyc27qxjh7j9s5rfn8dyri-qtdeclarative-6.3.1;${_qt_additional_packages_prefix_paths}")
-```
-
-this gives only one iteration with `root = /nix/store/j4ik6hsadspyc27qxjh7j9s5rfn8dyri-qtdeclarative-6.3.1;/nix/store/i6svmmq24wl4i10dx0m8blrpl3m3fq4b-python3-3.10.5/lib/cmake;/nix/store/rnrhx246in8a9gzd3xlg8hk0sj1fjxwf-hook/lib/cmake;/nix/store/9yr1ay52lrf8v5ah84xxhwm8dan1x5qf-hook/lib/cmake;........`
-
-fix: remove quotes from _qt_additional_packages_prefix_paths
-
-```cmake
-foreach(root IN ITEMS "/nix/store/j4ik6hsadspyc27qxjh7j9s5rfn8dyri-qtdeclarative-6.3.1" ${_qt_additional_packages_prefix_paths})
-```
-
-status: basic pyqt stuff is working in my [pyqt6-cmake-test](https://github.com/milahu/nixpkgs/tree/pyqt6-cmake-test) branch
-
-broken: qml. see `python3.pkgs.pyqt6_test` &rarr; `bin/pyqt6-test-qml`
-
-```
-$ QT_PLUGIN_PATH= /nix/store/p3gcyd55krk7psc2mw6k1ni0990z5y7i-python3.10-pyqt6-test-0.0.1/bin/pyqt6-test-qml
-
-loading qml: /nix/store/p3gcyd55krk7psc2mw6k1ni0990z5y7i-python3.10-pyqt6-test-0.0.1/lib/python3.10/site-packages/pyqt6_test/pyqt6_test_qml.qml
-QQmlApplicationEngine failed to load component
-file:///nix/store/p3gcyd55krk7psc2mw6k1ni0990z5y7i-python3.10-pyqt6-test-0.0.1/lib/python3.10/site-packages/pyqt6_test/pyqt6_test_qml.qml: module "QtQml.WorkerScript" is not installed
-```
-
-todo: use `strace` to debug the loading of `/QtQml/WorkerScript"`
-why is pyqt looking in `/lib/qt-5.15.3/qml/` when it should be `/lib/qt-6.3.1/qml/`?
-what exactly are pyqt's search paths? $PATH?
-qt-5.15.3 is the qt of my system (kde desktop)
-&rarr; QML2_IMPORT_PATH
-
-fix for `module "QtQml.WorkerScript" is not installed`:
-
-> ```QT_PLUGIN_PATH= QML2_IMPORT_PATH=/nix/store/0s6mjmcghpdq2aqgy1z2fwng8mz5s2rw-qtdeclarative-6.3.1/lib/qt-6/qml /nix/store/p3gcyd55krk7psc2mw6k1ni0990z5y7i-python3.10-pyqt6-test-0.0.1/bin/pyqt6-test-qml```
-
-~~but still no gui : (~~ fixed. was a bug in my demo code
