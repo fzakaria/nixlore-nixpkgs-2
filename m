@@ -1,83 +1,26 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "dwarfmaster" <dwarfmaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] btcpayserver: enable build on darwin
-Date: Wed, 13 Jul 2022 11:41:30 +0000
-Message-ID: <181354.patch.79aebd3e05e0@nixpkgs.nixlore.dev>
-In-Reply-To: <181354@nixpkgs.nixlore.dev>
-References: <181354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: clarify coq override
+Date: Wed, 13 Jul 2022 11:51:12 +0000
+Message-ID: <181340.rc919985775@nixpkgs.nixlore.dev>
+In-Reply-To: <181340.rc919964669@nixpkgs.nixlore.dev>
+References: <181340@nixpkgs.nixlore.dev> <181340.rc919964669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181354/commits/79aebd3e05e08d5207aea674e4441cfbc3201a1e
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181340#discussion_r919985775
+X-GitHub-Login: dwarfmaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/blockchains/btcpayserver/default.nix | 10 +++++++---
- pkgs/applications/blockchains/nbxplorer/default.nix   | 11 ++++++++---
- 2 files changed, 15 insertions(+), 6 deletions(-)
+> diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
+> @@ -5,9 +5,11 @@
+>  The Coq derivation is overridable through the `coq.override overrides`, where overrides is an attribute set which contains the arguments to override. We recommend overriding either of the following
+>  
+>  * `version` (optional, defaults to the latest version of Coq selected for nixpkgs, see `pkgs/top-level/coq-packages` to witness this choice), which follows the conventions explained in the `coqPackages` section below,
+> -* `customOCamlPackage` (optional, defaults to `null`, which lets Coq choose a version automatically), which can be set to any of the ocaml packages attribute of `ocaml-ng` (such as `ocaml-ng.ocamlPackages_4_10` which is the default for Coq 8.11 for example).
+> +* `customOCamlPackages` (optional, defaults to `null`, which lets Coq choose a version automatically), which can be set to any of the ocaml packages attribute of `ocaml-ng` (such as `ocaml-ng.ocamlPackages_4_10` which is the default for Coq 8.11 for example).
+>  * `coq-version` (optional, defaults to the short version e.g. "8.10"), is a version number of the form "x.y" that indicates which Coq's version build behavior to mimic when using a source which is not a release. E.g. `coq.override { version = "d370a9d1328a4e1cdb9d02ee032f605a9d94ec7a"; coq-version = "8.10"; }`.
+>  
+> +The associated package set can be optained using `mkCoqPackages coq`, where `coq` is the `coq` derivation to use.
 
-diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
-index 074e3b24af13..0a8414a96643 100644
---- a/pkgs/applications/blockchains/btcpayserver/default.nix
-+++ b/pkgs/applications/blockchains/btcpayserver/default.nix
-@@ -1,4 +1,7 @@
--{ lib, buildDotnetModule, fetchFromGitHub, dotnetCorePackages
-+{ lib
-+, buildDotnetModule
-+, fetchFromGitHub
-+, dotnetCorePackages
- , altcoinSupport ? false }:
- 
- buildDotnetModule rec {
-@@ -19,8 +22,9 @@ buildDotnetModule rec {
- 
-   buildType = if altcoinSupport then "Altcoins-Release" else "Release";
- 
-+  # macOS has a case-insensitive filesystem, so these two can be the same file
-   postFixup = ''
--    mv $out/bin/{BTCPayServer,btcpayserver}
-+    mv $out/bin/{BTCPayServer,btcpayserver} || :
-   '';
- 
-   meta = with lib; {
-@@ -28,6 +32,6 @@ buildDotnetModule rec {
-     homepage = "https://btcpayserver.org";
-     maintainers = with maintainers; [ kcalvinalvin erikarvstedt ];
-     license = licenses.mit;
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
-diff --git a/pkgs/applications/blockchains/nbxplorer/default.nix b/pkgs/applications/blockchains/nbxplorer/default.nix
-index 7d0f34492519..17cf43f8af0a 100644
---- a/pkgs/applications/blockchains/nbxplorer/default.nix
-+++ b/pkgs/applications/blockchains/nbxplorer/default.nix
-@@ -1,4 +1,8 @@
--{ lib, buildDotnetModule, fetchFromGitHub, dotnetCorePackages }:
-+{ lib
-+, buildDotnetModule
-+, fetchFromGitHub
-+, dotnetCorePackages
-+}:
- 
- buildDotnetModule rec {
-   pname = "nbxplorer";
-@@ -16,14 +20,15 @@ buildDotnetModule rec {
- 
-   dotnet-runtime = dotnetCorePackages.aspnetcore_6_0;
- 
-+  # macOS has a case-insensitive filesystem, so these two can be the same file
-   postFixup = ''
--    mv $out/bin/{NBXplorer,nbxplorer}
-+    mv $out/bin/{NBXplorer,nbxplorer} || :
-   '';
- 
-   meta = with lib; {
-     description = "Minimalist UTXO tracker for HD Cryptocurrency Wallets";
-     maintainers = with maintainers; [ kcalvinalvin erikarvstedt ];
-     license = licenses.mit;
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+I'm not sure which edit you suggest more, but after looking at both a bit more, I think the first one you suggested is clearer.
