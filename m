@@ -1,15 +1,15 @@
-From: "ic4-y" <ic4-y@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: broadcom-wl-dkms
-Date: Mon, 11 Jul 2022 17:42:55 +0000
-Message-ID: <155642.c1180689297@nixpkgs.nixlore.dev>
-In-Reply-To: <155642@nixpkgs.nixlore.dev>
-References: <155642@nixpkgs.nixlore.dev>
+Subject: Re: libmd (dependency of libbsd) fails to build on darwin
+Date: Wed, 13 Jul 2022 11:47:16 +0000
+Message-ID: <155970.c1183120997@nixpkgs.nixlore.dev>
+In-Reply-To: <155970@nixpkgs.nixlore.dev>
+References: <155970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155642#issuecomment-1180689297
-X-GitHub-Login: ic4-y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155970#issuecomment-1183120997
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my Macbook Pro 2013 it is
+Cannot reproduce locally on x86_64-darwin, but hydra fails: https://hydra.nixos.org/build/183467320
