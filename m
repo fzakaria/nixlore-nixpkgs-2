@@ -1,17 +1,28 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: reintroduce patch disabling `SEEK_HOLE` in `cp` for darwin x86_64
-Date: Wed, 13 Jul 2022 10:52:52 +0000
-Message-ID: <179109.c1183071876@nixpkgs.nixlore.dev>
-In-Reply-To: <179109@nixpkgs.nixlore.dev>
-References: <179109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hadoop: security updates
+Date: Wed, 13 Jul 2022 11:44:28 +0000
+Message-ID: <179461.c1183118521@nixpkgs.nixlore.dev>
+In-Reply-To: <179461@nixpkgs.nixlore.dev>
+References: <179461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179109#issuecomment-1183071876
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179461#issuecomment-1183118521
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can recommend a mail to the coreutils bugs mailing list.
-While this may or may not not be a coreutils bug, the people here (I mostly see Padraig and Paul) have a lot of good knowledge and ideas about troubleshooting to track down the root cause.
-The more detailed we outline our findings in the initial mail, the better.
+It is causing error for nixpkgs-review:
+
+```shell
+$ nix-env -f $PWD -qaP
+error: attribute 'aarch64-darwin' missing
+
+       at /Volumes/Data/nixpkgs/pkgs/applications/networking/cluster/hadoop/default.nix:32:17:
+
+           31|       inherit pname jdk libPatches untarDir openssl;
+           32|       version = versions.${stdenv.system};
+             |                 ^
+           33|       src = fetchurl {
+(use '--show-trace' to show detailed location information)
+```
