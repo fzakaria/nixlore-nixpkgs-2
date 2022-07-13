@@ -1,41 +1,58 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skopeo: 1.8.0 -> 1.9.0
-Date: Wed, 13 Jul 2022 22:02:54 +0000
-Message-ID: <181408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skopeo: 1.8.0 -> 1.9.0
+Date: Wed, 13 Jul 2022 22:02:55 +0000
+Message-ID: <181408.patch.a85aa567efd9@nixpkgs.nixlore.dev>
+In-Reply-To: <181408@nixpkgs.nixlore.dev>
+References: <181408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181408/commits/a85aa567efd90e8807d5d890f7724468971b4ffe
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/containers/skopeo/releases/tag/v1.9.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181408
-base-commit: 62b1c34ac6d163be7334dfd4d10ee4beeb631333
+ pkgs/development/tools/skopeo/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
+index 4f02b5ca0f46..4ac1a996b6b2 100644
+--- a/pkgs/development/tools/skopeo/default.nix
++++ b/pkgs/development/tools/skopeo/default.nix
+@@ -15,13 +15,13 @@
+ 
+ buildGoModule rec {
+   pname = "skopeo";
+-  version = "1.8.0";
++  version = "1.9.0";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "containers";
+     repo = "skopeo";
+-    sha256 = "sha256-LZN8v3pk5OvRdnhAHOa76QASRL8IPbMIFoH6ERu5r6E=";
++    sha256 = "sha256-z+jrDbXtcx4dH5n4X3WDHSIzmRP09cpO/WIAU3Ewas0=";
+   };
+ 
+   outputs = [ "out" "man" ];
+@@ -38,15 +38,14 @@ buildGoModule rec {
+   buildPhase = ''
+     runHook preBuild
+     patchShebangs .
+-    make bin/skopeo docs
++    make bin/skopeo completions docs
+     runHook postBuild
+   '';
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -Dm755 bin/skopeo -t $out/bin
+-    installManPage docs/*.[1-9]
+-    installShellCompletion --bash completions/bash/skopeo
++    PREFIX=$out make install-binary install-completions
++    PREFIX=$man make install-docs
+   '' + lib.optionalString stdenv.isLinux ''
+     wrapProgram $out/bin/skopeo \
+       --prefix PATH : ${lib.makeBinPath [ fuse-overlayfs ]}
