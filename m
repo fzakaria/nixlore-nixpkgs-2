@@ -1,43 +1,68 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gobject-introspection: override pkg-config variables in a setup hook
-Date: Wed, 13 Jul 2022 23:17:20 +0000
-Message-ID: <181413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gobject-introspection: override pkg-config variables in a setup hook instead of substituteInPlace
+Date: Wed, 13 Jul 2022 23:17:21 +0000
+Message-ID: <181413.patch.e8ecd00e4699@nixpkgs.nixlore.dev>
+In-Reply-To: <181413@nixpkgs.nixlore.dev>
+References: <181413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181413/commits/e8ecd00e4699472f861113e525536b4f16f68689
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-instead of substituteInPlace
-
 fixes gtk2 because it needs g_ir_scanner to be a path
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181413
-base-commit: 4030af82731b1de42660c7c9cbaf8b0e14895196
+ .../libraries/gobject-introspection/default.nix | 10 ----------
+ .../libraries/gobject-introspection/wrapper.nix | 17 +++++++++++++++++
+ 2 files changed, 17 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
+index bfcb9a440144..896db9c46721 100644
+--- a/pkgs/development/libraries/gobject-introspection/default.nix
++++ b/pkgs/development/libraries/gobject-introspection/default.nix
+@@ -124,16 +124,6 @@ stdenv.mkDerivation (finalAttrs: {
+     rm $out/lib/libregress-1.0${stdenv.targetPlatform.extensions.sharedLibrary}
+   '';
+ 
+-  # when cross-compiling and using the wrapper then when a package looks up the g_ir_X
+-  # variable with pkg-config they'll get the host version which can't be run
+-  # switch the variables to use g_ir_X from path instead of an absolute path
+-  postFixup = lib.optionalString (!lib.hasSuffix "wrapped" finalAttrs.pname) ''
+-    find "''${!outputDev}/lib/pkgconfig" -name '*.pc' | while read pc; do
+-        substituteInPlace "$pc" \
+-          --replace '=''${bindir}/g-ir' '=g-ir'
+-    done
+-  '';
+-
+   setupHook = ./setup-hook.sh;
+ 
+   passthru = {
+diff --git a/pkgs/development/libraries/gobject-introspection/wrapper.nix b/pkgs/development/libraries/gobject-introspection/wrapper.nix
+index 46000073205c..87ed44f9db1e 100644
+--- a/pkgs/development/libraries/gobject-introspection/wrapper.nix
++++ b/pkgs/development/libraries/gobject-introspection/wrapper.nix
+@@ -28,5 +28,22 @@ gobject-introspection-unwrapped.overrideAttrs (previousAttrs: {
+       chmod +x "$dev/bin/g-ir-compiler"
+       chmod +x "$dev/bin/g-ir-scanner"
+     )
++  ''
++  # when cross-compiling and using the wrapper then when a package looks up the g_ir_X
++  # variable with pkg-config they'll get the host version which can't be run
++  # override the variable to use the absolute path to g_ir_X in PATH which can be run
++  + ''
++    cat >> $dev/nix-support/setup-hook <<-'EOF'
++      override-pkg-config-gir-variables() {
++        PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_SCANNER="$(type -p g-ir-scanner)"
++        PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_COMPILER="$(type -p g-ir-compiler)"
++        PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_GENERATE="$(type -p g-ir-generate)"
++        export PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_SCANNER
++        export PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_COMPILER
++        export PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_GENERATE
++      }
++
++      preConfigureHooks+=(override-pkg-config-gir-variables)
++    EOF
+   '';
+ })
