@@ -1,15 +1,15 @@
-From: "wildsebastian" <wildsebastian@users.noreply.github.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.zipp: 3.8.0 -> 3.8.1
-Date: Wed, 13 Jul 2022 20:46:07 +0000
-Message-ID: <181359.c1183661524@nixpkgs.nixlore.dev>
-In-Reply-To: <181359@nixpkgs.nixlore.dev>
-References: <181359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] realmd: init
+Date: Wed, 13 Jul 2022 20:49:51 +0000
+Message-ID: <181145.c1183664696@nixpkgs.nixlore.dev>
+In-Reply-To: <181145@nixpkgs.nixlore.dev>
+References: <181145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181359#issuecomment-1183661524
-X-GitHub-Login: wildsebastian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181145#issuecomment-1183664696
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on macOS
+Currently working on the config file which needs nix paths. It looks like its gonna end up being an ugly gawk/sed situation
