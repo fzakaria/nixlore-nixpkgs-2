@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quictls: 3.0.3+quick_unstable-2022-05.04 -> 3.0.5+quick_unstable-2022-07.05
-Date: Wed, 13 Jul 2022 12:33:15 +0000
-Message-ID: <179751.rc920022834@nixpkgs.nixlore.dev>
-In-Reply-To: <179751.patch.4f99d8e7089a@nixpkgs.nixlore.dev>
-References: <179751@nixpkgs.nixlore.dev> <179751.patch.4f99d8e7089a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/modules/flake/source-info: new module
+Date: Wed, 13 Jul 2022 12:36:05 +0000
+Message-ID: <179772.rc920025526@nixpkgs.nixlore.dev>
+In-Reply-To: <179772.rc911965312@nixpkgs.nixlore.dev>
+References: <179772@nixpkgs.nixlore.dev> <179772.rc911965312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179751#discussion_r920022834
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179772#discussion_r920025526
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/quictls/default.nix b/pkgs/development/libraries/quictls/default.nix
-> @@ -118,13 +129,16 @@ stdenv.mkDerivation rec {
->  
->    enableParallelBuilding = true;
->  
-> -  postInstall = lib.optionalString (!static) ''
-> +  postInstall = (if static then ''
-> +    # OPENSSLDIR has a reference to self
-> +    ${removeReferencesTo}/bin/remove-references-to -t $out $out/lib/*.a
+> diff --git a/nixos/modules/flake/source-info.nix b/nixos/modules/flake/source-info.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +        re-deployments if the flake repository changes but the
+> +        specific system configuration does not change.
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = {
+> +    system.configurationRevision = mkIf (sourceInfo ? rev) sourceInfo.rev;
 
-Please add removeReferencesTo to nativeBuildInputs.
+We can scope this discussion out regardless.
