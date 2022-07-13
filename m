@@ -1,22 +1,27 @@
 From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/aesmd: add qcnl config
-Date: Wed, 13 Jul 2022 15:12:28 +0000
-Message-ID: <181347.rc920201082@nixpkgs.nixlore.dev>
-In-Reply-To: <181347.rc920078957@nixpkgs.nixlore.dev>
-References: <181347@nixpkgs.nixlore.dev> <181347.rc920078957@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jul 2022 15:12:41 +0000
+Message-ID: <181347.rc920201291@nixpkgs.nixlore.dev>
+In-Reply-To: <181347.rc920082620@nixpkgs.nixlore.dev>
+References: <181347@nixpkgs.nixlore.dev> <181347.rc920082620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181347#discussion_r920201082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181347#discussion_r920201291
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/security/aesmd.nix b/nixos/modules/services/security/aesmd.nix
-> @@ -63,6 +63,110 @@ in
->          };
->        };
->      };
-> +    qcnl.settings = mkOption {
+> @@ -148,8 +252,16 @@ in
+> [...]
+>              # Hardcoded path AESM_CONFIG_FILE in psw/ae/aesm_service/source/utils/aesm_config.cpp
+> -            "${configFile}:/etc/aesmd.conf"
+> -          ];
+> +            "${aesmdConfigFile}:/etc/aesmd.conf"
+> +          ]
+> +          ++ optional (!isNull cfg.qcnl.settings) (let
+> +            toSnakeCase = replaceStrings upperChars (map (s: "_${s}") lowerChars);
+> +            qcnlConfig = builtins.toJSON (mapAttrs' (name: value: nameValuePair (toSnakeCase name) value) (filterAttrs (n: v: !isNull v) cfg.qcnl.settings));
 
-Let's do it, yes
+Fine for me 👍🏻
