@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exodus: 22.2.25 -> 22.6.17
-Date: Wed, 13 Jul 2022 02:24:21 +0000
-Message-ID: <178192.c1182693300@nixpkgs.nixlore.dev>
-In-Reply-To: <178192@nixpkgs.nixlore.dev>
-References: <178192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffcast: fix cross-compilation
+Date: Wed, 13 Jul 2022 05:45:35 +0000
+Message-ID: <178351.merged.1657691135@nixpkgs.nixlore.dev>
+In-Reply-To: <178351@nixpkgs.nixlore.dev>
+References: <178351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178192#issuecomment-1182693300
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178351
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/991
+Merged into master as ef9fd8d1ed4e808444834dd48e2907f30a1408ef.
