@@ -1,43 +1,60 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vmware-horizon-client: use legacy UI
-Date: Wed, 13 Jul 2022 15:03:26 +0000
-Message-ID: <181369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmware-horizon-client: use legacy UI
+Date: Wed, 13 Jul 2022 15:03:27 +0000
+Message-ID: <181369.patch.3e5fba739b6c@nixpkgs.nixlore.dev>
+In-Reply-To: <181369@nixpkgs.nixlore.dev>
+References: <181369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181369/commits/3e5fba739b6c8785dc8ba696af79cbab176c3204
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-The latest version added a new UI. This new UI is prone to crashing on NixOS.
-I am switching the default program to the legacy version for now, as that version still works well.
-
-I also did a `name`->`pname` change while I was in there.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181369
-base-commit: 070314b62d7b243ee127bda8710e0020776c48a8
+ .../remote/vmware-horizon-client/default.nix           | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
+index f3461a426586..fa082b745a29 100644
+--- a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
++++ b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
+@@ -18,7 +18,9 @@ let
+ 
+   # For USB support, ensure that /var/run/vmware/<YOUR-UID>
+   # exists and is owned by you. Then run vmware-usbarbitrator as root.
+-  bins = [ "vmware-view" "vmware-usbarbitrator" ];
++  bins = [ "vmware-view" "vmware-view-legacy" "vmware-usbarbitrator" ];
++
++  mainProgram = "vmware-view-legacy";
+ 
+   # This forces the default GTK theme (Adwaita) because Horizon is prone to
+   # UI usability issues when using non-default themes, such as Adwaita-dark.
+@@ -30,7 +32,7 @@ let
+   '';
+ 
+   vmwareHorizonClientFiles = stdenv.mkDerivation {
+-    name = "vmwareHorizonClientFiles";
++    pname = "vmware-horizon-files";
+     inherit version;
+     src = fetchurl {
+       url = "https://download3.vmware.com/software/CART23FQ1_LIN_2203_TARBALL/VMware-Horizon-Client-Linux-2203-8.5.0-19586897.tar.gz";
+@@ -104,7 +106,7 @@ let
+     name = "vmware-view";
+     desktopName = "VMware Horizon Client";
+     icon = "${vmwareHorizonClientFiles}/share/icons/vmware-view.png";
+-    exec = "${vmwareFHSUserEnv "vmware-view"}/bin/vmware-view %u";
++    exec = "${vmwareFHSUserEnv mainProgram}/bin/${mainProgram} %u";
+     mimeTypes = [ "x-scheme-handler/vmware-view" ];
+   };
+ 
+@@ -131,7 +133,7 @@ stdenv.mkDerivation {
+   passthru.updateScript = ./update.sh;
+ 
+   meta = with lib; {
+-    mainProgram = "vmware-view";
++    inherit mainProgram;
+     description = "Allows you to connect to your VMware Horizon virtual desktop";
+     homepage = "https://www.vmware.com/go/viewclients";
+     license = licenses.unfree;
