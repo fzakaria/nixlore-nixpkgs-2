@@ -1,27 +1,19 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boron: init at 2.0.8
-Date: Wed, 13 Jul 2022 08:26:33 +0000
-Message-ID: <180865.rc919796153@nixpkgs.nixlore.dev>
-In-Reply-To: <180865.rc919772163@nixpkgs.nixlore.dev>
-References: <180865@nixpkgs.nixlore.dev> <180865.rc919772163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btcpayserver: 1.5.4 -> 1.6.0
+Date: Wed, 13 Jul 2022 09:40:09 +0000
+Message-ID: <180782.r1037068561@nixpkgs.nixlore.dev>
+In-Reply-To: <180782@nixpkgs.nixlore.dev>
+References: <180782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180865#discussion_r919796153
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180782#pullrequestreview-1037068561
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/boron/default.nix b/pkgs/development/interpreters/boron/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  ];
-> +
-> +  installTargets = "install install-dev";
-> +
-> +  meta = with lib; {
-> +    homepage = "http://urlan.sourceforge.net/boron/";
-> +    description = "Scripting language and C library useful for building DSLs";
-> +    license = licenses.gpl3Plus;
+Approved.
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/180865/commits/e2bfd1d1c2e3dae1e6b05a50e47322cd3abeecfa
+- [x] Built and run on `x86_64-linux`
+
+Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
