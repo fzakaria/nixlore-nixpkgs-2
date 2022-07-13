@@ -1,56 +1,40 @@
-From: "Netali" <me@netali.de>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pam_mount: 2.17 -> 2.19
-Date: Wed, 13 Jul 2022 18:03:07 +0000
-Message-ID: <181380.patch.db98c029b37e@nixpkgs.nixlore.dev>
-In-Reply-To: <181380@nixpkgs.nixlore.dev>
-References: <181380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes-helm: 3.9.0 -> 3.9.1
+Date: Wed, 13 Jul 2022 18:19:00 +0000
+Message-ID: <181381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181380/commits/db98c029b37e25ba57d80cf146caa19f99498a82
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181381
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/pam_mount/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/pam_mount/default.nix b/pkgs/os-specific/linux/pam_mount/default.nix
-index 12209d1b88f0..c49351f3249d 100644
---- a/pkgs/os-specific/linux/pam_mount/default.nix
-+++ b/pkgs/os-specific/linux/pam_mount/default.nix
-@@ -1,12 +1,12 @@
--{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, libtool, pam, libHX, libxml2, pcre, perl, openssl, cryptsetup, util-linux }:
-+{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, libtool, pam, libHX, libxml2, pcre2, perl, openssl, cryptsetup, util-linux }:
- 
- stdenv.mkDerivation rec {
-   pname = "pam_mount";
--  version = "2.17";
-+  version = "2.19";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/pam-mount/pam_mount/${pname}-${version}.tar.xz";
--    sha256 = "1q2n6a2ah6nghdn8i6ad2wj247njwb5nx48cggxknaa6lqxylidy";
-+    sha256 = "02m6w04xhgv2yx69yxph8giw0sp39s9lvvlffslyna46fnr64qvb";
-   };
- 
-   patches = [
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook libtool pkg-config ];
- 
--  buildInputs = [ pam libHX util-linux libxml2 pcre perl openssl cryptsetup ];
-+  buildInputs = [ pam libHX util-linux libxml2 pcre2 perl openssl cryptsetup ];
- 
-   enableParallelBuilding = true;
- 
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
-     description = "PAM module to mount volumes for a user session";
-     homepage = "https://pam-mount.sourceforge.net/";
-     license = with licenses; [ gpl2 gpl3 lgpl21 lgpl3 ];
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ netali ];
-     platforms = platforms.linux;
-   };
- }
+https://github.com/helm/helm/releases/tag/v3.9.1
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181381
+base-commit: bee8b6b38900aece7cb6d0908e64d98813e2bf5a
