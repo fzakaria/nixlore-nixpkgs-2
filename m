@@ -1,21 +1,40 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GnuPG: Tools in $out/libexec inaccessible
-Date: Wed, 13 Jul 2022 22:57:29 +0000
-Message-ID: <181315.c1183761608@nixpkgs.nixlore.dev>
-In-Reply-To: <181315@nixpkgs.nixlore.dev>
-References: <181315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant: 2022.7.3 -> 2022.7.4
+Date: Wed, 13 Jul 2022 22:58:37 +0000
+Message-ID: <181411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181315#issuecomment-1183761608
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181411
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi I got here by trying to follow what the [Arch Wiki recommends for passphrase caching](https://wiki.archlinux.org/title/GnuPG#Configuration_2). They tell you to use `/usr/lib/something` to be fair. 
+###### Description of changes
+https://github.com/home-assistant/core/releases/tag/2022.7.4
 
-Secondly the GnuPG manual section on Helper Tools doesn't seem to mention them being internal use tools, rather provides examples and stuff on what to do with them (manual linked in original post). 
+###### Things done
 
-I agree that `libexec` is for internet stuff. I have no clue why the gnupg people decided to put those tools there....?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Lastly, the issue really arises when you need/want to use this and you have to fish it out of the store instead of a short `/usr/libexec/` path of a traditional distro. I feel its worth considering if nixos wants to expose these "helper tools" somehow
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181411
+base-commit: 8d28fdd57af396b622beeaf22450996e7c824bcd
