@@ -1,15 +1,26 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "khaled" <khaled@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hadoop: fix failing evaluation on platforms other than x86_64-linux
-Date: Wed, 13 Jul 2022 21:51:30 +0000
-Message-ID: <181360.c1183713799@nixpkgs.nixlore.dev>
-In-Reply-To: <181360@nixpkgs.nixlore.dev>
-References: <181360@nixpkgs.nixlore.dev>
+Subject: python310Packages.fs.x86_64-darwin fails to build on hydra
+Date: Wed, 13 Jul 2022 21:53:02 +0000
+Message-ID: <181404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181360#issuecomment-1183713799
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181404
+X-GitHub-Login: khaled
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix!
+### Steps To Reproduce
+See the [hydra failure](https://hydra.nixos.org/build/183467684)
+
+### Additional context
+I noticed that the latest noto-fonts-emoji was not available in the cache.  Turns out this failed package build is the culprit.  
+
+Offending PR:
+https://github.com/NixOS/nixpkgs/pull/180892
+
+### Notify maintainers
+@fabaff
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/181404
