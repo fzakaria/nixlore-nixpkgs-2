@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] syft: 0.50.0 -> 0.51.0, grype: 0.41.0 -> 0.42.0
-Date: Wed, 13 Jul 2022 21:35:54 +0000
-Message-ID: <181400.c1183702092@nixpkgs.nixlore.dev>
-In-Reply-To: <181400@nixpkgs.nixlore.dev>
-References: <181400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyinsteon: 1.1.2 -> 1.1.3
+Date: Wed, 13 Jul 2022 21:37:13 +0000
+Message-ID: <181399.r1038009792@nixpkgs.nixlore.dev>
+In-Reply-To: <181399@nixpkgs.nixlore.dev>
+References: <181399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181400#issuecomment-1183702092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181399#pullrequestreview-1038009792
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 181400` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- grype
-- syft
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
