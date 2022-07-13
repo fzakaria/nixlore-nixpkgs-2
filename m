@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] video-trimmer: init at 0.7.1
-Date: Wed, 13 Jul 2022 11:51:50 +0000
-Message-ID: <179817.rc919986290@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jul 2022 12:04:53 +0000
+Message-ID: <179817.rc919997163@nixpkgs.nixlore.dev>
 In-Reply-To: <179817.rc913187375@nixpkgs.nixlore.dev>
 References: <179817@nixpkgs.nixlore.dev> <179817.rc913187375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179817#discussion_r919986290
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179817#discussion_r919997163
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    glib-compile-schemas $out/share/glib-2.0/schemas
 
-What do you mean it can’t work?
+I can't find in `dconf-editor`.
