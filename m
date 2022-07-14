@@ -1,41 +1,40 @@
-From: "lammermann" <lammermann@users.noreply.github.com>
+From: "Benjamin Kober" <kober@optisense.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tuhi: 0.5 -> 0.6
-Date: Thu, 14 Jul 2022 06:59:27 +0000
-Message-ID: <181442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tuhi: 0.5 -> 0.6
+Date: Thu, 14 Jul 2022 06:59:28 +0000
+Message-ID: <181442.patch.9754661cab33@nixpkgs.nixlore.dev>
+In-Reply-To: <181442@nixpkgs.nixlore.dev>
+References: <181442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181442/commits/9754661cab33e19449fe8357cb64323ee0499517
 X-GitHub-Login: lammermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-update tuhi package to https://github.com/tuhiproject/tuhi/releases/tag/0.6
-
-###### Things done
-
-- Built on platform(s)
-  - [x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181442
-base-commit: 2e5b0b553ab52b963052a3ed76c166fd74eabbfd
+ pkgs/applications/misc/tuhi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/tuhi/default.nix b/pkgs/applications/misc/tuhi/default.nix
+index bf939cfa1758..4cc925d3bf95 100644
+--- a/pkgs/applications/misc/tuhi/default.nix
++++ b/pkgs/applications/misc/tuhi/default.nix
+@@ -14,7 +14,7 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "tuhi";
+-  version = "0.5";
++  version = "0.6";
+ 
+   format = "other";
+ 
+@@ -22,7 +22,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "tuhiproject";
+     repo = "tuhi";
+     rev = version;
+-    sha256 = "17kggm9c423vj7irxx248fjc8sxvkp9w1mgawlx1snrii817p3db";
++    sha256 = "sha256-NwyG2KhOrAKRewgmU23OMO0+A9SjkQZsDL4SGnLVCvo=";
+   };
+ 
+   dontWrapGApps = true;
