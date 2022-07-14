@@ -1,15 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager can't use zpool for storage(cant refresh volume list)
-Date: Sat, 09 Jul 2022 13:53:07 +0000
-Message-ID: <169387.closed.1657374787@nixpkgs.nixlore.dev>
-In-Reply-To: <169387@nixpkgs.nixlore.dev>
-References: <169387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protobuf: add cmake builder, protobuf3_2{0,1}: init
+Date: Thu, 14 Jul 2022 17:54:39 +0000
+Message-ID: <169497.c1184737839@nixpkgs.nixlore.dev>
+In-Reply-To: <169497@nixpkgs.nixlore.dev>
+References: <169497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169387
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169497#issuecomment-1184737839
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm going to merge this in a few days. Unless someone protests.
