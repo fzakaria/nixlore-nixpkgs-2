@@ -1,30 +1,38 @@
 From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] inklecate: use dotnet 3.1 to compile
-Date: Thu, 14 Jul 2022 20:42:20 +0000
-Message-ID: <181512.patch.dc652d46d776@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] alttpr-opentracker: use dotnet 3.1 to compile
+Date: Thu, 14 Jul 2022 20:42:21 +0000
+Message-ID: <181512.patch.d20f69cb272e@nixpkgs.nixlore.dev>
 In-Reply-To: <181512@nixpkgs.nixlore.dev>
 References: <181512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181512/commits/dc652d46d776ad65efdbd484a41f67addf9609b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181512/commits/d20f69cb272eb5d2d01f9013bbc59cf8db47bbf3
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/inklecate/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/games/opentracker/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/inklecate/default.nix b/pkgs/development/compilers/inklecate/default.nix
-index d8276761f585..101c77a1c965 100644
---- a/pkgs/development/compilers/inklecate/default.nix
-+++ b/pkgs/development/compilers/inklecate/default.nix
-@@ -25,6 +25,7 @@ buildDotnetModule rec {
-   executables = [ "inklecate" ];
+diff --git a/pkgs/tools/games/opentracker/default.nix b/pkgs/tools/games/opentracker/default.nix
+index 33dc69ff4e68..8140b34c1e97 100644
+--- a/pkgs/tools/games/opentracker/default.nix
++++ b/pkgs/tools/games/opentracker/default.nix
+@@ -25,13 +25,14 @@ buildDotnetModule rec {
+   };
  
    dotnet-runtime = dotnetCorePackages.runtime_3_1;
 +  dotnet-sdk = dotnetCorePackages.sdk_3_1;
++
+   nugetDeps = ./deps.nix;
  
-   meta = with lib; {
-     description = "Compiler for ink, inkle's scripting language";
+   projectFile = "OpenTracker.sln";
+   executables = [ "OpenTracker" ];
+ 
+   doCheck = true;
+-  dotnet-test-sdk = dotnetCorePackages.sdk_3_1;
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
