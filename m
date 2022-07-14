@@ -1,15 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xmonadctl: init at 0.17.0
-Date: Thu, 14 Jul 2022 12:28:32 +0000
-Message-ID: <181163.merged.1657801712@nixpkgs.nixlore.dev>
-In-Reply-To: <181163@nixpkgs.nixlore.dev>
-References: <181163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: cabal2json
+Date: Thu, 14 Jul 2022 12:29:33 +0000
+Message-ID: <181242.rc921099410@nixpkgs.nixlore.dev>
+In-Reply-To: <181242.rc919191475@nixpkgs.nixlore.dev>
+References: <181242@nixpkgs.nixlore.dev> <181242.rc919191475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181163
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242#discussion_r921099410
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fe4be1b971e70b36f52783e8ffb2dcf7d65a321.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+> @@ -139,4 +139,10 @@ self: super: {
+>    # Not possible to build in the main GHC 9.0 package set
+>    # https://github.com/awakesecurity/spectacle/issues/49
+>    spectacle = doDistribute (markUnbroken super.spectacle);
+> +
+> +  # fails on missing doccheck dependency on ghc < 9.0
+> +  autodocodec = dontCheck super.autodocodec;
+
+Thanks, I updated the comment on the override. It should be good to go.
