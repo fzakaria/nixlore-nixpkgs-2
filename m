@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package does not uninstall completely on gentoo
-Date: Thu, 14 Jul 2022 02:26:07 +0000
-Message-ID: <181415.c1183912413@nixpkgs.nixlore.dev>
-In-Reply-To: <181415@nixpkgs.nixlore.dev>
-References: <181415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_18: 1.18.3 -> 1.18.4
+Date: Thu, 14 Jul 2022 02:29:03 +0000
+Message-ID: <181281.merged.1657765743@nixpkgs.nixlore.dev>
+In-Reply-To: <181281@nixpkgs.nixlore.dev>
+References: <181281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181415#issuecomment-1183912413
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181281
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most likely not a nixpkgs issue.
-
-Check the .config and .local dirs in your home for impurities  and grep for `nix/store`
+Merged into master as e4f3664e623e8d2a2e1adf0e28fbaf6f2e281999.
