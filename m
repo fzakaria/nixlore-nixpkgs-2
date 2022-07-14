@@ -1,13 +1,13 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages: cabal2json
-Date: Thu, 14 Jul 2022 12:00:32 +0000
-Message-ID: <181242.rc921075856@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jul 2022 12:01:49 +0000
+Message-ID: <181242.rc921076834@nixpkgs.nixlore.dev>
 In-Reply-To: <181242.rc919191475@nixpkgs.nixlore.dev>
 References: <181242@nixpkgs.nixlore.dev> <181242.rc919191475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242#discussion_r921075856
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242#discussion_r921076834
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  # fails on missing doccheck dependency on ghc < 9.0
 > +  autodocodec = dontCheck super.autodocodec;
 
-But this is built with ghc-8.10.x, and still it fails.
+Oh wait yeah different error. I think this may just be a broken version. Best to disable tests for now. It builds on latest master I think...
