@@ -1,31 +1,34 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] asls: move erlangR22 to nativeBuildInputs
-Date: Thu, 14 Jul 2022 18:47:43 +0000
-Message-ID: <181497.patch.fc045d663da3@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] varnish: move makeWrapper to nativeBuildInputs
+Date: Thu, 14 Jul 2022 18:47:44 +0000
+Message-ID: <181497.patch.44b4be94cfd0@nixpkgs.nixlore.dev>
 In-Reply-To: <181497@nixpkgs.nixlore.dev>
 References: <181497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181497/commits/fc045d663da3adffbbefd001b75534598cff5e75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181497/commits/44b4be94cfd0215fd4c1a6a2a6929dddf07e23d4
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/asls/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/varnish/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/asls/default.nix b/pkgs/development/tools/misc/asls/default.nix
-index bccda0185036..9987c9b5426e 100644
---- a/pkgs/development/tools/misc/asls/default.nix
-+++ b/pkgs/development/tools/misc/asls/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     sha256 = "05kp44p4q4sdykfw0b4k9j3qdp0qvwgjbs48ncmnd0ass0xrmi3s";
-   };
+diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
+index 37705cc689de..6f34c2ebab83 100644
+--- a/pkgs/servers/varnish/default.nix
++++ b/pkgs/servers/varnish/default.nix
+@@ -14,9 +14,9 @@ let
  
--  buildInputs = [ erlangR22 ];
-+  nativeBuildInputs = [ erlangR22 ];
-   installPhase = "install -Dm755 -t $out/bin asls";
+       passthru.python = python3;
  
-   meta = with lib; {
+-      nativeBuildInputs = with python3.pkgs; [ pkg-config docutils sphinx ];
++      nativeBuildInputs = with python3.pkgs; [ pkg-config docutils sphinx makeWrapper];
+       buildInputs = [
+-        libxslt groff ncurses readline libedit makeWrapper python3
++        libxslt groff ncurses readline libedit python3
+       ]
+       ++ lib.optional (lib.versionOlder version "7") pcre
+       ++ lib.optional (lib.versionAtLeast version "7") pcre2
