@@ -1,12 +1,12 @@
 From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages: cabal2json
-Date: Thu, 14 Jul 2022 14:08:42 +0000
-Message-ID: <181242.rc921199548@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jul 2022 14:10:26 +0000
+Message-ID: <181242.rc921201458@nixpkgs.nixlore.dev>
 In-Reply-To: <181242.rc919191475@nixpkgs.nixlore.dev>
 References: <181242@nixpkgs.nixlore.dev> <181242.rc919191475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242#discussion_r921199548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242#discussion_r921201458
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  # fails on missing doccheck dependency on ghc < 9.0
 > +  autodocodec = dontCheck super.autodocodec;
 
-Hold on, I can release a newer version of autodocodec, one sec.
+I just released 0.1.0.3 which shouldn't have this issue.
