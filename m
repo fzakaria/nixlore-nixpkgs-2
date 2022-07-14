@@ -1,522 +1,418 @@
 From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] dotnet-sdk: split up versions into separate nix files This makes it more readable Also update print-hashes.sh to directly update the files.
-Date: Thu, 14 Jul 2022 20:42:17 +0000
-Message-ID: <181512.patch.e444b88411b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] buildDotnetModule: include sdk-specific packages in nuget source Some packages are defined by the build proccess, and change every time the dotnet-sdk package changes. To avoid having to regenerate every dependant packages dependencies every dotnet update, this moves these packages into the `dotnet-sdk` `passthru` attribute, and includes them every time `buildDotnetModule` is used.
+Date: Thu, 14 Jul 2022 20:42:18 +0000
+Message-ID: <181512.patch.886280e8a9b8@nixpkgs.nixlore.dev>
 In-Reply-To: <181512@nixpkgs.nixlore.dev>
 References: <181512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181512/commits/e444b88411b378847101ae2b7fc1a10ba3240ff4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181512/commits/886280e8a9b84e6ddb45726baff904c4aab676f7
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dotnet/default.nix | 203 +-----------------
- .../compilers/dotnet/print-hashes.sh          |  24 +--
- .../compilers/dotnet/versions/3.1.nix         |  61 ++++++
- .../compilers/dotnet/versions/5.0.nix         |  61 ++++++
- .../compilers/dotnet/versions/6.0.nix         |  73 +++++++
- 5 files changed, 218 insertions(+), 204 deletions(-)
- create mode 100644 pkgs/development/compilers/dotnet/versions/3.1.nix
- create mode 100644 pkgs/development/compilers/dotnet/versions/5.0.nix
- create mode 100644 pkgs/development/compilers/dotnet/versions/6.0.nix
+ .../dotnet/build-dotnet-module/default.nix    |  24 ++-
+ .../compilers/dotnet/build-dotnet.nix         |   6 +-
+ pkgs/development/compilers/dotnet/default.nix |   6 +-
+ .../compilers/dotnet/print-hashes.sh          | 141 +++++++++++++++++-
+ .../compilers/dotnet/versions/3.1.nix         |   3 +
+ .../compilers/dotnet/versions/5.0.nix         |   3 +
+ .../compilers/dotnet/versions/6.0.nix         |  93 ++++++++++++
+ 7 files changed, 266 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
-index 5c9905367bbd..05b5c7fc41c6 100644
---- a/pkgs/development/compilers/dotnet/default.nix
-+++ b/pkgs/development/compilers/dotnet/default.nix
-@@ -8,9 +8,16 @@ https://dotnet.microsoft.com/download/dotnet
- { callPackage, icu70, icu }:
- let
-   buildDotnet = attrs: callPackage (import ./build-dotnet.nix attrs) {};
--  buildAspNetCore = attrs: buildDotnet (attrs // { type = "aspnetcore"; });
--  buildNetRuntime = attrs: buildDotnet (attrs // { type = "runtime"; });
--  buildNetSdk = attrs: buildDotnet (attrs // { type = "sdk"; });
-+  buildAttrs = {
-+    buildAspNetCore = attrs: buildDotnet (attrs // { type = "aspnetcore"; });
-+    buildNetRuntime = attrs: buildDotnet (attrs // { type = "runtime"; });
-+    buildNetSdk = attrs: buildDotnet (attrs // { type = "sdk"; });
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+index 339eac16b0b2..22b371a3d9a3 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenvNoCC, linkFarmFromDrvs, callPackage, nuget-to-nix, writeScript, makeWrapper, fetchurl, xml2, dotnetCorePackages, dotnetPackages, mkNugetSource, mkNugetDeps, cacert, srcOnly }:
++{ lib, stdenvNoCC, linkFarmFromDrvs, callPackage, nuget-to-nix, writeScript, makeWrapper, fetchurl, xml2, dotnetCorePackages, dotnetPackages, mkNugetSource, mkNugetDeps, cacert, srcOnly, symlinkJoin }:
+ 
+ { name ? "${args.pname}-${args.version}"
+ , pname ? name
+@@ -84,12 +84,30 @@ let
+     then nugetDeps
+     else mkNugetDeps { inherit name; nugetDeps = import nugetDeps; };
+ 
+-  nuget-source = mkNugetSource {
+-    name = "${name}-nuget-source";
++  # contains the actual package dependencies
++  _dependenciesSource = mkNugetSource {
++    name = "${name}-dependencies-source";
+     description = "A Nuget source with the dependencies for ${name}";
+     deps = [ _nugetDeps ] ++ lib.optional (localDeps != null) localDeps;
+   };
+ 
++  # this contains all the nuget packages that are implictly referenced by the dotnet
++  # build system. having them as separate deps allows us to avoid having to regenerate
++  # a packages dependencies when the dotnet-sdk version changes
++  _sdkDeps = mkNugetDeps {
++    name = "dotnet-sdk-${dotnet-sdk.version}-deps";
++    nugetDeps = dotnet-sdk.passthru.packages;
 +  };
 +
-+  ## Files in versions/ are generated automatically by print-hashes.sh ##
-+  dotnet_3_1 = (import ./versions/3.1.nix (buildAttrs // { icu = icu70; }));
-+  dotnet_5_0 = (import ./versions/5.0.nix (buildAttrs // { inherit icu; }));
-+  dotnet_6_0 = (import ./versions/6.0.nix (buildAttrs // { inherit icu; }));
++  _sdkSource = mkNugetSource {
++    name = "dotnet-sdk-${dotnet-sdk.version}-source";
++    deps = [ _sdkDeps ];
++  };
++
++  nuget-source = symlinkJoin {
++    name = "${name}-nuget-source";
++    paths = [ _dependenciesSource _sdkSource ];
++  };
+ in stdenvNoCC.mkDerivation (args // {
+   nativeBuildInputs = args.nativeBuildInputs or [] ++ [
+     dotnetConfigureHook
+diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+index cadb6fb31d78..f8cf3d302ec4 100644
+--- a/pkgs/development/compilers/dotnet/build-dotnet.nix
++++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
+@@ -1,10 +1,12 @@
+ { type
+ , version
+ , srcs
+-, icu #passing icu as an argument, because dotnet 3.1 has troubles with icu71
++, icu # passing icu as an argument, because dotnet 3.1 has troubles with icu71
++, packages ? null
+ }:
+ 
+ assert builtins.elem type [ "aspnetcore" "runtime" "sdk" ];
++assert if type == "sdk" then packages != null else true;
+ 
+ { lib
+ , stdenv
+@@ -104,7 +106,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   passthru = {
+-    inherit icu;
++    inherit icu packages;
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+index 05b5c7fc41c6..e2dba31a6f99 100644
+--- a/pkgs/development/compilers/dotnet/default.nix
++++ b/pkgs/development/compilers/dotnet/default.nix
+@@ -15,9 +15,9 @@ let
+   };
+ 
+   ## Files in versions/ are generated automatically by print-hashes.sh ##
+-  dotnet_3_1 = (import ./versions/3.1.nix (buildAttrs // { icu = icu70; }));
+-  dotnet_5_0 = (import ./versions/5.0.nix (buildAttrs // { inherit icu; }));
+-  dotnet_6_0 = (import ./versions/6.0.nix (buildAttrs // { inherit icu; }));
++  dotnet_3_1 = import ./versions/3.1.nix (buildAttrs // { icu = icu70; });
++  dotnet_5_0 = import ./versions/5.0.nix (buildAttrs // { inherit icu; });
++  dotnet_6_0 = import ./versions/6.0.nix (buildAttrs // { inherit icu; });
  in
  rec {
    combinePackages = attrs: callPackage (import ./combine-packages.nix attrs) {};
-@@ -19,192 +26,4 @@ rec {
-   sdk_2_1 = throw "Dotnet SDK 2.1 is EOL, please use 3.1 (LTS), 5.0 (Current) or 6.0 (LTS)";
-   sdk_2_2 = throw "Dotnet SDK 2.2 is EOL, please use 3.1 (LTS), 5.0 (Current) or 6.0 (LTS)";
-   sdk_3_0 = throw "Dotnet SDK 3.0 is EOL, please use 3.1 (LTS), 5.0 (Current) or 6.0 (LTS)";
--
--  ##### Following attributes with urls and hashes should be auto-generated by print-hashes.sh #####
--
--  # v3.1 (maintenance)
--  aspnetcore_3_1 = buildAspNetCore {
--    icu = icu70;
--    version = "3.1.26";
--    srcs = {
--      x86_64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/6f72adf7-0e78-48ea-85ef-e72a39a1f8a1/1ec0238c236c3757e5628563a329fdc4/aspnetcore-runtime-3.1.26-linux-x64.tar.gz";
--        sha512  = "8bbf06012cdd2cff23c592e0d3c49d032d77add4dda8fba1d7ba73e6cc4ae97b1676908b14cdc7fc2fe723302e1efd27a44b48190a91d69c0e41bb5edb47501f";
--      };
--      aarch64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/6b68a14a-b4dd-4a75-bb32-26c08d19190f/1d6b637e290775f668701f8f6092ab35/aspnetcore-runtime-3.1.26-linux-arm64.tar.gz";
--        sha512  = "757ff6cbc31b1c8743077288d7fa621c73fa7f4d155d636ad100cda6e1f601e31d2f842d5cfef3dec5daa4c8c3efbcf76f02afd1c518cae7b67b2a46a9faab08";
--      };
--      x86_64-darwin = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/33e8be5c-5e6a-4dc2-9aa8-846aaffa6897/fe9d96af1d75f8d5f4cba4bff95f2fae/aspnetcore-runtime-3.1.26-osx-x64.tar.gz";
--        sha512  = "0657d8b11a58357f5374e5d8201b401e55f9f4710794be565f7b9022d10639c2e72aebc6b7433b34fd24a03e8e12541c998fad28b5263de4439b3d31a8252c4c";
--      };
--    };
--  };
--
--  runtime_3_1 = buildNetRuntime {
--    icu = icu70;
--    version = "3.1.26";
--    srcs = {
--      x86_64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/a14c8e4d-a22b-47f8-953c-bb4337634513/58017d103d432f7106c44b0891936aba/dotnet-runtime-3.1.26-linux-x64.tar.gz";
--        sha512  = "03676885ec4d1f5ba184678a6b774f8e385abfff800a6bcee6f85557b39e9cdde500be49b5d6c956fc95cdfb9f33d31e467548bb498a52bc4fd639b3cb87c8d0";
--      };
--      aarch64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/cb0e8b4b-7b2b-40cc-b7a6-30f0d4fabe6c/f5cb06cbb1b1b5d198792333b3db235a/dotnet-runtime-3.1.26-linux-arm64.tar.gz";
--        sha512  = "574409616f5cbef35a2bd6fd1a2f0bcb3bdaa81457aea3af5e0e237ba768ced5214c51a3045697fe7478e8211e2045fc2072e382d6f456509a8f2923e9b1fc26";
--      };
--      x86_64-darwin = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/6bedea65-b104-45b8-abe9-36cefbeedadf/05f4e472ec2395dad7103fda9ed278b2/dotnet-runtime-3.1.26-osx-x64.tar.gz";
--        sha512  = "7957b5e697db7548964c399197ae8e61cc31f15374df384b6db9b47472a7d6f1b5b3e256c191e203c4d18c18cc8bdb6c4a331c5875bd37bd6415f3c83b8062da";
--      };
--    };
--  };
--
--  sdk_3_1 = buildNetSdk {
--    icu = icu70;
--    version = "3.1.420";
--    srcs = {
--      x86_64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/5424da8c-ce12-46de-a51a-8fa61aefdde6/52a9d6b5718ea40863db96901c780d4b/dotnet-sdk-3.1.420-linux-x64.tar.gz";
--        sha512  = "b3bdd964182f9edc3c2976541e657fcc43b0eaf9bc97197597c7ecb8b784d79e3efb9e0405c84e1dcb434cf4cd38ddc4af628c5df486c3d7ae8a23e5254796e3";
--      };
--      aarch64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/a84bf296-ee6e-4e66-9694-90d3da7af2b4/b00b2efe2432938e5a19c45d3759d80f/dotnet-sdk-3.1.420-linux-arm64.tar.gz";
--        sha512  = "ac66b1544fe178153bb85c2e5be584464374ce4c036fc95720547c231c2730312018fbdfc735f9071579749415bc54e1f6b8f080cc2b08d5799a0da941e8a5f5";
--      };
--      x86_64-darwin = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/bb0efe58-450c-4e28-81c1-4081acd6ffa4/1d0eaf8b624dff000c8b10ea0497e731/dotnet-sdk-3.1.420-osx-x64.tar.gz";
--        sha512  = "370cba4685e07d1cdb5d7f9b754812b237802ace679c9b9985c6e5c4dc09f500580f1413679a288615079bd155b68b362adb00151b2b8f5ca7c3718ab9e16194";
--      };
--    };
--  };
--
--  # v5.0 (current)
--  aspnetcore_5_0 = buildAspNetCore {
--    inherit icu;
--    version = "5.0.12";
--    srcs = {
--      x86_64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/ad0a54ca-4b88-4762-a790-aebeaba6b9e7/0f796fb90696d078046d90d8a05c027e/aspnetcore-runtime-5.0.12-linux-x64.tar.gz";
--        sha512  = "0529f23ffa651ac2c2807b70d6e5034f6ae4c88204afdaaa76965ef604d6533f9440d68d9f2cdd3a9f2ca37e9140e6c61a9f9207d430c71140094c7d5c33bf79";
--      };
--      aarch64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/bfc8ae06-2830-4082-a09e-63b3c7134096/880a4712d4ba3491c88aa566553c4e8a/aspnetcore-runtime-5.0.12-linux-arm64.tar.gz";
--        sha512  = "70570177896943613f0cddeb046ffccaafb1c8245c146383e45fbcfb27779c70dff1ab22c2b13a14bf096173c9279e0a386f61665106a3abb5f623b50281a652";
--      };
--      x86_64-darwin = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/06d71ed5-0755-40d6-8b8e-14a24b8a9cb7/47a8b4deda0deecf3658716b642c69bf/aspnetcore-runtime-5.0.12-osx-x64.tar.gz";
--        sha512  = "bd9e7dd7f48c220121dde85b3acc4ce7eb2a1944d472f9340276718ef72d033f05fd9a62ffb9de93b8e7633843e731ff1cb5e8c836315f7571f519fdb0a119e1";
--      };
--    };
--  };
--
--  runtime_5_0 = buildNetRuntime {
--    inherit icu;
--    version = "5.0.12";
--    srcs = {
--      x86_64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/781b7ae6-166c-4114-97f8-926d2bf74d34/fe51479e3138d672c512ef0322be23d3/dotnet-runtime-5.0.12-linux-x64.tar.gz";
--        sha512  = "32b5f86db3b1d4c21e3cf616d22f0e4a7374385dac0cf03cdebf3520dcf846460d9677ec1829a180920740a0237d64f6eaa2421d036a67f4fe9fb15d4f6b1db9";
--      };
--      aarch64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/7c342ad2-2dae-471b-ae46-c0c820321c1f/a480ad8ca0bc826a48c9b1e56efd972b/dotnet-runtime-5.0.12-linux-arm64.tar.gz";
--        sha512  = "a8089fad8d21a4b582aa6c3d7162d56a21fee697fd400f050a772f67c2ace5e4196d1c4261d3e861d6dc2e5439666f112c406104d6271e5ab60cda80ef2ffc64";
--      };
--      x86_64-darwin = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/8f990fa6-6b13-40ad-95f6-383391ff3d91/7531048d16c01efdf3885da367aa8b89/dotnet-runtime-5.0.12-osx-x64.tar.gz";
--        sha512  = "a3160eaec15d0e2b62a4a2cdbb6663ef2e817fd26a3a3b8b3d75c5e3538b2947ff66eaddafb39cc297b9f087794d5fbd5a0e097ec8522ab6fea562f230055264";
--      };
--    };
--  };
--
--  sdk_5_0 = buildNetSdk {
--    inherit icu;
--    version = "5.0.403";
--    srcs = {
--      x86_64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/b77183fa-c045-4058-82c5-d37742ed5f2d/ddaccef3e448a6df348cae4d1d271339/dotnet-sdk-5.0.403-linux-x64.tar.gz";
--        sha512  = "7ba5f7f898dba64ea7027dc66184d60ac5ac35fabe750bd509711628442e098413878789fad5766be163fd2867cf22ef482a951e187cf629bbc6f54dd9293a4a";
--      };
--      aarch64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/91015c72-ce5a-4840-9e87-5bfa4bb80224/b39692ac418d790ff7a2e092eb07de98/dotnet-sdk-5.0.403-linux-arm64.tar.gz";
--        sha512  = "6cc705fe45c0d8df6a493eb2923539ef5b62d048d5218859bf3af06fb3934c9c716c16f98ee1a28c818d77adff8430bf39a2ae54a59a1468b704b4ba192234ac";
--      };
--      x86_64-darwin = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/5ccdb916-531f-4064-84e8-5475b273a4de/80dcfa0c2eb528f8b0e7c313ed36f4f1/dotnet-sdk-5.0.403-osx-x64.tar.gz";
--        sha512  = "70beea069db182cca211cf04d7a80f3d6a3987d76cbd2bb60590ee76b93a4041b1b86ad91057cddbbaddd501c72327c1bc0a5fec630f38063f84bd60ba2b4792";
--      };
--    };
--  };
--
--  # v6.0 (lts)
--  aspnetcore_6_0 = buildAspNetCore {
--    inherit icu;
--    version = "6.0.7";
--    srcs = {
--      x86_64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/98271725-1784-407c-841a-64d87c674512/b433af33506c816e3b5838f5c65d990a/aspnetcore-runtime-6.0.7-linux-x64.tar.gz";
--        sha512  = "d210e2afd009746d2c4d98c07077b89ce174f462c2bdaae9afea107a5b1c9c4ab63460ae3d9ae38c5388f591c0a95d8712359326013b23325b7be19b51835455";
--      };
--      aarch64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/b79c5fa9-a08d-4534-9424-4bacfc3cdc3d/449179d6fe8cda05f52b7be0f6828eb0/aspnetcore-runtime-6.0.7-linux-arm64.tar.gz";
--        sha512  = "0c7317d2170f2632afd7c7c3e5bd84075071802e901de1ed5e54178f8a56266fe0770ebd84502aff9384b06908d4d5bee9d464d215fb20d841de177174f55f93";
--      };
--      x86_64-darwin = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/5b4d2b0e-607e-4f9a-944f-0acdefd828d9/79a0271038df505617ef800587a92858/aspnetcore-runtime-6.0.7-osx-x64.tar.gz";
--        sha512  = "6c05250d2affb61a1f34ba297e3c9bd0ddc42d64b1580f5e8cfa218a079cc455aa183f683869ba52e7b9ce58fb223dff8ef9776d4b2e2421ed7e2058d4af0750";
--      };
--      aarch64-darwin = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/3d952783-f61f-4399-841a-fa5b5aeffded/15580a465dec6a7c67107e3f96d6da13/aspnetcore-runtime-6.0.7-osx-arm64.tar.gz";
--        sha512  = "4d9dccaeabc1490fb9261f0be0702c2f5b4e96b840edee94d50f9a4655aa4d85bcf5a16d21d43b0a543e5a90cc631510aba35000df465a4ffc6cca7de37907fc";
--      };
--    };
--  };
--
--  runtime_6_0 = buildNetRuntime {
--    inherit icu;
--    version = "6.0.7";
--    srcs = {
--      x86_64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/bd828687-1706-4041-a804-5e93631fe256/d4ec75936459a7e8c772c929edcbfeda/dotnet-runtime-6.0.7-linux-x64.tar.gz";
--        sha512  = "996bdaf33be0a9c0f1e2d309b997e3a84a31e28d2424853d7fb1600212f4ce600ebe1b9615de5e46c17652f08ad0d7ecd4b3619217c9624b875a26a553f370d8";
--      };
--      aarch64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/f9706e92-c7a1-4dc8-806a-0e95827c5b02/23be52946e4e2425c798208c5f16bb64/dotnet-runtime-6.0.7-linux-arm64.tar.gz";
--        sha512  = "a63e100fe80cb64febfd2920e4065b3cc99f759c3de0897928a42cf14fdc963df324bef1354a7734420078d16e52fd8257dd480da465d865c4349c29cab1ef91";
--      };
--      x86_64-darwin = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/97def016-12c7-4e24-b924-772485a41faa/e96d9a0502492efa7de3897467f5972c/dotnet-runtime-6.0.7-osx-x64.tar.gz";
--        sha512  = "9c53d16971f0366d6d69fbfe37e92eea806faa1c3502cc1050c0e6d2cf394cf886761146e344862a30d0cb131105f387c05d8ea207be8aa87c81cd4c8f962110";
--      };
--      aarch64-darwin = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/044c6d0f-0ac2-450f-b621-637ca24ab2fb/5cd0c43804f3fde6d09cacbfd8525868/dotnet-runtime-6.0.7-osx-arm64.tar.gz";
--        sha512  = "9f08a535921df7c1ce837ef27478f2381e8132a9ebfec7630465fb3243ef2ec9e982d008faec69e0899675dc3a50b379a96967d1eed3c04dada40cb211489127";
--      };
--    };
--  };
--
--  sdk_6_0 = buildNetSdk {
--    inherit icu;
--    version = "6.0.302";
--    srcs = {
--      x86_64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/0e83f50a-0619-45e6-8f16-dc4f41d1bb16/e0de908b2f070ef9e7e3b6ddea9d268c/dotnet-sdk-6.0.302-linux-x64.tar.gz";
--        sha512  = "ac1d124802ca035aa00806312460b371af8e3a55d85383ddd8bb66f427c4fabae75b8be23c45888344e13b283a4f9c7df228447c06d796a57ffa5bb21992e6a4";
--      };
--      aarch64-linux = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/33389348-a7d7-41ae-850f-ec46d3ca9612/36bad11f948b05a4fa9faac93c35e574/dotnet-sdk-6.0.302-linux-arm64.tar.gz";
--        sha512  = "26e98a63665d707b1a7729f1794077316f9927edd88d12d82d0357fe597096b0d89b64a085fcdf0cf49807a443bbfebb48e10ea91cea890846cf4308e67c4ea5";
--      };
--      x86_64-darwin = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/60719796-b5c5-46dc-a26a-7e8126a292c8/a7b871d6c46136b61c30403d085ef97c/dotnet-sdk-6.0.302-osx-x64.tar.gz";
--        sha512  = "003a06be76bf6228b4c033f34773039d57ebd485cf471a8117f5516f243a47a24d1b485ab9307becc1973107bb1d5b6c3028bbcbb217cbb42f5bee4c6c01c458";
--      };
--      aarch64-darwin = {
--        url     = "https://download.visualstudio.microsoft.com/download/pr/01a17a2d-6b92-4521-97a2-ad7d845a8064/44aa4e10f71e70a38b5f6f59d211cbab/dotnet-sdk-6.0.302-osx-arm64.tar.gz";
--        sha512  = "59caea897a56b785245dcd3a6082247aeb879c39ecfab16db60e9dc3db447ca4e3ebe68e992c0551af886cd81f6f0088cb1433f1be6df865afa357f90f37ccf6";
--      };
--    };
--  };
--}
-+} // dotnet_3_1 // dotnet_5_0 // dotnet_6_0
 diff --git a/pkgs/development/compilers/dotnet/print-hashes.sh b/pkgs/development/compilers/dotnet/print-hashes.sh
-index 162f1af70ecf..c68fa767e4f9 100755
+index c68fa767e4f9..285117e14e6d 100755
 --- a/pkgs/development/compilers/dotnet/print-hashes.sh
 +++ b/pkgs/development/compilers/dotnet/print-hashes.sh
-@@ -46,7 +46,7 @@ platform_sources () {
-     echo "      $nix_platform = {
-         url     = \"$url\";
-         sha512  = \"$hash\";
--      }; "
-+      };"
-     done
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl jq
++#!nix-shell -I nixpkgs=../../../../. -i bash -p curl jq nix gnused
+ 
+-set -eu
++set -euo pipefail
+ 
+ release () {
+   local content="$1"
+@@ -51,6 +51,134 @@ platform_sources () {
      echo "    };"
  }
-@@ -65,6 +65,7 @@ Examples:
-   fi
  
++sdk_packages () {
++    local version=$1
++    # These packages are implicitly references by the build process,
++    # based on the specific project configurations (RIDs, used features, etc.)
++    # They are always referenced with the same version as the SDK used for building.
++    # Since we lock nuget dependencies, when these packages are included in the generated
++    # lock files (deps.nix), every update of SDK required those lock files to be
++    # updated to reflect the new versions of these packages - otherwise, the build
++    # would fail due to missing dependencies.
++    #
++    # Moving them to a separate list stored alongside the SDK package definitions,
++    # and implictly including them along in buildDotnetModule allows us
++    # to make updating .NET SDK packages a lot easier - we now just update
++    # the versions of these packages in one place, and all packages that
++    # use buildDotnetModule continue building with the new .NET version without changes.
++    #
++    # Keep in mind that there is no canonical list of these implicitly
++    # referenced packages - this list was created based on looking into
++    # the deps.nix files of existing packages, and which dependencies required
++    # updating after a SDK version bump.
++    #
++    # Due to this, make sure to check if new SDK versions introduce any new packages.
++    # This should not happend in minor or bugfix updates, but probably happens
++    # with every new major .NET release.
++    local pkgs=( \
++      "Microsoft.AspNetCore.App.Ref" \
++      "Microsoft.AspNetCore.App.Runtime.linux-arm" \
++      "Microsoft.AspNetCore.App.Runtime.linux-arm64" \
++      "Microsoft.AspNetCore.App.Runtime.linux-musl-arm" \
++      "Microsoft.AspNetCore.App.Runtime.linux-musl-arm64" \
++      "Microsoft.AspNetCore.App.Runtime.linux-musl-x64" \
++      "Microsoft.AspNetCore.App.Runtime.linux-x64" \
++      "Microsoft.AspNetCore.App.Runtime.osx-arm64" \
++      "Microsoft.AspNetCore.App.Runtime.osx-x64" \
++      "Microsoft.AspNetCore.App.Runtime.win-arm" \
++      "Microsoft.AspNetCore.App.Runtime.win-arm64" \
++      "Microsoft.AspNetCore.App.Runtime.win-x64" \
++      "Microsoft.AspNetCore.App.Runtime.win-x86" \
++      "Microsoft.NETCore.App.Composite" \
++      "Microsoft.NETCore.App.Host.linux-arm" \
++      "Microsoft.NETCore.App.Host.linux-arm64" \
++      "Microsoft.NETCore.App.Host.linux-musl-arm" \
++      "Microsoft.NETCore.App.Host.linux-musl-arm64" \
++      "Microsoft.NETCore.App.Host.linux-musl-x64" \
++      "Microsoft.NETCore.App.Host.linux-x64" \
++      "Microsoft.NETCore.App.Host.osx-arm64" \
++      "Microsoft.NETCore.App.Host.osx-x64" \
++      "Microsoft.NETCore.App.Host.win-arm" \
++      "Microsoft.NETCore.App.Host.win-arm64" \
++      "Microsoft.NETCore.App.Host.win-x64" \
++      "Microsoft.NETCore.App.Host.win-x86" \
++      "Microsoft.NETCore.App.Ref" \
++      "Microsoft.NETCore.App.Runtime.linux-arm" \
++      "Microsoft.NETCore.App.Runtime.linux-arm64" \
++      "Microsoft.NETCore.App.Runtime.linux-musl-arm" \
++      "Microsoft.NETCore.App.Runtime.linux-musl-arm64" \
++      "Microsoft.NETCore.App.Runtime.linux-musl-x64" \
++      "Microsoft.NETCore.App.Runtime.linux-x64" \
++      "Microsoft.NETCore.App.Runtime.osx-arm64" \
++      "Microsoft.NETCore.App.Runtime.osx-x64" \
++      "Microsoft.NETCore.App.Runtime.win-arm" \
++      "Microsoft.NETCore.App.Runtime.win-arm64" \
++      "Microsoft.NETCore.App.Runtime.win-x64" \
++      "Microsoft.NETCore.App.Runtime.win-x86" \
++      "Microsoft.NETCore.DotNetAppHost" \
++      "Microsoft.NETCore.DotNetHost" \
++      "Microsoft.NETCore.DotNetHostPolicy" \
++      "Microsoft.NETCore.DotNetHostResolver" \
++      "runtime.linux-arm64.Microsoft.NETCore.DotNetAppHost" \
++      "runtime.linux-arm64.Microsoft.NETCore.DotNetHost" \
++      "runtime.linux-arm64.Microsoft.NETCore.DotNetHostPolicy" \
++      "runtime.linux-arm64.Microsoft.NETCore.DotNetHostResolver" \
++      "runtime.linux-arm.Microsoft.NETCore.DotNetAppHost" \
++      "runtime.linux-arm.Microsoft.NETCore.DotNetHost" \
++      "runtime.linux-arm.Microsoft.NETCore.DotNetHostPolicy" \
++      "runtime.linux-arm.Microsoft.NETCore.DotNetHostResolver" \
++      "runtime.linux-musl-arm64.Microsoft.NETCore.DotNetAppHost" \
++      "runtime.linux-musl-arm64.Microsoft.NETCore.DotNetHost" \
++      "runtime.linux-musl-arm64.Microsoft.NETCore.DotNetHostPolicy" \
++      "runtime.linux-musl-arm64.Microsoft.NETCore.DotNetHostResolver" \
++      "runtime.linux-musl-arm.Microsoft.NETCore.DotNetAppHost" \
++      "runtime.linux-musl-arm.Microsoft.NETCore.DotNetHost" \
++      "runtime.linux-musl-arm.Microsoft.NETCore.DotNetHostPolicy" \
++      "runtime.linux-musl-arm.Microsoft.NETCore.DotNetHostResolver" \
++      "runtime.linux-musl-x64.Microsoft.NETCore.DotNetAppHost" \
++      "runtime.linux-musl-x64.Microsoft.NETCore.DotNetHost" \
++      "runtime.linux-musl-x64.Microsoft.NETCore.DotNetHostPolicy" \
++      "runtime.linux-musl-x64.Microsoft.NETCore.DotNetHostResolver" \
++      "runtime.linux-x64.Microsoft.NETCore.DotNetAppHost" \
++      "runtime.linux-x64.Microsoft.NETCore.DotNetHost" \
++      "runtime.linux-x64.Microsoft.NETCore.DotNetHostPolicy" \
++      "runtime.linux-x64.Microsoft.NETCore.DotNetHostResolver" \
++      "runtime.osx-arm64.Microsoft.NETCore.DotNetAppHost" \
++      "runtime.osx-arm64.Microsoft.NETCore.DotNetHost" \
++      "runtime.osx-arm64.Microsoft.NETCore.DotNetHostPolicy" \
++      "runtime.osx-arm64.Microsoft.NETCore.DotNetHostResolver" \
++      "runtime.osx-x64.Microsoft.NETCore.DotNetAppHost" \
++      "runtime.osx-x64.Microsoft.NETCore.DotNetHost" \
++      "runtime.osx-x64.Microsoft.NETCore.DotNetHostPolicy" \
++      "runtime.osx-x64.Microsoft.NETCore.DotNetHostResolver" \
++      "runtime.win-arm64.Microsoft.NETCore.DotNetAppHost" \
++      "runtime.win-arm64.Microsoft.NETCore.DotNetHost" \
++      "runtime.win-arm64.Microsoft.NETCore.DotNetHostPolicy" \
++      "runtime.win-arm64.Microsoft.NETCore.DotNetHostResolver" \
++      "runtime.win-arm.Microsoft.NETCore.DotNetAppHost" \
++      "runtime.win-arm.Microsoft.NETCore.DotNetHost" \
++      "runtime.win-arm.Microsoft.NETCore.DotNetHostPolicy" \
++      "runtime.win-arm.Microsoft.NETCore.DotNetHostResolver" \
++      "runtime.win-x64.Microsoft.NETCore.DotNetAppHost" \
++      "runtime.win-x64.Microsoft.NETCore.DotNetHost" \
++      "runtime.win-x64.Microsoft.NETCore.DotNetHostPolicy" \
++      "runtime.win-x64.Microsoft.NETCore.DotNetHostResolver" \
++      "runtime.win-x86.Microsoft.NETCore.DotNetAppHost" \
++      "runtime.win-x86.Microsoft.NETCore.DotNetHost" \
++      "runtime.win-x86.Microsoft.NETCore.DotNetHostPolicy" \
++      "runtime.win-x86.Microsoft.NETCore.DotNetHostResolver" \
++    )
++
++    local nuget_url="$(curl -f "https://api.nuget.org/v3/index.json" | jq --raw-output '.resources[] | select(."@type" == "PackageBaseAddress/3.0.0")."@id"')"
++
++    for pkg in "${pkgs[@]}"; do
++        local url hash
++        url="${nuget_url}${pkg,,}/${version,,}/${pkg,,}.${version,,}.nupkg"
++        hash="$(nix-prefetch-url "$url")"
++        echo "      (fetchNuGet { pname = \"${pkg}\"; version = \"${version}\"; sha256 = \"${hash}\"; })"
++    done
++}
++
+ main () {
+   pname=$(basename "$0")
+   if [[ ! "$*" =~ ^.*[0-9]{1,}\.[0-9]{1,}.*$ ]]; then
+@@ -67,12 +195,18 @@ Examples:
    for sem_version in "$@"; do
-+    echo "Generating ./versions/${sem_version}.nix"
+     echo "Generating ./versions/${sem_version}.nix"
      patch_specified=false
++    # Check if a patch was specified as an argument.
++    # If so, generate file for the specific version.
++    # If only x.y version was provided, get the latest patch
++    # version of the given x.y version.
      if [[ "$sem_version" =~ ^[0-9]{1,}\.[0-9]{1,}\.[0-9]{1,}$ ]]; then
          patch_specified=true
-@@ -84,34 +85,33 @@ Examples:
-     aspnetcore_files="$(release_files "$release_content" "aspnetcore-runtime")"
-     runtime_files="$(release_files "$release_content" "runtime")"
-     sdk_files="$(release_files "$release_content" "sdk")"
--    if [ $major_minor = "3.1" ]; then
--      icu_attr="icu = icu70;"
--    else
--      icu_attr="inherit icu;"
--    fi
+     elif [[ ! "$sem_version" =~ ^[0-9]{1,}\.[0-9]{1,}$ ]]; then
+         continue
+     fi
  
-     major_minor_underscore=${major_minor/./_}
-     channel_version=$(jq -r '."channel-version"' <<< "$content")
-     support_phase=$(jq -r '."support-phase"' <<< "$content")
--    echo "
--  # v$channel_version ($support_phase)
-+    echo "{ buildAspNetCore, buildNetRuntime, buildNetSdk, icu }:
-+
-+# v$channel_version ($support_phase)
-+{
-   aspnetcore_$major_minor_underscore = buildAspNetCore {
--    $icu_attr
-+    inherit icu;
-     version = \"${aspnetcore_version}\";
-     $(platform_sources "$aspnetcore_files")
-   };
- 
-   runtime_$major_minor_underscore = buildNetRuntime {
--    $icu_attr
-+    inherit icu;
-     version = \"${runtime_version}\";
-     $(platform_sources "$runtime_files")
-   };
- 
-   sdk_$major_minor_underscore = buildNetSdk {
--    $icu_attr
-+    inherit icu;
++    # Make sure the x.y version is properly passed to .NET release metadata url.
++    # Then get the json file and parse it to find the latest patch release.
+     major_minor=$(sed 's/^\([0-9]*\.[0-9]*\).*$/\1/' <<< "$sem_version")
+     content=$(curl -sL https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/"$major_minor"/releases.json)
+     major_minor_patch=$([ "$patch_specified" == true ] && echo "$sem_version" || jq -r '."latest-release"' <<< "$content")
+@@ -109,6 +243,9 @@ Examples:
+     inherit icu;
      version = \"${sdk_version}\";
      $(platform_sources "$sdk_files")
--  }; "
-+  };
-+}" > "./versions/${sem_version}.nix"
-+    echo "Generated ./versions/${sem_version}.nix"
-   done
- }
- 
++    packages = { fetchNuGet }: [
++$(sdk_packages "${runtime_version}")
++    ];
+   };
+ }" > "./versions/${sem_version}.nix"
+     echo "Generated ./versions/${sem_version}.nix"
 diff --git a/pkgs/development/compilers/dotnet/versions/3.1.nix b/pkgs/development/compilers/dotnet/versions/3.1.nix
-new file mode 100644
-index 000000000000..53c78b579d7b
---- /dev/null
+index 53c78b579d7b..f9a34bbb169c 100644
+--- a/pkgs/development/compilers/dotnet/versions/3.1.nix
 +++ b/pkgs/development/compilers/dotnet/versions/3.1.nix
-@@ -0,0 +1,61 @@
-+{ buildAspNetCore, buildNetRuntime, buildNetSdk, icu }:
+@@ -57,5 +57,8 @@
+         sha512  = "370cba4685e07d1cdb5d7f9b754812b237802ace679c9b9985c6e5c4dc09f500580f1413679a288615079bd155b68b362adb00151b2b8f5ca7c3718ab9e16194";
+       };
+     };
++    packages = { fetchNuGet }: [
 +
-+# v3.1 (maintenance)
-+{
-+  aspnetcore_3_1 = buildAspNetCore {
-+    inherit icu;
-+    version = "3.1.26";
-+    srcs = {
-+      x86_64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/6f72adf7-0e78-48ea-85ef-e72a39a1f8a1/1ec0238c236c3757e5628563a329fdc4/aspnetcore-runtime-3.1.26-linux-x64.tar.gz";
-+        sha512  = "8bbf06012cdd2cff23c592e0d3c49d032d77add4dda8fba1d7ba73e6cc4ae97b1676908b14cdc7fc2fe723302e1efd27a44b48190a91d69c0e41bb5edb47501f";
-+      };
-+      aarch64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/6b68a14a-b4dd-4a75-bb32-26c08d19190f/1d6b637e290775f668701f8f6092ab35/aspnetcore-runtime-3.1.26-linux-arm64.tar.gz";
-+        sha512  = "757ff6cbc31b1c8743077288d7fa621c73fa7f4d155d636ad100cda6e1f601e31d2f842d5cfef3dec5daa4c8c3efbcf76f02afd1c518cae7b67b2a46a9faab08";
-+      };
-+      x86_64-darwin = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/33e8be5c-5e6a-4dc2-9aa8-846aaffa6897/fe9d96af1d75f8d5f4cba4bff95f2fae/aspnetcore-runtime-3.1.26-osx-x64.tar.gz";
-+        sha512  = "0657d8b11a58357f5374e5d8201b401e55f9f4710794be565f7b9022d10639c2e72aebc6b7433b34fd24a03e8e12541c998fad28b5263de4439b3d31a8252c4c";
-+      };
-+    };
-+  };
-+
-+  runtime_3_1 = buildNetRuntime {
-+    inherit icu;
-+    version = "3.1.26";
-+    srcs = {
-+      x86_64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/a14c8e4d-a22b-47f8-953c-bb4337634513/58017d103d432f7106c44b0891936aba/dotnet-runtime-3.1.26-linux-x64.tar.gz";
-+        sha512  = "03676885ec4d1f5ba184678a6b774f8e385abfff800a6bcee6f85557b39e9cdde500be49b5d6c956fc95cdfb9f33d31e467548bb498a52bc4fd639b3cb87c8d0";
-+      };
-+      aarch64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/cb0e8b4b-7b2b-40cc-b7a6-30f0d4fabe6c/f5cb06cbb1b1b5d198792333b3db235a/dotnet-runtime-3.1.26-linux-arm64.tar.gz";
-+        sha512  = "574409616f5cbef35a2bd6fd1a2f0bcb3bdaa81457aea3af5e0e237ba768ced5214c51a3045697fe7478e8211e2045fc2072e382d6f456509a8f2923e9b1fc26";
-+      };
-+      x86_64-darwin = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/6bedea65-b104-45b8-abe9-36cefbeedadf/05f4e472ec2395dad7103fda9ed278b2/dotnet-runtime-3.1.26-osx-x64.tar.gz";
-+        sha512  = "7957b5e697db7548964c399197ae8e61cc31f15374df384b6db9b47472a7d6f1b5b3e256c191e203c4d18c18cc8bdb6c4a331c5875bd37bd6415f3c83b8062da";
-+      };
-+    };
-+  };
-+
-+  sdk_3_1 = buildNetSdk {
-+    inherit icu;
-+    version = "3.1.420";
-+    srcs = {
-+      x86_64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/5424da8c-ce12-46de-a51a-8fa61aefdde6/52a9d6b5718ea40863db96901c780d4b/dotnet-sdk-3.1.420-linux-x64.tar.gz";
-+        sha512  = "b3bdd964182f9edc3c2976541e657fcc43b0eaf9bc97197597c7ecb8b784d79e3efb9e0405c84e1dcb434cf4cd38ddc4af628c5df486c3d7ae8a23e5254796e3";
-+      };
-+      aarch64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/a84bf296-ee6e-4e66-9694-90d3da7af2b4/b00b2efe2432938e5a19c45d3759d80f/dotnet-sdk-3.1.420-linux-arm64.tar.gz";
-+        sha512  = "ac66b1544fe178153bb85c2e5be584464374ce4c036fc95720547c231c2730312018fbdfc735f9071579749415bc54e1f6b8f080cc2b08d5799a0da941e8a5f5";
-+      };
-+      x86_64-darwin = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/bb0efe58-450c-4e28-81c1-4081acd6ffa4/1d0eaf8b624dff000c8b10ea0497e731/dotnet-sdk-3.1.420-osx-x64.tar.gz";
-+        sha512  = "370cba4685e07d1cdb5d7f9b754812b237802ace679c9b9985c6e5c4dc09f500580f1413679a288615079bd155b68b362adb00151b2b8f5ca7c3718ab9e16194";
-+      };
-+    };
-+  };
-+}
++    ];
+   };
+ }
 diff --git a/pkgs/development/compilers/dotnet/versions/5.0.nix b/pkgs/development/compilers/dotnet/versions/5.0.nix
-new file mode 100644
-index 000000000000..9e5980569c82
---- /dev/null
+index 9e5980569c82..4a792f59d016 100644
+--- a/pkgs/development/compilers/dotnet/versions/5.0.nix
 +++ b/pkgs/development/compilers/dotnet/versions/5.0.nix
-@@ -0,0 +1,61 @@
-+{ buildAspNetCore, buildNetRuntime, buildNetSdk, icu }:
+@@ -57,5 +57,8 @@
+         sha512  = "70beea069db182cca211cf04d7a80f3d6a3987d76cbd2bb60590ee76b93a4041b1b86ad91057cddbbaddd501c72327c1bc0a5fec630f38063f84bd60ba2b4792";
+       };
+     };
++    packages = { fetchNuGet }: [
 +
-+# v5.0 (eol)
-+{
-+  aspnetcore_5_0 = buildAspNetCore {
-+    inherit icu;
-+    version = "5.0.12";
-+    srcs = {
-+      x86_64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/ad0a54ca-4b88-4762-a790-aebeaba6b9e7/0f796fb90696d078046d90d8a05c027e/aspnetcore-runtime-5.0.12-linux-x64.tar.gz";
-+        sha512  = "0529f23ffa651ac2c2807b70d6e5034f6ae4c88204afdaaa76965ef604d6533f9440d68d9f2cdd3a9f2ca37e9140e6c61a9f9207d430c71140094c7d5c33bf79";
-+      };
-+      aarch64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/bfc8ae06-2830-4082-a09e-63b3c7134096/880a4712d4ba3491c88aa566553c4e8a/aspnetcore-runtime-5.0.12-linux-arm64.tar.gz";
-+        sha512  = "70570177896943613f0cddeb046ffccaafb1c8245c146383e45fbcfb27779c70dff1ab22c2b13a14bf096173c9279e0a386f61665106a3abb5f623b50281a652";
-+      };
-+      x86_64-darwin = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/06d71ed5-0755-40d6-8b8e-14a24b8a9cb7/47a8b4deda0deecf3658716b642c69bf/aspnetcore-runtime-5.0.12-osx-x64.tar.gz";
-+        sha512  = "bd9e7dd7f48c220121dde85b3acc4ce7eb2a1944d472f9340276718ef72d033f05fd9a62ffb9de93b8e7633843e731ff1cb5e8c836315f7571f519fdb0a119e1";
-+      };
-+    };
-+  };
-+
-+  runtime_5_0 = buildNetRuntime {
-+    inherit icu;
-+    version = "5.0.12";
-+    srcs = {
-+      x86_64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/781b7ae6-166c-4114-97f8-926d2bf74d34/fe51479e3138d672c512ef0322be23d3/dotnet-runtime-5.0.12-linux-x64.tar.gz";
-+        sha512  = "32b5f86db3b1d4c21e3cf616d22f0e4a7374385dac0cf03cdebf3520dcf846460d9677ec1829a180920740a0237d64f6eaa2421d036a67f4fe9fb15d4f6b1db9";
-+      };
-+      aarch64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/7c342ad2-2dae-471b-ae46-c0c820321c1f/a480ad8ca0bc826a48c9b1e56efd972b/dotnet-runtime-5.0.12-linux-arm64.tar.gz";
-+        sha512  = "a8089fad8d21a4b582aa6c3d7162d56a21fee697fd400f050a772f67c2ace5e4196d1c4261d3e861d6dc2e5439666f112c406104d6271e5ab60cda80ef2ffc64";
-+      };
-+      x86_64-darwin = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/8f990fa6-6b13-40ad-95f6-383391ff3d91/7531048d16c01efdf3885da367aa8b89/dotnet-runtime-5.0.12-osx-x64.tar.gz";
-+        sha512  = "a3160eaec15d0e2b62a4a2cdbb6663ef2e817fd26a3a3b8b3d75c5e3538b2947ff66eaddafb39cc297b9f087794d5fbd5a0e097ec8522ab6fea562f230055264";
-+      };
-+    };
-+  };
-+
-+  sdk_5_0 = buildNetSdk {
-+    inherit icu;
-+    version = "5.0.403";
-+    srcs = {
-+      x86_64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/b77183fa-c045-4058-82c5-d37742ed5f2d/ddaccef3e448a6df348cae4d1d271339/dotnet-sdk-5.0.403-linux-x64.tar.gz";
-+        sha512  = "7ba5f7f898dba64ea7027dc66184d60ac5ac35fabe750bd509711628442e098413878789fad5766be163fd2867cf22ef482a951e187cf629bbc6f54dd9293a4a";
-+      };
-+      aarch64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/91015c72-ce5a-4840-9e87-5bfa4bb80224/b39692ac418d790ff7a2e092eb07de98/dotnet-sdk-5.0.403-linux-arm64.tar.gz";
-+        sha512  = "6cc705fe45c0d8df6a493eb2923539ef5b62d048d5218859bf3af06fb3934c9c716c16f98ee1a28c818d77adff8430bf39a2ae54a59a1468b704b4ba192234ac";
-+      };
-+      x86_64-darwin = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/5ccdb916-531f-4064-84e8-5475b273a4de/80dcfa0c2eb528f8b0e7c313ed36f4f1/dotnet-sdk-5.0.403-osx-x64.tar.gz";
-+        sha512  = "70beea069db182cca211cf04d7a80f3d6a3987d76cbd2bb60590ee76b93a4041b1b86ad91057cddbbaddd501c72327c1bc0a5fec630f38063f84bd60ba2b4792";
-+      };
-+    };
-+  };
-+}
++    ];
+   };
+ }
 diff --git a/pkgs/development/compilers/dotnet/versions/6.0.nix b/pkgs/development/compilers/dotnet/versions/6.0.nix
-new file mode 100644
-index 000000000000..6d156c380006
---- /dev/null
+index 6d156c380006..00e1ddedd8e5 100644
+--- a/pkgs/development/compilers/dotnet/versions/6.0.nix
 +++ b/pkgs/development/compilers/dotnet/versions/6.0.nix
-@@ -0,0 +1,73 @@
-+{ buildAspNetCore, buildNetRuntime, buildNetSdk, icu }:
-+
-+# v6.0 (lts)
-+{
-+  aspnetcore_6_0 = buildAspNetCore {
-+    inherit icu;
-+    version = "6.0.7";
-+    srcs = {
-+      x86_64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/98271725-1784-407c-841a-64d87c674512/b433af33506c816e3b5838f5c65d990a/aspnetcore-runtime-6.0.7-linux-x64.tar.gz";
-+        sha512  = "d210e2afd009746d2c4d98c07077b89ce174f462c2bdaae9afea107a5b1c9c4ab63460ae3d9ae38c5388f591c0a95d8712359326013b23325b7be19b51835455";
-+      };
-+      aarch64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/b79c5fa9-a08d-4534-9424-4bacfc3cdc3d/449179d6fe8cda05f52b7be0f6828eb0/aspnetcore-runtime-6.0.7-linux-arm64.tar.gz";
-+        sha512  = "0c7317d2170f2632afd7c7c3e5bd84075071802e901de1ed5e54178f8a56266fe0770ebd84502aff9384b06908d4d5bee9d464d215fb20d841de177174f55f93";
-+      };
-+      x86_64-darwin = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/5b4d2b0e-607e-4f9a-944f-0acdefd828d9/79a0271038df505617ef800587a92858/aspnetcore-runtime-6.0.7-osx-x64.tar.gz";
-+        sha512  = "6c05250d2affb61a1f34ba297e3c9bd0ddc42d64b1580f5e8cfa218a079cc455aa183f683869ba52e7b9ce58fb223dff8ef9776d4b2e2421ed7e2058d4af0750";
-+      };
-+      aarch64-darwin = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/3d952783-f61f-4399-841a-fa5b5aeffded/15580a465dec6a7c67107e3f96d6da13/aspnetcore-runtime-6.0.7-osx-arm64.tar.gz";
-+        sha512  = "4d9dccaeabc1490fb9261f0be0702c2f5b4e96b840edee94d50f9a4655aa4d85bcf5a16d21d43b0a543e5a90cc631510aba35000df465a4ffc6cca7de37907fc";
-+      };
-+    };
-+  };
-+
-+  runtime_6_0 = buildNetRuntime {
-+    inherit icu;
-+    version = "6.0.7";
-+    srcs = {
-+      x86_64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/bd828687-1706-4041-a804-5e93631fe256/d4ec75936459a7e8c772c929edcbfeda/dotnet-runtime-6.0.7-linux-x64.tar.gz";
-+        sha512  = "996bdaf33be0a9c0f1e2d309b997e3a84a31e28d2424853d7fb1600212f4ce600ebe1b9615de5e46c17652f08ad0d7ecd4b3619217c9624b875a26a553f370d8";
-+      };
-+      aarch64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/f9706e92-c7a1-4dc8-806a-0e95827c5b02/23be52946e4e2425c798208c5f16bb64/dotnet-runtime-6.0.7-linux-arm64.tar.gz";
-+        sha512  = "a63e100fe80cb64febfd2920e4065b3cc99f759c3de0897928a42cf14fdc963df324bef1354a7734420078d16e52fd8257dd480da465d865c4349c29cab1ef91";
-+      };
-+      x86_64-darwin = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/97def016-12c7-4e24-b924-772485a41faa/e96d9a0502492efa7de3897467f5972c/dotnet-runtime-6.0.7-osx-x64.tar.gz";
-+        sha512  = "9c53d16971f0366d6d69fbfe37e92eea806faa1c3502cc1050c0e6d2cf394cf886761146e344862a30d0cb131105f387c05d8ea207be8aa87c81cd4c8f962110";
-+      };
-+      aarch64-darwin = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/044c6d0f-0ac2-450f-b621-637ca24ab2fb/5cd0c43804f3fde6d09cacbfd8525868/dotnet-runtime-6.0.7-osx-arm64.tar.gz";
-+        sha512  = "9f08a535921df7c1ce837ef27478f2381e8132a9ebfec7630465fb3243ef2ec9e982d008faec69e0899675dc3a50b379a96967d1eed3c04dada40cb211489127";
-+      };
-+    };
-+  };
-+
-+  sdk_6_0 = buildNetSdk {
-+    inherit icu;
-+    version = "6.0.302";
-+    srcs = {
-+      x86_64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/0e83f50a-0619-45e6-8f16-dc4f41d1bb16/e0de908b2f070ef9e7e3b6ddea9d268c/dotnet-sdk-6.0.302-linux-x64.tar.gz";
-+        sha512  = "ac1d124802ca035aa00806312460b371af8e3a55d85383ddd8bb66f427c4fabae75b8be23c45888344e13b283a4f9c7df228447c06d796a57ffa5bb21992e6a4";
-+      };
-+      aarch64-linux = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/33389348-a7d7-41ae-850f-ec46d3ca9612/36bad11f948b05a4fa9faac93c35e574/dotnet-sdk-6.0.302-linux-arm64.tar.gz";
-+        sha512  = "26e98a63665d707b1a7729f1794077316f9927edd88d12d82d0357fe597096b0d89b64a085fcdf0cf49807a443bbfebb48e10ea91cea890846cf4308e67c4ea5";
-+      };
-+      x86_64-darwin = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/60719796-b5c5-46dc-a26a-7e8126a292c8/a7b871d6c46136b61c30403d085ef97c/dotnet-sdk-6.0.302-osx-x64.tar.gz";
-+        sha512  = "003a06be76bf6228b4c033f34773039d57ebd485cf471a8117f5516f243a47a24d1b485ab9307becc1973107bb1d5b6c3028bbcbb217cbb42f5bee4c6c01c458";
-+      };
-+      aarch64-darwin = {
-+        url     = "https://download.visualstudio.microsoft.com/download/pr/01a17a2d-6b92-4521-97a2-ad7d845a8064/44aa4e10f71e70a38b5f6f59d211cbab/dotnet-sdk-6.0.302-osx-arm64.tar.gz";
-+        sha512  = "59caea897a56b785245dcd3a6082247aeb879c39ecfab16db60e9dc3db447ca4e3ebe68e992c0551af886cd81f6f0088cb1433f1be6df865afa357f90f37ccf6";
-+      };
-+    };
-+  };
-+}
+@@ -69,5 +69,98 @@
+         sha512  = "59caea897a56b785245dcd3a6082247aeb879c39ecfab16db60e9dc3db447ca4e3ebe68e992c0551af886cd81f6f0088cb1433f1be6df865afa357f90f37ccf6";
+       };
+     };
++    packages = { fetchNuGet }: [
++      (fetchNuGet { pname = "Microsoft.AspNetCore.App.Ref"; version = "6.0.7"; sha256 = "028dlrbgs6d9gdvkl48lksm9gagsch5ih974l5wwfpdgx693v4wl"; })
++      (fetchNuGet { pname = "Microsoft.AspNetCore.App.Runtime.linux-arm"; version = "6.0.7"; sha256 = "1y5l528qp08bghm7qdk223g9ki6mv1hhmixhw5zfdzscp0wf11dh"; })
++      (fetchNuGet { pname = "Microsoft.AspNetCore.App.Runtime.linux-arm64"; version = "6.0.7"; sha256 = "013xk8m2bkh99s0l5wz8k01pw9r7kwlywsngqciwvqk44vr265ga"; })
++      (fetchNuGet { pname = "Microsoft.AspNetCore.App.Runtime.linux-musl-arm"; version = "6.0.7"; sha256 = "0pl8lr2chnscrbjckqw2ydck15fgxffsmkm7sqbcg9x9pwc0mkap"; })
++      (fetchNuGet { pname = "Microsoft.AspNetCore.App.Runtime.linux-musl-arm64"; version = "6.0.7"; sha256 = "140333iig3wc0iv76gk97cd6bqsjyhmhkf0myd04m9ds5dcwpxks"; })
++      (fetchNuGet { pname = "Microsoft.AspNetCore.App.Runtime.linux-musl-x64"; version = "6.0.7"; sha256 = "1qfwhpvj9d3xp53y8mhhsamvnihy0czjhj63zxzc3fa21jpiscyy"; })
++      (fetchNuGet { pname = "Microsoft.AspNetCore.App.Runtime.linux-x64"; version = "6.0.7"; sha256 = "03i5yqhklgm4p536a3vxwgkbyivwschgvn639xwx846g2ghdqnf2"; })
++      (fetchNuGet { pname = "Microsoft.AspNetCore.App.Runtime.osx-arm64"; version = "6.0.7"; sha256 = "01l2wr1lvfa63jn9j3ydgys6j0hcs30w880k0dd50q1jkm24cq4m"; })
++      (fetchNuGet { pname = "Microsoft.AspNetCore.App.Runtime.osx-x64"; version = "6.0.7"; sha256 = "1kzcw6gxd7ky32zpiwvmzgd5yy6vyjk8p600jwaagz63z36zaa3k"; })
++      (fetchNuGet { pname = "Microsoft.AspNetCore.App.Runtime.win-arm"; version = "6.0.7"; sha256 = "1dkc3px04mpzd8zlkxcld63kqlncd8fs1dm3qdfg83sx7nzzf9xl"; })
++      (fetchNuGet { pname = "Microsoft.AspNetCore.App.Runtime.win-arm64"; version = "6.0.7"; sha256 = "1hy3wcy7dsw4pl8bcqy84i8hgxk6b1cm30chj2gjahx5yy1gwzr0"; })
++      (fetchNuGet { pname = "Microsoft.AspNetCore.App.Runtime.win-x64"; version = "6.0.7"; sha256 = "07h9b4fqna61j206hk5jrf9mrffg63ii2icn9h6x19h4pr9bf340"; })
++      (fetchNuGet { pname = "Microsoft.AspNetCore.App.Runtime.win-x86"; version = "6.0.7"; sha256 = "1mjjb8a1g1fsw1qbhixc5hjwnkn35551pmfdl9l702zhd9hwf0s9"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Composite"; version = "6.0.7"; sha256 = "0l6765cbdmdh71raq5snxd56w71clfbm4iwi93y3n67skpjkn6ml"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Host.linux-arm"; version = "6.0.7"; sha256 = "1h8ziaf6qdsm14h1cx7573r0nsr3cwv7sczg9j9lqaizwxmqg8dq"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Host.linux-arm64"; version = "6.0.7"; sha256 = "0354iizqhwhnxcgrn5p8gqv50dnyj5vdyrikwqhv6yd178ardw00"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Host.linux-musl-arm"; version = "6.0.7"; sha256 = "17bsbx0hdzkl3axxfd4xav7q455mkw1wvr3j1r0q0z2gic0x3p23"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Host.linux-musl-arm64"; version = "6.0.7"; sha256 = "0lky1ihhlwjsdb0pb77vx663yji53pnkl9ij3z58pxdknldf0ayb"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Host.linux-musl-x64"; version = "6.0.7"; sha256 = "1gswphp5w6hbz60bymksf9i6iwlqg5hx8w2l3x83cfpw9q0pw5kd"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Host.linux-x64"; version = "6.0.7"; sha256 = "1i19iqz89fh54k3126daqrdwn0sxp00ziw0d2hd8z6dkf49vbvmx"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Host.osx-arm64"; version = "6.0.7"; sha256 = "059q3gnvhg7ywbdrvnra8zrcwxa5si50fakh71dg0rnwnivpngj9"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Host.osx-x64"; version = "6.0.7"; sha256 = "0q61220ii4biz02w37jqi84cnzgspzrrfqpg2g3mkhamb0lgq3c6"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Host.win-arm"; version = "6.0.7"; sha256 = "0aswrsx45f5ql94mbz6qgj4rcd585mvsmg8lbm9yzqavnkxw37q9"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Host.win-arm64"; version = "6.0.7"; sha256 = "1ax2cyk9zfav69lr6pr223gm4ydqdwjb13pc2mxzb7j9x2z4dj8q"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Host.win-x64"; version = "6.0.7"; sha256 = "0vqng4wqlkl9d3qphh0zzd1k2f53flvwk3k847iaxxdijvlr0b65"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Host.win-x86"; version = "6.0.7"; sha256 = "0xmkfsvzcyk5akaz3k220xx6xli2kimzaqcnfpmyh9l66zkykrym"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Ref"; version = "6.0.7"; sha256 = "0kgbxc6czq2sz1i7cjlv58jsisvc936m1zzj5f9qfv9c4aka2hig"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.linux-arm"; version = "6.0.7"; sha256 = "0fm8p7dpq12pv9qar8h7s1rz1dcyki7dh2424xrr49p8d58gmdsf"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.linux-arm64"; version = "6.0.7"; sha256 = "1kddakhs8bhrj14qmah78b164ia9277hjdvz8cd61b17f93iz7kd"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.linux-musl-arm"; version = "6.0.7"; sha256 = "0lzp9fc2h4h46ycy1dpbkqdp8qxm7xmfphfc3lgxr6jj9j123qac"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.linux-musl-arm64"; version = "6.0.7"; sha256 = "1hlks5p0i05xixarma211v09rr1n6r5qzmzjy0ca2gvgf9lv5xg1"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.linux-musl-x64"; version = "6.0.7"; sha256 = "04ryakvm54y5a0652hk77f8my3xq7faqn2v50i0w014njq1jyd5a"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.linux-x64"; version = "6.0.7"; sha256 = "0pci9m6phhdvmk698dm7mzgxlmzf7wbk992s705iqzahdl2ra3sr"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.osx-arm64"; version = "6.0.7"; sha256 = "0ij8vixb7ymwxa8yxrhizqjkxbh8hkfg47bk9fmkaw9ab94jhj93"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.osx-x64"; version = "6.0.7"; sha256 = "0xd2vkrav41fcf86p7ddjqiarjchsl5wy1haxiw7nr0bq3hzmirv"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.win-arm"; version = "6.0.7"; sha256 = "0ks2mslr021rwh3k5x7cd28494q16sjr5fw3wx5ba4bagf56wyyr"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.win-arm64"; version = "6.0.7"; sha256 = "1r1alh763xc40y3iqy2iwb91d273sf1hvgqhvwccyck30m9mqisl"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.win-x64"; version = "6.0.7"; sha256 = "00ihv8c7h9fkyldwvkqf9wpzi0rr9wrhg7fai374ipmsj9kn6xl0"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.win-x86"; version = "6.0.7"; sha256 = "1jz71dxps71hb7qay2x93p34bvni7a7dgxk137h162ac4qaa5dn7"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.DotNetAppHost"; version = "6.0.7"; sha256 = "0a2vpn7j4h9phqv7azc9lczrkybln4ddf458j49dkjv3ghrav81z"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.DotNetHost"; version = "6.0.7"; sha256 = "0j1if6nfi3sn1s8jdp08ks8v8526h275as61zh57kwmss5iczl4i"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.DotNetHostPolicy"; version = "6.0.7"; sha256 = "19cjlpmg0r6f2b2q1jllivlmjkv47bzl32l5xpq3ppn2l6qxs35x"; })
++      (fetchNuGet { pname = "Microsoft.NETCore.DotNetHostResolver"; version = "6.0.7"; sha256 = "11nayi9ai5qd9l944rap6fskzaw3nvmv8wmgf564cv4diphy8995"; })
++      (fetchNuGet { pname = "runtime.linux-arm64.Microsoft.NETCore.DotNetAppHost"; version = "6.0.7"; sha256 = "1kdv31lz32gywpffa3qiyrmrvqxgxk0zggr0a2235x33zalw9l27"; })
++      (fetchNuGet { pname = "runtime.linux-arm64.Microsoft.NETCore.DotNetHost"; version = "6.0.7"; sha256 = "0wi08fp0rxif89g0bmyg0ksk5f02xg7hyahignhqh26qpc7d608s"; })
++      (fetchNuGet { pname = "runtime.linux-arm64.Microsoft.NETCore.DotNetHostPolicy"; version = "6.0.7"; sha256 = "0ns8lgqby70cnbij3lprgwzsgqzlv4db98qmcdvlnshv6lqqfd86"; })
++      (fetchNuGet { pname = "runtime.linux-arm64.Microsoft.NETCore.DotNetHostResolver"; version = "6.0.7"; sha256 = "0x1sjdzvqmvmgg6dsn427r5i3776cphhzpmfjlj4sfilsfpygihp"; })
++      (fetchNuGet { pname = "runtime.linux-arm.Microsoft.NETCore.DotNetAppHost"; version = "6.0.7"; sha256 = "12f24lnzb9m3dl06qklbc08577mf5vc9zibxabdidk83h7k7p0qc"; })
++      (fetchNuGet { pname = "runtime.linux-arm.Microsoft.NETCore.DotNetHost"; version = "6.0.7"; sha256 = "0garwnx2j86psq11pcd1z8vvnmhyn3x0fss0c4rza9c3bivh70wz"; })
++      (fetchNuGet { pname = "runtime.linux-arm.Microsoft.NETCore.DotNetHostPolicy"; version = "6.0.7"; sha256 = "18mgsgmdvm38pxy5jr1wglgz0a1fk5gm8awscmy5y5dcx7qghy3s"; })
++      (fetchNuGet { pname = "runtime.linux-arm.Microsoft.NETCore.DotNetHostResolver"; version = "6.0.7"; sha256 = "12ksjis47q9dnnibx6snsnbgz07g1a6fsyrmir39b8m1cq5bbg0r"; })
++      (fetchNuGet { pname = "runtime.linux-musl-arm64.Microsoft.NETCore.DotNetAppHost"; version = "6.0.7"; sha256 = "1midq986vs6qwz0b34wmrbv5yk4clqmjhnqgkmfd8bxxflzglg9w"; })
++      (fetchNuGet { pname = "runtime.linux-musl-arm64.Microsoft.NETCore.DotNetHost"; version = "6.0.7"; sha256 = "0ba37pr3x44n2mhi5kld0cvh2w81fvgwdfl6g1llr1a9ncl8dbq4"; })
++      (fetchNuGet { pname = "runtime.linux-musl-arm64.Microsoft.NETCore.DotNetHostPolicy"; version = "6.0.7"; sha256 = "01pj41baqhkzk1nbqpy6khwakjrq5741wnnb1ny0j0i4mny7aa3i"; })
++      (fetchNuGet { pname = "runtime.linux-musl-arm64.Microsoft.NETCore.DotNetHostResolver"; version = "6.0.7"; sha256 = "1g0zmc71rf1c2gfwm5zn7qdhisr726rf1fqs9n9nisz7pj0c719k"; })
++      (fetchNuGet { pname = "runtime.linux-musl-arm.Microsoft.NETCore.DotNetAppHost"; version = "6.0.7"; sha256 = "0jr9ig4hga3iyxfwihlswpdfxlln66b16gfmb70qizn3jigwwvkh"; })
++      (fetchNuGet { pname = "runtime.linux-musl-arm.Microsoft.NETCore.DotNetHost"; version = "6.0.7"; sha256 = "0wmm9yv20h7wp10xrca6hmv80isjzrw793zkwi591qah99rm7q44"; })
++      (fetchNuGet { pname = "runtime.linux-musl-arm.Microsoft.NETCore.DotNetHostPolicy"; version = "6.0.7"; sha256 = "0dp94sm7gpzyw882141salqrpk54fp7fgmaqmr5xir2q6r7wxmaf"; })
++      (fetchNuGet { pname = "runtime.linux-musl-arm.Microsoft.NETCore.DotNetHostResolver"; version = "6.0.7"; sha256 = "05w0wkin5ydhrgqissdsdzxz39c4fh7msx2h5b50m84ixalqrkgf"; })
++      (fetchNuGet { pname = "runtime.linux-musl-x64.Microsoft.NETCore.DotNetAppHost"; version = "6.0.7"; sha256 = "17anarmiq2n1damyg5yjnm22z4v6fkv30dri6nz1987r0fdn2waf"; })
++      (fetchNuGet { pname = "runtime.linux-musl-x64.Microsoft.NETCore.DotNetHost"; version = "6.0.7"; sha256 = "1i9z2xh5r5bfncfd2h469zi46wykkikmbhkf9sys4jpfng78krdn"; })
++      (fetchNuGet { pname = "runtime.linux-musl-x64.Microsoft.NETCore.DotNetHostPolicy"; version = "6.0.7"; sha256 = "0xm0l5iil6zi6cdnhnnlqzn4bw88gyabajz4wxrklcj7kz8mgm81"; })
++      (fetchNuGet { pname = "runtime.linux-musl-x64.Microsoft.NETCore.DotNetHostResolver"; version = "6.0.7"; sha256 = "03bjmb5ad8s7vj5cpbijmpr21z82d565wv0mg0h5iqlk02v5jw9g"; })
++      (fetchNuGet { pname = "runtime.linux-x64.Microsoft.NETCore.DotNetAppHost"; version = "6.0.7"; sha256 = "1wqah3lc8q949w7gi94jmp2hy6ld4s1jxbmm0zj3xjqrq0gmqzqw"; })
++      (fetchNuGet { pname = "runtime.linux-x64.Microsoft.NETCore.DotNetHost"; version = "6.0.7"; sha256 = "0vpk34xr3i9bvr7cgl22ss3gj2gmsg6drjv9mj1hksnd7fzb9m9r"; })
++      (fetchNuGet { pname = "runtime.linux-x64.Microsoft.NETCore.DotNetHostPolicy"; version = "6.0.7"; sha256 = "08swlx9khbyc34lxi59dgkc3fhbap2abm565dnpizmg4jqn7zz7s"; })
++      (fetchNuGet { pname = "runtime.linux-x64.Microsoft.NETCore.DotNetHostResolver"; version = "6.0.7"; sha256 = "1lkxnbfpf3f8yj0srq8iavy12i14r0nhcpjxff7ypnk2z7xyc098"; })
++      (fetchNuGet { pname = "runtime.osx-arm64.Microsoft.NETCore.DotNetAppHost"; version = "6.0.7"; sha256 = "1is814drvhf81xnq04npr5x56f8mxnr92vmc8bv66d8320yp8z1k"; })
++      (fetchNuGet { pname = "runtime.osx-arm64.Microsoft.NETCore.DotNetHost"; version = "6.0.7"; sha256 = "0qqzk3r0mlldfpzm40gzrd0q6danfdd4h6l9fmjwwpmadj18dsg3"; })
++      (fetchNuGet { pname = "runtime.osx-arm64.Microsoft.NETCore.DotNetHostPolicy"; version = "6.0.7"; sha256 = "1x7iqnksx4n4sb2ms5ibygkhfcnxbvkvamkx2s0rrbkghy25zndh"; })
++      (fetchNuGet { pname = "runtime.osx-arm64.Microsoft.NETCore.DotNetHostResolver"; version = "6.0.7"; sha256 = "04m2asmr63vxapgga4gadbrp18349sxzyn7ryn74lg6sqzdpvdr1"; })
++      (fetchNuGet { pname = "runtime.osx-x64.Microsoft.NETCore.DotNetAppHost"; version = "6.0.7"; sha256 = "0ck53135666f917lib6ahb32nxk78r65755v94hhv4g2xdbk813r"; })
++      (fetchNuGet { pname = "runtime.osx-x64.Microsoft.NETCore.DotNetHost"; version = "6.0.7"; sha256 = "0mig9c1xn6vdj1xdf20fvy9scw270l52rr2kwfjgppf4px661p77"; })
++      (fetchNuGet { pname = "runtime.osx-x64.Microsoft.NETCore.DotNetHostPolicy"; version = "6.0.7"; sha256 = "0dwa93brfc4mpjrjrz10jm3ina6kv1v75hdny00m5jfla366k6gj"; })
++      (fetchNuGet { pname = "runtime.osx-x64.Microsoft.NETCore.DotNetHostResolver"; version = "6.0.7"; sha256 = "05svx1hz2n9qv6hj4grk0z7rkpw5v3s9059xpkjsb0h0f0y4zx6g"; })
++      (fetchNuGet { pname = "runtime.win-arm64.Microsoft.NETCore.DotNetAppHost"; version = "6.0.7"; sha256 = "0adyh8w348fw9pilj4giiriv4dxxlqgjvrbrcbkc6xdbn9085lav"; })
++      (fetchNuGet { pname = "runtime.win-arm64.Microsoft.NETCore.DotNetHost"; version = "6.0.7"; sha256 = "10nq0apr0askhq8z4kmna8gzqiazw4x94nz1c81qm7why0kyv0ws"; })
++      (fetchNuGet { pname = "runtime.win-arm64.Microsoft.NETCore.DotNetHostPolicy"; version = "6.0.7"; sha256 = "17fxrkxf82jyihp9qkfab6dz8kkz6y437hi123mwyh274qfvcj61"; })
++      (fetchNuGet { pname = "runtime.win-arm64.Microsoft.NETCore.DotNetHostResolver"; version = "6.0.7"; sha256 = "0x6h4q5v153z5ym1rjzxgxrm3x87jqpiz52bmsgzv5vb1nkbhcnh"; })
++      (fetchNuGet { pname = "runtime.win-arm.Microsoft.NETCore.DotNetAppHost"; version = "6.0.7"; sha256 = "09b28pkjxxk1qrij83vjmf16zb8vpipdawzzkk09fw27rspbcckp"; })
++      (fetchNuGet { pname = "runtime.win-arm.Microsoft.NETCore.DotNetHost"; version = "6.0.7"; sha256 = "1r8plgiddlgarij4v60d0dzv5j1jqmnjhwhkaggfkzysgp16yvqi"; })
++      (fetchNuGet { pname = "runtime.win-arm.Microsoft.NETCore.DotNetHostPolicy"; version = "6.0.7"; sha256 = "0qzal5v635206c0m4bcm5x29i7ff4y4yg705wv3yqb4b653lxcsy"; })
++      (fetchNuGet { pname = "runtime.win-arm.Microsoft.NETCore.DotNetHostResolver"; version = "6.0.7"; sha256 = "0k9g1n6ansv157jmsfczl2kasnsyvll8ka0yvhzgvwx7rxi7f006"; })
++      (fetchNuGet { pname = "runtime.win-x64.Microsoft.NETCore.DotNetAppHost"; version = "6.0.7"; sha256 = "0ccahvy9787vb990mn0r2aj3yl8ykzs9wzvh3jk5y7x27zhpsd28"; })
++      (fetchNuGet { pname = "runtime.win-x64.Microsoft.NETCore.DotNetHost"; version = "6.0.7"; sha256 = "0vhisvl2w6dyjmgdrkyhccjhnqlnx24drb1vypwhr6xdmx9r6mv1"; })
++      (fetchNuGet { pname = "runtime.win-x64.Microsoft.NETCore.DotNetHostPolicy"; version = "6.0.7"; sha256 = "1zv9r7yhhbqa8vpyiw4an2gdai1icp7dshq228lnadgll3slzaj2"; })
++      (fetchNuGet { pname = "runtime.win-x64.Microsoft.NETCore.DotNetHostResolver"; version = "6.0.7"; sha256 = "02ylic2qyy6ayg1d76axhh61jsr64fi0svsnfj2s34iiifq8faah"; })
++      (fetchNuGet { pname = "runtime.win-x86.Microsoft.NETCore.DotNetAppHost"; version = "6.0.7"; sha256 = "0gfkrvg1c6zq8dzp8pzjv3cbpy79z0gbym340cq8z235z7a2sijm"; })
++      (fetchNuGet { pname = "runtime.win-x86.Microsoft.NETCore.DotNetHost"; version = "6.0.7"; sha256 = "1f0gbq6j5vhqznjgffaxg4pibl33l9k7zldn43wrzdr8ma5c6ily"; })
++      (fetchNuGet { pname = "runtime.win-x86.Microsoft.NETCore.DotNetHostPolicy"; version = "6.0.7"; sha256 = "0a00frccimbza86kjrf1397bbsvsiggry1ihb4c4rk4d8qc2maq9"; })
++      (fetchNuGet { pname = "runtime.win-x86.Microsoft.NETCore.DotNetHostResolver"; version = "6.0.7"; sha256 = "0ppvrdwh32xr7rxlhc59lilj220cayk9f44p0qqygp3z20l1gzkl"; })
++    ];
+   };
+ }
