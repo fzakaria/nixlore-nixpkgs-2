@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] manim: 0.15.2 -> 0.16.0
-Date: Thu, 14 Jul 2022 08:05:44 +0000
-Message-ID: <181449.patch.51be699b0248@nixpkgs.nixlore.dev>
-In-Reply-To: <181449@nixpkgs.nixlore.dev>
-References: <181449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httpx: 1.2.2 -> 1.2.3
+Date: Thu, 14 Jul 2022 08:17:55 +0000
+Message-ID: <181450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181449/commits/51be699b02483deb1340f43743f5fed9b92c667a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181450
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/manim/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+https://github.com/projectdiscovery/httpx/releases/tag/v1.2.3
 
-diff --git a/pkgs/applications/video/manim/default.nix b/pkgs/applications/video/manim/default.nix
-index bdaa216ffaa9..67a406d134e9 100644
---- a/pkgs/applications/video/manim/default.nix
-+++ b/pkgs/applications/video/manim/default.nix
-@@ -45,14 +45,14 @@ let
- in python3.pkgs.buildPythonApplication rec {
-   pname = "manim";
-   format = "pyproject";
--  version = "0.15.2";
-+  version = "0.16.0";
-   disabled = python3.pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner  = "ManimCommunity";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "l5JiFWCMQbGnwRRtYzCHBXdVzWBrTNPdcIYaAt/wRNA=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-NQI+kJV0Mu2O/DlwwLYQw2jjJk/TmR7avBX9Fe7zmdk=";
-   };
- 
-   nativeBuildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181450
+base-commit: 0df66446805c02691c3c53cb1f7d554384ab2b12
