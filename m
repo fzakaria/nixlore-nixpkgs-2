@@ -1,25 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "hcur" <hcur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobject-introspection: override pkg-config variables in a setup hook
-Date: Thu, 14 Jul 2022 00:35:17 +0000
-Message-ID: <181413.rc920614262@nixpkgs.nixlore.dev>
-In-Reply-To: <181413.rc920595263@nixpkgs.nixlore.dev>
-References: <181413@nixpkgs.nixlore.dev> <181413.rc920595263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] warpd: init at 1.3.2
+Date: Thu, 14 Jul 2022 00:38:02 +0000
+Message-ID: <181300.c1183818214@nixpkgs.nixlore.dev>
+In-Reply-To: <181300@nixpkgs.nixlore.dev>
+References: <181300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181413#discussion_r920614262
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181300#issuecomment-1183818214
+X-GitHub-Login: hcur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gobject-introspection/wrapper.nix b/pkgs/development/libraries/gobject-introspection/wrapper.nix
-> @@ -28,5 +28,20 @@ gobject-introspection-unwrapped.overrideAttrs (previousAttrs: {
->        chmod +x "$dev/bin/g-ir-compiler"
->        chmod +x "$dev/bin/g-ir-scanner"
->      )
-> +  ''
-> +  # when cross-compiling and using the wrapper then when a package looks up the g_ir_X
-> +  # variable with pkg-config they'll get the host version which can't be run
-> +  # switch the variables to use g_ir_X from path instead of an absolute path
+Thanks for the feedback :)
 
-should be up to date now
+I've got that sorted out it seems, now I'm just having trouble figuring out how to apply the changes to the PR and etc...although I noticed that PR #171304 adds the same package as this one and appears to be a little further along than me in the approval process (albeit at a slightly lower version). Should we just eschew this PR and roll with that one, I should I try and fix this one?
