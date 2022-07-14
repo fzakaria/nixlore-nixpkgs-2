@@ -1,19 +1,39 @@
-From: "linyinfeng" <linyinfeng@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godns: 2.8.3 -> 2.8.4
-Date: Thu, 14 Jul 2022 06:29:05 +0000
-Message-ID: <181433.r1038354203@nixpkgs.nixlore.dev>
-In-Reply-To: <181433@nixpkgs.nixlore.dev>
-References: <181433@nixpkgs.nixlore.dev>
+Subject: nlohmann_json: unicode4 test fails consistently on RISC-V hardware
+Date: Thu, 14 Jul 2022 06:30:44 +0000
+Message-ID: <181441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181433#pullrequestreview-1038354203
-X-GitHub-Login: linyinfeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181441
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build ``nlohmann_json`` on riscv64 hardware
 
-I have tested its basic functionality on my `x86_64-linux` machine, should be ready to merge.
+### Build log
+https://gist.github.com/Madouura/edf2ac1b06bf6e63507b9dc9bb338064
 
-Reviewed-by: linyinfeng <linyinfeng@users.noreply.github.com>
+### Additional context
+#168826
+https://github.com/nlohmann/json/issues/3579
+
+### Notify maintainers
+
+N/A?
+
+### Metadata
+ - system: `"riscv64-linux"`
+ - host os: `Linux 5.17.5, NixOS, 22.05 (Quokka), 22.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0`
+ - channels(root): `"nixos"`
+ - channels(nixos): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/181441
