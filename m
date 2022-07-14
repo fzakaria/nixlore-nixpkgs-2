@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fomichevmi" <fomichevmi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone-runner-docker: 1.8.0 -> 1.8.1
-Date: Tue, 12 Jul 2022 21:15:29 +0000
-Message-ID: <169777.merged.1657660529@nixpkgs.nixlore.dev>
-In-Reply-To: <169777@nixpkgs.nixlore.dev>
-References: <169777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yajl: fix url for fetching archive
+Date: Thu, 14 Jul 2022 17:17:10 +0000
+Message-ID: <169589.c1184699416@nixpkgs.nixlore.dev>
+In-Reply-To: <169589@nixpkgs.nixlore.dev>
+References: <169589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169777
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169589#issuecomment-1184699416
+X-GitHub-Login: fomichevmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ba702db6bc6326183753c1d73e548b80b2d106c.
+when will it be merged?
