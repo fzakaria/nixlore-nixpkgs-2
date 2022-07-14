@@ -1,43 +1,36 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wine{Unstable,Staging}: 7.10 -> 7.11
-Date: Thu, 14 Jul 2022 13:14:36 +0000
-Message-ID: <181476.patch.a517a2867c5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vkd3d: 1.3 -> 1.4
+Date: Thu, 14 Jul 2022 13:14:37 +0000
+Message-ID: <181476.patch.58be603e7d24@nixpkgs.nixlore.dev>
 In-Reply-To: <181476@nixpkgs.nixlore.dev>
 References: <181476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181476/commits/a517a2867c5bdadbf6296c969437ed3808f1d5f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181476/commits/58be603e7d248e9b7a6c0c9b9a0a1796b535d55d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/wine/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/emulators/wine/vkd3d.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
-index a7cc12db5527..939a0bbb17cd 100644
---- a/pkgs/applications/emulators/wine/sources.nix
-+++ b/pkgs/applications/emulators/wine/sources.nix
-@@ -46,9 +46,9 @@ in rec {
+diff --git a/pkgs/applications/emulators/wine/vkd3d.nix b/pkgs/applications/emulators/wine/vkd3d.nix
+index 4f06b886e231..c345c052c458 100644
+--- a/pkgs/applications/emulators/wine/vkd3d.nix
++++ b/pkgs/applications/emulators/wine/vkd3d.nix
+@@ -4,11 +4,11 @@
  
-   unstable = fetchurl rec {
-     # NOTE: Don't forget to change the SHA256 for staging as well.
--    version = "7.10";
-+    version = "7.11";
-     url = "https://dl.winehq.org/wine/source/7.x/wine-${version}.tar.xz";
--    sha256 = "sha256-P+skzYWYwQ9q9xHnSsK10kQrtNO4wHj506JTroc2SA0=";
-+    sha256 = "sha256-+ije7Znvuo5LDNm7Vs5i5XpNFVYLrr1L1ptnVKtB3D8=";
-     inherit (stable) gecko32 gecko64 patches;
+ stdenv.mkDerivation rec {
+   pname = "vkd3d";
+-  version = "1.3";
++  version = "1.4";
  
-     mono = fetchurl rec {
-@@ -61,7 +61,7 @@ in rec {
-   staging = fetchFromGitHub rec {
-     # https://github.com/wine-staging/wine-staging/releases
-     inherit (unstable) version;
--    sha256 = "sha256-5Pt98pla6t+B3FjB80hOWJUO64jY1EmOPQ0hEkFBWxY=";
-+    sha256 = "sha256-oMRPgRknb/C2xe9IgVv8jpM5WxRtQjkfRY+IWxCF/Po=";
-     owner = "wine-staging";
-     repo = "wine-staging";
-     rev = "v${version}";
+   src = fetchurl {
+     url = "https://dl.winehq.org/vkd3d/source/vkd3d-${version}.tar.xz";
+-    sha256 = "134b347806d34a4d2b39ea29ff1c2b38443793803a3adc50800855bb929fb8b2";
++    sha256 = "sha256-yLqF9gSCyHPAVs9tuw6veRvIq30W1ipH83uYQbapCr0=";
+   };
+ 
+   nativeBuildInputs = [ flex bison ];
