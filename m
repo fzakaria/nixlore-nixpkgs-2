@@ -1,46 +1,40 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yuzu-mainline: 1014 -> 1088
-Date: Thu, 14 Jul 2022 10:09:43 +0000
-Message-ID: <181458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yuzu-mainline: 1014 -> 1088
+Date: Thu, 14 Jul 2022 10:09:44 +0000
+Message-ID: <181458.patch.dccd4d791244@nixpkgs.nixlore.dev>
+In-Reply-To: <181458@nixpkgs.nixlore.dev>
+References: <181458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181458/commits/dccd4d7912440d1253ebae31c768cc6af0a5033f
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does not update yuzu-ea, since it currently does not build because of https://github.com/yuzu-emu/yuzu/pull/8508#issuecomment-1178789727.
-
-###### Description of changes
-
-Changelogs (not everything applies to mainline):
-
- * https://yuzu-emu.org/entry/yuzu-progress-report-may-2022/
- * https://yuzu-emu.org/entry/yuzu-progress-report-jun-2022/
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This does not update yuzu-ea, since it currently does not build because
+of https://github.com/yuzu-emu/yuzu/pull/8508#issuecomment-1178789727.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181458
-base-commit: 3d74eddea42df6fde55f2bf0384609e2c6677e84
+ pkgs/applications/emulators/yuzu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/emulators/yuzu/default.nix b/pkgs/applications/emulators/yuzu/default.nix
+index 11af5487726c..5c6fd625cf66 100644
+--- a/pkgs/applications/emulators/yuzu/default.nix
++++ b/pkgs/applications/emulators/yuzu/default.nix
+@@ -15,13 +15,13 @@ let
+ in {
+   mainline = libsForQt5.callPackage ./generic.nix rec {
+     pname = "yuzu-mainline";
+-    version = "1014";
++    version = "1088";
+ 
+     src = fetchFromGitHub {
+       owner = "yuzu-emu";
+       repo = "yuzu-mainline";
+       rev = "mainline-0-${version}";
+-      sha256 = "1x3d1fjssadv4kybc6mk153jlvncsfgm5aipkq5n5i8sr7mmr3nw";
++      sha256 = "0kjiynv1fwc14w7382qgzayz5j9n2rnzbpbq49zgcywc4wwcxzs2";
+       fetchSubmodules = true;
+     };
+ 
