@@ -1,32 +1,15 @@
-From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python310Packages.nbdime: fix build on darwin
-Date: Thu, 14 Jul 2022 16:38:40 +0000
-Message-ID: <181493.patch.4fddc3c9ea64@nixpkgs.nixlore.dev>
-In-Reply-To: <181493@nixpkgs.nixlore.dev>
-References: <181493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixVersions.nix_2_10: init at 2.10.0
+Date: Thu, 14 Jul 2022 16:42:13 +0000
+Message-ID: <181180.merged.1657816933@nixpkgs.nixlore.dev>
+In-Reply-To: <181180@nixpkgs.nixlore.dev>
+References: <181180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181493/commits/4fddc3c9ea6431805374e36ccb7b5e9d1eae2094
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181180
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix tests that need local network access.
----
- pkgs/development/python-modules/nbdime/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/nbdime/default.nix b/pkgs/development/python-modules/nbdime/default.nix
-index b3c568d1ebba..da00ff3702dd 100644
---- a/pkgs/development/python-modules/nbdime/default.nix
-+++ b/pkgs/development/python-modules/nbdime/default.nix
-@@ -76,6 +76,8 @@ buildPythonPackage rec {
-     "test_merge_input_strategy_inline"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = with lib; {
-     homepage = "https://github.com/jupyter/nbdime";
-     description = "Tools for diffing and merging of Jupyter notebooks.";
+Merged into master as d535e9dafe8917fe06c6ab4da3864de041e214e8.
