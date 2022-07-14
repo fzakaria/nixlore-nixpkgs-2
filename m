@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "0xnook" <0xnook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] framesh: init at 0.5.0-beta.20
-Date: Thu, 14 Jul 2022 18:14:21 +0000
-Message-ID: <175379.rc921445014@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jul 2022 18:17:52 +0000
+Message-ID: <175379.rc921447756@nixpkgs.nixlore.dev>
 In-Reply-To: <175379.rc921378169@nixpkgs.nixlore.dev>
 References: <175379@nixpkgs.nixlore.dev> <175379.rc921378169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175379#discussion_r921445014
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175379#discussion_r921447756
+X-GitHub-Login: 0xnook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "framesh";
 > +    description = "A native web3 interface that lets you interact with dapps";
 
-> According to [nixos manual](https://nixos.org/manual/nixpkgs/stable/#var-meta-description), this should be a one line description.
-
-It is one line. GitHub just wraps it around.
-
-
-
-> So how about: "Native web3 interface that lets you interact with dapps via web3 protocols like ethereum" and keep the long description
-
-The long one is a bit short for a long description and does not contain to many additional information. Usually long descriptions go over ~5 or more lines.
+Perhaps one line in the manual is a bit vague and open to interpretation, but ill go with your suggested changes
