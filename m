@@ -1,10 +1,10 @@
 From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: nixos-rebuild should enable flakes automatically when /etc/nixos/flake.nix is found
-Date: Thu, 14 Jul 2022 12:25:16 +0000
-Message-ID: <181471@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jul 2022 12:25:58 +0000
+Message-ID: <181472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181472
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -56,4 +56,4 @@ nixos-rebuild build --flake /root/os-flake
 @moduon MT-904
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/181471
+GitHub: https://github.com/NixOS/nixpkgs/issues/181472
