@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ventoy-bin: add meta.mainProgram
-Date: Thu, 14 Jul 2022 13:28:08 +0000
-Message-ID: <181155.merged.1657805288@nixpkgs.nixlore.dev>
-In-Reply-To: <181155@nixpkgs.nixlore.dev>
-References: <181155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wkhtmltopdf-bin: add support for Linux
+Date: Thu, 14 Jul 2022 13:28:31 +0000
+Message-ID: <181407.c1184450263@nixpkgs.nixlore.dev>
+In-Reply-To: <181407@nixpkgs.nixlore.dev>
+References: <181407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181155
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181407#issuecomment-1184450263
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e586e4f694cce2d7f0f82e5bf152fe6a36b7704.
+What's the motivation for this? We already have `wkhtmltopdf` built from source, right?
