@@ -1,43 +1,51 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] djvulibre: move librsvg to nativeBuildInputs
-Date: Thu, 14 Jul 2022 12:08:29 +0000
-Message-ID: <181469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] djvulibre: move librsvg to nativeBuildInputs
+Date: Thu, 14 Jul 2022 12:08:30 +0000
+Message-ID: <181469.patch.75d86f0e79de@nixpkgs.nixlore.dev>
+In-Reply-To: <181469@nixpkgs.nixlore.dev>
+References: <181469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181469/commits/75d86f0e79ded9fcc28ee8b62a08fbc170e06469
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 librsvg is only at build time, for generating icons with
 rsvg-convert.  Previously, when cross compiling, rsvg-convert wouldn't
 be found, and icon generation would be disabled.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181469
-base-commit: 8d3fc481a4cbd2ec474ff05996b91c76ede3132e
+ pkgs/applications/misc/djvulibre/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/djvulibre/default.nix b/pkgs/applications/misc/djvulibre/default.nix
+index 5119dd48e0da..e0057693a3be 100644
+--- a/pkgs/applications/misc/djvulibre/default.nix
++++ b/pkgs/applications/misc/djvulibre/default.nix
+@@ -4,6 +4,7 @@
+ , libtiff
+ , librsvg
+ , libiconv
++, bash
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,11 +18,16 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "bin" "dev" "out" ];
+ 
++  strictDeps = true;
++  nativeBuildInputs = [
++    librsvg
++  ];
++
+   buildInputs = [
+     libjpeg
+     libtiff
+-    librsvg
+     libiconv
++    bash
+   ];
+ 
+   meta = with lib; {
