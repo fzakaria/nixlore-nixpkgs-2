@@ -1,26 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ansible-compat: 2.1.0 -> 2.2.0
-Date: Thu, 14 Jul 2022 20:57:01 +0000
-Message-ID: <181477.r1039470259@nixpkgs.nixlore.dev>
-In-Reply-To: <181477@nixpkgs.nixlore.dev>
-References: <181477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yuzu-mainline: 1014 -> 1088
+Date: Thu, 14 Jul 2022 20:58:10 +0000
+Message-ID: <181458.c1184890768@nixpkgs.nixlore.dev>
+In-Reply-To: <181458@nixpkgs.nixlore.dev>
+References: <181458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181477#pullrequestreview-1039470259
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181458#issuecomment-1184890768
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry for not updating the compatibility list. I assumed the update script would take care of everything and did not check it again.
 
-LGTM
+> I had the idea to update these packages a few days ago as well and noticed this problem too, I've already reported it to pineapple devs.
 
-Result of nixpkgs-review pr 181477 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+Thanks! Though I don’t know how much they can do about this, since this error comes from upstream yuzu.
 
-- ansible-lint (python310Packages.ansible-lint)
-- python310Packages.ansible-compat
-- python39Packages.ansible-compat
-- python39Packages.ansible-lint
+> Maybe we could add `-Wno-conversion` to `cmakeFlags` to fix it in the meantime?
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+That is an option. We could also apply a patch that adds an explicit cast, which is less likely to be left in there once upstream implements it, because it breaks the build.
