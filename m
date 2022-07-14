@@ -1,17 +1,17 @@
-From: "considerate" <considerate@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] uboot: init (firmwareOdroidC2/C4, ubootOdroidC4) Hardkernel's Odroid C4 and Odroid C2 board support, drop Armbian dependency
-Date: Sun, 03 Jul 2022 16:04:23 +0000
-Message-ID: <101454.c1173127609@nixpkgs.nixlore.dev>
-In-Reply-To: <101454@nixpkgs.nixlore.dev>
-References: <101454@nixpkgs.nixlore.dev>
+Subject: Re: Update macOS SDK
+Date: Thu, 14 Jul 2022 01:47:34 +0000
+Message-ID: <101229.c1183863859@nixpkgs.nixlore.dev>
+In-Reply-To: <101229@nixpkgs.nixlore.dev>
+References: <101229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101454#issuecomment-1173127609
-X-GitHub-Login: considerate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101229#issuecomment-1183863859
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have not verified HDMI or UART.
+I opened #180931 to update things that were marked broken on x86_64-darwin. I’ll also look over this issue for things I can add to it. There are a handful of things out of scope for that PR (as noted at the top).
 
-I have verified that both HDMI and UART works. I'm using the configuration here https://github.com/considerate/nixos-odroidhc4/tree/0c1716bf1d8c7f99ba6ad0334e81240afdc27cbf which is based on this PR.
+Based on feedback from @toonn, I’ve reworked #176661 to bootstrap an 11.0 stdenv for x86_64-darwin. I ran into a blocker yesterday, but I think I got it solved. Unfortunately, it’s going to require a new bootstrap-tools for x86_64-darwin, and I’m not sure how exactly to make that happen.
