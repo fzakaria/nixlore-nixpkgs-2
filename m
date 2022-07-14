@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs-18_x: 18.5.0 -> 18.6.0
-Date: Thu, 14 Jul 2022 10:49:23 +0000
-Message-ID: <181464.patch.5ad0643e1c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <181464@nixpkgs.nixlore.dev>
-References: <181464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-console: 42.0 -> 42.2
+Date: Thu, 14 Jul 2022 10:54:24 +0000
+Message-ID: <181430.merged.1657796064@nixpkgs.nixlore.dev>
+In-Reply-To: <181430@nixpkgs.nixlore.dev>
+References: <181430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181464/commits/5ad0643e1c0b6ec442754b34316814ea212a76a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181430
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v18.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index 78cb2a687931..6d0cc289172c 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -7,8 +7,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "18.5.0";
--  sha256 = "0c50y6c52pmbxc8x1zhkzq608bwvcma4fj39cd1mvc40wfa5d2rn";
-+  version = "18.6.0";
-+  sha256 = "0k05phvlpwf467sbaxcvdzr4ncclm9fpldml8fbfrjigl4rhr2sz";
-   patches = [
-     ./disable-darwin-v8-system-instrumentation.patch
-   ];
+Merged into master as 71f758e61653fab7a815ec06205047385c22bca5.
