@@ -1,15 +1,17 @@
-From: "jaen" <jaen@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] steam: many fixes
-Date: Wed, 13 Jul 2022 18:50:08 +0000
-Message-ID: <157907.c1183563354@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jul 2022 21:32:42 +0000
+Message-ID: <157907.c1184915142@nixpkgs.nixlore.dev>
 In-Reply-To: <157907@nixpkgs.nixlore.dev>
 References: <157907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907#issuecomment-1183563354
-X-GitHub-Login: jaen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907#issuecomment-1184915142
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. Is there any reason the glibc variant change wasn't extracted? Does it break anything? Or would be it acceptable to mainstream it?
+The glibc variant wasn't exported because I was able to get where I wanted with out it.
+
+It would still probably enable other scenarios, but I just don't have a personal compelling example (yet).
