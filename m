@@ -1,17 +1,25 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchzip: force UTF-8 compatible locale to unpack non-ASCII symbols
-Date: Wed, 13 Jul 2022 19:11:53 +0000
-Message-ID: <176253.c1183582607@nixpkgs.nixlore.dev>
-In-Reply-To: <176253@nixpkgs.nixlore.dev>
-References: <176253@nixpkgs.nixlore.dev>
+Subject: Re: python3.9-jupyterlab_server-2.12.0 tests failing
+Date: Thu, 14 Jul 2022 02:44:46 +0000
+Message-ID: <176525.c1183922156@nixpkgs.nixlore.dev>
+In-Reply-To: <176525@nixpkgs.nixlore.dev>
+References: <176525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176253#issuecomment-1183582607
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176525#issuecomment-1183922156
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> pkgsCross.aarch64-android.stdenv
+I've fixed the build for Darwin, but `nixpkgs-review` shows a bunch of dependent derivations that do not build (for their own reasons I guess):
 
-Good catch! I always wondered why we defined it non-null on musl (where it does not break, but builds unused glibc and locales). Proposed the fix as: https://github.com/NixOS/nixpkgs/pull/181384
+```
+8 packages failed to build:
+python310Packages.jupyter-server-mathjax python310Packages.jupyterlab-git python310Packages.jupytext python310Packages.nbdime python39Packages.jupyter-server-mathjax python39Packages.jupyterlab-git python39Packages.jupytext python39Packages.nbdime
+
+12 packages built:
+python310Packages.jupyter-lsp python310Packages.jupyter_server python310Packages.jupyterlab python310Packages.jupyterlab-lsp python310Packages.jupyterlab_server python310Packages.nbclassic python39Packages.jupyter-lsp python39Packages.jupyter_server python39Packages.jupyterlab python39Packages.jupyterlab-lsp python39Packages.jupyterlab_server python39Packages.nbclassic
+```
+
+I'll create a PR for the `jupyterlab_server` build error.
