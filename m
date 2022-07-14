@@ -1,27 +1,29 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer: 2022.409.0 -> 2022.709.1
-Date: Thu, 14 Jul 2022 17:21:44 +0000
-Message-ID: <180792.r1039227773@nixpkgs.nixlore.dev>
-In-Reply-To: <180792@nixpkgs.nixlore.dev>
-References: <180792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: refactor
+Date: Thu, 14 Jul 2022 17:41:51 +0000
+Message-ID: <180889.rc921418785@nixpkgs.nixlore.dev>
+In-Reply-To: <180889.rc919389736@nixpkgs.nixlore.dev>
+References: <180889@nixpkgs.nixlore.dev> <180889.rc919389736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180792#pullrequestreview-1039227773
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180889#discussion_r921418785
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
+> @@ -1,19 +1,24 @@
+> [...]
+> +{ config
+> +, lib
+> +, stdenv
+> +, fetchurl
+>  , autoreconfHook
+> -, enableLargeConfig ? false # doc: https://github.com/ivmai/bdwgc/blob/v8.0.6/doc/README.macros (LARGE_CONFIG)
+> +# doc: https://github.com/ivmai/bdwgc/blob/v8.0.6/doc/README.macros (LARGE_CONFIG)
+> +, enableLargeConfig ? config.boehmgc.enableLargeConfig or false
 
-Builds and plays well.
+I think this is fine, I was mainly wondering if this was a more common pattern. I just looked at this pattern and it appears in quite some places already.
 
----
-
-Result of `nixpkgs-review pr 180792` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- osu-lazer
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+I do kinda like it to be honest :). Strange that we're not using this in more places, it does sorta make sense to do something like this.
