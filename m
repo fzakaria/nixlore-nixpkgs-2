@@ -1,16 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeowners: add fricklerhandwerk to documentation
-Date: Wed, 13 Jul 2022 09:23:44 +0000
-Message-ID: <180228.c1182983923@nixpkgs.nixlore.dev>
-In-Reply-To: <180228@nixpkgs.nixlore.dev>
-References: <180228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conform: 0.1.0-alpha.25 -> 0.1.0-alpha.26
+Date: Thu, 14 Jul 2022 12:11:11 +0000
+Message-ID: <180256.merged.1657800671@nixpkgs.nixlore.dev>
+In-Reply-To: <180256@nixpkgs.nixlore.dev>
+References: <180256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180228#issuecomment-1182983923
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180256
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if you want to backport this as well.
-This only works for PRs against master, not for PRs against release-22.05. If you want it backported, just add the label and let the bot do its thing
+Merged into master as ddaaf525b09e05a7aca7151371938a4f0a30d18b.
