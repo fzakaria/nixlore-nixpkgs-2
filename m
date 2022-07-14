@@ -1,19 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seer: init at 1.7
-Date: Thu, 14 Jul 2022 12:47:14 +0000
-Message-ID: <181470.r1038808570@nixpkgs.nixlore.dev>
-In-Reply-To: <181470@nixpkgs.nixlore.dev>
-References: <181470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jupyterlab_server: fix build on darwin
+Date: Thu, 14 Jul 2022 12:47:43 +0000
+Message-ID: <181426.c1184406956@nixpkgs.nixlore.dev>
+In-Reply-To: <181426@nixpkgs.nixlore.dev>
+References: <181426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181470#pullrequestreview-1038808570
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181426#issuecomment-1184406956
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-the first commit should be `maintainers: add foolnotion` to be more specific, otherwise LGTM.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@ofborg build python310Packages.jupyterlab_server
