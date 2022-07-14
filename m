@@ -1,15 +1,27 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-18_x: 18.5.0 -> 18.6.0
-Date: Thu, 14 Jul 2022 11:48:20 +0000
-Message-ID: <181464.merged.1657799300@nixpkgs.nixlore.dev>
-In-Reply-To: <181464@nixpkgs.nixlore.dev>
-References: <181464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iredis: init at 1.12.0
+Date: Thu, 14 Jul 2022 11:49:41 +0000
+Message-ID: <181437.rc921066952@nixpkgs.nixlore.dev>
+In-Reply-To: <181437.rc920833873@nixpkgs.nixlore.dev>
+References: <181437@nixpkgs.nixlore.dev> <181437.rc920833873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181437#discussion_r921066952
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81519a83144cda296bc4f151fa5bdb7d93e06c4f.
+> diff --git a/pkgs/tools/admin/iredis/default.nix b/pkgs/tools/admin/iredis/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    pygments
+> +    click
+> +    configobj
+> +    importlib-resources
+> +    mistune_2_0
+> +    packaging
+> +    pendulum
+> +    prompt_toolkit
+
+Fixed. Thanks!
