@@ -1,47 +1,45 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] acl2: makeWrapper to nativeBuildInputs
-Date: Thu, 14 Jul 2022 18:47:37 +0000
-Message-ID: <181497.patch.b315bd7e0d39@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] apache-jena: makeWrapper to nativeBuildInputs
+Date: Thu, 14 Jul 2022 18:47:38 +0000
+Message-ID: <181497.patch.e80df4e24b39@nixpkgs.nixlore.dev>
 In-Reply-To: <181497@nixpkgs.nixlore.dev>
 References: <181497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181497/commits/b315bd7e0d39edb99cbacfa8fd2b8233fff68ceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181497/commits/e80df4e24b39844cce963ba9e4a443e8a1eba1a2
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/acl2/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/servers/nosql/apache-jena/binary.nix        | 2 +-
+ pkgs/servers/nosql/apache-jena/fuseki-binary.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/acl2/default.nix b/pkgs/development/interpreters/acl2/default.nix
-index 170e2a183298..1ca3742e737b 100644
---- a/pkgs/development/interpreters/acl2/default.nix
-+++ b/pkgs/development/interpreters/acl2/default.nix
-@@ -10,7 +10,7 @@ let
-   # ACL2 system itself; see
-   # https://www.cs.utexas.edu/users/moore/acl2/current/HTML/installation/requirements.html#Obtaining-SBCL
-   sbcl' = args.sbcl.override { disableImmobileSpace = true; };
--  sbcl = runCommandLocal args.sbcl.name { buildInputs = [ makeWrapper ]; } ''
-+  sbcl = runCommandLocal args.sbcl.name { nativeBuildInputs = [ makeWrapper ]; } ''
-     makeWrapper ${sbcl'}/bin/sbcl $out/bin/sbcl \
-       --add-flags "--dynamic-space-size 2000"
-   '';
-@@ -40,12 +40,14 @@ in stdenv.mkDerivation rec {
-     libcrypto = "${lib.getLib openssl}/lib/libcrypto${stdenv.hostPlatform.extensions.sharedLibrary}";
-   })];
- 
-+  nativeBuildInputs = lib.optional certifyBooks makeWrapper;
-+
-   buildInputs = [
-     # ACL2 itself only needs a Common Lisp compiler/interpreter:
-     sbcl
-   ] ++ lib.optionals certifyBooks [
-     # To build community books, we need Perl and a couple of utilities:
--    which perl hostname makeWrapper
-+    which perl hostname
-     # Some of the books require one or more of these external tools:
-     glucose minisat abc-verifier libipasir
-     z3 (python2.withPackages (ps: [ ps.z3 ]))
+diff --git a/pkgs/servers/nosql/apache-jena/binary.nix b/pkgs/servers/nosql/apache-jena/binary.nix
+index 0c7e2e76b963..20573a58a735 100644
+--- a/pkgs/servers/nosql/apache-jena/binary.nix
++++ b/pkgs/servers/nosql/apache-jena/binary.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+     url = "https://dlcdn.apache.org/jena/binaries/apache-jena-${version}.tar.gz";
+     sha256 = "sha256-/KHjhMNnqac2HG/yvHJa0MwdReX6XuexojaMgRFdaWo=";
+   };
+-  buildInputs = [
++  nativeBuildInputs = [
+     makeWrapper
+   ];
+   installPhase = ''
+diff --git a/pkgs/servers/nosql/apache-jena/fuseki-binary.nix b/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
+index d7c53bc7aa83..caec7449b644 100644
+--- a/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
++++ b/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+     url = "https://dlcdn.apache.org/jena/binaries/apache-jena-fuseki-${version}.tar.gz";
+     sha256 = "1r0vfa7d55lzw22yfx46mxxmz8x8pkr666vggqw2m1rzzj52z9nx";
+   };
+-  buildInputs = [
++  nativeBuildInputs = [
+     makeWrapper
+   ];
+   installPhase = ''
