@@ -1,24 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] lua-packages: fix eval failure when cross-compiling
-Date: Thu, 14 Jul 2022 21:59:11 +0000
-Message-ID: <181302.rc921602633@nixpkgs.nixlore.dev>
-In-Reply-To: <181302.rc921440859@nixpkgs.nixlore.dev>
-References: <181302@nixpkgs.nixlore.dev> <181302.rc921440859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-dns: 0.34.0 -> 0.34.1
+Date: Thu, 14 Jul 2022 21:59:15 +0000
+Message-ID: <181521.r1039524255@nixpkgs.nixlore.dev>
+In-Reply-To: <181521@nixpkgs.nixlore.dev>
+References: <181521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181302#discussion_r921602633
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181521#pullrequestreview-1039524255
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
-> @@ -233,7 +233,8 @@ in stdenv.mkDerivation rec {
->  
->    src = builtins.fetchTarball
->      "https://github.com/fzakaria/nixos-maven-example/archive/main.tar.gz";
-> -  buildInputs = [ maven makeWrapper ];
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  buildInputs = [ maven ];
+Approved.
 
-can you do the moving of maven to nativeBuildInputs in a separate PR?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
