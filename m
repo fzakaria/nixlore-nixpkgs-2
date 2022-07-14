@@ -1,31 +1,29 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssh: enable kerberos on aarch64-darwin
-Date: Thu, 14 Jul 2022 19:57:22 +0000
-Message-ID: <181509.patch.c249583234f0@nixpkgs.nixlore.dev>
-In-Reply-To: <181509@nixpkgs.nixlore.dev>
-References: <181509@nixpkgs.nixlore.dev>
+Subject: Video DownloadHelper Companion App
+Date: Thu, 14 Jul 2022 20:01:21 +0000
+Message-ID: <181510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181509/commits/c249583234f0797f1ab5b107887f77113c282994
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181510
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openssh/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
+vdhcoapp provides the [Video DownloadHelper](https://downloadhelper.net/) browser add-on with:
+- file writing API features that are not available from the browser
+- temporary file name generation
+- launching default application on a data file
+- a build of the [ffmpeg](http://ffmpeg.org/) video converter
 
-diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index 4245d06a1cd0..ebe2604f4e39 100644
---- a/pkgs/tools/networking/openssh/common.nix
-+++ b/pkgs/tools/networking/openssh/common.nix
-@@ -21,7 +21,7 @@
- , pam
- , libredirect
- , etcDir ? null
--, withKerberos ? !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)
-+, withKerberos ? true
- , libkrb5
- , libfido2
- , hostname
+**Metadata**
+
+* homepage URL: https://www.downloadhelper.net/ or https://github.com/mi-g/vdhcoapp
+* source URL: https://github.com/mi-g/vdhcoapp/tree/v1.6.3  is that the right url?
+* license: GNU General Public License v2.0
+* platforms: linux, maybe darwin and unix
+the package is available for mac if that is a requirement for darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/181510
