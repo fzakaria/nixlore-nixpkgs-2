@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.levenshtein: 0.19.1 -> 0.19.2
-Date: Thu, 14 Jul 2022 11:17:50 +0000
-Message-ID: <181460.merged.1657797470@nixpkgs.nixlore.dev>
-In-Reply-To: <181460@nixpkgs.nixlore.dev>
-References: <181460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlfluff: 1.1.0 -> 1.2.0
+Date: Thu, 14 Jul 2022 11:18:07 +0000
+Message-ID: <181455.r1038704007@nixpkgs.nixlore.dev>
+In-Reply-To: <181455@nixpkgs.nixlore.dev>
+References: <181455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181455#pullrequestreview-1038704007
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90c71e391ac94e629c4de75f37d5dd40fc778139.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
