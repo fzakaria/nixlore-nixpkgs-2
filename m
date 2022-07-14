@@ -1,37 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redis: 7.0.2 -> 7.0.3
-Date: Thu, 14 Jul 2022 05:20:57 +0000
-Message-ID: <181434.patch.12388840906c@nixpkgs.nixlore.dev>
-In-Reply-To: <181434@nixpkgs.nixlore.dev>
-References: <181434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jupyterlab_server: fix build on darwin
+Date: Thu, 14 Jul 2022 05:23:35 +0000
+Message-ID: <181426.c1184001659@nixpkgs.nixlore.dev>
+In-Reply-To: <181426@nixpkgs.nixlore.dev>
+References: <181426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181434/commits/12388840906c5ba261a35d9a0142e706f4616dbd
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181426#issuecomment-1184001659
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/redis/redis/releases/tag/7.0.3
----
- pkgs/servers/nosql/redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
-index 5483dece905e..2095ac009de7 100644
---- a/pkgs/servers/nosql/redis/default.nix
-+++ b/pkgs/servers/nosql/redis/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "redis";
--  version = "7.0.2";
-+  version = "7.0.3";
- 
-   src = fetchurl {
-     url = "https://download.redis.io/releases/${pname}-${version}.tar.gz";
--    sha256 = "sha256-Xlfq/n1Kxey2p9ZNa2Hbd1YW2/kDKTs/zGYHFtvaXus=";
-+    sha256 = "sha256-LN59FyFP/jBZU9qf/xIzPopyyqV/1JI+SHL2NiogjnM=";
-   };
- 
-   # Cross-compiling fixes
+@ofborg build python310Packages.jupyterlab_server
