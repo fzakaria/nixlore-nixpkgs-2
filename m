@@ -1,17 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupytext: 1.13.8 -> 1.14.0
-Date: Thu, 14 Jul 2022 05:05:25 +0000
-Message-ID: <181124.r1038296242@nixpkgs.nixlore.dev>
-In-Reply-To: <181124@nixpkgs.nixlore.dev>
-References: <181124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boringtun: 0.4.0 -> 0.5.0
+Date: Thu, 14 Jul 2022 05:07:33 +0000
+Message-ID: <181241.merged.1657775253@nixpkgs.nixlore.dev>
+In-Reply-To: <181241@nixpkgs.nixlore.dev>
+References: <181241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181124#pullrequestreview-1038296242
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181241
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+Merged into master as 4853a6f24f4185a9b1517dccfe17fb8b44de5b88.
