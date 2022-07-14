@@ -1,38 +1,53 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] netbox: add new dependencies (bleach, sentry-sdk)
-Date: Thu, 14 Jul 2022 09:20:36 +0000
-Message-ID: <181457.patch.db93e37fa34f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] netbox: build documentation as part of build
+Date: Thu, 14 Jul 2022 09:20:37 +0000
+Message-ID: <181457.patch.d5eb8cea6163@nixpkgs.nixlore.dev>
 In-Reply-To: <181457@nixpkgs.nixlore.dev>
 References: <181457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181457/commits/db93e37fa34fe839f468d9a8754e1fd0c843450a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181457/commits/d5eb8cea6163e268dc380ba03dbbf55cff211f1c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/netbox/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/web-apps/netbox/default.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
-index 301bb7c02554..9d60efe94460 100644
+index 9d60efe94460..788e4c4b0b2a 100644
 --- a/pkgs/servers/web-apps/netbox/default.nix
 +++ b/pkgs/servers/web-apps/netbox/default.nix
-@@ -35,6 +35,7 @@ py.pkgs.buildPythonApplication rec {
-     ];
- 
-     propagatedBuildInputs = with py.pkgs; [
-+      bleach
-       django_4
-       django-cors-headers
-       django-debug-toolbar
-@@ -60,6 +61,7 @@ py.pkgs.buildPythonApplication rec {
+@@ -56,7 +56,6 @@ py.pkgs.buildPythonApplication rec {
+       jinja2
+       markdown
+       markdown-include
+-      mkdocs-material
+       netaddr
        pillow
        psycopg2
-       pyyaml
-+      sentry-sdk
-       social-auth-core
-       social-auth-app-django
-       svgwrite
+@@ -69,6 +68,22 @@ py.pkgs.buildPythonApplication rec {
+       jsonschema
+     ] ++ extraBuildInputs;
+ 
++    buildInputs = with py.pkgs; [
++      mkdocs-material
++      mkdocs-material-extensions
++      mkdocstrings
++      mkdocstrings-python
++    ];
++
++    nativeBuildInputs = [
++      py.pkgs.mkdocs
++    ];
++
++    postBuild = ''
++      PYTHONPATH=$PYTHONPATH:netbox/
++      python -m mkdocs build
++    '';
++
+     installPhase = ''
+       mkdir -p $out/opt/netbox
+       cp -r . $out/opt/netbox
