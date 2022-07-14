@@ -1,24 +1,49 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: cabal2json
-Date: Thu, 14 Jul 2022 14:10:26 +0000
-Message-ID: <181242.rc921201458@nixpkgs.nixlore.dev>
-In-Reply-To: <181242.rc919191475@nixpkgs.nixlore.dev>
-References: <181242@nixpkgs.nixlore.dev> <181242.rc919191475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/label: add validation for system.nixos.label
+Date: Thu, 14 Jul 2022 14:21:29 +0000
+Message-ID: <181479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242#discussion_r921201458
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181479
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-> @@ -139,4 +139,10 @@ self: super: {
->    # Not possible to build in the main GHC 9.0 package set
->    # https://github.com/awakesecurity/spectacle/issues/49
->    spectacle = doDistribute (markUnbroken super.spectacle);
-> +
-> +  # fails on missing doccheck dependency on ghc < 9.0
-> +  autodocodec = dontCheck super.autodocodec;
+Signed-off-by: lucasew <lucas59356@gmail.com>
 
-I just released 0.1.0.3 which shouldn't have this issue.
+###### Description of changes
+Add validation for the option `system.nixos.label` in a effort to solve a sneaky bug I stumbled.
+
+An accidental "/" f up with the build of a GCP NixOS image, I found the problem but I think it should be more "fail fast".
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- nix-repl
+```nix
+t = pkgs.lib.types.strMatching "[a-zA-Z0-9:_\\.-]*"
+t.check "nix/nix"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181479
+base-commit: 2354076f8198f2989a3bbb4003ff150ede066df2
