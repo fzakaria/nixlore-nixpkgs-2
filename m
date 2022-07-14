@@ -1,23 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] lua-packages: fix eval failure when cross-compiling
-Date: Thu, 14 Jul 2022 18:10:12 +0000
-Message-ID: <181302.rc921441822@nixpkgs.nixlore.dev>
-In-Reply-To: <181302.patch.4a53aba96852@nixpkgs.nixlore.dev>
-References: <181302@nixpkgs.nixlore.dev> <181302.patch.4a53aba96852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wkhtmltopdf-bin: add support for Linux
+Date: Thu, 14 Jul 2022 18:12:44 +0000
+Message-ID: <181407.rc921443813@nixpkgs.nixlore.dev>
+In-Reply-To: <181407.rc920646096@nixpkgs.nixlore.dev>
+References: <181407@nixpkgs.nixlore.dev> <181407.rc920646096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181302#discussion_r921441822
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181407#discussion_r921443813
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
-> @@ -63,7 +65,7 @@ stdenv.mkDerivation rec {
->      installShellCompletion --cmd luarocks --zsh <($out/bin/luarocks completion zsh)
->    '';
-> 
-> -  propagatedBuildInputs = [ zip unzip cmake ];
-> +  propagatedNativeBuildInputs = [ zip unzip cmake ];
+> diff --git a/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix b/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
+> @@ -1,28 +1,81 @@
+> [...]
+> +      (getLib libpng)
+> +    ];
+> +
+> +    unpackPhase = "tar -xf $src";
+> +
+> +    installPhase = ''
+> +      mkdir -p $out
+> +      cp -r usr/bin usr/include usr/lib usr/share $out/
 
-Do we really need to do this?
+I agree that we should split the package, I'll file a different PR just to keep the scope of this one manageable for me.
