@@ -1,43 +1,316 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick: rename 7.0.nix to default.nix
-Date: Thu, 14 Jul 2022 08:48:04 +0000
-Message-ID: <181454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: rename 7.0.nix to default.nix
+Date: Thu, 14 Jul 2022 08:48:05 +0000
+Message-ID: <181454.patch.7ac2cf8e832f@nixpkgs.nixlore.dev>
+In-Reply-To: <181454@nixpkgs.nixlore.dev>
+References: <181454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181454/commits/7ac2cf8e832fe33b597fef118477fcd78da9e940
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 "7.0.nix" doesn't make any sense, because it contains version
 7.1.0-39.  imagemagick6 is barely used and can probably be removed
 soon, so I think it makes sense to let 7.x have the default.nix path.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181454
-base-commit: 0df66446805c02691c3c53cb1f7d554384ab2b12
+ .../applications/graphics/ImageMagick/7.0.nix | 133 ------------------
+ .../graphics/ImageMagick/default.nix          | 133 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +-
+ 3 files changed, 134 insertions(+), 134 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/ImageMagick/7.0.nix
+ create mode 100644 pkgs/applications/graphics/ImageMagick/default.nix
+
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+deleted file mode 100644
+index 14525e6d5fcc..000000000000
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ /dev/null
+@@ -1,133 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, pkg-config
+-, libtool
+-, bzip2
+-, zlib
+-, libX11
+-, libXext
+-, libXt
+-, fontconfig
+-, freetype
+-, ghostscript
+-, libjpeg
+-, djvulibre
+-, lcms2
+-, openexr
+-, libjxl
+-, libpng
+-, liblqr1
+-, libraw
+-, librsvg
+-, libtiff
+-, libxml2
+-, openjpeg
+-, libwebp
+-, libheif
+-, potrace
+-, curl
+-, ApplicationServices
+-, Foundation
+-, testers
+-, imagemagick
+-}:
+-
+-let
+-  arch =
+-    if stdenv.hostPlatform.system == "i686-linux" then "i686"
+-    else if stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "x86_64-darwin" then "x86-64"
+-    else if stdenv.hostPlatform.system == "armv7l-linux" then "armv7l"
+-    else if stdenv.hostPlatform.system == "aarch64-linux" || stdenv.hostPlatform.system == "aarch64-darwin" then "aarch64"
+-    else if stdenv.hostPlatform.system == "powerpc64le-linux" then "ppc64le"
+-    else null;
+-in
+-
+-stdenv.mkDerivation rec {
+-  pname = "imagemagick";
+-  version = "7.1.0-39";
+-
+-  src = fetchFromGitHub {
+-    owner = "ImageMagick";
+-    repo = "ImageMagick";
+-    rev = version;
+-    hash = "sha256-2KSsRkzaC3muNwH4GJfIiMy4pnSjh8waDpYRTuu6GG0=";
+-  };
+-
+-  outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+-  outputMan = "out"; # it's tiny
+-
+-  enableParallelBuilding = true;
+-
+-  configureFlags =
+-    [ "--with-frozenpaths" ]
+-    ++ (if arch != null then [ "--with-gcc-arch=${arch}" ] else [ "--without-gcc-arch" ])
+-    ++ lib.optional (librsvg != null) "--with-rsvg"
+-    ++ lib.optional (liblqr1 != null) "--with-lqr"
+-    ++ lib.optional (libjxl != null ) "--with-jxl"
+-    ++ lib.optionals (ghostscript != null)
+-      [
+-        "--with-gs-font-dir=${ghostscript}/share/ghostscript/fonts"
+-        "--with-gslib"
+-      ]
+-    ++ lib.optionals stdenv.hostPlatform.isMinGW
+-      [ "--enable-static" "--disable-shared" ] # due to libxml2 being without DLLs ATM
+-  ;
+-
+-  nativeBuildInputs = [ pkg-config libtool ];
+-
+-  buildInputs =
+-    [
+-      zlib
+-      fontconfig
+-      freetype
+-      ghostscript
+-      potrace
+-      liblqr1
+-      libpng
+-      libraw
+-      libtiff
+-      libxml2
+-      libheif
+-      djvulibre
+-      libjxl
+-    ]
+-    ++ lib.optionals (!stdenv.hostPlatform.isMinGW)
+-      [ openexr librsvg openjpeg ]
+-    ++ lib.optionals stdenv.isDarwin [
+-      ApplicationServices
+-      Foundation
+-    ];
+-
+-  propagatedBuildInputs =
+-    [ bzip2 freetype libjpeg lcms2 curl ]
+-    ++ lib.optionals (!stdenv.hostPlatform.isMinGW)
+-      [ libX11 libXext libXt libwebp ]
+-  ;
+-
+-  postInstall = ''
+-    (cd "$dev/include" && ln -s ImageMagick* ImageMagick)
+-    moveToOutput "bin/*-config" "$dev"
+-    moveToOutput "lib/ImageMagick-*/config-Q16HDRI" "$dev" # includes configure params
+-    for file in "$dev"/bin/*-config; do
+-      substituteInPlace "$file" --replace pkg-config \
+-        "PKG_CONFIG_PATH='$dev/lib/pkgconfig' '${pkg-config}/bin/${pkg-config.targetPrefix}pkg-config'"
+-    done
+-  '' + lib.optionalString (ghostscript != null) ''
+-    for la in $out/lib/*.la; do
+-      sed 's|-lgs|-L${lib.getLib ghostscript}/lib -lgs|' -i $la
+-    done
+-  '';
+-
+-  passthru.tests.version =
+-    testers.testVersion { package = imagemagick; };
+-
+-  meta = with lib; {
+-    homepage = "http://www.imagemagick.org/";
+-    description = "A software suite to create, edit, compose, or convert bitmap images";
+-    platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ erictapen dotlambda ];
+-    license = licenses.asl20;
+-    mainProgram = "magick";
+-  };
+-}
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+new file mode 100644
+index 000000000000..14525e6d5fcc
+--- /dev/null
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -0,0 +1,133 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, libtool
++, bzip2
++, zlib
++, libX11
++, libXext
++, libXt
++, fontconfig
++, freetype
++, ghostscript
++, libjpeg
++, djvulibre
++, lcms2
++, openexr
++, libjxl
++, libpng
++, liblqr1
++, libraw
++, librsvg
++, libtiff
++, libxml2
++, openjpeg
++, libwebp
++, libheif
++, potrace
++, curl
++, ApplicationServices
++, Foundation
++, testers
++, imagemagick
++}:
++
++let
++  arch =
++    if stdenv.hostPlatform.system == "i686-linux" then "i686"
++    else if stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "x86_64-darwin" then "x86-64"
++    else if stdenv.hostPlatform.system == "armv7l-linux" then "armv7l"
++    else if stdenv.hostPlatform.system == "aarch64-linux" || stdenv.hostPlatform.system == "aarch64-darwin" then "aarch64"
++    else if stdenv.hostPlatform.system == "powerpc64le-linux" then "ppc64le"
++    else null;
++in
++
++stdenv.mkDerivation rec {
++  pname = "imagemagick";
++  version = "7.1.0-39";
++
++  src = fetchFromGitHub {
++    owner = "ImageMagick";
++    repo = "ImageMagick";
++    rev = version;
++    hash = "sha256-2KSsRkzaC3muNwH4GJfIiMy4pnSjh8waDpYRTuu6GG0=";
++  };
++
++  outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
++  outputMan = "out"; # it's tiny
++
++  enableParallelBuilding = true;
++
++  configureFlags =
++    [ "--with-frozenpaths" ]
++    ++ (if arch != null then [ "--with-gcc-arch=${arch}" ] else [ "--without-gcc-arch" ])
++    ++ lib.optional (librsvg != null) "--with-rsvg"
++    ++ lib.optional (liblqr1 != null) "--with-lqr"
++    ++ lib.optional (libjxl != null ) "--with-jxl"
++    ++ lib.optionals (ghostscript != null)
++      [
++        "--with-gs-font-dir=${ghostscript}/share/ghostscript/fonts"
++        "--with-gslib"
++      ]
++    ++ lib.optionals stdenv.hostPlatform.isMinGW
++      [ "--enable-static" "--disable-shared" ] # due to libxml2 being without DLLs ATM
++  ;
++
++  nativeBuildInputs = [ pkg-config libtool ];
++
++  buildInputs =
++    [
++      zlib
++      fontconfig
++      freetype
++      ghostscript
++      potrace
++      liblqr1
++      libpng
++      libraw
++      libtiff
++      libxml2
++      libheif
++      djvulibre
++      libjxl
++    ]
++    ++ lib.optionals (!stdenv.hostPlatform.isMinGW)
++      [ openexr librsvg openjpeg ]
++    ++ lib.optionals stdenv.isDarwin [
++      ApplicationServices
++      Foundation
++    ];
++
++  propagatedBuildInputs =
++    [ bzip2 freetype libjpeg lcms2 curl ]
++    ++ lib.optionals (!stdenv.hostPlatform.isMinGW)
++      [ libX11 libXext libXt libwebp ]
++  ;
++
++  postInstall = ''
++    (cd "$dev/include" && ln -s ImageMagick* ImageMagick)
++    moveToOutput "bin/*-config" "$dev"
++    moveToOutput "lib/ImageMagick-*/config-Q16HDRI" "$dev" # includes configure params
++    for file in "$dev"/bin/*-config; do
++      substituteInPlace "$file" --replace pkg-config \
++        "PKG_CONFIG_PATH='$dev/lib/pkgconfig' '${pkg-config}/bin/${pkg-config.targetPrefix}pkg-config'"
++    done
++  '' + lib.optionalString (ghostscript != null) ''
++    for la in $out/lib/*.la; do
++      sed 's|-lgs|-L${lib.getLib ghostscript}/lib -lgs|' -i $la
++    done
++  '';
++
++  passthru.tests.version =
++    testers.testVersion { package = imagemagick; };
++
++  meta = with lib; {
++    homepage = "http://www.imagemagick.org/";
++    description = "A software suite to create, edit, compose, or convert bitmap images";
++    platforms = platforms.linux ++ platforms.darwin;
++    maintainers = with maintainers; [ erictapen dotlambda ];
++    license = licenses.asl20;
++    mainProgram = "magick";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 62fe8ba56ae4..0abe76bac4fb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27839,7 +27839,7 @@ with pkgs;
+     ghostscript = null;
+   });
+ 
+-  imagemagickBig = lowPrio (callPackage ../applications/graphics/ImageMagick/7.0.nix {
++  imagemagickBig = lowPrio (callPackage ../applications/graphics/ImageMagick {
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices Foundation;
+   });
+ 
