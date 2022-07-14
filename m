@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] imagemagick: modernize package options
-Date: Thu, 14 Jul 2022 10:10:38 +0000
-Message-ID: <181459.patch.4a0608f8b2b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] imagemagick6: modernize package options
+Date: Thu, 14 Jul 2022 10:10:39 +0000
+Message-ID: <181459.patch.322ed64cf9b2@nixpkgs.nixlore.dev>
 In-Reply-To: <181459@nixpkgs.nixlore.dev>
 References: <181459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181459/commits/4a0608f8b2b076eda38933b18123deccf02abad0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181459/commits/322ed64cf9b2a5b61acd54960e9cd4b88a09f731
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,40 +17,18 @@ of bootstrapping, in favour of dedicated options that can have
 more complex defaults set, e.g. per-platform.  This simplifies and
 regularizes the imagemagick package definition.
 ---
- .../graphics/ImageMagick/default.nix          | 119 +++++++++---------
- pkgs/top-level/all-packages.nix               |  48 ++++---
- 2 files changed, 82 insertions(+), 85 deletions(-)
+ .../applications/graphics/ImageMagick/6.x.nix | 87 +++++++++++++------
+ pkgs/top-level/all-packages.nix               | 46 +++++-----
+ 2 files changed, 82 insertions(+), 51 deletions(-)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 0b4416aca51b..3b58aba1e556 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -3,28 +3,27 @@
- , fetchFromGitHub
- , pkg-config
- , libtool
--, bzip2
--, zlib
--, libX11
--, libXext
--, libXt
--, fontconfig
--, freetype
--, ghostscript
--, libjpeg
--, djvulibre
--, lcms2
--, openexr
--, libjxl
--, libpng
--, liblqr1
--, libraw
--, librsvg
--, libtiff
--, libxml2
--, openjpeg
--, libwebp
--, libheif
+diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
+index 032af6cf6144..d0b76706dc92 100644
+--- a/pkgs/applications/graphics/ImageMagick/6.x.nix
++++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
+@@ -1,6 +1,25 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, libtool
+-, bzip2, zlib, libX11, libXext, libXt, fontconfig, freetype, ghostscript, libjpeg, djvulibre
+-, lcms2, openexr, libpng, liblqr1, librsvg, libtiff, libxml2, openjpeg, libwebp, fftw, libheif, libde265
 +, bzip2Support ? true, bzip2
 +, zlibSupport ? true, zlib
 +, libX11Support ? !stdenv.hostPlatform.isMinGW, libX11
@@ -62,29 +40,20 @@ index 0b4416aca51b..3b58aba1e556 100644
 +, djvulibreSupport ? true, djvulibre
 +, lcms2Support ? true, lcms2
 +, openexrSupport ? !stdenv.hostPlatform.isMinGW, openexr
-+, libjxlSupport ? true, libjxl
 +, libpngSupport ? true, libpng
 +, liblqr1Support ? true, liblqr1
-+, librawSupport ? true, libraw
 +, librsvgSupport ? !stdenv.hostPlatform.isMinGW, librsvg
 +, libtiffSupport ? true, libtiff
 +, libxml2Support ? true, libxml2
 +, openjpegSupport ? !stdenv.hostPlatform.isMinGW, openjpeg
 +, libwebpSupport ? !stdenv.hostPlatform.isMinGW, libwebp
 +, libheifSupport ? true, libheif
- , potrace
- , curl
- , ApplicationServices
-@@ -33,6 +32,8 @@
- , imagemagick
++, libde265Support ? true, libde265
++, fftw
+ , ApplicationServices, Foundation
  }:
  
-+assert libXtSupport -> libX11Support;
-+
- let
-   arch =
-     if stdenv.hostPlatform.system == "i686-linux" then "i686"
-@@ -59,51 +60,49 @@ stdenv.mkDerivation rec {
+@@ -30,35 +49,47 @@ stdenv.mkDerivation rec {
  
    enableParallelBuilding = true;
  
@@ -93,21 +62,18 @@ index 0b4416aca51b..3b58aba1e556 100644
 -    ++ (if arch != null then [ "--with-gcc-arch=${arch}" ] else [ "--without-gcc-arch" ])
 -    ++ lib.optional (librsvg != null) "--with-rsvg"
 -    ++ lib.optional (liblqr1 != null) "--with-lqr"
--    ++ lib.optional (libjxl != null ) "--with-jxl"
 -    ++ lib.optionals (ghostscript != null)
--      [
--        "--with-gs-font-dir=${ghostscript}/share/ghostscript/fonts"
+-      [ "--with-gs-font-dir=${ghostscript}/share/ghostscript/fonts"
 -        "--with-gslib"
 -      ]
--    ++ lib.optionals stdenv.hostPlatform.isMinGW
+-    ++ lib.optionals (stdenv.hostPlatform.isMinGW)
 -      [ "--enable-static" "--disable-shared" ] # due to libxml2 being without DLLs ATM
--  ;
+-    ;
 +  configureFlags = [
 +    "--with-frozenpaths"
 +    (lib.withFeatureAs (arch != null) "gcc-arch" arch)
 +    (lib.withFeature librsvgSupport "rsvg")
 +    (lib.withFeature liblqr1Support "lqr")
-+    (lib.withFeature libjxlSupport "jxl")
 +    (lib.withFeatureAs ghostscriptSupport "gs-font-dir" "${ghostscript}/share/ghostscript/fonts")
 +    (lib.withFeature ghostscriptSupport "gslib")
 +  ] ++ lib.optionals stdenv.hostPlatform.isMinGW [
@@ -118,49 +84,38 @@ index 0b4416aca51b..3b58aba1e556 100644
    nativeBuildInputs = [ pkg-config libtool ];
  
 -  buildInputs =
--    [
--      zlib
--      fontconfig
--      freetype
--      ghostscript
--      potrace
--      liblqr1
--      libpng
--      libraw
--      libtiff
--      libxml2
--      libheif
--      djvulibre
--      libjxl
+-    [ zlib fontconfig freetype ghostscript
+-      liblqr1 libpng libtiff libxml2 libheif libde265 djvulibre
 -    ]
 -    ++ lib.optionals (!stdenv.hostPlatform.isMinGW)
 -      [ openexr librsvg openjpeg ]
-+  buildInputs = [ potrace ]
+-    ++ lib.optionals stdenv.isDarwin
+-      [ ApplicationServices Foundation ];
++  buildInputs = [ ]
 +    ++ lib.optional zlibSupport zlib
 +    ++ lib.optional fontconfigSupport fontconfig
 +    ++ lib.optional ghostscriptSupport ghostscript
 +    ++ lib.optional liblqr1Support liblqr1
 +    ++ lib.optional libpngSupport libpng
-+    ++ lib.optional librawSupport libraw
 +    ++ lib.optional libtiffSupport libtiff
 +    ++ lib.optional libxml2Support libxml2
 +    ++ lib.optional libheifSupport libheif
++    ++ lib.optional libde265Support libde265
 +    ++ lib.optional djvulibreSupport djvulibre
-+    ++ lib.optional libjxlSupport libjxl
 +    ++ lib.optional openexrSupport openexr
 +    ++ lib.optional librsvgSupport librsvg
 +    ++ lib.optional openjpegSupport openjpeg
-     ++ lib.optionals stdenv.isDarwin [
-       ApplicationServices
-       Foundation
-     ];
++    ++ lib.optionals stdenv.isDarwin [
++      ApplicationServices
++      Foundation
++    ];
  
 -  propagatedBuildInputs =
--    [ bzip2 freetype libjpeg lcms2 curl ]
+-    [ bzip2 freetype libjpeg lcms2 fftw ]
 -    ++ lib.optionals (!stdenv.hostPlatform.isMinGW)
 -      [ libX11 libXext libXt libwebp ]
--  ;
-+  propagatedBuildInputs = [ curl ]
+-    ;
++  propagatedBuildInputs = [ fftw ]
 +    ++ lib.optional bzip2Support bzip2
 +    ++ lib.optional freetypeSupport freetype
 +    ++ lib.optional libjpegSupport libjpeg
@@ -169,10 +124,10 @@ index 0b4416aca51b..3b58aba1e556 100644
 +    ++ lib.optional libXtSupport libXt
 +    ++ lib.optional libwebpSupport libwebp;
  
-   postInstall = ''
-     (cd "$dev/include" && ln -s ImageMagick* ImageMagick)
-@@ -113,7 +112,7 @@ stdenv.mkDerivation rec {
-       substituteInPlace "$file" --replace pkg-config \
+   doCheck = false; # fails 6 out of 76 tests
+ 
+@@ -72,7 +103,7 @@ stdenv.mkDerivation rec {
+       substituteInPlace "$file" --replace ${pkg-config}/bin/pkg-config \
          "PKG_CONFIG_PATH='$dev/lib/pkgconfig' '${pkg-config}/bin/${pkg-config.targetPrefix}pkg-config'"
      done
 -  '' + lib.optionalString (ghostscript != null) ''
@@ -181,13 +136,13 @@ index 0b4416aca51b..3b58aba1e556 100644
        sed 's|-lgs|-L${lib.getLib ghostscript}/lib -lgs|' -i $la
      done
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 44f895c0e448..b6ed73e1a264 100644
+index b6ed73e1a264..013b5508bad9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27864,35 +27864,33 @@ with pkgs;
-   imagemagick6Big = imagemagick6.override { inherit ghostscript; };
+@@ -27833,35 +27833,35 @@ with pkgs;
+   fiji = callPackage ../applications/graphics/fiji { };
  
-   imagemagick_light = lowPrio (imagemagick.override {
+   imagemagick6_light = imagemagick6.override {
 -    bzip2 = null;
 -    zlib = null;
 -    libX11 = null;
@@ -200,7 +155,6 @@ index 44f895c0e448..b6ed73e1a264 100644
 -    djvulibre = null;
 -    lcms2 = null;
 -    openexr = null;
--    libjxl = null;
 -    libpng = null;
 -    liblqr1 = null;
 -    librsvg = null;
@@ -209,17 +163,18 @@ index 44f895c0e448..b6ed73e1a264 100644
 -    openjpeg = null;
 -    libwebp = null;
 -    libheif = null;
+-    libde265 = null;
 +    bzip2Support = false;
 +    zlibSupport = false;
 +    libX11Support = false;
 +    libXtSupport = false;
 +    fontconfigSupport = false;
 +    freetypeSupport = false;
++    ghostscriptSupport = false;
 +    libjpegSupport = false;
 +    djvulibreSupport = false;
 +    lcms2Support = false;
 +    openexrSupport = false;
-+    libjxlSupport = false;
 +    libpngSupport = false;
 +    liblqr1Support = false;
 +    librsvgSupport = false;
@@ -228,18 +183,18 @@ index 44f895c0e448..b6ed73e1a264 100644
 +    openjpegSupport = false;
 +    libwebpSupport = false;
 +    libheifSupport = false;
-   });
++    libde265Support = false;
+   };
  
--  imagemagick = lowPrio (imagemagickBig.override {
+   imagemagick6 = callPackage ../applications/graphics/ImageMagick/6.x.nix {
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices Foundation;
 -    ghostscript = null;
-+  imagemagick = lowPrio (callPackage ../applications/graphics/ImageMagick {
-+    inherit (darwin.apple_sdk.frameworks) ApplicationServices Foundation;
-   });
+   };
  
--  imagemagickBig = lowPrio (callPackage ../applications/graphics/ImageMagick {
--    inherit (darwin.apple_sdk.frameworks) ApplicationServices Foundation;
-+  imagemagickBig = lowPrio (imagemagick.override {
+-  imagemagick6Big = imagemagick6.override { inherit ghostscript; };
++  imagemagick6Big = imagemagick6.override {
 +    ghostscriptSupport = true;
-   });
++  };
  
-   imagination = callPackage ../applications/video/imagination { };
+   imagemagick_light = lowPrio (imagemagick.override {
+     bzip2Support = false;
