@@ -1,17 +1,15 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsof: 4.94.0 -> 4.95.0
-Date: Thu, 14 Jul 2022 17:21:00 +0000
-Message-ID: <179945.c1184703041@nixpkgs.nixlore.dev>
-In-Reply-To: <179945@nixpkgs.nixlore.dev>
-References: <179945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update iosevka-comfy to 0.2.1
+Date: Thu, 14 Jul 2022 18:21:41 +0000
+Message-ID: <179839.merged.1657822901@nixpkgs.nixlore.dev>
+In-Reply-To: <179839@nixpkgs.nixlore.dev>
+References: <179839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179945#issuecomment-1184703041
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179839
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is failing on hydra: https://hydra.nixos.org/build/183734819. 
-
-See https://github.com/lsof-org/lsof/pull/226 and https://github.com/lsof-org/lsof/pull/233 for fixes of libproc backend.
+Merged into master as 28fe657e1f16bd2df112ba414a6fcdad8215fc01.
