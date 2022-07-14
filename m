@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "tanshihaj" <tanshihaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running `gh repo view -w` with Firefox as the default browser fails due to missing Firefox dependency.
-Date: Thu, 14 Jul 2022 18:49:32 +0000
-Message-ID: <181398.c1184785018@nixpkgs.nixlore.dev>
-In-Reply-To: <181398@nixpkgs.nixlore.dev>
-References: <181398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: upgrade to 4.4.0 for aarch64-darwin and adjust patch
+Date: Thu, 14 Jul 2022 18:59:08 +0000
+Message-ID: <181446.c1184792749@nixpkgs.nixlore.dev>
+In-Reply-To: <181446@nixpkgs.nixlore.dev>
+References: <181446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181398#issuecomment-1184785018
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181446#issuecomment-1184792749
+X-GitHub-Login: tanshihaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Likely same issue as #160923
+That's strange - `default.nix` worked out of the box on aarch64-darwin. Why `aarch64-darwin.nix` needed in the first place?
