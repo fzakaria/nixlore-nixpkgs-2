@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] lua-packages: fix eval failure when cross-compiling
-Date: Thu, 14 Jul 2022 21:58:16 +0000
-Message-ID: <181302.rc921602188@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jul 2022 21:59:11 +0000
+Message-ID: <181302.rc921602633@nixpkgs.nixlore.dev>
 In-Reply-To: <181302.rc921440859@nixpkgs.nixlore.dev>
 References: <181302@nixpkgs.nixlore.dev> <181302.rc921440859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181302#discussion_r921602188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181302#discussion_r921602633
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ makeWrapper ];
 > +  buildInputs = [ maven ];
 
-once we enable strictDeps by default then the /bin of packages in buildInputs won't be added to PATH
+can you do the moving of maven to nativeBuildInputs in a separate PR?
