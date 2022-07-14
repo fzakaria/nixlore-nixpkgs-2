@@ -1,24 +1,32 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: cabal2json
-Date: Thu, 14 Jul 2022 12:29:33 +0000
-Message-ID: <181242.rc921099410@nixpkgs.nixlore.dev>
-In-Reply-To: <181242.rc919191475@nixpkgs.nixlore.dev>
-References: <181242@nixpkgs.nixlore.dev> <181242.rc919191475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seer: init at 1.7
+Date: Thu, 14 Jul 2022 12:31:36 +0000
+Message-ID: <181470.rc921101154@nixpkgs.nixlore.dev>
+In-Reply-To: <181470.patch.ffe4e6d924a5@nixpkgs.nixlore.dev>
+References: <181470@nixpkgs.nixlore.dev> <181470.patch.ffe4e6d924a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242#discussion_r921099410
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181470#discussion_r921101154
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-> @@ -139,4 +139,10 @@ self: super: {
->    # Not possible to build in the main GHC 9.0 package set
->    # https://github.com/awakesecurity/spectacle/issues/49
->    spectacle = doDistribute (markUnbroken super.spectacle);
+> diff --git a/pkgs/development/tools/misc/seer/default.nix b/pkgs/development/tools/misc/seer/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
 > +
-> +  # fails on missing doccheck dependency on ghc < 9.0
-> +  autodocodec = dontCheck super.autodocodec;
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    strip build/seer
+> +    install build/seer $out/bin/
+> +  '';
+> +
+> +  dontWrapQtApps = true;
 
-Thanks, I updated the comment on the override. It should be good to go.
+```suggestion
+  sourceRoot = "source/src";
+
+  nativeBuildInputs = [ cmake wrapQtAppsHook ];
+  buildInputs = [ qtbase qtcharts ];
+```
