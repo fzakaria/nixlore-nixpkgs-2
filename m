@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video-trimmer: init at 0.7.1
-Date: Thu, 14 Jul 2022 03:23:24 +0000
-Message-ID: <179817.c1183940232@nixpkgs.nixlore.dev>
-In-Reply-To: <179817@nixpkgs.nixlore.dev>
-References: <179817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.25.2 - 1.26.0
+Date: Thu, 14 Jul 2022 08:53:30 +0000
+Message-ID: <179813.merged.1657788810@nixpkgs.nixlore.dev>
+In-Reply-To: <179813@nixpkgs.nixlore.dev>
+References: <179813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179817#issuecomment-1183940232
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179813
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will reopen because I am curious to hear too..
+Merged into master as ddeb18d6e58e7d0a559cb8bd3e0a9fd1b742abb8.
