@@ -1,17 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: winePackages.{unstable,staging}: 7.10 -> 7.12
-Date: Thu, 14 Jul 2022 13:16:27 +0000
-Message-ID: <181260.c1184436686@nixpkgs.nixlore.dev>
-In-Reply-To: <181260@nixpkgs.nixlore.dev>
-References: <181260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] signal-desktop: 5.49.0 -> 5.50.0
+Date: Thu, 14 Jul 2022 13:19:28 +0000
+Message-ID: <181447.merged.1657804768@nixpkgs.nixlore.dev>
+In-Reply-To: <181447@nixpkgs.nixlore.dev>
+References: <181447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181260#issuecomment-1184436686
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181447
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR at #181476 , needs to be tested still.
-
-My last attempts at updating have been held back by the fact that there are so many variants that building everything is prohibitively time consuming on my machine, and PRs that were ready have been lingering so long that I've had to update them with one or two even newer wine versions before they were merged, so I was not particularly motivated.
+Merged into release-22.05 as af54b6145c6e872c53e1144b7c03107e9a3a6c68.
