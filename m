@@ -1,24 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: started when service can be pinged
-Date: Thu, 14 Jul 2022 13:55:55 +0000
-Message-ID: <176075.rc921185343@nixpkgs.nixlore.dev>
-In-Reply-To: <176075.patch.7f025e2b343a@nixpkgs.nixlore.dev>
-References: <176075@nixpkgs.nixlore.dev> <176075.patch.7f025e2b343a@nixpkgs.nixlore.dev>
+Subject: Re: python3.9-jupyterlab_server-2.12.0 tests failing
+Date: Thu, 14 Jul 2022 16:43:23 +0000
+Message-ID: <176525.c1184662309@nixpkgs.nixlore.dev>
+In-Reply-To: <176525@nixpkgs.nixlore.dev>
+References: <176525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176075#discussion_r921185343
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176525#issuecomment-1184662309
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-> @@ -201,6 +201,8 @@ in {
->        serviceConfig = {
->          ExecStart = "${cfg.package}/bin/netdata -P /run/netdata/netdata.pid -D -c /etc/netdata/netdata.conf";
->          ExecReload = "${pkgs.util-linux}/bin/kill -s HUP -s USR1 -s USR2 $MAINPID";
-> +        ExecPostStart = ''while [ "$(netdatacli ping)" != pong ]; do sleep 0.5; done'';
+> I've fixed the build for Darwin, but `nixpkgs-review` shows a bunch of dependent derivations that do not build (for their own reasons I guess):
+> 
+> ```
+> 8 packages failed to build:
+> python310Packages.jupyter-server-mathjax python310Packages.jupyterlab-git python310Packages.jupytext python310Packages.nbdime python39Packages.jupyter-server-mathjax python39Packages.jupyterlab-git python39Packages.jupytext python39Packages.nbdime
+> 
+> 12 packages built:
+> python310Packages.jupyter-lsp python310Packages.jupyter_server python310Packages.jupyterlab python310Packages.jupyterlab-lsp python310Packages.jupyterlab_server python310Packages.nbclassic python39Packages.jupyter-lsp python39Packages.jupyter_server python39Packages.jupyterlab python39Packages.jupyterlab-lsp python39Packages.jupyterlab_server python39Packages.nbclassic
+> ```
 
-`systemd[1]: /etc/systemd/system/netdata.service:29: Unknown key name 'ExecPostStart' in section 'Service', ignoring.`
+`jupyter-server-mathjax`, `nbdime` and `jupyterlab-git` now all build with #181493.
 
-It probably should be `ExecStartPost`, not `ExecPostStart`.
+For `jupytext` I need first #181124.
