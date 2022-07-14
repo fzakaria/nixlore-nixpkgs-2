@@ -1,57 +1,64 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] couchdb: fix eval for cross-compilation
-Date: Thu, 14 Jul 2022 18:47:46 +0000
-Message-ID: <181497.patch.77449a077a2d@nixpkgs.nixlore.dev>
-In-Reply-To: <181497@nixpkgs.nixlore.dev>
-References: <181497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rich: 12.4.4 -> 12.5.1
+Date: Thu, 14 Jul 2022 18:48:38 +0000
+Message-ID: <181182.c1184784291@nixpkgs.nixlore.dev>
+In-Reply-To: <181182@nixpkgs.nixlore.dev>
+References: <181182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181497/commits/77449a077a2d65f6ff16fed28f2caca8fc4761b9
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181182#issuecomment-1184784291
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use erlangR22 for the build platform.
-Requires buildPackages in top-level due to no splicing at that level.
----
- pkgs/servers/http/couchdb/3.nix | 7 +++++--
- pkgs/top-level/all-packages.nix | 2 +-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+On macos 10.15, this seems to break `enrich`:
+```
+============================= test session starts ==============================
+platform darwin -- Python 3.9.13, pytest-7.1.1, pluggy-1.0.0
+rootdir: /private/tmp/nix-build-python3.9-enrich-1.2.7.drv-0/enrich-1.2.7, configfile: setup.cfg, testpaths: src
+plugins: mock-3.8.1
+collected 9 items                                                              
 
-diff --git a/pkgs/servers/http/couchdb/3.nix b/pkgs/servers/http/couchdb/3.nix
-index 7f02d5fb858c..cea02e1b01bf 100644
---- a/pkgs/servers/http/couchdb/3.nix
-+++ b/pkgs/servers/http/couchdb/3.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, erlang, icu, openssl, spidermonkey_91
--, coreutils, bash, makeWrapper, python3, nixosTests }:
-+, coreutils, bash, python3, nixosTests }:
- 
- stdenv.mkDerivation rec {
-   pname = "couchdb";
-@@ -13,7 +13,10 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-acn9b4ATNVf2igLpLdpypP1kbWRvQp9Fu4Mpow+C8g4=";
-   };
- 
--  buildInputs = [ erlang icu openssl spidermonkey_91 (python3.withPackages(ps: with ps; [ requests ]))];
-+  nativeBuildInputs = [
-+    erlang
-+  ];
-+  buildInputs = [ icu openssl spidermonkey_91 (python3.withPackages(ps: with ps; [ requests ]))];
-   postPatch = ''
-     substituteInPlace src/couch/rebar.config.script --replace '/usr/include/mozjs-91' "${spidermonkey_91.dev}/include/mozjs-91"
-     patchShebangs bin/rebar
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d02ad441b1c8..8bb23c141b9e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22332,7 +22332,7 @@ with pkgs;
-   codeowners = callPackage ../development/tools/codeowners { };
- 
-   couchdb3 = callPackage ../servers/http/couchdb/3.nix {
--    erlang = erlangR22;
-+    erlang = buildPackages.erlangR22;
-   };
- 
-   dcnnt = python3Packages.callPackage ../servers/dcnnt { };
+src/enrich/test/test_console.py F.......                                 [ 88%]
+src/enrich/test/test_logging.py .                                        [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_rich_console_ex _____________________________
+
+    def test_rich_console_ex() -> None:
+        """Validate that ConsoleEx can capture output from print() calls."""
+        console = Console(record=True, redirect=True)
+        console.print("alpha")
+        print("beta")
+        sys.stdout.write("gamma\n")
+        sys.stderr.write("delta\n")
+        # While not supposed to happen we want to be sure that this will not raise
+        # an exception. Some libraries may still sometimes send bytes to the
+        # streams, notable example being click.
+        # sys.stdout.write(b"epsilon\n")  # type: ignore
+        text = console.export_text()
+>       assert text == "alpha\nbeta\ngamma\ndelta\n"
+E       AssertionError: assert 'alpha\nbeta\...elta\ndelta\n' == 'alpha\nbeta\ngamma\ndelta\n'
+E           alpha
+E           beta
+E         + beta
+E         + gamma
+E           gamma
+E           delta
+E         + delta
+
+src/enrich/test/test_console.py:23: AssertionError
+----------------------------- Captured stdout call -----------------------------
+alpha
+beta
+gamma
+delta
+============================= slowest 10 durations =============================
+
+(10 durations < 3s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED src/enrich/test/test_console.py::test_rich_console_ex - AssertionError...
+========================= 1 failed, 8 passed in 0.23s ==========================
+```
+(cherry-picked to master for testing)
