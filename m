@@ -1,15 +1,17 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] emscripten: 3.1.10 -> 3.1.14
-Date: Wed, 13 Jul 2022 14:04:24 +0000
-Message-ID: <178620.c1183269006@nixpkgs.nixlore.dev>
-In-Reply-To: <178620@nixpkgs.nixlore.dev>
-References: <178620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] kitty: 0.25.1 -> 0.25.2
+Date: Thu, 14 Jul 2022 01:48:21 +0000
+Message-ID: <178590.c1183864200@nixpkgs.nixlore.dev>
+In-Reply-To: <178590@nixpkgs.nixlore.dev>
+References: <178590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178620#issuecomment-1183269006
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178590#issuecomment-1183864200
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup version bump in #181362.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/994
