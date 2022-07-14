@@ -1,26 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cmake/setup-hook.sh: Don't skip build-RPATH
-Date: Tue, 12 Jul 2022 19:07:52 +0000
-Message-ID: <108496.c1182305318@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jul 2022 06:56:33 +0000
+Message-ID: <108496.c1184067990@nixpkgs.nixlore.dev>
 In-Reply-To: <108496@nixpkgs.nixlore.dev>
 References: <108496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108496#issuecomment-1182305318
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108496#issuecomment-1184067990
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-files which still set LD_LIBRARY_PATH to pwd
+Skimming through `staging-next` hydra failures there still seem to be more of these:
 
-```
-pkgs/development/compilers/ldc/generic.nix
-pkgs/development/libraries/hotpatch/default.nix
-pkgs/development/libraries/grpc/default.nix
-pkgs/development/libraries/eccodes/default.nix
-```
+- [x] edgetx: https://hydra.nixos.org/build/183627478
+- [x] fltk14: https://hydra.nixos.org/build/183595917
+- [x] libvisio2svg: https://hydra.nixos.org/build/183546265
+- [x] mapserver: https://hydra.nixos.org/build/183721865
+- [x] monosat: https://hydra.nixos.org/build/183556642
+- [x] openhmd: https://hydra.nixos.org/build/183737176
+- [x] opentx: https://hydra.nixos.org/build/183630860
+- [x] resim: https://hydra.nixos.org/build/183564728
+- [x] shadowsocks-libev: https://hydra.nixos.org/build/183503776
+- [x] simgrid: https://hydra.nixos.org/build/183546679
+- [x] sipp: https://hydra.nixos.org/build/183517097
 
-```
-rg "LD_LIBRARY_PATH.+pwd" --files-with-matches | xargs rg "cmake" --files-with-matches
-```
+A few mor will probably pop up when qt fixes will get grabbed by hydra.
