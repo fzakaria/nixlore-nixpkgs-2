@@ -1,41 +1,89 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/gitlab: Use squashPaths instead of useNixStoreImage
-Date: Thu, 14 Jul 2022 22:51:52 +0000
-Message-ID: <181537.patch.b5895fcd0652@nixpkgs.nixlore.dev>
-In-Reply-To: <181537@nixpkgs.nixlore.dev>
-References: <181537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix_2_10: enable LTO in GCC builds
+Date: Thu, 14 Jul 2022 22:53:11 +0000
+Message-ID: <181535.c1184967859@nixpkgs.nixlore.dev>
+In-Reply-To: <181535@nixpkgs.nixlore.dev>
+References: <181535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181537/commits/b5895fcd0652b66901d061a3a9cc98548fa334f0
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181535#issuecomment-1184967859
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This degrades performance compared to the prebuilt ext4 image,
-but does not require image rebuilds that are also expensive in both
-time and space.
----
- nixos/tests/gitlab.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 181535` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
-index 4f7d3f07f065..1f8e5f00c858 100644
---- a/nixos/tests/gitlab.nix
-+++ b/nixos/tests/gitlab.nix
-@@ -32,12 +32,13 @@ in {
-   };
- 
-   nodes = {
--    gitlab = { ... }: {
-+    gitlab = { config, ... }: {
-       imports = [ common/user-account.nix ];
- 
-       virtualisation.memorySize = if pkgs.stdenv.is64bit then 4096 else 2047;
-       virtualisation.cores = 4;
--      virtualisation.useNixStoreImage = true;
-+      virtualisation.squashPaths = builtins.attrValues config.services.gitlab.packages;
-+
-       systemd.services.gitlab.serviceConfig.Restart = mkForce "no";
-       systemd.services.gitlab-workhorse.serviceConfig.Restart = mkForce "no";
-       systemd.services.gitaly.serviceConfig.Restart = mkForce "no";
+  8 packages marked as broken and skipped:
+
+- nix-direnv-flakes
+- nix-review
+- nixFlakes
+- nixStable
+- nixUnstable
+- nix_2_10
+- nix_2_8
+- nix_2_9
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  56 packages built:
+
+- appvm
+- bundix
+- cabal2nix
+- cached-nix-shell
+- colmena
+- comma
+- common-updater-scripts
+- crate2nix
+- crystal2nix
+- dep2nix
+- dydisnix
+- fusionInventory
+- go2nix
+- libnixxml
+- lispPackages.quicklisp-to-nix
+- lispPackages.quicklisp-to-nix-system-info
+- nix
+- nix-binary-cache
+- nix-bundle
+- nix-direnv
+- nix-doc
+- nix-du
+- nix-eval-jobs
+- nix-index
+- nix-pin
+- nix-plugins
+- nix-prefetch
+- nix-prefetch-bzr
+- nix-prefetch-cvs
+- nix-prefetch-docker
+- nix-prefetch-git
+- nix-prefetch-hg
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-serve
+- nix-simple-deploy
+- nix-template
+- nix-update
+- nix-update-source
+- nixos-generators
+- nixos-rebuild
+- nixos-shell
+- nixpkgs-review
+- node2nix
+- npins
+- nuget-to-nix
+- nvfetcher
+- prefetch-yarn-deps
+- python310Packages.nix-kernel
+- python39Packages.nix-kernel
+- terranix
+- update-nix-fetchgit
+- vgo2nix
+- vulnix
+- wp4nix
+- yarn2nix
