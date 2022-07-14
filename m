@@ -1,34 +1,31 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] varnish: move makeWrapper to nativeBuildInputs
-Date: Thu, 14 Jul 2022 18:47:44 +0000
-Message-ID: <181497.patch.44b4be94cfd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] conda: use makeWrapper for build platform
+Date: Thu, 14 Jul 2022 18:47:45 +0000
+Message-ID: <181497.patch.058764026b07@nixpkgs.nixlore.dev>
 In-Reply-To: <181497@nixpkgs.nixlore.dev>
 References: <181497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181497/commits/44b4be94cfd0215fd4c1a6a2a6929dddf07e23d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181497/commits/058764026b0785414967ab4563379b1472f208a6
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/varnish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/package-management/conda/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
-index 37705cc689de..6f34c2ebab83 100644
---- a/pkgs/servers/varnish/default.nix
-+++ b/pkgs/servers/varnish/default.nix
-@@ -14,9 +14,9 @@ let
- 
-       passthru.python = python3;
- 
--      nativeBuildInputs = with python3.pkgs; [ pkg-config docutils sphinx ];
-+      nativeBuildInputs = with python3.pkgs; [ pkg-config docutils sphinx makeWrapper];
-       buildInputs = [
--        libxslt groff ncurses readline libedit makeWrapper python3
-+        libxslt groff ncurses readline libedit python3
-       ]
-       ++ lib.optional (lib.versionOlder version "7") pcre
-       ++ lib.optional (lib.versionAtLeast version "7") pcre2
+diff --git a/pkgs/tools/package-management/conda/default.nix b/pkgs/tools/package-management/conda/default.nix
+index 744b0978c9b6..ff655ac6e9b3 100644
+--- a/pkgs/tools/package-management/conda/default.nix
++++ b/pkgs/tools/package-management/conda/default.nix
+@@ -42,7 +42,7 @@ let
+         zlib # libz.so.1
+       ];
+     in
+-      runCommand "conda-install" { buildInputs = [ makeWrapper zlib]; }
++      runCommand "conda-install" { nativeBuildInputs = [ makeWrapper ]; buildInputs = [ zlib]; }
+         # on line 10, we have 'unset LD_LIBRARY_PATH'
+         # we have to comment it out however in a way that the number of bytes in the
+         # file does not change. So we replace the 'u' in the line with a '#'
