@@ -1,40 +1,41 @@
 From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pyqt6: init at 6.3.1
-Date: Thu, 14 Jul 2022 15:22:27 +0000
-Message-ID: <177530.rc921281774@nixpkgs.nixlore.dev>
-In-Reply-To: <177530.rc913686880@nixpkgs.nixlore.dev>
-References: <177530@nixpkgs.nixlore.dev> <177530.rc913686880@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jul 2022 16:08:06 +0000
+Message-ID: <177530.c1184627834@nixpkgs.nixlore.dev>
+In-Reply-To: <177530@nixpkgs.nixlore.dev>
+References: <177530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177530#discussion_r921281774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177530#issuecomment-1184627834
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyqtwebengine/6.x.nix b/pkgs/development/python-modules/pyqtwebengine/6.x.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +    --replace \
-> +    '[tool.sip.project]' \
-> +    '[tool.sip.project]
-> +    sip-include-dirs = ["${pyqt6}/${python.sitePackages}/PyQt6/bindings"]'
+> sounds like a bug in the qt setup-hook.sh ...
 
-this throws
+2 bugs, fixed in #181465
 
-> ```pip._vendor.tomli.TOMLDecodeError: Expected newline or end of document after a statement (at line 23, column 19)```
+pyqt6 should work now
 
-line 23 is
+i also tested qutebrowser-qt6 on wayland (plasma desktop)
 
-> ```[tool.sip.project]```
+edit:
+current development branch is [pyqt6-cmake-devel-pyqt-apps](https://github.com/milahu/nixpkgs/tree/pyqt6-cmake-devel-pyqt-apps)
+im working to automate the "qmake2cmake + cmake" build process
+so it works either by
 
-fix:
-
-```diff
--  '...\n...'
-+  $'...\n...'
+```nix
+{
+  nativeBuildInputs = [ qt6.qmake ];
 ```
+
+or by calling `${qt6.qmake}/bin/qmake`
+which is a wrapper around qmake2cmake + cmake
+so that tools like pyqt-builder work (mostly) unpatched
+(we just need to workaround some bugs in qmake2cmake)
+
+to cleanup $PATH, i remove qmake from qt6.qtbase
+by `cmakeFlags = [ "-DQT_FEATURE_qmake=OFF" ]`
+and by moving the real qmake to a separate derivation
+in `pkgs/development/libraries/qt-6/qmake_original`
