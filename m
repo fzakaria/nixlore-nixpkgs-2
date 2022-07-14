@@ -1,15 +1,24 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adcli: init at 0.9.1
-Date: Thu, 14 Jul 2022 11:58:03 +0000
-Message-ID: <181261.c1184359896@nixpkgs.nixlore.dev>
-In-Reply-To: <181261@nixpkgs.nixlore.dev>
-References: <181261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: cabal2json
+Date: Thu, 14 Jul 2022 12:00:26 +0000
+Message-ID: <181242.rc921075785@nixpkgs.nixlore.dev>
+In-Reply-To: <181242.rc919191475@nixpkgs.nixlore.dev>
+References: <181242@nixpkgs.nixlore.dev> <181242.rc919191475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181261#issuecomment-1184359896
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242#discussion_r921075785
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@azahi Done; although I had to override installPhase as `make install` was installing to `$out/sbin` by default (and the stdenv installer was doing something on top of that) so a simple `rm` or `unlink` wasn't working out
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+> @@ -139,4 +139,10 @@ self: super: {
+>    # Not possible to build in the main GHC 9.0 package set
+>    # https://github.com/awakesecurity/spectacle/issues/49
+>    spectacle = doDistribute (markUnbroken super.spectacle);
+> +
+> +  # fails on missing doccheck dependency on ghc < 9.0
+> +  autodocodec = dontCheck super.autodocodec;
+
+This is about GHC 8.10.7 though?!
