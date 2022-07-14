@@ -1,19 +1,19 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash: 1.11.0 -> 1.11.4
-Date: Thu, 14 Jul 2022 08:41:47 +0000
-Message-ID: <180640.r1038511932@nixpkgs.nixlore.dev>
-In-Reply-To: <180640@nixpkgs.nixlore.dev>
-References: <180640@nixpkgs.nixlore.dev>
+Subject: Re: `documentation.nixos.includeAllModules = true` causes infinite recursion
+Date: Thu, 14 Jul 2022 10:06:10 +0000
+Message-ID: <181009.c1184252873@nixpkgs.nixlore.dev>
+In-Reply-To: <181009@nixpkgs.nixlore.dev>
+References: <181009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180640#pullrequestreview-1038511932
-X-GitHub-Login: contrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181009#issuecomment-1184252873
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Draft
 
-Built it. It works.
+Just had to add some tests.
 
-Reviewed-by: contrun <contrun@users.noreply.github.com>
+This took a bit more work because the documentation module didn't have any tests yet.
