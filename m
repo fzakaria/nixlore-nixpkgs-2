@@ -1,24 +1,24 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: cabal2json
-Date: Thu, 14 Jul 2022 12:01:49 +0000
-Message-ID: <181242.rc921076834@nixpkgs.nixlore.dev>
-In-Reply-To: <181242.rc919191475@nixpkgs.nixlore.dev>
-References: <181242@nixpkgs.nixlore.dev> <181242.rc919191475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jupyterlab_server: fix build on darwin
+Date: Thu, 14 Jul 2022 12:03:53 +0000
+Message-ID: <181426.rc921078380@nixpkgs.nixlore.dev>
+In-Reply-To: <181426.patch.c7fe2815f658@nixpkgs.nixlore.dev>
+References: <181426@nixpkgs.nixlore.dev> <181426.patch.c7fe2815f658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242#discussion_r921076834
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181426#discussion_r921078380
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-> @@ -139,4 +139,10 @@ self: super: {
->    # Not possible to build in the main GHC 9.0 package set
->    # https://github.com/awakesecurity/spectacle/issues/49
->    spectacle = doDistribute (markUnbroken super.spectacle);
-> +
-> +  # fails on missing doccheck dependency on ghc < 9.0
-> +  autodocodec = dontCheck super.autodocodec;
+> diff --git a/pkgs/development/python-modules/jupyter_server/default.nix b/pkgs/development/python-modules/jupyter_server/default.nix
+> @@ -77,6 +77,8 @@ buildPythonPackage rec {
+>    ] ++ lib.optionals stdenv.isDarwin [
+>      # attempts to use trashcan, build env doesn't allow this
+>      "test_delete"
+> +    # server returns wrong status code
 
-Oh wait yeah different error. I think this may just be a broken version. Best to disable tests for now. It builds on latest master I think...
+```suggestion
+    # test is presumable broken in sandbox
+```
