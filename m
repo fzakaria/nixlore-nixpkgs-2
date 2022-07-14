@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "pinn3" <pinn3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] lua-packages: fix eval failure when cross-compiling
-Date: Thu, 14 Jul 2022 17:55:58 +0000
-Message-ID: <181302.r1039276568@nixpkgs.nixlore.dev>
-In-Reply-To: <181302@nixpkgs.nixlore.dev>
-References: <181302@nixpkgs.nixlore.dev>
+Subject: Re: Nimdow window manager for Nix os
+Date: Thu, 14 Jul 2022 18:01:22 +0000
+Message-ID: <181227.c1184743328@nixpkgs.nixlore.dev>
+In-Reply-To: <181227@nixpkgs.nixlore.dev>
+References: <181227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181302#pullrequestreview-1039276568
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181227#issuecomment-1184743328
+X-GitHub-Login: pinn3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Duplicate of https://github.com/NixOS/nixpkgs/issues/178866?
