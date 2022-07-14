@@ -1,20 +1,25 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix hdfview issue 179793 and bump hdfview to 3.1.4
-Date: Thu, 14 Jul 2022 19:06:11 +0000
-Message-ID: <180613.c1184798394@nixpkgs.nixlore.dev>
-In-Reply-To: <180613@nixpkgs.nixlore.dev>
-References: <180613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jtag-remote-server: init at unstable-2022-06-09
+Date: Thu, 14 Jul 2022 20:01:31 +0000
+Message-ID: <180810.r1039412175@nixpkgs.nixlore.dev>
+In-Reply-To: <180810@nixpkgs.nixlore.dev>
+References: <180810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180613#issuecomment-1184798394
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180810#pullrequestreview-1039412175
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HDFView 3.1.4 can build and run on:
+Approved.
 
-- [x] x86_64-linux
-- [x] aarch64-linux
-- [x] x86_64-darwin
-- [ ] aarch64-darwin: failing due to xnu broken, will work when the fix lands master
+LGTM, binary launches :+1:
+
+Result of `nixpkgs-review pr 180810` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- jtag-remote-server
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
