@@ -1,21 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbsd: fix build on darwin
-Date: Thu, 14 Jul 2022 18:44:37 +0000
-Message-ID: <181353.r1039331592@nixpkgs.nixlore.dev>
-In-Reply-To: <181353@nixpkgs.nixlore.dev>
-References: <181353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/label: add validation for system.nixos.label
+Date: Thu, 14 Jul 2022 18:46:42 +0000
+Message-ID: <181479.r1039333726@nixpkgs.nixlore.dev>
+In-Reply-To: <181479@nixpkgs.nixlore.dev>
+References: <181479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181353#pullrequestreview-1039331592
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181479#pullrequestreview-1039333726
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-`nixpkgs-review` happy for me, macos 10.15.
-
-Package builds, nixos x86_64.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Please add a description on the allowed characters in human terms (not in regex).
