@@ -1,15 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcnnt: 0.6.0 -> 0.7.0
-Date: Thu, 14 Jul 2022 18:09:56 +0000
-Message-ID: <181423.merged.1657822196@nixpkgs.nixlore.dev>
-In-Reply-To: <181423@nixpkgs.nixlore.dev>
-References: <181423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] lua-packages: fix eval failure when cross-compiling
+Date: Thu, 14 Jul 2022 18:10:12 +0000
+Message-ID: <181302.rc921441822@nixpkgs.nixlore.dev>
+In-Reply-To: <181302.patch.4a53aba96852@nixpkgs.nixlore.dev>
+References: <181302@nixpkgs.nixlore.dev> <181302.patch.4a53aba96852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181423
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181302#discussion_r921441822
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 252c7a3f92f32eb6cbb9656ddd9c646218fa6fee.
+> diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
+> @@ -63,7 +65,7 @@ stdenv.mkDerivation rec {
+>      installShellCompletion --cmd luarocks --zsh <($out/bin/luarocks completion zsh)
+>    '';
+> 
+> -  propagatedBuildInputs = [ zip unzip cmake ];
+> +  propagatedNativeBuildInputs = [ zip unzip cmake ];
+
+Do we really need to do this?
