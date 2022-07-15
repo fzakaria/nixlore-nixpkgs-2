@@ -1,41 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pygti: 0.9.2 -> 0.9.3
-Date: Thu, 14 Jul 2022 23:54:55 +0000
-Message-ID: <181541.patch.484fa7ba196a@nixpkgs.nixlore.dev>
-In-Reply-To: <181541@nixpkgs.nixlore.dev>
-References: <181541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig: build on darwin
+Date: Fri, 15 Jul 2022 00:08:54 +0000
+Message-ID: <181432.c1185040153@nixpkgs.nixlore.dev>
+In-Reply-To: <181432@nixpkgs.nixlore.dev>
+References: <181432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181541/commits/484fa7ba196af8aead43976e6bb1be6a4848994c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181432#issuecomment-1185040153
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygti/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I'm not sure it's okay to mark it as not broken because just installing it with nix-env is still failing. 
 
-diff --git a/pkgs/development/python-modules/pygti/default.nix b/pkgs/development/python-modules/pygti/default.nix
-index 62316b3d4dd5..29fc09120f71 100644
---- a/pkgs/development/python-modules/pygti/default.nix
-+++ b/pkgs/development/python-modules/pygti/default.nix
-@@ -10,15 +10,15 @@
- 
- buildPythonPackage rec {
-   pname = "pygti";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "vigonotion";
-     repo = "pygti";
--    rev = "v${version}";
--    sha256 = "0zqa2krsniaqisjr0xqw009wdyy3y48zar9lrwysjsqci7k07d9x";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-5Pc6gAI3xICS+f7tYwC9OVOAHJSW8AGPOvPYs0/6/iI=";
-   };
- 
-   nativeBuildInputs = [
+Well, if it is still broken even after your fixup, you should keep it broken, I believe.
+
+> The users must modify the stdenv to build it. And I don't understand why @AndersonTorres moved `stdenv` from argument to let-in expression. 
+
+Redundancy.
+Zig is built via llvm/clang, and including an `stdenv` when the only thing `stdenv` was being used was to set `meta.broken` looks awkward to me. I asked if there was any subtle reason to do this, and obtaining a negative answer, I proposed to change stdenv to the `llvmPackages` one.
+
+> Is this for ensuring LLVM13? I don't know why the current package definition runs without specifying LLVM versions.
+
+Usually a specific version or flavor of an input is specified in `all-packages.nix`.
+
+----------
+
+Nonetheless, your patch is still failing on Ofborg Darwin.
