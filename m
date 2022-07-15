@@ -1,44 +1,48 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] probe-rs-cli-util: 0.12.0 -> 0.13.0
-Date: Fri, 15 Jul 2022 05:03:56 +0000
-Message-ID: <181557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] probe-rs-cli-util: 0.12.0 -> 0.13.0
+Date: Fri, 15 Jul 2022 05:03:57 +0000
+Message-ID: <181557.patch.5b265d236107@nixpkgs.nixlore.dev>
+In-Reply-To: <181557@nixpkgs.nixlore.dev>
+References: <181557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181557/commits/5b265d236107b3d71d0ecafa4345e99f643686bf
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Release notes: https://github.com/probe-rs/probe-rs/releases/tag/v0.13.0
-diff: https://github.com/probe-rs/probe-rs/compare/v0.12.0...v0.13.0
-
-I also added myself as a maintainer.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181557
-base-commit: 0b683abff06fe55755ea992ba47f2e787081a30f
+ pkgs/development/tools/rust/probe-rs-cli/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/probe-rs-cli/default.nix b/pkgs/development/tools/rust/probe-rs-cli/default.nix
+index 4978c4a3c3e6..0cce6354fb99 100644
+--- a/pkgs/development/tools/rust/probe-rs-cli/default.nix
++++ b/pkgs/development/tools/rust/probe-rs-cli/default.nix
+@@ -2,14 +2,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "probe-rs-cli";
+-  version = "0.12.0";
++  version = "0.13.0";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-XYrB/aKuFCe0FNe6N9vqDdr408tAiN6YvT5BL6lCxmU=";
++    sha256 = "sha256-3aKRUABJ1LkRGzwDSwQZeNXKGeRmTlbHKSGewfKn+2Q=";
+   };
+ 
+-  cargoSha256 = "sha256-aXSJMSGNl2fzob1j/qiPHHZLisYQeU1gUO5cYbzSHYA=";
++  cargoSha256 = "sha256-bOfdpRVm9zqpFF/YmD06u4OKdyqXwfCSTNlTIZZygeg=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ libusb1 ] ++ lib.optionals stdenv.isDarwin [ AppKit ];
+@@ -19,6 +19,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://probe.rs/";
+     changelog = "https://github.com/probe-rs/probe-rs/blob/v${version}/CHANGELOG.md";
+     license = with licenses; [ asl20 /* or */ mit ];
+-    maintainers = with maintainers; [ xgroleau ];
++    maintainers = with maintainers; [ xgroleau newam ];
+   };
+ }
