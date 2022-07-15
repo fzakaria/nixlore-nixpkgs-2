@@ -1,43 +1,32 @@
-From: "Tom Siewert" <tom@siewert.io>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] hcloud: 1.29.5 -> 1.30.0
-Date: Fri, 15 Jul 2022 15:30:38 +0000
-Message-ID: <181606.patch.7d26e3adcb0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] hcloud: add fish to shell autocompletion
+Date: Fri, 15 Jul 2022 15:30:39 +0000
+Message-ID: <181606.patch.7d569cc4f689@nixpkgs.nixlore.dev>
 In-Reply-To: <181606@nixpkgs.nixlore.dev>
 References: <181606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181606/commits/7d26e3adcb0f69c258bcfb97c8b46d7eb38a25b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181606/commits/7d569cc4f68929b3d03136ce710aadca2c16ab32
 X-GitHub-Login: anchpop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e085e49dfc8807692c325b4b501612cc0943ca45)
+(cherry picked from commit c6f4b24770571ad9847ef858fb3384a3b1ecdf10)
 ---
- pkgs/development/tools/hcloud/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/hcloud/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/hcloud/default.nix b/pkgs/development/tools/hcloud/default.nix
-index e311a4b8107c..c8d42b24ddf9 100644
+index c8d42b24ddf9..1b6489a74c82 100644
 --- a/pkgs/development/tools/hcloud/default.nix
 +++ b/pkgs/development/tools/hcloud/default.nix
-@@ -2,16 +2,16 @@
+@@ -21,7 +21,7 @@ buildGoModule rec {
+   nativeBuildInputs = [ installShellFiles ];
  
- buildGoModule rec {
-   pname = "hcloud";
--  version = "1.29.5";
-+  version = "1.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "hetznercloud";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-a+AXWr/60VFdNk+UkDYRXo5ib8LvaCVpjNi1GFrRVho=";
-+    sha256 = "sha256-mbMrXPQg5yUhmfJ3ztrXD/NKmwJKkZFFPu+utrsaPEc=";
-   };
- 
--  vendorSha256 = "sha256-iJnjmfP9BcT+OXotbS2+OSWGxQaMXwdlR1WTi04FesM=";
-+  vendorSha256 = "sha256-++uvg/vXRX2lPU4CmqAcLWbsWBXZHXaXO4qXEaq90T4";
- 
-   ldflags = [
-     "-s" "-w"
+   postInstall = ''
+-    for shell in bash zsh; do
++    for shell in bash fish zsh; do
+       $out/bin/hcloud completion $shell > hcloud.$shell
+       installShellCompletion hcloud.$shell
+     done
