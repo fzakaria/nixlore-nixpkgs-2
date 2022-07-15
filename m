@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.jupyter-server-mathjax, python3Packages.nbdime: fix build on darwin
-Date: Fri, 15 Jul 2022 09:17:10 +0000
-Message-ID: <181493.rc921979364@nixpkgs.nixlore.dev>
-In-Reply-To: <181493.patch.4fddc3c9ea64@nixpkgs.nixlore.dev>
-References: <181493@nixpkgs.nixlore.dev> <181493.patch.4fddc3c9ea64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hypothesis: run tests
+Date: Fri, 15 Jul 2022 09:19:50 +0000
+Message-ID: <181518.rc921981541@nixpkgs.nixlore.dev>
+In-Reply-To: <181518.patch.fd05c6b7b406@nixpkgs.nixlore.dev>
+References: <181518@nixpkgs.nixlore.dev> <181518.patch.fd05c6b7b406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181493#discussion_r921979364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181518#discussion_r921981541
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nbdime/default.nix b/pkgs/development/python-modules/nbdime/default.nix
-> @@ -33,6 +36,24 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
+> @@ -4,59 +4,66 @@
 > [...]
-> +    GitPython
-> +    notebook
-> +    jinja2
-> +  ];
-> +
->    checkInputs = [
->      hypothesis
->      pytest-cov
+> -  ];
+> +    inherit doCheck;
+>  
+> -  inherit doCheck;
+> +    # This file changes how pytest runs and breaks it
+> +    preCheck = ''
+> +      rm tox.ini
+> +    '';
 
-```suggestion
-```
-also we don't want to generate coverage
+Normally we only remove the problematic arguments because sometimes some of them are actually required
