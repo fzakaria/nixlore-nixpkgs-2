@@ -1,70 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.sqlalchemy-utils: 0.38.2 -> 0.38.3
-Date: Fri, 15 Jul 2022 18:00:40 +0000
-Message-ID: <181620.patch.f77427b1b54b@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.stanza: 1.3.0 -> 1.4.0
+Date: Fri, 15 Jul 2022 18:00:41 +0000
+Message-ID: <181620.patch.c9e43747c25c@nixpkgs.nixlore.dev>
 In-Reply-To: <181620@nixpkgs.nixlore.dev>
 References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/f77427b1b54bd8dfd1cba933dd6dfd824e2b8877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/c9e43747c25cfb62f98e747b5ad033b8e3d9a798
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sqlalchemy-utils/default.nix        |  4 ++--
- .../sqlalchemy-utils/skip-database-tests.patch         | 10 ++++++----
- 2 files changed, 8 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/stanza/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy-utils/default.nix b/pkgs/development/python-modules/sqlalchemy-utils/default.nix
-index c53ab7c41223..49bba2811312 100644
---- a/pkgs/development/python-modules/sqlalchemy-utils/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy-utils/default.nix
-@@ -17,12 +17,12 @@
+diff --git a/pkgs/development/python-modules/stanza/default.nix b/pkgs/development/python-modules/stanza/default.nix
+index ce9719a75210..808f90f22450 100644
+--- a/pkgs/development/python-modules/stanza/default.nix
++++ b/pkgs/development/python-modules/stanza/default.nix
+@@ -13,13 +13,13 @@
  
  buildPythonPackage rec {
-   pname = "sqlalchemy-utils";
--  version = "0.38.2";
-+  version = "0.38.3";
+   pname = "stanza";
+-  version = "1.3.0";
++  version = "1.4.0";
  
-   src = fetchPypi {
-     inherit version;
-     pname = "SQLAlchemy-Utils";
--    sha256 = "9e01d6d3fb52d3926fcd4ea4a13f3540701b751aced0316bff78264402c2ceb4";
-+    sha256 = "sha256-n5r7pgekBFXPcDrfqYRlhL8mFooMWmCnAGO3DWUFH00=";
+   src = fetchFromGitHub {
+     owner = "stanfordnlp";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1j5918n875p3ibhzc5zp3vb97asbbnb04pj1igxwzl0xm6qcsbh8";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-EAES3UpJqE7wmvCPycFhwI1lMrReN+L6W8CEDwdHTlA=";
    };
  
-   patches = [
-diff --git a/pkgs/development/python-modules/sqlalchemy-utils/skip-database-tests.patch b/pkgs/development/python-modules/sqlalchemy-utils/skip-database-tests.patch
-index 887128dd44ce..79aa12f03d99 100644
---- a/pkgs/development/python-modules/sqlalchemy-utils/skip-database-tests.patch
-+++ b/pkgs/development/python-modules/sqlalchemy-utils/skip-database-tests.patch
-@@ -2,13 +2,15 @@ diff --git a/conftest.py b/conftest.py
- index 9e146cd..8dbc9a5 100644
- --- a/conftest.py
- +++ b/conftest.py
--@@ -61,16 +61,12 @@ def mysql_db_user():
-+@@ -61,17 +61,12 @@ def mysql_db_user():
-  
-  @pytest.fixture
-- def postgresql_dsn(postgresql_db_user, postgresql_db_password, db_name):
---    return 'postgresql://{0}:{1}@localhost/{2}'.format(
-+ def postgresql_dsn(postgresql_db_user, postgresql_db_password, postgresql_db_host,
-+                    db_name):
-+-    return 'postgresql://{0}:{1}@{2}/{3}'.format(
- -        postgresql_db_user,
- -        postgresql_db_password,
-+-        postgresql_db_host,
- -        db_name
- -    )
- +    pytest.skip()
-@@ -68,7 +70,7 @@ index 0ad6721..83f208d 100644
-                  'TEMPLATE "my-template"') in str(excinfo.value)
-  
-  
---class TestDatabasePostgresCreateDatabaseCloseConnection(object):
-+-class TestDatabasePostgresCreateDatabaseCloseConnection:
- -    def test_create_database_twice(
- -        self,
- -        postgresql_db_user,
+   disabled = pythonOlder "3.6";
