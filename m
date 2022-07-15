@@ -1,33 +1,40 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] linux_latest-libre: 18798 -> 18825
-Date: Fri, 15 Jul 2022 21:35:48 +0000
-Message-ID: <181640.patch.f544b56c7467@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] linux/hardened/patches/4.14: 4.14.286-hardened1 -> 4.14.288-hardened1
+Date: Fri, 15 Jul 2022 21:35:49 +0000
+Message-ID: <181640.patch.542ea83d5856@nixpkgs.nixlore.dev>
 In-Reply-To: <181640@nixpkgs.nixlore.dev>
 References: <181640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181640/commits/f544b56c7467dea319d969e0d40e7729bc7d8c55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181640/commits/542ea83d5856b3d841689dffc8d0006115ba96f8
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 8b4382f80a0b..a1eb20eaae03 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "18798";
--    sha256 = "04mxzf8k3g65yw73da9fgk27hraf69239m5757fsr5a6pj88z6lb";
-+    rev = "18825";
-+    sha256 = "0gqmdlcxq3ws3mafbf47j40vrrfr5966nily6l7gj8hq2j0016cj";
-   }
- , ...
- }:
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index c183b871ef8d..d0cc388bc431 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -2,12 +2,12 @@
+     "4.14": {
+         "patch": {
+             "extra": "-hardened1",
+-            "name": "linux-hardened-4.14.286-hardened1.patch",
+-            "sha256": "00vcsd4w2agvsd057k8m95cg9li81awi17hjb50207nx3g8hdrka",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.286-hardened1/linux-hardened-4.14.286-hardened1.patch"
++            "name": "linux-hardened-4.14.288-hardened1.patch",
++            "sha256": "0d592ppnd1bw375zyrfj92kg0k60knbq6g1lpawx7xhflklrlcfw",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.288-hardened1/linux-hardened-4.14.288-hardened1.patch"
+         },
+-        "sha256": "1x26fys9c2zai69wvvwpcxhdbbl02vijn4h7g6k6nq4y36fvkfyx",
+-        "version": "4.14.286"
++        "sha256": "0yyzxyz66mfngx3ll3pl43413xb67iyxddzh3lpzqcfg7d0rxfwz",
++        "version": "4.14.288"
+     },
+     "4.19": {
+         "patch": {
