@@ -1,42 +1,50 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "Yuriy Taraday" <yorik.sar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runzip: enable for Darwin
-Date: Fri, 15 Jul 2022 08:59:04 +0000
-Message-ID: <181586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runzip: enable for Darwin
+Date: Fri, 15 Jul 2022 08:59:05 +0000
+Message-ID: <181586.patch.ee0389d810f9@nixpkgs.nixlore.dev>
+In-Reply-To: <181586@nixpkgs.nixlore.dev>
+References: <181586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181586/commits/ee0389d810f9467efb065cf45d57d28dbd300f30
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-It builds and works just fine on Darwin, it just needs explicit libiconv dependency. Maybe it's a Clang stdenv issue, I didn't investigate further.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It builds and works just fine on Darwin, it just needs explicit
+libiconv dependency.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181586
-base-commit: c0a9e4715643f5e71446e6938be77dab810bf990
+ pkgs/tools/archivers/runzip/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/archivers/runzip/default.nix b/pkgs/tools/archivers/runzip/default.nix
+index c251cfe0dc30..fddf90a5d23c 100644
+--- a/pkgs/tools/archivers/runzip/default.nix
++++ b/pkgs/tools/archivers/runzip/default.nix
+@@ -1,11 +1,11 @@
+-{ lib, stdenv, fetchFromGitHub, libzip, autoreconfHook }:
++{ lib, stdenv, fetchFromGitHub, libzip, libiconv, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+   version = "1.4";
+   pname = "runzip";
+ 
+   nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs = [ libzip ];
++  buildInputs = [ libiconv libzip ];
+ 
+   src = fetchFromGitHub {
+     owner = "vlm";
+@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "A tool to convert filename encoding inside a ZIP archive";
+-    license = lib.licenses.bsd2 ;
+-    maintainers = [lib.maintainers.raskin];
+-    platforms = lib.platforms.linux;
++    license = lib.licenses.bsd2;
++    maintainers = [ lib.maintainers.raskin ];
++    platforms = lib.platforms.unix;
+   };
+ }
