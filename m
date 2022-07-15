@@ -1,15 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zchunk: fix build on darwin
-Date: Fri, 15 Jul 2022 01:48:47 +0000
-Message-ID: <181511.merged.1657849727@nixpkgs.nixlore.dev>
-In-Reply-To: <181511@nixpkgs.nixlore.dev>
-References: <181511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnumake: unconditionally disable guileSupport on bootstrap
+Date: Fri, 15 Jul 2022 01:54:23 +0000
+Message-ID: <181536.r1039699347@nixpkgs.nixlore.dev>
+In-Reply-To: <181536@nixpkgs.nixlore.dev>
+References: <181536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181511
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181536#pullrequestreview-1039699347
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b683abff06fe55755ea992ba47f2e787081a30f.
+Approved.
+
+It fixed the problem:
+
+```
+[nix-shell:~/nixpkgs]$ ldd $(which make) | grep guile
+        libguile-2.2.so.1 => /nix/store/i9gl0yd0cb43k9p26n255r96rr0s45q2-guile-2.2.7/lib/libguile-2.2.so.1 (0x00007fd2a2818000)
+```
+
+Reviewed-by: jiegec <jiegec@users.noreply.github.com>
