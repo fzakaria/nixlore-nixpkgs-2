@@ -1,15 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "WickedSmoke" <WickedSmoke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sonic-pi: 3.3.1 -> 4.0.3
-Date: Fri, 15 Jul 2022 15:52:25 +0000
-Message-ID: <180732.c1185675220@nixpkgs.nixlore.dev>
-In-Reply-To: <180732@nixpkgs.nixlore.dev>
-References: <180732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boron: init at 2.0.8
+Date: Fri, 15 Jul 2022 17:40:56 +0000
+Message-ID: <180865.c1185761712@nixpkgs.nixlore.dev>
+In-Reply-To: <180865@nixpkgs.nixlore.dev>
+References: <180865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180732#issuecomment-1185675220
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180865#issuecomment-1185761712
+X-GitHub-Login: WickedSmoke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated this PR for [v4.0.2](https://github.com/sonic-pi-net/sonic-pi/releases/tag/v4.0.2) which fixes translations, and all of the patches used have now been applied upstream. This should be in good shape now that it looks like all of the initial little bugs in v4.0 have been resolved
+Mauricio, there are some basics tests that can be run with "make -C test" in the checkPhase.
+
+Also note that threads are disabled by default but should be enabled for a general purpose build.  See the dist/boron.spec for how this would be packaged for Fedora.  The static Boron library used by xu4 does have a number of features specifically disabled for security (see the boron target in [u4/dist/Makefile](https://github.com/xu4-engine/u4/blob/master/dist/Makefile))
