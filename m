@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: disable ASHMEM on >= 5.18
-Date: Thu, 14 Jul 2022 21:20:26 +0000
-Message-ID: <180516.merged.1657833626@nixpkgs.nixlore.dev>
-In-Reply-To: <180516@nixpkgs.nixlore.dev>
-References: <180516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] draco: 1.5.2 -> 1.5.3
+Date: Fri, 15 Jul 2022 15:50:05 +0000
+Message-ID: <180551.merged.1657900205@nixpkgs.nixlore.dev>
+In-Reply-To: <180551@nixpkgs.nixlore.dev>
+References: <180551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180516
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180551
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b2d57db6c205073942c6c7bb621135d0a0ca91a5.
+Merged into master as c4231184fca93001b7fc7d744478632373918d53.
