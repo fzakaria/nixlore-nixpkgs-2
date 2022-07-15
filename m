@@ -1,40 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.selenium: 4.2.0 -> 4.3.0
-Date: Fri, 15 Jul 2022 18:00:24 +0000
-Message-ID: <181620.patch.8dc60e4a4c9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.serpent: 1.40 -> 1.41
+Date: Fri, 15 Jul 2022 18:00:25 +0000
+Message-ID: <181620.patch.36c16f1f57e6@nixpkgs.nixlore.dev>
 In-Reply-To: <181620@nixpkgs.nixlore.dev>
 References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/8dc60e4a4c9ef2ec7f34973393cb575776677231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/36c16f1f57e6155e5394466ee4e6c494a8a047bc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/selenium/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/serpent/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/selenium/default.nix b/pkgs/development/python-modules/selenium/default.nix
-index a1db98deeb75..101135794385 100644
---- a/pkgs/development/python-modules/selenium/default.nix
-+++ b/pkgs/development/python-modules/selenium/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/serpent/default.nix b/pkgs/development/python-modules/serpent/default.nix
+index 12abfba056dc..2ab2b081f2b1 100644
+--- a/pkgs/development/python-modules/serpent/default.nix
++++ b/pkgs/development/python-modules/serpent/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "selenium";
--  version = "4.2.0";
-+  version = "4.3.0";
-   disabled = pythonOlder "3.7";
+   pname = "serpent";
+-  version = "1.40";
++  version = "1.41";
  
-   src = fetchFromGitHub {
-     owner = "SeleniumHQ";
-     repo = "selenium";
--    rev = "selenium-${version}"; # check if there is a newer tag with -python suffix
--    sha256 = "sha256-KhBCMsWGRD7hJqumA1+K8AVhJ7hq26XkEa1QbgY0Q0w=";
-+    rev = "refs/tags/selenium-${version}"; # check if there is a newer tag with -python suffix
-+    sha256 = "sha256-tD2sJGVBwqB0uOM3zwdNn71+ILYEHPAvWHvoJN24w6E=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "10b34e7f8e3207ee6fb70dcdc9bce473851ee3daf0b47c58aec1b48032ac11ce";
++    sha256 = "sha256-BAcDX+PGZEOH1Iz/FGfVqp/v+BTQc3K3hnftDuPtcJU=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = lib.optionals isPy27 [ enum34 ];
