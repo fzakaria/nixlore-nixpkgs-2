@@ -1,79 +1,44 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipopt: fix typo in strictDeps
-Date: Sun, 13 Dec 2026 10:03:35 +0000
-Message-ID: <601595.r6319165101@nixpkgs.nixlore.dev>
-In-Reply-To: <601595@nixpkgs.nixlore.dev>
-References: <601595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-flash: 0.12.1 -> 0.13.0
+Date: Fri, 15 Jul 2022 04:52:31 +0000
+Message-ID: <181556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601595#pullrequestreview-6319165101
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181556
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-Thanks !
+diff: https://github.com/probe-rs/cargo-flash/compare/v0.12.1...v0.13.0
+release notes: https://github.com/probe-rs/cargo-flash/releases/tag/v0.13.0
 
-I can reproduce this, and nixpkgs-review is happy
+I also added myself as a maintainer.
 
-## `nixpkgs-review` result
+###### Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601596`
-Commit: `d5b0578570921c60b9f2901ff208d3d1d80dfbb4`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-
-  ✅ 45 packages built:
-
-- jrl-cmakemodules
-- proxsuite
-- eiquadprog
-- example-robot-data
-- python313Packages.eigenpy
-- coal
-- python313Packages.coal
-- python313Packages.nanoeigenpy
-- pinocchio
-- ndcurves
-- casadi
-- python313Packages.casadi
-- python313Packages.proxsuite
-- python313Packages.pinocchio
-- python313Packages.example-robot-data
-- python313Packages.tsid
-- python313Packages.ndcurves
-- python314Packages.casadi
-- python314Packages.eigenpy
-- python314Packages.coal
-- python314Packages.example-robot-data
-- python314Packages.nanoeigenpy
-- python314Packages.ndcurves
-- crocoddyl
-- aligator
-- python314Packages.pinocchio
-- python314Packages.proxsuite
-- mim-solvers
-- python314Packages.tsid
-- toppra
-- tsid
-- python313Packages.aerosandbox
-- python313Packages.neuralfoil
-- qgv
-- python314Packages.aerosandbox
-- python314Packages.neuralfoil
-- python314Packages.qpsolvers
-- python313Packages.qpsolvers
-- python313Packages.crocoddyl
-- python313Packages.aligator
-- python314Packages.crocoddyl
-- python314Packages.aligator
-- python313Packages.mim-solvers
-- python314Packages.mim-solvers
-- haskellPackages.casadi-bindings-internal
-
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/181556
+base-commit: 0b683abff06fe55755ea992ba47f2e787081a30f
