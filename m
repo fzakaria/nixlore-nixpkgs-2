@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.awslambdaric: Fix tests
-Date: Fri, 15 Jul 2022 14:18:19 +0000
-Message-ID: <181202.merged.1657894699@nixpkgs.nixlore.dev>
-In-Reply-To: <181202@nixpkgs.nixlore.dev>
-References: <181202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: enable kerberos on aarch64-darwin
+Date: Fri, 15 Jul 2022 14:24:28 +0000
+Message-ID: <181509.merged.1657895068@nixpkgs.nixlore.dev>
+In-Reply-To: <181509@nixpkgs.nixlore.dev>
+References: <181509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181202
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181509
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b91ea40c016d3165b06443f9ff09a7942ee0bdcc.
+Merged into staging as 780dfef0019754a9efcc72f131ab45cfeaa44338.
