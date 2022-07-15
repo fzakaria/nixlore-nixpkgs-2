@@ -1,17 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord-canary: 0.0.135 -> 0.0.136
-Date: Fri, 15 Jul 2022 14:44:11 +0000
-Message-ID: <181545.c1185615985@nixpkgs.nixlore.dev>
-In-Reply-To: <181545@nixpkgs.nixlore.dev>
-References: <181545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.argos: init at 20220930
+Date: Fri, 15 Jul 2022 14:44:47 +0000
+Message-ID: <181517.c1185616518@nixpkgs.nixlore.dev>
+In-Reply-To: <181517@nixpkgs.nixlore.dev>
+References: <181517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181545#issuecomment-1185615985
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181517#issuecomment-1185616518
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't touch any of the formatting in my commits, since it would increase the size of the diff
-
-If it would be preferred, I could make an additional commit (or separate PR) that reformats the entire file
+Can this use the more automated extension packaging? https://github.com/NixOS/nixpkgs/tree/master/pkgs/desktops/gnome/extensions
