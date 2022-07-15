@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: 0.4.0 -> 0.4.1
-Date: Fri, 15 Jul 2022 16:11:11 +0000
-Message-ID: <180286.merged.1657901471@nixpkgs.nixlore.dev>
-In-Reply-To: <180286@nixpkgs.nixlore.dev>
-References: <180286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i18n: normalise locale codeset names in supportedLocales
+Date: Fri, 15 Jul 2022 20:57:19 +0000
+Message-ID: <180368.c1185927922@nixpkgs.nixlore.dev>
+In-Reply-To: <180368@nixpkgs.nixlore.dev>
+References: <180368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180286
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180368#issuecomment-1185927922
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f791f98df8ccba4a40e7746b97e9dbbadff1e927.
+> Perhaps do the normalization before enforcing uniqueness?
+
+Is that already changed? I am not sure tbh.
