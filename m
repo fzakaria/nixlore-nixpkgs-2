@@ -1,49 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.weconnect: 0.44.2 -> 0.45.0
-Date: Fri, 15 Jul 2022 07:05:11 +0000
-Message-ID: <181564.patch.13048d69f926@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.weconnect-mqtt: 0.38.1 -> 0.38.1
+Date: Fri, 15 Jul 2022 07:05:12 +0000
+Message-ID: <181564.patch.2bc1718c842d@nixpkgs.nixlore.dev>
 In-Reply-To: <181564@nixpkgs.nixlore.dev>
 References: <181564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181564/commits/13048d69f926d1f605429305bfc4c8b91db92d83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181564/commits/2bc1718c842df1bfb68162c198e8ea296c7ac423
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/weconnect/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/weconnect-mqtt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/weconnect/default.nix b/pkgs/development/python-modules/weconnect/default.nix
-index f0c96acf5e02..719682eb005e 100644
---- a/pkgs/development/python-modules/weconnect/default.nix
-+++ b/pkgs/development/python-modules/weconnect/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/weconnect-mqtt/default.nix b/pkgs/development/python-modules/weconnect-mqtt/default.nix
+index 174d9e5b9f0a..eb8c8f51d785 100644
+--- a/pkgs/development/python-modules/weconnect-mqtt/default.nix
++++ b/pkgs/development/python-modules/weconnect-mqtt/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "weconnect";
--  version = "0.44.2";
-+  version = "0.45.0";
+   pname = "weconnect-mqtt";
+-  version = "0.37.2";
++  version = "0.38.1";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
      owner = "tillsteinbach";
-     repo = "WeConnect-python";
-     rev = "v${version}";
--    hash = "sha256-Sbo8KfcwmFjbQ0/MTMLO7HYVTksBI5kNjxQhHvgy/p4=";
-+    hash = "sha256-iAKw05vMaGTQ/V1uwqbkO2AZOOtsMOfSnponnE5AdXE=";
+     repo = "WeConnect-mqtt";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-CzdQ5aYaxOZ2rE5vMP53u66OvBBWhi6yXvzGbbCHEuc=";
++    hash = "sha256-ybSslUdOlD87Kl6dkNRO/pHLBmQB3ioT/3p4uHYssBI=";
    };
  
    propagatedBuildInputs = [
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-       --replace "setup_requires=SETUP_REQUIRED," "setup_requires=[]," \
-       --replace "tests_require=TEST_REQUIRED," "tests_require=[],"
-     substituteInPlace image_extra_requirements.txt \
--      --replace "pillow~=9.0.1" "pillow"
-+      --replace "pillow~=9.2.0" "pillow"
-     substituteInPlace pytest.ini \
-       --replace "--cov=weconnect --cov-config=.coveragerc --cov-report html" "" \
-       --replace "pytest-cov" ""
