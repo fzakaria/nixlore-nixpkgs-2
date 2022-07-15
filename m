@@ -1,43 +1,46 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "Jiajie Chen" <c@jia.je>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lsof: fix -fno-common builds on darwin
-Date: Fri, 15 Jul 2022 02:39:24 +0000
-Message-ID: <181553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lsof: fix -fno-common builds on darwin
+Date: Fri, 15 Jul 2022 02:39:25 +0000
+Message-ID: <181553.patch.0285b6ff0f25@nixpkgs.nixlore.dev>
+In-Reply-To: <181553@nixpkgs.nixlore.dev>
+References: <181553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181553/commits/0285b6ff0f25247a62a018416ca4a270a8f6da7c
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Two upstream commits are applied for -fno-common toolchains.
 
-See pr #179945 for discussion.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Jiajie Chen <c@jia.je>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181553
-base-commit: 39b1555e8e9e8bc3ef5c49eac5e7fddcab9a71a9
+ pkgs/development/tools/misc/lsof/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
+index 4c632667c229..9cf752af5b8f 100644
+--- a/pkgs/development/tools/misc/lsof/default.nix
++++ b/pkgs/development/tools/misc/lsof/default.nix
+@@ -18,6 +18,20 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./no-build-info.patch
++
++    # Pull upstream fix for -fno-common toolchains:
++    #   https://github.com/lsof-org/lsof/pull/226
++    #   https://github.com/lsof-org/lsof/pull/233
++    (fetchpatch {
++      name = "add-extern.patch";
++      url = "https://github.com/lsof-org/lsof/commit/180ffa29b0544f77cabbc54d7f77d50d33dd27d7.patch";
++      sha256 = "sha256-zzcN9HrFYMTBeEekeAwi2RIcVukymgaqtpvFIBV6njU=";
++    })
++    (fetchpatch {
++      name = "add-declaration.patch";
++      url = "https://github.com/lsof-org/lsof/commit/8e47e1491636e8cf41baf834554391be45177b00.patch";
++      sha256 = "sha256-kwkDQp7VApLenOLTPMY24Me+/xUhD56skHWRd4ZB1I4=";
++    })
+   ];
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
