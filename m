@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.pyvisa: 1.11.3 -> 1.12.0
-Date: Fri, 15 Jul 2022 17:59:52 +0000
-Message-ID: <181620.patch.7cb70702ffb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.pyvisa-py: 0.5.1 -> 0.5.3
+Date: Fri, 15 Jul 2022 17:59:53 +0000
+Message-ID: <181620.patch.be0206088a72@nixpkgs.nixlore.dev>
 In-Reply-To: <181620@nixpkgs.nixlore.dev>
 References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/7cb70702ffb17ff6240b47d277f963f19021e174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/be0206088a72be75507fc202e6d949a42690bd61
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvisa/default.nix | 6 +++---
+ pkgs/development/python-modules/pyvisa-py/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvisa/default.nix b/pkgs/development/python-modules/pyvisa/default.nix
-index 389adfbbb48c..3fb0bbd51cec 100644
---- a/pkgs/development/python-modules/pyvisa/default.nix
-+++ b/pkgs/development/python-modules/pyvisa/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/pyvisa-py/default.nix b/pkgs/development/python-modules/pyvisa-py/default.nix
+index 0c87af03ecce..4b7a179678a3 100644
+--- a/pkgs/development/python-modules/pyvisa-py/default.nix
++++ b/pkgs/development/python-modules/pyvisa-py/default.nix
+@@ -11,13 +11,13 @@
  
  buildPythonPackage rec {
-   pname = "pyvisa";
--  version = "1.11.3";
-+  version = "1.12.0";
+   pname = "pyvisa-py";
+-  version = "0.5.1";
++  version = "0.5.3";
  
    src = fetchFromGitHub {
      owner = "pyvisa";
-     repo = "pyvisa";
+     repo = "pyvisa-py";
 -    rev = version;
--    hash = "sha256-Qe7W1zPI1aedLDnhkLTDPTa/lsNnCGik5Hu+jLn+meA=";
+-    hash = "sha256-V1BS+BvHVI8h/rynLnOHvQdIR6RwQrNa2p2S6GQug98=";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-2khTfj0RRna9YDPOs5kQHHhkeMwv3kTtGyDBYnu+Yhw=";
++    hash = "sha256-37GptqqBSIFOpm6SpS61ZZ9C4iU5AiOduVq255mTRNo=";
    };
  
    nativeBuildInputs = [
