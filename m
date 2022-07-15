@@ -1,15 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: detect libc location at runtime
-Date: Fri, 15 Jul 2022 06:07:13 +0000
-Message-ID: <181431.c1185207645@nixpkgs.nixlore.dev>
-In-Reply-To: <181431@nixpkgs.nixlore.dev>
-References: <181431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: 1.8.5 -> 1.8.6
+Date: Fri, 15 Jul 2022 06:09:30 +0000
+Message-ID: <181451.merged.1657865370@nixpkgs.nixlore.dev>
+In-Reply-To: <181451@nixpkgs.nixlore.dev>
+References: <181451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181431#issuecomment-1185207645
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181451
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've now also successfully tested building and running `fish` on Darwin with this change on `master`, which includes the stdenv rebuild.
+Merged into master as a9f7bfa6639530661957ceb16a97abeb7f3e24de.
