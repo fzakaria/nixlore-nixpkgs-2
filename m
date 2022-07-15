@@ -1,42 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.raincloudy: 1.1.1 -> 1.2.0
-Date: Fri, 15 Jul 2022 18:00:05 +0000
-Message-ID: <181620.patch.b28b7f47861a@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.rapidfuzz: 2.1.2 -> 2.1.3
+Date: Fri, 15 Jul 2022 18:00:06 +0000
+Message-ID: <181620.patch.6d820bc25769@nixpkgs.nixlore.dev>
 In-Reply-To: <181620@nixpkgs.nixlore.dev>
 References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/b28b7f47861a289ad3e75ffa584c649ffd769885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/6d820bc25769e1e27a2633bc99526762875abd1e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/raincloudy/default.nix | 6 +++---
+ pkgs/development/python-modules/rapidfuzz/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/raincloudy/default.nix b/pkgs/development/python-modules/raincloudy/default.nix
-index 860f9461e443..c0fb2accc53a 100644
---- a/pkgs/development/python-modules/raincloudy/default.nix
-+++ b/pkgs/development/python-modules/raincloudy/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
+index ef76e2d8fa1e..1e0c97079a38 100644
+--- a/pkgs/development/python-modules/rapidfuzz/default.nix
++++ b/pkgs/development/python-modules/rapidfuzz/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "raincloudy";
--  version = "1.1.1";
-+  version = "1.2.0";
-   format = "setuptools";
+   pname = "rapidfuzz";
+-  version = "2.1.2";
++  version = "2.1.3";
  
-   disabled = pythonOlder "3.7";
-@@ -20,8 +20,8 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.6";
+ 
+@@ -29,8 +29,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "vanstinator";
-     repo = pname;
--    rev = version;
--    hash = "sha256-c6tux0DZY56a4BpuiMXtaqm8+JKNDiyMxrFUju3cp2Y=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-qCkBVirM09iA1sXiOB9FJns8bHjQq7rRk8XbRWrtBDI=";
+     owner = "maxbachmann";
+     repo = "RapidFuzz";
+-    rev = "v${version}";
+-    hash = "sha256-7BP22Fon+7a3ZxTCS838uoLXABYdEexMEH2vZ0/KoRQ=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-vK/56+5R6SgDz9DT92PzvDn8cSxSyUiCsV2EOcsGWTA=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
