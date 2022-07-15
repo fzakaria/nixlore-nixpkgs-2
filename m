@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pubnub: 6.3.3 -> 6.4.1
-Date: Fri, 15 Jul 2022 07:30:53 +0000
-Message-ID: <181575.patch.e057c86baccb@nixpkgs.nixlore.dev>
-In-Reply-To: <181575@nixpkgs.nixlore.dev>
-References: <181575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.iso4217: 1.9 -> 1.11
+Date: Fri, 15 Jul 2022 07:33:05 +0000
+Message-ID: <181565.c1185263612@nixpkgs.nixlore.dev>
+In-Reply-To: <181565@nixpkgs.nixlore.dev>
+References: <181565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181575/commits/e057c86baccbd258c8755f7b17c9d6c0a8ad53c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181565#issuecomment-1185263612
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pubnub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 181565` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pubnub/default.nix b/pkgs/development/python-modules/pubnub/default.nix
-index 88fb56750aae..f650ad955b81 100644
---- a/pkgs/development/python-modules/pubnub/default.nix
-+++ b/pkgs/development/python-modules/pubnub/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "pubnub";
--  version = "6.3.3";
-+  version = "6.4.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-OVciXd1u112h9tPNW5XpT7aDknpMGEYroe4m7HxBqaw=";
-+    hash = "sha256-NpGhZrfUXKpz520l1S+cCfTrI2T/7XlO0Kk1e+XR8Ew=";
-   };
- 
-   propagatedBuildInputs = [
+  5 packages built:
+
+- home-assistant-component-tests.efergy
+- python310Packages.iso4217
+- python310Packages.pyefergy
+- python39Packages.iso4217
+- python39Packages.pyefergy
