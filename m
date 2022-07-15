@@ -1,55 +1,31 @@
-From: "tljuniper" <48209000+tljuniper@users.noreply.github.com>
+From: "Sophie Taylor" <sophie@spacekitteh.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/doc: test-driver: Note on skipTypeCheck with extraPythonPackages
-Date: Fri, 15 Jul 2022 11:02:28 +0000
-Message-ID: <181593.patch.1e061c1f07da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] stellarsolver: 2.2 -> 2.3
+Date: Fri, 15 Jul 2022 11:02:29 +0000
+Message-ID: <181593.patch.8393c03df754@nixpkgs.nixlore.dev>
 In-Reply-To: <181593@nixpkgs.nixlore.dev>
 References: <181593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181593/commits/1e061c1f07dab03566631fa9c6ae8485e28a61cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181593/commits/8393c03df7548f4875b0c71d528ad9e4dae946b1
 X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/development/writing-nixos-tests.section.md   | 4 +++-
- .../from_md/development/writing-nixos-tests.section.xml       | 3 +++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ .../libraries/science/astronomy/stellarsolver/default.nix       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
-index f4f4056ad988..da965ce09e36 100644
---- a/nixos/doc/manual/development/writing-nixos-tests.section.md
-+++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
-@@ -362,7 +362,6 @@ with foo_running:
-     ...  # Put `foo` through its paces
- ```
+diff --git a/pkgs/development/libraries/science/astronomy/stellarsolver/default.nix b/pkgs/development/libraries/science/astronomy/stellarsolver/default.nix
+index 754f408ca266..9ee7fb249cad 100644
+--- a/pkgs/development/libraries/science/astronomy/stellarsolver/default.nix
++++ b/pkgs/development/libraries/science/astronomy/stellarsolver/default.nix
+@@ -9,7 +9,7 @@ mkDerivation rec {
+     owner = "rlancaste";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-Ay7bszR4D5KKFiVLXfweJcc8jgUSZljnZVblEx7xh8o=";
++    sha256 = "sha256-DSydgn9brVQlVNfW8Lnw/ZNs7aftokkCuJshgqmegpY=";
+   };
  
--
- `polling_condition` takes the following (optional) arguments:
- 
- `seconds_interval`
-@@ -407,6 +406,9 @@ import ./make-test-python.nix
- 
-   nodes = { };
- 
-+  # Type checking on extra packages doesn't work yet
-+  skipTypeCheck = true;
-+
-   testScript = ''
-     import numpy as np
-     assert str(np.zeros(4) == "array([0., 0., 0., 0.])")
-diff --git a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-index 46367bdd345d..7e4af0382906 100644
---- a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-+++ b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-@@ -680,6 +680,9 @@ import ./make-test-python.nix
- 
-   nodes = { };
- 
-+  # Type checking on extra packages doesn't work yet
-+  skipTypeCheck = true;
-+
-   testScript = ''
-     import numpy as np
-     assert str(np.zeros(4) == &quot;array([0., 0., 0., 0.])&quot;)
+   nativeBuildInputs = [ cmake ];
