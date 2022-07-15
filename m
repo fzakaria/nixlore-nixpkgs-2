@@ -1,44 +1,20 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unzip fails to unpack bigger zips
-Date: Fri, 15 Jul 2022 07:22:26 +0000
-Message-ID: <181572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.adafruit-platformdetect: 3.24.1 -> 3.25.0
+Date: Fri, 15 Jul 2022 07:23:28 +0000
+Message-ID: <181570.c1185256571@nixpkgs.nixlore.dev>
+In-Reply-To: <181570@nixpkgs.nixlore.dev>
+References: <181570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181572
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181570#issuecomment-1185256571
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-It looks like that nixpkgs is also effected by the same bug here. https://gitlab.alpinelinux.org/alpine/aports/-/issues/11986
-When you unpack, sometimes some big zips it extracts the file content as symlink.
+Result of `nixpkgs-review pr 181570` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am on Mac, with the native unzip it works
+  2 packages built:
 
-### Steps To Reproduce
-See https://gitlab.alpinelinux.org/alpine/aports/-/issues/11986
-
-### Expected behavior
-It works
-
-### Screenshots
-
-### Additional context
-
-### Notify maintainers
-
-### Metadata
-```
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.0.0, macOS 13.0`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.9.1`
- - channels(root): `"darwin, home-manager, nix-darwin-modules, nixpkgs"`
- - channels(shyim): `"darwin, home-manager, nix-darwin-modules, nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
- ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/181572
+- python310Packages.adafruit-platformdetect
+- python39Packages.adafruit-platformdetect
