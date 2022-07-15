@@ -1,15 +1,25 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adcli: init at 0.9.1
-Date: Fri, 15 Jul 2022 00:21:41 +0000
-Message-ID: <181261.r1039659776@nixpkgs.nixlore.dev>
-In-Reply-To: <181261@nixpkgs.nixlore.dev>
-References: <181261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] darkman: init at 1.3.1
+Date: Fri, 15 Jul 2022 00:22:12 +0000
+Message-ID: <181164.rc921709301@nixpkgs.nixlore.dev>
+In-Reply-To: <181164.patch.f8f58a16dbfe@nixpkgs.nixlore.dev>
+References: <181164@nixpkgs.nixlore.dev> <181164.patch.f8f58a16dbfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181261#pullrequestreview-1039659776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181164#discussion_r921709301
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/darkman/default.nix b/pkgs/applications/misc/darkman/default.nix
+> @@ -0,0 +1,49 @@
+> +{ lib, fetchFromGitLab, buildGoModule, scdoc, nix-update-script }:
+> +
+> +buildGoModule rec {
+> +  pname = "darkman";
+> +  version = "1.3.1";
+> +  nativeBuildInputs = [ scdoc ];
+
+```suggestion
+```
