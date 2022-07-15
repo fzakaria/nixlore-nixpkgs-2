@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.nxengine: init at unstable-2022-04-21
-Date: Fri, 15 Jul 2022 19:32:22 +0000
-Message-ID: <181626.r1040729194@nixpkgs.nixlore.dev>
-In-Reply-To: <181626@nixpkgs.nixlore.dev>
-References: <181626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nix: 2.10.2 -> 2.10.3
+Date: Fri, 15 Jul 2022 19:32:32 +0000
+Message-ID: <181625.r1040729334@nixpkgs.nixlore.dev>
+In-Reply-To: <181625@nixpkgs.nixlore.dev>
+References: <181625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181626#pullrequestreview-1040729194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181625#pullrequestreview-1040729334
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
