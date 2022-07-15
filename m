@@ -1,24 +1,15 @@
-From: "ken-matsui" <ken-matsui@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cpm: init at 0.35.1
-Date: Fri, 15 Jul 2022 18:20:12 +0000
-Message-ID: <181551.rc922417107@nixpkgs.nixlore.dev>
-In-Reply-To: <181551.rc922228059@nixpkgs.nixlore.dev>
-References: <181551@nixpkgs.nixlore.dev> <181551.rc922228059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libgit2: 1.4.3 -> 1.5.0
+Date: Fri, 15 Jul 2022 18:56:46 +0000
+Message-ID: <181358.c1185820438@nixpkgs.nixlore.dev>
+In-Reply-To: <181358@nixpkgs.nixlore.dev>
+References: <181358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181551#discussion_r922417107
-X-GitHub-Login: ken-matsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181358#issuecomment-1185820438
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/cpm/default.nix b/pkgs/development/tools/cpm/default.nix
-> @@ -0,0 +1,39 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-
-Thank you for your review! :)
+`nixpkgs-review` happy, macos 10.15
