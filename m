@@ -1,19 +1,19 @@
-From: "xgroleau" <xgroleau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] probe-rs-cli-util: 0.12.0 -> 0.13.0
-Date: Fri, 15 Jul 2022 10:42:19 +0000
-Message-ID: <181557.r1040125711@nixpkgs.nixlore.dev>
-In-Reply-To: <181557@nixpkgs.nixlore.dev>
-References: <181557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnotify: 0.7.12 -> 0.8.0
+Date: Fri, 15 Jul 2022 10:56:02 +0000
+Message-ID: <181558.r1040138775@nixpkgs.nixlore.dev>
+In-Reply-To: <181558@nixpkgs.nixlore.dev>
+References: <181558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181557#pullrequestreview-1040125711
-X-GitHub-Login: xgroleau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181558#pullrequestreview-1040138775
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Changes look okay: https://gitlab.gnome.org/GNOME/libnotify/-/compare/0.7.12...0.8.0
 
-Reviewed-by: xgroleau <xgroleau@users.noreply.github.com>
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
