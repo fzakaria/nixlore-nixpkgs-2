@@ -1,32 +1,19 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isort: add top-level attribute
-Date: Fri, 15 Jul 2022 15:35:41 +0000
-Message-ID: <181607.patch.a925c1a8ff20@nixpkgs.nixlore.dev>
-In-Reply-To: <181607@nixpkgs.nixlore.dev>
-References: <181607@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sile:_0.13.2_=E2=86=92_0.13.3?=
+Date: Fri, 15 Jul 2022 15:36:01 +0000
+Message-ID: <181601.c1185661521@nixpkgs.nixlore.dev>
+In-Reply-To: <181601@nixpkgs.nixlore.dev>
+References: <181601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181607/commits/a925c1a8ff20b47730b8f31f24338a5d98683f18
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181601#issuecomment-1185661521
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-like pylint,black,mypy
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 181601` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6e1b5ad3625d..3d7af295f543 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18391,6 +18391,8 @@ with pkgs;
- 
-   iso-flags = callPackage ../data/icons/iso-flags { };
- 
-+  isort = with python3Packages; toPythonApplication isort;
-+
-   ispc = callPackage ../development/compilers/ispc {
-     inherit (llvmPackages) stdenv;
-   };
+  1 package built:
+
+- sile
