@@ -1,15 +1,15 @@
 From: "anchpop" <anchpop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] Merge pull request #180143 from NixOS/backport-170947-to-release-22.05
-Date: Fri, 15 Jul 2022 15:29:45 +0000
-Message-ID: <181606.patch.cc16da2c9204@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] Merge release-22.05 into staging-next-22.05
+Date: Fri, 15 Jul 2022 15:29:46 +0000
+Message-ID: <181606.patch.9403e116ecbb@nixpkgs.nixlore.dev>
 In-Reply-To: <181606@nixpkgs.nixlore.dev>
 References: <181606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181606/commits/cc16da2c92041cbe817c40f62aac87c99104e9c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181606/commits/9403e116ecbbef7a9e9da4fe4e7df1e5291bc4b1
 X-GitHub-Login: anchpop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cc16da2c92041cbe817c40f62aac87c99104e9c2 is a merge and has no patch of its own.]
+[nixlore: commit 9403e116ecbbef7a9e9da4fe4e7df1e5291bc4b1 is a merge and has no patch of its own.]
