@@ -1,17 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ken-matsui" <ken-matsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] `_module.specialArgs` + unit test for nixos/documentation module
-Date: Fri, 15 Jul 2022 18:00:19 +0000
-Message-ID: <181222.c1185775177@nixpkgs.nixlore.dev>
-In-Reply-To: <181222@nixpkgs.nixlore.dev>
-References: <181222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cpm: init at 0.35.1
+Date: Fri, 15 Jul 2022 18:20:12 +0000
+Message-ID: <181551.rc922417107@nixpkgs.nixlore.dev>
+In-Reply-To: <181551.rc922228059@nixpkgs.nixlore.dev>
+References: <181551@nixpkgs.nixlore.dev> <181551.rc922228059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181222#issuecomment-1185775177
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181551#discussion_r922417107
+X-GitHub-Login: ken-matsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is `nixos/modules/misc/documentation/test-dummy.chapter.xml` supposed to be empty?
+> diff --git a/pkgs/development/tools/cpm/default.nix b/pkgs/development/tools/cpm/default.nix
+> @@ -0,0 +1,39 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-Yes. It's not something I'm testing, but I had to add a file because without any `meta.doc` definitions, the documentation module would fail. Ideally that could be fixed, but this PR has plenty scope creep as it is.
+Thank you for your review! :)
