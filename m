@@ -1,38 +1,47 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "SnO2WMaN" <SnO2WMaN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-media-player: add optional dbus dependency
-Date: Fri, 15 Jul 2022 15:53:22 +0000
-Message-ID: <181587.rc922299008@nixpkgs.nixlore.dev>
-In-Reply-To: <181587.patch.9f80c7486b81@nixpkgs.nixlore.dev>
-References: <181587@nixpkgs.nixlore.dev> <181587.patch.9f80c7486b81@nixpkgs.nixlore.dev>
+Subject: VSCode cannot open zsh integrated terminal
+Date: Fri, 15 Jul 2022 15:54:29 +0000
+Message-ID: <181610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181587#discussion_r922299008
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181610
+X-GitHub-Login: SnO2WMaN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/jellyfin-media-player/default.nix b/pkgs/applications/video/jellyfin-media-player/default.nix
-> @@ -74,6 +75,8 @@ mkDerivation rec {
->      "-DCMAKE_BUILD_TYPE=Release"
->      "-DQTROOT=${qtbase}"
->      "-GNinja"
-> +  ] ++ lib.optional (!withDbus) [
+### Describe the bug
 
-```suggestion
-  ] ++ lib.optionals (!withDbus) [
-```
+I am using Nix Flake (and home-manager) to manage my laptop and other settings, but after updating the inputs in flake, zsh suddenly stopped running in VSCode's Integrated Terminal after some time has passed. The problem is that zsh does not start in the Integrated Terminal of VSCode.
+The problem is that no matter what generation of home-manager I rolled back to, I could not solve this problem.
 
-This creates a nested list.
+From the screenshot, I think some setting (about permission) in `pkgs.vscode` is probably wrong, please check it.
 
+### Expected behavior
+Integrated terminal starts with zsh should be able to open but currently cannot.
+
+### Screenshots
+![2022_07_15__23_03_34](https://user-images.githubusercontent.com/15155608/179259711-f0764ef5-6618-4857-b44c-e59f475d938f.png)
+
+It is possible to start zsh after starting with bash.
+
+![2022_07_16__00_51_19](https://user-images.githubusercontent.com/15155608/179260237-c580c342-222e-430e-a3a9-10aa57bb3a4c.png)
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```console
-nix-repl> [ "moo" ] ++ lib.optional true [ "oink" ]
-[ "moo" [ ... ] ]
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.10, NixOS, 22.11 (Raccoon), 22.11.20220711.38860c9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(sno2wman): `"home-manager"`
+ - nixpkgs: `/nix/store/dwp21rcg5jq1dx3a1pyfdpa1lwx57wdv-source`
 ```
+Currently my `nixpkgs` for `pkgs` commit rev is `github:NixOS/nixpkgs/38860c9e91cb00f4d8cd19c7b4e36c45680c89b5` (`nixos-unstable`)
 
-I think you want `lib.optionals` instead.
-
-```console
-nix-repl> [ "moo" ] ++ lib.optionals true [ "oink" ]
-[ "moo" "oink" ]
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/181610
