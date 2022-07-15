@@ -1,44 +1,34 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Shyim" <6224096+shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unzip: fix symlink unpacking issues on larger zips
-Date: Fri, 15 Jul 2022 07:29:04 +0000
-Message-ID: <181574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unzip: fix symlink unpacking issues on larger zips
+Date: Fri, 15 Jul 2022 07:29:05 +0000
+Message-ID: <181574.patch.41bf342f0ae0@nixpkgs.nixlore.dev>
+In-Reply-To: <181574@nixpkgs.nixlore.dev>
+References: <181574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181574/commits/41bf342f0ae0286c8fc0a0d8a36af5f9f49630df
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Some files are unpacked in bigger zips as symlinks. See https://gitlab.alpinelinux.org/alpine/aports/-/issues/11986
-and patch https://sources.debian.org/patches/unzip/6.0-26/06-initialize-the-symlink-flag.patch/ from Debian
-
-###### Things done
-
-#181572
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181574
-base-commit: 7d24b58a98fda7be98480305213a6e82011a936f
+ pkgs/tools/archivers/unzip/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/tools/archivers/unzip/default.nix b/pkgs/tools/archivers/unzip/default.nix
+index 2f2581f04a59..9d8aef44c39b 100644
+--- a/pkgs/tools/archivers/unzip/default.nix
++++ b/pkgs/tools/archivers/unzip/default.nix
+@@ -42,6 +42,10 @@ stdenv.mkDerivation rec {
+       name = "CVE-2019-13232-3.patch";
+       sha256 = "1jvs7dkdqs97qnsqc6hk088alhv8j4c638k65dbib9chh40jd7pf";
+     })
++    (fetchurl {
++      url = "https://sources.debian.org/data/main/u/unzip/6.0-26/debian/patches/06-initialize-the-symlink-flag.patch";
++      sha256 = "1h00djdvgjhwfb60wl4qrxbyfsbbnn1qw6l2hkldnif4m8f8r1zj";
++    })
+   ] ++ lib.optional enableNLS
+     (fetchurl {
+       url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-arch/unzip/files/unzip-6.0-natspec.patch?id=56bd759df1d0c750a065b8c845e93d5dfa6b549d";
