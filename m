@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcaudiolib: 1.1 -> 1.2
-Date: Sat, 09 Jul 2022 15:23:31 +0000
-Message-ID: <134429.closed.1657380211@nixpkgs.nixlore.dev>
-In-Reply-To: <134429@nixpkgs.nixlore.dev>
-References: <134429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jabref: 5.1 -> 5.3
+Date: Fri, 15 Jul 2022 09:27:03 +0000
+Message-ID: <134516.closed.1657877223@nixpkgs.nixlore.dev>
+In-Reply-To: <134516@nixpkgs.nixlore.dev>
+References: <134516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134429
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134516
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
