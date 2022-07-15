@@ -1,19 +1,22 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv/setup.sh: fix parallel make
-Date: Fri, 15 Jul 2022 11:25:39 +0000
-Message-ID: <174473.c1185451355@nixpkgs.nixlore.dev>
-In-Reply-To: <174473@nixpkgs.nixlore.dev>
-References: <174473@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jul 2022 12:39:50 +0000
+Message-ID: <174473.rc922126298@nixpkgs.nixlore.dev>
+In-Reply-To: <174473.rc882102492@nixpkgs.nixlore.dev>
+References: <174473@nixpkgs.nixlore.dev> <174473.rc882102492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174473#issuecomment-1185451355
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174473#discussion_r922126298
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Ericson2314 what do you think?
-> 
-> I am really unsure how this will interact with hydra.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1075,7 +1075,7 @@ buildPhase() {
+>          # Old bash empty array hack
+>          # shellcheck disable=SC2086
+>          local flagsArray=(
+> -            ${enableParallelBuilding:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
 
-Feedback from someone familiar with the Hydra build farm (and its load problems) is absolutely needed here. To be clear: from what I can judge here, this certainly will have a  non-negligible impact on the Hydra load patterns.
+@centromere @markuskowa: Good point.
