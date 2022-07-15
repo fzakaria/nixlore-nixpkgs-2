@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioftp: 0.21.2 -> 0.21.3
-Date: Fri, 15 Jul 2022 14:27:46 +0000
-Message-ID: <181588.merged.1657895266@nixpkgs.nixlore.dev>
-In-Reply-To: <181588@nixpkgs.nixlore.dev>
-References: <181588@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_sile:_0.13.2_=E2=86=92_0.13.3?=
+Date: Fri, 15 Jul 2022 14:29:17 +0000
+Message-ID: <181601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181588
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181601
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 693f7fe18023a6da266be9740514d73b2275249b.
+Simple patch release with no changes relevant to Nix build. See [upstream release notes](https://github.com/sile-typesetter/sile/releases/tag/v0.13.3)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181601
+base-commit: 693f7fe18023a6da266be9740514d73b2275249b
