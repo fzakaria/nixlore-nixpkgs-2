@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.parfive: 1.5.1 -> 2.0.1
-Date: Fri, 15 Jul 2022 01:39:39 +0000
-Message-ID: <181548.patch.fd179b8df5bb@nixpkgs.nixlore.dev>
-In-Reply-To: <181548@nixpkgs.nixlore.dev>
-References: <181548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zchunk: fix build on darwin
+Date: Fri, 15 Jul 2022 01:48:47 +0000
+Message-ID: <181511.merged.1657849727@nixpkgs.nixlore.dev>
+In-Reply-To: <181511@nixpkgs.nixlore.dev>
+References: <181511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181548/commits/fd179b8df5bbe84b3a76f7eb94b0fc753553dd9a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181511
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/parfive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/parfive/default.nix b/pkgs/development/python-modules/parfive/default.nix
-index 5bb1b0443934..131d8de094fc 100644
---- a/pkgs/development/python-modules/parfive/default.nix
-+++ b/pkgs/development/python-modules/parfive/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "parfive";
--  version = "1.5.1";
-+  version = "2.0.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c411fd7269a49d1c72a964e97de474ec082115777b363aeed98a6595f90b8676";
-+    sha256 = "sha256-/b4KrYg0mXoQJ/L+9ol7gD2myB0aLgDj0IWa8sxarKU=";
-   };
- 
-   buildInputs = [
+Merged into master as 0b683abff06fe55755ea992ba47f2e787081a30f.
