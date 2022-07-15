@@ -1,37 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.taskw: 1.3.1 -> 2.0.0
-Date: Fri, 15 Jul 2022 18:00:49 +0000
-Message-ID: <181620.patch.327f850fad58@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.tempora: 5.0.1 -> 5.0.2
+Date: Fri, 15 Jul 2022 18:00:50 +0000
+Message-ID: <181620.patch.e4f87d4a8af1@nixpkgs.nixlore.dev>
 In-Reply-To: <181620@nixpkgs.nixlore.dev>
 References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/327f850fad58fcbe30032a5e595be9570eb75ded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/e4f87d4a8af1ec048164eca940c1702e5c414bf9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/taskw/default.nix | 4 ++--
+ pkgs/development/python-modules/tempora/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/taskw/default.nix b/pkgs/development/python-modules/taskw/default.nix
-index ac8a55e24d80..0d4cd9c09e94 100644
---- a/pkgs/development/python-modules/taskw/default.nix
-+++ b/pkgs/development/python-modules/taskw/default.nix
-@@ -11,12 +11,12 @@
- }:
+diff --git a/pkgs/development/python-modules/tempora/default.nix b/pkgs/development/python-modules/tempora/default.nix
+index ff837158fc26..8b50406c7eac 100644
+--- a/pkgs/development/python-modules/tempora/default.nix
++++ b/pkgs/development/python-modules/tempora/default.nix
+@@ -18,14 +18,14 @@
  
  buildPythonPackage rec {
--  version = "1.3.1";
-+  version = "2.0.0";
-   pname = "taskw";
+   pname = "tempora";
+-  version = "5.0.1";
++  version = "5.0.2";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1a68e49cac2d4f6da73c0ce554fd6f94932d95e20596f2ee44a769a28c12ba7d";
-+    sha256 = "sha256-EQm9+b3nqbMqUAejAsh4MD/2UYi2QiWsdKMomkxUi90=";
+-    sha256 = "sha256-y6Dxl6ZIg78+c2V++8AyTVvxcXnndpsThbTXXSbNkSc=";
++    sha256 = "sha256-MfpbszsmQQJiEfI+gI64vTUZAZiLFn1F8yPI9FDs8hE=";
    };
  
-   patches = [ ./use-template-for-taskwarrior-install-path.patch ];
+   nativeBuildInputs = [
