@@ -1,16 +1,27 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Video DownloadHelper Companion App
-Date: Fri, 15 Jul 2022 14:36:55 +0000
-Message-ID: <181510.c1185609560@nixpkgs.nixlore.dev>
-In-Reply-To: <181510@nixpkgs.nixlore.dev>
-References: <181510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adcli: init at 0.9.1
+Date: Fri, 15 Jul 2022 14:36:59 +0000
+Message-ID: <181261.rc922230215@nixpkgs.nixlore.dev>
+In-Reply-To: <181261.patch.dd927c3f52aa@nixpkgs.nixlore.dev>
+References: <181261@nixpkgs.nixlore.dev> <181261.patch.dd927c3f52aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181510#issuecomment-1185609560
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181261#discussion_r922230215
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a duplicate of https://github.com/NixOS/nixpkgs/issues/112046 
-@WolfangAukang already has something brought to nur packages, and in the issue https://github.com/WolfangAukang/nur-packages/issues/9 i already gave some guide how to integrate with firefox, that's possibly a nice starting point.
+> diff --git a/pkgs/os-specific/linux/adcli/default.nix b/pkgs/os-specific/linux/adcli/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    })
+> +  ];
+> +
+> +  nativeBuildInputs = [ autoreconfHook pkg-config ];
+> +
+> +  buildInputs = [ openldap libkrb5 libxslt cyrus_sasl util-linux ];
+> +
+> +  configureFlags = [ "--disable-doc" "--disable-debug" ];
+
+Why no docs?
