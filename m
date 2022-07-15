@@ -1,40 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.transformers: 4.19.4 -> 4.20.1
-Date: Fri, 15 Jul 2022 18:01:09 +0000
-Message-ID: <181620.patch.dfe549d0e18a@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.translatepy: 2.2 -> 2.3
+Date: Fri, 15 Jul 2022 18:01:10 +0000
+Message-ID: <181620.patch.b3c5c9cdcdfc@nixpkgs.nixlore.dev>
 In-Reply-To: <181620@nixpkgs.nixlore.dev>
 References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/dfe549d0e18a24c77f5599f0d1ed08e26f0f0a47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/b3c5c9cdcdfc467eefc392bb5b8ca1cb9f2f61b7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/transformers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/translatepy/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-index b23da192142e..97132a964559 100644
---- a/pkgs/development/python-modules/transformers/default.nix
-+++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/development/python-modules/translatepy/default.nix b/pkgs/development/python-modules/translatepy/default.nix
+index 44191bcab808..374c1d5dfaca 100644
+--- a/pkgs/development/python-modules/translatepy/default.nix
++++ b/pkgs/development/python-modules/translatepy/default.nix
+@@ -4,25 +4,27 @@
+ , requests
+ , beautifulsoup4
+ , pyuseragents
++, safeio
+ , inquirer
+ , pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "transformers";
--  version = "4.19.4";
-+  version = "4.20.1";
-   format = "setuptools";
+   pname = "translatepy";
+-  version = "2.2";
++  version = "2.3";
  
-   disabled = pythonOlder "3.7";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-MxP87tmRsjAOkTkJ7VmlUjG4RE3mh/wF76TZQE/UOoQ=";
-+    hash = "sha256-3Kx7/3IJM428KXfOPRnPK4TYnAIXVOIMl33j8n5Cw60=";
+   src = fetchFromGitHub {
+     owner = "Animenosekai";
+     repo = "translate";
+-    rev = "v${version}";
+-    sha256 = "rnt4nmDgQXSgzwNCcsZwbQn2bv83DFhL86kebeiSosc=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-cx5OeBrB8il8KrcyOmQbQ7VCXoaA5RP++oTTxCs/PcM=";
    };
  
    propagatedBuildInputs = [
+     requests
+     beautifulsoup4
+     pyuseragents
++    safeio
+     inquirer
+   ];
+ 
