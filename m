@@ -1,36 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.sphinxcontrib-plantuml: 0.23 -> 0.24
-Date: Fri, 15 Jul 2022 18:00:36 +0000
-Message-ID: <181620.patch.260046908294@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.sphinx: 4.5.0 -> 5.0.2
+Date: Fri, 15 Jul 2022 18:00:37 +0000
+Message-ID: <181620.patch.79bca90ca708@nixpkgs.nixlore.dev>
 In-Reply-To: <181620@nixpkgs.nixlore.dev>
 References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/2600469082944f33cb072d138d93effc3cd17192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/79bca90ca70831cc7be991d136e24ddd3bea2b2f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinxcontrib-plantuml/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sphinx/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix b/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix
-index df05cd27364b..20f182b55baf 100644
---- a/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+index 40f17f10cfc8..f3a4f84c3ae6 100644
+--- a/pkgs/development/python-modules/sphinx/default.nix
++++ b/pkgs/development/python-modules/sphinx/default.nix
+@@ -30,7 +30,7 @@
  
  buildPythonPackage rec {
-   pname = "sphinxcontrib-plantuml";
--  version = "0.23";
-+  version = "0.24";
+   pname = "sphinx";
+-  version = "4.5.0";
++  version = "5.0.2";
+   format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-HVVRjwqG7NbJa6j/jIhK3KBbrD5Y52ppKjzRmqf0Ks8=";
-+    sha256 = "sha256-z2Xbc1j3haZJjuA+cZi2aAxiXSjlWzNHX8P2yUNRRR0=";
-   };
+   disabled = pythonOlder "3.6";
+@@ -38,8 +38,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "sphinx-doc";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-Lw9yZWCQpt02SL/McWPcyFRfVhQHC0TejcYRbVw+VxY=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-kdwznYvs4szhC+qoL2Zsib9cU69fag1KhCXl8qIGkZU=";
+     postFetch = ''
+       cd $out
+       mv tests/roots/test-images/testimäge.png \
+@@ -50,7 +50,7 @@ buildPythonPackage rec {
  
-   # No tests included.
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "docutils>=0.14,<0.18" "docutils>=0.14"
++      --replace "docutils>=0.14,<0.19" "docutils>=0.14"
+ 
+     # remove impurity caused by date inclusion
+     # https://github.com/sphinx-doc/sphinx/blob/master/setup.cfg#L4-L6
