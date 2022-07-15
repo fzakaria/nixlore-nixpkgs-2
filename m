@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] halide: 10.0.0 -> 14.0.0
-Date: Thu, 14 Jul 2022 23:36:33 +0000
-Message-ID: <180015.c1185026616@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jul 2022 00:04:35 +0000
+Message-ID: <180015.c1185038076@nixpkgs.nixlore.dev>
 In-Reply-To: <180015@nixpkgs.nixlore.dev>
 References: <180015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180015#issuecomment-1185026616
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180015#issuecomment-1185038076
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would leave macos halide users with a broken package for an unknown period of time.
+The current one is broken for both mac and linux afaik, so why not at least make it workable for linux?
