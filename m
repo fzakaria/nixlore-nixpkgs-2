@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pydeconz: 98 -> 99
-Date: Fri, 15 Jul 2022 04:16:46 +0000
-Message-ID: <181555.patch.6bac289f237f@nixpkgs.nixlore.dev>
-In-Reply-To: <181555@nixpkgs.nixlore.dev>
-References: <181555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-cross: 0.2.1 -> 0.2.4
+Date: Fri, 15 Jul 2022 04:35:52 +0000
+Message-ID: <181490.rc921803317@nixpkgs.nixlore.dev>
+In-Reply-To: <181490.patch.bc16c2724862@nixpkgs.nixlore.dev>
+References: <181490@nixpkgs.nixlore.dev> <181490.patch.bc16c2724862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181555/commits/6bac289f237fa282e477fb55b744893822bae5fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181490#discussion_r921803317
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydeconz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/rust/cargo-cross/default.nix b/pkgs/development/tools/rust/cargo-cross/default.nix
+> @@ -7,21 +7,22 @@
+> [...]
+> +  cargoSha256 = "sha256-bdcdlnNr4CdkIJNoo8tb4ohVDmAcKIOP0nRr6BM+EPw=";
+>  
+> +  # Fixes https://github.com/cross-rs/cross/issues/943
+>    cargoPatches = [
+>      (fetchpatch {
+> -      url = "https://github.com/rust-embedded/cross/commit/e86ad2e5a55218395df7eaaf91900e22b809083c.patch";
+> -      sha256 = "1zrcj5fm3irmlrfkgb65kp2pjkry0rg5nn9pwsk9p0i6dpapjc7k";
+> +      url = "https://github.com/cross-rs/cross/commit/d639578881d21d28d91d155722201cc53b00c5e7.patch";
 
-diff --git a/pkgs/development/python-modules/pydeconz/default.nix b/pkgs/development/python-modules/pydeconz/default.nix
-index a61e45d2c48b..02408880c377 100644
---- a/pkgs/development/python-modules/pydeconz/default.nix
-+++ b/pkgs/development/python-modules/pydeconz/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pydeconz";
--  version = "98";
-+  version = "99";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = "deconz";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-hCJRoyDWDxrBrxs2g6mVh7MOe6UMd+S8+ftfWyzWgH8=";
-+    hash = "sha256-QKnFoNII0tThMFgRWpAiaduRq+jcw7dYLmEFVUjgDPY=";
-   };
- 
-   propagatedBuildInputs = [
+Should also update the owner in `fetchFromGitHub` to `cross-rs` so that it doesn't redirect.
