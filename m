@@ -1,38 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.pyturbojpeg: 1.6.6 -> 1.6.7
-Date: Fri, 15 Jul 2022 17:59:51 +0000
-Message-ID: <181620.patch.ca6376a9c0e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.pyvisa: 1.11.3 -> 1.12.0
+Date: Fri, 15 Jul 2022 17:59:52 +0000
+Message-ID: <181620.patch.7cb70702ffb1@nixpkgs.nixlore.dev>
 In-Reply-To: <181620@nixpkgs.nixlore.dev>
 References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/ca6376a9c0e7e2becb910f94c4f7f22372af7d32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/7cb70702ffb17ff6240b47d277f963f19021e174
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyturbojpeg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyvisa/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyturbojpeg/default.nix b/pkgs/development/python-modules/pyturbojpeg/default.nix
-index 64b3d11e95a5..6207b992c7d1 100644
---- a/pkgs/development/python-modules/pyturbojpeg/default.nix
-+++ b/pkgs/development/python-modules/pyturbojpeg/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/pyvisa/default.nix b/pkgs/development/python-modules/pyvisa/default.nix
+index 389adfbbb48c..3fb0bbd51cec 100644
+--- a/pkgs/development/python-modules/pyvisa/default.nix
++++ b/pkgs/development/python-modules/pyvisa/default.nix
+@@ -9,13 +9,13 @@
  
  buildPythonPackage rec {
-   pname = "pyturbojpeg";
--  version = "1.6.6";
-+  version = "1.6.7";
-   format = "setuptools";
+   pname = "pyvisa";
+-  version = "1.11.3";
++  version = "1.12.0";
  
-   src = fetchPypi {
-     pname = "PyTurboJPEG";
-     inherit version;
--    hash = "sha256-gN0VNISogw2rTr58DuHLQ8VyOg6VE3X9T/j6fw0EdXw=";
-+    hash = "sha256-e++Dl7khHWLXo+G9Gd8RQiF458OtYn+X7JU6HF6WzYA=";
+   src = fetchFromGitHub {
+     owner = "pyvisa";
+     repo = "pyvisa";
+-    rev = version;
+-    hash = "sha256-Qe7W1zPI1aedLDnhkLTDPTa/lsNnCGik5Hu+jLn+meA=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-2khTfj0RRna9YDPOs5kQHHhkeMwv3kTtGyDBYnu+Yhw=";
    };
  
-   patches = [
+   nativeBuildInputs = [
