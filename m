@@ -1,13 +1,13 @@
-From: "centromere" <centromere@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv/setup.sh: fix parallel make
-Date: Fri, 15 Jul 2022 09:22:46 +0000
-Message-ID: <174473.rc921983822@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jul 2022 09:30:28 +0000
+Message-ID: <174473.rc921990088@nixpkgs.nixlore.dev>
 In-Reply-To: <174473.rc882102492@nixpkgs.nixlore.dev>
 References: <174473@nixpkgs.nixlore.dev> <174473.rc882102492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174473#discussion_r921983822
-X-GitHub-Login: centromere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174473#discussion_r921990088
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,8 @@ Content-Transfer-Encoding: 8bit
 >          local flagsArray=(
 > -            ${enableParallelBuilding:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
 
-It is good to have safeguards in place. However, when the safeguards cause my builds to run with the equivalent of `-j1` on a 64-core machine, it is no longer feasible to use Nix in any way in a professional context.
+> cause my builds to run with the equivalent of -j1 on a 64-core machine
+
+Are you sure? I would imagine it starting out with 64 jobs and if/when system load > 64, then new jobs are delayed until load falls below 64. But that'd mean it should run the overall build with >>1 job.
+
+It would be cool to visualize it :-)
