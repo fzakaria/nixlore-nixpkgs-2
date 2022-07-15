@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libgit2: 1.4.3 -> 1.5.0
-Date: Fri, 15 Jul 2022 18:56:46 +0000
-Message-ID: <181358.c1185820438@nixpkgs.nixlore.dev>
-In-Reply-To: <181358@nixpkgs.nixlore.dev>
-References: <181358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix_2_10: enable LTO in GCC builds
+Date: Fri, 15 Jul 2022 19:04:28 +0000
+Message-ID: <181535.c1185825973@nixpkgs.nixlore.dev>
+In-Reply-To: <181535@nixpkgs.nixlore.dev>
+References: <181535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181358#issuecomment-1185820438
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181535#issuecomment-1185825973
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy, macos 10.15
+I've cherry-picked this into a PR that also bumps us to `2.10.3` and removes the alias changes, since they cause duplicated throws.
+
+Folks can follow along in https://github.com/NixOS/nixpkgs/pull/181625
+
+Thanks Thiago!
