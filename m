@@ -1,27 +1,29 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adcli: init at 0.9.1
-Date: Fri, 15 Jul 2022 19:44:47 +0000
-Message-ID: <181261.rc922471600@nixpkgs.nixlore.dev>
-In-Reply-To: <181261.rc922230215@nixpkgs.nixlore.dev>
-References: <181261@nixpkgs.nixlore.dev> <181261.rc922230215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python310Packages.dm-haiku: 0.0.6 -> 0.0.7
+Date: Fri, 15 Jul 2022 19:45:11 +0000
+Message-ID: <181326.rc922471860@nixpkgs.nixlore.dev>
+In-Reply-To: <181326.patch.83f818b892bf@nixpkgs.nixlore.dev>
+References: <181326@nixpkgs.nixlore.dev> <181326.patch.83f818b892bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181261#discussion_r922471600
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181326#discussion_r922471860
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/adcli/default.nix b/pkgs/os-specific/linux/adcli/default.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/development/python-modules/trfl/default.nix b/pkgs/development/python-modules/trfl/default.nix
+> @@ -0,0 +1,77 @@
 > [...]
-> +    })
+> +    tensorflow-probability
 > +  ];
 > +
-> +  nativeBuildInputs = [ autoreconfHook pkg-config ];
-> +
-> +  buildInputs = [ openldap libkrb5 libxslt cyrus_sasl util-linux ];
-> +
-> +  configureFlags = [ "--disable-doc" "--disable-debug" ];
+> +  checkInputs = [
+> +    nose
+> +    pytestCheckHook
+> +    tensorflow
+> +    tensorflow-probability
 
-On the surface it seems that it wants to pull some XML during build time which as far as I know is a no-no in nix builds
+```suggestion
+```
+duplicates from propagatedBuildInputs
