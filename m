@@ -1,37 +1,41 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_inkscape:_1.2_=E2=86=92_1.2.1?=
-Date: Fri, 15 Jul 2022 22:16:34 +0000
-Message-ID: <181650.patch.f689e278a6ec@nixpkgs.nixlore.dev>
-In-Reply-To: <181650@nixpkgs.nixlore.dev>
-References: <181650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electrum: 4.2.1 -> 4.2.2
+Date: Fri, 15 Jul 2022 22:17:49 +0000
+Message-ID: <181651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181650/commits/f689e278a6ecff24221a999d51db499b7d6305cc
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181651
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://inkscape.org/news/2022/07/14/important-release-inkscape-version-121-fixes-data/
----
- pkgs/applications/graphics/inkscape/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
-index 4a6e28c3cf07..88f62793483a 100644
---- a/pkgs/applications/graphics/inkscape/default.nix
-+++ b/pkgs/applications/graphics/inkscape/default.nix
-@@ -57,11 +57,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "inkscape";
--  version = "1.2";
-+  version = "1.2.1";
- 
-   src = fetchurl {
-     url = "https://media.inkscape.org/dl/resources/file/inkscape-${version}.tar.xz";
--    sha256 = "jZsxFCVUlFZk7f7+LWtVkQpQmXZfcXanEQfDTx3N5q0=";
-+    sha256 = "Rs59oOunykutwdtw6cu2fgrfm7NCaH3G4ItcohuNTBs=";
-   };
- 
-   # Inkscape hits the ARGMAX when linking on macOS. It appears to be
+- version update
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181651
+base-commit: ce8250348cdb2e3bb356ad9296b71ad6263f715b
