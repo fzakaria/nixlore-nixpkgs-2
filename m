@@ -1,64 +1,40 @@
-From: "kilianar" <mail@kilianar.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unicode-paracode: 2.7 -> 2.9
-Date: Fri, 15 Jul 2022 09:25:25 +0000
-Message-ID: <181589.patch.7cb9abed68f1@nixpkgs.nixlore.dev>
-In-Reply-To: <181589@nixpkgs.nixlore.dev>
-References: <181589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.pyialarm: 2.0.0 -> 2.2.0
+Date: Fri, 15 Jul 2022 09:57:52 +0000
+Message-ID: <181590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181589/commits/7cb9abed68f15ffea9d78627f067be621c4d9430
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181590
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/garabik/unicode/releases/tag/v2.9
+###### Description of changes
+https://github.com/RyuzakiKK/pyialarm/releases/tag/v2.2.0
 
-- update unicode data from 13.0.0 to 14.0.0
-- add passthru.updateScript
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/unicode/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/tools/misc/unicode/default.nix b/pkgs/tools/misc/unicode/default.nix
-index a2bc615ed86f..967332f5fd4b 100644
---- a/pkgs/tools/misc/unicode/default.nix
-+++ b/pkgs/tools/misc/unicode/default.nix
-@@ -1,19 +1,19 @@
--{ lib, fetchFromGitHub, fetchurl, python3Packages, installShellFiles }:
-+{ lib, fetchFromGitHub, fetchurl, python3Packages, installShellFiles, gitUpdater }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "unicode";
--  version = "2.7";
-+  version = "2.9";
- 
-   src = fetchFromGitHub {
-     owner = "garabik";
-     repo = "unicode";
-     rev = "v${version}";
--    sha256 = "15d9yvarxsiy0whx1mxzsjnnkrjdm3ga4qv2yy398mk0jh763q9v";
-+    sha256 = "sha256-FHAlZ5HID/FE9+YR7Dmc3Uh7E16QKORoD8g9jgTeQdY=";
-   };
- 
-   ucdtxt = fetchurl {
--    url = "https://www.unicode.org/Public/13.0.0/ucd/UnicodeData.txt";
--    sha256 = "1fz8fcd23lxyl97ay8h42zvkcgcg8l81b2dm05nklkddr2zzpgxx";
-+    url = "https://www.unicode.org/Public/14.0.0/ucd/UnicodeData.txt";
-+    sha256 = "sha256-NgGOaGV/3LNIX2NmMP/oyFMuAcl3cD0oA/W4nWxf6vs=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -27,6 +27,12 @@ python3Packages.buildPythonApplication rec {
-     installManPage paracode.1 unicode.1
-   '';
- 
-+  passthru.updateScript = gitUpdater {
-+    inherit version;
-+    pname = "unicode-paracode";
-+    rev-prefix = "v";
-+  };
-+
-   meta = with lib; {
-     description = "Display unicode character properties";
-     homepage = "https://github.com/garabik/unicode";
+GitHub: https://github.com/NixOS/nixpkgs/pull/181590
+base-commit: 0b567ffe22934697d45e467b5bb4ee470e6c2c4e
