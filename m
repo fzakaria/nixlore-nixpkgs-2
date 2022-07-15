@@ -1,42 +1,31 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-runner: systemd hardening too restrictive
+Subject: [PATCH 061/100] libdwarf: mark known vulnerable
 Date: Fri, 15 Jul 2022 15:30:31 +0000
-Message-ID: <181573.c1185656832@nixpkgs.nixlore.dev>
-In-Reply-To: <181573@nixpkgs.nixlore.dev>
-References: <181573@nixpkgs.nixlore.dev>
+Message-ID: <181606.patch.6bc866f5bda5@nixpkgs.nixlore.dev>
+In-Reply-To: <181606@nixpkgs.nixlore.dev>
+References: <181606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181573#issuecomment-1185656832
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181606/commits/6bc866f5bda5bafffada5e0790942bb4e6831e3e
+X-GitHub-Login: anchpop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse also noted problems with makefile workflows in #163030 that I have been able to reproduce.
+Related: #177227
+---
+ pkgs/development/libraries/libdwarf/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-I am sorry I did not catch this when making the changes originally.  My usecase was running binaries on uncommon targets (e.g. `thumbv7em-none-eabi`) connected over USB; and I only had light testing for other usecases.  I have since added a makefile test to the runner I use for testing package/module updates and will add a coverage workflow now too.
-
-I am ok with removing the `SystemCallFilter` harderning entirely, or making it more permissive.  I only added this because at the time I thought it would be a sane default for majority of applications.  I would prefer we keep _some_ hardening.  Most people probably do not want a CI process to change the clock, hostname, or reboot the system entirely.
-
-I have been working on this in the background since @aanderse reported issues; this is what I have come up with so far, I have not tested it with `cargo-tarpaulin` yet (will do that later this weekend); but it does allow `make` and debug related tools such as `strace` to function.
-
-```nix
-{
-  SystemCallFilter = [
-    "~@capset"
-    "~@clock"
-    "~@cpu-emulation"
-    "~@module"
-    "~@mount"
-    "~@obsolete"
-    "~@raw-io"
-    "~@reboot"
-    "~@setdomainname"
-    "~@sethostname"
-  ];
-  # Prevents "GC Warning: Couldn't read /proc/stat" when running nix
-  ProcSubset = "all";
-}
-```
-
-In addition to `SystemCallFilter` changes `ProcSubset` should also be changed to `"all"` so that nix does not emit warnings when running.
+diff --git a/pkgs/development/libraries/libdwarf/default.nix b/pkgs/development/libraries/libdwarf/default.nix
+index 0d512b04201a..71e6f9796450 100644
+--- a/pkgs/development/libraries/libdwarf/default.nix
++++ b/pkgs/development/libraries/libdwarf/default.nix
+@@ -13,6 +13,7 @@ let
+     homepage = "https://www.prevanders.net/dwarf.html";
+     platforms = lib.platforms.linux;
+     license = lib.licenses.lgpl21Plus;
++    knownVulnerabilities = [ "CVE-2022-32200" ];
+   };
+ 
+ in rec {
