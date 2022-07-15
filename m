@@ -1,59 +1,40 @@
-From: "djohnson1865" <djohnson1865@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sanoid Template variable not functioning
-Date: Fri, 15 Jul 2022 06:22:32 +0000
-Message-ID: <181561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.types-setuptools: 62.6.1 -> 63.2.0
+Date: Fri, 15 Jul 2022 06:56:36 +0000
+Message-ID: <181562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181561
-X-GitHub-Login: djohnson1865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181562
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-services.sanoid.datasets.<name>.useTemplate does not work as expected.
+###### Description of changes
+Update to latest upstream release 63.2.0
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Within configuration.nix set something along the lines of
-```
-services.sanoid = {
-  enable = true;
-  templates.backup = {
-    autoprune = true;
-    autosnap = false;
-    hourly = 24;
-    daily = 30;
-    monthly = 6;
-  };
-  datasets.tank = {
-    useTemplate = ["backup"];
-  };
-};
-```
-2. Build config and check the built sanoid.conf file in the nix store. Within the config file use_template is not set on the appropriate directories.
+###### Things done
 
-### Expected behavior
-use_template in sanoid.conf should be set using the useTemplate variable for datasets in question (or the alias should be removed from the package/documentation)
-
-### Additional context
-services.sanoid.datasets.<name>.use_template works as expected.
-
-Tried on multiple machines with different zfs datasets just to sanity check and got the same result. Fairly new to nix, so definitely let me know if I'm just missing something. Couldn't tell what the issue was looking at the service derivation for sanoid.
-
-### Notify maintainers
-@lopsided98
-
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.53, NixOS, 22.05 (Quokka), 22.05.1627.4aceab3cadf`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.1`
- - channels(root): `"nixos-22.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/181561
+GitHub: https://github.com/NixOS/nixpkgs/pull/181562
+base-commit: 7908242f926b3df62b46e98a69e88a2a60265125
