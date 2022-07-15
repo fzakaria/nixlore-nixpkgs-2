@@ -1,17 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openafs_1_9: Remove
-Date: Fri, 15 Jul 2022 20:55:17 +0000
-Message-ID: <180154.r1040793921@nixpkgs.nixlore.dev>
-In-Reply-To: <180154@nixpkgs.nixlore.dev>
-References: <180154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canon-cups-ufr2: fix libdir pointing to bindir, little format
+Date: Fri, 15 Jul 2022 22:34:26 +0000
+Message-ID: <180164.c1185998484@nixpkgs.nixlore.dev>
+In-Reply-To: <180164@nixpkgs.nixlore.dev>
+References: <180164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180154#pullrequestreview-1040793921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180164#issuecomment-1185998484
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Should this merge immediately show up in the `unstable` channel?
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+no, it will take a few days
