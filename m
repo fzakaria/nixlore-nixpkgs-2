@@ -1,17 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] haskellPackages: update stackage and hackage
-Date: Fri, 15 Jul 2022 11:47:23 +0000
-Message-ID: <181288.c1185466739@nixpkgs.nixlore.dev>
-In-Reply-To: <181288@nixpkgs.nixlore.dev>
-References: <181288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] themechanger: 0.11.0 -> 0.11.1
+Date: Fri, 15 Jul 2022 11:50:56 +0000
+Message-ID: <181538.r1040189889@nixpkgs.nixlore.dev>
+In-Reply-To: <181538@nixpkgs.nixlore.dev>
+References: <181538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181288#issuecomment-1185466739
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181538#pullrequestreview-1040189889
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar We actually have a document that sort of describes our merge process if you're interested:
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/15edb27dd573a858885692fe5bd08e0030bb59d1/pkgs/development/haskell-modules/HACKING.md
+Reviewed-by: romildo <romildo@users.noreply.github.com>
