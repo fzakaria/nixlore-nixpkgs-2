@@ -1,22 +1,29 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: started when service can be pinged
-Date: Fri, 15 Jul 2022 07:56:04 +0000
-Message-ID: <176075.rc921911918@nixpkgs.nixlore.dev>
-In-Reply-To: <176075.rc921185343@nixpkgs.nixlore.dev>
-References: <176075@nixpkgs.nixlore.dev> <176075.rc921185343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] unit: 1.26.1 -> 1.27.0
+Date: Fri, 15 Jul 2022 17:08:43 +0000
+Message-ID: <176063.c1185737759@nixpkgs.nixlore.dev>
+In-Reply-To: <176063@nixpkgs.nixlore.dev>
+References: <176063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176075#discussion_r921911918
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176063#issuecomment-1185737759
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-> @@ -201,6 +201,8 @@ in {
->        serviceConfig = {
->          ExecStart = "${cfg.package}/bin/netdata -P /run/netdata/netdata.pid -D -c /etc/netdata/netdata.conf";
->          ExecReload = "${pkgs.util-linux}/bin/kill -s HUP -s USR1 -s USR2 $MAINPID";
-> +        ExecPostStart = ''while [ "$(netdatacli ping)" != pong ]; do sleep 0.5; done'';
+The test does not evaluate for me:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-176063]$ nix-build nixpkgs/nixos/tests/web-servers/unit-php.nix 
+error: attribute 'usedPhp81' missing
 
-:exploding_head: how did it work argh. I'll fix it.
+       at /home/symphorien/.cache/nixpkgs-review/pr-176063/nixpkgs/nixos/tests/web-servers/unit-php.nix:21:29:
+
+           20|           index = "info.php";
+           21|           options.file = "${pkgs.unit.usedPhp81}/lib/php.ini";
+             |                             ^
+           22|         };
+       Did you mean usedPhp80?
+(use '--show-trace' to show detailed location information)
+
+```
