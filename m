@@ -1,39 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.torchvision: 0.11.3 -> 0.13.0
-Date: Fri, 15 Jul 2022 18:01:05 +0000
-Message-ID: <181620.patch.ee194d975dce@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.tornado: 6.1 -> 6.2
+Date: Fri, 15 Jul 2022 18:01:06 +0000
+Message-ID: <181620.patch.ac9efdaec821@nixpkgs.nixlore.dev>
 In-Reply-To: <181620@nixpkgs.nixlore.dev>
 References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/ee194d975dce27415d26427f4277e3c9a3e5f56a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/ac9efdaec82102f18b3c92a160d5207694a1e373
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/torchvision/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tornado/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
-index 0cb280af6748..4eb0368a821e 100644
---- a/pkgs/development/python-modules/torchvision/default.nix
-+++ b/pkgs/development/python-modules/torchvision/default.nix
-@@ -24,13 +24,13 @@ let
-   cudaArchStr = lib.optionalString cudaSupport lib.strings.concatStringsSep ";" pytorch.cudaArchList;
- in buildPythonPackage rec {
-   pname = "torchvision";
--  version = "0.11.3";
-+  version = "0.13.0";
+diff --git a/pkgs/development/python-modules/tornado/default.nix b/pkgs/development/python-modules/tornado/default.nix
+index 4519641c4820..c9fa36ec65df 100644
+--- a/pkgs/development/python-modules/tornado/default.nix
++++ b/pkgs/development/python-modules/tornado/default.nix
+@@ -9,11 +9,11 @@
  
-   src = fetchFromGitHub {
-     owner = "pytorch";
-     repo = "vision";
--    rev = "v${version}";
--    sha256 = "sha256-nJV0Jr6Uc+ALodAiekM6YpM6IbmIb4w+Jlc3bJRqayI=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-nIE1HvmAhRh3Hvj3qlF52sN9LGIorLiXlLtN7tzQxqU=";
+ buildPythonPackage rec {
+   pname = "tornado";
+-  version = "6.1";
++  version = "6.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "33c6e81d7bd55b468d2e793517c909b139960b6c790a60b7991b9b6b76fb9791";
++    sha256 = "sha256-m2MEGb3oTsZmv9fqCkyyqKZRwtXMzb3RlyoMhZ38PBM=";
    };
  
-   nativeBuildInputs = [ libpng ninja which ]
+   checkInputs = [
