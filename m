@@ -1,20 +1,27 @@
-From: "psydvl" <psydvl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles: return autoupdater
-Date: Fri, 15 Jul 2022 15:02:37 +0000
-Message-ID: <169493.c1185632566@nixpkgs.nixlore.dev>
-In-Reply-To: <169493@nixpkgs.nixlore.dev>
-References: <169493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protobuf: add cmake builder, protobuf3_2{0,1}: init
+Date: Fri, 15 Jul 2022 18:41:59 +0000
+Message-ID: <169497.rc922433205@nixpkgs.nixlore.dev>
+In-Reply-To: <169497.rc922022227@nixpkgs.nixlore.dev>
+References: <169497@nixpkgs.nixlore.dev> <169497.rc922022227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169493#issuecomment-1185632566
-X-GitHub-Login: psydvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169497#discussion_r922433205
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And I still disagree with 
-1. move logic from maintainers script to nix-update, until it become official update way
-2. that it is far better, because I don't want to use more tools than works and comfortable to me
-However, with those lines nix-update will keep works, and it downgrades nothing
+> diff --git a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +      "-Dprotobuf_BUILD_SHARED_LIBS=ON"
+> +    ];
+> +
+> +    # unfortunately the shared libraries have yet to been patched by nix, thus tests will fail
+> +    doCheck = false;
+> +
+> +    passthru = {
+> +      inherit version;
 
-Also, @SuperSandro2000  if you want to choose the only script way to update package, why don't I see you in package maintainers list?
+true
