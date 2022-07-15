@@ -1,71 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.python-pam: 1.8.4 -> 2.0.2
-Date: Fri, 15 Jul 2022 17:59:46 +0000
-Message-ID: <181620.patch.85848d12e488@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.pytools: 2022.1.2 -> 2022.1.12
+Date: Fri, 15 Jul 2022 17:59:47 +0000
+Message-ID: <181620.patch.6308805b7adf@nixpkgs.nixlore.dev>
 In-Reply-To: <181620@nixpkgs.nixlore.dev>
 References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/85848d12e4880b654c1eb01d5c13716dfb58c887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/6308805b7adfb14efcf8e60d32e1393de37670f8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-pam/default.nix     | 26 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pytools/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-pam/default.nix b/pkgs/development/python-modules/python-pam/default.nix
-index f152c1f264eb..16883ee9426e 100644
---- a/pkgs/development/python-modules/python-pam/default.nix
-+++ b/pkgs/development/python-modules/python-pam/default.nix
-@@ -2,29 +2,41 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pam
-+, six
-+, toml
+diff --git a/pkgs/development/python-modules/pytools/default.nix b/pkgs/development/python-modules/pytools/default.nix
+index 2ee74e64b065..3e811a39f00c 100644
+--- a/pkgs/development/python-modules/pytools/default.nix
++++ b/pkgs/development/python-modules/pytools/default.nix
+@@ -5,23 +5,26 @@
+ , decorator
+ , numpy
+ , platformdirs
++, typing-extensions
+ , pytestCheckHook
  }:
  
  buildPythonPackage rec {
-   pname = "python-pam";
--  version = "1.8.4";
-+  version = "2.0.2";
-+  format = "pyproject";
+   pname = "pytools";
+-  version = "2022.1.2";
++  version = "2022.1.12";
+   disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
-     owner = "FirefighterBlu3";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "0gp7vzd332j7jwndcnz7kc9j283d6lyv32bndd1nqv9ghzv69sxp";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-MR9LYXtkbltAmn7yoyyKZn4yMHyh3rj/i/pA8nJy2xU=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-XoJBAYgKJGNUdWNliAplu0FvaoyrZRO2j8u0j7oJD8s=";
++    sha256 = "sha256-TWKHXpoqsqJOOTqai3mUkvGnIb/6hArzgHv9Qocd0fQ=";
    };
  
-+  postPatch = ''
-+    substituteInPlace src/pam/__internals.py \
-+      --replace 'find_library("pam")' '"${pam}/lib/libpam.so"' \
-+      --replace 'find_library("pam_misc")' '"${pam}/lib/libpam_misc.so"'
-+  '';
-+
-   buildInputs = [
-     pam
+   propagatedBuildInputs = [
+     decorator
+     numpy
+     platformdirs
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    typing-extensions
    ];
  
--  postPatch = ''
--    sed "s|find_library(\"pam\")|\"${pam}/lib/libpam.so\"|g" -i pam.py
--  '';
-+  propagatedBuildInputs = [
-+    six
-+    toml
-+  ];
-+
-+  pythonImportsCheck = [ "pam" ];
- 
-   meta = with lib; {
--    description = "Python pam module supporting py3 (and py2)";
-+    description = "Python pam module";
-     homepage = "https://github.com/FirefighterBlu3/python-pam";
-     license = licenses.mit;
-     maintainers = with maintainers; [ abbradar mkg20001 ];
+   checkInputs = [
