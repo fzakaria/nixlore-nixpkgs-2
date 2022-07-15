@@ -1,39 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.QtPy: 2.0.1 -> 2.1.0
-Date: Fri, 15 Jul 2022 18:00:04 +0000
-Message-ID: <181620.patch.51297653c3f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.raincloudy: 1.1.1 -> 1.2.0
+Date: Fri, 15 Jul 2022 18:00:05 +0000
+Message-ID: <181620.patch.b28b7f47861a@nixpkgs.nixlore.dev>
 In-Reply-To: <181620@nixpkgs.nixlore.dev>
 References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/51297653c3f12ef89c9d18a5db2d5873bf20fa6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/b28b7f47861a289ad3e75ffa584c649ffd769885
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qtpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/raincloudy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtpy/default.nix b/pkgs/development/python-modules/qtpy/default.nix
-index 6c574c47e755..31c05ce48f4e 100644
---- a/pkgs/development/python-modules/qtpy/default.nix
-+++ b/pkgs/development/python-modules/qtpy/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/raincloudy/default.nix b/pkgs/development/python-modules/raincloudy/default.nix
+index 860f9461e443..c0fb2accc53a 100644
+--- a/pkgs/development/python-modules/raincloudy/default.nix
++++ b/pkgs/development/python-modules/raincloudy/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "QtPy";
--  version = "2.0.1";
-+  version = "2.1.0";
+   pname = "raincloudy";
+-  version = "1.1.1";
++  version = "1.2.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "13zbhnl2rm30xafwrzfwdb4mjp7gk4s9h2xagbf83pnjzczhgzdd";
-+    sha256 = "sha256-yozUIXF1GGNEKZ7kwPfnrc82LHCFK6NbJVpTQHcCXAY=";
+   disabled = pythonOlder "3.7";
+@@ -20,8 +20,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "vanstinator";
+     repo = pname;
+-    rev = version;
+-    hash = "sha256-c6tux0DZY56a4BpuiMXtaqm8+JKNDiyMxrFUju3cp2Y=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-qCkBVirM09iA1sXiOB9FJns8bHjQq7rRk8XbRWrtBDI=";
    };
  
    propagatedBuildInputs = [
