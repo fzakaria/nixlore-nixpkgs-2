@@ -1,51 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.qcs-api-client: 0.20.17 -> 0.21.0
-Date: Fri, 15 Jul 2022 17:59:55 +0000
-Message-ID: <181620.patch.7cb6a89b00b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.qdarkstyle: 3.0.3 -> 3.1
+Date: Fri, 15 Jul 2022 17:59:56 +0000
+Message-ID: <181620.patch.ce169acef21a@nixpkgs.nixlore.dev>
 In-Reply-To: <181620@nixpkgs.nixlore.dev>
 References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/7cb6a89b00b0e278582a66d4ead488db9f100c68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/ce169acef21a392bf22184e97805814ff2fe67da
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/qcs-api-client/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/qdarkstyle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qcs-api-client/default.nix b/pkgs/development/python-modules/qcs-api-client/default.nix
-index 62adb2afd654..95cd00d8facd 100644
---- a/pkgs/development/python-modules/qcs-api-client/default.nix
-+++ b/pkgs/development/python-modules/qcs-api-client/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/qdarkstyle/default.nix b/pkgs/development/python-modules/qdarkstyle/default.nix
+index 6e3b6064fcb7..2d402b076450 100644
+--- a/pkgs/development/python-modules/qdarkstyle/default.nix
++++ b/pkgs/development/python-modules/qdarkstyle/default.nix
+@@ -7,12 +7,12 @@
  
  buildPythonPackage rec {
-   pname = "qcs-api-client";
--  version = "0.20.17";
-+  version = "0.21.0";
-   format = "pyproject";
+   pname = "qdarkstyle";
+-  version = "3.0.3";
++  version = "3.1";
  
-   disabled = pythonOlder "3.7";
-@@ -28,8 +28,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "rigetti";
-     repo = "qcs-api-client-python";
--    rev = "v${version}";
--    hash = "sha256-5YGMBoykMtXZgdHubQJKwRqntDPnR6/qsWJc1cYk8CA=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-F3Fc03JWS73LcDCufWl/gLkjGvzlwLdBFVsSxtn3LvE=";
+   src = fetchPypi {
+     inherit version;
+     pname = "QDarkStyle";
+-    sha256 = "936d2d35b552f429803a985dbc17fc879a2f966faa9fbf8983896ccfa33e68f6";
++    sha256 = "sha256-YAWE1iU0Pg3dEo3gg5PTw1Y3eGpJgn8XTSmqfKqCecE=";
    };
  
-   nativeBuildInputs = [
-@@ -59,7 +59,7 @@ buildPythonPackage rec {
-     (fetchpatch {
-       name = "switch-to-poetry-core.patch";
-       url = "https://github.com/rigetti/qcs-api-client-python/commit/32f0b3c7070a65f4edf5b2552648d88435469e44.patch";
--      sha256 = "sha256-mOc+Q/5cmwPziojtxeEMWWHSDvqvzZlNRbPtOSeTinQ=";
-+      hash = "sha256-mOc+Q/5cmwPziojtxeEMWWHSDvqvzZlNRbPtOSeTinQ=";
-     })
-   ];
- 
+   # No tests available
