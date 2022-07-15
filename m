@@ -1,27 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-runner: systemd hardening too restrictive
-Date: Fri, 15 Jul 2022 15:43:13 +0000
-Message-ID: <181573.c1185667366@nixpkgs.nixlore.dev>
-In-Reply-To: <181573@nixpkgs.nixlore.dev>
-References: <181573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-zfs: init at 2.0
+Date: Fri, 15 Jul 2022 15:44:07 +0000
+Message-ID: <181596.rc922290444@nixpkgs.nixlore.dev>
+In-Reply-To: <181596.r1040473132@nixpkgs.nixlore.dev>
+References: <181596@nixpkgs.nixlore.dev> <181596.r1040473132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181573#issuecomment-1185667366
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181596#discussion_r922290444
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Most people probably do not want a CI process to change the clock, hostname, or reboot the system entirely.
+> diff --git a/pkgs/servers/monitoring/plugins/zfs.nix b/pkgs/servers/monitoring/plugins/zfs.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    sed -i 's#/usr/bin/python3#${python3}/bin/python#g' check_zfs.py
+> +    sed -i 's#/usr/bin/sudo#${sudo}/bin/sudo#g' check_zfs.py
+> +    sed -i 's#/sbin/zpool#${zfs}/bin/zpool#g' check_zfs.py
+> +    sed -i 's#/sbin/zfs#${zfs}/bin/zfs#g' check_zfs.py
+> +    cp ${n}.py $out/bin/${n}
+> +    chmod +x $out/bin/${n}
+> +  '';
 
-:+1:
+Please add pre/post hooks.
 
-> In addition to `SystemCallFilter` changes `ProcSubset` should also be changed to `"all"` so that nix does not emit warnings when running.
+Please use `install(1)` instead of `mkdir`/`cp` to install files into the derivation output. You can pass `-m 755` to make a file executable.
 
-:+1:
-
-> we should remove them or make them optional
-
-Yes, all this hardening is already available and entirely optional! Every user is free to add anything to `systemd.services.github-runner.serviceConfig` that they want. I understand that NixOS developers are super keen on `systemd` hardening, which is generally good, but for certain applications I just don't think it makes sense to go over the top... or even provide "curated" selections behind 'enableHardening' type flags. CI software is so broad I think we're providing more trouble and confusion than value here.
-
-My personal recommendation for this specific module is to follow what @newAM suggested as a reasonable default and let users decide any hardening they want for themselves. But I'm not the maintainer of this module in NixOS, just a user, so I defer to those who are volunteering their time to maintain this module :bowing_man:
+Please use `substituteInPlace` instead of `sed`.
