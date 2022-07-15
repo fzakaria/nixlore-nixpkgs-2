@@ -1,19 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "xavierzwirtz" <xavierzwirtz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unzip: fix symlink unpacking issues on larger zips
-Date: Fri, 15 Jul 2022 21:28:06 +0000
-Message-ID: <181574.r1040819482@nixpkgs.nixlore.dev>
-In-Reply-To: <181574@nixpkgs.nixlore.dev>
-References: <181574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cimgui: init at 1.87
+Date: Fri, 15 Jul 2022 21:34:15 +0000
+Message-ID: <181578.rc922531090@nixpkgs.nixlore.dev>
+In-Reply-To: <181578.rc922304703@nixpkgs.nixlore.dev>
+References: <181578@nixpkgs.nixlore.dev> <181578.rc922304703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181574#pullrequestreview-1040819482
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181578#discussion_r922531090
+X-GitHub-Login: xavierzwirtz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/imgui/cimgui.nix b/pkgs/development/libraries/imgui/cimgui.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    fetchSubmodules = false;
+> +  };
+> +
+> +  patchPhase = ''
+> +    rm cimgui.cpp
+> +    rm cimgui.h
+> +    rm -rf generator/output
+> +    cp -r ${callPackage ./src.nix {}}/. imgui
 
-The change looks good but please rebase it against `staging` branch.
-
-I usually rebase a single patch locally against merge-base of `staging` and `master` and then force-push. I can do it for you if you are not comfortable with that.
+It felt strange to not have the imgui and cimgui packages in lockstep. I can remove the coupling if desired?
