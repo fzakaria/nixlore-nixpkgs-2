@@ -1,40 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.tiledb: 0.13.0 -> 0.16.3
-Date: Fri, 15 Jul 2022 18:00:59 +0000
-Message-ID: <181620.patch.b23bab12b6f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.timetagger: 22.6.4 -> 22.6.6
+Date: Fri, 15 Jul 2022 18:01:00 +0000
+Message-ID: <181620.patch.42ad2f02fcfc@nixpkgs.nixlore.dev>
 In-Reply-To: <181620@nixpkgs.nixlore.dev>
 References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/b23bab12b6f498223aa2e465b034da71aea85df6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/42ad2f02fcfca14b22d54b2486e01bfa9bcb752b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tiledb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/timetagger/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tiledb/default.nix b/pkgs/development/python-modules/tiledb/default.nix
-index eabb2aff006a..99020f8d7ac1 100644
---- a/pkgs/development/python-modules/tiledb/default.nix
-+++ b/pkgs/development/python-modules/tiledb/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/timetagger/default.nix b/pkgs/development/python-modules/timetagger/default.nix
+index 4ef436966988..6ecacbca809d 100644
+--- a/pkgs/development/python-modules/timetagger/default.nix
++++ b/pkgs/development/python-modules/timetagger/default.nix
+@@ -15,13 +15,13 @@
  
  buildPythonPackage rec {
-   pname = "tiledb";
--  version = "0.13.0";
-+  version = "0.16.3";
-   format = "setuptools";
+   pname = "timetagger";
+-  version = "22.6.4";
++  version = "22.6.6";
  
    src = fetchFromGitHub {
-     owner = "TileDB-Inc";
-     repo = "TileDB-Py";
--    rev = version;
--    sha256 = "sha256-ku+9kMXXrlPy4teV5KpTXAwExhIoPpAsGAHIBvsl9KI=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-Tg2MHlLwwcpXoHoflaNWXmXr6s7dg3IJou4PZBahRzc=";
+     owner = "almarklein";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-wLbC7NlDNgAyCnGjawfrnRPN/4DOcHVd93pIWrILs68=";
++    sha256 = "sha256-2qPtC8gsRw9ZOkl+H8euTwTrPVAB0cdfFflhbLqXz/I=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
