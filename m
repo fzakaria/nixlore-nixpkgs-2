@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] gnome.mutter: 42.2 -> 42.3
-Date: Fri, 15 Jul 2022 15:29:55 +0000
-Message-ID: <181606.patch.f4164d3547f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] gnome.gnome-shell: 42.2 -> 42.3.1
+Date: Fri, 15 Jul 2022 15:29:56 +0000
+Message-ID: <181606.patch.998d4d6a16c7@nixpkgs.nixlore.dev>
 In-Reply-To: <181606@nixpkgs.nixlore.dev>
 References: <181606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181606/commits/f4164d3547f7e339f5a21a6e6d8ba1d3dfcc3af2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181606/commits/998d4d6a16c734691d63d0f5a1fa157ef7719431
 X-GitHub-Login: anchpop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 95ffdc6b7386103936a4d8c153a15aefb3de44e9)
+(cherry picked from commit 1468b339d0f3d577f0a3cd1662b9050358672a78)
 ---
- pkgs/desktops/gnome/core/mutter/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/gnome-shell/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
-index c30ca2b45761..21488f23daa3 100644
---- a/pkgs/desktops/gnome/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome/core/mutter/default.nix
-@@ -46,13 +46,13 @@
- 
- let self = stdenv.mkDerivation rec {
-   pname = "mutter";
+diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+index d422fd85677b..cb7ba1ce5cf7 100644
+--- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+@@ -67,13 +67,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell";
 -  version = "42.2";
-+  version = "42.3";
++  version = "42.3.1";
  
-   outputs = [ "out" "dev" "man" ];
+   outputs = [ "out" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "vTDXi+fRcAE6CovMg3zsXubETXcP8AZ03N/CizQms0w=";
-+    sha256 = "naOmP5AoK7WUZ+fT39xoTnD6BVNX9qLd7R25jNzOELo=";
+     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "Z+sTzRdeIDGoOMzqkukDdK4OnMumFoP7rNZ/9q/dWQ4=";
++    sha256 = "ffqzLfrDzWTUYSkYyph8+zMjjvoJJ5h1PIhF/xaTX30=";
    };
  
    patches = [
