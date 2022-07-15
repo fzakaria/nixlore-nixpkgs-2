@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anchpop" <anchpop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] diffoscope: 216 -> 217
-Date: Fri, 15 Jul 2022 15:30:10 +0000
-Message-ID: <181606.patch.e5c61c7b10fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] Merge pull request #178573 from NixOS/backport-174460-to-release-22.05
+Date: Fri, 15 Jul 2022 15:30:11 +0000
+Message-ID: <181606.patch.155bfc120ec1@nixpkgs.nixlore.dev>
 In-Reply-To: <181606@nixpkgs.nixlore.dev>
 References: <181606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181606/commits/e5c61c7b10fe991dc25a37aab78763dc6312addb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181606/commits/155bfc120ec10efd5a15482e4dd98302fc52415a
 X-GitHub-Login: anchpop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit be558f02e5bf3db49b2f027a09abcbcaf7eee499)
----
- pkgs/tools/misc/diffoscope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index 3c90e92d79d7..11ba405abf3e 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -11,11 +11,11 @@
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python3Packages.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "216";
-+  version = "217";
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    sha256 = "sha256-KSmC2mNNzsC2H5xOOQ/3gODsSvFQD95XGtrzbDud0W0=";
-+    sha256 = "sha256-JS6lzxOsE3K4gH3VHsRY5Iucq5PBH3jFD5lSmNZWEG4=";
-   };
- 
-   outputs = [ "out" "man" ];
+[nixlore: commit 155bfc120ec10efd5a15482e4dd98302fc52415a is a merge and has no patch of its own.]
