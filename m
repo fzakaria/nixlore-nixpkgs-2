@@ -1,39 +1,31 @@
-From: "K900" <me@0upti.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qpwgraph: 0.2.5 -> 0.3.4
-Date: Fri, 15 Jul 2022 20:25:05 +0000
-Message-ID: <181634.patch.b52f000053b9@nixpkgs.nixlore.dev>
-In-Reply-To: <181634@nixpkgs.nixlore.dev>
-References: <181634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakeonlan: Patch and run perl tests
+Date: Fri, 15 Jul 2022 20:25:32 +0000
+Message-ID: <181623.rc922494392@nixpkgs.nixlore.dev>
+In-Reply-To: <181623.patch.35d79c7666dd@nixpkgs.nixlore.dev>
+References: <181623@nixpkgs.nixlore.dev> <181623.patch.35d79c7666dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181634/commits/b52f000053b9faedc1cb301fedc963883f37b625
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181623#discussion_r922494392
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/qpwgraph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/wakeonlan/default.nix b/pkgs/tools/networking/wakeonlan/default.nix
+> @@ -14,8 +14,10 @@ perlPackages.buildPerlPackage rec {
+> [...]
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+> -  # checkInputs = [ perl534Packages.TestPerlCritic perl534Packages.TestPod perl534Packages.TestPodCoverage ];
+> -  doCheck = false;  # Missing package for https://github.com/genio/test-spelling to run tests
+> +
+> +  checkInputs = [ perlPackages.TestPerlCritic perlPackages.TestPod perlPackages.TestPodCoverage ];
+> +  # Linting and formatting checks are of no interest for us.
+> +  preCheck = "rm -f t/93_pod_spell.t";
 
-diff --git a/pkgs/applications/audio/qpwgraph/default.nix b/pkgs/applications/audio/qpwgraph/default.nix
-index e415798b4604..71d05ac2f37a 100644
---- a/pkgs/applications/audio/qpwgraph/default.nix
-+++ b/pkgs/applications/audio/qpwgraph/default.nix
-@@ -5,14 +5,14 @@
- 
- mkDerivation rec {
-   pname = "qpwgraph";
--  version = "0.2.5";
-+  version = "0.3.4";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "rncbc";
-     repo = "qpwgraph";
-     rev = "v${version}";
--    sha256 = "sha256-OYIBlTO1vXmmY4/ZacvsEQ5EnOfetBvnG2v5xL44czY=";
-+    sha256 = "sha256-JCnvwSredXO1WrTu4BIUaUTTjPcd5U/ZZcRbI/GiFfc=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+```suggestion
+  preCheck = ''
+    rm -f t/93_pod_spell.t
+  '';
+```
