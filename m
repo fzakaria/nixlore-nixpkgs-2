@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] renpy: init at 8.0.0
-Date: Fri, 15 Jul 2022 10:10:09 +0000
-Message-ID: <179990.merged.1657879809@nixpkgs.nixlore.dev>
-In-Reply-To: <179990@nixpkgs.nixlore.dev>
-References: <179990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halide: 10.0.0 -> 14.0.0
+Date: Fri, 15 Jul 2022 16:13:09 +0000
+Message-ID: <180015.c1185692214@nixpkgs.nixlore.dev>
+In-Reply-To: <180015@nixpkgs.nixlore.dev>
+References: <180015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179990
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180015#issuecomment-1185692214
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e83851024e9347d1ee162bda07360639ce254e19.
+https://hydra.nixos.org/eval/1771618?filter=halide&compare=1771575&full=#tabs-still-succeed suggests it's only broken for x86_64 linux, which is an unusual situation TBH.
