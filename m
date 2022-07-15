@@ -1,19 +1,27 @@
-From: "shanesveller" <shanesveller@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlang: 25.0 -> 25.0.3
-Date: Fri, 15 Jul 2022 14:56:57 +0000
-Message-ID: <181603.c1185627543@nixpkgs.nixlore.dev>
-In-Reply-To: <181603@nixpkgs.nixlore.dev>
-References: <181603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runzip: enable for Darwin
+Date: Fri, 15 Jul 2022 15:01:00 +0000
+Message-ID: <181586.rc922252195@nixpkgs.nixlore.dev>
+In-Reply-To: <181586.rc922212364@nixpkgs.nixlore.dev>
+References: <181586@nixpkgs.nixlore.dev> <181586.rc922212364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181603#issuecomment-1185627543
-X-GitHub-Login: shanesveller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181586#discussion_r922252195
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 181603` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/archivers/runzip/default.nix b/pkgs/tools/archivers/runzip/default.nix
+> @@ -1,11 +1,11 @@
+> [...]
+>  
+>  stdenv.mkDerivation rec {
+>    version = "1.4";
+>    pname = "runzip";
+>  
+>    nativeBuildInputs = [ autoreconfHook ];
+> -  buildInputs = [ libzip ];
+> +  buildInputs = [ libzip ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
 
-  1 package built:
-
-- erlangR25
+Applied in the new commit.
