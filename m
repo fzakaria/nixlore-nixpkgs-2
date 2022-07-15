@@ -1,16 +1,15 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF: fix broken TPM support
-Date: Fri, 15 Jul 2022 15:16:28 +0000
-Message-ID: <181498.c1185644870@nixpkgs.nixlore.dev>
-In-Reply-To: <181498@nixpkgs.nixlore.dev>
-References: <181498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.argos: init at 20220930
+Date: Fri, 15 Jul 2022 15:17:41 +0000
+Message-ID: <181517.c1185645877@nixpkgs.nixlore.dev>
+In-Reply-To: <181517@nixpkgs.nixlore.dev>
+References: <181517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181498#issuecomment-1185644870
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181517#issuecomment-1185645877
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, that doesn't fix the problem for me. VMs with VFIO devices just busy-hang immediately.
-It seems like that something is wrong about VFIO, not TPM.
+@SuperSandro2000 No, this would require the extension to be available for the latest GNOME shell version on extensions.gnome.org. It isn't though, which is part of the problem.
