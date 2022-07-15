@@ -1,43 +1,93 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kdiskmark: init at 2.3.0
-Date: Fri, 15 Jul 2022 15:25:02 +0000
-Message-ID: <181605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kdiskmark: init at 2.3.0
+Date: Fri, 15 Jul 2022 15:25:03 +0000
+Message-ID: <181605.patch.7cc979502c3d@nixpkgs.nixlore.dev>
+In-Reply-To: <181605@nixpkgs.nixlore.dev>
+References: <181605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181605/commits/7cc979502c3dc5480ef3e4ffe1a05c897084d34b
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-tested on xfce with and without kauth in environment.systemPackages
-
-Fixes https://github.com/NixOS/nixpkgs/issues/173010
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181605
-base-commit: c0a9e4715643f5e71446e6938be77dab810bf990
+ pkgs/tools/filesystems/kdiskmark/default.nix | 54 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/kdiskmark/default.nix
+
+diff --git a/pkgs/tools/filesystems/kdiskmark/default.nix b/pkgs/tools/filesystems/kdiskmark/default.nix
+new file mode 100644
+index 000000000000..5975b22df22e
+--- /dev/null
++++ b/pkgs/tools/filesystems/kdiskmark/default.nix
+@@ -0,0 +1,54 @@
++{ stdenv
++, lib
++, wrapQtAppsHook
++, qtbase
++, qttools
++, fio
++, cmake
++, kauth
++, extra-cmake-modules
++, fetchFromGitHub
++}:
++stdenv.mkDerivation rec {
++  name = "kdiskmark";
++  version = "2.3.0";
++
++  src = fetchFromGitHub {
++    owner = "jonmagon";
++    repo = "kdiskmark";
++    rev = version;
++    sha256 = "sha256-9ufRxEbqwcRs+m/YW8D3+1USCJNZEaOUZRec7gvgmtA=";
++  };
++
++  nativeBuildInputs = [ cmake wrapQtAppsHook ];
++
++  buildInputs = [
++    qtbase
++    qttools
++    extra-cmake-modules
++    kauth
++  ];
++
++  postInstall = ''
++    # so that kdiskmark can be used as unpriviledged user even on non-kde
++    # (where kauth is not in environment.systemPackages)
++    ln -s ${kauth}/share/dbus-1/system.d/org.kde.kf5auth.conf $out/share/dbus-1/system.d/00-kdiskmark-needs-org.kde.kf5auth.conf
++  '';
++
++  qtWrapperArgs =
++    [ "--prefix" "PATH" ":" (lib.makeBinPath [ fio ]) ];
++
++  meta = with lib; {
++    description = "HDD and SSD benchmark tool with a friendly graphical user interface";
++    longDescription = ''
++      If kdiskmark is not run as root it can rely on polkit to get the necessary
++      privileges. In this case you must install it with `environment.systemPackages`
++      on NixOS, nix-env will not work.
++    '';
++    homepage = "https://github.com/JonMagon/KDiskMark";
++    maintainers = [ maintainers.symphorien ];
++    license = [ lib.licenses.gpl3Only ];
++    platforms = lib.platforms.linux;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b91dd161fff4..d0565563525e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7691,6 +7691,8 @@ with pkgs;
+     buildGoModule = buildGo118Module;
+   };
+ 
++  kdiskmark = libsForQt5.callPackage ../tools/filesystems/kdiskmark { };
++
+   keepalived = callPackage ../tools/networking/keepalived { };
+ 
+   kexec-tools = callPackage ../os-specific/linux/kexec-tools { };
