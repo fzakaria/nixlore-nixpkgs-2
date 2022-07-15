@@ -1,15 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aqbanking: 6.3.0 -> 6.5.0; gwenhyfar: 5.6.0 -> 5.9.0; libchipcard: 5.0.4 -> 5.1.6
-Date: Thu, 14 Jul 2022 21:42:52 +0000
-Message-ID: <181002.merged.1657834972@nixpkgs.nixlore.dev>
-In-Reply-To: <181002@nixpkgs.nixlore.dev>
-References: <181002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boron: init at 2.0.8
+Date: Fri, 15 Jul 2022 00:37:08 +0000
+Message-ID: <180865.rc921714456@nixpkgs.nixlore.dev>
+In-Reply-To: <180865.patch.a8b27f7fd36d@nixpkgs.nixlore.dev>
+References: <180865@nixpkgs.nixlore.dev> <180865.patch.a8b27f7fd36d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181002
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180865#discussion_r921714456
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63670f705217ff052a0834bb5c36b4fe88770ef5.
+> diff --git a/pkgs/development/interpreters/boron/default.nix b/pkgs/development/interpreters/boron/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  makeFlags = [ "DESTDIR=$(out)" ];
+> +
+> +  buildInputs = [
+> +    zlib
+> +  ];
+> +
+> +  installTargets = "install install-dev";
+
+```suggestion
+  installTargets = [ "install" "install-dev" ];
+```
+
+The other format is not recommended.
