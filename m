@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] jenkins: 2.346.1 -> 2.346.2
-Date: Fri, 15 Jul 2022 08:34:46 +0000
-Message-ID: <181583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jenkins: 2.346.1 -> 2.346.2
+Date: Fri, 15 Jul 2022 08:34:47 +0000
+Message-ID: <181583.patch.f546ae951566@nixpkgs.nixlore.dev>
+In-Reply-To: <181583@nixpkgs.nixlore.dev>
+References: <181583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181583/commits/f546ae951566611ebe7c48cfc223cba309a7b5fa
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #181439.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit dc9211b4ead1a894d6e2a27c900931bc3e503bac)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181583
-base-commit: c06d5fa9c605d143b15cafdbbb61c7c95388d76e
+ .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index b77f1446e08c..0ec0518a604e 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "jenkins";
+-  version = "2.346.1";
++  version = "2.346.2";
+ 
+   src = fetchurl {
+     url = "https://get.jenkins.io/war-stable/${version}/jenkins.war";
+-    sha256 = "09rvwpywf8wc3605kc0x171kmxfigqg4dq7gkd1hng1xqbjjqvhp";
++    sha256 = "0ymp4zy73rxakk7i1pxai1i0hxp65ilzi57dan3mqspaprfllk7g";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
