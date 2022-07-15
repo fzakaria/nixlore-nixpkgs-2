@@ -1,51 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.sphinx: 4.5.0 -> 5.0.2
-Date: Fri, 15 Jul 2022 18:00:37 +0000
-Message-ID: <181620.patch.79bca90ca708@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.spyder: 5.3.0 -> 5.3.2
+Date: Fri, 15 Jul 2022 18:00:38 +0000
+Message-ID: <181620.patch.b5d6e1d77235@nixpkgs.nixlore.dev>
 In-Reply-To: <181620@nixpkgs.nixlore.dev>
 References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/79bca90ca70831cc7be991d136e24ddd3bea2b2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620/commits/b5d6e1d77235784e3fe4e5f577b06968c9383e31
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sphinx/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/spyder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
-index 40f17f10cfc8..f3a4f84c3ae6 100644
---- a/pkgs/development/python-modules/sphinx/default.nix
-+++ b/pkgs/development/python-modules/sphinx/default.nix
-@@ -30,7 +30,7 @@
+diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+index eaca9e6c7f40..edcee3fe9323 100644
+--- a/pkgs/development/python-modules/spyder/default.nix
++++ b/pkgs/development/python-modules/spyder/default.nix
+@@ -46,13 +46,13 @@
  
  buildPythonPackage rec {
-   pname = "sphinx";
--  version = "4.5.0";
-+  version = "5.0.2";
-   format = "setuptools";
+   pname = "spyder";
+-  version = "5.3.0";
++  version = "5.3.2";
  
-   disabled = pythonOlder "3.6";
-@@ -38,8 +38,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "sphinx-doc";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-Lw9yZWCQpt02SL/McWPcyFRfVhQHC0TejcYRbVw+VxY=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-kdwznYvs4szhC+qoL2Zsib9cU69fag1KhCXl8qIGkZU=";
-     postFetch = ''
-       cd $out
-       mv tests/roots/test-images/testimäge.png \
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
  
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "docutils>=0.14,<0.18" "docutils>=0.14"
-+      --replace "docutils>=0.14,<0.19" "docutils>=0.14"
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-ggCFvYUdUm5fVSpTZoN/OhNPJAQOyehwrQprYTzprbc=";
++    sha256 = "sha256-KJkamNMXr4Mi9Y6B7aKExoiqWKoExCFlELChCrQL6mQ=";
+   };
  
-     # remove impurity caused by date inclusion
-     # https://github.com/sphinx-doc/sphinx/blob/master/setup.cfg#L4-L6
+   nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
