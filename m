@@ -1,17 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.100 -> 1.1.181
-Date: Fri, 15 Jul 2022 12:30:54 +0000
-Message-ID: <181263.c1185499112@nixpkgs.nixlore.dev>
-In-Reply-To: <181263@nixpkgs.nixlore.dev>
-References: <181263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dialect: init at 2.0.1
+Date: Fri, 15 Jul 2022 13:11:21 +0000
+Message-ID: <181424.c1185531490@nixpkgs.nixlore.dev>
+In-Reply-To: <181424@nixpkgs.nixlore.dev>
+References: <181424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181263#issuecomment-1185499112
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181424#issuecomment-1185531490
+X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah it was a different maintainer that removed it
-
- 👍 LGTM
+I can start the binary now, but when trying to translate something, I face the following error:
+```
+ERROR:root:Response has failed: TLS support is not available
+```
+Maybe this is a network issue, will try again when I am at home...
