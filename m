@@ -1,41 +1,33 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "hcur" <hcur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wkhtmltopdf-bin: add support for Linux
-Date: Fri, 15 Jul 2022 23:20:03 +0000
-Message-ID: <181407.rc922573179@nixpkgs.nixlore.dev>
-In-Reply-To: <181407.rc920651296@nixpkgs.nixlore.dev>
-References: <181407@nixpkgs.nixlore.dev> <181407.rc920651296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] warpd: init at 1.3.2
+Date: Fri, 15 Jul 2022 23:20:18 +0000
+Message-ID: <181300.rc922573233@nixpkgs.nixlore.dev>
+In-Reply-To: <181300.rc922537216@nixpkgs.nixlore.dev>
+References: <181300@nixpkgs.nixlore.dev> <181300.rc922537216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181407#discussion_r922573179
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181300#discussion_r922573233
+X-GitHub-Login: hcur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix b/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
-> @@ -1,28 +1,81 @@
+> diff --git a/pkgs/applications/misc/warpd/default.nix b/pkgs/applications/misc/warpd/default.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> +      (getLib gcc-unwrapped)
-> +      (getLib libjpeg8)
-> +      (getLib libpng)
-> +    ];
 > +
-> +    unpackPhase = "tar -xf $src";
+> +  postPatch = ''
+> +    substituteInPlace Makefile \
+> +      --replace 'install -m644 warpd.1.gz $(DESTDIR)$(PREFIX)/share/man/man1' 'install -D -m644 warpd.1.gz -t $(DESTDIR)$(PREFIX)/share/man/man1'
 > +
-> +    installPhase = ''
+> +    substituteInPlace Makefile \
+> +      --replace 'install -m755 bin/warpd $(DESTDIR)$(PREFIX)/bin/' 'install -D -m755 bin/warpd -t $(DESTDIR)$(PREFIX)/bin/'
+> +  '';
 
-I meant an approach that's not built into mkDerivation. Something like:
-```
-let darwinAttrs.... linuxAttrs....
-  installDirs = if isDarwin then "bin include lib share" else "usr/bin usr/include usr/lib usr/share";
-in
-stdenv.mkDerivation ({
-...
-  installPhase = ''
-    runHook preInstall
-    mkdir -p $out
-    cp -r ${installDirs} $out/
-    runHook postInstall
-  '';
-```
-I don't know if that's better than repeating the whole installPhase twice... just something to think about.
+This by itself won't build---investigating `install`'s man page, -D doesn't build the last directory unless `-t` is passed too:
+
+       -D     create all leading components of DEST except the last, or
+              all components of --target-directory, then copy SOURCE to
+              DEST
+
+so I added a bit in the commit to replace the install paths with a `-t` prefix, being careful not to replace them throughout every occurrence in the Makefile :)
