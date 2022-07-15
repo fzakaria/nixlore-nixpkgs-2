@@ -1,27 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/services/jenkins: Introduce declarative credentials management
-Date: Fri, 15 Jul 2022 09:01:35 +0000
-Message-ID: <121958.rc921966583@nixpkgs.nixlore.dev>
-In-Reply-To: <121958.patch.46180e30bf8e@nixpkgs.nixlore.dev>
-References: <121958@nixpkgs.nixlore.dev> <121958.patch.46180e30bf8e@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jul 2022 09:05:50 +0000
+Message-ID: <121958.c1185339579@nixpkgs.nixlore.dev>
+In-Reply-To: <121958@nixpkgs.nixlore.dev>
+References: <121958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121958#discussion_r921966583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121958#issuecomment-1185339579
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/jenkins/credentials.nix b/nixos/modules/services/continuous-integration/jenkins/credentials.nix
-> @@ -0,0 +1,247 @@
-> [...]
-> +        JENKINS_URL =
-> +          "http://${jenkinsCfg.listenAddress}:${toString jenkinsCfg.port}${jenkinsCfg.prefix}";
-> +      };
-> +
-> +      script =
-> +        let
-> +          _jenkinsCLI = {
-> +            auth = "-auth admin:\"$(cat ${jenkinsCfg.home}/secrets/initialAdminPassword)\"";
+> There is a plugin to manage credentials: https://plugins.jenkins.io/credentials/. Useful to get stuff from SCMs, sign releases, and so on.
 
-TODO: Check that initialAdminPassword gets created if `-Djenkins.install.runSetupWizard=false` is used.
+So this change depends on users having that plugin already installed? And currently that means imperatively installing the credentials plugin? Maybe we should get declarative plugin support in jenkins first?
