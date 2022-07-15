@@ -1,29 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] darkman: init at 1.3.1
-Date: Fri, 15 Jul 2022 14:38:34 +0000
-Message-ID: <181164.rc922231600@nixpkgs.nixlore.dev>
-In-Reply-To: <181164.patch.f8f58a16dbfe@nixpkgs.nixlore.dev>
-References: <181164@nixpkgs.nixlore.dev> <181164.patch.f8f58a16dbfe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord-canary: 0.0.135 -> 0.0.136
+Date: Fri, 15 Jul 2022 14:40:28 +0000
+Message-ID: <181545.rc922233343@nixpkgs.nixlore.dev>
+In-Reply-To: <181545.patch.678421766322@nixpkgs.nixlore.dev>
+References: <181545@nixpkgs.nixlore.dev> <181545.patch.678421766322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181164#discussion_r922231600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181545#discussion_r922233343
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/darkman/default.nix b/pkgs/applications/misc/darkman/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +
-> +  passthru.updateScript = nix-update-script {
-> +    attrPath = pname;
-> +  };
-> +
-> +  meta = with lib; {
-> +    description =
-> +      "Framework for dark-mode and light-mode transitions on Linux desktop";
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+> @@ -30,7 +30,7 @@ let
+>        canary = fetchurl {
+>          url =
+>            "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
 
 ```suggestion
-    description = "Framework for dark-mode and light-mode transitions on Linux desktop";
+        url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
 ```
