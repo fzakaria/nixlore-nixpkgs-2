@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyterlab_server: create temp home for tests
-Date: Sat, 16 Jul 2022 22:14:43 +0000
-Message-ID: <179564.c1186307411@nixpkgs.nixlore.dev>
-In-Reply-To: <179564@nixpkgs.nixlore.dev>
-References: <179564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/61] go,goBuildModules: bump default go version to 1.18
+Date: Sat, 16 Jul 2022 22:18:21 +0000
+Message-ID: <179622.c1186308501@nixpkgs.nixlore.dev>
+In-Reply-To: <179622@nixpkgs.nixlore.dev>
+References: <179622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179564#issuecomment-1186307411
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179622#issuecomment-1186308501
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #181769 for `release-22.05`.
+really? ufff...
