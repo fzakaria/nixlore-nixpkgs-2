@@ -1,17 +1,28 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/modules/flake/source-info: new module
-Date: Sat, 16 Jul 2022 10:39:11 +0000
-Message-ID: <179772.c1186148349@nixpkgs.nixlore.dev>
-In-Reply-To: <179772@nixpkgs.nixlore.dev>
-References: <179772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcppt: 3.5.0 -> 4.2.1
+Date: Sat, 16 Jul 2022 11:55:38 +0000
+Message-ID: <179711.rc922672131@nixpkgs.nixlore.dev>
+In-Reply-To: <179711.patch.4e434dc70094@nixpkgs.nixlore.dev>
+References: <179711@nixpkgs.nixlore.dev> <179711.patch.4e434dc70094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179772#issuecomment-1186148349
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179711#discussion_r922672131
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Implementation lgtm. I think we'll need to create a section in the NixOS manual as well.  There currently isn't one, but that's going to be a problem when flakes are released.  If we're going to write those docs last minute, they'll be incomplete, and probably skip over this feature.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6019,7 +6019,9 @@ with pkgs;
+>  
+>    fcitx5-table-other = callPackage ../tools/inputmethods/fcitx5/fcitx5-table-other.nix { };
+>  
+> -  fcppt = callPackage ../development/libraries/fcppt { };
+> +  fcppt = callPackage ../development/libraries/fcppt {
+> +    stdenv = if stdenv.targetPlatform.isAarch64 then gcc10Stdenv else stdenv;
 
-I just checked that the missing docs were not only flakes for NixOS but also flakes for Nix. But, unfortunately, writing a whole bunch of such docs is out of my reach right now.  Hence I added a section for this feature but did not integrate it into the current NixOS manual. This way, someone will notice that it is there in the future.
+I'm not very familiar with c++, but changing the stdenv in a c++ library will make it incompatible with other c++ libraries, right ? So it would be impossible to use fcppt with boost (which is an intented use case as far as I can tell)
+
+I suspect you chose gcc10 because aarch64 is still on gcc 9 which does not support all of c++20 yet, in this case there does not seem to be any good solution (apart from keeping the current version for aarch64).
+
+In the end you are the maintainer so I leave the decision up to you.
