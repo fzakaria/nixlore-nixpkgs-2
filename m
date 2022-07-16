@@ -1,38 +1,39 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] gvm-libs: fix build with libxcrypt
-Date: Sat, 16 Jul 2022 21:06:54 +0000
-Message-ID: <181764.patch.15f6c0a3557c@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] snis: fix build with libxcrypt
+Date: Sat, 16 Jul 2022 21:06:55 +0000
+Message-ID: <181764.patch.8dde32e4147d@nixpkgs.nixlore.dev>
 In-Reply-To: <181764@nixpkgs.nixlore.dev>
 References: <181764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181764/commits/15f6c0a3557c4246178dbae5640a9c1cd9da2874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181764/commits/8dde32e4147d15e788ef2460e8672048bcf3c016
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gvm-libs/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/games/snis/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gvm-libs/default.nix b/pkgs/development/libraries/gvm-libs/default.nix
-index a141d36e3300..ba08fc61f568 100644
---- a/pkgs/development/libraries/gvm-libs/default.nix
-+++ b/pkgs/development/libraries/gvm-libs/default.nix
-@@ -12,6 +12,7 @@
- , libpcap
- , libssh
- , libuuid
+diff --git a/pkgs/games/snis/default.nix b/pkgs/games/snis/default.nix
+index ed09ed46eff5..b74fef451820 100644
+--- a/pkgs/games/snis/default.nix
++++ b/pkgs/games/snis/default.nix
+@@ -18,6 +18,7 @@
+ , sox
+ , libopus
+ , openscad
 +, libxcrypt
- , libxml2
- , pkg-config
- , zlib
-@@ -46,6 +47,7 @@ stdenv.mkDerivation rec {
-     libpcap
-     libssh
-     libuuid
-+    libxcrypt
-     libxml2
-     zlib
-   ];
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -46,7 +47,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   nativeBuildInputs = [ pkg-config openscad makeWrapper ];
+-  buildInputs = [ coreutils portaudio libbsd libpng libvorbis SDL2 lua5_2 glew openssl picotts sox alsa-utils libopus ];
++  buildInputs = [ coreutils portaudio libbsd libpng libvorbis SDL2 lua5_2 glew openssl picotts sox alsa-utils libopus libxcrypt ];
+ 
+   postBuild = ''
+     make models -j$NIX_BUILD_CORES
