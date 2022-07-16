@@ -1,17 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "mariaa144" <mariaa144@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boulder: 2022-07-05 -> 2022-07-11
-Date: Sat, 16 Jul 2022 10:19:47 +0000
-Message-ID: <181670.r1040978808@nixpkgs.nixlore.dev>
-In-Reply-To: <181670@nixpkgs.nixlore.dev>
-References: <181670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-zfs: init at 2.0
+Date: Sat, 16 Jul 2022 10:20:24 +0000
+Message-ID: <181596.rc922662583@nixpkgs.nixlore.dev>
+In-Reply-To: <181596.rc922614590@nixpkgs.nixlore.dev>
+References: <181596@nixpkgs.nixlore.dev> <181596.rc922614590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181670#pullrequestreview-1040978808
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181596#discussion_r922662583
+X-GitHub-Login: mariaa144
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/monitoring/nagios/plugins/zfs.nix b/pkgs/servers/monitoring/nagios/plugins/zfs.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ python3 zfs sudo ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    substituteInPlace ${pname}.py \
 
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+I can do that but what is the reason?
