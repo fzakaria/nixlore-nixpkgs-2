@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python310Packages.dm-haiku: 0.0.6 -> 0.0.7
-Date: Sat, 16 Jul 2022 07:11:00 +0000
-Message-ID: <181326.c1186105411@nixpkgs.nixlore.dev>
-In-Reply-To: <181326@nixpkgs.nixlore.dev>
-References: <181326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nextcord: fix issue with loading libopus
+Date: Sat, 16 Jul 2022 07:18:04 +0000
+Message-ID: <181539.r1040964202@nixpkgs.nixlore.dev>
+In-Reply-To: <181539@nixpkgs.nixlore.dev>
+References: <181539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181326#issuecomment-1186105411
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181539#pullrequestreview-1040964202
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for reviewing, integrated the changes :)
+Approved.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
