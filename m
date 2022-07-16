@@ -1,22 +1,15 @@
-From: "wozeparrot" <wozeparrot@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plistwatch: init at unstable-2020-12-22
-Date: Sat, 16 Jul 2022 03:00:06 +0000
-Message-ID: <180888.rc922617460@nixpkgs.nixlore.dev>
-In-Reply-To: <180888@nixpkgs.nixlore.dev>
-References: <180888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] convco: 0.3.10 -> 0.3.11
+Date: Sat, 16 Jul 2022 03:54:53 +0000
+Message-ID: <181043.merged.1657943693@nixpkgs.nixlore.dev>
+In-Reply-To: <181043@nixpkgs.nixlore.dev>
+References: <181043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180888#discussion_r922617460
-X-GitHub-Login: wozeparrot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181043
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4682,6 +4682,12 @@
->      githubId = 1447245;
->      name = "Robin Gloster";
->    };
-> +  gnd = {
-
-This should be done in a separate commit.
+Merged into master as d70eb004c0acd5bda18d2838008742548e0754ff.
