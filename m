@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_inkscape:_1.2_=E2=86=92_1.2.1?=
-Date: Sat, 16 Jul 2022 06:34:34 +0000
-Message-ID: <181650.merged.1657953274@nixpkgs.nixlore.dev>
-In-Reply-To: <181650@nixpkgs.nixlore.dev>
-References: <181650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers: update 2022-07-16
+Date: Sat, 16 Jul 2022 06:39:16 +0000
+Message-ID: <181692.merged.1657953556@nixpkgs.nixlore.dev>
+In-Reply-To: <181692@nixpkgs.nixlore.dev>
+References: <181692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181650
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181692
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b775740ba263bd9a8eb5137b5edc1b92a24770af.
+Merged into master as 703266a81686195394fec7b3f05445ef3c0207bf.
