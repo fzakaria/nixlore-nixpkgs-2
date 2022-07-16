@@ -1,42 +1,125 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] crosvm: precompile seccomp policy files
-Date: Sat, 16 Jul 2022 14:46:12 +0000
-Message-ID: <181736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] minijail-tools: move constants.json from minijail
+Date: Sat, 16 Jul 2022 14:46:13 +0000
+Message-ID: <181736.patch.7bee4b2d1676@nixpkgs.nixlore.dev>
+In-Reply-To: <181736@nixpkgs.nixlore.dev>
+References: <181736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181736/commits/7bee4b2d1676d013e8c1c14285f9fc00c87a542f
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+It makes more sense to keep constants.json in the minijail package,
+because that's where the tool that consumes it,
+compile_seccomp_policy, lives.  By having it in this package, we can
+set it as the default location for compile_seccomp_policy, which means
+it shouldn't ever even need to be specified on the command
+line (although it still can be).  And we can hook into the
+cross-compilation machinery to get it to automatically use the
+constants for the right architecture.
 
-This saves crosvm having to compile them at runtime, and allows us to
-catch more errors at build time.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I've also changed from generating constants.json by running a test
+program in qemu-user to generating it from LLVM IR, which will save a
+huge QEMU build dependency.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181736
-base-commit: d2ac16d35a7a30a59d46e4ff480ad28fb03cd3e6
+ pkgs/tools/system/minijail/default.nix | 21 +------------------
+ pkgs/tools/system/minijail/tools.nix   | 29 +++++++++++++++++++++++++-
+ 2 files changed, 29 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/tools/system/minijail/default.nix b/pkgs/tools/system/minijail/default.nix
+index bf2c6adf76a4..73f8cad580a5 100644
+--- a/pkgs/tools/system/minijail/default.nix
++++ b/pkgs/tools/system/minijail/default.nix
+@@ -1,13 +1,4 @@
+-{ stdenv, lib, fetchFromGitiles, glibc, libcap, qemu }:
+-
+-let
+-  dumpConstants =
+-    if stdenv.buildPlatform == stdenv.hostPlatform then "./dump_constants"
+-    else if stdenv.hostPlatform.isAarch32 then "qemu-arm dump_constants"
+-    else if stdenv.hostPlatform.isAarch64 then "qemu-aarch64 dump_constants"
+-    else if stdenv.hostPlatform.isx86_64 then "qemu-x86_64 dump_constants"
+-    else throw "Unsupported host platform";
+-in
++{ stdenv, lib, fetchFromGitiles, libcap }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "minijail";
+@@ -19,24 +10,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-OpwzISZ5iZNQvJAX7UJJ4gELEaVfcQgY9cqMM0YvBzc=";
+   };
+ 
+-  nativeBuildInputs =
+-    lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) qemu;
+   buildInputs = [ libcap ];
+ 
+   makeFlags = [ "ECHO=echo" "LIBDIR=$(out)/lib" ];
+-  dumpConstantsFlags = lib.optional (stdenv.hostPlatform.libc == "glibc")
+-    "LDFLAGS=-L${glibc.static}/lib";
+ 
+   postPatch = ''
+     substituteInPlace Makefile --replace /bin/echo echo
+     patchShebangs platform2_preinstall.sh
+   '';
+ 
+-  postBuild = ''
+-    make $makeFlags $buildFlags $dumpConstantsFlags dump_constants
+-    ${dumpConstants} > constants.json
+-  '';
+-
+   installPhase = ''
+     ./platform2_preinstall.sh ${version} $out/include/chromeos
+ 
+@@ -47,7 +29,6 @@ stdenv.mkDerivation rec {
+     cp -v *.pc $out/lib/pkgconfig
+     cp -v libminijail.h scoped_minijail.h $out/include/chromeos
+     cp -v minijail0 $out/bin
+-    cp -v constants.json $out/share/minijail
+   '';
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/tools/system/minijail/tools.nix b/pkgs/tools/system/minijail/tools.nix
+index 875ea0dbff95..caaba84c0833 100644
+--- a/pkgs/tools/system/minijail/tools.nix
++++ b/pkgs/tools/system/minijail/tools.nix
+@@ -1,9 +1,36 @@
+-{ buildPythonApplication, lib, minijail }:
++{ lib, stdenv, buildPythonApplication, pkgsBuildTarget, python, minijail }:
++
++let
++  targetClang = pkgsBuildTarget.targetPackages.clangStdenv.cc;
++in
+ 
+ buildPythonApplication {
+   pname = "minijail-tools";
+   inherit (minijail) version src;
+ 
++  postPatch = ''
++    substituteInPlace Makefile --replace /bin/echo echo
++  '';
++
++  postConfigure = ''
++    substituteInPlace tools/compile_seccomp_policy.py \
++        --replace "'constants.json'" "'$out/share/constants.json'"
++  '';
++
++  preBuild = ''
++    make libconstants.gen.c libsyscalls.gen.c
++    ${targetClang}/bin/${targetClang.targetPrefix}cc -S -emit-llvm \
++        libconstants.gen.c libsyscalls.gen.c
++    ${python.pythonForBuild.interpreter} tools/generate_constants_json.py \
++        --output constants.json \
++        libconstants.gen.ll libsyscalls.gen.ll
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share
++    cp -v constants.json $out/share/constants.json
++  '';
++
+   meta = with lib; {
+     homepage = "https://android.googlesource.com/platform/external/minijail/+/refs/heads/master/tools/";
+     description = "A set of tools for minijail";
