@@ -1,19 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.0.15 -> 11.5
-Date: Sat, 16 Jul 2022 12:42:06 +0000
-Message-ID: <181725.c1186175111@nixpkgs.nixlore.dev>
-In-Reply-To: <181725@nixpkgs.nixlore.dev>
-References: <181725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyodbc: 4.0.32 -> 4.0.34
+Date: Sat, 16 Jul 2022 12:44:07 +0000
+Message-ID: <181668.merged.1657975447@nixpkgs.nixlore.dev>
+In-Reply-To: <181668@nixpkgs.nixlore.dev>
+References: <181668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181725#issuecomment-1186175111
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181668
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tor-browser-bundle-bin
+Merged into master as 67b02d983e09ef2d5f0984d6ad60e54faf976429.
