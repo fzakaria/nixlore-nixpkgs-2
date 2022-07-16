@@ -1,125 +1,68 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] minijail-tools: move constants.json from minijail
-Date: Sat, 16 Jul 2022 14:46:13 +0000
-Message-ID: <181736.patch.7bee4b2d1676@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] crosvm: precompile seccomp policy files
+Date: Sat, 16 Jul 2022 14:46:14 +0000
+Message-ID: <181736.patch.b2b2c7a773b3@nixpkgs.nixlore.dev>
 In-Reply-To: <181736@nixpkgs.nixlore.dev>
 References: <181736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181736/commits/7bee4b2d1676d013e8c1c14285f9fc00c87a542f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181736/commits/b2b2c7a773b3075f483a901d718b39866a15f771
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It makes more sense to keep constants.json in the minijail package,
-because that's where the tool that consumes it,
-compile_seccomp_policy, lives.  By having it in this package, we can
-set it as the default location for compile_seccomp_policy, which means
-it shouldn't ever even need to be specified on the command
-line (although it still can be).  And we can hook into the
-cross-compilation machinery to get it to automatically use the
-constants for the right architecture.
-
-I've also changed from generating constants.json by running a test
-program in qemu-user to generating it from LLVM IR, which will save a
-huge QEMU build dependency.
+This saves crosvm having to compile them at runtime, and allows us to
+catch more errors at build time.
 ---
- pkgs/tools/system/minijail/default.nix | 21 +------------------
- pkgs/tools/system/minijail/tools.nix   | 29 +++++++++++++++++++++++++-
- 2 files changed, 29 insertions(+), 21 deletions(-)
+ .../virtualization/crosvm/default.nix             | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/system/minijail/default.nix b/pkgs/tools/system/minijail/default.nix
-index bf2c6adf76a4..73f8cad580a5 100644
---- a/pkgs/tools/system/minijail/default.nix
-+++ b/pkgs/tools/system/minijail/default.nix
-@@ -1,13 +1,4 @@
--{ stdenv, lib, fetchFromGitiles, glibc, libcap, qemu }:
--
--let
--  dumpConstants =
--    if stdenv.buildPlatform == stdenv.hostPlatform then "./dump_constants"
--    else if stdenv.hostPlatform.isAarch32 then "qemu-arm dump_constants"
--    else if stdenv.hostPlatform.isAarch64 then "qemu-aarch64 dump_constants"
--    else if stdenv.hostPlatform.isx86_64 then "qemu-x86_64 dump_constants"
--    else throw "Unsupported host platform";
--in
-+{ stdenv, lib, fetchFromGitiles, libcap }:
+diff --git a/pkgs/applications/virtualization/crosvm/default.nix b/pkgs/applications/virtualization/crosvm/default.nix
+index 8309b856936c..6b9143c776e3 100644
+--- a/pkgs/applications/virtualization/crosvm/default.nix
++++ b/pkgs/applications/virtualization/crosvm/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, rustPlatform, fetchgit
+-, pkg-config, wayland-scanner
++, minijail-tools, pkg-config, wayland-scanner
+ , libcap, libdrm, libepoxy, minijail, virglrenderer, wayland, wayland-protocols
+ , linux
+ }:
+@@ -29,7 +29,7 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "minijail";
-@@ -19,24 +10,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-OpwzISZ5iZNQvJAX7UJJ4gELEaVfcQgY9cqMM0YvBzc=";
-   };
+     cargoLock.lockFile = ./Cargo.lock;
  
--  nativeBuildInputs =
--    lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) qemu;
-   buildInputs = [ libcap ];
+-    nativeBuildInputs = [ pkg-config wayland-scanner ];
++    nativeBuildInputs = [ minijail-tools pkg-config wayland-scanner ];
  
-   makeFlags = [ "ECHO=echo" "LIBDIR=$(out)/lib" ];
--  dumpConstantsFlags = lib.optional (stdenv.hostPlatform.libc == "glibc")
--    "LDFLAGS=-L${glibc.static}/lib";
+     buildInputs = [
+       libcap libdrm libepoxy minijail virglrenderer wayland wayland-protocols
+@@ -37,19 +37,24 @@ in
  
-   postPatch = ''
-     substituteInPlace Makefile --replace /bin/echo echo
-     patchShebangs platform2_preinstall.sh
-   '';
+     postPatch = ''
+       cp ${./Cargo.lock} Cargo.lock
+-      sed -i "s|/usr/share/policy/crosvm/|$out/share/policy/|g" \
+-             seccomp/*/*.policy
++      sed -i "s|/usr/share/policy/crosvm/|$PWD/seccomp/${arch}/|g" \
++          seccomp/${arch}/*.policy
+     '';
  
--  postBuild = ''
--    make $makeFlags $buildFlags $dumpConstantsFlags dump_constants
--    ${dumpConstants} > constants.json
--  '';
--
-   installPhase = ''
-     ./platform2_preinstall.sh ${version} $out/include/chromeos
- 
-@@ -47,7 +29,6 @@ stdenv.mkDerivation rec {
-     cp -v *.pc $out/lib/pkgconfig
-     cp -v libminijail.h scoped_minijail.h $out/include/chromeos
-     cp -v minijail0 $out/bin
--    cp -v constants.json $out/share/minijail
-   '';
- 
-   enableParallelBuilding = true;
-diff --git a/pkgs/tools/system/minijail/tools.nix b/pkgs/tools/system/minijail/tools.nix
-index 875ea0dbff95..caaba84c0833 100644
---- a/pkgs/tools/system/minijail/tools.nix
-+++ b/pkgs/tools/system/minijail/tools.nix
-@@ -1,9 +1,36 @@
--{ buildPythonApplication, lib, minijail }:
-+{ lib, stdenv, buildPythonApplication, pkgsBuildTarget, python, minijail }:
+     preBuild = ''
+       export DEFAULT_SECCOMP_POLICY_DIR=$out/share/policy
 +
-+let
-+  targetClang = pkgsBuildTarget.targetPackages.clangStdenv.cc;
-+in
++      for policy in seccomp/${arch}/*.policy; do
++          compile_seccomp_policy \
++              --default-action trap $policy ''${policy%.policy}.bpf
++      done
+     '';
  
- buildPythonApplication {
-   pname = "minijail-tools";
-   inherit (minijail) version src;
+     buildFeatures = [ "default" "virgl_renderer" "virgl_renderer_next" ];
  
-+  postPatch = ''
-+    substituteInPlace Makefile --replace /bin/echo echo
-+  '';
-+
-+  postConfigure = ''
-+    substituteInPlace tools/compile_seccomp_policy.py \
-+        --replace "'constants.json'" "'$out/share/constants.json'"
-+  '';
-+
-+  preBuild = ''
-+    make libconstants.gen.c libsyscalls.gen.c
-+    ${targetClang}/bin/${targetClang.targetPrefix}cc -S -emit-llvm \
-+        libconstants.gen.c libsyscalls.gen.c
-+    ${python.pythonForBuild.interpreter} tools/generate_constants_json.py \
-+        --output constants.json \
-+        libconstants.gen.ll libsyscalls.gen.ll
-+  '';
-+
-+  postInstall = ''
-+    mkdir -p $out/share
-+    cp -v constants.json $out/share/constants.json
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://android.googlesource.com/platform/external/minijail/+/refs/heads/master/tools/";
-     description = "A set of tools for minijail";
+     postInstall = ''
+       mkdir -p $out/share/policy/
+-      cp seccomp/${arch}/* $out/share/policy/
++      cp -v seccomp/${arch}/*.bpf $out/share/policy/
+     '';
+ 
+     CROSVM_CARGO_TEST_KERNEL_BINARY =
