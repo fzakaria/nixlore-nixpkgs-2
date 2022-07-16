@@ -1,20 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: fix build on pvgrub
-Date: Sat, 16 Jul 2022 08:39:52 +0000
-Message-ID: <181639.c1186121486@nixpkgs.nixlore.dev>
-In-Reply-To: <181639@nixpkgs.nixlore.dev>
-References: <181639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyodbc: 4.0.32 -> 4.0.34
+Date: Sat, 16 Jul 2022 08:42:18 +0000
+Message-ID: <181668.r1040970603@nixpkgs.nixlore.dev>
+In-Reply-To: <181668@nixpkgs.nixlore.dev>
+References: <181668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181639#issuecomment-1186121486
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181668#pullrequestreview-1040970603
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 181639` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- grub2_pvgrub_image
-- grub2_xen
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
