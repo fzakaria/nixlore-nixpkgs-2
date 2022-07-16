@@ -1,51 +1,43 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] minijail: 17 -> 18
-Date: Sat, 16 Jul 2022 15:12:10 +0000
-Message-ID: <181739.patch.26b8b8ecbc64@nixpkgs.nixlore.dev>
-In-Reply-To: <181739@nixpkgs.nixlore.dev>
-References: <181739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pydantic: fix using lib.optionalString
+Date: Sat, 16 Jul 2022 15:27:22 +0000
+Message-ID: <181740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181739/commits/26b8b8ecbc64e1faaf4fd6b29f1d5be9dc165774
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181740
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/minijail/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/system/minijail/default.nix b/pkgs/tools/system/minijail/default.nix
-index 9877051673c4..bf2c6adf76a4 100644
---- a/pkgs/tools/system/minijail/default.nix
-+++ b/pkgs/tools/system/minijail/default.nix
-@@ -11,24 +11,24 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "minijail";
--  version = "17";
-+  version = "18";
- 
-   src = fetchFromGitiles {
-     url = "https://android.googlesource.com/platform/external/minijail";
-     rev = "linux-v${version}";
--    sha256 = "1j65h50wa39m6qvgnh1pf59fv9jdsdbc6a6c1na7y0rgljxhmdzv";
-+    sha256 = "sha256-OpwzISZ5iZNQvJAX7UJJ4gELEaVfcQgY9cqMM0YvBzc=";
-   };
- 
-   nativeBuildInputs =
-     lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) qemu;
-   buildInputs = [ libcap ];
- 
--  makeFlags = [ "LIBDIR=$(out)/lib" ];
-+  makeFlags = [ "ECHO=echo" "LIBDIR=$(out)/lib" ];
-   dumpConstantsFlags = lib.optional (stdenv.hostPlatform.libc == "glibc")
-     "LDFLAGS=-L${glibc.static}/lib";
- 
-   postPatch = ''
--    substituteInPlace common.mk --replace /bin/echo echo
-+    substituteInPlace Makefile --replace /bin/echo echo
-     patchShebangs platform2_preinstall.sh
-   '';
- 
+Fixes cases where `lib.optionalString` should be used instead of `lib.optionals`.
+
+See #181311
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181740
+base-commit: 1224622646cb038de84f6bb970bd4aab032ee2c1
