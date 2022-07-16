@@ -1,33 +1,41 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/stdenv/linux: add mips64el bootstrap-files
-Date: Sat, 16 Jul 2022 06:01:04 +0000
-Message-ID: <180223.c1186097307@nixpkgs.nixlore.dev>
+Date: Sat, 16 Jul 2022 08:41:43 +0000
+Message-ID: <180223.c1186121836@nixpkgs.nixlore.dev>
 In-Reply-To: <180223@nixpkgs.nixlore.dev>
 References: <180223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180223#issuecomment-1186097307
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180223#issuecomment-1186121836
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They should be up :)
+Thanks @lovesegfault, I was able to verify with the commands below.
 
-```console
-$ aws s3 cp --recursive --acl public-read /nix/store/aw3dmsrh22831l83vi3q9apg9qi3x8ms-stdenv-bootstrap-tools-mips64el-unknown-linux-gnuabi64/on-server/ s3://nixpkgs-tarballs/stdenv-linux/mips64el/ef3fe254f3c59455386bc92fe84164f9679b92b1/
-upload: ../../../../nix/store/aw3dmsrh22831l83vi3q9apg9qi3x8ms-stdenv-bootstrap-tools-mips64el-unknown-linux-gnuabi64/on-server/busybox to s3://nixpkgs-tarballs/stdenv-linux/mips64el/ef3fe254f3c59455386bc92fe84164f9679b92b1/busybox
-upload: ../../../../nix/store/aw3dmsrh22831l83vi3q9apg9qi3x8ms-stdenv-bootstrap-tools-mips64el-unknown-linux-gnuabi64/on-server/bootstrap-tools.tar.xz to s3://nixpkgs-tarballs/stdenv-linux/mips64el/ef3fe254f3c59455386bc92fe84164f9679b92b1/bootstrap-tools.tar.xz
+This PR is ready to merge.  Nixpkgs is now capable of bootstrapping itself on a fifth architecture.
+```
+git fetch https://github.com/NixOS/nixpkgs/ pull/180223/head
+git checkout FETCH_HEAD
 
-$ aws s3 ls --recursive s3://nixpkgs-tarballs/stdenv-linux/mips64el/
-2022-07-16 01:57:13   21346844 stdenv-linux/mips64el/ef3fe254f3c59455386bc92fe84164f9679b92b1/bootstrap-tools.tar.xz
-2022-07-16 01:57:13     256648 stdenv-linux/mips64el/ef3fe254f3c59455386bc92fe84164f9679b92b1/busybox
+git fetch https://github.com/NixOS/nixpkgs/ pull/181160/head && git cherry-pick FETCH_HEAD
+git fetch https://github.com/NixOS/nixpkgs/ pull/181654/head && git cherry-pick FETCH_HEAD
+git fetch https://github.com/NixOS/nixpkgs/ pull/161159/head && git cherry-pick FETCH_HEAD
 
-$ aws s3 cp --recursive s3://nixpkgs-tarballs/stdenv-linux/mips64el/ ./                                            
-download: s3://nixpkgs-tarballs/stdenv-linux/mips64el/ef3fe254f3c59455386bc92fe84164f9679b92b1/busybox to ef3fe254f3c59455386bc92fe84164f9679b92b1/busybox
-download: s3://nixpkgs-tarballs/stdenv-linux/mips64el/ef3fe254f3c59455386bc92fe84164f9679b92b1/bootstrap-tools.tar.xz to ef3fe254f3c59455386bc92fe84164f9679b92b1/bootstrap-tools.tar.xz
+nix build -L $(nix-instantiate - <<\EOF
+with import <nixpkgs> { }; nix.override {
 
-$ sha256sum ef3fe254f3c59455386bc92fe84164f9679b92b1/*
-b53823797a5dd988277cfe09bd1b8ed1b5ddda3f06ab305c779ec9237c07f71d  ef3fe254f3c59455386bc92fe84164f9679b92b1/bootstrap-tools.tar.xz
-598e05abb69b2c1a0db46585cd2131212077c0937ce2a665daf3811f059ae767  ef3fe254f3c59455386bc92fe84164f9679b92b1/busybox
+ # aws-sdk-cpp broke on mips sometime in the past three months
+ withAWS = false;
+
+ # nlohmann_json tests broke on mips sometime in the past three months
+ nlohmann_json = nlohmann_json.overrideAttrs (_: { doCheck=false; });
+
+ # to avoid having to build all of Rust
+ enableDocumentation = false;
+
+}
+EOF
+)
 ```
