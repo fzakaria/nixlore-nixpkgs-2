@@ -1,22 +1,27 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam2json: init at v0.2
-Date: Sat, 16 Jul 2022 20:45:38 +0000
-Message-ID: <181758.rc922719710@nixpkgs.nixlore.dev>
-In-Reply-To: <181758.rc922719492@nixpkgs.nixlore.dev>
-References: <181758@nixpkgs.nixlore.dev> <181758.rc922719492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jack-autoconnect: init at unstable-2021-02-01
+Date: Sat, 16 Jul 2022 20:49:02 +0000
+Message-ID: <181678.rc922719979@nixpkgs.nixlore.dev>
+In-Reply-To: <181678.rc922617998@nixpkgs.nixlore.dev>
+References: <181678@nixpkgs.nixlore.dev> <181678.rc922617998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181758#discussion_r922719710
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181678#discussion_r922719979
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13938,6 +13938,8 @@ with pkgs;
->  
->    opam-installer = callPackage ../development/tools/ocaml/opam/installer.nix { };
->  
-> +  inherit (ocamlPackages) opam2json;
+> diff --git a/pkgs/applications/audio/jack-autoconnect/default.nix b/pkgs/applications/audio/jack-autoconnect/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ qtbase libjack2 ];
+> +  nativeBuildInputs = [ pkg-config qmake ];
+> +
+> +  installPhase = ''
+> +    mkdir -p -- "$out/bin"
+> +    cp -- jack_autoconnect "$out/bin"
 
-Like this?
+Fair enough, good points.
