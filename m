@@ -1,27 +1,24 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] seer: init at 1.7
-Date: Sat, 16 Jul 2022 01:58:53 +0000
-Message-ID: <181470.rc922609281@nixpkgs.nixlore.dev>
-In-Reply-To: <181470.rc921706964@nixpkgs.nixlore.dev>
-References: <181470@nixpkgs.nixlore.dev> <181470.rc921706964@nixpkgs.nixlore.dev>
+Date: Sat, 16 Jul 2022 02:01:33 +0000
+Message-ID: <181470.rc922610277@nixpkgs.nixlore.dev>
+In-Reply-To: <181470.patch.2ba6470a2b4c@nixpkgs.nixlore.dev>
+References: <181470@nixpkgs.nixlore.dev> <181470.patch.2ba6470a2b4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181470#discussion_r922609281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181470#discussion_r922610277
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/seer/default.nix b/pkgs/development/tools/misc/seer/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "epasveer";
-> +    repo = "seer";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-/EuXit1kHW2cdqa5BJEj29Wu3WafVZb6DpPnIg2tDP0=";
-> +  };
-> +
-> +  sourceRoot = "source/src";
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4337,6 +4337,15 @@
+>      githubId = 405105;
+>      name = "Dustin Frisch";
+>    };
+> +  foolnotion = {
 
-This is not an "in-source build" because Nixpkgs takes care of it, automatically creating an empty dir.
+Now squash the commits, creating only two:
+- one for maintainers list (keep it)
+- other for the package itself
