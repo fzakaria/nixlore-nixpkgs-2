@@ -1,41 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trivy: 0.29.2 -> 0.30.0
-Date: Sat, 16 Jul 2022 10:57:43 +0000
-Message-ID: <181714.patch.aaa43b771959@nixpkgs.nixlore.dev>
-In-Reply-To: <181714@nixpkgs.nixlore.dev>
-References: <181714@nixpkgs.nixlore.dev>
+Subject: Re: nixos/syncthing: service is not marked as failed even when process panics/dies
+Date: Sat, 16 Jul 2022 10:58:49 +0000
+Message-ID: <181713.c1186152379@nixpkgs.nixlore.dev>
+In-Reply-To: <181713@nixpkgs.nixlore.dev>
+References: <181713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181714/commits/aaa43b771959e89a1eb2463d2272fd0f551d6629
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181713#issuecomment-1186152379
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/trivy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The [upstream service file](https://github.com/syncthing/syncthing/blob/main/etc/linux-systemd/system/syncthing%40.service) contains
 
-diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
-index 6515088c3981..e856ab3cc2d8 100644
---- a/pkgs/tools/admin/trivy/default.nix
-+++ b/pkgs/tools/admin/trivy/default.nix
-@@ -6,15 +6,15 @@
- 
- buildGoModule rec {
-   pname = "trivy";
--  version = "0.29.2";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-IZ94kYnZ1iNX4sgYF/XvRNvycXJ4fNmRwFgSpYcSopU=";
-+    sha256 = "sha256-9omVpLpQvCbGr4abbJvMZxLgvOezofhMSyducS0jcf8=";
-   };
--  vendorSha256 = "sha256-C1dOeVt+ocqj3s3tSXn8B/vHTRRWj8XU5RWmlQ0lZdA=";
-+  vendorSha256 = "sha256-6WDoXyZirSKjSNCzm6MPLJLHhjNG7PEFBZBWukiWhXE=";
- 
-   excludedPackages = "misc";
- 
+```
+SuccessExitStatus=3 4
+RestartForceExitStatus=3 4
+```
+
+whereas the NixOS module contains
+
+```
+SuccessExitStatus=2 3 4
+RestartForceExitStatus=3 4
+```
