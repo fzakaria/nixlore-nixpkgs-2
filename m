@@ -1,68 +1,41 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] crosvm: precompile seccomp policy files
-Date: Sat, 16 Jul 2022 14:46:14 +0000
-Message-ID: <181736.patch.b2b2c7a773b3@nixpkgs.nixlore.dev>
-In-Reply-To: <181736@nixpkgs.nixlore.dev>
-References: <181736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zen-kernels: retire myself as a maintainer
+Date: Sat, 16 Jul 2022 14:51:26 +0000
+Message-ID: <181737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181736/commits/b2b2c7a773b3075f483a901d718b39866a15f771
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181737
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This saves crosvm having to compile them at runtime, and allows us to
-catch more errors at build time.
----
- .../virtualization/crosvm/default.nix             | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+I don't use either anymore
 
-diff --git a/pkgs/applications/virtualization/crosvm/default.nix b/pkgs/applications/virtualization/crosvm/default.nix
-index 8309b856936c..6b9143c776e3 100644
---- a/pkgs/applications/virtualization/crosvm/default.nix
-+++ b/pkgs/applications/virtualization/crosvm/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, rustPlatform, fetchgit
--, pkg-config, wayland-scanner
-+, minijail-tools, pkg-config, wayland-scanner
- , libcap, libdrm, libepoxy, minijail, virglrenderer, wayland, wayland-protocols
- , linux
- }:
-@@ -29,7 +29,7 @@ in
- 
-     cargoLock.lockFile = ./Cargo.lock;
- 
--    nativeBuildInputs = [ pkg-config wayland-scanner ];
-+    nativeBuildInputs = [ minijail-tools pkg-config wayland-scanner ];
- 
-     buildInputs = [
-       libcap libdrm libepoxy minijail virglrenderer wayland wayland-protocols
-@@ -37,19 +37,24 @@ in
- 
-     postPatch = ''
-       cp ${./Cargo.lock} Cargo.lock
--      sed -i "s|/usr/share/policy/crosvm/|$out/share/policy/|g" \
--             seccomp/*/*.policy
-+      sed -i "s|/usr/share/policy/crosvm/|$PWD/seccomp/${arch}/|g" \
-+          seccomp/${arch}/*.policy
-     '';
- 
-     preBuild = ''
-       export DEFAULT_SECCOMP_POLICY_DIR=$out/share/policy
-+
-+      for policy in seccomp/${arch}/*.policy; do
-+          compile_seccomp_policy \
-+              --default-action trap $policy ''${policy%.policy}.bpf
-+      done
-     '';
- 
-     buildFeatures = [ "default" "virgl_renderer" "virgl_renderer_next" ];
- 
-     postInstall = ''
-       mkdir -p $out/share/policy/
--      cp seccomp/${arch}/* $out/share/policy/
-+      cp -v seccomp/${arch}/*.bpf $out/share/policy/
-     '';
- 
-     CROSVM_CARGO_TEST_KERNEL_BINARY =
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181737
+base-commit: 39f99e472241673c4580b8dbde3f1d38556c47d8
