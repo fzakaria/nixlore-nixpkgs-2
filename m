@@ -1,39 +1,106 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt6.full: add
-Date: Sat, 16 Jul 2022 13:32:33 +0000
-Message-ID: <181730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt6.full: add
+Date: Sat, 16 Jul 2022 13:32:34 +0000
+Message-ID: <181730.patch.ee1b9e6f7bd4@nixpkgs.nixlore.dev>
+In-Reply-To: <181730@nixpkgs.nixlore.dev>
+References: <181730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181730/commits/ee1b9e6f7bd43f05684805ae376caf16330fa96e
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181730
-base-commit: 4aca31fd40bf2bc7919c54c7305dcbcb0f0d0c1b
+ pkgs/development/libraries/qt-6/default.nix | 29 +++++++++++++++++++++
+ pkgs/development/libraries/qt-6/qt-env.nix  | 20 ++++++++++++++
+ pkgs/top-level/all-packages.nix             |  1 +
+ 3 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-6/qt-env.nix
+
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index 8c12cc2fb671..d6950538e741 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -19,6 +19,7 @@
+ , gst-plugins-base
+ , gtk3
+ , dconf
++, libglvnd
+ , buildPackages
+ 
+   # options
+@@ -50,6 +51,34 @@ let
+         inherit (srcs.qtbase) src version;
+         inherit bison cups harfbuzz libGL dconf gtk3 developerBuild cmake;
+       };
++      env = callPackage ./qt-env.nix {};
++      full = env "qt-full-${qtbase.version}" ([
++        qt3d
++        qt5compat
++        qtcharts
++        qtconnectivity
++        qtdeclarative
++        qtdoc
++        qtimageformats
++        qtlottie
++        qtmultimedia
++        qtnetworkauth
++        qtpositioning
++        qtsensors
++        qtserialbus
++        qtserialport
++        qtshadertools
++        qtquick3d
++        qtsvg
++        qtscxml
++        qttools
++        qttranslations
++        qtvirtualkeyboard
++        qtwebchannel
++        qtwebengine
++        qtwebsockets
++        qtwebview
++      ] ++ lib.optionals (!stdenv.isDarwin) [ qtwayland libglvnd ]);
+ 
+       qt3d = callPackage ./modules/qt3d.nix { };
+       qt5compat = callPackage ./modules/qt5compat.nix { };
+diff --git a/pkgs/development/libraries/qt-6/qt-env.nix b/pkgs/development/libraries/qt-6/qt-env.nix
+new file mode 100644
+index 000000000000..0b41f0c07351
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/qt-env.nix
+@@ -0,0 +1,20 @@
++{ buildEnv, qtbase }: name: paths:
++
++buildEnv {
++  inherit name;
++  paths = [ qtbase ] ++ paths;
++
++  pathsToLink = [ "/bin" "/mkspecs" "/include" "/lib" "/share" "/libexec" ];
++  extraOutputsToInstall = [ "out" "dev" ];
++
++  postBuild = ''
++    rm "$out/bin/qmake"
++    cp "${qtbase.dev}/bin/qmake" "$out/bin"
++    cat >"$out/bin/qt.conf" <<EOF
++    [Paths]
++    Prefix = $out
++    Plugins = ${qtbase.qtPluginPrefix}
++    Qml2Imports = ${qtbase.qtQmlPrefix}
++    EOF
++  '';
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f5f1a48ba964..a008674f9b71 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20660,6 +20660,7 @@ with pkgs;
+       inherit bison cups dconf harfbuzz libGL perl gtk3 ninja;
+       inherit (gst_all_1) gstreamer gst-plugins-base;
+       inherit buildPackages;
++      inherit libglvnd;
+       cmake = cmake.overrideAttrs (attrs: {
+         patches = attrs.patches ++ [
+           ../development/libraries/qt-6/cmake.patch
