@@ -1,15 +1,20 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-obc: init at 1.3.0
-Date: Sat, 16 Jul 2022 22:23:43 +0000
-Message-ID: <180711.c1186309959@nixpkgs.nixlore.dev>
-In-Reply-To: <180711@nixpkgs.nixlore.dev>
-References: <180711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifcopenshell: 210410 -> 220707
+Date: Sat, 16 Jul 2022 22:28:35 +0000
+Message-ID: <180993.c1186311203@nixpkgs.nixlore.dev>
+In-Reply-To: <180993@nixpkgs.nixlore.dev>
+References: <180993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180711#issuecomment-1186309959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180993#issuecomment-1186311203
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why are we copying this into opt? Can't we copy this under $out/share or something more FHS?
+```
+/build/source/src/svgfill/src/svgfill.cpp:28:10: fatal error: CGAL/Cartesian.h: No such file or directory
+   28 | #include <CGAL/Cartesian.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+```
