@@ -1,13 +1,13 @@
-From: "psydvl" <psydvl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bottles: return autoupdater
-Date: Sat, 16 Jul 2022 22:47:29 +0000
-Message-ID: <169493.rc922730596@nixpkgs.nixlore.dev>
+Date: Sat, 16 Jul 2022 23:29:08 +0000
+Message-ID: <169493.rc922748992@nixpkgs.nixlore.dev>
 In-Reply-To: <169493.rc922518279@nixpkgs.nixlore.dev>
 References: <169493@nixpkgs.nixlore.dev> <169493.rc922518279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169493#discussion_r922730596
-X-GitHub-Login: psydvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169493#discussion_r922748992
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,10 @@ Content-Transfer-Encoding: 8bit
 > +    inherit pname version;
 > +    url = "https://github.com/bottlesdevs/Bottles.git";
 
-We can't: src derivation don't provide it 
-Look in message in spoiler above, I've print this derivation arguments 
+It is used in the unstable updater, so that needs to work https://github.com/NixOS/nixpkgs/blob/dc7513c64078aaeef5842ce74585dc9d7bc08b4d/pkgs/common-updater/unstable-updater.nix#L52
 
-Explanation: into last line of fetchFromGitHub only fetcherArgs pass into fetcher 
-However, you can see passthru.gitRepoUrl passed into fetcher, but into fetcher itself passthru will ignored
+
+```ShellSession
+nix-repl> bottles.src.gitRepoUrl
+"https://github.com/bottlesdevs/bottles.git"
+```
