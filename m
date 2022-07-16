@@ -1,19 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] warpd: init at 1.3.2
-Date: Sat, 16 Jul 2022 10:18:00 +0000
-Message-ID: <181300.r1040978501@nixpkgs.nixlore.dev>
-In-Reply-To: <181300@nixpkgs.nixlore.dev>
-References: <181300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/jenkins-job-builder: fix jenkins authentication
+Date: Sat, 16 Jul 2022 10:30:41 +0000
+Message-ID: <181278.merged.1657967441@nixpkgs.nixlore.dev>
+In-Reply-To: <181278@nixpkgs.nixlore.dev>
+References: <181278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181300#pullrequestreview-1040978501
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181278
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+Merged into master as dbb17b39ba62667ceb050f9a0a08c607f39aea58.
