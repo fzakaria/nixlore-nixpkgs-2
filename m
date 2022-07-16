@@ -1,68 +1,66 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/jenkins-job-builder: fix jenkins authentication
-Date: Sat, 16 Jul 2022 10:36:52 +0000
-Message-ID: <181712.patch.348e78384d5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/jenkins: improve jenkins-job-builder subtest
+Date: Sat, 16 Jul 2022 10:36:53 +0000
+Message-ID: <181712.patch.bc1391fba43e@nixpkgs.nixlore.dev>
 In-Reply-To: <181712@nixpkgs.nixlore.dev>
 References: <181712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181712/commits/348e78384d5fddffbfb16a4048048ad6ef4a8803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181712/commits/bc1391fba43e0f346e5650e0c1b220c7903114c8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current authentication code is broken against newer jenkins:
+Rely on services.jenkins-job-builder to reload the configuration instead
+of doing that manually in the test.
 
-  jenkins-job-builder-start[1257]: Asking Jenkins to reload config
-  jenkins-start[789]: 2022-07-12 14:34:31.148+0000 [id=17]        WARNING hudson.security.csrf.CrumbFilter#doFilter: Found invalid crumb 31e96e52938b51f099a61df9505a4427cb9dca7e35192216755659032a4151df. If you are calling this URL with a script, please use the API Token instead. More information: https://www.jenkins.io/redirect/crumb-cannot-be-used-for-script
-  jenkins-start[789]: 2022-07-12 14:34:31.160+0000 [id=17]        WARNING hudson.security.csrf.CrumbFilter#doFilter: No valid crumb was included in request for /reload by admin. Returning 403.
-  jenkins-job-builder-start[1357]: curl: (22) The requested URL returned error: 403
+(If this had been implemented already, it would have caught the bug
+fixed by the parent commit, that services.jenkins-job-builder failed to
+reload jenkins config from disk.)
 
-Fix it by using `jenkins-cli` instead of messing with `curl`.
-
-This rewrite also prevents leaking the password in process listings. (We
-could probably do it without `replace-secret`, assuming `printf` is a
-shell built-in, but this implementation should be safe even with shells
-not having a built-in `printf`.)
-
-Ref https://github.com/NixOS/nixpkgs/issues/156400.
-
-(cherry picked from commit 7a01213aa78b6de475de0b3a00d0ae71279816e6)
+(cherry picked from commit 67800cde8fc778d231ef063d11f1a1e3e9b3fbfb)
 ---
- .../jenkins/job-builder.nix                   | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ nixos/tests/jenkins.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/services/continuous-integration/jenkins/job-builder.nix b/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-index 3ca1542c18f2..deabeec0b295 100644
---- a/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-+++ b/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-@@ -156,12 +156,22 @@ in {
-           reloadScript = ''
-             echo "Asking Jenkins to reload config"
-             curl_opts="--silent --fail --show-error"
--            access_token=${if cfg.accessTokenFile != ""
--                           then "$(cat '${cfg.accessTokenFile}')"
--                           else cfg.accessToken}
--            jenkins_url="http://${cfg.accessUser}:$access_token@${jenkinsCfg.listenAddress}:${toString jenkinsCfg.port}${jenkinsCfg.prefix}"
--            crumb=$(curl $curl_opts "$jenkins_url"'/crumbIssuer/api/xml?xpath=concat(//crumbRequestField,":",//crumb)')
--            curl $curl_opts -X POST -H "$crumb" "$jenkins_url"/reload
-+            access_token_file=${if cfg.accessTokenFile != ""
-+                           then cfg.accessTokenFile
-+                           else "$RUNTIME_DIRECTORY/jenkins_access_token.txt"}
-+            if [ "${cfg.accessToken}" != "" ]; then
-+               (umask 0077; printf "${cfg.accessToken}" >"$access_token_file")
-+            fi
-+            jenkins_url="http://${jenkinsCfg.listenAddress}:${toString jenkinsCfg.port}${jenkinsCfg.prefix}"
-+            auth_file="$RUNTIME_DIRECTORY/jenkins_auth_file.txt"
-+            trap 'rm -f "$auth_file"' EXIT
-+            printf "${cfg.accessUser}:@password_placeholder@" >"$auth_file"
-+            "${pkgs.replace-secret}/bin/replace-secret" "@password_placeholder@" "$access_token_file" "$auth_file"
-+
-+            if ! "${pkgs.jenkins}/bin/jenkins-cli" -s "$jenkins_url" -auth "@$auth_file" reload-configuration; then
-+                echo "error: failed to reload configuration"
-+                exit 1
-+            fi
-           '';
-         in
-           ''
+diff --git a/nixos/tests/jenkins.nix b/nixos/tests/jenkins.nix
+index 265d1a330cd9..63b5860f0d20 100644
+--- a/nixos/tests/jenkins.nix
++++ b/nixos/tests/jenkins.nix
+@@ -18,6 +18,8 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+           enable = true;
+           jobBuilder = {
+             enable = true;
++            accessUser = "admin";
++            accessTokenFile = "/var/lib/jenkins/secrets/initialAdminPassword";
+             nixJobs = [
+               { job = {
+                   name = "job-1";
+@@ -100,12 +102,8 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+         master.wait_until_succeeds("test -f /var/lib/jenkins/jobs/folder-1/config.xml")
+         master.wait_until_succeeds("test -f /var/lib/jenkins/jobs/folder-1/jobs/job-2/config.xml")
+ 
+-        # Wait until jenkins is ready, reload configuration and verify it also
+-        # sees the jobs.
+-        master.succeed("curl --fail ${jenkinsUrl}/cli")
+-        master.succeed("curl ${jenkinsUrl}/jnlpJars/jenkins-cli.jar -O")
+-        master.succeed("${pkgs.jre}/bin/java -jar jenkins-cli.jar -s ${jenkinsUrl} -auth admin:$(cat /var/lib/jenkins/secrets/initialAdminPassword) reload-configuration")
+-        out = master.succeed("${pkgs.jre}/bin/java -jar jenkins-cli.jar -s ${jenkinsUrl} -auth admin:$(cat /var/lib/jenkins/secrets/initialAdminPassword) list-jobs")
++        # Verify that jenkins also sees the jobs.
++        out = master.succeed("${pkgs.jenkins}/bin/jenkins-cli -s ${jenkinsUrl} -auth admin:$(cat /var/lib/jenkins/secrets/initialAdminPassword) list-jobs")
+         jobs = [x.strip() for x in out.splitlines()]
+         # Seeing jobs inside folders requires the Folders plugin
+         # (https://plugins.jenkins.io/cloudbees-folder/), which we don't have
+@@ -123,9 +121,8 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+         master.wait_until_fails("test -f /var/lib/jenkins/jobs/folder-1/config.xml")
+         master.wait_until_fails("test -f /var/lib/jenkins/jobs/folder-1/jobs/job-2/config.xml")
+ 
+-        # Reload jenkins' configuration and verify it also sees the jobs as removed.
+-        master.succeed("${pkgs.jre}/bin/java -jar jenkins-cli.jar -s ${jenkinsUrl} -auth admin:$(cat /var/lib/jenkins/secrets/initialAdminPassword) reload-configuration")
+-        out = master.succeed("${pkgs.jre}/bin/java -jar jenkins-cli.jar -s ${jenkinsUrl} -auth admin:$(cat /var/lib/jenkins/secrets/initialAdminPassword) list-jobs")
++        # Verify that jenkins also sees the jobs as removed.
++        out = master.succeed("${pkgs.jenkins}/bin/jenkins-cli -s ${jenkinsUrl} -auth admin:$(cat /var/lib/jenkins/secrets/initialAdminPassword) list-jobs")
+         jobs = [x.strip() for x in out.splitlines()]
+         assert jobs == [], f"jobs != []: {jobs}"
+   '';
