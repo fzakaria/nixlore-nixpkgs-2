@@ -1,22 +1,19 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tarmac: init at 0.7.0
-Date: Sat, 16 Jul 2022 22:02:03 +0000
-Message-ID: <181760.rc922725434@nixpkgs.nixlore.dev>
-In-Reply-To: <181760.rc922724967@nixpkgs.nixlore.dev>
-References: <181760@nixpkgs.nixlore.dev> <181760.rc922724967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam2json: init at v0.2
+Date: Sat, 16 Jul 2022 22:02:35 +0000
+Message-ID: <181758.rc922725468@nixpkgs.nixlore.dev>
+In-Reply-To: <181758.patch.fcd75613ea1f@nixpkgs.nixlore.dev>
+References: <181758@nixpkgs.nixlore.dev> <181758.patch.fcd75613ea1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181760#discussion_r922725434
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181758#discussion_r922725468
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -24327,6 +24327,8 @@ with pkgs;
->      withoutInitTools = true;
->    };
->  
-> +  tarmac = callPackage ../development/tools/tarmac { };
+> diff --git a/pkgs/development/tools/ocaml/opam2json/default.nix b/pkgs/development/tools/ocaml/opam2json/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, fetchFromGitHub, lib, opam-installer, ocamlPackages }:
 
-Where should I put it?
+Nit: the usual format these days is `lib` first, then other names in order of usage.
