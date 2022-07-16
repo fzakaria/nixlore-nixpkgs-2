@@ -1,27 +1,20 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/qemu-vm: Use disposable EROFS for store when writableStore = false
-Date: Sat, 16 Jul 2022 22:26:31 +0000
-Message-ID: <181746.rc922727219@nixpkgs.nixlore.dev>
-In-Reply-To: <181746.patch.afc60d017b23@nixpkgs.nixlore.dev>
-References: <181746@nixpkgs.nixlore.dev> <181746.patch.afc60d017b23@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-22.05] linuxKernels.kernels.linux_xanmod: 5.15.40 -> 5.15.43
+Date: Sat, 16 Jul 2022 22:28:16 +0000
+Message-ID: <181771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181746#discussion_r922727219
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181771
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/includes-to-excludes.py b/nixos/modules/virtualisation/includes-to-excludes.py
-> @@ -0,0 +1,70 @@
-> [...]
-> +
-> +# matchEnd = matchSubpaths
-> +matchEnd = matchStringPrefix
-> +# matchEnd = matchExactly
-> +
-> +# There's probably at least one bug in here, but it seems to works well enough
-> +# for filtering store paths.
-> +def go(list):
+Bot-based backport to `release-22.05`, triggered by a label in #175917.
 
-`list` is already a type name.  Reusing the name for variables is not great.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181771
+base-commit: 90929245c74d77b39857d05a77f01ba5c4a4ddeb
