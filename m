@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated Haxe 4.2.1 -> 4.2.5
-Date: Sat, 16 Jul 2022 12:07:25 +0000
-Message-ID: <179356.c1186167560@nixpkgs.nixlore.dev>
-In-Reply-To: <179356@nixpkgs.nixlore.dev>
-References: <179356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fpart: 1.4.0 -> 1.5.1
+Date: Sat, 16 Jul 2022 12:45:05 +0000
+Message-ID: <179131.merged.1657975505@nixpkgs.nixlore.dev>
+In-Reply-To: <179131@nixpkgs.nixlore.dev>
+References: <179131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179356#issuecomment-1186167560
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179131
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build haxe
+Merged into master as d6df226c53d46821bd4773bd7ec3375f30238edb.
