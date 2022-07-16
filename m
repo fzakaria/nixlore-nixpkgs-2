@@ -1,30 +1,20 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangareader: init at 2.0.4
-Date: Sat, 16 Jul 2022 10:36:42 +0000
-Message-ID: <181689.rc922664006@nixpkgs.nixlore.dev>
-In-Reply-To: <181689.patch.0311e1acfdec@nixpkgs.nixlore.dev>
-References: <181689@nixpkgs.nixlore.dev> <181689.patch.0311e1acfdec@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] nixos/jenkins-job-builder: fix jenkins authentication
+Date: Sat, 16 Jul 2022 10:36:51 +0000
+Message-ID: <181712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181689#discussion_r922664006
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181712
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/mangareader/default.nix b/pkgs/applications/graphics/mangareader/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    karchive
-> +    kcoreaddons
-> +    kconfigwidgets
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Qt manga reader for local files";
-> +    homepage = "https://github.com/g-fb/mangareader";
+Bot-based backport to `release-22.05`, triggered by a label in #181278.
 
-```suggestion
-    homepage = "https://github.com/g-fb/mangareader";
-    changelog = "https://github.com/g-fb/mangareader/releases/tag/${src.rev}"
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181712
+base-commit: ff5b119ee06940fc83e2e0b47c8816b9635415b7
