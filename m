@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [22.05] element-{web,desktop}: 1.10.15 -> 1.11.0
-Date: Sat, 16 Jul 2022 13:04:01 +0000
-Message-ID: <181695.c1186179869@nixpkgs.nixlore.dev>
-In-Reply-To: <181695@nixpkgs.nixlore.dev>
-References: <181695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.vowpalwabbit: 9.0.1 -> 9.2.0
+Date: Sat, 16 Jul 2022 13:04:59 +0000
+Message-ID: <181691.r1040992341@nixpkgs.nixlore.dev>
+In-Reply-To: <181691@nixpkgs.nixlore.dev>
+References: <181691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181695#issuecomment-1186179869
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181691#pullrequestreview-1040992341
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed, thanks :)
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
