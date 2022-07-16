@@ -1,22 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam2json: init at v0.2
-Date: Sat, 16 Jul 2022 20:42:21 +0000
-Message-ID: <181758.rc922719492@nixpkgs.nixlore.dev>
-In-Reply-To: <181758.patch.fcd75613ea1f@nixpkgs.nixlore.dev>
-References: <181758@nixpkgs.nixlore.dev> <181758.patch.fcd75613ea1f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: wrap TOOL and ${targetPrefix}-TOOL if both exist
+Date: Sat, 16 Jul 2022 20:42:35 +0000
+Message-ID: <181724.c1186287635@nixpkgs.nixlore.dev>
+In-Reply-To: <181724@nixpkgs.nixlore.dev>
+References: <181724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181758#discussion_r922719492
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181724#issuecomment-1186287635
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13938,6 +13938,8 @@ with pkgs;
->  
->    opam-installer = callPackage ../development/tools/ocaml/opam/installer.nix { };
->  
-> +  inherit (ocamlPackages) opam2json;
+`meson` fails now because `clang` used to be non-working executable and meson assumed CC_FOR_BUILD is not present. But now `clang` works, but `meson` wants `llvm-ar` (and what not) for it. Basically, we export too much from a wrapped for cross-compiler.
 
-Why is this is `ocamlPackages`? Does the behavior of the `opam2json` binary depend on the version of the OCaml compiler used to build it? If not, please let it out of `ocamlPackages`.
+I'll try another attempt: reexport everything needed from wrapper without re-exporting unwrapped compiler PATHs.
