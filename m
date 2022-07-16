@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminal-colors: 3.0.1 -> 3.0.2
-Date: Sat, 16 Jul 2022 16:28:38 +0000
-Message-ID: <181104.merged.1657988918@nixpkgs.nixlore.dev>
-In-Reply-To: <181104@nixpkgs.nixlore.dev>
-References: <181104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polymc: add stdenv.cc.cc.lib to GAME_LIBRARY_PATH
+Date: Sat, 16 Jul 2022 16:38:29 +0000
+Message-ID: <181416.r1041009020@nixpkgs.nixlore.dev>
+In-Reply-To: <181416@nixpkgs.nixlore.dev>
+References: <181416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181104
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181416#pullrequestreview-1041009020
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eb5ce72465ca5e2bd1bb3e93ae057e18708876a.
+Approved.
+
+cc @SuperSandro2000 for merge.
+
+Reviewed-by: muscaln <muscaln@users.noreply.github.com>
