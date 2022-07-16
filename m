@@ -1,31 +1,37 @@
-From: "Smaug123" <patrick+github@patrickstevens.co.uk>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Fix some curl tests
-Date: Sat, 16 Jul 2022 22:30:01 +0000
-Message-ID: <181772.patch.bde96a798fd5@nixpkgs.nixlore.dev>
-In-Reply-To: <181772@nixpkgs.nixlore.dev>
-References: <181772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/qemu-vm: Use disposable EROFS for store when writableStore = false
+Date: Sat, 16 Jul 2022 22:32:20 +0000
+Message-ID: <181746.rc922727653@nixpkgs.nixlore.dev>
+In-Reply-To: <181746.patch.afc60d017b23@nixpkgs.nixlore.dev>
+References: <181746@nixpkgs.nixlore.dev> <181746.patch.afc60d017b23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181772/commits/bde96a798fd5bc2badad0fd1c2e265fd9d7efa94
-X-GitHub-Login: Smaug123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181746#discussion_r922727653
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/julia/1.7-bin.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/modules/virtualisation/includes-to-excludes.py b/nixos/modules/virtualisation/includes-to-excludes.py
+> @@ -0,0 +1,70 @@
+> [...]
+> +    # Match anything that starts with the wrong letter
+> +    letters = dict()
+> +
+> +    for item in list:
+> +        if item == "":
+> +            pass
+> +        else:
+> +            if item[0] in letters:
 
-diff --git a/pkgs/development/compilers/julia/1.7-bin.nix b/pkgs/development/compilers/julia/1.7-bin.nix
-index e4a4861f8c7a..246b63c3938f 100644
---- a/pkgs/development/compilers/julia/1.7-bin.nix
-+++ b/pkgs/development/compilers/julia/1.7-bin.nix
-@@ -62,6 +62,8 @@ stdenv.mkDerivation rec {
-   preInstallCheck = ''
-     # Some tests require read/write access to $HOME.
-     export HOME="$TMPDIR"
-+    # Libgit2 complains with our custom CA cert
-+    export JULIA_SSL_CA_ROOTS_PATH=""
-   '';
-   installCheckPhase = ''
-     runHook preInstallCheck
+letters could be replaced with
+```
+from collections import defaultdict
+
+letters = defaultdict(list)
+```
+
+Then this part becomes an unconditional:
+```
+letters[item[0]].append(item[1:])
+```
