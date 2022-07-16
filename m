@@ -1,31 +1,20 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] grype: build on `x86_64-darwin`
-Date: Sat, 16 Jul 2022 04:18:53 +0000
-Message-ID: <181688.patch.06d7e9040282@nixpkgs.nixlore.dev>
-In-Reply-To: <181688@nixpkgs.nixlore.dev>
-References: <181688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup: 1.24.3 -> 1.25.1
+Date: Sat, 16 Jul 2022 04:21:19 +0000
+Message-ID: <181686.c1186085633@nixpkgs.nixlore.dev>
+In-Reply-To: <181686@nixpkgs.nixlore.dev>
+References: <181686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181688/commits/06d7e90402825186326546de3c49962a017de622
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181686#issuecomment-1186085633
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/grype/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Result of `nixpkgs-review pr 181686` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/grype/default.nix b/pkgs/tools/security/grype/default.nix
-index 40908c6a3c0c..aa7b9158adea 100644
---- a/pkgs/tools/security/grype/default.nix
-+++ b/pkgs/tools/security/grype/default.nix
-@@ -69,8 +69,5 @@ buildGoModule rec {
-     '';
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab jk ];
--    # Need updated macOS SDK
--    # https://github.com/NixOS/nixpkgs/issues/101229
--    broken = (stdenv.isDarwin && stdenv.isx86_64);
-   };
- }
+  2 packages built:
+
+- cargo-msrv
+- rustup
