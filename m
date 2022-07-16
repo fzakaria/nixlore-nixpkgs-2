@@ -1,63 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] qogir-theme: add optional arguments
-Date: Sat, 16 Jul 2022 20:31:41 +0000
-Message-ID: <181761.patch.2e16969841cd@nixpkgs.nixlore.dev>
-In-Reply-To: <181761@nixpkgs.nixlore.dev>
-References: <181761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jack-autoconnect: init at unstable-2021-02-01
+Date: Sat, 16 Jul 2022 20:35:17 +0000
+Message-ID: <181678.rc922718825@nixpkgs.nixlore.dev>
+In-Reply-To: <181678.rc922617998@nixpkgs.nixlore.dev>
+References: <181678@nixpkgs.nixlore.dev> <181678.rc922617998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181761/commits/2e16969841cd2fee371001b55ec455c715a02fac
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181678#discussion_r922718825
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/qogir/default.nix | 22 ++++++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/jack-autoconnect/default.nix b/pkgs/applications/audio/jack-autoconnect/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ qtbase libjack2 ];
+> +  nativeBuildInputs = [ pkg-config qmake ];
+> +
+> +  installPhase = ''
+> +    mkdir -p -- "$out/bin"
+> +    cp -- jack_autoconnect "$out/bin"
 
-diff --git a/pkgs/data/themes/qogir/default.nix b/pkgs/data/themes/qogir/default.nix
-index 848096fbd894..f6ea2c61aa89 100644
---- a/pkgs/data/themes/qogir/default.nix
-+++ b/pkgs/data/themes/qogir/default.nix
-@@ -9,10 +9,21 @@
- , librsvg
- , sassc
- , which
-+, themeVariants ? [] # default: blue
-+, colorVariants ? [] # default: all
-+, tweaks ? []
- }:
- 
--stdenv.mkDerivation rec {
-+let
-   pname = "qogir-theme";
-+
-+in
-+lib.checkListOfEnum "${pname}: theme variants" [ "default" "manjaro" "ubuntu" "all" ] themeVariants
-+lib.checkListOfEnum "${pname}: color variants" [ "standard" "light" "dark" ] colorVariants
-+lib.checkListOfEnum "${pname}: tweaks" [ "image" "square" "round" ] tweaks
-+
-+stdenv.mkDerivation rec {
-+  inherit pname;
-   version = "2022-07-17";
- 
-   src = fetchFromGitHub {
-@@ -46,9 +57,16 @@ stdenv.mkDerivation rec {
-     runHook preInstall
- 
-     mkdir -p $out/share/themes
--    name= HOME="$TMPDIR" ./install.sh -t all -d $out/share/themes
-+
-+    name= HOME="$TMPDIR" ./install.sh \
-+      ${lib.optionalString (themeVariants != []) "--theme " + builtins.toString themeVariants} \
-+      ${lib.optionalString (colorVariants != []) "--color " + builtins.toString colorVariants} \
-+      ${lib.optionalString (tweaks != []) "--tweaks " + builtins.toString tweaks} \
-+      --dest $out/share/themes
-+
-     mkdir -p $out/share/doc/${pname}
-     cp -a src/firefox $out/share/doc/${pname}
-+
-     rm $out/share/themes/*/{AUTHORS,COPYING}
- 
-     jdupes --link-soft --recurse $out/share
+Reason to have quotes almost always when writing shell scripts: Bash interpolates variables expanding values into multiple arguments if there are spaces. `$out` should be a single value. There is no reason to use it without quotes.
+
+`--` is used because there are interpolated variables after it. There should be no options anymore but only positional arguments. Well, you kind of can give an argument that `$out` always starts with `/nix/store` and never with a dash. But even this I think is not totally guaranteed to hold true. I believe there are some options in Nix to have Nix Store placed somewhere else, maybe in a relative directory path? Could it be the case? This means technically directory name might start with a dash which will break the phase. I’m not sure, so I don’t see why should I intentionally change this line and take a risk. So if you keep `--` it will never go wrong like this. If you remove it you make an assumption what values will be, and that it’ll never change.
+
+My mindset when writing Bash is to go safe by default, because Bash has bear traps everywhere. I’d rather give reasons why go unsafe than why go safe. Quotes and raw positional arguments separator is a default when interpolating variables. And there must be reasons to not use them.
