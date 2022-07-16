@@ -1,55 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] gcc12: fix build with libxcrypt
-Date: Sat, 16 Jul 2022 21:06:31 +0000
-Message-ID: <181764.patch.21c552eaf6bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] xrootd: fix build with libxcrypt
+Date: Sat, 16 Jul 2022 21:06:32 +0000
+Message-ID: <181764.patch.126319f7b027@nixpkgs.nixlore.dev>
 In-Reply-To: <181764@nixpkgs.nixlore.dev>
 References: <181764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181764/commits/21c552eaf6bf28b83fbee425bd49e9a049b76fbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181764/commits/126319f7b02795005bdc664e88e75818f8f6f56a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcc/12/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/xrootd/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
-index 10ce704382a7..c7fcd5475ade 100644
---- a/pkgs/development/compilers/gcc/12/default.nix
-+++ b/pkgs/development/compilers/gcc/12/default.nix
-@@ -26,6 +26,7 @@
- , gnused ? null
- , cloog # unused; just for compat with gcc4, as we override the parameter on some places
- , buildPackages
+diff --git a/pkgs/tools/networking/xrootd/default.nix b/pkgs/tools/networking/xrootd/default.nix
+index 24354f3ec7c1..454ee0944620 100644
+--- a/pkgs/tools/networking/xrootd/default.nix
++++ b/pkgs/tools/networking/xrootd/default.nix
+@@ -9,6 +9,7 @@
+ , fuse
+ , libkrb5
+ , libuuid
 +, libxcrypt
- }:
- 
- # Make sure we get GNU sed.
-@@ -173,7 +174,7 @@ stdenv.mkDerivation ({
-     ++ optional targetPlatform.isLinux patchelf;
- 
-   buildInputs = [
--    gmp mpfr libmpc
-+    gmp mpfr libmpc libxcrypt
-     targetPackages.stdenv.cc.bintools # For linking code at run-time
-   ] ++ (optional (isl != null) isl)
-     ++ (optional (zlib != null) zlib)
-@@ -183,10 +184,13 @@ stdenv.mkDerivation ({
- 
-   NIX_LDFLAGS = lib.optionalString  hostPlatform.isSunOS "-lm -ldl";
- 
--  preConfigure = import ../common/pre-configure.nix {
-+
-+  preConfigure = (import ../common/pre-configure.nix {
-     inherit lib;
-     inherit version targetPlatform hostPlatform gnatboot langAda langGo langJit crossStageStatic enableMultilib;
--  };
-+  }) + ''
-+    ln -sf ${libxcrypt}/include/crypt.h libsanitizer/sanitizer_common/crypt.h
-+  '';
- 
-   dontDisableStatic = true;
- 
+ , libxml2
+ , openssl
+ , readline
+@@ -48,6 +49,7 @@ stdenv.mkDerivation rec {
+     curl
+     libkrb5
+     libuuid
++    libxcrypt
+     libxml2
+     openssl
+     readline
