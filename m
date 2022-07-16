@@ -1,27 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adcli: init at 0.9.1
-Date: Sat, 16 Jul 2022 02:41:16 +0000
-Message-ID: <181261.rc922615130@nixpkgs.nixlore.dev>
-In-Reply-To: <181261.rc921708475@nixpkgs.nixlore.dev>
-References: <181261@nixpkgs.nixlore.dev> <181261.rc921708475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conserver: init at 8.2.7
+Date: Sat, 16 Jul 2022 02:43:10 +0000
+Message-ID: <181543.rc922615803@nixpkgs.nixlore.dev>
+In-Reply-To: <181543.patch.8cbac7045d5d@nixpkgs.nixlore.dev>
+References: <181543@nixpkgs.nixlore.dev> <181543.patch.8cbac7045d5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181261#discussion_r922615130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181543#discussion_r922615803
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/adcli/default.nix b/pkgs/os-specific/linux/adcli/default.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/tools/misc/conserver/default.nix b/pkgs/tools/misc/conserver/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +    domain = "gitlab.freedesktop.org";
-> +    owner = "realmd";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "sha256-Zzt4qgLiJNuSrbtDWuxJEfGL7sWSbqN301q3qXZpn9c=";
+> +    repo = "conserver";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-LiCknqitBoa8E8rNMVgp1004CwkW8G4O5XGKe4NfZI8=";
 > +  };
 > +
-> +  # https://gitweb.gentoo.org/repo/gentoo.git/commit/?id=01db544de893262e857685e11b33c2a74210181f
+> +  nativeBuildInputs = [ autoreconfHook ];
+> +
+> +  doCheck = false;
 
-It stays the same?
+Why?
