@@ -1,42 +1,42 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pygame_sdl2: Sync version with Ren'Py version
-Date: Sat, 16 Jul 2022 02:11:11 +0000
-Message-ID: <181671.patch.d0b939e6ec07@nixpkgs.nixlore.dev>
-In-Reply-To: <181671@nixpkgs.nixlore.dev>
-References: <181671@nixpkgs.nixlore.dev>
+Subject: abseil-cpp LTS is out of date
+Date: Sat, 16 Jul 2022 02:24:33 +0000
+Message-ID: <181672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181671/commits/d0b939e6ec07fba810c934be068601595487d8f6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181672
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 551cd8fa3d3aa5735c05e8827645bc82e0e4323c)
----
- pkgs/development/python-modules/pygame_sdl2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Checklist
 
-diff --git a/pkgs/development/python-modules/pygame_sdl2/default.nix b/pkgs/development/python-modules/pygame_sdl2/default.nix
-index 00965b4a1495..2d0004cdfc18 100644
---- a/pkgs/development/python-modules/pygame_sdl2/default.nix
-+++ b/pkgs/development/python-modules/pygame_sdl2/default.nix
-@@ -1,15 +1,15 @@
--{ lib, buildPythonPackage, fetchurl, isPy27
-+{ lib, buildPythonPackage, fetchurl, isPy27, renpy
- , cython, SDL2, SDL2_image, SDL2_ttf, SDL2_mixer, libjpeg, libpng }:
- 
- buildPythonPackage rec {
-   pname = "pygame_sdl2";
-   version = "2.1.0";
--  renpy_version = "7.2.0";
-+  renpy_version = renpy.base_version;
-   name = "${pname}-${version}-${renpy_version}";
- 
-   src = fetchurl {
-     url = "https://www.renpy.org/dl/${renpy_version}/pygame_sdl2-${version}-for-renpy-${renpy_version}.tar.gz";
--    sha256 = "1amgsb6mm8ssf7vdcs5dr8rlxrgyhh29m4i573z1cw61ynd7vgcw";
-+    sha256 = "sha256-iKsnmuSBzfHlIOHUwWECfvPa9LuBbCr9Kmq5dolxUlU=";
-   };
- 
-   # force rebuild of headers needed for install
+- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: abseil-cpp
+
+current version: 20210324.2, 20211102.0
+desired version: [20220623.0](https://github.com/abseil/abseil-cpp/releases/tag/20220623.0)
+
+I was going to create a PR to update Abseil, but then I found that there are two versions of the package, so I don't know what I am supposed to do.
+
+The version 20211102.0 was added by @jonringer in a0da54e4d11c289b0c8b5fae54bd77be0cb5af10.
+
+Also, it looks that an update to abseil-cpp needs to target staging?
+
+###### Notify maintainers
+
+maintainers:
+
+@andersk
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/181672
