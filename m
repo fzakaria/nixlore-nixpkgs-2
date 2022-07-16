@@ -1,33 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/games/steam/fhsenv.nix
-Date: Sat, 16 Jul 2022 21:34:38 +0000
-Message-ID: <181766.patch.0a2419af4b42@nixpkgs.nixlore.dev>
-In-Reply-To: <181766@nixpkgs.nixlore.dev>
-References: <181766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.HTTPDaemon: 6.01 -> 6.14, patch for CVE-2022-3108
+Date: Sat, 16 Jul 2022 21:38:20 +0000
+Message-ID: <181632.merged.1658007500@nixpkgs.nixlore.dev>
+In-Reply-To: <181632@nixpkgs.nixlore.dev>
+References: <181632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181766/commits/0a2419af4b422805785fe2650745117f52fe2d92
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181632
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b924df32660bfae1a6d31b4f683a6b33bed0c6a2)
----
- pkgs/games/steam/fhsenv.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index 3587b780dfb8..9db8d857f6fd 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -195,8 +195,8 @@ in buildFHSUserEnv rec {
-     SDL2_ttf
-     SDL2_mixer
-     libappindicator-gtk2
--    libindicator-gtk2
-     libdbusmenu-gtk2
-+    libindicator-gtk2
-     libcaca
-     libcanberra
-     libgcrypt
+Merged into staging as 92518a192a9f042a407ca2487c10876cec34e7df.
