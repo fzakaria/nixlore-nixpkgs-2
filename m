@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.gapi-ocaml:_0.4.2_=E2=86=92_0.4.3?=
-Date: Sat, 16 Jul 2022 19:08:17 +0000
-Message-ID: <181055.c1186268522@nixpkgs.nixlore.dev>
-In-Reply-To: <181055@nixpkgs.nixlore.dev>
-References: <181055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boron: init at 2.0.8
+Date: Sat, 16 Jul 2022 20:21:57 +0000
+Message-ID: <180865.merged.1658002917@nixpkgs.nixlore.dev>
+In-Reply-To: <180865@nixpkgs.nixlore.dev>
+References: <180865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181055#issuecomment-1186268522
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180865
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build google-drive-ocamlfuse
+Merged into master as 9d9b66208d7cbfcf40cb277bb69e5563dc4eed65.
