@@ -1,25 +1,25 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] gcc10: fix build with libxcrypt
-Date: Sat, 16 Jul 2022 21:06:30 +0000
-Message-ID: <181764.patch.aac6de8d3162@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] gcc12: fix build with libxcrypt
+Date: Sat, 16 Jul 2022 21:06:31 +0000
+Message-ID: <181764.patch.21c552eaf6bf@nixpkgs.nixlore.dev>
 In-Reply-To: <181764@nixpkgs.nixlore.dev>
 References: <181764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181764/commits/aac6de8d3162de6eb2526a785ea7b5cfa1cbd3cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181764/commits/21c552eaf6bf28b83fbee425bd49e9a049b76fbc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcc/10/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/gcc/12/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
-index 78728c3c592b..207860b90c0e 100644
---- a/pkgs/development/compilers/gcc/10/default.nix
-+++ b/pkgs/development/compilers/gcc/10/default.nix
+diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
+index 10ce704382a7..c7fcd5475ade 100644
+--- a/pkgs/development/compilers/gcc/12/default.nix
++++ b/pkgs/development/compilers/gcc/12/default.nix
 @@ -26,6 +26,7 @@
  , gnused ? null
  , cloog # unused; just for compat with gcc4, as we override the parameter on some places
@@ -28,7 +28,7 @@ index 78728c3c592b..207860b90c0e 100644
  }:
  
  # Make sure we get GNU sed.
-@@ -172,7 +173,7 @@ stdenv.mkDerivation ({
+@@ -173,7 +174,7 @@ stdenv.mkDerivation ({
      ++ optional targetPlatform.isLinux patchelf;
  
    buildInputs = [
@@ -37,11 +37,12 @@ index 78728c3c592b..207860b90c0e 100644
      targetPackages.stdenv.cc.bintools # For linking code at run-time
    ] ++ (optional (isl != null) isl)
      ++ (optional (zlib != null) zlib)
-@@ -182,10 +183,12 @@ stdenv.mkDerivation ({
+@@ -183,10 +184,13 @@ stdenv.mkDerivation ({
  
    NIX_LDFLAGS = lib.optionalString  hostPlatform.isSunOS "-lm -ldl";
  
 -  preConfigure = import ../common/pre-configure.nix {
++
 +  preConfigure = (import ../common/pre-configure.nix {
      inherit lib;
      inherit version targetPlatform hostPlatform gnatboot langAda langGo langJit crossStageStatic enableMultilib;
