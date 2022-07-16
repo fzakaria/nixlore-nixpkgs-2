@@ -1,15 +1,25 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libuiohook: init at 1.2.2
-Date: Sat, 16 Jul 2022 01:35:32 +0000
-Message-ID: <181660.c1186050991@nixpkgs.nixlore.dev>
-In-Reply-To: <181660@nixpkgs.nixlore.dev>
-References: <181660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boulder: 2022-07-05 -> 2022-07-11
+Date: Sat, 16 Jul 2022 02:00:32 +0000
+Message-ID: <181670.r1040929283@nixpkgs.nixlore.dev>
+In-Reply-To: <181670@nixpkgs.nixlore.dev>
+References: <181670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181660#issuecomment-1186050991
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181670#pullrequestreview-1040929283
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to try to get this to build on macOS with the system frameworks this library uses, and if that doesn't work, set this to Unix only. Should be able to do this some time tomorrow. Apologies for all the back and forth, I appreciate your patience.
+Approved.
+
+Result of `nixpkgs-review pr 181670` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- boulder
+
+Seems to work
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
