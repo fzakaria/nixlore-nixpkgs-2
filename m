@@ -1,34 +1,41 @@
-From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linuxKernels.kernels.linux_xanmod: don't set `-Werror` by default
-Date: Sat, 16 Jul 2022 22:28:22 +0000
-Message-ID: <181771.patch.842f0722a397@nixpkgs.nixlore.dev>
-In-Reply-To: <181771@nixpkgs.nixlore.dev>
-References: <181771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] julia: build julia_17-bin on aarch64-darwin
+Date: Sat, 16 Jul 2022 22:29:58 +0000
+Message-ID: <181772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181771/commits/842f0722a39714a8cb62c6a0eb82113cf1587651
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181772
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: fortune <lythe1107@gmail.com>
-(cherry picked from commit 58b3f6693151d6c3d4a3f542be4f7dfa429519e4)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 205a52608408..761426da865d 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -28,6 +28,9 @@ let
-       with lib.kernel;
-       with (lib.kernel.whenHelpers version);
-       {
-+        # TODO: remove this once https://github.com/NixOS/nixpkgs/pull/175433 is in master
-+        WERROR = no;
-+
-         # removed options
-         CFS_BANDWIDTH = lib.mkForce (option no);
-         RT_GROUP_SCHED = lib.mkForce (option no);
+Expand `julia_17-bin` to aarch64-darwin.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181772
+base-commit: 099062bd368098303e3eebcb6d90bfc38c92372e
