@@ -1,15 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc locales cause nixos-rebuild to fail
-Date: Sat, 16 Jul 2022 07:03:05 +0000
-Message-ID: <179486.closed.1657954985@nixpkgs.nixlore.dev>
-In-Reply-To: <179486@nixpkgs.nixlore.dev>
-References: <179486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocksdb: 6.29.3 -> 7.3.1
+Date: Sat, 16 Jul 2022 07:16:17 +0000
+Message-ID: <179399.r1040964081@nixpkgs.nixlore.dev>
+In-Reply-To: <179399@nixpkgs.nixlore.dev>
+References: <179399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179486
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179399#pullrequestreview-1040964081
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Result of `nixpkgs-review pr 179399` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- matrix-conduit
+- sortmerna
+
+  12 packages built:
+
+- blockbook
+- electrs
+- fulcrum
+- haskellPackages.corenlp-parser
+- haskellPackages.rocksdb-haskell
+- haskellPackages.rocksdb-haskell-jprupp
+- haskellPackages.rocksdb-query
+- nimPackages.rocksdb
+- nimPackages.spry
+- rocksdb
+- rocksdb_6_23
+- rocksdb_lite
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
