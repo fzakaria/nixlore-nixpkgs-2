@@ -1,21 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "mariaa144" <mariaa144@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: add update-script
-Date: Sat, 16 Jul 2022 16:19:36 +0000
-Message-ID: <181127.rc922696583@nixpkgs.nixlore.dev>
-In-Reply-To: <181127.rc922610708@nixpkgs.nixlore.dev>
-References: <181127@nixpkgs.nixlore.dev> <181127.rc922610708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check_smartmon: init at 1.0.1
+Date: Sat, 16 Jul 2022 16:25:45 +0000
+Message-ID: <181162.c1186232101@nixpkgs.nixlore.dev>
+In-Reply-To: <181162@nixpkgs.nixlore.dev>
+References: <181162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181127#discussion_r922696583
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181162#issuecomment-1186232101
+X-GitHub-Login: mariaa144
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/bun/update-script b/pkgs/development/web/bun/update-script
-> @@ -0,0 +1,44 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p curl jq gawk
-> +# vim:ft=bash
-
-Mode is for emacs. IDK if vim respects it too
+Made some improvements learned in #181596
