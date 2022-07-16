@@ -1,37 +1,38 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] apacheHttpd: fix build with libxcrypt
-Date: Sat, 16 Jul 2022 21:05:58 +0000
-Message-ID: <181764.patch.3028beca394a@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] alpine: fix build with libxcrypt
+Date: Sat, 16 Jul 2022 21:05:59 +0000
+Message-ID: <181764.patch.cc9be15a2f6f@nixpkgs.nixlore.dev>
 In-Reply-To: <181764@nixpkgs.nixlore.dev>
 References: <181764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181764/commits/3028beca394ab608361de9acb1f95d069a30d745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181764/commits/cc9be15a2f6f11a33d28a85857717bebd8312841
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
+ pkgs/applications/networking/mailreaders/alpine/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index 72ad91d017e1..ec8b3e5c6fa2 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, perl, zlib, apr, aprutil, pcre2, libiconv, lynx, which
-+{ lib, stdenv, fetchurl, perl, zlib, apr, aprutil, pcre2, libiconv, lynx, which, libxcrypt
- , nixosTests
- , proxySupport ? true
- , sslSupport ? true, openssl
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/networking/mailreaders/alpine/default.nix b/pkgs/applications/networking/mailreaders/alpine/default.nix
+index 04f1732f7a5b..7c168340b1ce 100644
+--- a/pkgs/applications/networking/mailreaders/alpine/default.nix
++++ b/pkgs/applications/networking/mailreaders/alpine/default.nix
+@@ -1,5 +1,5 @@
+ {lib, stdenv, fetchurl, ncurses, tcl, openssl, pam, libkrb5
+-, openldap
++, openldap, libxcrypt
+ }:
  
-   nativeBuildInputs = [ which ];
+ stdenv.mkDerivation rec {
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   };
  
--  buildInputs = [ perl ] ++
-+  buildInputs = [ perl libxcrypt ] ++
-     lib.optional brotliSupport brotli ++
-     lib.optional sslSupport openssl ++
-     lib.optional ldapSupport openldap ++    # there is no --with-ldap flag
+   buildInputs = [
+-    ncurses tcl openssl pam libkrb5 openldap
++    ncurses tcl openssl pam libkrb5 openldap libxcrypt
+   ];
+ 
+   hardeningDisable = [ "format" ];
