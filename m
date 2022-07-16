@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_17: 1.17.11 -> 1.17.12
-Date: Sat, 16 Jul 2022 00:46:12 +0000
-Message-ID: <181284.c1186041106@nixpkgs.nixlore.dev>
-In-Reply-To: <181284@nixpkgs.nixlore.dev>
-References: <181284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seer: init at 1.7
+Date: Sat, 16 Jul 2022 01:58:53 +0000
+Message-ID: <181470.rc922609281@nixpkgs.nixlore.dev>
+In-Reply-To: <181470.rc921706964@nixpkgs.nixlore.dev>
+References: <181470@nixpkgs.nixlore.dev> <181470.rc921706964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181284#issuecomment-1186041106
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181470#discussion_r922609281
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd really appreciate it if you would wait for the darwin builds to finish before merging, would have only taken a few minutes!
+> diff --git a/pkgs/development/tools/misc/seer/default.nix b/pkgs/development/tools/misc/seer/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "epasveer";
+> +    repo = "seer";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-/EuXit1kHW2cdqa5BJEj29Wu3WafVZb6DpPnIg2tDP0=";
+> +  };
+> +
+> +  sourceRoot = "source/src";
+
+This is not an "in-source build" because Nixpkgs takes care of it, automatically creating an empty dir.
