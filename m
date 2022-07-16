@@ -1,49 +1,40 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/syncthing: service is not marked as failed even when process panics/dies
-Date: Sat, 16 Jul 2022 10:55:05 +0000
-Message-ID: <181713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trivy: 0.29.2 -> 0.30.0
+Date: Sat, 16 Jul 2022 10:57:42 +0000
+Message-ID: <181714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181713
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181714
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`syncthing.service` can panic/die and systemd still thinks the service exits successfully.
+###### Description of changes
+https://github.com/aquasecurity/trivy/releases/tag/v0.30.0
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable syncthing: `services.syncthing.enable = true`.
-2. Run out of disk space, syncthing panics and exits.
-3. Run `systemctl status syncthing` to see that syncthing.service has deactivated _successfully_, even though it prints `panic: write x: no space left on device`.
+###### Things done
 
-### Expected behavior
-I expect that when syncthing.service stops due to `no space left on device`, the service gets marked as failed.
-
-### Additional context
-I'm not sure what the exit code of syncthing is in this case (so perhaps this is an upstream issue after all), but NixOS has this syncthing.service snippet that might hide some errors:
-
-```
-SuccessExitStatus=2 3 4
-```
-
-Also, here's the syncthing.service log when it failed:
-```
-Jul 16 12:10:05 srv1 syncthing[468523]: panic: write x: no space left on device
-Jul 16 12:10:05 srv1 syncthing[468523]: [monitor] 2022/07/16 12:10:05 WARNING: Panic detected, writing to "/var/lib/syncthing/.config/syncthing/panic-20220716-121005.log"
-Jul 16 12:10:05 srv1 syncthing[468523]: [monitor] 2022/07/16 12:10:05 WARNING: Please check for existing issues with similar panic message at https://github.com/syncthing/syncthing/issues/
-Jul 16 12:10:05 srv1 syncthing[468523]: [monitor] 2022/07/16 12:10:05 WARNING: If no issue with similar panic message exists, please create a new issue with the panic log attached
-Jul 16 12:10:05 srv1 syncthing[468523]: [monitor] 2022/07/16 12:10:05 INFO: Reporting crash found in panic-20220716-121005.log (report ID ae844a36) ...
-Jul 16 12:10:06 srv1 systemd[1]: syncthing.service: Deactivated successfully.
-```
-
-### Notify maintainers
-@chkno @jokogr @peterhoeg @andrew-d 
-
-### Metadata
-NixOS 22.05 (commit 316b762).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/181713
+GitHub: https://github.com/NixOS/nixpkgs/pull/181714
+base-commit: e243499338c818d44c4892ce4d9d4e4fad78a195
