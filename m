@@ -1,58 +1,41 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/qemu-vm: Warn when wasting space
-Date: Sat, 16 Jul 2022 17:03:47 +0000
-Message-ID: <181746.patch.438f6f17de68@nixpkgs.nixlore.dev>
-In-Reply-To: <181746@nixpkgs.nixlore.dev>
-References: <181746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hedgewars: use qt514's overridden glibc++
+Date: Sat, 16 Jul 2022 17:04:02 +0000
+Message-ID: <181747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181746/commits/438f6f17de68353f9d453ef113c40ce6816191cd
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181747
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/qemu-vm.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 3fafbbc55dd6..13030f9bd5f6 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -17,6 +17,8 @@ let
- 
-   cfg = config.virtualisation;
- 
-+  opt = options.virtualisation;
-+
-   qemu = cfg.qemu.package;
- 
-   consoles = lib.concatMapStringsSep " " (c: "console=${c}") cfg.qemu.consoles;
-@@ -767,6 +769,26 @@ in
-           }
-         ]));
- 
-+    warnings =
-+      optional (
-+        cfg.writableStore &&
-+        cfg.useNixStoreImage &&
-+        opt.writableStore.highestPrio > lib.modules.defaultPriority)
-+        ''
-+          You have enabled ${opt.useNixStoreImage} = true,
-+          without setting ${opt.writableStore} = false.
-+
-+          This causes a store image to be written to the store, which is
-+          costly, especially for the binary cache, and because of the need
-+          for more frequent garbage collection.
-+
-+          If you really need this combination, you can set ${opt.writableStore}
-+          explicitly to false, incur the cost and make this warning go away.
-+          Otherwise, we recommend
-+
-+            ${opt.writableStore} = false;
-+        '';
-+
-     # Note [Disk layout with `useBootLoader`]
-     #
-     # If `useBootLoader = true`, we configure 2 drives:
+This fixes the linking error.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181747
+base-commit: da04653a8b17f48df77934e94203896c9a17a2bd
