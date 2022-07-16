@@ -1,45 +1,19 @@
-From: "Sivizius" <sivizius@sivizius.eu>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/cri-o: Removed defaultText entirely
-Date: Sat, 16 Jul 2022 12:02:06 +0000
-Message-ID: <181722.patch.515693ee66e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cri-o: removed defaultText of internal package-option.
+Date: Sat, 16 Jul 2022 12:15:53 +0000
+Message-ID: <181722.r1040988926@nixpkgs.nixlore.dev>
 In-Reply-To: <181722@nixpkgs.nixlore.dev>
 References: <181722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181722/commits/515693ee66e4dd5077e7807771580c6b986b9570
-X-GitHub-Login: sivizius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181722#pullrequestreview-1040988926
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed, because for an internal option, this is not necessary at all.
----
- nixos/modules/virtualisation/cri-o.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+Changes requested.
 
-diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
-index 838bbdad231a..38766113f391 100644
---- a/nixos/modules/virtualisation/cri-o.nix
-+++ b/nixos/modules/virtualisation/cri-o.nix
-@@ -1,9 +1,8 @@
--{ config, lib, options, pkgs, utils, ... }:
-+{ config, lib, pkgs, utils, ... }:
- 
- with lib;
- let
-   cfg = config.virtualisation.cri-o;
--  opt = options.virtualisation.cri-o;
- 
-   crioPackage = (pkgs.cri-o.override { inherit (cfg) extraPackages; });
- 
-@@ -72,10 +71,6 @@ in
-     package = mkOption {
-       type = types.package;
-       default = crioPackage;
--      defaultText = literalDocBook ''
--        <literal>pkgs.cri-o</literal> built with
--        <literal>config.${opt.extraPackages}</literal>.
--      '';
-       internal = true;
-       description = ''
-         The final CRI-O package (including extra packages).
+Looks like this was added by accident in a treewide PR, it is internal so it doesn't even need `defaultText`.
+
+Please change this to remove the `defaultText` instead.
