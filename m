@@ -1,34 +1,15 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyterlab_server: create temp home for tests
-Date: Sat, 16 Jul 2022 22:14:42 +0000
-Message-ID: <181769.patch.e281f1543920@nixpkgs.nixlore.dev>
-In-Reply-To: <181769@nixpkgs.nixlore.dev>
-References: <181769@nixpkgs.nixlore.dev>
+Subject: Re: python39Packages.jupyterlab fails to build under channel nixos 22.05
+Date: Sat, 16 Jul 2022 22:16:50 +0000
+Message-ID: <181748.c1186308059@nixpkgs.nixlore.dev>
+In-Reply-To: <181748@nixpkgs.nixlore.dev>
+References: <181748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181769/commits/e281f15439202cf1575191d9220768a1912f7c53
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181748#issuecomment-1186308059
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd414d016b2711f36627823f76cbef7e6ffccf85)
----
- pkgs/development/python-modules/jupyterlab_server/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/jupyterlab_server/default.nix b/pkgs/development/python-modules/jupyterlab_server/default.nix
-index 1ed563ed08f8..fffaeca691d6 100644
---- a/pkgs/development/python-modules/jupyterlab_server/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab_server/default.nix
-@@ -42,6 +42,10 @@ buildPythonPackage rec {
-     ruamel-yaml
-   ];
- 
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-   __darwinAllowLocalNetworking = true;
- 
-   meta = with lib; {
+jupyterlab was fixed on the master branch by cd414d016b2711f36627823f76cbef7e6ffccf85. There's now a backport PR for the fix on branch release-22.05: https://github.com/NixOS/nixpkgs/pull/181769.
