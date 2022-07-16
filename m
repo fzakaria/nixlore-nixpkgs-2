@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlang: 25.0 -> 25.0.3
-Date: Sat, 16 Jul 2022 14:54:08 +0000
-Message-ID: <181603.c1186211527@nixpkgs.nixlore.dev>
-In-Reply-To: <181603@nixpkgs.nixlore.dev>
-References: <181603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zen-kernels: linux_lqx, linux_zen: 5.18.11 -> 5.18.12
+Date: Sat, 16 Jul 2022 14:56:29 +0000
+Message-ID: <181733.r1041000987@nixpkgs.nixlore.dev>
+In-Reply-To: <181733@nixpkgs.nixlore.dev>
+References: <181733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181603#issuecomment-1186211527
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181733#pullrequestreview-1041000987
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please let me know if I ought to just squash the two commits without having a history for 25.0.2. 25.0.3 is ~1 hour old at the time of writing, and I'd been testing with 25.0.2 prior to preparing a PR.
+Approved.
 
-IMHO, the history is fine as-is (it's still linear).
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
