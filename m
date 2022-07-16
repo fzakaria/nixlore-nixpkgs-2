@@ -1,32 +1,17 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zen-kernels: retire myself as a maintainer
-Date: Sat, 16 Jul 2022 14:51:27 +0000
-Message-ID: <181737.patch.ff2e597e9a55@nixpkgs.nixlore.dev>
-In-Reply-To: <181737@nixpkgs.nixlore.dev>
-References: <181737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang: 25.0 -> 25.0.3
+Date: Sat, 16 Jul 2022 14:53:31 +0000
+Message-ID: <181603.r1041000750@nixpkgs.nixlore.dev>
+In-Reply-To: <181603@nixpkgs.nixlore.dev>
+References: <181603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181737/commits/ff2e597e9a553d2cffdfe56bed8a1368efbc2a8a
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181603#pullrequestreview-1041000750
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use either anymore
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 1e9ca540ea9f..c29d7ac358fd 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -32,7 +32,7 @@ let
- 
-     extraMeta = {
-       branch = lib.versions.majorMinor version + "/master";
--      maintainers = with lib.maintainers; [ atemu andresilva pedrohlc psydvl ];
-+      maintainers = with lib.maintainers; [ andresilva pedrohlc psydvl ];
-       description = "Built using the best configuration and kernel sources for desktop, multimedia, and gaming workloads." +
-         lib.optionalString isLqx " (Same as linux_zen but less aggressive release schedule)";
-     };
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
