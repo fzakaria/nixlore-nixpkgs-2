@@ -1,41 +1,22 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epson-escpr2: 1.1.48 -> 1.1.49
-Date: Sat, 16 Jul 2022 18:20:27 +0000
-Message-ID: <181755.patch.0c0befe2c338@nixpkgs.nixlore.dev>
-In-Reply-To: <181755@nixpkgs.nixlore.dev>
-References: <181755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgit2: enable static build
+Date: Sat, 16 Jul 2022 18:33:49 +0000
+Message-ID: <181754.rc922708490@nixpkgs.nixlore.dev>
+In-Reply-To: <181754.patch.fa3d1dc94bf6@nixpkgs.nixlore.dev>
+References: <181754@nixpkgs.nixlore.dev> <181754.patch.fa3d1dc94bf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181755/commits/0c0befe2c33874c2e65fb2b2e1cc6ba6790cdbdb
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181754#discussion_r922708490
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/drivers/epson-escpr2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
+> @@ -11,6 +11,7 @@
+>  , http-parser
+>  , libiconv
+>  , Security
+> +, static ? stdenv.hostPlatform.isStatic
 
-diff --git a/pkgs/misc/drivers/epson-escpr2/default.nix b/pkgs/misc/drivers/epson-escpr2/default.nix
-index ad3477d2a0bf..02553d5a9ebf 100644
---- a/pkgs/misc/drivers/epson-escpr2/default.nix
-+++ b/pkgs/misc/drivers/epson-escpr2/default.nix
-@@ -2,15 +2,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "epson-inkjet-printer-escpr2";
--  version = "1.1.48";
-+  version = "1.1.49";
- 
-   src = fetchurl {
-     # To find new versions, visit
-     # http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX and search for
-     # some printer like for instance "WF-7210" to get to the most recent
-     # version.
--    url = "https://download3.ebz.epson.net/dsc/f/03/00/13/52/26/977f2b2c13cc185981479fbd225b802c35c92beb/epson-inkjet-printer-escpr2-1.1.48-1lsb3.2.src.rpm";
--    sha256 = "sha256-E+ZZLt7hdXojQkKr0qgdL+UuSZXAESWW9AHIfAX1jK0=";
-+    url = "https://download3.ebz.epson.net/dsc/f/03/00/13/76/47/16f624dc1dfad10c3b4eb141c50c651a6360f69a/epson-inkjet-printer-escpr2-1.1.49-1lsb3.2.src.rpm";
-+    sha256 = "sha256-WKDOpS7YL7J/IaNQcTjcoyXNXJGOuEexopdhYFubf50=";
-   };
- 
-   unpackPhase = ''
+Do you think there's value in having on option for static-only builds outside of `pkgsStatic`?  What's the use case?
