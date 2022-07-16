@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam/fhsenv.nix: Add libindicator-gtk2 and libdbusmenu-gtk2
-Date: Sat, 16 Jul 2022 21:34:38 +0000
-Message-ID: <181023.c1186298543@nixpkgs.nixlore.dev>
-In-Reply-To: <181023@nixpkgs.nixlore.dev>
-References: <181023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tintin: restore, 2.02.12 -> 2.02.20, adopt
+Date: Sat, 16 Jul 2022 21:46:25 +0000
+Message-ID: <180741.c1186301036@nixpkgs.nixlore.dev>
+In-Reply-To: <180741@nixpkgs.nixlore.dev>
+References: <180741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181023#issuecomment-1186298543
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180741#issuecomment-1186301036
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #181766 for `release-22.05`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1001
