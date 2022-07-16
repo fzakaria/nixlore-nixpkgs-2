@@ -1,31 +1,20 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.patchelf: init at 0.14.5.0
-Date: Sat, 16 Jul 2022 09:26:27 +0000
-Message-ID: <181706.patch.39977192e216@nixpkgs.nixlore.dev>
-In-Reply-To: <181706@nixpkgs.nixlore.dev>
-References: <181706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 3.1.6 -> 3.2.0
+Date: Sat, 16 Jul 2022 09:30:27 +0000
+Message-ID: <181705.c1186131424@nixpkgs.nixlore.dev>
+In-Reply-To: <181705@nixpkgs.nixlore.dev>
+References: <181705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181706/commits/39977192e216ab97b19ba9cc749cc3a2c65e053a
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181705#issuecomment-1186131424
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 181705` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6d16359d29f1..882e7f3cc3a5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6346,6 +6346,8 @@ in {
- 
-   patch = callPackage ../development/python-modules/patch { };
- 
-+  patchelf = callPackage ../development/python-modules/patchelf { };
-+
-   patch-ng = callPackage ../development/python-modules/patch-ng { };
- 
-   path = callPackage ../development/python-modules/path { };
+  2 packages built:
+
+- python310Packages.peaqevcore
+- python39Packages.peaqevcore
