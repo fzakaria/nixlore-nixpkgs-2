@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] tor-browser-bundle-bin: 11.0.15 -> 11.5
-Date: Sat, 16 Jul 2022 13:03:07 +0000
-Message-ID: <181728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.0.15 -> 11.5
+Date: Sat, 16 Jul 2022 13:03:08 +0000
+Message-ID: <181725.c1186179668@nixpkgs.nixlore.dev>
+In-Reply-To: <181725@nixpkgs.nixlore.dev>
+References: <181725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181725#issuecomment-1186179668
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #181725.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/181728
-base-commit: 2a757d1d841cefd92d660c8975552dd719bf3862
+Successfully created backport PR #181728 for `release-22.05`.
