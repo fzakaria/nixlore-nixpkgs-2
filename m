@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove `longkeyid` to fix eval
-Date: Sat, 16 Jul 2022 00:22:17 +0000
-Message-ID: <181661.merged.1657930937@nixpkgs.nixlore.dev>
-In-Reply-To: <181661@nixpkgs.nixlore.dev>
-References: <181661@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_inkscape:_1.2_=E2=86=92_1.2.1?=
+Date: Sat, 16 Jul 2022 00:24:17 +0000
+Message-ID: <181650.c1186036698@nixpkgs.nixlore.dev>
+In-Reply-To: <181650@nixpkgs.nixlore.dev>
+References: <181650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181661
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181650#issuecomment-1186036698
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e050f61496a9f0fd3a3a994acfb122ad66547f5b.
+Looks like OfBorg missed this.
+
+@ofborg eval
