@@ -1,32 +1,29 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pydantic: fix build on darwin
-Date: Sat, 16 Jul 2022 16:20:07 +0000
-Message-ID: <181743.patch.a1ef6fff999d@nixpkgs.nixlore.dev>
-In-Reply-To: <181743@nixpkgs.nixlore.dev>
-References: <181743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endlessh-go: 20220308.1 -> 20220710
+Date: Sat, 16 Jul 2022 16:29:44 +0000
+Message-ID: <181741.rc922697448@nixpkgs.nixlore.dev>
+In-Reply-To: <181741.patch.d654eccd4acd@nixpkgs.nixlore.dev>
+References: <181741@nixpkgs.nixlore.dev> <181741.patch.d654eccd4acd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181743/commits/a1ef6fff999ded36d860cb95312c044c4cbbde70
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181741#discussion_r922697448
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydantic/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/servers/endlessh-go/default.nix b/pkgs/servers/endlessh-go/default.nix
+> @@ -1,26 +1,34 @@
+> [...]
+> +  passthru.updateScript = nix-update-script {
+> +    attrPath = pname;
+> +  };
+> +
+>    meta = with lib; {
+>      description = "An implementation of endlessh exporting Prometheus metrics";
+>      homepage = "https://github.com/shizunge/endlessh-go";
+> +    changelog = "https://github.com/shizunge/endlessh-go/releases/tag/${src-rev}";
 
-diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-index a1f567adcd59..d24928092f92 100644
---- a/pkgs/development/python-modules/pydantic/default.nix
-+++ b/pkgs/development/python-modules/pydantic/default.nix
-@@ -11,7 +11,8 @@
- , pythonOlder
- , typing-extensions
- # dependencies for building documentation.
--, withDocs ? (stdenv.hostPlatform == stdenv.buildPlatform)
-+# docs fail to build in Darwin sandbox: https://github.com/samuelcolvin/pydantic/issues/4245
-+, withDocs ? (stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.isDarwin)
- , ansi2html
- , markdown-include
- , mkdocs
+```suggestion
+    changelog = "https://github.com/shizunge/endlessh-go/releases/tag/${src.rev}";
+```
