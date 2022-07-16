@@ -1,22 +1,29 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam2json: init at v0.2
-Date: Sat, 16 Jul 2022 20:50:48 +0000
-Message-ID: <181758.rc922720124@nixpkgs.nixlore.dev>
-In-Reply-To: <181758.rc922719492@nixpkgs.nixlore.dev>
-References: <181758@nixpkgs.nixlore.dev> <181758.rc922719492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jack-autoconnect: init at unstable-2021-02-01
+Date: Sat, 16 Jul 2022 20:53:01 +0000
+Message-ID: <181678.rc922720332@nixpkgs.nixlore.dev>
+In-Reply-To: <181678.patch.a211a787b0e2@nixpkgs.nixlore.dev>
+References: <181678@nixpkgs.nixlore.dev> <181678.patch.a211a787b0e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181758#discussion_r922720124
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181678#discussion_r922720332
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13938,6 +13938,8 @@ with pkgs;
->  
->    opam-installer = callPackage ../development/tools/ocaml/opam/installer.nix { };
->  
-> +  inherit (ocamlPackages) opam2json;
+> diff --git a/pkgs/applications/audio/jack-autoconnect/default.nix b/pkgs/applications/audio/jack-autoconnect/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  pname = "jack_autoconnect";
+> +
+> +  # It does not have any versions (yet?)
+> +  version = "unstable-2021-02-01";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "kripton";
+> +    repo = "jack_autoconnect";
 
-Looks better. Thanks!
+```suggestion
+    repo = pname;
+```
