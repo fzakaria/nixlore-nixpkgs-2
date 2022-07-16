@@ -1,41 +1,61 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hedgewars: use qt514's overridden glibc++
-Date: Sat, 16 Jul 2022 17:04:02 +0000
-Message-ID: <181747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hedgewars: use qt514's overridden glibc++
+Date: Sat, 16 Jul 2022 17:04:03 +0000
+Message-ID: <181747.patch.558928db9660@nixpkgs.nixlore.dev>
+In-Reply-To: <181747@nixpkgs.nixlore.dev>
+References: <181747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181747/commits/558928db9660c0fd1635e213a7c3db4dc5e54558
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This fixes the linking error.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181747
-base-commit: da04653a8b17f48df77934e94203896c9a17a2bd
+ pkgs/games/hedgewars/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/games/hedgewars/default.nix b/pkgs/games/hedgewars/default.nix
+index a45c4fee05ec..d69ba93aaeb5 100644
+--- a/pkgs/games/hedgewars/default.nix
++++ b/pkgs/games/hedgewars/default.nix
+@@ -1,7 +1,7 @@
+-{ mkDerivation, SDL2_image, SDL2_ttf, SDL2_net, fpc, ghcWithPackages, ffmpeg, freeglut
++{ stdenv, SDL2_image, SDL2_ttf, SDL2_net, fpc, ghcWithPackages, ffmpeg, freeglut
+ , lib, fetchurl, cmake, pkg-config, lua5_1, SDL2, SDL2_mixer
+ , zlib, libpng, libGL, libGLU, physfs
+-, qtbase, qttools
++, qtbase, qttools, wrapQtAppsHook
+ , llvm
+ , withServer ? true
+ }:
+@@ -14,7 +14,7 @@ let
+         ]);
+ 
+ in
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "hedgewars";
+   version = "1.0.0";
+ 
+@@ -23,7 +23,7 @@ mkDerivation rec {
+     sha256 = "0nqm9w02m0xkndlsj6ys3wr0ik8zc14zgilq7k6fwjrf3zk385i1";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config qttools ];
++  nativeBuildInputs = [ cmake pkg-config qttools wrapQtAppsHook ];
+ 
+   buildInputs = [
+     SDL2_ttf SDL2_net SDL2 SDL2_mixer SDL2_image
+@@ -103,10 +103,5 @@ mkDerivation rec {
+        all movement on the battlefield has ceased).'';
+     maintainers = with maintainers; [ kragniz fpletz ];
+     inherit (fpc.meta) platforms;
+-
+-    # Appears to be some sort of C++ linking error.
+-    # Example: https://hydra.nixos.org/build/174544990/nixlog/6
+-    broken = true;
+-    hydraPlatforms = platforms.none;
+   };
+ }
