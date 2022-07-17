@@ -1,12 +1,12 @@
 From: "Kyle Sferrazza" <git@kylesferrazza.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] edencommon: init at 2023.01.30.00
-Date: Sun, 17 Jul 2022 02:12:14 +0000
-Message-ID: <181787.patch.466ecbbb7717@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] fizz: init at 2023.01.30.00
+Date: Sun, 17 Jul 2022 02:12:15 +0000
+Message-ID: <181787.patch.6ee141326668@nixpkgs.nixlore.dev>
 In-Reply-To: <181787@nixpkgs.nixlore.dev>
 References: <181787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181787/commits/466ecbbb77173cb95a699ec664f174114e4b5444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181787/commits/6ee1413266683c605c062817940c247487ae6230
 X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,62 +14,92 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Andrew Hamon <and.ham95@gmail.com>
 ---
- .../libraries/edencommon/default.nix          | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/libraries/edencommon/default.nix
+ pkgs/development/libraries/fizz/default.nix | 65 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/libraries/fizz/default.nix
 
-diff --git a/pkgs/development/libraries/edencommon/default.nix b/pkgs/development/libraries/edencommon/default.nix
+diff --git a/pkgs/development/libraries/fizz/default.nix b/pkgs/development/libraries/fizz/default.nix
 new file mode 100644
-index 000000000000..bd61fb603f8b
+index 000000000000..2addb5748263
 --- /dev/null
-+++ b/pkgs/development/libraries/edencommon/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, lib, cmake, fetchFromGitHub, glog, folly, fmt_8, boost, gtest }:
++++ b/pkgs/development/libraries/fizz/default.nix
+@@ -0,0 +1,65 @@
++{ stdenv
++, fetchFromGitHub
++, cmake
++, boost
++, libevent
++, double-conversion
++, glog
++, lib
++, fmt_8
++, zstd
++, gflags
++, libiberty
++, openssl
++, folly
++, libsodium
++, gtest
++, zlib
++}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "edencommon";
++  pname = "fizz";
 +  version = "2023.01.30.00";
 +
 +  src = fetchFromGitHub {
-+    owner = "facebookexperimental";
-+    repo = "edencommon";
++    owner = "facebookincubator";
++    repo = "fizz";
 +    rev = "v${version}";
-+    sha256 = "sha256-N3/Ey0zrfOfuAaS6qIpEgUUL5GkCZrqpAspJ7OprLPk=";
++    sha256 = "sha256-WyqDVoByBP91qGohNadr3iGpKEwZrURjr9mEaAdbfvs=";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
 +
-+  cmakeFlags = lib.optionals stdenv.isDarwin [
++  cmakeDir = "../fizz";
++
++  cmakeFlags = [ "-Wno-dev" ]
++    ++ lib.optionals stdenv.isDarwin [
 +    "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.14" # For aligned allocation
 +  ];
 +
++  NIX_LDFLAGS = "-lz";
++
 +  buildInputs = [
-+    glog
-+    folly
 +    fmt_8
 +    boost
++    double-conversion
++    folly
++    glog
++    gflags
 +    gtest
++    libevent
++    libiberty
++    libsodium
++    openssl
++    zlib
++    zstd
 +  ];
 +
 +  meta = with lib; {
-+    description = "A shared library for Meta's source control filesystem tools (EdenFS and Watchman)";
-+    homepage = "https://github.com/facebookexperimental/edencommon";
-+    license = licenses.mit;
++    description = "C++14 implementation of the TLS-1.3 standard";
++    homepage = "https://github.com/facebookincubator/fizz";
++    license = licenses.bsd3;
 +    platforms = platforms.unix;
-+    maintainers = with maintainers; [ kylesferrazza ];
++    maintainers = with maintainers; [ pierreis kylesferrazza ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ca442444ac9..aa62ee680397 100644
+index aa62ee680397..6ffd6cf59dad 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19452,6 +19452,8 @@ with pkgs;
+@@ -19614,6 +19614,8 @@ with pkgs;
  
-   editline = callPackage ../development/libraries/editline { };
+   filtron = callPackage ../servers/filtron { };
  
-+  edencommon = callPackage ../development/libraries/edencommon { };
++  fizz = callPackage ../development/libraries/fizz { };
 +
-   eigen = callPackage ../development/libraries/eigen {};
+   flann = callPackage ../development/libraries/flann { };
  
-   eigen2 = callPackage ../development/libraries/eigen/2.0.nix {};
+   flatcc = callPackage ../development/libraries/flatcc { };
