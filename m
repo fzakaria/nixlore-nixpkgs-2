@@ -1,47 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.3.19 -> 3.3.21
-Date: Sun, 17 Jul 2022 03:13:09 +0000
-Message-ID: <181794.patch.6f4e0a41a60f@nixpkgs.nixlore.dev>
-In-Reply-To: <181794@nixpkgs.nixlore.dev>
-References: <181794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer-latest: 2.3.57.12 -> 2.4.58.3
+Date: Sun, 17 Jul 2022 03:14:07 +0000
+Message-ID: <181784.c1186384499@nixpkgs.nixlore.dev>
+In-Reply-To: <181784@nixpkgs.nixlore.dev>
+References: <181784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181794/commits/6f4e0a41a60fff5ef126161b8063d55347e1b4e8
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181784#issuecomment-1186384499
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/flexget/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+@cab404 You're right, sorry >.<
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index d8e4fbe492fb..3f27dd59b7bb 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -5,14 +5,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.3.19";
-+  version = "3.3.21";
- 
-   # Fetch from GitHub in order to use `requirements.in`
-   src = fetchFromGitHub {
-     owner = "flexget";
-     repo = "flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-dt4XEGJGNq0njhuJBYA6xbyTx1jkrZlJ0Pl83Xjat6I=";
-+    hash = "sha256-0XpToyy5Q3d2IpEMaeyhTri4xCBrI3Kmy5lMTqnAqC0=";
-   };
- 
-   postPatch = ''
-@@ -44,6 +44,7 @@ python3Packages.buildPythonApplication rec {
-     jsonschema
-     loguru
-     more-itertools
-+    packaging
-     psutil
-     pynzb
-     PyRSS2Gen
+Doesn't excuse the fact that I merged prematurely, but I didn't see any issues with the changes here, and the package built. If you do see any issues please let me know and I can revert immediately. Again, my sincerest of apologies.
