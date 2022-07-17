@@ -1,41 +1,53 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "thesola10" <me@thesola.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] criterion: 2.3.3 -> 2.4.1
-Date: Sun, 17 Jul 2022 08:57:04 +0000
-Message-ID: <181821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nanopb: added option for malloc build
+Date: Sun, 17 Jul 2022 08:57:05 +0000
+Message-ID: <181821.patch.893145f73eb9@nixpkgs.nixlore.dev>
+In-Reply-To: <181821@nixpkgs.nixlore.dev>
+References: <181821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181821/commits/893145f73eb9b93783eb051c9387c73d4c36b916
 X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated criterion and boxfort packages, and added option for malloc-enabled builds of nanopb.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is required by the criterion package, while preserving previous behavior for all others.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181821
-base-commit: 4e9fabfc666516bd0d6d6ea4e3e245d45f12f8d5
+ pkgs/development/libraries/nanopb/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix               | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/nanopb/default.nix b/pkgs/development/libraries/nanopb/default.nix
+index 748b02a2ecab..5353bac3e1a3 100644
+--- a/pkgs/development/libraries/nanopb/default.nix
++++ b/pkgs/development/libraries/nanopb/default.nix
+@@ -6,6 +6,7 @@
+ , python3
+ , stdenv
+ , buildPackages
++, mallocBuild ? false
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -27,7 +28,7 @@ stdenv.mkDerivation rec {
+     "-DBUILD_SHARED_LIBS=ON" # generate $out/lib/libprotobuf-nanopb.so{.0,}
+     "-DBUILD_STATIC_LIBS=ON" # generate $out/lib/libprotobuf-nanopb.a
+     "-Dnanopb_PROTOC_PATH=${buildPackages.protobuf}/bin/protoc"
+-  ];
++  ] ++ lib.optional mallocBuild "-DCMAKE_C_FLAGS=-DPB_ENABLE_MALLOC 1";
+ 
+   postInstall = ''
+     mkdir -p $out/share/nanopb/generator/proto
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 97690ce0b1f3..6108586d8e1a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20818,6 +20818,7 @@ with pkgs;
+   flatbuffers = callPackage ../development/libraries/flatbuffers { };
+ 
+   nanopb = callPackage ../development/libraries/nanopb { };
++  nanopbMalloc = callPackage ../development/libraries/nanopb { mallocBuild = true; };
+ 
+   gnupth = callPackage ../development/libraries/pth { };
+   pth = if stdenv.hostPlatform.isMusl then npth else gnupth;
