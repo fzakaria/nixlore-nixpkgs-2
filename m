@@ -1,26 +1,19 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.bsuite: Enable more tests
-Date: Sun, 17 Jul 2022 22:24:45 +0000
-Message-ID: <181827.c1186618423@nixpkgs.nixlore.dev>
-In-Reply-To: <181827@nixpkgs.nixlore.dev>
-References: <181827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pygtrie: 2.4.2 -> 2.5.0
+Date: Sun, 17 Jul 2022 22:26:45 +0000
+Message-ID: <181796.r1041189580@nixpkgs.nixlore.dev>
+In-Reply-To: <181796@nixpkgs.nixlore.dev>
+References: <181796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181827#issuecomment-1186618423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181796#pullrequestreview-1041189580
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another way of doing this, perhaps less odd, is taking both `rlax` _and itself_, `bsuite` as arguments and then doing:
+Approved.
 
-```
-  passthru.tests.withFullTests = bsuite.overrideAttrs (oldAttrs: {
-    disabledTestPaths = [];
-    checkInputs = oldAttrs.checkInputs ++ [ rlax ];
-  });
-```
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
 
-This keeps things far closer to the normal pattern we use for checks rather than having a package that takes the test suite from another package as its `src`. It also would mean neglecting to run the passthru tests would result in a subset still being run.
-
-(In an ideal world `buildPythonPackage` would support the same `finalAttrs` mechanism as `mkDerivation` to reduce the weirdness even further)
+Reviewed-by: risicle <risicle@users.noreply.github.com>
