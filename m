@@ -1,42 +1,36 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "Tobias Stenzel" <ts@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] epson-escpr2: 1.1.46 -> 1.1.48
-Date: Sun, 17 Jul 2022 19:24:29 +0000
-Message-ID: <181877.patch.cc840e906e54@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] nixos/gitlab: fix gitlab-registry-cert path condition
+Date: Sun, 17 Jul 2022 19:24:30 +0000
+Message-ID: <181877.patch.38561390bdd3@nixpkgs.nixlore.dev>
 In-Reply-To: <181877@nixpkgs.nixlore.dev>
 References: <181877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/cc840e906e5489937dd547dc773cd5787281b2d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/38561390bdd399388df51712e04edb0d4f9783f3
 X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fa0f161ef7adab47866e16f78c35bdb9ef584d85)
----
- pkgs/misc/drivers/epson-escpr2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`ConditionPathExists` belongs in the [Unit] section, not [Service].
+The unit now properly checks if the cert file already
+exists before activating so certs will not be overwritten anymore.
 
-diff --git a/pkgs/misc/drivers/epson-escpr2/default.nix b/pkgs/misc/drivers/epson-escpr2/default.nix
-index 6f17bcbf412b..ad3477d2a0bf 100644
---- a/pkgs/misc/drivers/epson-escpr2/default.nix
-+++ b/pkgs/misc/drivers/epson-escpr2/default.nix
-@@ -2,15 +2,15 @@
+(cherry picked from commit 0c4f8e78b522711ca72724248393d7f5d57f6b57)
+---
+ nixos/modules/services/misc/gitlab.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 0b8bd08a22bc..ee59cea38dfd 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -1063,7 +1063,7 @@ in {
+         chown ${cfg.user}:${cfg.group} ${cfg.registry.certFile}
+       '';
  
- stdenv.mkDerivation rec {
-   pname = "epson-inkjet-printer-escpr2";
--  version = "1.1.46";
-+  version = "1.1.48";
- 
-   src = fetchurl {
-     # To find new versions, visit
-     # http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX and search for
-     # some printer like for instance "WF-7210" to get to the most recent
-     # version.
--    url = "https://download3.ebz.epson.net/dsc/f/03/00/13/43/83/99e36ae2747bfae54a5dd32dacaf189a073278aa/epson-inkjet-printer-escpr2-1.1.46-1lsb3.2.src.rpm";
--    sha256 = "sha256-7AeDULD/BB+swLBOwijilcM+yJi5slOMw2lEtquLyYw=";
-+    url = "https://download3.ebz.epson.net/dsc/f/03/00/13/52/26/977f2b2c13cc185981479fbd225b802c35c92beb/epson-inkjet-printer-escpr2-1.1.48-1lsb3.2.src.rpm";
-+    sha256 = "sha256-E+ZZLt7hdXojQkKr0qgdL+UuSZXAESWW9AHIfAX1jK0=";
-   };
- 
-   unpackPhase = ''
+-      serviceConfig = {
++      unitConfig = {
+         ConditionPathExists = "!${cfg.registry.certFile}";
+       };
+     };
