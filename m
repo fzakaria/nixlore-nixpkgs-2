@@ -1,27 +1,15 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webex: init at 42.8.0.22907
-Date: Sun, 17 Jul 2022 10:57:25 +0000
-Message-ID: <181211.rc922813822@nixpkgs.nixlore.dev>
-In-Reply-To: <181211.rc922726865@nixpkgs.nixlore.dev>
-References: <181211@nixpkgs.nixlore.dev> <181211.rc922726865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: Fix cross, backport of #174612
+Date: Sun, 17 Jul 2022 12:55:42 +0000
+Message-ID: <181396.c1186509245@nixpkgs.nixlore.dev>
+In-Reply-To: <181396@nixpkgs.nixlore.dev>
+References: <181396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181211#discussion_r922813822
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181396#issuecomment-1186509245
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/webex.nix b/pkgs/applications/networking/instant-messengers/webex.nix
-> @@ -0,0 +1,175 @@
-> [...]
-> +    homepage = "https://webex.com/";
-> +    downloadPage = "https://www.webex.com/downloads.html";
-> +    license = licenses.unfree;
-> +    maintainers = with lib.maintainers; [ uvnikita ];
-> +    platforms = [ "x86_64-linux" ];
-> +  };
-> +
-> +  passthru.updateScript = writeScript "webex-update-script" ''
-
-done
+closed in fafour of https://github.com/NixOS/nixpkgs/pull/181839
