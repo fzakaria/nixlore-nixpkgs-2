@@ -1,31 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdiskmark: init at 2.3.0
-Date: Sun, 17 Jul 2022 18:10:32 +0000
-Message-ID: <181605.rc922877296@nixpkgs.nixlore.dev>
-In-Reply-To: <181605.patch.4a5bc261380e@nixpkgs.nixlore.dev>
-References: <181605@nixpkgs.nixlore.dev> <181605.patch.4a5bc261380e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polylith: 0.2.13-alpha -> 0.2.14-alpha
+Date: Sun, 17 Jul 2022 18:10:50 +0000
+Message-ID: <181857.r1041168407@nixpkgs.nixlore.dev>
+In-Reply-To: <181857@nixpkgs.nixlore.dev>
+References: <181857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181605#discussion_r922877296
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181857#pullrequestreview-1041168407
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/kdiskmark/default.nix b/pkgs/tools/filesystems/kdiskmark/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +      If kdiskmark is not run as root it can rely on polkit to get the necessary
-> +      privileges. In this case you must install it with `environment.systemPackages`
-> +      on NixOS, nix-env will not work.
-> +    '';
-> +    homepage = "https://github.com/JonMagon/KDiskMark";
-> +    maintainers = [ maintainers.symphorien ];
-> +    license = [ lib.licenses.gpl3Only ];
-> +    platforms = lib.platforms.linux;
+Approved.
 
-`lib` is already in scope:
-```suggestion
-    license = licenses.gpl3Only;
-    platforms = platforms.linux;
-```
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
