@@ -1,33 +1,35 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/74] openobex: fix paths in pkg-config file
-Date: Sun, 17 Jul 2022 18:47:10 +0000
-Message-ID: <181875.patch.5b12efa3f248@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/74] ffmpegthumbnailer: fix path in pkg-config file
+Date: Sun, 17 Jul 2022 18:47:11 +0000
+Message-ID: <181875.patch.ca049040de13@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/5b12efa3f2480cbcc960755812e80ac177bfecf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/ca049040de130c77f671fef17442ab60da465c0b
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/bluetooth/openobex/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/libraries/ffmpegthumbnailer/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/tools/bluetooth/openobex/default.nix b/pkgs/tools/bluetooth/openobex/default.nix
-index 831644bd4ac0..5d18319ac603 100644
---- a/pkgs/tools/bluetooth/openobex/default.nix
-+++ b/pkgs/tools/bluetooth/openobex/default.nix
-@@ -17,6 +17,10 @@ stdenv.mkDerivation rec {
-   patchPhase = ''
-     sed -i "s!/lib/udev!$out/lib/udev!" udev/CMakeLists.txt
-     sed -i "/if ( PKGCONFIG_UDEV_FOUND )/,/endif ( PKGCONFIG_UDEV_FOUND )/d" udev/CMakeLists.txt
-+    # https://sourceforge.net/p/openobex/bugs/66/
-+    substituteInPlace CMakeLists.txt \
-+      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
-+      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
-     '';
+diff --git a/pkgs/development/libraries/ffmpegthumbnailer/default.nix b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
+index cb7b8214c57d..bfe8f80032dd 100644
+--- a/pkgs/development/libraries/ffmpegthumbnailer/default.nix
++++ b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
+@@ -16,6 +16,12 @@ stdenv.mkDerivation rec {
+   buildInputs = [ ffmpeg libpng libjpeg ];
+   cmakeFlags = [ "-DENABLE_THUMBNAILER=ON" ];
  
-   meta = with lib; {
++  # https://github.com/dirkvdb/ffmpegthumbnailer/issues/215
++  postPatch = ''
++    substituteInPlace libffmpegthumbnailer.pc.in \
++      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
++  '';
++
+   meta = with lib;  {
+     homepage = "https://github.com/dirkvdb/ffmpegthumbnailer";
+     description = "A lightweight video thumbnailer";
