@@ -1,34 +1,36 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/74] bcg729: fix path in pkg-config file
-Date: Sun, 17 Jul 2022 18:47:18 +0000
-Message-ID: <181875.patch.da6a95493f41@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/74] cglm: fix paths in pkg-config file
+Date: Sun, 17 Jul 2022 18:47:19 +0000
+Message-ID: <181875.patch.3bf5a3cecfe2@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/da6a95493f416883f2d6b33cbe2ee3c3305110e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/3bf5a3cecfe22d1a26662edad3e235a7cb2550e2
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/bcg729/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/cglm/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/bcg729/default.nix b/pkgs/development/libraries/bcg729/default.nix
-index 125512c3fed6..ff5840b8373f 100644
---- a/pkgs/development/libraries/bcg729/default.nix
-+++ b/pkgs/development/libraries/bcg729/default.nix
-@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/cglm/default.nix b/pkgs/development/libraries/cglm/default.nix
+index 50a9bf62c54b..0a1544df0ade 100644
+--- a/pkgs/development/libraries/cglm/default.nix
++++ b/pkgs/development/libraries/cglm/default.nix
+@@ -17,6 +17,13 @@ stdenv.mkDerivation rec {
  
    nativeBuildInputs = [ cmake ];
  
++  # https://github.com/recp/cglm/issues/249
 +  postPatch = ''
 +    substituteInPlace CMakeLists.txt \
-+      --replace '\$'{exec_prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR}
++      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
++      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
 +  '';
 +
    meta = with lib; {
-     description = "Opensource implementation of both encoder and decoder of the ITU G729 Annex A/B speech codec";
-     homepage = "https://linphone.org/technical-corner/bcg729";
+     homepage = "https://github.com/recp/cglm";
+     description = "Highly Optimized Graphics Math (glm) for C";
