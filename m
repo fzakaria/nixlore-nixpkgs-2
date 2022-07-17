@@ -1,46 +1,15 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-files: fix crash when removing bookmark
-Date: Sun, 17 Jul 2022 02:37:40 +0000
-Message-ID: <181789.patch.475016947e4d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-files: fix crash when removing bookmark
+Date: Sun, 17 Jul 2022 02:37:56 +0000
+Message-ID: <181789.c1186379108@nixpkgs.nixlore.dev>
 In-Reply-To: <181789@nixpkgs.nixlore.dev>
 References: <181789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181789/commits/475016947e4db08c9e06281d8a618592155e1035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181789#issuecomment-1186379108
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pantheon/apps/elementary-files/default.nix         | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-index 6944dfac1ea5..9817962920a1 100644
---- a/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , nix-update-script
- , pkg-config
- , meson
-@@ -32,6 +33,15 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" ];
- 
-+  patches = [
-+    # Fix terminal critical warnings and possible crash when removing bookmark
-+    # https://github.com/elementary/files/pull/2062
-+    (fetchpatch {
-+      url = "https://github.com/elementary/files/commit/daa5ab244b45aafdd7be49eb0bd6f052ded5b5a7.patch";
-+      sha256 = "sha256-crGvbo9Ye9656cOy6YqNreMLE2pEMO0Rg8oz81OfJkw=";
-+    })
-+  ];
-+
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "files";
+@ofborg test pantheon
