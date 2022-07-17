@@ -1,35 +1,33 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linux_xanmod_latest: 5.18.1 -> 5.18.10
-Date: Sun, 17 Jul 2022 11:30:44 +0000
-Message-ID: <181836.patch.55ba92838fa0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] linux_xanmod: remove LRNG option
+Date: Sun, 17 Jul 2022 11:30:45 +0000
+Message-ID: <181836.patch.dfdcb11bec60@nixpkgs.nixlore.dev>
 In-Reply-To: <181836@nixpkgs.nixlore.dev>
 References: <181836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181836/commits/55ba92838fa0a01cedc323dfece09e39f1fe718c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181836/commits/dfdcb11bec6036694d418e7d7ca4c8e013e22cb0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bc799b322259bdfb5f95f28bf3338dbbbbbe6a73)
+(cherry picked from commit 100c1bcc117196c51aaa3493f1e316fd3a7de768)
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 2bc2cf4c3f15..3825f9f751ed 100644
+index 3825f9f751ed..33ddc3f6b6fd 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -8,9 +8,9 @@ let
-   };
+@@ -39,9 +39,6 @@ let
+         # AMD P-state driver
+         X86_AMD_PSTATE = yes;
  
-   edgeVariant = {
--    version = "5.18.1";
-+    version = "5.18.10";
-     suffix = "xanmod1";
--    hash = "sha256-dqvB4F2S7cklSJ7XTUNvWVKTsZGLevOXME5lvhmfyis=";
-+    hash = "sha256-RtvrJujd854bKf1YPiPavTh9oplpFN9ykr624K17vKE=";
-   };
- 
-   xanmodKernelFor = { version, suffix, hash }: buildLinux (args // rec {
+-        # Linux RNG framework
+-        LRNG = whenOlder "5.18" yes;
+-
+         # Paragon's NTFS3 driver
+         NTFS3_FS = module;
+         NTFS3_LZX_XPRESS = yes;
