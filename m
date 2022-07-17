@@ -1,17 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: don't `doInstallCheck` on darwin by default
-Date: Sun, 17 Jul 2022 10:28:44 +0000
-Message-ID: <181744.c1186472927@nixpkgs.nixlore.dev>
-In-Reply-To: <181744@nixpkgs.nixlore.dev>
-References: <181744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] pantheon.elementary-files: fix crash when removing bookmark
+Date: Sun, 17 Jul 2022 10:33:45 +0000
+Message-ID: <181833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181744#issuecomment-1186472927
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181833
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The whole thing is slow. And when I'm talking slow, I mean, I can lose a workday to them. And this is something that makes me want to stop reviewing staging on darwin.
+Bot-based backport to `release-22.05`, triggered by a label in #181789.
 
-We've previously moved the `curl` tests (back) to a passthru test in a similar fashion because they took 15 minutes (!) which was deemed too long for bootstrap packages.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181833
+base-commit: dcd9ce1a063972b3a4b4aee94fa263772a3411ab
