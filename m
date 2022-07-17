@@ -1,39 +1,44 @@
 From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] syncthing: 1.20.1 -> 1.20.2
-Date: Sun, 17 Jul 2022 19:24:50 +0000
-Message-ID: <181877.patch.0bc59833c30e@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] syncthing: 1.20.2 -> 1.20.3
+Date: Sun, 17 Jul 2022 19:24:51 +0000
+Message-ID: <181877.patch.9e96b1562d67@nixpkgs.nixlore.dev>
 In-Reply-To: <181877@nixpkgs.nixlore.dev>
 References: <181877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/0bc59833c30ee1ba117007b6dacb1e2372a84410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/9e96b1562d67a90ca2f7cfb919f1e86b76a65a2c
 X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e2fd1742616e5f3c5208e11210dee08b0d977ce4)
+https://github.com/syncthing/syncthing/releases/tag/v1.20.3
+(cherry picked from commit 6fd9b1f9cdbb09e68fefa5e74802c529f80fe6bb)
 ---
- pkgs/applications/networking/syncthing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/syncthing/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index fc10b706bdce..a87f1dfdc44f 100644
+index a87f1dfdc44f..f09f9fb45ab3 100644
 --- a/pkgs/applications/networking/syncthing/default.nix
 +++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -4,13 +4,13 @@ let
+@@ -4,16 +4,16 @@ let
    common = { stname, target, postInstall ? "" }:
      buildGoModule rec {
        pname = stname;
--      version = "1.20.1";
-+      version = "1.20.2";
+-      version = "1.20.2";
++      version = "1.20.3";
  
        src = fetchFromGitHub {
          owner = "syncthing";
          repo = "syncthing";
          rev = "v${version}";
--        hash = "sha256-QJevD/meVPEHnfwT1Eu3cwfVFU+ab/16eJBl6cuhGdA=";
-+        hash = "sha256-U9sM7c2jCEVzTLBawRQGXZTS0jYbFH3OVFk7IkWk2bo=";
+-        hash = "sha256-U9sM7c2jCEVzTLBawRQGXZTS0jYbFH3OVFk7IkWk2bo=";
++        hash = "sha256-8sxCTPFdf5VDysANUYqic6zq5gipTL6wmPXstJc+6bA=";
        };
  
-       vendorSha256 = "sha256-NuiT2GytWaGkgSyl+qoe9DjCCL7wSHc6FU8C6rsy6Vc=";
+-      vendorSha256 = "sha256-NuiT2GytWaGkgSyl+qoe9DjCCL7wSHc6FU8C6rsy6Vc=";
++      vendorSha256 = "sha256-CJFKY69Iz8GrVpvUdDveMQQFj6RXApfgYjP7B1wfgfo=";
+ 
+       doCheck = false;
+ 
