@@ -1,43 +1,43 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_075/100]_webkitgtk:_2.36.3_=E2=86=92_2.36.4?=
-Date: Sun, 17 Jul 2022 19:25:31 +0000
-Message-ID: <181877.patch.b47cc81d9520@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] dovecot: fix CVE-2022-30550
+Date: Sun, 17 Jul 2022 19:25:32 +0000
+Message-ID: <181877.patch.5199528c0ad2@nixpkgs.nixlore.dev>
 In-Reply-To: <181877@nixpkgs.nixlore.dev>
 References: <181877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/b47cc81d952079940a75ee89db4bd62eb193a325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/5199528c0ad2e887f7d553505729ef4a0c8239b0
 X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2022/07/05/webkitgtk2.36.4-released.html
-https://webkitgtk.org/security/WSA-2022-0006.html
-(cherry picked from commit a238ca2853b59b81fb3f2e4d7151295a0fd3935c)
+(cherry picked from commit 6870d49feace5011d1ada61ce6600a141dca35fd)
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/mail/dovecot/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 3e2146899913..4ffbf24ad25e 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -67,7 +67,7 @@
+diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+index 834844f96741..81d858d41b4c 100644
+--- a/pkgs/servers/mail/dovecot/default.nix
++++ b/pkgs/servers/mail/dovecot/default.nix
+@@ -2,6 +2,7 @@
+ , bzip2, zlib, lz4, inotify-tools, pam, libcap, coreutils
+ , clucene_core_2, icu, openldap, libsodium, libstemmer, cyrus_sasl
+ , nixosTests
++, fetchpatch
+ # Auth modules
+ , withMySQL ? false, libmysqlclient
+ , withPgSQL ? false, postgresql
+@@ -57,6 +58,11 @@ stdenv.mkDerivation rec {
+     # so we can symlink plugins from several packages there.
+     # The symlinking needs to be done in NixOS.
+     ./2.3.x-module_dir.patch
++    # fix CVE-2022-30550
++    (fetchpatch {
++      url = "https://github.com/dovecot/core/compare/7bad6a24%5E..a1022072.patch";
++      hash = "sha256-aSyRcQreyA9j8QwkODHqPpRuS3vzouVatEWCqhh+r+8=";
++    })
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "webkitgtk";
--  version = "2.36.3";
-+  version = "2.36.4";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "sha256-cy/PjE7GRLjtKLRuu9fB66udngr+qb315dEnhq/EeNE=";
-+    sha256 = "sha256-tr6+H4WkedlowZ5EpHBGIu+M72FjatGyQGt30Wri4qg=";
-   };
- 
-   patches = lib.optionals stdenv.isLinux [
+   configureFlags = [
