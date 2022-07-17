@@ -1,12 +1,12 @@
 From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bottles: 2022.5.28-trento-3 -> 2022.7.28-brescia-2
-Date: Sun, 17 Jul 2022 09:39:40 +0000
-Message-ID: <181819.rc922804349@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jul 2022 09:45:48 +0000
+Message-ID: <181819.rc922805075@nixpkgs.nixlore.dev>
 In-Reply-To: <181819.rc922803964@nixpkgs.nixlore.dev>
 References: <181819@nixpkgs.nixlore.dev> <181819.rc922803964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181819#discussion_r922804349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181819#discussion_r922805075
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    libadwaita
 >      libhandy
 
-It builds and start without it.
+Rolling back since it is required per upstream https://github.com/bottlesdevs/Bottles/search?q=libhandy
