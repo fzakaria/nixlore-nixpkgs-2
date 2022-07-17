@@ -1,15 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.setuptools: add distutils patch to support cross-compilation
-Date: Sat, 16 Jul 2022 14:13:06 +0000
-Message-ID: <173435.c1186194840@nixpkgs.nixlore.dev>
-In-Reply-To: <173435@nixpkgs.nixlore.dev>
-References: <173435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stb: add pkgconfig file
+Date: Sun, 17 Jul 2022 04:13:49 +0000
+Message-ID: <173412.c1186393476@nixpkgs.nixlore.dev>
+In-Reply-To: <173412@nixpkgs.nixlore.dev>
+References: <173412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173435#issuecomment-1186194840
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173412#issuecomment-1186393476
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #181734 for `staging-22.05`.
+I create the file externally in a library I maintain:
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/glm/glm.pc.in
+
+And then use `substituteAll`:
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/glm/default.nix#L61=
+
+IMO looks cleaner this way.
