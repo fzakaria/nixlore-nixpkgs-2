@@ -1,17 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dotnet-sdk: 6.0.301 -> 6.0.400, refactor to streamline dotnet updates
-Date: Sun, 17 Jul 2022 15:59:50 +0000
-Message-ID: <181512.c1186552424@nixpkgs.nixlore.dev>
-In-Reply-To: <181512@nixpkgs.nixlore.dev>
-References: <181512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-07-11
+Date: Sun, 17 Jul 2022 16:07:26 +0000
+Message-ID: <181133.c1186553726@nixpkgs.nixlore.dev>
+In-Reply-To: <181133@nixpkgs.nixlore.dev>
+References: <181133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181512#issuecomment-1186552424
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181133#issuecomment-1186553726
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mdarocha can you resolve your branch so I can run nixpkgs-review?
-
-Done
+- [x] `libsForQt515.qtbase.x86_64-darwin` is perhaps a significant regression?  https://hydra.nixos.org/build/183942859
