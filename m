@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.nose2: 0.11.0 -> 0.12.0
-Date: Sun, 17 Jul 2022 15:28:01 +0000
-Message-ID: <181860.patch.f340ff763bbf@nixpkgs.nixlore.dev>
-In-Reply-To: <181860@nixpkgs.nixlore.dev>
-References: <181860@nixpkgs.nixlore.dev>
+Subject: `--target-host` and `targetPlatform` are unrelated, yet share their name
+Date: Sun, 17 Jul 2022 15:43:46 +0000
+Message-ID: <181861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181860/commits/f340ff763bbf08236c62d3e43902a94e1b7fac1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181861
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nose2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/nose2/default.nix b/pkgs/development/python-modules/nose2/default.nix
-index 15850119c840..b3dfdda218f3 100644
---- a/pkgs/development/python-modules/nose2/default.nix
-+++ b/pkgs/development/python-modules/nose2/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "nose2";
--  version = "0.11.0";
-+  version = "0.12.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-bSCNfW7J+dVcdNrIHJOUvDkG2++BqMpUILK5t/jmnek=";
-+    hash = "sha256-lW55ub1VjuCLYgDAWtLHZGW344YMDAU3aGCJKFwyARM=";
-   };
- 
-   propagatedBuildInputs = [
+`nixos-rebuild --target-host` and `targetPlatform` (Nixpkgs) coexist and are used simultaneously, but have (almost) no relation to each other.
+
+The relation they do have is implicit and successfully(!) abstracted away by Nixpkgs, yet users may have to dig into the intricacies of cross-compilation just to understand that they were misled by a homonym.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Read about Nixpkgs cross-compilation
+2. Encounter `nixos-rebuild --target-host`
+3. Be confused thinking that the platform for that host has to match `targetPlatform`, but it can't be set in NixOS, so what's going on?
+4. Read again
+5. Give up or really study cross in order to reach the correct conclusion, probably with doubt
+
+### Expected behavior
+
+NixOS uses clear and unambiguous terminology.
+
+### Additional context
+
+Might have encountered this confusion here https://github.com/NixOS/nixpkgs/pull/180222#discussion_r922850479 (unconfirmed)
+
+My suggestion is to rename `--target-host` to `--host`. `nixos-rebuild switch --host livingroom.local` looks entirely unambiguous to me. Same when adding a `--build-host`.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/181861
