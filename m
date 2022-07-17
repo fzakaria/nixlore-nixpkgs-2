@@ -1,32 +1,27 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/python-modules/bsuite/default.nix
-Date: Sun, 17 Jul 2022 09:37:19 +0000
-Message-ID: <181827.patch.af8834b5e08e@nixpkgs.nixlore.dev>
-In-Reply-To: <181827@nixpkgs.nixlore.dev>
-References: <181827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bottles: 2022.5.28-trento-3 -> 2022.7.28-brescia-2
+Date: Sun, 17 Jul 2022 09:37:25 +0000
+Message-ID: <181819.rc922804068@nixpkgs.nixlore.dev>
+In-Reply-To: <181819.rc922803964@nixpkgs.nixlore.dev>
+References: <181819@nixpkgs.nixlore.dev> <181819.rc922803964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181827/commits/af8834b5e08e3d0999cb6be95d14fabbbcb3b4e2
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181819#discussion_r922804068
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bsuite/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
+> @@ -55,8 +55,9 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>      gsettings-desktop-schemas
+>      gspell
+> -    gtk3
+> -    gtksourceview4
+> +    gtk4
+> +    gtksourceview5
+> +    libadwaita
+>      libhandy
 
-diff --git a/pkgs/development/python-modules/bsuite/default.nix b/pkgs/development/python-modules/bsuite/default.nix
-index 08576e4e6244..955cd4951d7a 100644
---- a/pkgs/development/python-modules/bsuite/default.nix
-+++ b/pkgs/development/python-modules/bsuite/default.nix
-@@ -22,7 +22,8 @@
- , pytestCheckHook
- , dm-sonnet
- , rlax
--, distrax }:
-+, distrax
-+}:
- 
- let bsuite = buildPythonPackage rec {
-   pname = "bsuite";
+No idea either, but will try to build without it.
