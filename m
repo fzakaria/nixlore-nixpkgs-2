@@ -1,36 +1,37 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] linux: disable WERROR by default
-Date: Sun, 17 Jul 2022 19:25:12 +0000
-Message-ID: <181877.patch.199369b5b98f@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] firefox-unwrapped: 102.0 -> 102.0.1
+Date: Sun, 17 Jul 2022 19:25:13 +0000
+Message-ID: <181877.patch.f8f1bdfd149f@nixpkgs.nixlore.dev>
 In-Reply-To: <181877@nixpkgs.nixlore.dev>
 References: <181877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/199369b5b98f79fb0733052c332e1d3919f09fbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/f8f1bdfd149f623ac2c0517fff0ff662a7be02df
 X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gcc update frequently breaks most recent kernel releases due to blanket -Werror
-flag. Let's avoid -Werror in a default build to ease kernel and gcc maintenance.
-
-(cherry picked from commit fea73bfd63669e0a22d240e89bb7b451f1888157)
+https://www.mozilla.org/en-US/firefox/102.0.1/releasenotes/
+(cherry picked from commit e3e78bb4095ea946d507fa5ee8ec7f5a43628565)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 76f8122e477c..c95ba99ef20f 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -917,6 +917,9 @@ let
-       TASK_DELAY_ACCT = yes;
-       TASK_XACCT = yes;
-       TASK_IO_ACCOUNTING = yes;
-+
-+      # Fresh toolchains frequently break -Werror build for minor issues.
-+      WERROR = whenAtLeast "5.15" no;
-     } // optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux") {
-       # Enable CPU/memory hotplug support
-       # Allows you to dynamically add & remove CPUs/memory to a VM client running NixOS without requiring a reboot
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index fbf7ee1e1116..788a339ea0d2 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ rec {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "102.0";
++    version = "102.0.1";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "c7dd6d8d74c46573b16d097a5e5d230669e5778cd680b3b6f30510e989d21543138ced3bb013998b76614aa380b28efd8542450c591d8b724e03bd163d012057";
++      sha512 = "a930d359fb81e473b963a93f6db5110871e9fd57f6d0f352513047d363d930dd4811e8dd786c2f6f3541c3871eb1c0169b718652d9ee076fd13a20f52af30417";
+     };
+ 
+     meta = {
