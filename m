@@ -1,76 +1,41 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.apache-beam: Add missing test dependency
+Subject: [PATCH 0/3] criterion: 2.3.3 -> 2.4.1
 Date: Sun, 17 Jul 2022 08:57:04 +0000
-Message-ID: <181820.patch.20e2ce589da1@nixpkgs.nixlore.dev>
-In-Reply-To: <181820@nixpkgs.nixlore.dev>
-References: <181820@nixpkgs.nixlore.dev>
+Message-ID: <181821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181820/commits/20e2ce589da1dac3c4f3d1ab95c072fec00d9522
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181821
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apache-beam/default.nix    | 7 +++----
- pkgs/development/python-modules/testcontainers/default.nix | 7 ++++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
-index 17e5389a5bbc..19e2cc827b94 100644
---- a/pkgs/development/python-modules/apache-beam/default.nix
-+++ b/pkgs/development/python-modules/apache-beam/default.nix
-@@ -37,8 +37,8 @@
- , sqlalchemy
- , tenacity
- , typing-extensions
--, scikit-learn
--}:
-+, testcontainers
-+, scikit-learn }:
- 
- buildPythonPackage rec {
-   pname = "apache-beam";
-@@ -107,6 +107,7 @@ buildPythonPackage rec {
-     scikit-learn
-     sqlalchemy
-     tenacity
-+    testcontainers
-   ];
- 
-   # Make sure we're running the tests for the actually installed
-@@ -122,8 +123,6 @@ buildPythonPackage rec {
-     #         container_init: Callable[[], Union[PostgresContainer, MySqlContainer]],
-     #     E   NameError: name 'MySqlContainer' is not defined
-     #
--    # Test relies on the testcontainers package, which is not currently (as of
--    # 2022-04-08) available in nixpkgs.
-     "apache_beam/io/external/xlang_jdbcio_it_test.py"
- 
-     # These tests depend on the availability of specific servers backends.
-diff --git a/pkgs/development/python-modules/testcontainers/default.nix b/pkgs/development/python-modules/testcontainers/default.nix
-index a690be883340..65c8ed8bf460 100644
---- a/pkgs/development/python-modules/testcontainers/default.nix
-+++ b/pkgs/development/python-modules/testcontainers/default.nix
-@@ -3,8 +3,7 @@
- , buildPythonPackage
- , deprecation
- , docker
--, wrapt
--}:
-+, wrapt }:
- 
- buildPythonPackage rec {
-   pname = "testcontainers";
-@@ -31,7 +30,9 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    description = "Allows using docker containers for functional and integration testing";
-+    description = ''
-+      Allows using docker containers for functional and integration testing
-+    '';
-     homepage = "https://github.com/testcontainers/testcontainers-python";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ onny ];
+Updated criterion and boxfort packages, and added option for malloc-enabled builds of nanopb.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181821
+base-commit: 4e9fabfc666516bd0d6d6ea4e3e245d45f12f8d5
