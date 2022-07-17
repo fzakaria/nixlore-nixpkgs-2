@@ -1,21 +1,23 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: lib{gmp,mpc,mpfr,isl}-stage3: isPower64 -> no -fstack-protector
-Date: Sun, 17 Jul 2022 23:03:30 +0000
-Message-ID: <181802.c1186623800@nixpkgs.nixlore.dev>
-In-Reply-To: <181802@nixpkgs.nixlore.dev>
-References: <181802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bottles: 2022.5.28-trento-3 -> 2022.7.28-brescia-2
+Date: Sun, 17 Jul 2022 23:04:03 +0000
+Message-ID: <181819.rc922906902@nixpkgs.nixlore.dev>
+In-Reply-To: <181819.rc922875648@nixpkgs.nixlore.dev>
+References: <181819@nixpkgs.nixlore.dev> <181819.rc922875648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181802#issuecomment-1186623800
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181819#discussion_r922906902
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A side-effect of missing glibc version detection:
-> `gcc-debug-powerpc64le-unknown-linux-gnu> checking for target glibc version... 0.0
+> diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
+> @@ -21,7 +21,7 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "libadwaita";
+> -  version = "1.1.3";
+> +  version = "1.2.alpha";
 
-It's supposed to be a simple `features.h` `grep` (header is present):
-https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/configure.ac;h=446747311a6aec3c810ad6aa4190f7bd383b94f7;hb=HEAD#l5773
-
-But  something fails. I'll keep digging.
+So, whats the best approach here, creating a -dev package like @jtojnar suggests and waiting it's merge to proceed with this or just do the override for now?
