@@ -1,37 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] gnome.polari: 42.0 -> 42.1
-Date: Sun, 17 Jul 2022 19:24:43 +0000
-Message-ID: <181877.patch.29e35462d3fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] gnome.gnome-shell-extensions: 42.2 -> 42.3
+Date: Sun, 17 Jul 2022 19:24:44 +0000
+Message-ID: <181877.patch.a0dfdf923e24@nixpkgs.nixlore.dev>
 In-Reply-To: <181877@nixpkgs.nixlore.dev>
 References: <181877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/29e35462d3fe03662429baa40fad29daf08693c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/a0dfdf923e24a078108540cc19858eb867754eff
 X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 95325c17936468c12027f3b2aca10cb60ee5b962)
+(cherry picked from commit 042db7e16cab47374eef343e46a4b7e395aa5a13)
 ---
- pkgs/desktops/gnome/apps/polari/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/polari/default.nix b/pkgs/desktops/gnome/apps/polari/default.nix
-index c734a5c5c828..84ec0e0d2a84 100644
---- a/pkgs/desktops/gnome/apps/polari/default.nix
-+++ b/pkgs/desktops/gnome/apps/polari/default.nix
-@@ -30,11 +30,11 @@
+diff --git a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
+index 5ec1df8fe9c3..0d8e87b3642d 100644
+--- a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
+@@ -13,11 +13,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "polari";
--  version = "42.0";
-+  version = "42.1";
+   pname = "gnome-shell-extensions";
+-  version = "42.2";
++  version = "42.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "WPFbv1tCwLASPv3td1cR07DyRJl1cwlAOMpVZGHgSTw=";
-+    sha256 = "r5DPCEjsvkB+sjBkBINpdP048xww1HT0bRspIYqWaz0=";
+     url = "mirror://gnome/sources/gnome-shell-extensions/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "ZXGEQKocLxe7CSIv+AJpn2Qf1RJ5Ih8EyxkZOWjsCzA=";
++    sha256 = "DsK+oy6fKKyAWJH2ExlNSPwMCR8JxIMTBlo4hPcic/w=";
    };
  
    patches = [
