@@ -1,33 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Migrate from glibc's libcrypt to libxcrypt
-Date: Sun, 17 Jul 2022 11:53:10 +0000
-Message-ID: <181764.c1186495080@nixpkgs.nixlore.dev>
-In-Reply-To: <181764@nixpkgs.nixlore.dev>
-References: <181764@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.qcheck:_0.18_=E2=86=92_0.19.1?=
+Date: Sun, 17 Jul 2022 11:55:27 +0000
+Message-ID: <181837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181764#issuecomment-1186495080
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181837
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, I was taking a look at perl yesterday, since libxcrypt requires it and therefore causes an infinite recursion. Two ideas came up:
+###### Description of changes
 
-- Build Perl once without crypt support :heavy_check_mark:
-- <s>Build Perl once with glibc's libcrypt</s>
+Fixes & improvements: https://github.com/c-cube/qcheck/blob/v0.19.1/CHANGELOG.md#0191
 
-Outdated information
-Went for the second approach this morning, but I currently can't get perl to find `glibc.libcrypt`, probably because to build glibc I require bison, which in turn requires perl. I don't think I grok the dependency chain here.
-```
-❯ nix-build -A perl
-error: attribute 'libcrypt' missing
+###### Things done
 
-       at /home/hexa/git/nixos/libxcrypt/pkgs/top-level/all-packages.nix:19795:40:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-        19794|   libxcrypt = callPackage ../development/libraries/libxcrypt {
-        19795|     perl = perl.override { libxcrypt = glibc.libcrypt; };
-             |                                        ^
-        19796|   };
-```
-I can build `glibc.libcrypt` otherwise.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181837
+base-commit: b3f5f7edd8e6179ea42ea724ee6b3bbf690b51f8
