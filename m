@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bottles: 2022.5.28-trento-3 -> 2022.7.28-brescia-2
-Date: Sun, 17 Jul 2022 17:56:38 +0000
-Message-ID: <181819.rc922875690@nixpkgs.nixlore.dev>
-In-Reply-To: <181819.patch.c1e4b68da91c@nixpkgs.nixlore.dev>
-References: <181819@nixpkgs.nixlore.dev> <181819.patch.c1e4b68da91c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] criterion: 2.3.3 -> 2.4.1
+Date: Sun, 17 Jul 2022 17:56:45 +0000
+Message-ID: <181821.rc922875704@nixpkgs.nixlore.dev>
+In-Reply-To: <181821.rc922875300@nixpkgs.nixlore.dev>
+References: <181821@nixpkgs.nixlore.dev> <181821.rc922875300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181819#discussion_r922875690
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181821#discussion_r922875704
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/icoextract/default.nix b/pkgs/development/python-modules/icoextract/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/libraries/criterion/default.nix b/pkgs/development/libraries/criterion/default.nix
+> @@ -1,26 +1,31 @@
 > [...]
-> +
-> +  propagatedBuildInputs = [
-> +    pefile
-> +    pillow
-> +  ];
-> +
-> +  # no tests in pypi tarball
-> +  doCheck = false;
+>      rev = "v${version}";
+> -    sha256 = "0y1ay8is54k3y82vagdy0jsa3nfkczpvnqfcjm5n9iarayaxaq8p";
+> +    sha256 = "KT1XvhT9t07/ubsqzrVUp4iKcpVc1Z+saGF4pm2RsgQ=";
+>      fetchSubmodules = true;
+>    };
+>  
+> -  nativeBuildInputs = [ cmake pkg-config ];
+> +  nativeBuildInputs = [ meson ninja cmake pkg-config protobuf git ];
 
-Then the package must be fetched from github https://github.com/jlu5/icoextract/tree/master/tests
-
-Also add a pythonImportsCheck
+This specific build script won't work without CMake, Ninja and Git as builddeps.
