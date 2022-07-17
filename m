@@ -1,12 +1,12 @@
 From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fsrx: 1.0.0 -> 1.0.2
-Date: Sun, 17 Jul 2022 17:28:03 +0000
-Message-ID: <181496.rc922872568@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jul 2022 17:28:23 +0000
+Message-ID: <181496.rc922872608@nixpkgs.nixlore.dev>
 In-Reply-To: <181496.rc922616953@nixpkgs.nixlore.dev>
 References: <181496@nixpkgs.nixlore.dev> <181496.rc922616953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181496#discussion_r922872568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181496#discussion_r922872608
 X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >    src = fetchFromGitHub {
 >      owner = "coloradocolby";
 
-Oh, I didn't even notice.
+Thank you =)
