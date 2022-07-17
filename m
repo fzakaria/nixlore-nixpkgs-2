@@ -1,44 +1,36 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/74] spirv-tools: fix paths in pkg-config files
-Date: Sun, 17 Jul 2022 18:47:03 +0000
-Message-ID: <181875.patch.2ddb885824fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/74] libjxl: fix paths in pkg-config files
+Date: Sun, 17 Jul 2022 18:47:04 +0000
+Message-ID: <181875.patch.aa473c6476da@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/2ddb885824fafd5a188851aa92f253ba94f4cb13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/aa473c6476da21135b8dc5b28298f451252f4aa0
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/spirv-tools/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/development/libraries/libjxl/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/tools/spirv-tools/default.nix b/pkgs/development/tools/spirv-tools/default.nix
-index 150df6e25093..4bf7d942cbca 100644
---- a/pkgs/development/tools/spirv-tools/default.nix
-+++ b/pkgs/development/tools/spirv-tools/default.nix
-@@ -17,6 +17,21 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/libjxl/default.nix b/pkgs/development/libraries/libjxl/default.nix
+index 461a3579ddef..567d985fd3d4 100644
+--- a/pkgs/development/libraries/libjxl/default.nix
++++ b/pkgs/development/libraries/libjxl/default.nix
+@@ -35,6 +35,13 @@ stdenv.mkDerivation rec {
+   };
  
-   cmakeFlags = [ "-DSPIRV-Headers_SOURCE_DIR=${spirv-headers.src}" ];
- 
-+  # https://github.com/KhronosGroup/SPIRV-Tools/issues/3905
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace '-P ''${CMAKE_CURRENT_SOURCE_DIR}/cmake/write_pkg_config.cmake' \
-+                '-DCMAKE_INSTALL_FULL_LIBDIR=''${CMAKE_INSTALL_FULL_LIBDIR}
-+                 -DCMAKE_INSTALL_FULL_INCLUDEDIR=''${CMAKE_INSTALL_FULL_INCLUDEDIR}
-+                 -P ''${CMAKE_CURRENT_SOURCE_DIR}/cmake/write_pkg_config.cmake'
-+    substituteInPlace cmake/SPIRV-Tools.pc.in \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
-+    substituteInPlace cmake/SPIRV-Tools-shared.pc.in \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
-+  '';
+   patches = [
++    # present in master, see https://github.com/libjxl/libjxl/pull/1403
++    (fetchpatch {
++      name = "prefixless-pkg-config.patch";
++      url = "https://github.com/libjxl/libjxl/commit/0b906564bfbfd8507d61c5d6a447f545f893227c.patch";
++      sha256 = "1g5c6lrsmgxb9j64pjy8lbdgbvw834m5jyfivy9ppmd8iiv0kkq4";
++    })
 +
-   meta = with lib; {
-     inherit (src.meta) homepage;
-     description = "The SPIR-V Tools project provides an API and commands for processing SPIR-V modules";
+     # present in master, remove after 0.7?
+     (fetchpatch {
+       name = "fix-link-lld-macho.patch";
