@@ -1,15 +1,39 @@
-From: "sivizius" <sivizius@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] Merge pull request #180021 from risicle/ris-curl-CVEs-2022-07-r22.05
-Date: Sun, 17 Jul 2022 19:24:40 +0000
-Message-ID: <181877.patch.e91e9a5e6e70@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] gnome.mutter: 42.2 -> 42.3
+Date: Sun, 17 Jul 2022 19:24:41 +0000
+Message-ID: <181877.patch.f4164d3547f7@nixpkgs.nixlore.dev>
 In-Reply-To: <181877@nixpkgs.nixlore.dev>
 References: <181877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/e91e9a5e6e70a47589678f4db323ae923c71b31f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/f4164d3547f7e339f5a21a6e6d8ba1d3dfcc3af2
 X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e91e9a5e6e70a47589678f4db323ae923c71b31f is a merge and has no patch of its own.]
+(cherry picked from commit 95ffdc6b7386103936a4d8c153a15aefb3de44e9)
+---
+ pkgs/desktops/gnome/core/mutter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
+index c30ca2b45761..21488f23daa3 100644
+--- a/pkgs/desktops/gnome/core/mutter/default.nix
++++ b/pkgs/desktops/gnome/core/mutter/default.nix
+@@ -46,13 +46,13 @@
+ 
+ let self = stdenv.mkDerivation rec {
+   pname = "mutter";
+-  version = "42.2";
++  version = "42.3";
+ 
+   outputs = [ "out" "dev" "man" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/mutter/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "vTDXi+fRcAE6CovMg3zsXubETXcP8AZ03N/CizQms0w=";
++    sha256 = "naOmP5AoK7WUZ+fT39xoTnD6BVNX9qLd7R25jNzOELo=";
+   };
+ 
+   patches = [
