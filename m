@@ -1,15 +1,15 @@
-From: "sivizius" <sivizius@users.noreply.github.com>
+From: "schlichtanders" <schlichtanders@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/duosec: Fixed hyperlink in description
-Date: Sun, 17 Jul 2022 19:42:37 +0000
-Message-ID: <181879.closed.1658086957@nixpkgs.nixlore.dev>
-In-Reply-To: <181879@nixpkgs.nixlore.dev>
-References: <181879@nixpkgs.nixlore.dev>
+Subject: Re: python39Packages.jupyterlab fails to build under channel nixos 22.05
+Date: Sun, 17 Jul 2022 19:45:36 +0000
+Message-ID: <181748.c1186596129@nixpkgs.nixlore.dev>
+In-Reply-To: <181748@nixpkgs.nixlore.dev>
+References: <181748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181879
-X-GitHub-Login: sivizius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181748#issuecomment-1186596129
+X-GitHub-Login: schlichtanders
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+very impressive. Thank you @bjornfor for your instant help. Amazing.
