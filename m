@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PipeWire status tracking issue
-Date: Sat, 16 Jul 2022 22:16:07 +0000
-Message-ID: <102547.c1186307853@nixpkgs.nixlore.dev>
-In-Reply-To: <102547@nixpkgs.nixlore.dev>
-References: <102547@nixpkgs.nixlore.dev>
+Subject: Re: Can Systemd 247 "credentials" logic solve secret management for us?
+Date: Sun, 17 Jul 2022 09:34:33 +0000
+Message-ID: <102397.c1186459668@nixpkgs.nixlore.dev>
+In-Reply-To: <102397@nixpkgs.nixlore.dev>
+References: <102397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-1186307853
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102397#issuecomment-1186459668
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jansol: All the boxes in the original post are checked now (done). Should we close this issue?
+> the credentials logic has been implemented in several modules.
+
+@happysalada could you link to some of them?
