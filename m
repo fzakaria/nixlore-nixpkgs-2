@@ -1,36 +1,42 @@
-From: "Alexander Shpilkin" <ashpilkin@gmail.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/74] soapysdr: fix paths in pkg-config file
-Date: Sun, 17 Jul 2022 18:48:04 +0000
-Message-ID: <181875.patch.9d05c944628c@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/74] spdlog: fix path in pkg-config file
+Date: Sun, 17 Jul 2022 18:48:05 +0000
+Message-ID: <181875.patch.2d03092f0901@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/9d05c944628c016a9f0accb74aa35b22f46b5683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/2d03092f09013563e0076a6b813456117e41d23e
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/soapysdr/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/spdlog/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/radio/soapysdr/default.nix b/pkgs/applications/radio/soapysdr/default.nix
-index 422e665b9372..adf997773ecc 100644
---- a/pkgs/applications/radio/soapysdr/default.nix
-+++ b/pkgs/applications/radio/soapysdr/default.nix
-@@ -40,6 +40,13 @@ in stdenv.mkDerivation {
-     "-DCMAKE_BUILD_TYPE=Release"
-   ] ++ lib.optional usePython "-DUSE_PYTHON_CONFIG=ON";
+diff --git a/pkgs/development/libraries/spdlog/default.nix b/pkgs/development/libraries/spdlog/default.nix
+index 9c61ef70624d..b77eb935d4e6 100644
+--- a/pkgs/development/libraries/spdlog/default.nix
++++ b/pkgs/development/libraries/spdlog/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, fmt_8
++{ lib, stdenv, fetchFromGitHub, cmake, fmt_8, fetchpatch
+ , staticBuild ? stdenv.hostPlatform.isStatic
+ }:
  
-+  # https://github.com/pothosware/SoapySDR/issues/352
-+  postPatch = ''
-+    substituteInPlace lib/SoapySDR.in.pc \
-+      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
-+  '';
+@@ -15,6 +15,13 @@ let
+         inherit sha256;
+       };
+ 
++      # in master post 1.10.0, see https://github.com/gabime/spdlog/issues/2380
++      patches = lib.optional (lib.versionAtLeast version "1.4.1") (fetchpatch {
++        name = "fix-pkg-config.patch";
++        url = "https://github.com/gabime/spdlog/commit/afb69071d5346b84e38fbcb0c8c32eddfef02a55.patch";
++        sha256 = "0cab2bbv8zyfhrhfvcyfwf5p2fddlq5hs2maampn5w18f6jhvk6q";
++      });
 +
-   postFixup = lib.optionalString (lib.length extraPackages != 0) ''
-     # Join all plugins via symlinking
-     for i in ${toString extraPackages}; do
+       nativeBuildInputs = [ cmake ];
+       # spdlog <1.3 uses a bundled version of fmt
+       propagatedBuildInputs = lib.optional (lib.versionAtLeast version "1.3") fmt_8;
