@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet ecosystem: fix cross compilation
-Date: Sat, 16 Jul 2022 10:37:11 +0000
-Message-ID: <173889.merged.1657967831@nixpkgs.nixlore.dev>
-In-Reply-To: <173889@nixpkgs.nixlore.dev>
-References: <173889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crc: init at 2.4.1
+Date: Sun, 17 Jul 2022 04:51:00 +0000
+Message-ID: <173681.c1186397438@nixpkgs.nixlore.dev>
+In-Reply-To: <173681@nixpkgs.nixlore.dev>
+References: <173681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173889
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173681#issuecomment-1186397438
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e243499338c818d44c4892ce4d9d4e4fad78a195.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/556
