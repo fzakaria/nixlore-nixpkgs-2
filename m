@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dalle-mini: 0.1.0 -> 0.1.1
-Date: Sun, 17 Jul 2022 11:16:03 +0000
-Message-ID: <181803.r1041112102@nixpkgs.nixlore.dev>
-In-Reply-To: <181803@nixpkgs.nixlore.dev>
-References: <181803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nessclient: 0.9.16b2 -> 0.10.0
+Date: Sun, 17 Jul 2022 11:16:50 +0000
+Message-ID: <181826.r1041112197@nixpkgs.nixlore.dev>
+In-Reply-To: <181826@nixpkgs.nixlore.dev>
+References: <181826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181803#pullrequestreview-1041112102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181826#pullrequestreview-1041112197
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
