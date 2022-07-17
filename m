@@ -1,31 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] release-cross.nix: add amjoseph as maintainer for powerpc64*, mips64*
-Date: Sun, 17 Jul 2022 04:00:07 +0000
-Message-ID: <181800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers/maintainer-list.nix: add amjoseph (self)
+Date: Sun, 17 Jul 2022 04:00:08 +0000
+Message-ID: <181800.patch.d6779dfa05b3@nixpkgs.nixlore.dev>
+In-Reply-To: <181800@nixpkgs.nixlore.dev>
+References: <181800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181800/commits/d6779dfa05b3b23a67bb4252f1c3feb8027aa541
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The Nixpkgs wiki [says](https://nixos.wiki/wiki/Nixpkgs/Contributing):
-
-> Maintainers will receive emails from Hydra when package builds enters a failed state.
-
-I would like to receive emails from Hydra when the boostrap-files for mips64el-linux or powerpc64le-linux re-enter a failed state.  I figure that adding myself to the maintainers field here is the easiest way to make that happen.
-
-Apologies for the fairly clumsy platform conditional.  If there is a cleaner way to write this please let me know.  I don't think it's possible to extract the `hostPlatform` from a derivation; maybe we should start putting `hostPlatform` in `passthru`?
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181800
-base-commit: ff0e4cfbcd7881f50caa788ebd488e2e6f782431
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 40c834d97518..3e3f51ace2c0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -725,6 +725,15 @@
+     githubId = 5149377;
+     name = "Amine Chikhaoui";
+   };
++  amjoseph = {
++    name = "Adam Megacz Joseph";
++    email = "adam@westernsemico.com";
++    github = "amjoseph-nixpkgs";
++    githubId = 54836058;
++    keys = [{
++      fingerprint = "AD25 6548 09B0 F2A5 D246  1AFF E702 47B6 4C13 EEBE";
++    }];
++  };
+   amorsillo = {
+     email = "andrew.morsillo@gmail.com";
+     github = "evelant";
