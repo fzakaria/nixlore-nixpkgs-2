@@ -1,36 +1,35 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/74] rocm-thunk: fix paths in pkg-config file
-Date: Sun, 17 Jul 2022 18:48:00 +0000
-Message-ID: <181875.patch.2e07f8a7bf0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/74] seexpr: fix path in pkg-config file
+Date: Sun, 17 Jul 2022 18:48:01 +0000
+Message-ID: <181875.patch.a6ef202baf4b@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/2e07f8a7bf0d4e3d57bd4521850baa2f3b7c92e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/a6ef202baf4bd11a09980c5125f09644fbf510a1
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rocm-thunk/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/compilers/seexpr/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/rocm-thunk/default.nix b/pkgs/development/libraries/rocm-thunk/default.nix
-index 583d9b59900e..c2a67a6f1462 100644
---- a/pkgs/development/libraries/rocm-thunk/default.nix
-+++ b/pkgs/development/libraries/rocm-thunk/default.nix
-@@ -26,6 +26,13 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/compilers/seexpr/default.nix b/pkgs/development/compilers/seexpr/default.nix
+index b07a91599332..210daae37459 100644
+--- a/pkgs/development/compilers/seexpr/default.nix
++++ b/pkgs/development/compilers/seexpr/default.nix
+@@ -31,6 +31,12 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ libGLU libpng zlib qt4 python3Packages.pyqt4 python3Packages.boost bison flex ];
  
-   buildInputs = [ libdrm numactl ];
- 
-+  # https://github.com/RadeonOpenCompute/ROCT-Thunk-Interface/issues/75
++  # https://github.com/wdas/SeExpr/issues/106
 +  postPatch = ''
-+    substituteInPlace libhsakmt.pc.in \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
++    substituteInPlace src/build/seexpr2.pc.in \
++      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
 +  '';
 +
-   postInstall = ''
-     cp -r $src/include $out
-   '';
+   meta = with lib; {
+     description = "Embeddable expression evaluation engine from Disney Animation";
+     homepage = "https://wdas.github.io/SeExpr/";
