@@ -1,46 +1,44 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/74] gst_all_1.gst-plugins-bad: link with zxing-cpp
-Date: Sun, 17 Jul 2022 18:47:02 +0000
-Message-ID: <181875.patch.1554ab553bce@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/74] spirv-tools: fix paths in pkg-config files
+Date: Sun, 17 Jul 2022 18:47:03 +0000
+Message-ID: <181875.patch.2ddb885824fa@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/1554ab553bce931d0b4ab3b0415c6c937ea9d47d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/2ddb885824fafd5a188851aa92f253ba94f4cb13
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/tools/spirv-tools/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index be7509d4cfbf..b378c81c89f4 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -85,6 +85,7 @@
- , srt
- , vo-aacenc
- , libfreeaptx
-+, zxing-cpp
- , VideoToolbox
- , AudioToolbox
- , AVFoundation
-@@ -171,6 +172,7 @@ stdenv.mkDerivation rec {
-     srt
-     vo-aacenc
-     libfreeaptx
-+    zxing-cpp
-   ] ++ lib.optionals enableZbar [
-     zbar
-   ] ++ lib.optionals faacSupport [
-@@ -259,7 +261,6 @@ stdenv.mkDerivation rec {
-     "-Dwasapi=disabled" # not packaged in nixpkgs as of writing / no Windows support
-     "-Dwasapi2=disabled" # not packaged in nixpkgs as of writing / no Windows support
-     "-Dwpe=disabled" # required `wpe-webkit` library not packaged in nixpkgs as of writing
--    "-Dzxing=disabled" # required `zxing-cpp` library not packaged in nixpkgs as of writing
-     "-Disac=disabled" # depends on `webrtc-audio-coding-1` not compatible with 0.3
-     "-Dgs=disabled" # depends on `google-cloud-cpp`
-     "-Donnx=disabled" # depends on `libonnxruntime` not packaged in nixpkgs as of writing
+diff --git a/pkgs/development/tools/spirv-tools/default.nix b/pkgs/development/tools/spirv-tools/default.nix
+index 150df6e25093..4bf7d942cbca 100644
+--- a/pkgs/development/tools/spirv-tools/default.nix
++++ b/pkgs/development/tools/spirv-tools/default.nix
+@@ -17,6 +17,21 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [ "-DSPIRV-Headers_SOURCE_DIR=${spirv-headers.src}" ];
+ 
++  # https://github.com/KhronosGroup/SPIRV-Tools/issues/3905
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace '-P ''${CMAKE_CURRENT_SOURCE_DIR}/cmake/write_pkg_config.cmake' \
++                '-DCMAKE_INSTALL_FULL_LIBDIR=''${CMAKE_INSTALL_FULL_LIBDIR}
++                 -DCMAKE_INSTALL_FULL_INCLUDEDIR=''${CMAKE_INSTALL_FULL_INCLUDEDIR}
++                 -P ''${CMAKE_CURRENT_SOURCE_DIR}/cmake/write_pkg_config.cmake'
++    substituteInPlace cmake/SPIRV-Tools.pc.in \
++      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
++      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
++    substituteInPlace cmake/SPIRV-Tools-shared.pc.in \
++      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
++      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
++  '';
++
+   meta = with lib; {
+     inherit (src.meta) homepage;
+     description = "The SPIR-V Tools project provides an API and commands for processing SPIR-V modules";
