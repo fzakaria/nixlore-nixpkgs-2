@@ -1,23 +1,42 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sivizius" <sivizius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/types: add `number`
-Date: Sun, 17 Jul 2022 19:36:17 +0000
-Message-ID: <181834.c1186594967@nixpkgs.nixlore.dev>
-In-Reply-To: <181834@nixpkgs.nixlore.dev>
-References: <181834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/duosec: Fixed hyperlink in description
+Date: Sun, 17 Jul 2022 19:36:52 +0000
+Message-ID: <181879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181834#issuecomment-1186594967
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181879
+X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`number` seems too precise. To me the most natural kind of number to be the default kind of number would be the natural numbers, extended with 0: non-negative numbers. How about `numeric`?
+###### Description of changes
+Fixed hyperlink in description of option security.duosec.groups: &lt;link xlink:href=destination&gt;link-text&lt;/link&gt;
 
-If we're going to accept floats, might as well accept the ~complex num~ quaternions ;)
+###### Things done
 
-> Integers are a subset of floats after all
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-64-bit integers are not a subset of 64-bit floats though. This makes the conversion leaky, and we shouldn't do it.
+_sorry for previous PR m)_
 
-For a real solution (pun not intended) we should add arbitrary precision numbers to Nix. Would be nice not to have float quirks but support all of JSON nonetheless.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181879
+base-commit: dc5589af4c99c63880cd6b0335f2eee1b642ce4d
