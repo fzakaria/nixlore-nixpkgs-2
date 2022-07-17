@@ -1,44 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "sivizius" <sivizius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.django_3: 3.2.13 -> 3.2.14
-Date: Sun, 17 Jul 2022 19:24:35 +0000
-Message-ID: <181877.patch.07eb0ab6d754@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] Merge pull request #179373 from NixOS/backport-179237-to-release-22.05
+Date: Sun, 17 Jul 2022 19:24:36 +0000
+Message-ID: <181877.patch.c2f79d00f850@nixpkgs.nixlore.dev>
 In-Reply-To: <181877@nixpkgs.nixlore.dev>
 References: <181877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/07eb0ab6d754ad0b34bdc3e3f5c7817aa7f3b591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/c2f79d00f8503281f30e9e3c709cd61755b0e657
 X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.djangoproject.com/weblog/2022/jul/04/security-releases/
-https://docs.djangoproject.com/en/dev/releases/3.2.14/
-
-Fixes: CVE-2022-34265
-(cherry picked from commit 8f3b6c83d94d617071e29efa436efbd6c430b005)
----
- pkgs/development/python-modules/django/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index f1cee8c5ffa0..48111330741b 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "3.2.13";
-+  version = "3.2.14";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "Django";
-     inherit version;
--    sha256 = "sha256-bZNJegqb9roOCxopzM3EDvv8dilyVbEwmzqISmiOxLY=";
-+    sha256 = "sha256-Z3GCuotbKFpOBy86wXzu5q/xtc53/Rc8xbai09wCL88=";
-   };
- 
-   patches = lib.optional withGdal
+[nixlore: commit c2f79d00f8503281f30e9e3c709cd61755b0e657 is a merge and has no patch of its own.]
