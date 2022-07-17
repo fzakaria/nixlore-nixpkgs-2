@@ -1,15 +1,15 @@
-From: "tshaynik" <tshaynik@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sam-cli: 1.37.0 -> 1.48.0
-Date: Mon, 11 Jul 2022 05:29:31 +0000
-Message-ID: <171560.closed.1657517371@nixpkgs.nixlore.dev>
-In-Reply-To: <171560@nixpkgs.nixlore.dev>
-References: <171560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tut: 0.0.46 -> 1.0.13
+Date: Sun, 17 Jul 2022 16:27:39 +0000
+Message-ID: <171768.merged.1658075259@nixpkgs.nixlore.dev>
+In-Reply-To: <171768@nixpkgs.nixlore.dev>
+References: <171768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171560
-X-GitHub-Login: tshaynik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171768
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c490f57e189fdb4f19d4eb9c930caf0c3afa28e1.
