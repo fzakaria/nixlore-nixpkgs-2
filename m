@@ -1,34 +1,46 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/74] rinutils: fix path in pkg-config file
-Date: Sun, 17 Jul 2022 18:47:58 +0000
-Message-ID: <181875.patch.7a2593d3c9e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/74] rnp: fix path in pkg-config file
+Date: Sun, 17 Jul 2022 18:47:59 +0000
+Message-ID: <181875.patch.d5f218a228a9@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/7a2593d3c9e3c0fa635ef5cc8ee6b44996a0477c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/d5f218a228a9406286dc34b4e522c987fa48be50
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rinutils/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/tools/security/rnp/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/libraries/rinutils/default.nix b/pkgs/development/libraries/rinutils/default.nix
-index d80a5f79d6ad..efb2adf497f1 100644
---- a/pkgs/development/libraries/rinutils/default.nix
-+++ b/pkgs/development/libraries/rinutils/default.nix
-@@ -18,4 +18,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/security/rnp/default.nix b/pkgs/tools/security/rnp/default.nix
+index a18571c80404..63053a10095c 100644
+--- a/pkgs/tools/security/rnp/default.nix
++++ b/pkgs/tools/security/rnp/default.nix
+@@ -5,6 +5,7 @@
+ , bzip2
+ , cmake
+ , fetchFromGitHub
++, fetchpatch
+ , gnupg
+ , gtest
+ , json_c
+@@ -24,6 +25,15 @@ stdenv.mkDerivation rec {
+     sha256 = "u0etVslTBF9fBqnpVBofYsm0uC/eR6gO3lhwzqua5Qw=";
    };
  
-   nativeBuildInputs = [ cmake perl ];
++  # in master post 0.16.0, see https://github.com/rnpgp/rnp/issues/1835
++  patches = [
++    (fetchpatch {
++      name = "fix-pkg-config.patch";
++      url = "https://github.com/rnpgp/rnp/commit/de9856c94ea829cad277800ee03ec52e30993d8e.patch";
++      sha256 = "1vd83fva7lhmvqnvsrifqb2zdhfrbx84lf3l9i0hcph0k8h3ddx9";
++    })
++  ];
 +
-+  # https://github.com/shlomif/rinutils/issues/5
-+  # (variable was unused at time of writing)
-+  postPatch = ''
-+    substituteInPlace librinutils.pc.in \
-+      --replace '$'{exec_prefix}/@RINUTILS_INSTALL_MYLIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
-+  '';
- }
+   buildInputs = [ zlib bzip2 json_c botan2 ];
+ 
+   cmakeFlags = [
