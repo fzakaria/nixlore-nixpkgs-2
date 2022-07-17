@@ -1,33 +1,34 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/74] bcc: fix path in pkg-config file
-Date: Sun, 17 Jul 2022 18:47:17 +0000
-Message-ID: <181875.patch.427ae9a1e147@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/74] bcg729: fix path in pkg-config file
+Date: Sun, 17 Jul 2022 18:47:18 +0000
+Message-ID: <181875.patch.da6a95493f41@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/427ae9a1e147fe39385f6ac344e443a18623ba63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/da6a95493f416883f2d6b33cbe2ee3c3305110e1
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/bcc/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/libraries/bcg729/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
-index ab3e2232852b..bb042e31c0e8 100644
---- a/pkgs/os-specific/linux/bcc/default.nix
-+++ b/pkgs/os-specific/linux/bcc/default.nix
-@@ -52,6 +52,10 @@ python.pkgs.buildPythonApplication rec {
+diff --git a/pkgs/development/libraries/bcg729/default.nix b/pkgs/development/libraries/bcg729/default.nix
+index 125512c3fed6..ff5840b8373f 100644
+--- a/pkgs/development/libraries/bcg729/default.nix
++++ b/pkgs/development/libraries/bcg729/default.nix
+@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
  
-     substituteAll ${./absolute-ausyscall.patch} ./absolute-ausyscall.patch
-     patch -p1 < absolute-ausyscall.patch
+   nativeBuildInputs = [ cmake ];
+ 
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace '\$'{exec_prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR}
++  '';
 +
-+    # https://github.com/iovisor/bcc/issues/3996
-+    substituteInPlace src/cc/libbcc.pc.in \
-+      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
-   '';
- 
-   postInstall = ''
+   meta = with lib; {
+     description = "Opensource implementation of both encoder and decoder of the ITU G729 Annex A/B speech codec";
+     homepage = "https://linphone.org/technical-corner/bcg729";
