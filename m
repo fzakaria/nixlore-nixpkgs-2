@@ -1,41 +1,59 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocaml-lsp update to 1.12
-Date: Sun, 17 Jul 2022 18:28:23 +0000
-Message-ID: <181873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.chrome-trace: init at ${dune.version}
+Date: Sun, 17 Jul 2022 18:28:24 +0000
+Message-ID: <181873.patch.fa2e01ca2a82@nixpkgs.nixlore.dev>
+In-Reply-To: <181873@nixpkgs.nixlore.dev>
+References: <181873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181873/commits/fa2e01ca2a82922794ccb1fed8b8779dfa37fe9d
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-tested compilation with ocaml 4.07 -> 4.14 and opened a file in a project with 4.10 -> 4.14
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181873
-base-commit: 507c1a168bef595d6efb5acbe85ef5fc4999e4b7
+ .../ocaml-modules/chrome-trace/default.nix    | 20 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/chrome-trace/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/chrome-trace/default.nix b/pkgs/development/ocaml-modules/chrome-trace/default.nix
+new file mode 100644
+index 000000000000..fb6c14b3362e
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/chrome-trace/default.nix
+@@ -0,0 +1,20 @@
++{ lib, buildDunePackage, dune_3 }:
++
++buildDunePackage rec {
++  pname = "chrome-trace";
++  inherit (dune_3) src version;
++
++  duneVersion = "3";
++
++  dontAddPrefix = true;
++
++  preBuild = ''
++    rm -r vendor/csexp
++  '';
++
++  meta = with lib; {
++    description = "Chrome trace event generation library";
++    inherit (dune_3.meta) homepage;
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index d794592461f7..98483309032b 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -181,6 +181,8 @@ let
+ 
+     checkseum = callPackage ../development/ocaml-modules/checkseum { };
+ 
++    chrome-trace = callPackage ../development/ocaml-modules/chrome-trace { };
++
+     cil = callPackage ../development/ocaml-modules/cil { };
+ 
+     cmdliner_1_0 = callPackage ../development/ocaml-modules/cmdliner/1_0.nix { };
