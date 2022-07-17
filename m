@@ -1,36 +1,34 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/74] rabbitmq-c: fix paths in pkg-config file
-Date: Sun, 17 Jul 2022 18:47:55 +0000
-Message-ID: <181875.patch.00b52816d854@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/74] recastnavigation: fix paths in pkg-config file
+Date: Sun, 17 Jul 2022 18:47:56 +0000
+Message-ID: <181875.patch.73f88f1ddd5f@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/00b52816d85420ac4f91ad639dd25cea63740c7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/73f88f1ddd5f058eeeb3234853989925fb9c2fa0
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rabbitmq-c/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/recastnavigation/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/rabbitmq-c/default.nix b/pkgs/development/libraries/rabbitmq-c/default.nix
-index 3d8fa0f95d93..b5324abd6ced 100644
---- a/pkgs/development/libraries/rabbitmq-c/default.nix
-+++ b/pkgs/development/libraries/rabbitmq-c/default.nix
-@@ -14,6 +14,13 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ openssl popt xmlto ];
+diff --git a/pkgs/development/libraries/recastnavigation/default.nix b/pkgs/development/libraries/recastnavigation/default.nix
+index 7825983a455b..59f39986ffcd 100644
+--- a/pkgs/development/libraries/recastnavigation/default.nix
++++ b/pkgs/development/libraries/recastnavigation/default.nix
+@@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
  
-+  # https://github.com/alanxz/rabbitmq-c/issues/733
-+  postPatch = ''
+   postPatch = ''
+     cp ${catch}/include/catch/catch.hpp Tests/catch.hpp
++
++    # https://github.com/recastnavigation/recastnavigation/issues/524
 +    substituteInPlace CMakeLists.txt \
 +      --replace '\$'{exec_prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
 +      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
-+  '';
-+
-   meta = with lib; {
-     description = "RabbitMQ C AMQP client library";
-     homepage = "https://github.com/alanxz/rabbitmq-c";
+   '';
+ 
+   doCheck = true;
