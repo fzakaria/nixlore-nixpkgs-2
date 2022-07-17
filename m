@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: init at 1.5.6
-Date: Sat, 16 Jul 2022 23:25:17 +0000
-Message-ID: <176819.rc922748731@nixpkgs.nixlore.dev>
-In-Reply-To: <176819.rc916750985@nixpkgs.nixlore.dev>
-References: <176819@nixpkgs.nixlore.dev> <176819.rc916750985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] indi: update and fix dependencies
+Date: Sun, 17 Jul 2022 23:35:17 +0000
+Message-ID: <176839.c1186631215@nixpkgs.nixlore.dev>
+In-Reply-To: <176839@nixpkgs.nixlore.dev>
+References: <176839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176819#discussion_r922748731
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#issuecomment-1186631215
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "LinusDierheimer";
-> +    repo = pname;
-> +    rev = version;
-> +    hash = "sha256-OsK78irfO9r6pSEmlN6mFoKhQZgBqIYO8syj5AHH4IE=";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake makeWrapper pkgconfig ];
-
-pkgconfig is an alias. ofborg should fail when it is used. Not sure why it isn't doing that.
+@hjones2199 are you able to merge this?
