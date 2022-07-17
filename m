@@ -1,37 +1,36 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] nixos/privacyidea: pin python to 3.9
-Date: Sun, 17 Jul 2022 19:25:11 +0000
-Message-ID: <181877.patch.cb5433561f06@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] linux: disable WERROR by default
+Date: Sun, 17 Jul 2022 19:25:12 +0000
+Message-ID: <181877.patch.199369b5b98f@nixpkgs.nixlore.dev>
 In-Reply-To: <181877@nixpkgs.nixlore.dev>
 References: <181877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/cb5433561f0608aadfb3743f5226961a0386f649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/199369b5b98f79fb0733052c332e1d3919f09fbe
 X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise `pi-manage` doesn't work inside the Python env (which is 3.10
-whereas privacyidea requires 3.9).
+gcc update frequently breaks most recent kernel releases due to blanket -Werror
+flag. Let's avoid -Werror in a default build to ease kernel and gcc maintenance.
 
-Failing Hydra build: https://hydra.nixos.org/build/182734928
-
-(cherry picked from commit 000d72eb7fc02d116fe27fe2cf58f46b29d83b1e)
+(cherry picked from commit fea73bfd63669e0a22d240e89bb7b451f1888157)
 ---
- nixos/modules/services/security/privacyidea.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/services/security/privacyidea.nix b/nixos/modules/services/security/privacyidea.nix
-index b8e2d9a8b0df..c1617348fb01 100644
---- a/nixos/modules/services/security/privacyidea.nix
-+++ b/nixos/modules/services/security/privacyidea.nix
-@@ -6,7 +6,7 @@ let
-   cfg = config.services.privacyidea;
-   opt = options.services.privacyidea;
- 
--  uwsgi = pkgs.uwsgi.override { plugins = [ "python3" ]; };
-+  uwsgi = pkgs.uwsgi.override { plugins = [ "python3" ]; python3 = pkgs.python39; };
-   python = uwsgi.python3;
-   penv = python.withPackages (const [ pkgs.privacyidea ]);
-   logCfg = pkgs.writeText "privacyidea-log.cfg" ''
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 76f8122e477c..c95ba99ef20f 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -917,6 +917,9 @@ let
+       TASK_DELAY_ACCT = yes;
+       TASK_XACCT = yes;
+       TASK_IO_ACCOUNTING = yes;
++
++      # Fresh toolchains frequently break -Werror build for minor issues.
++      WERROR = whenAtLeast "5.15" no;
+     } // optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux") {
+       # Enable CPU/memory hotplug support
+       # Allows you to dynamically add & remove CPUs/memory to a VM client running NixOS without requiring a reboot
