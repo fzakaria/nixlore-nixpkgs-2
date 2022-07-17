@@ -1,110 +1,49 @@
-From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xu4: init at 1.4.3
-Date: Sun, 17 Jul 2022 16:38:25 +0000
-Message-ID: <181866.patch.9acdf312fe08@nixpkgs.nixlore.dev>
-In-Reply-To: <181866@nixpkgs.nixlore.dev>
-References: <181866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/github-runner: fix systemd defaults for common workflows
+Date: Sun, 17 Jul 2022 16:39:15 +0000
+Message-ID: <181867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181866/commits/9acdf312fe087314853ee31635fa5f9d3546447e
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181867
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xu/xu4/package.nix | 85 +++++++++++++++++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 pkgs/by-name/xu/xu4/package.nix
+###### Description of changes
 
-diff --git a/pkgs/by-name/xu/xu4/package.nix b/pkgs/by-name/xu/xu4/package.nix
-new file mode 100644
-index 000000000000..928b5bcb6b2e
---- /dev/null
-+++ b/pkgs/by-name/xu/xu4/package.nix
-@@ -0,0 +1,85 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  zlib,
-+  libpng,
-+  boron,
-+  libGL,
-+  libx11,
-+  libxcursor,
-+  faun,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "xu4";
-+  version = "1.4.3";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "xu4-engine";
-+    repo = "u4";
-+    tag = "v${version}";
-+    hash = "sha256-0nTnUX2Exka7ytZnFWsjuMIodU4HQ2l/h+z2v550sTU=";
-+    fetchSubmodules = true;
-+  };
-+
-+  # this is not a standard Autotools-like `configure` script
-+  dontAddPrefix = true;
-+
-+  preConfigure = ''
-+    patchShebangs configure
-+  '';
-+
-+  postConfigure = ''
-+    # need to report this upstream
-+    substituteInPlace src/Makefile \
-+      --replace-fail "-Wall" "-Wall -Wno-error=format-security"
-+
-+    # disable git submodule init as part of build
-+    sed --in-place 's/^\s*git submodule.*//g' src/Makefile.common
-+
-+    # set binary version (ref https://github.com/NixOS/nixpkgs/commit/571e02812f5da12fd851557ebbacea72fc7b5121#r129407907 )
-+    substituteInPlace src/Makefile.common \
-+      --replace-fail "DR-1.0" "${version}"
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  buildInputs = [
-+    zlib
-+    libpng
-+    libGL
-+    libx11
-+    libxcursor
-+    faun
-+    boron
-+  ];
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    boron
-+  ];
-+
-+  # The `install` target references some files with unknown license
-+  installPhase = ''
-+    install -D -m 555 src/xu4 $out/libexec/xu4
-+    install -D -m 444 Ultima-IV.mod $out/share/Ultima-IV.mod
-+    install -D -m 444 U4-Upgrade.mod $out/share/U4-Upgrade.mod
-+    install -D -m 444 render.pak $out/share/render.pak
-+    install -D -m 444 icons/xu4.png $out/share/icons/hicolor/48x48/apps/xu4.png
-+    install -D -m 444 dist/xu4.desktop $out/share/applications/xu4.desktop
-+    makeWrapper $out/libexec/xu4 $out/bin/xu4 --chdir $out/share
-+  '';
-+
-+  meta = {
-+    homepage = "https://xu4.sourceforge.net/";
-+    description = "Remake of the computer game Ultima IV";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with lib.maintainers; [ mausch ];
-+  };
-+}
+Fixes #181573.
+
+This reverses some of the hardening for the `github-runner` service introduced in #163030 because it broke a number of common workflows (and probably breaks others that have not been reported).
+
+This has been tested with:
+
+* `nix` commands (they worked before, but not without warnings)
+* GNU `make`
+* `cargo-tarpaulin`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181867
+base-commit: 9eb60f25aff0d2218c848dd4574a0ab5e296cabe
