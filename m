@@ -1,76 +1,44 @@
-From: "Tyler Langlois" <tjl@byu.net>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glusterfs: patch around SSL_CERT_PATH detection
-Date: Sun, 17 Jul 2022 04:53:29 +0000
-Message-ID: <181804.patch.922bb56029fd@nixpkgs.nixlore.dev>
-In-Reply-To: <181804@nixpkgs.nixlore.dev>
-References: <181804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop: 5.50.0 -> 5.51.0
+Date: Sun, 17 Jul 2022 04:55:31 +0000
+Message-ID: <181805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181804/commits/922bb56029fdee1ae004e006a59e05c32e49bd91
-X-GitHub-Login: tylerjl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181805
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream configure.ac invokes `openssl version -d` in order to find the
-system path for certificates. This is problematic for us since that resolves to
-the nix store and lots of other mechanisms (including the glusterfs module)
-expect /etc/ssl to be the place for certificates, so this addition patches the
-file to set the value manually.
----
- pkgs/tools/filesystems/glusterfs/default.nix  | 11 +++++++++
- .../filesystems/glusterfs/ssl_cert_path.patch | 23 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/filesystems/glusterfs/ssl_cert_path.patch
+###### Description of changes
 
-diff --git a/pkgs/tools/filesystems/glusterfs/default.nix b/pkgs/tools/filesystems/glusterfs/default.nix
-index e25c50e09503..125fb01d88a1 100644
---- a/pkgs/tools/filesystems/glusterfs/default.nix
-+++ b/pkgs/tools/filesystems/glusterfs/default.nix
-@@ -65,6 +65,17 @@ in stdenv.mkDerivation rec {
-   };
-   inherit buildInputs propagatedBuildInputs;
- 
-+  patches = [
-+    # Upstream invokes `openssl version -d` to derive the canonical system path
-+    # for certificates, which resolves to a nix store path, so this patch
-+    # statically sets the configure.ac value. There's probably a less-brittle
-+    # way to do this! (this will likely fail on a version bump)
-+    # References:
-+    # - https://github.com/gluster/glusterfs/issues/3234
-+    # - https://github.com/gluster/glusterfs/commit/a7dc43f533ad4b8ff68bf57704fefc614da65493
-+    ./ssl_cert_path.patch
-+  ];
-+
-   postPatch = ''
-     sed -e '/chmod u+s/d' -i contrib/fuse-util/Makefile.am
-     substituteInPlace libglusterfs/src/glusterfs/lvm-defaults.h \
-diff --git a/pkgs/tools/filesystems/glusterfs/ssl_cert_path.patch b/pkgs/tools/filesystems/glusterfs/ssl_cert_path.patch
-new file mode 100644
-index 000000000000..5964e14787e7
---- /dev/null
-+++ b/pkgs/tools/filesystems/glusterfs/ssl_cert_path.patch
-@@ -0,0 +1,23 @@
-+diff --git a/configure.ac b/configure.ac
-+index fb8db11e9e..4c40683057 100644
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -766,14 +766,10 @@ AS_IF([test "x$enable_fuse_notifications" != "xno"], [
-+ 
-+ dnl Find out OpenSSL trusted certificates path
-+ AC_MSG_CHECKING([for OpenSSL trusted certificates path])
-+-SSL_CERT_PATH=$(openssl version -d | sed -e 's|OPENSSLDIR: "\(.*\)".*|\1|')
-+-if test -d $SSL_CERT_PATH 1>/dev/null 2>&1; then
-+-   AC_MSG_RESULT([$SSL_CERT_PATH])
-+-   AC_DEFINE_UNQUOTED(SSL_CERT_PATH, ["$SSL_CERT_PATH"], [Path to OpenSSL trusted certificates.])
-+-   AC_SUBST(SSL_CERT_PATH)
-+-else
-+-   AC_MSG_ERROR([Unable to detect path to OpenSSL trusted certificates])
-+-fi
-++SSL_CERT_PATH=/etc/ssl
-++AC_MSG_RESULT([$SSL_CERT_PATH])
-++AC_DEFINE_UNQUOTED(SSL_CERT_PATH, ["$SSL_CERT_PATH"], [Path to OpenSSL trusted certificates.])
-++AC_SUBST(SSL_CERT_PATH)
-+ 
-+ AC_CHECK_LIB([ssl], TLS_method, [HAVE_OPENSSL_1_1="yes"], [HAVE_OPENSSL_1_1="no"])
-+ if test "x$HAVE_OPENSSL_1_1" = "xyes"; then
+- https://github.com/signalapp/Signal-Desktop/releases/tag/v5.50.1
+- https://github.com/signalapp/Signal-Desktop/releases/tag/v5.51.0
+- https://github.com/signalapp/Signal-Desktop/releases/tag/v5.51.1
+- https://github.com/signalapp/Signal-Desktop/releases/tag/v5.52.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181805
+base-commit: acc7ae948ffaaa9335ca58e3bc1e70626b53a733
