@@ -1,32 +1,28 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/jenkins-job-builder: create secret file with umask 0077
-Date: Sun, 17 Jul 2022 12:58:16 +0000
-Message-ID: <181845.patch.837ba2d4070b@nixpkgs.nixlore.dev>
-In-Reply-To: <181845@nixpkgs.nixlore.dev>
-References: <181845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/qemu-vm: Use disposable EROFS for store when writableStore = false
+Date: Sun, 17 Jul 2022 12:58:33 +0000
+Message-ID: <181746.rc922830016@nixpkgs.nixlore.dev>
+In-Reply-To: <181746.rc922728957@nixpkgs.nixlore.dev>
+References: <181746@nixpkgs.nixlore.dev> <181746.rc922728957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181845/commits/837ba2d4070b160a8360f5df2adba937b3f9e3a7
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181746#discussion_r922830016
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IOW, don't make it world readable.
----
- .../services/continuous-integration/jenkins/job-builder.nix     | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/virtualisation/includes-to-excludes.py b/nixos/modules/virtualisation/includes-to-excludes.py
+> @@ -0,0 +1,70 @@
+> [...]
+> +def go(list):
+> +    s = "("
+> +
+> +    # Match anything that starts with the wrong letter
+> +    letters = dict()
+> +
+> +    for item in list:
+> +        if item == "":
 
-diff --git a/nixos/modules/services/continuous-integration/jenkins/job-builder.nix b/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-index deabeec0b295..edbf31f5ca1a 100644
---- a/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-+++ b/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-@@ -165,7 +165,7 @@ in {
-             jenkins_url="http://${jenkinsCfg.listenAddress}:${toString jenkinsCfg.port}${jenkinsCfg.prefix}"
-             auth_file="$RUNTIME_DIRECTORY/jenkins_auth_file.txt"
-             trap 'rm -f "$auth_file"' EXIT
--            printf "${cfg.accessUser}:@password_placeholder@" >"$auth_file"
-+            (umask 0077; printf "${cfg.accessUser}:@password_placeholder@" >"$auth_file")
-             "${pkgs.replace-secret}/bin/replace-secret" "@password_placeholder@" "$access_token_file" "$auth_file"
- 
-             if ! "${pkgs.jenkins}/bin/jenkins-cli" -s "$jenkins_url" -auth "@$auth_file" reload-configuration; then
+Thank you for your helpful suggestions.
+After applying the preceding ones this one doesn't make a difference any more, as only one clause is left anyway :tada:
