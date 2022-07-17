@@ -1,48 +1,70 @@
 From: "thesola10" <me@thesola.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] boxfort: unstable 2019-10-09 -> 0.1.4
-Date: Sun, 17 Jul 2022 08:57:06 +0000
-Message-ID: <181821.patch.131c23a18089@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] criterion: 2.3.3 -> 2.4.1
+Date: Sun, 17 Jul 2022 08:57:07 +0000
+Message-ID: <181821.patch.bff379e9ed90@nixpkgs.nixlore.dev>
 In-Reply-To: <181821@nixpkgs.nixlore.dev>
 References: <181821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181821/commits/131c23a18089cb4eb94737bf13818b879adb21aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181821/commits/bff379e9ed908e737009038c24d548ba17e81ee2
 X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/boxfort/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ .../libraries/criterion/default.nix           | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/boxfort/default.nix b/pkgs/development/libraries/boxfort/default.nix
-index ab2805a15e72..57504dfd3a6c 100644
---- a/pkgs/development/libraries/boxfort/default.nix
-+++ b/pkgs/development/libraries/boxfort/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, meson, ninja, python3Packages }:
+diff --git a/pkgs/development/libraries/criterion/default.nix b/pkgs/development/libraries/criterion/default.nix
+index 723865ab11d3..eb2a1d6c6ec4 100644
+--- a/pkgs/development/libraries/criterion/default.nix
++++ b/pkgs/development/libraries/criterion/default.nix
+@@ -1,19 +1,20 @@
+-{ lib, stdenv, fetchFromGitHub, boxfort, cmake, libcsptr, pkg-config, gettext
+-, dyncall , nanomsg, python3Packages }:
++{ lib, stdenv, fetchFromGitHub, boxfort, meson, libcsptr, pkg-config, gettext
++, cmake, ninja, protobuf, libffi, libgit2, dyncall, nanomsg, nanopbMalloc
++, python3Packages }:
  
  stdenv.mkDerivation rec {
--  version = "unstable-2019-10-09";
-   pname = "boxfort";
-+  version = "0.1.4";
+-  version = "2.3.3";
+   pname = "criterion";
++  version = "2.4.1";
  
    src = fetchFromGitHub {
      owner = "Snaipe";
-     repo = "BoxFort";
--    rev = "356f047db08b7344ea7980576b705e65b9fc8772";
--    sha256 = "1p0llz7n0p5gzpvqszmra9p88vnr0j88sp5ixhgbfz89bswg62ss";
-+    rev = "v${version}";
-+    sha256 = "jmtWTOkOlqVZ7tFya3IrQjr714Y8TzAVY5Cq+RzDuRs=";
+     repo = "Criterion";
+     rev = "v${version}";
+-    sha256 = "0y1ay8is54k3y82vagdy0jsa3nfkczpvnqfcjm5n9iarayaxaq8p";
++    sha256 = "KT1XvhT9t07/ubsqzrVUp4iKcpVc1Z+saGF4pm2RsgQ=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [ meson ninja ];
-@@ -29,7 +29,5 @@ stdenv.mkDerivation rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ thesola10 Yumasi ];
-     platforms = platforms.unix;
--    # Upstream currently broken for macOS https://cirrus-ci.com/build/5624937369042944
--    broken = stdenv.targetPlatform.isDarwin;
-   };
- }
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [ meson ninja cmake pkg-config protobuf ];
+ 
+   buildInputs = [
+     boxfort.dev
+@@ -21,13 +22,19 @@ stdenv.mkDerivation rec {
+     gettext
+     libcsptr
+     nanomsg
++    nanopbMalloc
++    libgit2
++    libffi
+   ];
+ 
+   checkInputs = with python3Packages; [ cram ];
+ 
+-  cmakeFlags = [ "-DCTESTS=ON" ];
+   doCheck = true;
+-  checkTarget = "criterion_tests test";
++  checkTarget = "test";
++
++  postPatch = ''
++    patchShebangs ci/isdir.py src/protocol/gen-pb.py
++  '';
+ 
+   outputs = [ "dev" "out" ];
+ 
