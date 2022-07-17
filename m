@@ -1,15 +1,23 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellarsolver: 2.2 -> 2.3
-Date: Sun, 17 Jul 2022 23:46:22 +0000
-Message-ID: <181795.c1186632632@nixpkgs.nixlore.dev>
-In-Reply-To: <181795@nixpkgs.nixlore.dev>
-References: <181795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bottles: 2022.5.28-trento-3 -> 2022.7.28-brescia-2
+Date: Sun, 17 Jul 2022 23:55:27 +0000
+Message-ID: <181819.rc922912908@nixpkgs.nixlore.dev>
+In-Reply-To: <181819.rc922875648@nixpkgs.nixlore.dev>
+References: <181819@nixpkgs.nixlore.dev> <181819.rc922875648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181795#issuecomment-1186632632
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181819#discussion_r922912908
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, I didn't give up, I just forgot to create the actual third pull request once I had fixed everything XD I was wondering why I couldn't find it.
+> diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
+> @@ -21,7 +21,7 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "libadwaita";
+> -  version = "1.1.3";
+> +  version = "1.2.alpha";
+
+If more packages require the alpha release it should be its own top-level entry.
