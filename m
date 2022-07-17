@@ -1,63 +1,37 @@
-From: "WeebSorceress" <hello@weebsorceress.anonaddy.me>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] frece: init at 1.0.6
-Date: Sun, 17 Jul 2022 19:25:20 +0000
-Message-ID: <181877.patch.265554f0db32@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] gnupg: 2.3.4 -> 2.3.6
+Date: Sun, 17 Jul 2022 19:25:21 +0000
+Message-ID: <181877.patch.3352a7915b18@nixpkgs.nixlore.dev>
 In-Reply-To: <181877@nixpkgs.nixlore.dev>
 References: <181877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/265554f0db321802911d7a629b4dd9e359cfb8d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/3352a7915b18b5bc0059ffe622c34442b321c6ac
 X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit de0d0a2fb0dd87320ce633378a5183dfb1a56b35)
+(cherry picked from commit 1b2929cd91ad76a9b46555d01beb8a0f84ccb418)
 ---
- pkgs/development/tools/frece/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/tools/frece/default.nix
+ pkgs/tools/security/gnupg/23.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/frece/default.nix b/pkgs/development/tools/frece/default.nix
-new file mode 100644
-index 000000000000..2eebf2bcfbe9
---- /dev/null
-+++ b/pkgs/development/tools/frece/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, fetchFromGitHub, rustPlatform }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "frece";
-+  version = "1.0.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "YodaEmbedding";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-CAiIqT5KuzrqbV9FVK3nZUe8MDs2KDdsKplJMI7rN9w=";
-+  };
-+
-+  cargoSha256 = "sha256-eLN917L6l0vUWlAn3ROKrRdtyqaaMKjBQD2tEGWECUU=";
-+
-+  meta = with lib; {
-+    description = "Maintain a database sorted by frecency (frequency + recency)";
-+    homepage = "https://github.com/YodaEmbedding/frece";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ WeebSorceress ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 937b800b3d31..0163c2c14458 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -380,6 +380,8 @@ with pkgs;
+diff --git a/pkgs/tools/security/gnupg/23.nix b/pkgs/tools/security/gnupg/23.nix
+index d9ad2d0a276f..3687a1e9582e 100644
+--- a/pkgs/tools/security/gnupg/23.nix
++++ b/pkgs/tools/security/gnupg/23.nix
+@@ -15,11 +15,11 @@ assert guiSupport -> pinentry != null && enableMinimal == false;
  
-   firefly-desktop = callPackage ../applications/misc/firefly-desktop { };
+ stdenv.mkDerivation rec {
+   pname = "gnupg";
+-  version = "2.3.4";
++  version = "2.3.6";
  
-+  frece = callPackage ../development/tools/frece { };
-+
-   frugal = callPackage ../development/tools/frugal { };
+   src = fetchurl {
+     url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-80aOyvsdf5rXtR/R23rr8XzridLvqKBc8vObTUBUAq4=";
++    sha256 = "sha256-Iff+L8XC8hQYSrBQl37HqOME5Yv64qsJj+xp+Pq9qcE=";
+   };
  
-   glade = callPackage ../development/tools/glade { };
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
