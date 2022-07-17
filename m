@@ -1,22 +1,38 @@
-From: "jocelynthode" <jocelynthode@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taxi: add tests and remove application/backends
-Date: Sun, 17 Jul 2022 21:28:55 +0000
-Message-ID: <181889.rc922897786@nixpkgs.nixlore.dev>
-In-Reply-To: <181889.rc922897331@nixpkgs.nixlore.dev>
-References: <181889@nixpkgs.nixlore.dev> <181889.rc922897331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] criterion: 2.3.3 -> 2.4.1
+Date: Sun, 17 Jul 2022 21:29:53 +0000
+Message-ID: <181821.rc922897876@nixpkgs.nixlore.dev>
+In-Reply-To: <181821.rc922875326@nixpkgs.nixlore.dev>
+References: <181821@nixpkgs.nixlore.dev> <181821.rc922875326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181889#discussion_r922897786
-X-GitHub-Login: jocelynthode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181821#discussion_r922897876
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -29109,8 +29109,6 @@ with pkgs;
+> diff --git a/pkgs/development/libraries/criterion/default.nix b/pkgs/development/libraries/criterion/default.nix
+> @@ -1,26 +1,31 @@
+> [...]
 >  
->    taxi = callPackage ../applications/networking/ftp/taxi { };
->  
-> -  taxi-cli = with python3Packages; toPythonApplication taxi;
+>    buildInputs = [
+>      boxfort.dev
+>      dyncall
+>      gettext
+>      libcsptr
+>      nanomsg
+> +    nanopbMalloc
 
- I noticed the cli part is already bundled directly in the repo thanks to a flake. I feel like having the cli also in the nixpkgs would duplicate this effort and increase the maintenance complexity of this package.
+> that would cause unnecessary rebuilds
+
+Thats fine.
+
+> memory issues in apps that don't need it
+
+That wouldn't be that great.
+
+> so I'll probably just add nanopbMalloc to top-level
+
+I don't think we need that. We can just enable that one flag in an override for criterion.
+Basically we move the override to top-level and keep the library name so that we do not use the normal library by accident.
