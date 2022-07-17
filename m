@@ -1,38 +1,44 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Artur Cygan" <arczicygan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] haskellPackages: update stackage and hackage
-Date: Sun, 17 Jul 2022 09:02:07 +0000
-Message-ID: <181822@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] haskellPackages.clash-prelude: fix build by disabling tests
+Date: Sun, 17 Jul 2022 09:02:08 +0000
+Message-ID: <181822.patch.096ea49aa8b4@nixpkgs.nixlore.dev>
+In-Reply-To: <181822@nixpkgs.nixlore.dev>
+References: <181822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181822/commits/096ea49aa8b463cc444c56dbac2ad292fe263acf
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
-
-This PR is the regular merge of the `haskell-updates` branch into `master`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ .../configuration-hackage2nix/transitive-broken.yaml           | 2 --
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-This is the follow-up to #181288. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/181822
-base-commit: 31997025a4d59f09a9b4c55a3c6ff5ade48de2d6
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index cbb6abe9daa8..852dec373e3f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2614,4 +2614,7 @@ in {
+   purescript-ast = purescriptStOverride super.purescript-ast;
+ 
+   purenix = purescriptStOverride super.purenix;
++
++  # tests use doctest-parallel which produces some errors during testing
++  clash-prelude = dontCheck super.clash-prelude;
+ })
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index a68cf2b513a3..de787ebbcd2d 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -957,8 +957,6 @@ dont-distribute-packages:
+  - clash-lib
+  - clash-lib-hedgehog
+  - clash-multisignal
+- - clash-prelude
+- - clash-prelude-hedgehog
+  - clash-prelude-quickcheck
+  - clash-shake
+  - clash-systemverilog
