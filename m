@@ -1,27 +1,27 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] navidrome: Compile server binary and frontend from source
-Date: Sun, 17 Jul 2022 07:06:45 +0000
-Message-ID: <181780.rc922781871@nixpkgs.nixlore.dev>
-In-Reply-To: <181780.patch.afb1e98ec29c@nixpkgs.nixlore.dev>
-References: <181780@nixpkgs.nixlore.dev> <181780.patch.afb1e98ec29c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] julia: build julia_17-bin on aarch64-darwin
+Date: Sun, 17 Jul 2022 07:18:10 +0000
+Message-ID: <181772.c1186427463@nixpkgs.nixlore.dev>
+In-Reply-To: <181772@nixpkgs.nixlore.dev>
+References: <181772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181780#discussion_r922781871
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181772#issuecomment-1186427463
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-> @@ -1,48 +1,48 @@
-> [...]
-> -stdenv.mkDerivation rec {
-> +buildGoModule rec {
->    pname = "navidrome";
-> -  version = "0.47.5";
-> +  version = import ./version.nix;
->  
-> +  # Can't use -trimpath because tests require accurate working dir.
-> +  allowGoReference = true;
+Looks pretty darn good! So all tests are passing despite upstream support only being Tier 2 for aarch64-darwin?
 
-This leaves `go` as part of the runtime closure, which adds an extra ~500MB.
+Minor comments on the patch itself:
+
+1.) Since both aarch64-darwin and x86_64-darwin uses the same fetched tar ball, define it elsewhere so as not to write the same statement twice?
+
+2.) autoPatchelfHook should probably be a negative check for Darwin than a positive check for Linux.
+
+3.) Is the patch disabling HTTPS tests necessary for tests to pass for Linux? If not, condition its inclusion on Darwin.
+
+4.) I think you forgot to add x86_64-darwin to platforms.
+
+5.) We will need a maintainer for macOS, are you up for it?
