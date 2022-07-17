@@ -1,13 +1,13 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pop-launcher: init at 1.2.1
-Date: Sun, 17 Jul 2022 08:54:46 +0000
-Message-ID: <176303.rc922798760@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jul 2022 18:46:39 +0000
+Message-ID: <176303.rc922881057@nixpkgs.nixlore.dev>
 In-Reply-To: <176303.rc922758341@nixpkgs.nixlore.dev>
 References: <176303@nixpkgs.nixlore.dev> <176303.rc922758341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176303#discussion_r922798760
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176303#discussion_r922881057
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildPhase = ''
 > +    just
 
-It doesn't appear to. But it also isn't really meant as a replacement for a build tool, since it's more of a command runner.
+I think that is just invoking cargo commands, right? then we should use the nixpkgs tooling for cargo rather than just.
