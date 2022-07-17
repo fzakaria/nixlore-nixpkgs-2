@@ -1,17 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitRepo: 2.25 -> 2.27
-Date: Sun, 17 Jul 2022 04:38:16 +0000
-Message-ID: <181488.r1041068889@nixpkgs.nixlore.dev>
-In-Reply-To: <181488@nixpkgs.nixlore.dev>
-References: <181488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig: fix compilation on Darwin AArch64
+Date: Sun, 17 Jul 2022 06:50:09 +0000
+Message-ID: <181143.c1186421963@nixpkgs.nixlore.dev>
+In-Reply-To: <181143@nixpkgs.nixlore.dev>
+References: <181143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181488#pullrequestreview-1041068889
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181143#issuecomment-1186421963
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://hydra.nixos.org/build/184023245
 
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+`zig` is now building on `aarch64-darwin` so I'm closing this in favour of #181485, thanks anyway for the PR.
