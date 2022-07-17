@@ -1,48 +1,74 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xu4: init at 1.4.3
-Date: Sun, 17 Jul 2022 16:38:23 +0000
-Message-ID: <181866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] faun: init at 0.2.3
+Date: Sun, 17 Jul 2022 16:38:24 +0000
+Message-ID: <181866.patch.23b26704cef8@nixpkgs.nixlore.dev>
+In-Reply-To: <181866@nixpkgs.nixlore.dev>
+References: <181866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181866/commits/23b26704cef813e130e1000b2d57e1080828e31a
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-http://xu4.sourceforge.net/
-XU4 is a remake of the computer game Ultima IV.
-
-It requires the original game files, which are not open source and is available from [GOG](https://www.gog.com/en/game/ultima_4) and some other sites. The zip file then needs to be placed in `~/.local/share/xu4`.
-
-I'll probably make another PR with a separate unfree package getting that and some graphics upgrade patches so users don't need to set things up manually.
-
-cc @WickedSmoke
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181866
-base-commit: 28e1bd7752d13bcffc90ebc841847a7e0c12ae35
+ pkgs/by-name/fa/faun/package.nix | 49 ++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/fa/faun/package.nix
+
+diff --git a/pkgs/by-name/fa/faun/package.nix b/pkgs/by-name/fa/faun/package.nix
+new file mode 100644
+index 000000000000..0bde6a44c850
+--- /dev/null
++++ b/pkgs/by-name/fa/faun/package.nix
+@@ -0,0 +1,49 @@
++{
++  stdenv,
++  lib,
++  fetchFromCodeberg,
++  flac,
++  libpulseaudio,
++  libvorbis,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "faun";
++  version = "0.2.3";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromCodeberg {
++    owner = "WickedSmoke";
++    repo = "faun";
++    tag = "v${version}";
++    hash = "sha256-fUYKrs4nSIh/l3UQ+PA7F0RJ5hPBd99sjhex7LZ/Lik=";
++  };
++
++  buildInputs = [
++    flac
++    libpulseaudio
++    libvorbis
++  ];
++
++  # nonstandard configure script: uses '--prefix <dir>' (space) instead of '--prefix=<dir>'
++  dontAddPrefix = true;
++
++  postPatch = ''
++    patchShebangs configure
++  '';
++
++  configureFlags = [
++    "--prefix"
++    (placeholder "out")
++  ];
++
++  meta = {
++    homepage = "https://codeberg.org/WickedSmoke/faun";
++    description = "High-level C audio library";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ mausch ];
++    platforms = with lib.platforms; unix;
++  };
++}
