@@ -1,45 +1,115 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: diaspora-exastris: init at 1.00.02
-Date: Sun, 17 Jul 2022 14:57:16 +0000
-Message-ID: <181858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diaspora-exastris: init at 1.00.11
+Date: Sun, 17 Jul 2022 14:57:17 +0000
+Message-ID: <181858.patch.bfd1ab659516@nixpkgs.nixlore.dev>
+In-Reply-To: <181858@nixpkgs.nixlore.dev>
+References: <181858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181858/commits/bfd1ab6595169bfdbef75170adacfc1ccb7a0d58
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-> Diaspora is a space-based single-player strategy game set in the future. The game is intended to be a sandbox and be replayable, with no set goals or ending point.
-
-https://diaspora-exastris.com/
-
-The UI is similar to Aurora 4x.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181858
-base-commit: 967bcc5ce0784de4787238ab68f03940a139a7d4
+ pkgs/games/diaspora-exastris/default.nix | 74 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  4 ++
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/games/diaspora-exastris/default.nix
+
+diff --git a/pkgs/games/diaspora-exastris/default.nix b/pkgs/games/diaspora-exastris/default.nix
+new file mode 100644
+index 000000000000..8ff6b4c0fff6
+--- /dev/null
++++ b/pkgs/games/diaspora-exastris/default.nix
+@@ -0,0 +1,74 @@
++{ lib
++, alsa-lib
++, fetchzip
++, libXxf86vm
++, makeWrapper
++, openjdk
++, stdenv
++, xorg
++, copyDesktopItems
++, makeDesktopItem
++}:
++
++stdenv.mkDerivation rec {
++  pname = "diaspora-exastris";
++  version = "1.00.11";
++
++  src = fetchzip {
++    url = "http://diaspora-exastris.com/wp-content/uploads/2022/10/diaspora-${version}.tar.gz";
++    sha256 = "sha256-ADdaMChzV+XAPtNaOqdEvUgRU1yLO+FF1YN3yuPpZk0=";
++  };
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    makeWrapper
++  ];
++  buildInputs = with xorg; [
++    alsa-lib
++    libXxf86vm
++  ];
++
++  dontBuild = true;
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "diaspora-exastris";
++      exec = "diaspora-exastris";
++      icon = "diaspora-exastris";
++      comment = meta.description;
++      genericName = "diaspora-exastris";
++      desktopName = "Diaspora-Exastris";
++      categories = [ "Game" ];
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp -r ./* $out
++
++    wrapProgram $out/diaspora.sh \
++      --prefix PATH : ${lib.makeBinPath [ openjdk ]} \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath buildInputs} \
++      --chdir "$out"
++    ln -s $out/diaspora.sh $out/bin/diaspora-exastris
++
++    runHook postInstall
++  '';
++
++  postPatch = ''
++    substituteInPlace diaspora.sh \
++      --replace "diaspora_out.log" "/tmp/diaspora_out.log" \
++      --replace "diaspora_err.log" "/tmp/diaspora_err.log"
++  '';
++
++  meta = with lib; {
++    description = "A sandbox space-based single-player strategy game set in the future";
++    homepage = "https://diaspora-exastris.com";
++    sourceProvenance = with sourceTypes; [ binaryBytecode ];
++    license = licenses.unfree;
++    maintainers = with maintainers; [ bbigras ];
++    changelog = "https://diaspora-exastris.com/development/";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2219e2502fbf..a7612b9b7dd2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33724,6 +33724,10 @@ with pkgs;
+ 
+   dhewm3 = callPackage ../games/dhewm3 { };
+ 
++  diaspora-exastris = callPackage ../games/diaspora-exastris {
++    openjdk = openjdk8;
++  };
++
+   domination = callPackage ../games/domination { };
+ 
+   duckmarines = callPackage ../games/duckmarines { love = love_0_10; };
