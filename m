@@ -1,46 +1,72 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/74] maliit-framework: fix paths in pkg-config files
-Date: Sun, 17 Jul 2022 18:47:43 +0000
-Message-ID: <181875.patch.32e540e559b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/74] mysocketw: fix path in pkg-config file
+Date: Sun, 17 Jul 2022 18:47:44 +0000
+Message-ID: <181875.patch.3e6abe1c777f@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/32e540e559b94443a90bec50c7c79be9cd0ed011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/3e6abe1c777ff92888478aa7d31c81f91fabca44
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/maliit-framework/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../libraries/mysocketw/default.nix           | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/pkgs/applications/misc/maliit-framework/default.nix b/pkgs/applications/misc/maliit-framework/default.nix
-index 6a6e66f293bd..ca942ca72d47 100644
---- a/pkgs/applications/misc/maliit-framework/default.nix
-+++ b/pkgs/applications/misc/maliit-framework/default.nix
-@@ -1,6 +1,7 @@
- { mkDerivation
- , lib
+diff --git a/pkgs/development/libraries/mysocketw/default.nix b/pkgs/development/libraries/mysocketw/default.nix
+index 32987d649922..5ee10c854a55 100644
+--- a/pkgs/development/libraries/mysocketw/default.nix
++++ b/pkgs/development/libraries/mysocketw/default.nix
+@@ -1,10 +1,20 @@
+ { lib
+ , stdenv
  , fetchFromGitHub
 +, fetchpatch
++, fetchurl
+ , openssl
+ , cmake
+ }:
  
- , at-spi2-atk
- , at-spi2-core
-@@ -32,6 +33,15 @@ mkDerivation rec {
-     sha256 = "138jyvw130kmrldksbk4l38gvvahh3x51zi4vyplad0z5nxmbazb";
++let
++
++  joinpaths-src = fetchurl {
++    url = "https://github.com/AnotherFoxGuy/CMakeCM/raw/afe41f4536ae21f6f11f83e8c0b8b8c450ef1332/modules/JoinPaths.cmake";
++    hash = "sha256-eUsNj6YqO3mMffEtUBFFgNGkeiNL+2tNgwkutkam7MQ=";
++  };
++
++in
+ stdenv.mkDerivation rec {
+   pname = "mysocketw";
+   version = "3.11.0";
+@@ -16,6 +26,15 @@ stdenv.mkDerivation rec {
+     hash = "sha256-mpfhmKE2l59BllkOjmURIfl17lAakXpmGh2x9SFSaAo=";
    };
  
-+  # in master post 2.2.1, see https://github.com/maliit/framework/issues/106
 +  patches = [
++    # in master post 3.11.0, see https://github.com/RigsOfRods/socketw/issues/16
 +    (fetchpatch {
 +      name = "fix-pkg-config.patch";
-+      url = "https://github.com/maliit/framework/commit/1e20a4a5113f1c092295f5a5f04ab6e584f6fcff.patch";
-+      sha256 = "0h7jfqnqvjka626wx2z2g150rch4air7q3zbq59gcb12g7x6gfyn";
++      url = "https://github.com/RigsOfRods/socketw/commit/17cad062c3673bd0da74a2fecadb01dbf9813a07.patch";
++      sha256 = "01b019gfm01g0r1548cizrf7mqigsda8jnrzhg8dhi9c49nfw1bp";
 +    })
 +  ];
 +
-   buildInputs = [
-     at-spi2-atk
-     at-spi2-core
+   nativeBuildInputs = [
+     cmake
+   ];
+@@ -24,6 +43,12 @@ stdenv.mkDerivation rec {
+     openssl
+   ];
+ 
++  postUnpack = ''(
++    mkdir -p source/build/_cmcm-modules/resolved && cd $_
++    cp ${joinpaths-src} JoinPaths.cmake
++    printf %s 'https://AnotherFoxGuy.com/CMakeCM::modules/JoinPaths.cmake.1' > JoinPaths.cmake.whence
++  )'';
++
+   postPatch = lib.optionalString stdenv.isDarwin ''
+     substituteInPlace src/Makefile \
+         --replace -Wl,-soname, -Wl,-install_name,$out/lib/
