@@ -1,38 +1,32 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] matrix-synapse: 1.61.1 -> 1.62.0
-Date: Sun, 17 Jul 2022 19:24:59 +0000
-Message-ID: <181877.patch.fb5e6a717248@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] kernel/update-zen.sh: add support to .0 patch versions
+Date: Sun, 17 Jul 2022 19:25:00 +0000
+Message-ID: <181877.patch.98f03dfc5ac8@nixpkgs.nixlore.dev>
 In-Reply-To: <181877@nixpkgs.nixlore.dev>
 References: <181877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/fb5e6a7172485fdfcd9f716b43b7e3c90c4b3beb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/98f03dfc5ac822cf8648afbe3cadb552bea46835
 X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
-(cherry picked from commit 8c5079ef3e3d77692d0f127b3ae8b8a120ed71d0)
+(cherry picked from commit 3c4e372c3f5a7ad8ff1182120a4ee99f9042abc4)
 ---
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/update-zen.sh | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 438b370475c6..d719916e8a67 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -11,11 +11,11 @@ in
- with python3.pkgs;
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.61.1";
-+  version = "1.62.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-IB7YIqmWIJMxZVFWIF6HggVgjkCSok3YYMykV72p4us=";
-+    sha256 = "sha256-14aHO13FCUEq3pwLUDvrI1au6i8Wykhc5d5C3tLpE3g=";
-   };
- 
-   buildInputs = [ openssl ];
+diff --git a/pkgs/os-specific/linux/kernel/update-zen.sh b/pkgs/os-specific/linux/kernel/update-zen.sh
+index 48b29b6dd43d..0984031b2814 100755
+--- a/pkgs/os-specific/linux/kernel/update-zen.sh
++++ b/pkgs/os-specific/linux/kernel/update-zen.sh
+@@ -7,6 +7,8 @@ old=$(nix-instantiate --eval -A linuxPackages_zen.kernel.modDirVersion "$nixpkgs
+ old="${old%\"}"
+ old="${old#\"}"
+ new=$(curl https://github.com/zen-kernel/zen-kernel/releases.atom | grep -m1 -o -E '[0-9.]+-zen[0-9]+')
++# add ".0" patch to modDirVersion when minor only
++new=$(echo "$new" | sed -E 's/^([0-9]+)\.([0-9]+)-(\w+)$/\1.\2.0-\3/')
+ if [[ "$new" == "$old" ]]; then
+     echo "already up-to-date"
+     exit 0
