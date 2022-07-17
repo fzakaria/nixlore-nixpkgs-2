@@ -1,23 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stb: add pkgconfig file
-Date: Sun, 17 Jul 2022 04:13:49 +0000
-Message-ID: <173412.c1186393476@nixpkgs.nixlore.dev>
-In-Reply-To: <173412@nixpkgs.nixlore.dev>
-References: <173412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.setuptools: add distutils patch to support cross-compilation
+Date: Sun, 17 Jul 2022 05:57:31 +0000
+Message-ID: <173435.c1186412423@nixpkgs.nixlore.dev>
+In-Reply-To: <173435@nixpkgs.nixlore.dev>
+References: <173435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173412#issuecomment-1186393476
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173435#issuecomment-1186412423
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I create the file externally in a library I maintain:
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/glm/glm.pc.in
-
-And then use `substituteAll`:
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/glm/default.nix#L61=
-
-IMO looks cleaner this way.
+Thanks. Yes this PR is sufficient to cross compile a lot of Python packages (e.g. lxml, btrfs-progs, ...) for NixOS-22.05.
