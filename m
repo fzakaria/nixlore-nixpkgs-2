@@ -1,42 +1,36 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/74] proj: fix paths in CMake and pkg-config files
-Date: Sun, 17 Jul 2022 18:47:54 +0000
-Message-ID: <181875.patch.ce8e657451cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/74] rabbitmq-c: fix paths in pkg-config file
+Date: Sun, 17 Jul 2022 18:47:55 +0000
+Message-ID: <181875.patch.00b52816d854@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/ce8e657451cd39c37f0a68669b5be08dc6b46101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/00b52816d85420ac4f91ad639dd25cea63740c7e
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/proj/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/development/libraries/rabbitmq-c/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
-index 68b47e2a2eb3..c7a316778212 100644
---- a/pkgs/development/libraries/proj/default.nix
-+++ b/pkgs/development/libraries/proj/default.nix
-@@ -22,6 +22,19 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-zMP+WzC65BFz8g8mF5t7toqxmxCJePysd6WJuqpe8yg=";
-   };
+diff --git a/pkgs/development/libraries/rabbitmq-c/default.nix b/pkgs/development/libraries/rabbitmq-c/default.nix
+index 3d8fa0f95d93..b5324abd6ced 100644
+--- a/pkgs/development/libraries/rabbitmq-c/default.nix
++++ b/pkgs/development/libraries/rabbitmq-c/default.nix
+@@ -14,6 +14,13 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ openssl popt xmlto ];
  
-+  # https://github.com/OSGeo/PROJ/issues/3206
++  # https://github.com/alanxz/rabbitmq-c/issues/733
 +  postPatch = ''
-+    # NB will not apply once https://github.com/OSGeo/PROJ/pull/3150 is released
-+    substituteInPlace cmake/ProjUtilities.cmake \
-+      --replace '$\{exec_prefix\}/$'{PROJ_LIB_SUBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
-+      --replace '$\{prefix\}/$'{PROJ_INCLUDE_SUBDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR} \
-+      --replace '$\{prefix\}/$'{CMAKE_INSTALL_DATAROOTDIR} '$'{CMAKE_INSTALL_FULL_DATAROOTDIR}
-+    substituteInPlace cmake/project-config.cmake.in \
-+      --replace '$'{_ROOT}/@INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@ \
-+      --replace '$'{_ROOT}/@LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-+      --replace '$'{_ROOT}/@BINDIR@ @CMAKE_INSTALL_FULL_BINDIR@
++    substituteInPlace CMakeLists.txt \
++      --replace '\$'{exec_prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
++      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
 +  '';
 +
-   outputs = [ "out" "dev" ];
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+   meta = with lib; {
+     description = "RabbitMQ C AMQP client library";
+     homepage = "https://github.com/alanxz/rabbitmq-c";
