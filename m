@@ -1,35 +1,35 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] linux_xanmod: 5.15.43 -> 5.15.53
-Date: Sun, 17 Jul 2022 11:30:43 +0000
-Message-ID: <181836.patch.73dce5b99521@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] linux_xanmod_latest: 5.18.1 -> 5.18.10
+Date: Sun, 17 Jul 2022 11:30:44 +0000
+Message-ID: <181836.patch.55ba92838fa0@nixpkgs.nixlore.dev>
 In-Reply-To: <181836@nixpkgs.nixlore.dev>
 References: <181836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181836/commits/73dce5b99521e19098041f3c13d678995f628cfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181836/commits/55ba92838fa0a01cedc323dfece09e39f1fe718c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3087ec9f2141949dc95a39a211e7df5defbfd7d0)
+(cherry picked from commit bc799b322259bdfb5f95f28bf3338dbbbbbe6a73)
 ---
  pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 761426da865d..2bc2cf4c3f15 100644
+index 2bc2cf4c3f15..3825f9f751ed 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -2,9 +2,9 @@
- 
- let
-   stableVariant = {
--    version = "5.15.43";
-+    version = "5.15.53";
-     suffix = "xanmod1";
--    hash = "sha256-MeH9RUPDiuN22eAZ18v+N3aIT18dQ3FnTkcQV0MjB4k=";
-+    hash = "sha256-mLgzaXG6QaJ0hfzfNlLbAEldxHK6iHuMVUv6p8zqRBo=";
+@@ -8,9 +8,9 @@ let
    };
  
    edgeVariant = {
+-    version = "5.18.1";
++    version = "5.18.10";
+     suffix = "xanmod1";
+-    hash = "sha256-dqvB4F2S7cklSJ7XTUNvWVKTsZGLevOXME5lvhmfyis=";
++    hash = "sha256-RtvrJujd854bKf1YPiPavTh9oplpFN9ykr624K17vKE=";
+   };
+ 
+   xanmodKernelFor = { version, suffix, hash }: buildLinux (args // rec {
