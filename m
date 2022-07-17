@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boulder: 2022-07-05 -> 2022-07-11
-Date: Sun, 17 Jul 2022 03:43:20 +0000
-Message-ID: <181670.merged.1658029400@nixpkgs.nixlore.dev>
-In-Reply-To: <181670@nixpkgs.nixlore.dev>
-References: <181670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stellarsolver: 2.2 -> 2.3
+Date: Sun, 17 Jul 2022 03:47:23 +0000
+Message-ID: <181795.c1186389240@nixpkgs.nixlore.dev>
+In-Reply-To: <181795@nixpkgs.nixlore.dev>
+References: <181795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181670
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181795#issuecomment-1186389240
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d78af079998a0dcb47b277da307ec963636cf26.
+Result of `nixpkgs-review pr 181795` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- stellarsolver
