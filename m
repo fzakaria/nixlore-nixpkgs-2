@@ -1,43 +1,17 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdecor: add missing dep egl (fix cross-compile)
-Date: Sun, 17 Jul 2022 19:59:12 +0000
-Message-ID: <181885.patch.036ed9b9f1fd@nixpkgs.nixlore.dev>
-In-Reply-To: <181885@nixpkgs.nixlore.dev>
-References: <181885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libuiohook: init at 1.2.2
+Date: Sun, 17 Jul 2022 20:03:52 +0000
+Message-ID: <181660.c1186598423@nixpkgs.nixlore.dev>
+In-Reply-To: <181660@nixpkgs.nixlore.dev>
+References: <181660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181885/commits/036ed9b9f1fdb28a87017f5bc6c6e5c64786391b
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181660#issuecomment-1186598423
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a missing runtime dependency necessary when cross-compiling,
-solving the following error:
+Hey @anoadragon453, does that look good? Just wanted your sign off before I went and squashed this.
 
-> Run-time dependency egl found: NO (tried pkgconfig)
-> demo/meson.build:7:0: ERROR: Dependency "egl" not found, tried pkgconfig
----
- pkgs/development/libraries/libdecor/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/libraries/libdecor/default.nix b/pkgs/development/libraries/libdecor/default.nix
-index 25abfc34b36d..34b4e021b0f1 100644
---- a/pkgs/development/libraries/libdecor/default.nix
-+++ b/pkgs/development/libraries/libdecor/default.nix
-@@ -7,6 +7,7 @@
- , wayland
- , wayland-protocols
- , wayland-scanner
-+, egl-wayland
- , cairo
- , dbus
- , pango
-@@ -37,6 +38,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     wayland
-     wayland-protocols
-+    egl-wayland
-     cairo
-     dbus
-     pango
+The tests seem to run fine on macOS, except I get an `error, scancode to keycode failed to convert back` at the end. I don't get a nonzero status code though, so not sure.
