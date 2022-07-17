@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] shellhub-agent: 0.9.2 -> 0.9.3
-Date: Sun, 17 Jul 2022 03:42:35 +0000
-Message-ID: <181681.merged.1658029355@nixpkgs.nixlore.dev>
-In-Reply-To: <181681@nixpkgs.nixlore.dev>
-References: <181681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boulder: 2022-07-05 -> 2022-07-11
+Date: Sun, 17 Jul 2022 03:43:20 +0000
+Message-ID: <181670.merged.1658029400@nixpkgs.nixlore.dev>
+In-Reply-To: <181670@nixpkgs.nixlore.dev>
+References: <181670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181670
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 4e329926df7ee5fa49929a83d31ee7d541f8b45c.
+Merged into master as 8d78af079998a0dcb47b277da307ec963636cf26.
