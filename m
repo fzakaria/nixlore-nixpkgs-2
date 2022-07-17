@@ -1,60 +1,44 @@
-From: "happysalada" <raphael@megzari.com>
+From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonModules.polars: mark as broken
-Date: Sun, 17 Jul 2022 19:25:07 +0000
-Message-ID: <181878.patch.e3958aeeb203@nixpkgs.nixlore.dev>
-In-Reply-To: <181878@nixpkgs.nixlore.dev>
-References: <181878@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] zen-kernels: 5.18.7 -> 5.18.9
+Date: Sun, 17 Jul 2022 19:25:08 +0000
+Message-ID: <181877.patch.64f74edff093@nixpkgs.nixlore.dev>
+In-Reply-To: <181877@nixpkgs.nixlore.dev>
+References: <181877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181878/commits/e3958aeeb2030979615e2d5dcb986177ad7c92bc
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181877/commits/64f74edff093761db5ae5223896ced4d00569ec1
+X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit cbc4d51711102e80013917eea84705cc471febdb)
 ---
- .../python-modules/polars/default.nix         | 31 ++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/polars/default.nix b/pkgs/development/python-modules/polars/default.nix
-index 5b1e1a5ecbb5..dd9dbc114b23 100644
---- a/pkgs/development/python-modules/polars/default.nix
-+++ b/pkgs/development/python-modules/polars/default.nix
-@@ -49,7 +49,36 @@ buildPythonPackage {
-   # ];
- 
-   meta = with lib; {
--    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
-+    # Adding cmake to nativeBuildInputs and using `dontUseCmakeConfigure = true;`
-+    # The following error still happens
-+
-+    # Compiling arrow2 v0.10.1 (https://github.com/ritchie46/arrow2?branch=polars#da703ae3)
-+    # error[E0554]: `#![feature]` may not be used on the stable release channel
-+    #  --> /build/polars-0.13.19-vendor.tar.gz/arrow2/src/lib.rs:8:39
-+    #   |
-+    # 8 | #![cfg_attr(feature = "simd", feature(portable_simd))]
-+    #   |                                       ^^^^^^^^^^^^^
-+    # error: aborting due to previous error
-+    # For more information about this error, try `rustc --explain E0554`.
-+    # error: could not compile `arrow2` due to 2 previous errors
-+    # warning: build failed, waiting for other jobs to finish...
-+    #  maturin failed
-+    #   Caused by: Failed to build a native library through cargo
-+    #   Caused by: Cargo build finished with "exit status: 101": `cargo rustc --message-format json --manifest-path Cargo.toml -j 8 --frozen --target x86_64-unknown-linux-gnu --release --lib -- -C link-arg=-s`
-+    # error: builder for '/nix/store/qfnqi5hs3x4xdb6d4f6rpaf63n1w74yn-python3.10-polars-0.13.19.drv' failed with exit code 1;
-+    #        last 10 log lines:
-+    #        > error: aborting due to previous error
-+    #        >
-+    #        >
-+    #        > For more information about this error, try `rustc --explain E0554`.
-+    #        >
-+    #        > error: could not compile `arrow2` due to 2 previous errors
-+    #        > warning: build failed, waiting for other jobs to finish...
-+    #        >  maturin failed
-+    #        >   Caused by: Failed to build a native library through cargo
-+    #        >   Caused by: Cargo build finished with "exit status: 101": `cargo rustc --message-format json --manifest-path Cargo.toml -j 8 --frozen --target x86_64-unknown-linux-gnu --release --lib -- -C link-arg=-s`
-+    #        For full logs, run 'nix log /nix/store/qfnqi5hs3x4xdb6d4f6rpaf63n1w74yn-python3.10-polars-0.13.19.drv'.
-+    broken = true;
-     description = "Fast multi-threaded DataFrame library in Rust | Python | Node.js ";
-     homepage = "https://github.com/pola-rs/polars";
-     license = licenses.asl20;
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 8eee9e2ea14c..dbe93b778b89 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -4,16 +4,16 @@ let
+   # comments with variant added for update script
+   # ./update-zen.py zen
+   zenVariant = {
+-    version = "5.18.7"; #zen
++    version = "5.18.9"; #zen
+     suffix = "zen1"; #zen
+-    sha256 = "1dxiwrbf15njqcq2kxbsg22hllpcvdwjhdf0gs3xx0xyjbwjyd26"; #zen
++    sha256 = "0smmy7axz874x22s8yram3k64n3w9npfh4irgan1if8k87pgx474"; #zen
+     isLqx = false;
+   };
+   # ./update-zen.py lqx
+   lqxVariant = {
+-    version = "5.18.7"; #lqx
++    version = "5.18.9"; #lqx
+     suffix = "lqx1"; #lqx
+-    sha256 = "0gyp4x8rlsg5bjr9c8qq0mk3wckyg0navc1sripkj8hrl51vm28c"; #lqx
++    sha256 = "1dvdav0d3fw9frp1l2k525yai071gvign2z81fna3j63ddy2bxp1"; #lqx
+     isLqx = true;
+   };
+   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
