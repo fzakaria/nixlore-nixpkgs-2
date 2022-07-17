@@ -1,17 +1,22 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: treewide: unify `export HOME=<writable_dir>`
-Date: Sun, 17 Jul 2022 18:09:41 +0000
-Message-ID: <181428.c1186582662@nixpkgs.nixlore.dev>
-In-Reply-To: <181428@nixpkgs.nixlore.dev>
-References: <181428@nixpkgs.nixlore.dev>
+Subject: Re: package does not uninstall completely on gentoo
+Date: Sun, 17 Jul 2022 18:13:07 +0000
+Message-ID: <181415.c1186583155@nixpkgs.nixlore.dev>
+In-Reply-To: <181415@nixpkgs.nixlore.dev>
+References: <181415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181428#issuecomment-1186582662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181415#issuecomment-1186583155
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Random factoid: Gentoo uses HOME=$TMP for builders.
+Could it be your `env` has some leftover of qt plugins? Like one of these:
 
-Sometimes tools are very keen on creating something at `$HOME` and either fail or have a graceful fallback. I don't think there would be one-size-fits-all path. I'd say it's fine to leave the way to handle it to individual packages.
+```
+$ env|& fgrep -i plug
+QTWEBKIT_PLUGIN_PATH=/home/slyfox/.nix-profile/lib/mozilla/plugins/:/etc/profiles/per-user/slyfox/lib/mozilla/plugins/:/nix/var/nix/profiles/default/lib/mozilla/plugins/:/run/current-system/sw/lib/mozilla/plugins/
+MOZ_PLUGIN_PATH=/home/slyfox/.nix-profile/lib/mozilla/plugins:/etc/profiles/per-user/slyfox/lib/mozilla/plugins:/nix/var/nix/profiles/default/lib/mozilla/plugins:/run/current-system/sw/lib/mozilla/plugins
+QT_PLUGIN_PATH=/home/slyfox/.nix-profile/lib/qt4/plugins:/home/slyfox/.nix-profile/lib/kde4/plugins:/etc/profiles/per-user/slyfox/lib/qt4/plugins:/etc/profiles/per-user/slyfox/lib/kde4/plugins:/nix/var/nix/profiles/default/lib/qt4/plugins:/nix/var/nix/profiles/default/lib/kde4/plugins:/run/current-system/sw/lib/qt4/plugins:/run/current-system/sw/lib/kde4/plugins
+```
