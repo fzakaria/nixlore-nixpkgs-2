@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mitmproxy: 8.0.0 -> 8.1.1
-Date: Sun, 17 Jul 2022 14:07:54 +0000
-Message-ID: <181775.merged.1658066874@nixpkgs.nixlore.dev>
-In-Reply-To: <181775@nixpkgs.nixlore.dev>
-References: <181775@nixpkgs.nixlore.dev>
+Subject: Re: flake check mentions cabal2nix in its error message
+Date: Sun, 17 Jul 2022 14:11:40 +0000
+Message-ID: <181855.c1186530493@nixpkgs.nixlore.dev>
+In-Reply-To: <181855@nixpkgs.nixlore.dev>
+References: <181855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181775
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181855#issuecomment-1186530493
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8714f25edb816163fc85e902224edd46dc0d365c.
+`developPackage` uses `cabal2nix` during evaluation via ifd, so to evalute `packages.aarch64-linux` requires building a derivation. Since your setup uses native compilation for this, it is impossible to evaluate this attribute path on `x86_64-linux`.
+
+At least this would be my guess, I don't know what `nix flake check` does exactly. As I see it, this is not a bug, but a case of holding it wrong.
