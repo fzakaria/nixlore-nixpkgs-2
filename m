@@ -1,44 +1,46 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/74] libkeyfinder: fix paths in pkg-config file
-Date: Sun, 17 Jul 2022 18:47:34 +0000
-Message-ID: <181875.patch.ad67699dfbed@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/74] lxqt.lxqt-build-tools: fix paths in generated pkg-config files
+Date: Sun, 17 Jul 2022 18:47:35 +0000
+Message-ID: <181875.patch.3481609210ef@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/ad67699dfbed5af771efc31c437188f198acfe1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/3481609210ef2b0acedd16ba70bfd3effbc6c5a5
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/audio/libkeyfinder/default.nix          | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/desktops/lxqt/lxqt-build-tools/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/libraries/audio/libkeyfinder/default.nix b/pkgs/development/libraries/audio/libkeyfinder/default.nix
-index 65e4d0fb15ee..0a48dc479045 100644
---- a/pkgs/development/libraries/audio/libkeyfinder/default.nix
-+++ b/pkgs/development/libraries/audio/libkeyfinder/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, fftw, catch2 }:
-+{ lib, stdenv, fetchpatch, fetchFromGitHub, cmake, fftw, catch2 }:
- 
- stdenv.mkDerivation rec {
-   pname = "libkeyfinder";
-@@ -11,6 +11,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-7w/Wc9ncLinbnM2q3yv5DBtFoJFAM2e9xAUTsqvE9mg=";
+diff --git a/pkgs/desktops/lxqt/lxqt-build-tools/default.nix b/pkgs/desktops/lxqt/lxqt-build-tools/default.nix
+index f72394a09825..d543cf11c359 100644
+--- a/pkgs/desktops/lxqt/lxqt-build-tools/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-build-tools/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , mkDerivation
++, fetchpatch
+ , fetchFromGitHub
+ , cmake
+ , pkg-config
+@@ -22,6 +23,15 @@ mkDerivation rec {
+     sha256 = "vzppKTDwADBG5pOaluT858cWCKFFRaSbHz2Qhe6799E=";
    };
  
-+  # in main post 2.2.6, see https://github.com/mixxxdj/libkeyfinder/issues/21
 +  patches = [
++    # in master post 0.11.0, see https://github.com/lxqt/lxqt-build-tools/pull/76
 +    (fetchpatch {
-+      name = "fix-pkg-config";
-+      url = "https://github.com/mixxxdj/libkeyfinder/commit/4e1a5022d4c91e3ecfe9be5c3ac7cc488093bd2e.patch";
-+      sha256 = "08llmgp6r11bq5s820j3fs9bgriaibkhq8r3v2av064w66mwp48x";
++      name = "fix-pkg-config.patch";
++      url = "https://github.com/lxqt/lxqt-build-tools/pull/76/commits/fa9672b671ede3f46b004f81580f9afb50fedf00.patch";
++      sha256 = "0dl7n1afcc6ky9vd9lpc65p9grpszpql7lfjq2vlzlilixnv8xv1";
 +    })
 +  ];
 +
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [ fftw ];
+   postPatch = ''
+     # Nix clang on darwin identifies as 'Clang', not 'AppleClang'
+     # Without this, dependants fail to link.
