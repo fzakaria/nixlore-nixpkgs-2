@@ -1,34 +1,40 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/74] plasma5Packages.drumstick: fix paths in pkg-config files
-Date: Sun, 17 Jul 2022 18:47:23 +0000
-Message-ID: <181875.patch.44acd93456aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/74] eccodes: fix paths in pkg-config files
+Date: Sun, 17 Jul 2022 18:47:24 +0000
+Message-ID: <181875.patch.092a1ea9ac51@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/44acd93456aa7365f492ca32c1a4fe45fb5a49cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/092a1ea9ac519b0ac73d864561d84e20cecfb7fc
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/drumstick/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/eccodes/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/libraries/drumstick/default.nix b/pkgs/development/libraries/drumstick/default.nix
-index 6d11d8bfc8a3..36a4c56bbaf7 100644
---- a/pkgs/development/libraries/drumstick/default.nix
-+++ b/pkgs/development/libraries/drumstick/default.nix
-@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
+index b6d4cd29f7e1..54df7be6f1ba 100644
+--- a/pkgs/development/libraries/eccodes/default.nix
++++ b/pkgs/development/libraries/eccodes/default.nix
+@@ -24,6 +24,17 @@ stdenv.mkDerivation rec {
  
    postPatch = ''
-     substituteInPlace library/rt/backendmanager.cpp --subst-var out
+     substituteInPlace cmake/FindOpenJPEG.cmake --replace openjpeg-2.1 ${openjpeg.incDir}
 +
-+    # https://sourceforge.net/p/drumstick/bugs/39/
-+    substituteInPlace drumstick-alsa.pc.in drumstick-file.pc.in drumstick-rt.pc.in drumstick-widgets.pc.in \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-+      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
++    # https://github.com/ecmwf/ecbuild/issues/40
++    substituteInPlace cmake/ecbuild_config.h.in \
++      --replace @CMAKE_INSTALL_PREFIX@/@INSTALL_LIB_DIR@ @eccodes_FULL_INSTALL_LIB_DIR@ \
++      --replace @CMAKE_INSTALL_PREFIX@/@INSTALL_BIN_DIR@ @eccodes_FULL_INSTALL_BIN_DIR@
++    substituteInPlace cmake/pkg-config.pc.in \
++      --replace '$'{prefix}/@INSTALL_LIB_DIR@ @eccodes_FULL_INSTALL_LIB_DIR@ \
++      --replace '$'{prefix}/@INSTALL_INCLUDE_DIR@ @eccodes_FULL_INSTALL_INCLUDE_DIR@ \
++      --replace '$'{prefix}/@INSTALL_BIN_DIR@ @eccodes_FULL_INSTALL_BIN_DIR@
++    substituteInPlace cmake/ecbuild_install_project.cmake \
++      --replace '$'{CMAKE_INSTALL_PREFIX}/'$'{INSTALL_INCLUDE_DIR} '$'{'$'{PROJECT_NAME}_FULL_INSTALL_INCLUDE_DIR}
    '';
  
-   outputs = [ "out" "dev" "man" ];
+   nativeBuildInputs = [ cmake gfortran perl ];
