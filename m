@@ -1,27 +1,27 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] criterion: 2.3.3 -> 2.4.1
-Date: Sun, 17 Jul 2022 19:09:00 +0000
-Message-ID: <181821.rc922883475@nixpkgs.nixlore.dev>
-In-Reply-To: <181821.rc922875326@nixpkgs.nixlore.dev>
-References: <181821@nixpkgs.nixlore.dev> <181821.rc922875326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocaml-lsp update to 1.12
+Date: Sun, 17 Jul 2022 19:15:21 +0000
+Message-ID: <181873.rc922884193@nixpkgs.nixlore.dev>
+In-Reply-To: <181873.rc922882864@nixpkgs.nixlore.dev>
+References: <181873@nixpkgs.nixlore.dev> <181873.rc922882864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181821#discussion_r922883475
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181873#discussion_r922884193
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/criterion/default.nix b/pkgs/development/libraries/criterion/default.nix
-> @@ -1,26 +1,31 @@
+> diff --git a/pkgs/development/ocaml-modules/chrome-trace/default.nix b/pkgs/development/ocaml-modules/chrome-trace/default.nix
+> @@ -0,0 +1,21 @@
 > [...]
->  
->    buildInputs = [
->      boxfort.dev
->      dyncall
->      gettext
->      libcsptr
->      nanomsg
-> +    nanopbMalloc
+> +  preBuild = ''
+> +    rm -r vendor/csexp
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Chrome trace event generation library";
+> +    inherit (dune_3.meta) homepage;
+> +    maintainers = with lib.maintainers; [ ];
 
-I have considered enabling the flag by default, but that would cause unnecessary rebuilds + potential memory issues in apps that don't need it, so I'll probably just add `nanopbMalloc` to top-level
+it's copy-pasta from dune-site, let me remove it
