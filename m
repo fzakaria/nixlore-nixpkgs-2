@@ -1,43 +1,50 @@
-From: "anpandey" <anpandey@users.noreply.github.com>
+From: "Ankit Pandey" <pandeyan@grinnell.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] navidrome: Compile server binary and frontend from source
-Date: Sun, 17 Jul 2022 00:16:00 +0000
-Message-ID: <181780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] navidrome: Compile server binary and frontend from source
+Date: Sun, 17 Jul 2022 00:16:01 +0000
+Message-ID: <181780.patch.d3da58270e4e@nixpkgs.nixlore.dev>
+In-Reply-To: <181780@nixpkgs.nixlore.dev>
+References: <181780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181780/commits/d3da58270e4edbcbe2d545170573aff6f43d157f
 X-GitHub-Login: anpandey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+We currently use release tarballs and binaries distributed by Navidrome.
+Moving to compilation from source allows e.g. compiling from a different
+repo or applying arbitrary patches to Navidrome.
 
-We currently use release tarballs and binaries distributed by Navidrome. Moving to compilation from source allows e.g. compiling from a different repo or applying arbitrary patches to Navidrome.
-
-The build process and update script is based on that of gotify-server, which similarly includes a Go backend and React frontend.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The build process and update script is based on that of gotify-server,
+which similarly includes a Go backend and React frontend.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181780
-base-commit: 2815ff97dd5384da30a928addf8ca6563e33b034
+ pkgs/servers/misc/navidrome/default.nix    |    46 +-
+ pkgs/servers/misc/navidrome/source-sha.nix |     1 +
+ pkgs/servers/misc/navidrome/ui.nix         |    52 +
+ pkgs/servers/misc/navidrome/update.sh      |    45 +
+ pkgs/servers/misc/navidrome/vendor-sha.nix |     1 +
+ pkgs/servers/misc/navidrome/version.nix    |     1 +
+ pkgs/servers/misc/navidrome/yarn.lock      | 13498 ++++++++++++++++++
+ pkgs/servers/misc/navidrome/yarndeps.nix   | 14005 +++++++++++++++++++
+ 8 files changed, 27626 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/servers/misc/navidrome/source-sha.nix
+ create mode 100644 pkgs/servers/misc/navidrome/ui.nix
+ create mode 100755 pkgs/servers/misc/navidrome/update.sh
+ create mode 100644 pkgs/servers/misc/navidrome/vendor-sha.nix
+ create mode 100644 pkgs/servers/misc/navidrome/version.nix
+ create mode 100644 pkgs/servers/misc/navidrome/yarn.lock
+ create mode 100644 pkgs/servers/misc/navidrome/yarndeps.nix
+
+[nixlore: this patch is 1202528 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
+diff --git a/pkgs/servers/misc/navidrome/source-sha.nix b/pkgs/servers/misc/navidrome/source-sha.nix
+diff --git a/pkgs/servers/misc/navidrome/ui.nix b/pkgs/servers/misc/navidrome/ui.nix
+diff --git a/pkgs/servers/misc/navidrome/update.sh b/pkgs/servers/misc/navidrome/update.sh
+diff --git a/pkgs/servers/misc/navidrome/vendor-sha.nix b/pkgs/servers/misc/navidrome/vendor-sha.nix
+diff --git a/pkgs/servers/misc/navidrome/version.nix b/pkgs/servers/misc/navidrome/version.nix
+diff --git a/pkgs/servers/misc/navidrome/yarn.lock b/pkgs/servers/misc/navidrome/yarn.lock
+diff --git a/pkgs/servers/misc/navidrome/yarndeps.nix b/pkgs/servers/misc/navidrome/yarndeps.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/d3da58270e4edbcbe2d545170573aff6f43d157f.patch
