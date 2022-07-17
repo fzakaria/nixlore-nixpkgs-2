@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qt5: build with Apple SDK 11.0, drop awful patches
-Date: Sun, 17 Jul 2022 16:11:39 +0000
-Message-ID: <181862.c1186559793@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jul 2022 16:12:09 +0000
+Message-ID: <181862.c1186559992@nixpkgs.nixlore.dev>
 In-Reply-To: <181862@nixpkgs.nixlore.dev>
 References: <181862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181862#issuecomment-1186559793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181862#issuecomment-1186559992
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ofborg build libsForQt515.qtbase
+@ofborg build libsForQt515.qtbase
