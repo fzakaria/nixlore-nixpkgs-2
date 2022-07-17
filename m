@@ -1,36 +1,33 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/74] libjxl: fix paths in pkg-config files
-Date: Sun, 17 Jul 2022 18:47:04 +0000
-Message-ID: <181875.patch.aa473c6476da@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/74] wildmidi: fix paths in pkg-config file
+Date: Sun, 17 Jul 2022 18:47:05 +0000
+Message-ID: <181875.patch.10249211987c@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/aa473c6476da21135b8dc5b28298f451252f4aa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/10249211987c6f4231a3d02abb35b89e61f985de
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libjxl/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/wildmidi/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/libjxl/default.nix b/pkgs/development/libraries/libjxl/default.nix
-index 461a3579ddef..567d985fd3d4 100644
---- a/pkgs/development/libraries/libjxl/default.nix
-+++ b/pkgs/development/libraries/libjxl/default.nix
-@@ -35,6 +35,13 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/development/libraries/wildmidi/default.nix b/pkgs/development/libraries/wildmidi/default.nix
+index 7983806a3090..88dd403a31fd 100644
+--- a/pkgs/development/libraries/wildmidi/default.nix
++++ b/pkgs/development/libraries/wildmidi/default.nix
+@@ -18,6 +18,10 @@ stdenv.mkDerivation rec {
+   preConfigure = ''
+     substituteInPlace CMakeLists.txt \
+       --replace /etc/wildmidi $out/etc
++    # https://github.com/Mindwerks/wildmidi/issues/236
++    substituteInPlace src/wildmidi.pc.in \
++      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
++      --replace '$'{exec_prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+   '';
  
-   patches = [
-+    # present in master, see https://github.com/libjxl/libjxl/pull/1403
-+    (fetchpatch {
-+      name = "prefixless-pkg-config.patch";
-+      url = "https://github.com/libjxl/libjxl/commit/0b906564bfbfd8507d61c5d6a447f545f893227c.patch";
-+      sha256 = "1g5c6lrsmgxb9j64pjy8lbdgbvw834m5jyfivy9ppmd8iiv0kkq4";
-+    })
-+
-     # present in master, remove after 0.7?
-     (fetchpatch {
-       name = "fix-link-lld-macho.patch";
+   postInstall = ''
