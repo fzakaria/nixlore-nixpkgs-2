@@ -1,36 +1,35 @@
 From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/74] cglm: fix paths in pkg-config file
-Date: Sun, 17 Jul 2022 18:47:19 +0000
-Message-ID: <181875.patch.3bf5a3cecfe2@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/74] cm256cc: fix path in pkg-config file
+Date: Sun, 17 Jul 2022 18:47:20 +0000
+Message-ID: <181875.patch.6f1dd9a20945@nixpkgs.nixlore.dev>
 In-Reply-To: <181875@nixpkgs.nixlore.dev>
 References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/3bf5a3cecfe22d1a26662edad3e235a7cb2550e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875/commits/6f1dd9a2094588b518fdb455f062e48bc4b2e499
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/cglm/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/cm256cc/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/cglm/default.nix b/pkgs/development/libraries/cglm/default.nix
-index 50a9bf62c54b..0a1544df0ade 100644
---- a/pkgs/development/libraries/cglm/default.nix
-+++ b/pkgs/development/libraries/cglm/default.nix
-@@ -17,6 +17,13 @@ stdenv.mkDerivation rec {
- 
+diff --git a/pkgs/development/libraries/cm256cc/default.nix b/pkgs/development/libraries/cm256cc/default.nix
+index 09b0ffba98ba..3a2538898cce 100644
+--- a/pkgs/development/libraries/cm256cc/default.nix
++++ b/pkgs/development/libraries/cm256cc/default.nix
+@@ -14,6 +14,12 @@ stdenv.mkDerivation rec {
    nativeBuildInputs = [ cmake ];
+   buildInputs = [ boost ];
  
-+  # https://github.com/recp/cglm/issues/249
++  # https://github.com/f4exb/cm256cc/issues/16
 +  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_LIBDIR} '$'{CMAKE_INSTALL_FULL_LIBDIR} \
-+      --replace '\$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
++    substituteInPlace libcm256cc.pc.in \
++      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
 +  '';
 +
    meta = with lib; {
-     homepage = "https://github.com/recp/cglm";
-     description = "Highly Optimized Graphics Math (glm) for C";
+     description = "Fast GF(256) Cauchy MDS Block Erasure Codec in C++";
+     homepage = "https://github.com/f4exb/cm256cc";
