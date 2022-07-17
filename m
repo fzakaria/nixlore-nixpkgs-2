@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.05] python3Packages.setuptools: add distutils patch to support cross-compilation
-Date: Sun, 17 Jul 2022 07:34:54 +0000
-Message-ID: <181734.c1186430859@nixpkgs.nixlore.dev>
-In-Reply-To: <181734@nixpkgs.nixlore.dev>
-References: <181734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crosvm: fix seccomp directory on aarch64
+Date: Sun, 17 Jul 2022 07:37:51 +0000
+Message-ID: <181735.merged.1658043471@nixpkgs.nixlore.dev>
+In-Reply-To: <181735@nixpkgs.nixlore.dev>
+References: <181735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181734#issuecomment-1186430859
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181735
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR targets branch staging-22.05, isn't that good enough? (I personally prefer rebuilds over diverging branches.)
+Merged into master as ff8e90326fb0a0308d7c4560b871e2236a686507.
