@@ -1,15 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/pam: added `origin` option to pamu2f
-Date: Sat, 16 Jul 2022 08:56:27 +0000
-Message-ID: <167514.merged.1657961787@nixpkgs.nixlore.dev>
-In-Reply-To: <167514@nixpkgs.nixlore.dev>
-References: <167514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whoogle-search: create new package
+Date: Sun, 17 Jul 2022 02:03:53 +0000
+Message-ID: <167249.r1041061727@nixpkgs.nixlore.dev>
+In-Reply-To: <167249@nixpkgs.nixlore.dev>
+References: <167249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167514
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249#pullrequestreview-1041061727
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55bd7706622c05ca3f535e5b972b6605536bb4af.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
