@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "hyphenrf" <hyphenrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protobuf: add cmake builder, protobuf3_2{0,1}: init
-Date: Mon, 18 Jul 2022 06:25:22 +0000
-Message-ID: <169497.c1186813830@nixpkgs.nixlore.dev>
-In-Reply-To: <169497@nixpkgs.nixlore.dev>
-References: <169497@nixpkgs.nixlore.dev>
+Subject: Re: GNOME 42: gnome-online-accounts fails to load any webkit view after upgrade
+Date: Mon, 18 Jul 2022 07:18:04 +0000
+Message-ID: <169201.c1186849434@nixpkgs.nixlore.dev>
+In-Reply-To: <169201@nixpkgs.nixlore.dev>
+References: <169201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169497#issuecomment-1186813830
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169201#issuecomment-1186849434
+X-GitHub-Login: hyphenrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going to merge this as it has almost been 3 months. Additional fixes can be handled in later PRs
+Is this working on 22.05 or unstable?
