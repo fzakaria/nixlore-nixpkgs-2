@@ -1,17 +1,30 @@
-From: "OneDeuxTriSeiGo" <OneDeuxTriSeiGo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib: add strings.toIntBase10 to parse zero-padded strings
-Date: Mon, 18 Jul 2022 12:39:18 +0000
-Message-ID: <173949.c1187309096@nixpkgs.nixlore.dev>
-In-Reply-To: <173949@nixpkgs.nixlore.dev>
-References: <173949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crc: init at 2.4.1
+Date: Mon, 18 Jul 2022 13:53:13 +0000
+Message-ID: <173681.rc923400343@nixpkgs.nixlore.dev>
+In-Reply-To: <173681.rc923184935@nixpkgs.nixlore.dev>
+References: <173681@nixpkgs.nixlore.dev> <173681.rc923184935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173949#issuecomment-1187309096
-X-GitHub-Login: OneDeuxTriSeiGo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173681#discussion_r923400343
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to rename commits (to conform with contribution guide). No code changes were made.
+> diff --git a/pkgs/applications/networking/cluster/crc/default.nix b/pkgs/applications/networking/cluster/crc/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  '';
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    make
+> +    runHook postBuild
+> +  '';
+> +
 
-To my knowledge this was the last thing on my end that needed to be accomplished for this to be merged in. If I need to do anything else, let me know.
+Right, the go mkDerivation wrapper does that.
+
+Do you have any idea what we need https://github.com/code-ready/crc/blob/main/Makefile from?
+We should use our go build invocation instead of the upstream makefile.
