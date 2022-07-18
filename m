@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doyougnu" <doyougnu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: 4.16 -> 4.17
-Date: Sun, 17 Jul 2022 01:50:28 +0000
-Message-ID: <171044.rc922758008@nixpkgs.nixlore.dev>
-In-Reply-To: <171044.patch.71de52b41d2b@nixpkgs.nixlore.dev>
-References: <171044@nixpkgs.nixlore.dev> <171044.patch.71de52b41d2b@nixpkgs.nixlore.dev>
+Subject: Re: LLVM needs additional maintainers (mainly for updates)
+Date: Mon, 18 Jul 2022 15:30:27 +0000
+Message-ID: <171047.c1187645654@nixpkgs.nixlore.dev>
+In-Reply-To: <171047@nixpkgs.nixlore.dev>
+References: <171047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171044#discussion_r922758008
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171047#issuecomment-1187645654
+X-GitHub-Login: doyougnu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-> @@ -17,12 +17,12 @@ let
-> [...]
-> -      version = "4.16";
-> +      version = "4.17";
->  
->        src = fetchgit {
->          url = "https://review.coreboot.org/coreboot";
-> -        rev = version;
-> -        sha256 = "073n8yid3v0l9wgwnrdqrlgzaj9mnhs33a007dgr7xq3z0iw3i52";
-> +        rev = "8da4bfe5b573f395057fbfb5a9d99b376e25c2a4";
++1 for documentation. 
 
-```suggestion
-        rev = version;
-```
-https://review.coreboot.org/plugins/gitiles/coreboot/+/refs/tags/4.17
+I'm currently trying to build `llvm_15` for work (the new js-backend for GHC requires it) and running into a lot of patch issues which I do not understand where they come from, why they are needed or how to proceed. Honestly any documentation would be incredibly helpful. The same issues happen with `llvm_latest` after updating with either script as well.
