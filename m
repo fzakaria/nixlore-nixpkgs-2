@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: drop outdated sed for system headers clobber
-Date: Mon, 18 Jul 2022 18:01:17 +0000
-Message-ID: <181994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: drop outdated sed for system headers clobber
+Date: Mon, 18 Jul 2022 18:01:18 +0000
+Message-ID: <181994.patch.769956d65b18@nixpkgs.nixlore.dev>
+In-Reply-To: <181994@nixpkgs.nixlore.dev>
+References: <181994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181994/commits/769956d65b185471b2214441731528122e9f0a6c
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,31 +27,27 @@ Since then gcc got `--with-native-system-header-dir=` which `nixpkgs` uses
 for all packaged `gcc` versions.
 
 The change should be a no-op.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181994
-base-commit: b70dc26a77310460265fea16b8ced6c9b74b8241
+ pkgs/development/compilers/gcc/builder.sh | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+index 9d0514f17590..187bf8406820 100644
+--- a/pkgs/development/compilers/gcc/builder.sh
++++ b/pkgs/development/compilers/gcc/builder.sh
+@@ -171,15 +171,6 @@ preConfigure() {
+         rm -Rf zlib
+     fi
+ 
+-    if test -f "$NIX_CC/nix-support/orig-libc"; then
+-        # Patch the configure script so it finds glibc headers.  It's
+-        # important for example in order not to get libssp built,
+-        # because its functionality is in glibc already.
+-        sed -i \
+-            -e "s,glibc_header_dir=/usr/include,glibc_header_dir=$libc_dev/include", \
+-            gcc/configure
+-    fi
+-
+     if test -n "$crossMingw" -a -n "$crossStageStatic"; then
+         mkdir -p ../mingw
+         # --with-build-sysroot expects that:
