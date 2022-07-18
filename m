@@ -1,13 +1,13 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Cloudef" <Cloudef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Fix android prebuilt toolchains
-Date: Mon, 18 Jul 2022 07:12:52 +0000
-Message-ID: <160554.rc923029056@nixpkgs.nixlore.dev>
-In-Reply-To: <160554.patch.539222e8d4ba@nixpkgs.nixlore.dev>
-References: <160554@nixpkgs.nixlore.dev> <160554.patch.539222e8d4ba@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jul 2022 07:15:00 +0000
+Message-ID: <160554.rc923030455@nixpkgs.nixlore.dev>
+In-Reply-To: <160554.rc923029056@nixpkgs.nixlore.dev>
+References: <160554@nixpkgs.nixlore.dev> <160554.rc923029056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160554#discussion_r923029056
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160554#discussion_r923030455
+X-GitHub-Login: Cloudef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        canExecute = platform:
 > +        final.isAndroid == platform.isAndroid &&
 
-This doesn't make sense to me.
+Do you have better idea? It would be better for this to check that libc is same instead btw. Without this nix think compiling to android bionic i686 can execute on musl or glibc x86_64
