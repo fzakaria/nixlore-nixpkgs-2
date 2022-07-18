@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "loicreynier" <loicreynier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.gapi-ocaml:_0.4.2_=E2=86=92_0.4.3?=
-Date: Mon, 18 Jul 2022 07:11:35 +0000
-Message-ID: <181055.merged.1658128295@nixpkgs.nixlore.dev>
-In-Reply-To: <181055@nixpkgs.nixlore.dev>
-References: <181055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-obc: init at 1.3.0
+Date: Mon, 18 Jul 2022 08:44:43 +0000
+Message-ID: <180711.c1186929809@nixpkgs.nixlore.dev>
+In-Reply-To: <180711@nixpkgs.nixlore.dev>
+References: <180711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181055
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180711#issuecomment-1186929809
+X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae0b8a01b10a689d0d33e9024b8480069e5c854d.
+Just changed `opt` to `share`.
