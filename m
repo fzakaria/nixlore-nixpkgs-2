@@ -1,50 +1,39 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/40] python3Packages.setuptools: add distutils patch to support cross-compilation
-Date: Mon, 18 Jul 2022 08:44:32 +0000
-Message-ID: <181922.patch.9eb9a9904c00@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/40] perlPackages.HTTPDaemon: 6.01 -> 6.14
+Date: Mon, 18 Jul 2022 08:44:33 +0000
+Message-ID: <181922.patch.3edf750956f2@nixpkgs.nixlore.dev>
 In-Reply-To: <181922@nixpkgs.nixlore.dev>
 References: <181922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181922/commits/9eb9a9904c00bcae2760abd8038c2c6e2088769d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181922/commits/3edf750956f235aee8c4a1f06fbb80bb096d92c9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is mostly the same patch applied to stdlib distutils, except rebased
-and reworked a bit. This fixes cross-compilation of Python packages with
-C extension modules now that setuptools uses bundled distutils.
-
-(cherry picked from commit 2294dace6ae30d095719a6dd8413242ec61ca8e5)
+(cherry picked from commit c1fe33bc63cdbc3ce9cc332f5d90a6b6323080e4)
 ---
- pkgs/development/python-modules/setuptools/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/top-level/perl-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index 1d9592022d16..772d9c79c2b1 100644
---- a/pkgs/development/python-modules/setuptools/default.nix
-+++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , python
- , bootstrapped-pip
- , lib
-@@ -27,6 +28,14 @@ let
-     patches = [
-       ./tag-date.patch
-       ./setuptools-distutils-C++.patch
-+      # Use sysconfigdata to find headers. Fixes cross-compilation of extension modules.
-+      # https://github.com/pypa/distutils/pull/145
-+      (fetchpatch {
-+        url = "https://github.com/pypa/distutils/commit/aed7294b7b0c228cc0666a8b04f2959bf310ab57.patch";
-+        hash = "sha256-/9+TKv0nllBfnj48zcXLrOgyBj52dBIVbrpnIaQ4O84=";
-+        stripLen = 2;
-+        extraPrefix = "setuptools/_distutils/";
-+      })
-     ];
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 6a3614cb389f..0ff5bec9fb69 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -10538,11 +10538,12 @@ let
  
-     buildPhase = ''
+   HTTPDaemon = buildPerlPackage {
+     pname = "HTTP-Daemon";
+-    version = "6.01";
++    version = "6.14";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/G/GA/GAAS/HTTP-Daemon-6.01.tar.gz";
+-      sha256 = "1hmd2isrkilf0q0nkxms1q64kikjmcw9imbvrjgky6kh89vqdza3";
++      url = "mirror://cpan/authors/id/O/OA/OALDERS/HTTP-Daemon-6.14.tar.gz";
++      sha256 = "sha256-8HZ+fzy7gLITE8dh8HrY7SU7zp+i0LqAaz+3LTCbLh0=";
+     };
++    buildInputs = [ ModuleBuildTiny TestNeeds ];
+     propagatedBuildInputs = [ HTTPMessage ];
+     meta = {
+       description = "A simple http server class";
