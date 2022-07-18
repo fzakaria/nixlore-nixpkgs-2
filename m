@@ -1,17 +1,20 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] link to wiki's Sway entry, nontrivial info there
-Date: Mon, 18 Jul 2022 04:56:27 +0000
-Message-ID: <181436.r1041278330@nixpkgs.nixlore.dev>
-In-Reply-To: <181436@nixpkgs.nixlore.dev>
-References: <181436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.awscrt: 0.13.13 -> 0.13.14
+Date: Mon, 18 Jul 2022 06:26:52 +0000
+Message-ID: <181217.c1186814763@nixpkgs.nixlore.dev>
+In-Reply-To: <181217@nixpkgs.nixlore.dev>
+References: <181217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181436#pullrequestreview-1041278330
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181217#issuecomment-1186814763
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 181217` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please run `nixos/doc/md-to-db.sh`.
+  2 packages built:
+
+- python310Packages.awscrt
+- python39Packages.awscrt
