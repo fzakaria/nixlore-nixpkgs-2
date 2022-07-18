@@ -1,41 +1,30 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] tinyscheme: fix build on macOS
-Date: Mon, 18 Jul 2022 21:51:43 +0000
-Message-ID: <182017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] tinyscheme: add the libraries to the outputs
+Date: Mon, 18 Jul 2022 21:51:44 +0000
+Message-ID: <182017.patch.2746a56f5934@nixpkgs.nixlore.dev>
+In-Reply-To: <182017@nixpkgs.nixlore.dev>
+References: <182017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182017/commits/2746a56f593437b8b7877b8d27f7ae98795f6849
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Also adds a few tests.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182017
-base-commit: 2df37941652c28e0858b9a9520ce5763c43c2ec1
+ pkgs/development/interpreters/tinyscheme/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/interpreters/tinyscheme/default.nix b/pkgs/development/interpreters/tinyscheme/default.nix
+index 5c7ed9d27ead..0787c2c33311 100644
+--- a/pkgs/development/interpreters/tinyscheme/default.nix
++++ b/pkgs/development/interpreters/tinyscheme/default.nix
+@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out/bin $out/lib
+     cp init.scm $out/lib
++    cp libtinyscheme* $out/lib
+     cp scheme $out/bin/tinyscheme
+   '';
+ 
