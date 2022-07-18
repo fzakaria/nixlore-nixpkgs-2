@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python Updates 2022-07-15
-Date: Mon, 18 Jul 2022 22:02:16 +0000
-Message-ID: <181620.c1188366002@nixpkgs.nixlore.dev>
-In-Reply-To: <181620@nixpkgs.nixlore.dev>
-References: <181620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] haskellPackages: update stackage and hackage
+Date: Mon, 18 Jul 2022 22:05:02 +0000
+Message-ID: <181822.merged.1658181902@nixpkgs.nixlore.dev>
+In-Reply-To: <181822@nixpkgs.nixlore.dev>
+References: <181822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620#issuecomment-1188366002
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181822
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setuptools >= 62.1 and its new patch/distutils is what thrift doesn't like I think.
+Merged into master as 2df37941652c28e0858b9a9520ce5763c43c2ec1.
