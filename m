@@ -1,208 +1,107 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/32] cinnamon.muffin: 5.2.0 -> 5.4.4
-Date: Mon, 18 Jul 2022 07:49:46 +0000
-Message-ID: <181918.patch.fbfbbc2d0c06@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/32] cinnamon.cinnamon-common: 5.2.0 -> 5.4.8
+Date: Mon, 18 Jul 2022 07:49:47 +0000
+Message-ID: <181918.patch.9da9a1474c44@nixpkgs.nixlore.dev>
 In-Reply-To: <181918@nixpkgs.nixlore.dev>
 References: <181918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181918/commits/fbfbbc2d0c06f0334242aae6752bdeca317f16a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181918/commits/9da9a1474c44719c58b5f1a788d7888bb2d6d36e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on mutter 3.36.0-0ubuntu0.20.04.1.
 ---
- pkgs/desktops/cinnamon/muffin/default.nix     | 122 +++++++++---------
- pkgs/desktops/cinnamon/muffin/fix-paths.patch |  13 ++
- 2 files changed, 76 insertions(+), 59 deletions(-)
- create mode 100644 pkgs/desktops/cinnamon/muffin/fix-paths.patch
+ .../cinnamon/cinnamon-common/default.nix      | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/muffin/default.nix b/pkgs/desktops/cinnamon/muffin/default.nix
-index 6f35d6b5901d..c7d803ed5aca 100644
---- a/pkgs/desktops/cinnamon/muffin/default.nix
-+++ b/pkgs/desktops/cinnamon/muffin/default.nix
-@@ -1,100 +1,104 @@
--{ fetchFromGitHub
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, substituteAll
-+, cairo
- , cinnamon-desktop
-+, dbus
-+, desktop-file-utils
- , glib
--, file
- , gnome
--, gnome-doc-utils
+diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+index 303443cc5f9e..133f404ee9ed 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+@@ -1,6 +1,5 @@
+ { atk
+ , cacert
 -, fetchpatch
+ , dbus
+ , cinnamon-control-center
+ , cinnamon-desktop
+@@ -8,11 +7,13 @@
+ , cinnamon-session
+ , cinnamon-translations
+ , cjs
++, clutter
+ , fetchFromGitHub
+ , gdk-pixbuf
+ , libgnomekbd
+ , glib
  , gobject-introspection
-+, graphene
++, gsound
  , gtk3
--, intltool
+ , intltool
  , json-glib
-+, libcanberra
-+, libdrm
-+, libgnomekbd
-+, libgudev
- , libinput
- , libstartup_notification
--, libXtst
-+, libwacom
-+, libXdamage
- , libxkbcommon
-+, libXtst
-+, mesa
-+, meson
-+, ninja
-+, pipewire
- , pkg-config
--, lib
--, stdenv
-+, python3
- , udev
--, xorg
- , wrapGAppsHook
--, pango
--, cairo
--, gtk-doc
--, docbook_xsl
--, docbook_xml_dtd_43
--, docbook_xml_dtd_42
--, docbook_xml_dtd_412
--, autoconf
--, automake
--, gettext
--, libtool
-+, xorgserver
+@@ -47,31 +48,26 @@
+ , meson
+ , ninja
+ , gst_all_1
++, perl
  }:
  
--# it's a frankensteins monster with some cinnamon sparkles added on top of it
--
  stdenv.mkDerivation rec {
-   pname = "muffin";
+   pname = "cinnamon-common";
 -  version = "5.2.0";
-+  version = "5.4.4";
-+
-+  outputs = [ "out" "dev" "man" ];
-+
-+  patches = [
-+    (substituteAll {
-+      src = ./fix-paths.patch;
-+      zenity = gnome.zenity;
-+    })
-+  ];
++  version = "5.4.8";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
+     repo = "cinnamon";
      rev = version;
--    hash = "sha256-WAp0HbfRtwsPjJX1kPBqUStqLaudQPZ8E+h4jmggmw8=";
-+    hash = "sha256-u3PNSyjxtPLFdA+2Iz+NuqlcQC9IwsFb7Tb5eVAJunY=";
+-    hash = "sha256-B2Du2zis0xWeeyh3kSyz1doWImk9Fuk4qQ8HNZZdqdw=";
++    hash = "sha256-Z+BbvLgH4gOsLMSC0r5Hp9yDZz4XMH7NR/A9to+/djA=";
    };
  
-+  nativeBuildInputs = [
-+    desktop-file-utils
-+    mesa # needed for gbm
-+    meson
-+    ninja
-+    pkg-config
-+    python3
-+    wrapGAppsHook
-+    xorgserver # for cvt command
-+  ];
-+
+   patches = [
+     ./use-sane-install-dir.patch
+     ./libdir.patch
+-
+-    (fetchpatch {
+-      url = "https://github.com/linuxmint/cinnamon/commit/77ed66050f7df889fcb7a10b702c7b8bcdeaa130.patch";
+-      sha256 = "sha256-OegLxz6Xr/nxVwVOAd2oOY62ohZ3r6uYn1+YED5EBHQ=";
+-    })
+   ];
+ 
    buildInputs = [
--    gtk3
--    glib
--    pango
-     cairo
--    json-glib
+-    # TODO: review if we really need this all
+     (python3.withPackages (pp: with pp; [ dbus-python setproctitle pygobject3 pycairo xapp pillow pytz tinycss2 python-pam pexpect distro requests ]))
+     atk
+     cacert
+@@ -79,9 +75,11 @@ stdenv.mkDerivation rec {
      cinnamon-desktop
--    xorg.libXcomposite
--    xorg.libXcursor
--    xorg.libXdamage
--    xorg.libXext
--    xorg.libXfixes
--    xorg.libXi
--    xorg.libxkbfile
--    xorg.xkeyboardconfig
--
--    libxkbcommon
--    gnome.zenity
-+    dbus
-+    glib
-+    gobject-introspection
-+    gtk3
-+    libcanberra
-+    libdrm
-+    libgnomekbd
-+    libgudev
-     libinput
-     libstartup_notification
--    libXtst
-+    libwacom
-+    libXdamage
-+    libxkbcommon
-+    pipewire
-     udev
--    gobject-introspection
+     cinnamon-menus
+     cjs
++    clutter
+     dbus
+     gdk-pixbuf
+     glib
++    gsound
+     gtk3
+     json-glib
+     libsoup
+@@ -120,6 +118,7 @@ stdenv.mkDerivation rec {
+     wrapGAppsHook
+     intltool
+     gtk-doc
++    perl
    ];
  
--  nativeBuildInputs = [
--    autoconf
--    automake
--    gettext
--    libtool
--    wrapGAppsHook
--    pkg-config
--    intltool
--
--    gnome-doc-utils
--    gtk-doc
--    docbook_xsl
--    docbook_xml_dtd_43
--    docbook_xml_dtd_42
--    docbook_xml_dtd_412
-+  propagatedBuildInputs = [
-+    # required for pkg-config to detect muffin-clutter
-+    json-glib
-+    libXtst
-+    graphene
-   ];
+   # use locales from cinnamon-translations (not using --localedir because datadir is used)
+@@ -151,6 +150,8 @@ stdenv.mkDerivation rec {
  
--  preConfigure = ''
--    NOCONFIGURE=1 ./autogen.sh
-+  postPatch = ''
-+    patchShebangs src/backends/native/gen-default-modes.py
+     sed "s| cinnamon-session| ${cinnamon-session}/bin/cinnamon-session|g" -i ./files/usr/bin/cinnamon-session-cinnamon  -i ./files/usr/bin/cinnamon-session-cinnamon2d
+     sed "s|/usr/bin|$out/bin|g" -i ./files/usr/share/xsessions/cinnamon.desktop ./files/usr/share/xsessions/cinnamon2d.desktop
++
++    patchShebangs src/data-to-c.pl
    '';
  
-   meta = with lib; {
-     homepage = "https://github.com/linuxmint/muffin";
-     description = "The window management library for the Cinnamon desktop (libmuffin) and its sample WM binary (muffin)";
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = teams.cinnamon.members;
-   };
-diff --git a/pkgs/desktops/cinnamon/muffin/fix-paths.patch b/pkgs/desktops/cinnamon/muffin/fix-paths.patch
-new file mode 100644
-index 000000000000..6ac0a431f61f
---- /dev/null
-+++ b/pkgs/desktops/cinnamon/muffin/fix-paths.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/core/util.c b/src/core/util.c
-+index 57b73747d..f424cc81c 100644
-+--- a/src/core/util.c
-++++ b/src/core/util.c
-+@@ -636,7 +636,7 @@ meta_show_dialog (const char *type,
-+ 
-+   args = g_ptr_array_new ();
-+ 
-+-  append_argument (args, "zenity");
-++  append_argument (args, "@zenity@/bin/zenity");
-+   append_argument (args, type);
-+ 
-+   if (display)
+   passthru = {
