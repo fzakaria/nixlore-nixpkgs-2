@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "akinomyoga" <akinomyoga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-vision: 2.8.0 -> 3.0.0
-Date: Mon, 18 Jul 2022 18:08:14 +0000
-Message-ID: <181997.patch.9ed49fcd0079@nixpkgs.nixlore.dev>
-In-Reply-To: <181997@nixpkgs.nixlore.dev>
-References: <181997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
+Date: Mon, 18 Jul 2022 18:10:49 +0000
+Message-ID: <181963.rc923679001@nixpkgs.nixlore.dev>
+In-Reply-To: <181963.patch.f117985a0fa9@nixpkgs.nixlore.dev>
+References: <181963@nixpkgs.nixlore.dev> <181963.patch.f117985a0fa9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181997/commits/9ed49fcd00796202eb0a2a8785e9c3e657b7acf5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#discussion_r923679001
+X-GitHub-Login: akinomyoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-vision/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/shells/bash/ble.sh/default.nix b/pkgs/shells/bash/ble.sh/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  doCheck = true;
+> +
+> +  postInstall = ''
+> +    mkdir -p "$out/bin"
+> +    echo 'source "$(dirname "$BASH_SOURCE")/../share/ble.sh"' >"$out/bin/ble.sh"
+> +    chmod +x "$out/bin/ble.sh"
 
-diff --git a/pkgs/development/python-modules/google-cloud-vision/default.nix b/pkgs/development/python-modules/google-cloud-vision/default.nix
-index ce4142fa1141..dac5109f6651 100644
---- a/pkgs/development/python-modules/google-cloud-vision/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-vision/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-vision";
--  version = "2.8.0";
-+  version = "3.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LOGfvz61Fw6QNH83lFe8TwI3a72fHLeTFFcqM9QL3QY=";
-+    hash = "sha256-YQiqLVa9CVW82eXuzPWvcWFKzXcvX8v7cxazH2hrqAs=";
-   };
- 
-   propagatedBuildInputs = [
+What is the intent of adding executable flag? `source` will find it even if it is not executable.
