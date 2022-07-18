@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ngiger" <ngiger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dj-rest-auth: 2.2.4 -> 2.2.5
-Date: Mon, 18 Jul 2022 10:57:50 +0000
-Message-ID: <181936.patch.f3365c232237@nixpkgs.nixlore.dev>
-In-Reply-To: <181936@nixpkgs.nixlore.dev>
-References: <181936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcptt: init at 2.5.3
+Date: Mon, 18 Jul 2022 11:00:52 +0000
+Message-ID: <181863.rc923234902@nixpkgs.nixlore.dev>
+In-Reply-To: <181863.rc922881449@nixpkgs.nixlore.dev>
+References: <181863@nixpkgs.nixlore.dev> <181863.rc922881449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181936/commits/f3365c2322376ef681836ff3ab1bdf22fbbd4845
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181863#discussion_r923234902
+X-GitHub-Login: ngiger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dj-rest-auth/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/rcptt/default.nix b/pkgs/applications/editors/rcptt/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    sha256 = "KofgdIHCmi0AeF7oQjp+kvkvuPX6+D7o2Z9U35qwJLA=";
+> +  };
+> +
+> +  buildInputs = with xorg; [
+> +    fontconfig freetype glib gsettings-desktop-schemas gtk3 jdk11 xorg.libX11
+> +    libXrender libXtst libsecret makeWrapper zlib unzip
+> +    rsync
+> +  ] ++ lib.optional (webkitgtk != null) webkitgtk;
 
-diff --git a/pkgs/development/python-modules/dj-rest-auth/default.nix b/pkgs/development/python-modules/dj-rest-auth/default.nix
-index d0fe922dc181..261c4711ddda 100644
---- a/pkgs/development/python-modules/dj-rest-auth/default.nix
-+++ b/pkgs/development/python-modules/dj-rest-auth/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "dj-rest-auth";
--  version = "2.2.4";
-+  version = "2.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "iMerica";
-     repo = "dj-rest-auth";
--    rev = version;
--    sha256 = "sha256-vzcrGRaim1plksmkf8AC6sTl5P+106UG391Cy2yKQhQ=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-1oxkl7MJ2wIhcHlgxnCtj9Cp8o1puzNWs+vlMyi+3RM=";
-   };
- 
-   postPatch = ''
+Yes. A JRE is sufficient.
