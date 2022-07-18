@@ -1,32 +1,43 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: fix crashes by disabling pcre2 jit
-Date: Mon, 18 Jul 2022 09:00:26 +0000
-Message-ID: <181908.c1186944191@nixpkgs.nixlore.dev>
-In-Reply-To: <181908@nixpkgs.nixlore.dev>
-References: <181908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] black: unbreak on aarch64-darwin
+Date: Mon, 18 Jul 2022 09:01:44 +0000
+Message-ID: <181924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181908#issuecomment-1186944191
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181924
+X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm always worried to see forking of a frequently used shared library. It has a chance to cause symbol collision:  https://trofi.github.io/posts/248-how-do-shared-library-collisions-break.html
+Black depends on two packages (aiohttp and uvloop) which depend on pyopenssl for their check phases.
 
-I wonder if disabling `jemalloc` (has a chance to conflict with pcre2's jit malloc) or switching to `pcre1` would be safer to do until `rspamd` is fixed. Both `pcre` and `pcre2` already get loaded in via multiple paths:
+As `pyopenssl` is broken on aarch64-darwin, this transitively breaks black, even though black's functionality itself works fine on aarch64-darwin.
 
-```
-$ nix-build -A rspamd
-$ lddtree -a ./result/bin/rspamd | fgrep pcre
-            libpcre.so.1 => /nix/store/x773khw8rdwwa1pjaw2gdxmghmw08n34-pcre-8.45/lib/libpcre.so.1
-        libpcre2-8.so.0 => /nix/store/hzxgmfrn5niii8pvaxf4za2k59jbhlj6-pcre2-10.40/lib/libpcre2-8.so.0
-                libpcre.so.1 => /nix/store/x773khw8rdwwa1pjaw2gdxmghmw08n34-pcre-8.45/lib/libpcre.so.1
-            libpcre2-8.so.0 => /nix/store/hzxgmfrn5niii8pvaxf4za2k59jbhlj6-pcre2-10.40/lib/libpcre2-8.so.0
-                libpcre.so.1 => /nix/store/x773khw8rdwwa1pjaw2gdxmghmw08n34-pcre-8.45/lib/libpcre.so.1
-            libpcre.so.1 => /nix/store/x773khw8rdwwa1pjaw2gdxmghmw08n34-pcre-8.45/lib/libpcre.so.1
-        libpcre2-8.so.0 => /nix/store/hzxgmfrn5niii8pvaxf4za2k59jbhlj6-pcre2-10.40/lib/libpcre2-8.so.0
-    libpcre2-8.so.0 => /nix/store/hzxgmfrn5niii8pvaxf4za2k59jbhlj6-pcre2-10.40/lib/libpcre2-8.so.0
-            libpcre.so.1 => /nix/store/x773khw8rdwwa1pjaw2gdxmghmw08n34-pcre-8.45/lib/libpcre.so.1
-        libpcre.so.1 => /nix/store/x773khw8rdwwa1pjaw2gdxmghmw08n34-pcre-8.45/lib/libpcre.so.1
-```
+This PR removes the dependencies of these packages on pyopenssl, disabling one test in the case of `uvloop`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181924
+base-commit: e800d53d26c885fd91a58ae0265250b7cc4e4fc3
