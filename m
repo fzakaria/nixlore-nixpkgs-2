@@ -1,43 +1,63 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ix: resholve so we do not have to wrap
-Date: Mon, 18 Jul 2022 04:40:15 +0000
-Message-ID: <181900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ix: resholve so we do not have to wrap
+Date: Mon, 18 Jul 2022 04:40:16 +0000
+Message-ID: <181900.patch.612aa6c2a960@nixpkgs.nixlore.dev>
+In-Reply-To: <181900@nixpkgs.nixlore.dev>
+References: <181900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181900/commits/612aa6c2a96017c7d62c8a78ca659fa27690b8ea
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-resholve is *neat*!
-
-Cc: @asymmetric @artturin
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181900
-base-commit: d2c8b5c93cf988f807229679c30334df3da81539
+ pkgs/tools/misc/ix/default.nix | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/misc/ix/default.nix b/pkgs/tools/misc/ix/default.nix
+index 95b53c3b6ccd..5aba9536786a 100644
+--- a/pkgs/tools/misc/ix/default.nix
++++ b/pkgs/tools/misc/ix/default.nix
+@@ -1,26 +1,31 @@
+-{ lib, stdenv, fetchurl, makeWrapper, curl }:
++{ lib, resholve, fetchurl, runtimeShell, curl }:
+ 
+-stdenv.mkDerivation {
++resholve.mkDerivation {
+   pname = "ix";
+   version = "20190815";
+ 
+   src = fetchurl {
+     url = "http://ix.io/client";
+-    sha256 =  "0xc2s4s1aq143zz8lgkq5k25dpf049dw253qxiav5k7d7qvzzy57";
++    hash = "sha256-p/j/Nz7tzLJV7HgUwVsiwN1WxCx4Por+HyRgFTTRgnU=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
+-
+   dontUnpack = true;
+ 
+   installPhase = ''
+-    install -Dm +x $src $out/bin/ix
+-  '';
++    runHook preInstall
++
++    install -Dm555 $src $out/bin/ix
+ 
+-  postFixup = ''
+-    wrapProgram $out/bin/ix --prefix PATH : "${lib.makeBinPath [ curl ]}"
++    runHook postInstall
+   '';
+ 
++  solutions.default = {
++    scripts = [ "bin/ix" ];
++    interpreter = runtimeShell;
++    inputs = [ curl ];
++    keep."$echo" = true;
++  };
++
+   meta = with lib; {
+     homepage = "http://ix.io";
+     description = "Command line pastebin";
