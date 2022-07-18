@@ -1,43 +1,42 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.fourcolor:_1.2.4_=E2=86=92_1.2.5?=
-Date: Mon, 18 Jul 2022 07:16:28 +0000
-Message-ID: <181910@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.fourcolor:_1.2.4_=E2=86=92_1.2.5?=
+Date: Mon, 18 Jul 2022 07:16:29 +0000
+Message-ID: <181910.patch.f201cf5f7891@nixpkgs.nixlore.dev>
+In-Reply-To: <181910@nixpkgs.nixlore.dev>
+References: <181910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181910/commits/f201cf5f7891125d9a09431166398a82bb8370d0
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Compatibility with latest mathcomp: https://github.com/coq-community/fourcolor/releases/tag/v1.2.5
-
-cc maintainer @siraben.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181910
-base-commit: ae0b8a01b10a689d0d33e9024b8480069e5c854d
+ pkgs/development/coq-modules/fourcolor/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/fourcolor/default.nix b/pkgs/development/coq-modules/fourcolor/default.nix
+index a9c5d021077b..3615f5513a39 100644
+--- a/pkgs/development/coq-modules/fourcolor/default.nix
++++ b/pkgs/development/coq-modules/fourcolor/default.nix
+@@ -5,14 +5,16 @@ mkCoqDerivation {
+   pname = "fourcolor";
+   owner = "math-comp";
+ 
+-  release."1.2.3".rev    = "v1.2.3";
++  releaseRev = v: "v${v}";
++
+   release."1.2.3".sha256 = "sha256-gwKfUa74fIP7j+2eQgnLD7AswjCtOFGHGaIWb4qI0n4=";
+-  release."1.2.4".rev    = "v1.2.4";
+   release."1.2.4".sha256 = "sha256-iSW2O1kuunvOqTolmGGXmsYTxo2MJYCdW3BnEhp6Ksg=";
++  release."1.2.5".sha256 = "sha256-3qOPNCRjGK2UdHGMSqElpIXhAPVCklpeQgZwf9AFals=";
+ 
+   inherit version;
+   defaultVersion = with versions; switch [ coq.version mathcomp.version ] [
+-    { cases = [ (isGe "8.11") (isGe "1.11.0") ]; out = "1.2.4"; }
++    { cases = [ (isGe "8.11") (isGe "1.12") ]; out = "1.2.5"; }
++    { cases = [ (isGe "8.11") (range "1.11" "1.14") ]; out = "1.2.4"; }
+     { cases = [ (isLe "8.13") (pred.inter (isGe "1.11.0") (isLt "1.13")) ]; out = "1.2.3"; }
+   ] null;
+ 
