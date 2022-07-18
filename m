@@ -1,13 +1,13 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Cloudef" <Cloudef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Fix android prebuilt toolchains
-Date: Mon, 18 Jul 2022 07:20:22 +0000
-Message-ID: <160554.rc923034084@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jul 2022 07:22:11 +0000
+Message-ID: <160554.rc923035272@nixpkgs.nixlore.dev>
 In-Reply-To: <160554.rc923029056@nixpkgs.nixlore.dev>
 References: <160554@nixpkgs.nixlore.dev> <160554.rc923029056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160554#discussion_r923034084
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160554#discussion_r923035272
+X-GitHub-Login: Cloudef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        canExecute = platform:
 > +        final.isAndroid == platform.isAndroid &&
 
-Musl and glibc can both be executed on the same machine.
-
-What if this is about linux.musl vs linux.glibc? Then this would evaluate to false, right? It should evaluate to true in that case, that's my main point.
+This is about android bionic libc binary trying to be executed on GNU/Linux host, you can't do that without having android linker and bionic libc on host. Thus without this, compiling stuff to i686 android fails when it tries to do checks..
