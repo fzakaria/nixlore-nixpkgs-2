@@ -1,25 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libuiohook: init at 1.2.2
-Date: Mon, 18 Jul 2022 00:43:07 +0000
-Message-ID: <181660.c1186647215@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jul 2022 00:50:43 +0000
+Message-ID: <181660.c1186649934@nixpkgs.nixlore.dev>
 In-Reply-To: <181660@nixpkgs.nixlore.dev>
 References: <181660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181660#issuecomment-1186647215
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181660#issuecomment-1186649934
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+> `CONFLICT (content): Merge conflict in nixos/tests/all-tests.nix`
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-181660-to-release-22.05 origin/release-22.05
-cd .worktree/backport-181660-to-release-22.05
-git checkout -b backport-181660-to-release-22.05
-ancref=$(git merge-base 2e3f6efdeda4cfff0259912495761885d8bee74a 4f82bcc8225467540bba162db548f4d19ead1204)
-git cherry-pick -x $ancref..4f82bcc8225467540bba162db548f4d19ead1204
-```
+Wow, that's bad luck. I'll manually backport.
