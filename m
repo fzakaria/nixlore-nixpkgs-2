@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: 0.23.0 -> 0.22.3
-Date: Mon, 18 Jul 2022 22:39:58 +0000
-Message-ID: <182020.merged.1658183998@nixpkgs.nixlore.dev>
-In-Reply-To: <182020@nixpkgs.nixlore.dev>
-References: <182020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clusterctl: 1.1.5 -> 1.2.0
+Date: Mon, 18 Jul 2022 22:41:35 +0000
+Message-ID: <182018.merged.1658184095@nixpkgs.nixlore.dev>
+In-Reply-To: <182018@nixpkgs.nixlore.dev>
+References: <182018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182020
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182018
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69902951316a59601d04c392e115e1953a7afce1.
+Merged into master as 5d3aac18a259249fdb6f01ae30eca05d691f7f0f.
