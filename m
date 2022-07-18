@@ -1,41 +1,38 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifiedpush-common-proxies: 1.1.1 -> 1.3.0
-Date: Mon, 18 Jul 2022 07:48:19 +0000
-Message-ID: <181916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifiedpush-common-proxies: 1.1.1 -> 1.3.0
+Date: Mon, 18 Jul 2022 07:48:20 +0000
+Message-ID: <181916.patch.af1e42784b2c@nixpkgs.nixlore.dev>
+In-Reply-To: <181916@nixpkgs.nixlore.dev>
+References: <181916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181916/commits/af1e42784b2c98c0de7d46cb64f40e9d5a6b0031
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-vendor hash did not change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181916
-base-commit: ae0b8a01b10a689d0d33e9024b8480069e5c854d
+ pkgs/servers/unifiedpush-common-proxies/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/unifiedpush-common-proxies/default.nix b/pkgs/servers/unifiedpush-common-proxies/default.nix
+index 4c41a7c9fde4..0198c22baba9 100644
+--- a/pkgs/servers/unifiedpush-common-proxies/default.nix
++++ b/pkgs/servers/unifiedpush-common-proxies/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "unifiedpush-common-proxies";
+-  version = "1.1.1";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "unifiedpush";
+     repo = "common-proxies";
+     rev = "v${version}";
+-    sha256 = "0wf6kmj8m2c06864qiphf91j5rpaj3bvjrafdk6lqli14p5gmma2";
++    sha256 = "sha256-spOLgSqiEySVc7imeTeg83MO5cw5nea0qD6OV8JRI6Y=";
+   };
+ 
+   vendorSha256 = "13mxdjc9fvajl0w78a5g1cqadgmxsx74zz8npp5h2s68zkl8sjxk";
