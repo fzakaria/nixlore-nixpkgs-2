@@ -1,15 +1,38 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_stellarium:_0.22.1_=E2=86=92_0.22.2,_unbreak_on?= =?utf-8?q?_darwin?=
-Date: Mon, 18 Jul 2022 18:11:09 +0000
-Message-ID: <181762.c1188012359@nixpkgs.nixlore.dev>
-In-Reply-To: <181762@nixpkgs.nixlore.dev>
-References: <181762@nixpkgs.nixlore.dev>
+Subject: netcoredbg fails to build
+Date: Mon, 18 Jul 2022 18:13:23 +0000
+Message-ID: <181998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181762#issuecomment-1188012359
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181998
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds for me, macos 10.15 & nixos x86_64
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build *netcoredbg*
+
+### Build log
+https://gist.github.com/mdarocha/2625e779c17587bfe6010f8bfa7d410d
+
+### Notify maintainers
+
+@leo60228
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.53, NixOS, 22.11 (Raccoon), 22.11.20220716.8f48571`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - nixpkgs: `/nix/store/a885zpv9ys2p2x7qnzqvxlsy321mclip-source`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/181998
