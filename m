@@ -1,24 +1,25 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: cabal2json
-Date: Mon, 18 Jul 2022 13:46:47 +0000
-Message-ID: <181242.rc923393445@nixpkgs.nixlore.dev>
-In-Reply-To: <181242.rc919191475@nixpkgs.nixlore.dev>
-References: <181242@nixpkgs.nixlore.dev> <181242.rc919191475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onlyoffice-documentserver: init at 7.1.1-23; nixos/onlyoffice: init
+Date: Mon, 18 Jul 2022 14:38:30 +0000
+Message-ID: <181258.c1187582736@nixpkgs.nixlore.dev>
+In-Reply-To: <181258@nixpkgs.nixlore.dev>
+References: <181258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242#discussion_r923393445
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181258#issuecomment-1187582736
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-> @@ -139,4 +139,10 @@ self: super: {
->    # Not possible to build in the main GHC 9.0 package set
->    # https://github.com/awakesecurity/spectacle/issues/49
->    spectacle = doDistribute (markUnbroken super.spectacle);
-> +
-> +  # fails on missing doccheck dependency on ghc < 9.0
-> +  autodocodec = dontCheck super.autodocodec;
+> We would need to port (almost) all of nginx location rules over to Caddy. I currently don't have the time to look into this so for now you would need to use nginx.
 
-Thanks, I rebased it and now the autodocodec package builds fine and tests pass.
+That makes sense. What do you think about adding an option like `services.onlyoffice.webserver.port` where I could change the default listening port of Nginx to something else (for example 8080)? We only have to set `nginx.virtualHosts.<name>.listen = [ { port = 8080 } ];`
+
+Edit: Okay probably this is not necessary because I can change the listening port for Nginx directly via
+```
+nginx.virtualHosts."office.example.org".listen = [{
+  addr = "0.0.0.0";
+  port = 8080;
+}];
+```
