@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] p4est: fixed versioning
-Date: Mon, 18 Jul 2022 10:21:24 +0000
-Message-ID: <180737.merged.1658139684@nixpkgs.nixlore.dev>
-In-Reply-To: <180737@nixpkgs.nixlore.dev>
-References: <180737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] awscli2: 2.7.9 -> 2.7.14
+Date: Mon, 18 Jul 2022 10:27:14 +0000
+Message-ID: <180881.c1187028716@nixpkgs.nixlore.dev>
+In-Reply-To: <180881@nixpkgs.nixlore.dev>
+References: <180881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180737
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180881#issuecomment-1187028716
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c03fbc7db8099365a1c9034f5fa663b11954cdb0.
+@winterqt done. sorry about that.
