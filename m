@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.solo-python: Mark as broken
-Date: Mon, 18 Jul 2022 21:15:56 +0000
-Message-ID: <182013.closed.1658178956@nixpkgs.nixlore.dev>
-In-Reply-To: <182013@nixpkgs.nixlore.dev>
-References: <182013@nixpkgs.nixlore.dev>
+Subject: Re: fusermount not handled in a wrapper
+Date: Mon, 18 Jul 2022 21:18:14 +0000
+Message-ID: <181969.c1188321151@nixpkgs.nixlore.dev>
+In-Reply-To: <181969@nixpkgs.nixlore.dev>
+References: <181969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182013
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181969#issuecomment-1188321151
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry, that commit is entirely unrelated. I'm not a systemd maintainer.
