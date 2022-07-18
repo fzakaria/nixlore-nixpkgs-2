@@ -1,31 +1,15 @@
-From: "Luke Clifton" <luke-clifton@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] json-directory: mark unbroken
-Date: Mon, 18 Jul 2022 22:06:31 +0000
-Message-ID: <182019.patch.a88da924d7ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] Merge pull request #182207 from luke-clifton/patch-2
+Date: Mon, 18 Jul 2022 22:06:32 +0000
+Message-ID: <182019.patch.af35e4970fbb@nixpkgs.nixlore.dev>
 In-Reply-To: <182019@nixpkgs.nixlore.dev>
 References: <182019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182019/commits/a88da924d7ecda630dea2ed29c57bcc8d918f2e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182019/commits/af35e4970fbb638000727b59749227dbdf9681e8
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of 1.0.2 this builds
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 90dce7332b5f..f443d70c4a93 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -2778,7 +2778,6 @@ broken-packages:
-   - json-ast-quickcheck
-   - JSONb
-   - json-builder
--  - json-directory
-   - json-encoder
-   - jsonextfilter
-   - json-extra
+[nixlore: commit af35e4970fbb638000727b59749227dbdf9681e8 is a merge and has no patch of its own.]
