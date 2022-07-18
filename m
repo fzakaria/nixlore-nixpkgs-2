@@ -1,44 +1,34 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] sgtpuzzles: bump 2 years, and fix icons
-Date: Mon, 18 Jul 2022 12:27:59 +0000
-Message-ID: <181944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] sgt-puzzles: update sgt-puzzles.menu to a working URL
+Date: Mon, 18 Jul 2022 12:28:00 +0000
+Message-ID: <181944.patch.b3b78ce3ef66@nixpkgs.nixlore.dev>
+In-Reply-To: <181944@nixpkgs.nixlore.dev>
+References: <181944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181944/commits/b3b78ce3ef66e838dbbabfbdb5162b6a551b5a32
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* bump sgtpuzzles from a 2020 release to a 2022 release. This required moving to sgtpuzzles' cmake build.
-* fix icons, and use higher resolution icons: 48x48 -> 96x96
-
-Tested on x86_64 desktop, and aarch64 phone (PinePhone Pro). I was able to run and play some games!
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Motivation: Fix sgt-puzzles.menu. Its URL is currently 404ing since
+https://github.com/gentoo/gentoo/raw/720e614d0107e86fc1e520bac17726578186843d/games-puzzle/sgt-puzzles/files/sgt-puzzles.menu
+is 404ing because https://github.com/Oleh-Kravchenko/portage is 404ing.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181944
-base-commit: 8b72dae17b40c9461baeab2f174b86c582c82902
+ pkgs/games/sgt-puzzles/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/sgt-puzzles/default.nix b/pkgs/games/sgt-puzzles/default.nix
+index 1c0b7aeda493..e3a6bd5d9ec2 100644
+--- a/pkgs/games/sgt-puzzles/default.nix
++++ b/pkgs/games/sgt-puzzles/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   sgt-puzzles-menu = fetchurl {
+-    url = "https://raw.githubusercontent.com/Oleh-Kravchenko/portage/master/games-puzzle/sgt-puzzles/files/sgt-puzzles.menu";
++    url = "https://raw.githubusercontent.com/gentoo/gentoo/720e614d0107e86fc1e520bac17726578186843d/games-puzzle/sgt-puzzles/files/sgt-puzzles.menu";
+     sha256 = "088w0x9g3j8pn725ix8ny8knhdsfgjr3hpswsh9fvfkz5vlg2xkm";
+   };
+ 
