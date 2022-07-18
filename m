@@ -1,36 +1,22 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rcptt: init at 2.5.3
-Date: Mon, 18 Jul 2022 12:02:19 +0000
-Message-ID: <181863.rc923294521@nixpkgs.nixlore.dev>
-In-Reply-To: <181863.r1041716753@nixpkgs.nixlore.dev>
-References: <181863@nixpkgs.nixlore.dev> <181863.r1041716753@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_qgis:_3.26.0_=E2=86=92_3.26.1,_qgis-ltr:_3.22.8?= =?utf-8?q?_=E2=86=92_3.22.9?=
+Date: Mon, 18 Jul 2022 12:06:40 +0000
+Message-ID: <181624.rc923298057@nixpkgs.nixlore.dev>
+In-Reply-To: <181624.rc923253096@nixpkgs.nixlore.dev>
+References: <181624@nixpkgs.nixlore.dev> <181624.rc923253096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181863#discussion_r923294521
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181624#discussion_r923298057
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/rcptt/default.nix b/pkgs/applications/editors/rcptt/default.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +  makeDesktopItem,
-> +  makeWrapper,
-> +  perl,
-> +  unzip,
-> +  webkitgtk,
-> +  xorg,
-> +  zlib,
-> +}:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25526,6 +25519,38 @@ with pkgs;
+>  
+>    zuki-themes = callPackage ../data/themes/zuki { };
+>  
+> +  ### APPLICATIONS / GIS
 
-Please write it like I've mentioned before (note the location of commas):
-```
-{ lib
-, stdenv
-, fetchzip
-, ...
-}:
-```
-
-Also, please check for unused inputs.
+Just skimmed through the file and your pattern seems to be more common than I expected. Thanks for the explanation.
