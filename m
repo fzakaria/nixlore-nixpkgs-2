@@ -1,15 +1,15 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "dfithian" <dfithian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/qemu-vm: Allow to build and run VMs on Darwin
-Date: Sun, 17 Jul 2022 20:10:15 +0000
-Message-ID: <180222.c1186599380@nixpkgs.nixlore.dev>
-In-Reply-To: <180222@nixpkgs.nixlore.dev>
-References: <180222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heartbeat service: specify package
+Date: Mon, 18 Jul 2022 15:38:06 +0000
+Message-ID: <180231.c1187654657@nixpkgs.nixlore.dev>
+In-Reply-To: <180231@nixpkgs.nixlore.dev>
+References: <180231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180222#issuecomment-1186599380
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180231#issuecomment-1187654657
+X-GitHub-Login: dfithian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, just forgot to apply fix for 9p, everything's good. Sorry for the confusion.
+Hi @fadenb, I noticed you were the one who originally authored this module. I was wondering if you had any thoughts about this change?
