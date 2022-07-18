@@ -1,55 +1,41 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] midi-trigger: init at 0.0.4
-Date: Mon, 18 Jul 2022 21:51:35 +0000
-Message-ID: <182015.c1188357096@nixpkgs.nixlore.dev>
-In-Reply-To: <182015@nixpkgs.nixlore.dev>
-References: <182015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] tinyscheme: fix build on macOS
+Date: Mon, 18 Jul 2022 21:51:43 +0000
+Message-ID: <182017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182015#issuecomment-1188357096
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182017
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing report (not sure if it’s relevant since there are no packages depending on it):
+###### Description of changes
 
-``` console
-$ nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
-this path will be fetched (0.03 MiB download, 0.13 MiB unpacked):
-  /nix/store/0g1hfy64vsqk1k7v5avjnxi8cql8rdwm-nixpkgs-review-2.6.4
-copying path '/nix/store/0g1hfy64vsqk1k7v5avjnxi8cql8rdwm-nixpkgs-review-2.6.4' from 'https://cache.nixos.org'...
-$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0
-remote: Enumerating objects: 7, done.
-remote: Counting objects: 100% (5/5), done.
-remote: Compressing objects: 100% (5/5), done.
-remote: Total 7 (delta 0), reused 0 (delta 0), pack-reused 2
-Unpacking objects: 100% (7/7), 145.78 KiB | 1.03 MiB/s, done.
-From https://github.com/NixOS/nixpkgs
-   5e39406e007..f2c952b6883  master     -> refs/nixpkgs-review/0
-$ git worktree add /home/wenzel/.cache/nixpkgs-review/rev-cc3f24b4545892bd67d4ccb48d7f33c54936a297/nixpkgs f2c952b68837c2437b88039ff01149bb0954e6e0
-Preparing worktree (detached HEAD f2c952b6883)
-Updating files: 100% (31112/31112), done.
-HEAD is now at f2c952b6883 pythonModules.polars: mark as broken
-$ nix-env --option system x86_64-linux -f /home/wenzel/.cache/nixpkgs-review/rev-cc3f24b4545892bd67d4ccb48d7f33c54936a297/nixpkgs -qaP --xml --out-path --show-trace
-$ git merge --no-commit --no-ff cc3f24b4545892bd67d4ccb48d7f33c54936a297
-Automatic merge went well; stopped before committing as requested
-$ nix-env --option system x86_64-linux -f /home/wenzel/.cache/nixpkgs-review/rev-cc3f24b4545892bd67d4ccb48d7f33c54936a297/nixpkgs -qaP --xml --out-path --show-trace --meta
-1 package added:
-midi-trigger (init at 0.0.4)
+Also adds a few tests.
 
-$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/wenzel/.cache/nixpkgs-review/rev-cc3f24b4545892bd67d4ccb48d7f33c54936a297/build.nix
-1 package built:
-midi-trigger
+###### Things done
 
-$ nix-shell /home/wenzel/.cache/nixpkgs-review/rev-cc3f24b4545892bd67d4ccb48d7f33c54936a297/shell.nix
-these 4 paths will be fetched (0.55 MiB download, 2.67 MiB unpacked):
-  /nix/store/01bkry44wndk7m5d1bi3gyfmc3izs9lz-bash-interactive-5.1-p16-dev
-  /nix/store/2aj5gchjipzd8y2bnl91038ypf599gxg-bash-interactive-5.1-p16-doc
-  /nix/store/9g6xbz9la8mnhiy8h0hbnizsp1qihy1p-bash-interactive-5.1-p16-man
-  /nix/store/hbfmxc331mma5p6ss5rfxn9fyqx77fn0-bash-interactive-5.1-p16-info
-copying path '/nix/store/hbfmxc331mma5p6ss5rfxn9fyqx77fn0-bash-interactive-5.1-p16-info' from 'https://cache.nixos.org'...
-copying path '/nix/store/2aj5gchjipzd8y2bnl91038ypf599gxg-bash-interactive-5.1-p16-doc' from 'https://cache.nixos.org'...
-copying path '/nix/store/01bkry44wndk7m5d1bi3gyfmc3izs9lz-bash-interactive-5.1-p16-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/9g6xbz9la8mnhiy8h0hbnizsp1qihy1p-bash-interactive-5.1-p16-man' from 'https://cache.nixos.org'...
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182017
+base-commit: 2df37941652c28e0858b9a9520ce5763c43c2ec1
