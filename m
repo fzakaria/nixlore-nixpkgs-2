@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: pass --with-build-sysroot=/
-Date: Mon, 18 Jul 2022 12:19:20 +0000
-Message-ID: <181943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: pass --with-build-sysroot=/ for gcc builds
+Date: Mon, 18 Jul 2022 12:19:21 +0000
+Message-ID: <181943.patch.34636efceda7@nixpkgs.nixlore.dev>
+In-Reply-To: <181943@nixpkgs.nixlore.dev>
+References: <181943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181943/commits/34636efceda7a89d6f0bb66d63e422fd1f215da3
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -36,10 +38,10 @@ It happens because gcc treats search paths differently:
        target_header_dir=${native_system_header_dir}
      fi
 
-By passing --with-sysroot=/ we trick cross-case to use
+By passing --with-build-sysroot=/ we trick cross-case to use
 `target_header_dir="${with_sysroot}${native_system_header_dir}"`
 which makes it equivalent to non-cross
-`target_header_dir=${native_system_header_dir}`
+`target_header_dir="${with_build_sysroot}${native_system_header_dir}"`
 
 Tested the following setups:
 - cross-compiler without libc headers (powerpc64le-static)
@@ -49,30 +51,78 @@ Tested the following setups:
 Before the change only 2 of 3 compilers detected libc headers.
 After the change all 3 compilers detected libc headers.
 
-###### Description of changes
+For darwin we silently ignore '-syslibroot //' argument as it does not
+introduce impurities.
 
-###### Things done
+While at it dropped mingw special case for no-libc build. Before the change
+we passed both '--without-headers --with-native-system-headers-dir' for
+no-libc gcc-static builds. This tricked darwin builds to find sys/sdt.h
+and fail inhibid_libc builds. Now all targets avoid passing native headers
+for gcc-static builds.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+While at it fixed correct headers passing to
+--with-native-system-headers-dir= in host != target case: we were passing
+host's headers where intention was to pass target's headers.
+Noticed the mismatch as a build failure on pkgsCross.powernv.stdenv.cc
+on darwin where `sys/sdt.h` is present in host's headers (libSystem)
+but not target's headers (`glibc`).
 
+Co-authored-by: Adam Joseph <54836058+amjoseph-nixpkgs@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181943
-base-commit: b38a1818bcfab24ae6f9f815f28959ffd11a4371
+ .../bintools-wrapper/ld-wrapper.sh            |  5 ++++
+ .../compilers/gcc/common/configure-flags.nix  | 26 +++++++++++++++++--
+ 2 files changed, 29 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
+index f8bddabbc687..86a741602201 100644
+--- a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
++++ b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
+@@ -50,6 +50,11 @@ if [[ "${NIX_ENFORCE_PURITY:-}" = 1 && -n "${NIX_STORE:-}"
+             n+=1; skip "$p2"
+         elif [ "$p" = -dynamic-linker ] && badPath "$p2"; then
+             n+=1; skip "$p2"
++        elif [ "$p" = -syslibroot ] && [ $p2 == // ]; then
++            # When gcc is built on darwin --with-build-sysroot=/
++            # produces '-syslibroot //' linker flag. It's a no-op,
++            # which does not introduce impurities.
++            n+=1; skip "$p2"
+         elif [ "${p:0:1}" = / ] && badPath "$p"; then
+             # We cannot skip this; barf.
+             echo "impure path \`$p' used in link" >&2
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index bebf91114d70..d6884eb8ba63 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -111,8 +111,30 @@ let
+       "--with-mpc=${libmpc}"
+     ]
+     ++ lib.optional (libelf != null) "--with-libelf=${libelf}"
+-    ++ lib.optional (!(crossMingw && crossStageStatic))
+-      "--with-native-system-header-dir=${lib.getDev stdenv.cc.libc}/include"
++    ++ lib.optionals (!crossStageStatic) [
++      (if libcCross == null
++       then "--with-native-system-header-dir=${lib.getDev stdenv.cc.libc}/include"
++       else "--with-native-system-header-dir=${lib.getDev libcCross}${libcCross.incdir or "/include"}")
++      # gcc builds for cross-compilers (build != host) or cross-built
++      # gcc (host != target) always apply the offset prefix to disentangle
++      # target headers from build or host headers:
++      #     ${with_build_sysroot}${native_system_header_dir}
++      #  or ${test_exec_prefix}/${target_noncanonical}/sys-include
++      #  or ${with_sysroot}${native_system_header_dir}
++      # While native build (build == host == target) uses passed headers
++      # path as is:
++      #    ${native_system_header_dir}
++      #
++      # Nixpkgs uses flat directory structure for both native and cross
++      # cases. As a result libc headers don't get found for cross case
++      # and many modern features get disabled (libssp is used instead of
++      # target-specific implementations and similar). More details at:
++      #   https://github.com/NixOS/nixpkgs/pull/181802#issuecomment-1186822355
++      #
++      # We pick "/" path to effectively avoid sysroot offset and make it work
++      # as a native case.
++      "--with-build-sysroot=/"
++    ]
+ 
+     # Basic configuration
+     ++ [
