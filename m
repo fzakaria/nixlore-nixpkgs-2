@@ -1,22 +1,15 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Fix android prebuilt toolchains
-Date: Mon, 18 Jul 2022 07:59:21 +0000
-Message-ID: <160554.rc923062969@nixpkgs.nixlore.dev>
-In-Reply-To: <160554.rc923029056@nixpkgs.nixlore.dev>
-References: <160554@nixpkgs.nixlore.dev> <160554.rc923029056@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jul 2022 08:01:00 +0000
+Message-ID: <160554.merged.1658131260@nixpkgs.nixlore.dev>
+In-Reply-To: <160554@nixpkgs.nixlore.dev>
+References: <160554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160554#discussion_r923062969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160554
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -36,6 +36,7 @@ rec {
->        config = parse.tripleFromSystem final.parsed;
->        # Determine whether we can execute binaries built for the provided platform.
->        canExecute = platform:
-> +        final.isAndroid == platform.isAndroid &&
-
-Sorry, I guess I am still sleepy :) you're right
+Merged into master as 9532db9eb78f59c167e577e524dc35a2217e9e3f.
