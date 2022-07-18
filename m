@@ -1,27 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clhep: init at 2.4.5.3
-Date: Mon, 18 Jul 2022 04:14:31 +0000
-Message-ID: <181777.rc922960858@nixpkgs.nixlore.dev>
-In-Reply-To: <181777.patch.8d10015d3a99@nixpkgs.nixlore.dev>
-References: <181777@nixpkgs.nixlore.dev> <181777.patch.8d10015d3a99@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-domain-exporter: 1.11.0 -> 1.17.1
+Date: Mon, 18 Jul 2022 04:26:29 +0000
+Message-ID: <181559.merged.1658118389@nixpkgs.nixlore.dev>
+In-Reply-To: <181559@nixpkgs.nixlore.dev>
+References: <181559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181777#discussion_r922960858
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181559
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/clhep/default.nix b/pkgs/development/libraries/physics/clhep/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +, cmake
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "clhep";
-> +  version = "2.4.5.3";
-> +
-> +  src = fetchurl{
-
-Missing space before the `{`.
+Merged into master as 586a0b593b5848b2ba41b53be4cdd28edeb52c4d.
