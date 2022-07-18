@@ -1,70 +1,59 @@
-From: "ajs124" <git@ajs124.de>
+From: "schlichtanders" <schlichtanders@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rt: 5.0.2 -> 5.0.3
-Date: Mon, 18 Jul 2022 13:01:54 +0000
-Message-ID: <181949.patch.c286a8f8c25d@nixpkgs.nixlore.dev>
-In-Reply-To: <181949@nixpkgs.nixlore.dev>
-References: <181949@nixpkgs.nixlore.dev>
+Subject: VScode-fhs alters Terminal such that julia-bin segfaults
+Date: Mon, 18 Jul 2022 13:03:41 +0000
+Message-ID: <181950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181949/commits/c286a8f8c25db8d31178a874886c892a2ecebad7
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181950
+X-GitHub-Login: schlichtanders
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2022-25802, CVE-2022-25803 and CVE-2020-11022 (in rt)
+### Describe the bug
+After upgradeing to channel 22.05 I no longer can use julia (from `julia-bin`) within vscode (from `vscode-fhs`).
 
-For all changes see https://github.com/bestpractical/rt/releases/tag/rt-5.0.3
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install `julia-bin` and `vscode-fhs`
+2. open vscode and the terminal within it
+3. try to execute `julia` on the terminal
+4. within julia run `import Pkg; Pkg.status()`
+5. This is will throw a `[1]    2539 segmentation fault (core dumped)  julia`
+
+Executing the same steps in a normal terminal (not within vscode-fhs) will run correctly.
+And also before the upgrade to channel 22.05 it worked all correct.
+
+### Expected behavior
+VSCode is a tool for programming, hence its integrated terminal should work with normal programming languages executables like julia.
+
+### Screenshots
+in vscode
+![image](https://user-images.githubusercontent.com/4255480/179516335-76cb63cd-2f9f-4f5e-b495-2d0e872520b6.png)
+
+in konsole
+![image](https://user-images.githubusercontent.com/4255480/179516485-052f338c-ae32-4dbe-be43-0981bb601874.png)
+
+### Additional context
+This renders vscode-fhs pretty unusable, as also the Julia extension does not work correctly
+
+### Notify maintainers
+@eadwu @synthetica @maxeaubrey @bobby285271 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+- host os: `Linux 5.18.10, NixOS, 22.05 (Quokka), 22.05.1711.c06d5fa9c60`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.8.1`
+- channels(root): `"nixos-22.05, nixos-unstable"`
+- channels(MYUSERNAME): `"nixos-21.05.1226.f77036342e2"`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/servers/rt/default.nix      | 7 +++----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 2 files changed, 6 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/servers/rt/default.nix b/pkgs/servers/rt/default.nix
-index a113c25f396c..894da7a652ee 100644
---- a/pkgs/servers/rt/default.nix
-+++ b/pkgs/servers/rt/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rt";
--  version = "5.0.2";
-+  version = "5.0.3";
- 
-   src = fetchFromGitHub {
-     repo = pname;
-     rev = "${pname}-${version}";
-     owner = "bestpractical";
--    sha256 = "1qdvbsmdynjw2v0clnmhdmrky7w4dsiysv92n7d7jdbawnicqahn";
-+    hash = "sha256-ZitlueLEbV3mGJg0aDrLa5IReJiOVaEf+JicbA9zUS4=";
-   };
- 
-   patches = [
-@@ -120,8 +120,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   preAutoreconf = ''
--    substituteInPlace configure.ac \
--      --replace "rt-3.9.EXPORTED" "rt-${version}"
-+    echo rt-${version} > .tag
-   '';
-   preConfigure = ''
-     configureFlags="$configureFlags --with-web-user=$UID"
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 244711fa9013..3e85dd0713e1 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -6590,10 +6590,10 @@ let
- 
-   DBIxSearchBuilder = buildPerlPackage {
-     pname = "DBIx-SearchBuilder";
--    version = "1.68";
-+    version = "1.71";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/B/BP/BPS/DBIx-SearchBuilder-1.68.tar.gz";
--      sha256 = "be197c0f83c426996f77d22126f3103f958fc4bd1791c6962b793cc2779601f8";
-+      url = "mirror://cpan/authors/id/B/BP/BPS/DBIx-SearchBuilder-1.71.tar.gz";
-+      sha256 = "1ga2sjis6lg51z58il8q165klc38dmb3wj3phyxjfjg6yskdsbz4";
-     };
-     buildInputs = [ DBDSQLite ];
-     propagatedBuildInputs = [ CacheSimpleTimedExpiry ClassAccessor ClassReturnValue Clone DBIxDBSchema Want capitalization ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/181950
