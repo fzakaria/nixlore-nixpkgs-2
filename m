@@ -1,71 +1,55 @@
-From: "Louis Pearson" <opensource@louispearson.work>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mopidy-bandcamp init at 1.1.5
-Date: Mon, 18 Jul 2022 20:48:07 +0000
-Message-ID: <182010.patch.61b0cd2d13e5@nixpkgs.nixlore.dev>
-In-Reply-To: <182010@nixpkgs.nixlore.dev>
-References: <182010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] visidata: add runtime dependency of clipboard commands
+Date: Mon, 18 Jul 2022 20:51:11 +0000
+Message-ID: <182011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182010/commits/61b0cd2d13e5a88ea175f762212d24246f3b4ebc
-X-GitHub-Login: desttinghim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182011
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/bandcamp.nix | 19 +++++++++++++++++++
- pkgs/applications/audio/mopidy/default.nix  |  2 ++
- pkgs/top-level/all-packages.nix             |  1 +
- 3 files changed, 22 insertions(+)
- create mode 100644 pkgs/applications/audio/mopidy/bandcamp.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/mopidy/bandcamp.nix b/pkgs/applications/audio/mopidy/bandcamp.nix
-new file mode 100644
-index 000000000000..a28f1cca36ba
---- /dev/null
-+++ b/pkgs/applications/audio/mopidy/bandcamp.nix
-@@ -0,0 +1,19 @@
-+{ lib, python3Packages, mopidy }:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "Mopidy-Bandcamp";
-+  version = "1.1.5";
-+  src = python3Packages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-wg9zcOKfZQRhpyA1Cu5wvdwKpmrlcr2m9mrqBHgUXAQ=";
-+  };
-+
-+  propagatedBuildInputs = with python3Packages; [ mopidy pykka ];
-+
-+  meta = with lib; {
-+    description = "Mopidy extension for playing music from bandcamp";
-+    homepage = "https://github.com/impliedchaos/mopidy-bandcamp";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ desttinghim ];
-+  };
-+}
-diff --git a/pkgs/applications/audio/mopidy/default.nix b/pkgs/applications/audio/mopidy/default.nix
-index 971b226bc81d..cd8446ffb6f6 100644
---- a/pkgs/applications/audio/mopidy/default.nix
-+++ b/pkgs/applications/audio/mopidy/default.nix
-@@ -7,6 +7,8 @@ lib.makeScope newScope (self: with self; {
- 
-   mopidy = callPackage ./mopidy.nix { };
- 
-+  mopidy-bandcamp = callPackage ./bandcamp.nix { };
-+
-   mopidy-iris = callPackage ./iris.nix { };
- 
-   mopidy-local = callPackage ./local.nix { };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c4c46dbfe113..b57a7f74ba24 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26829,6 +26829,7 @@ with pkgs;
- 
-   inherit (mopidyPackages)
-     mopidy
-+    mopidy-bandcamp
-     mopidy-iris
-     mopidy-local
-     mopidy-moped
+VisiData’s system clipboard commands (e.g. Edit → Copy → to system clipboard) currently fail with:
+
+```plain
+FileNotFoundError: [Errno 2] No such file or directory: 'xclip'
+```
+
+This can be corrected in the user’s configuration, and for e.g. Wayland you might prefer to specify different commands anyway—
+
+```nix
+{
+  home.file.".visidatarc".text = ''
+    options.clipboard_copy_cmd = '${wl-clipboard}/bin/wl-copy'
+    options.clipboard_paste_cmd = '${wl-clipboard}/bin/wl-paste --no-newline'
+  '';
+}
+```
+
+—but it would be nice if the defaults worked out of the box.
+
+https://github.com/saulpw/visidata/blob/v2.8/visidata/clipboard.py#L18-L19
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review rev visidata/xclip`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182011
+base-commit: 3518b4ac5a0a9dfdff7efb77eea87b4ebe0b4b06
