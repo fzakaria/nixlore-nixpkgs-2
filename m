@@ -1,27 +1,20 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pop-launcher: init at 1.2.1
-Date: Mon, 18 Jul 2022 21:02:58 +0000
-Message-ID: <176303.rc923858143@nixpkgs.nixlore.dev>
-In-Reply-To: <176303.rc922758341@nixpkgs.nixlore.dev>
-References: <176303@nixpkgs.nixlore.dev> <176303.rc922758341@nixpkgs.nixlore.dev>
+Subject: Re: gnucash: Getting quotes is broken in 22.05
+Date: Mon, 18 Jul 2022 23:17:58 +0000
+Message-ID: <176230.c1188426335@nixpkgs.nixlore.dev>
+In-Reply-To: <176230@nixpkgs.nixlore.dev>
+References: <176230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176303#discussion_r923858143
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176230#issuecomment-1188426335
+X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pop-launcher/default.nix b/pkgs/applications/misc/pop-launcher/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  '';
-> +
-> +  cargoSha256 = "sha256-cTvrq0fH057UIx/O9u8zHMsg+psMGg1q9klV5OMxtok=";
-> +
-> +  nativeBuildInputs = [ just ];
-> +
-> +  buildPhase = ''
-> +    just
+@rski ... I see you added yourself as a maintainer. Any interest in taking a stab at this?
 
-@SuperSandro2000 it does a bit more than that, and who knows what it might do in the future. However I do agree that as it is now, replacing it for just the nixpkgs handling of cargo with some additional postBuildPhase script might be the ideal and more straightforward way of doing this yes.
+Per
+> when I backport GnuCash's derivation from nixpkgs/master back to a known-good commit (https://github.com/NixOS/nixpkgs/commit/7b74a76d9b8d6dfc097a6578e3f3999392d7cfad), things appear ok. I'll continue digging.
+
+I think we're being broken by a change somewhere related to `dontWrapGApps`.
