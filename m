@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mapnik: 3.1.0 -> unstable-2022-04-14
-Date: Mon, 18 Jul 2022 13:59:13 +0000
-Message-ID: <146039.rc923407677@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jul 2022 14:25:03 +0000
+Message-ID: <146039.rc923435768@nixpkgs.nixlore.dev>
 In-Reply-To: <146039.rc923401867@nixpkgs.nixlore.dev>
 References: <146039@nixpkgs.nixlore.dev> <146039.rc923401867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146039#discussion_r923407677
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146039#discussion_r923435768
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cd ..
 > +    ${scons}/bin/scons utils/mapnik-config
 
-Yeah that breaks the build, as stdenv tries to build everything with scons then. I amended the comment to clarify that.
+Can we fix this when we send https://github.com/NixOS/nixpkgs/compare/6d76b47387dd183779e39f8433f08443bd4bb3a7..4e0c6386b64b158e29927c5d9472ead45f81b807 to staging?
