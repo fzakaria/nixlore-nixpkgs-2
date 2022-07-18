@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.xsdata: 22.5 -> 22.7
-Date: Mon, 18 Jul 2022 04:02:36 +0000
-Message-ID: <181899.patch.2846bce25c17@nixpkgs.nixlore.dev>
-In-Reply-To: <181899@nixpkgs.nixlore.dev>
-References: <181899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clhep: init at 2.4.5.3
+Date: Mon, 18 Jul 2022 04:14:13 +0000
+Message-ID: <181777.rc922960792@nixpkgs.nixlore.dev>
+In-Reply-To: <181777.patch.8d10015d3a99@nixpkgs.nixlore.dev>
+References: <181777@nixpkgs.nixlore.dev> <181777.patch.8d10015d3a99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181899/commits/2846bce25c17830c27964494bd1e85fb8d54f639
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181777#discussion_r922960792
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xsdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/physics/clhep/default.nix b/pkgs/development/libraries/physics/clhep/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  '';
+> +
+> +  postPatch = ''
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace "clhep_ensure_out_of_source_build()" ""
+> +  '';
+> +
+> +  nativeBuildInputs =  [
 
-diff --git a/pkgs/development/python-modules/xsdata/default.nix b/pkgs/development/python-modules/xsdata/default.nix
-index 280cead6d2ee..fbc621a59692 100644
---- a/pkgs/development/python-modules/xsdata/default.nix
-+++ b/pkgs/development/python-modules/xsdata/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "xsdata";
--  version = "22.5";
-+  version = "22.7";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "701dcda5a4a07df3a642f8fb6f73f0e2e18224d359bcb7f4212b3c29d7af72c2";
-+    sha256 = "sha256-2EpbTNYdjcHOQQqe+bEpMzGxD2Jh34P+eI+uK4SJPdo=";
-   };
- 
-   postPatch = ''
+Extra space before the `[`.
