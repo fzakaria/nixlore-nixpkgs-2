@@ -1,32 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/hedgedoc: missing git ("command not found")
-Date: Mon, 18 Jul 2022 21:39:44 +0000
-Message-ID: <182016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Mopidy-Bandcamp
+Date: Mon, 18 Jul 2022 21:42:24 +0000
+Message-ID: <182010.rc923885892@nixpkgs.nixlore.dev>
+In-Reply-To: <182010.patch.61b0cd2d13e5@nixpkgs.nixlore.dev>
+References: <182010@nixpkgs.nixlore.dev> <182010.patch.61b0cd2d13e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182016
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182010#discussion_r923885892
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The NixOS module for hedgedoc seems to be missing git as input for the service:
-```
-$ nix-build ./nixos/tests/hedgedoc.nix
-[...]
-hedgedocSqlite # [   29.061908] hedgedoc[616]: /bin/sh: line 1: git: command not found
-[...]
-```
-### Additional context
-The service doesn't indicate the severity of missing git -- it seems to continue unaffected. But it is worrying to see such log messages.
+> diff --git a/pkgs/applications/audio/mopidy/bandcamp.nix b/pkgs/applications/audio/mopidy/bandcamp.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  src = python3Packages.fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-wg9zcOKfZQRhpyA1Cu5wvdwKpmrlcr2m9mrqBHgUXAQ=";
+> +  };
+> +
+> +  propagatedBuildInputs = with python3Packages; [ mopidy pykka ];
+> +
+> +  doCheck = false;
 
-### Notify maintainers
-
-@WilliButz
-
-### Metadata
-nixpkgs master branch (commit 31997025a4d59f09a9b4c55a3c6ff5ade48de2d6).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/182016
+If there are not tests a pthonImportsCheck should be added.
