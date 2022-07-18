@@ -1,27 +1,31 @@
-From: "mortenpi" <mortenpi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: julia-bin is broken
+Subject: Re: [PATCH 0/1] vscode-extensions.chenglou92.rescript-vscode: 1.3.0 -> 1.6.0
 Date: Mon, 18 Jul 2022 21:44:10 +0000
-Message-ID: <181960.c1188350165@nixpkgs.nixlore.dev>
-In-Reply-To: <181960@nixpkgs.nixlore.dev>
-References: <181960@nixpkgs.nixlore.dev>
+Message-ID: <181996.rc923887153@nixpkgs.nixlore.dev>
+In-Reply-To: <181996.patch.cc5159e589d1@nixpkgs.nixlore.dev>
+References: <181996@nixpkgs.nixlore.dev> <181996.patch.cc5159e589d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181960#issuecomment-1188350165
-X-GitHub-Login: mortenpi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181996#discussion_r923887153
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a hunch that this is the same as https://github.com/JuliaPackaging/Yggdrasil/issues/4046 maybe? In any case, a smaller MWE should be:
+> diff --git a/pkgs/applications/editors/vscode/extensions/rescript/rescript-editor-analysis.nix b/pkgs/applications/editors/vscode/extensions/rescript/rescript-editor-analysis.nix
+> @@ -1,21 +1,31 @@
+> [...]
+> +    #    The alternatives are either are not compatible with npm's v2 of package-lock.json
+> +    #    (node2nix, npmlock2nix, https://github.com/nix-community/npmlock2nix/issues/153),
+> +    #    which is what the upstream uses,
+> +    #    or they (nix-npm-buildpackage) fail with some other semi-related errors (https://github.com/nix-community/npmlock2nix/issues/45)
+>      cd analysis
+> -    substituteInPlace Makefile --replace "/bin/bash" "${bash}/bin/bash"
+> +    substituteInPlace Makefile --replace "build: build-analysis-binary build-reanalyze build-tests" "build: build-analysis-binary"
+> +    substituteInPlace Makefile --replace "test: test-analysis-binary test-reanalyze" "test: test-analysis-binary"
 
-```julia
-julia> using Pkg; Pkg.add("OpenSSH_jll")
-julia> using OpenSSH_jll
-julia> run(`$(ssh_keygen())`)
-```
-
-And this should fail due to not finding the `ssh-keygen` binary, e.g.:
-
-```
-ERROR: IOError: could not spawn setenv(`/home/.../.julia/artifacts/.../bin/ssh-keygen`, ...): no such file or directory (ENOENT)
+```suggestion
+    substituteInPlace Makefile \
+      --replace "build: build-analysis-binary build-reanalyze build-tests" "build: build-analysis-binary" \
+      --replace "test: test-analysis-binary test-reanalyze" "test: test-analysis-binary"
 ```
