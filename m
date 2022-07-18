@@ -1,48 +1,40 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/40] xorg.xorgserver: patch two CVEs
-Date: Mon, 18 Jul 2022 08:44:37 +0000
-Message-ID: <181922.patch.27457e7081c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/40] go_1_18: fix pkgsCross.raspberryPi.pkgsBuildHost.go_1_18
+Date: Mon, 18 Jul 2022 08:44:38 +0000
+Message-ID: <181922.patch.dd78fb756beb@nixpkgs.nixlore.dev>
 In-Reply-To: <181922@nixpkgs.nixlore.dev>
 References: <181922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181922/commits/27457e7081c59bcba301c18facb811489fa895e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181922/commits/dd78fb756beb68050c4514c4108a2cb8c92b6020
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg/2022-July/061035.html
-(cherry picked from commit 98137b4db197b42b62d2f445255e88b36f73595f)
----
- pkgs/servers/x11/xorg/overrides.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+/nix/store/lyl6nysc3i3aqhj6shizjgj0ibnf1pvg-glibc-2.34-210/lib/libpthread.so: file not recognized: file format not recognized
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 7d6efc32a611..08732eabb978 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -698,6 +698,23 @@ self: super:
-             url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/454b3a826edb5fc6d0fea3a9cfd1a5e8fc568747.diff";
-             sha256 = "1l9qg905jvlw3r0kx4xfw5m12pbs0782v2g3267d1m6q4m6fj1zy";
-           })
-+        ]
-+        # TODO: remove with xorgserver >= 21.1.4; https://lists.x.org/archives/xorg/2022-July/061035.html
-+        ++ [
-+          (fetchpatch {
-+            url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/f1070c01d616c5f21f939d5ebc533738779451ac.diff";
-+            sha256 = "5hcreV3ND8Lklvo7QMpB0VWQ2tifIamRlCr6J82qXt8=";
-+          })
-+          (fetchpatch {
-+            name = "CVE-2022-2319.diff";
-+            url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/6907b6ea2b4ce949cb07271f5b678d5966d9df42.diff";
-+            sha256 = "gWXCalWj2SF4U7wSFGIgK396B0Fs3EtA/EL+34m3FWY=";
-+          })
-+          (fetchpatch {
-+            name = "CVE-2022-2320.diff";
-+            url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/dd8caf39e9e15d8f302e54045dd08d8ebf1025dc.diff";
-+            sha256 = "rBiiXQRreMvexW9vOKblcfCYzul+9La01EAhir4FND8=";
-+          })
-         ];
-         buildInputs = commonBuildInputs ++ [ libdrm mesa ];
-         propagatedBuildInputs = attrs.propagatedBuildInputs or [] ++ [ libpciaccess libepoxy ] ++ commonPropagatedBuildInputs ++ lib.optionals stdenv.isLinux [
+it appears that those aren't needed anymore since go builds
+
+they were added in PR 23122, i don't know why
+
+(cherry picked from commit 5d4da876dee491499a4e7d8838b9b550e248aa32)
+---
+ pkgs/development/compilers/go/1.18.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.18.nix b/pkgs/development/compilers/go/1.18.nix
+index 48ca47321cdc..54982abea380 100644
+--- a/pkgs/development/compilers/go/1.18.nix
++++ b/pkgs/development/compilers/go/1.18.nix
+@@ -69,9 +69,7 @@ stdenv.mkDerivation rec {
+ 
+   # perl is used for testing go vet
+   nativeBuildInputs = [ perl which pkg-config procps ];
+-  buildInputs = [ cacert pcre ]
+-    ++ lib.optionals stdenv.isLinux [ stdenv.cc.libc.out ]
+-    ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
++  buildInputs = [ cacert pcre ];
+ 
+   propagatedBuildInputs = lib.optionals stdenv.isDarwin [ xcbuild ];
+ 
