@@ -1,19 +1,22 @@
-From: "akinomyoga" <akinomyoga@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
-Date: Mon, 18 Jul 2022 19:13:13 +0000
-Message-ID: <181963.r1042338630@nixpkgs.nixlore.dev>
-In-Reply-To: <181963@nixpkgs.nixlore.dev>
-References: <181963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beats: add dfithian as maintainer
+Date: Mon, 18 Jul 2022 19:16:31 +0000
+Message-ID: <182001.rc923729520@nixpkgs.nixlore.dev>
+In-Reply-To: <182001.patch.7af8cc5769c8@nixpkgs.nixlore.dev>
+References: <182001@nixpkgs.nixlore.dev> <182001.patch.7af8cc5769c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#pullrequestreview-1042338630
-X-GitHub-Login: akinomyoga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182001#discussion_r923729520
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for creating a package of ble.sh!
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14564,4 +14564,10 @@
+>      github = "npatsakula";
+>      githubId = 23001619;
+>    };
+> +  dfithian = {
 
-There seems to be already a similar PR #160857, though it is for the devel version 0.4. You might find the comments therein useful.
-
-btw, not bre.sh but ble.sh.
+This file should be in a separate commit titled `maintainers: add dfithian`
