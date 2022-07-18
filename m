@@ -1,42 +1,35 @@
-From: "ajs124" <git@ajs124.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libproxy: spidermonkey_78 -> duktape
-Date: Mon, 18 Jul 2022 07:49:18 +0000
-Message-ID: <181917.patch.a65e19e0da2b@nixpkgs.nixlore.dev>
-In-Reply-To: <181917@nixpkgs.nixlore.dev>
-References: <181917@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/32] Cinnamon 5.4
+Date: Mon, 18 Jul 2022 07:49:21 +0000
+Message-ID: <181918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181917/commits/a65e19e0da2b4377a1e1f226eb156dd8a2ed1223
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181918
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libproxy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
-index 7d4fe3f098b4..7aebff6f9a9e 100644
---- a/pkgs/development/libraries/libproxy/default.nix
-+++ b/pkgs/development/libraries/libproxy/default.nix
-@@ -5,8 +5,8 @@
- , zlib
- , dbus
- , networkmanager
--, enableJavaScript ? stdenv.isDarwin || lib.meta.availableOn stdenv.hostPlatform spidermonkey_78
--, spidermonkey_78
-+, enableJavaScript ? stdenv.isDarwin || lib.meta.availableOn stdenv.hostPlatform duktape
-+, duktape
- , pcre
- , gsettings-desktop-schemas
- , glib
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
-     python3
-     zlib
-   ] ++ lib.optionals enableJavaScript [
--    (if stdenv.hostPlatform.isDarwin then JavaScriptCore else spidermonkey_78)
-+    (if stdenv.hostPlatform.isDarwin then JavaScriptCore else duktape)
-   ] ++ (if stdenv.hostPlatform.isDarwin then [
-     SystemConfiguration
-     CoreFoundation
+Linux Mint 21 has been released on 31, July, 2022.
+
+https://blog.linuxmint.com/?p=4358
+https://www.linuxmint.com/rel_vanessa_cinnamon_whatsnew.php
+
+Previous update: #147080
+
+List of duplicate PRs that can be closed after merging
+Closes #183980
+Closes #183975
+Closes #183985
+Closes #183984
+Closes #184378
+Closes #184398
+Closes #184448
+Closes #184754
+Closes #184772
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181918
+base-commit: 47ac9d7db87579c58495803807dde54761beea17
