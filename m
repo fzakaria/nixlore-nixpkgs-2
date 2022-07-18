@@ -1,88 +1,15 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scikitimage: 0.18.3 -> 0.19.3 + broken packages
-Date: Mon, 18 Jul 2022 16:41:43 +0000
-Message-ID: <181972.c1187724262@nixpkgs.nixlore.dev>
-In-Reply-To: <181972@nixpkgs.nixlore.dev>
-References: <181972@nixpkgs.nixlore.dev>
+Subject: Re: corrupted sound with linux 5.18.10
+Date: Mon, 18 Jul 2022 16:41:59 +0000
+Message-ID: <181830.c1187724504@nixpkgs.nixlore.dev>
+In-Reply-To: <181830@nixpkgs.nixlore.dev>
+References: <181830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181972#issuecomment-1187724262
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181830#issuecomment-1187724504
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 181972` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages marked as broken and skipped:
-
-- intensity-normalization
-- python310Packages.caffe
-- python310Packages.caffeWithCuda
-- python310Packages.intensity-normalization
-- python310Packages.rl-coach
-- python39Packages.intensity-normalization
-- python39Packages.rl-coach
-
-  60 packages built:
-
-- python310Packages.aplpy
-- python310Packages.asdf
-- python310Packages.astroquery
-- python310Packages.batchgenerators
-- python310Packages.boxx
-- python310Packages.bpycv
-- python310Packages.bsuite
-- python310Packages.dask-image
-- python310Packages.dm-sonnet
-- python310Packages.glymur
-- python310Packages.image-match
-- python310Packages.imagecorruptions
-- python310Packages.imgaug
-- python310Packages.mask-rcnn
-- python310Packages.pims
-- python310Packages.pyregion
-- python310Packages.pytest-astropy
-- python310Packages.pytest-astropy-header
-- python310Packages.pyvo
-- python310Packages.reproject
-- python310Packages.rlax
-- python310Packages.scikitimage
-- python310Packages.scikitimage_0_18
-- python310Packages.slicedimage
-- python310Packages.spectral-cube
-- python310Packages.stytra
-- python310Packages.sunpy
-- python310Packages.tensorflow-datasets
-- python310Packages.zcs
-- python39Packages.aplpy
-- python39Packages.asdf
-- python39Packages.astroquery
-- python39Packages.batchgenerators
-- python39Packages.boxx
-- python39Packages.bpycv
-- python39Packages.bsuite
-- python39Packages.caffe
-- python39Packages.caffeWithCuda
-- python39Packages.dask-image
-- python39Packages.dm-sonnet
-- python39Packages.glymur
-- python39Packages.image-match
-- python39Packages.imagecorruptions
-- python39Packages.imgaug
-- python39Packages.mask-rcnn
-- python39Packages.pims
-- python39Packages.pyregion
-- python39Packages.pytest-astropy
-- python39Packages.pytest-astropy-header
-- python39Packages.pyvo
-- python39Packages.reproject
-- python39Packages.rlax
-- python39Packages.scikitimage
-- python39Packages.scikitimage_0_18
-- python39Packages.slicedimage
-- python39Packages.spectral-cube
-- python39Packages.stytra
-- python39Packages.sunpy
-- python39Packages.tensorflow-datasets
-- python39Packages.zcs
+I've tried kernel 5.18.11 and the problem is still there.
