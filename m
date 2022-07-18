@@ -1,19 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.31.3 -> 0.31.4
-Date: Mon, 18 Jul 2022 12:44:32 +0000
-Message-ID: <181947.c1187321515@nixpkgs.nixlore.dev>
-In-Reply-To: <181947@nixpkgs.nixlore.dev>
-References: <181947@nixpkgs.nixlore.dev>
+Subject: Re: Openldap clients ignore system-wide LDAP client configuraiton in /etc/ldap.conf
+Date: Mon, 18 Jul 2022 12:45:43 +0000
+Message-ID: <181937.c1187324303@nixpkgs.nixlore.dev>
+In-Reply-To: <181937@nixpkgs.nixlore.dev>
+References: <181937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181947#issuecomment-1187321515
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181937#issuecomment-1187324303
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 181947` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> @ajs124 @das_j @Hexa
 
-  1 package built:
-
-- fluxcd
+you probably meant to ping @dasJ and @mweinelt instead
