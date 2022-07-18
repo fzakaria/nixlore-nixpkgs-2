@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.bsuite: Enable more tests
-Date: Mon, 18 Jul 2022 17:32:38 +0000
-Message-ID: <181827.c1187877635@nixpkgs.nixlore.dev>
-In-Reply-To: <181827@nixpkgs.nixlore.dev>
-References: <181827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qogir-theme: 2022-05-29 -> 2022-07-17
+Date: Mon, 18 Jul 2022 17:35:34 +0000
+Message-ID: <181761.c1187888773@nixpkgs.nixlore.dev>
+In-Reply-To: <181761@nixpkgs.nixlore.dev>
+References: <181761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181827#issuecomment-1187877635
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181761#issuecomment-1187888773
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This or at least a very similar pattern are definitely used in `pythonPackages` to work around similar self-referential problems, but I cannot remember where.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1003
