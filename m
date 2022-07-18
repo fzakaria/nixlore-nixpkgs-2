@@ -1,41 +1,70 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rt: 5.0.2 -> 5.0.3
-Date: Mon, 18 Jul 2022 13:01:53 +0000
-Message-ID: <181949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rt: 5.0.2 -> 5.0.3
+Date: Mon, 18 Jul 2022 13:01:54 +0000
+Message-ID: <181949.patch.c286a8f8c25d@nixpkgs.nixlore.dev>
+In-Reply-To: <181949@nixpkgs.nixlore.dev>
+References: <181949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181949/commits/c286a8f8c25db8d31178a874886c892a2ecebad7
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 fixes CVE-2022-25802, CVE-2022-25803 and CVE-2020-11022 (in rt)
 
 For all changes see https://github.com/bestpractical/rt/releases/tag/rt-5.0.3
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181949
-base-commit: 8b72dae17b40c9461baeab2f174b86c582c82902
+ pkgs/servers/rt/default.nix      | 7 +++----
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/rt/default.nix b/pkgs/servers/rt/default.nix
+index a113c25f396c..894da7a652ee 100644
+--- a/pkgs/servers/rt/default.nix
++++ b/pkgs/servers/rt/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rt";
+-  version = "5.0.2";
++  version = "5.0.3";
+ 
+   src = fetchFromGitHub {
+     repo = pname;
+     rev = "${pname}-${version}";
+     owner = "bestpractical";
+-    sha256 = "1qdvbsmdynjw2v0clnmhdmrky7w4dsiysv92n7d7jdbawnicqahn";
++    hash = "sha256-ZitlueLEbV3mGJg0aDrLa5IReJiOVaEf+JicbA9zUS4=";
+   };
+ 
+   patches = [
+@@ -120,8 +120,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   preAutoreconf = ''
+-    substituteInPlace configure.ac \
+-      --replace "rt-3.9.EXPORTED" "rt-${version}"
++    echo rt-${version} > .tag
+   '';
+   preConfigure = ''
+     configureFlags="$configureFlags --with-web-user=$UID"
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 244711fa9013..3e85dd0713e1 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -6590,10 +6590,10 @@ let
+ 
+   DBIxSearchBuilder = buildPerlPackage {
+     pname = "DBIx-SearchBuilder";
+-    version = "1.68";
++    version = "1.71";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/B/BP/BPS/DBIx-SearchBuilder-1.68.tar.gz";
+-      sha256 = "be197c0f83c426996f77d22126f3103f958fc4bd1791c6962b793cc2779601f8";
++      url = "mirror://cpan/authors/id/B/BP/BPS/DBIx-SearchBuilder-1.71.tar.gz";
++      sha256 = "1ga2sjis6lg51z58il8q165klc38dmb3wj3phyxjfjg6yskdsbz4";
+     };
+     buildInputs = [ DBDSQLite ];
+     propagatedBuildInputs = [ CacheSimpleTimedExpiry ClassAccessor ClassReturnValue Clone DBIxDBSchema Want capitalization ];
