@@ -1,17 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.elementpath: 2.5.3 -> 3.0.0
-Date: Mon, 18 Jul 2022 14:58:57 +0000
-Message-ID: <181859.r1042004103@nixpkgs.nixlore.dev>
-In-Reply-To: <181859@nixpkgs.nixlore.dev>
-References: <181859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python Updates 2022-07-15
+Date: Mon, 18 Jul 2022 15:02:41 +0000
+Message-ID: <181620.rc923481693@nixpkgs.nixlore.dev>
+In-Reply-To: <181620.rc923167715@nixpkgs.nixlore.dev>
+References: <181620@nixpkgs.nixlore.dev> <181620.rc923167715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181859#pullrequestreview-1042004103
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620#discussion_r923481693
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/interpreters/python/hooks/sphinx-hook.sh b/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
+> @@ -53,5 +53,5 @@ installSphinxPhase() {
+>      runHook postInstallSphinx
+>  }
+>  
+> -preBuildPhases+=" buildSphinxPhase"
+> +preDistPhases+=" buildSphinxPhase"
 
-We shouldn't bump this until xmlschema supports this. Otherwise it breaks all downstream packages
+Initially it was ``distSphinxPhase`` but we could also interpret it as building sphinx documentation and then we don't need to rename it.
