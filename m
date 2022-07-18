@@ -1,28 +1,19 @@
-From: "ngiger" <ngiger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rcptt: init at 2.5.3
-Date: Mon, 18 Jul 2022 09:53:01 +0000
-Message-ID: <181863.rc923160531@nixpkgs.nixlore.dev>
-In-Reply-To: <181863.rc922881331@nixpkgs.nixlore.dev>
-References: <181863@nixpkgs.nixlore.dev> <181863.rc922881331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rspamd: fix crashes by disabling pcre2 jit
+Date: Mon, 18 Jul 2022 09:54:20 +0000
+Message-ID: <181908.c1186997805@nixpkgs.nixlore.dev>
+In-Reply-To: <181908@nixpkgs.nixlore.dev>
+References: <181908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181863#discussion_r923160531
-X-GitHub-Login: ngiger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181908#issuecomment-1186997805
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/rcptt/default.nix b/pkgs/applications/editors/rcptt/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +in
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "RCPTT";
-> +  version = "2.5.3" ;
-> +  name = "${pname}-${version}";
-> +  src = fetchzip {
-> +    url = "https://download.eclipse.org/rcptt/release/${version}/ide/rcptt.ide-${version}-linux.gtk.x86_64.zip";
+> Since #179444 we now have pcre2 jit enabled.
 
-Under https://download.eclipse.org/rcptt/release/2.5.3/ide/ I found also builds for macosx.cocoa.x86_64 and win32.win32.x86_64, but I have no idea whether they are of any use for nix.
-And I only used nixOS till now under linux x86_64
+jit was enabled before that just not for m1 macs.
+
+The linked PR added ``--enable-jit-sealloc`` which makes jit work if memory is not executable.
