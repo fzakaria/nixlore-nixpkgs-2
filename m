@@ -1,15 +1,24 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using MacOS SDK 11.0 on x86
-Date: Sun, 10 Jul 2022 18:09:13 +0000
-Message-ID: <146385.closed.1657476553@nixpkgs.nixlore.dev>
-In-Reply-To: <146385@nixpkgs.nixlore.dev>
-References: <146385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/etcd: refactor, tests and bumps
+Date: Mon, 18 Jul 2022 09:37:13 +0000
+Message-ID: <146331.rc923146932@nixpkgs.nixlore.dev>
+In-Reply-To: <146331.patch.d6f128ca27b4@nixpkgs.nixlore.dev>
+References: <146331@nixpkgs.nixlore.dev> <146331.patch.d6f128ca27b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146385
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146331#discussion_r923146932
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/tests/etcd.nix b/nixos/tests/etcd.nix
+> @@ -10,6 +10,7 @@ import ./make-test-python.nix ({ pkgs, ... } : {
+>    nodes = {
+>      node = { ... }: {
+>        services.etcd.enable = true;
+> +      services.etcd.package = pkgs.etcd;
+
+This isn't needed.
+```suggestion
+```
