@@ -1,38 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp: 2022.6.29 -> 2022.07.18
-Date: Mon, 18 Jul 2022 00:21:36 +0000
-Message-ID: <181897.patch.1be882bca94a@nixpkgs.nixlore.dev>
-In-Reply-To: <181897@nixpkgs.nixlore.dev>
-References: <181897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linode-cli: 5.21.0 -> 5.21.0
+Date: Mon, 18 Jul 2022 00:23:28 +0000
+Message-ID: <181806.merged.1658103808@nixpkgs.nixlore.dev>
+In-Reply-To: <181806@nixpkgs.nixlore.dev>
+References: <181806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181897/commits/1be882bca94ac36e42f04a424f11376e3a5a66ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181806
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/yt-dlp/yt-dlp/releases/tag/2022.07.18
----
- pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index 3f806ea97378..069f4e13aff8 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -20,12 +20,12 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2022.6.29";
-+  version = "2022.07.18";
- 
-   src = fetchPypi {
-     inherit pname;
-     version = builtins.replaceStrings [ ".0" ] [ "." ] version;
--    sha256 = "sha256-X7+scv0DXRG8JpPl0c1pM7G8BxL3QvUIKiYXA4ELtck=";
-+    sha256 = "sha256-DnuB/GrI0bfT//p5+QRMpBY3hEIlgsmjWTMF2ipp7AI=";
-   };
- 
-   propagatedBuildInputs = [ brotli certifi mutagen pycryptodomex websockets ];
+Merged into master as 4226dc65e5f53e51955a8703a4b55ff9209e3059.
