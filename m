@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.05] libdecor: add missing dep egl (fix cross-compile)
-Date: Mon, 18 Jul 2022 07:54:14 +0000
-Message-ID: <181895.merged.1658130854@nixpkgs.nixlore.dev>
-In-Reply-To: <181895@nixpkgs.nixlore.dev>
-References: <181895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: remove default log message if nothing changes
+Date: Mon, 18 Jul 2022 08:02:31 +0000
+Message-ID: <181882.r1041413762@nixpkgs.nixlore.dev>
+In-Reply-To: <181882@nixpkgs.nixlore.dev>
+References: <181882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181895
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181882#pullrequestreview-1041413762
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.05 as 67266288609ac8d0c19068159661d0a34046a34b.
+Approved.
+
+auf gehts ab gehts
+
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
