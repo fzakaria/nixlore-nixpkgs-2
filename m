@@ -1,52 +1,107 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tinycc: fix for darwin
-Date: Mon, 18 Jul 2022 17:48:01 +0000
-Message-ID: <181990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tinycc: unstable-2022-07-15 -> 0.9.27+date=2022-05-26
+Date: Mon, 18 Jul 2022 17:48:02 +0000
+Message-ID: <181990.patch.8eedd6f46b5e@nixpkgs.nixlore.dev>
+In-Reply-To: <181990@nixpkgs.nixlore.dev>
+References: <181990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181990/commits/8eedd6f46b5e663c2e73d0354c60b4701f5210c5
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-```
-ld: malformed 32-bit x.y.z version number: 0.9.27+date=2022-01-11
-clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-```
-https://hydra.nixos.org/build/178186865/nixlog/2
-
+repoOrCz is having issues so we can't fetch that commit
+Moved to the latest commit we can reliably fetch from the GH mirror
 ---
+ pkgs/development/compilers/tinycc/default.nix | 50 ++++++++-----------
+ 1 file changed, 21 insertions(+), 29 deletions(-)
 
-There may be other issues, especially on aarch64-darwin but I don't have a machine
-
----
-
-Should resolve #181982
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/181990
-base-commit: 0417e8e11fcd58dc571f045c51bbad50d0cf438e
+diff --git a/pkgs/development/compilers/tinycc/default.nix b/pkgs/development/compilers/tinycc/default.nix
+index 97a86a3fa783..d6ccc03bd32b 100644
+--- a/pkgs/development/compilers/tinycc/default.nix
++++ b/pkgs/development/compilers/tinycc/default.nix
+@@ -1,8 +1,6 @@
+ { lib
+ , stdenv
+-, fetchFromRepoOrCz
+-, copyPkgconfigItems
+-, makePkgconfigItem
++, fetchFromGitHub
+ , perl
+ , texinfo
+ , which
+@@ -10,41 +8,24 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tcc";
+-  version = "unstable-2022-07-15";
++  version = "0.9.27+date=2022-05-26";
++  # clang ld requires a 32-bit x.y.z version number
++  cleanVersion = builtins.elemAt (lib.splitString "+" version) 0;
+ 
+-  src = fetchFromRepoOrCz {
++  # move back to fetchFromRepoOrCz if they resolve their hosting/networking issues
++  src = fetchFromGitHub {
++    owner = "tinycc";
+     repo = "tinycc";
+-    rev = "af1abf1f45d45b34f0b02437f559f4dfdba7d23c";
+-    hash = "sha256-jY0P2GErmo//YBaz6u4/jj/voOE3C2JaIDRmo0orXN8=";
++    rev = "afc136262e93ae85fb3643005b36dbfc30d99c42";
++    hash = "sha256-1XXVyvtBzSxlNn0wPYfKYAPkJqb1wx2IHIm2snnfUrM=";
+   };
+ 
+   nativeBuildInputs = [
+-    copyPkgconfigItems
+     perl
+     texinfo
+     which
+   ];
+ 
+-  pkgconfigItems = [
+-    (makePkgconfigItem rec {
+-      name = "libtcc";
+-      inherit version;
+-      cflags = [ "-I${variables.includedir}" ];
+-      libs = [
+-        "-L${variables.libdir}"
+-        "-Wl,--rpath ${variables.libdir}"
+-        "-ltcc"
+-        "-ldl"
+-      ];
+-      variables = rec {
+-        prefix = "${placeholder "out"}";
+-        includedir = "${prefix}/include";
+-        libdir = "${prefix}/lib";
+-      };
+-      description = "Tiny C compiler backend";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs texi2pod.pl
+   '';
+@@ -62,10 +43,21 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   preConfigure = ''
+-    echo ${version} > VERSION
++    echo ${cleanVersion} > VERSION
+     configureFlagsArray+=("--elfinterp=$(< $NIX_CC/nix-support/dynamic-linker)")
+   '';
+ 
++  postFixup = ''
++    cat >libtcc.pc <<EOF
++    Name: libtcc
++    Description: Tiny C compiler backend
++    Version: ${cleanVersion}
++    Libs: -L$out/lib -Wl,--rpath $out/lib -ltcc -ldl
++    Cflags: -I$out/include
++    EOF
++    install -Dt $out/lib/pkgconfig libtcc.pc -m 444
++  '';
++
+   outputs = [ "out" "info" "man" ];
+ 
+   doCheck = true;
