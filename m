@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dj-rest-auth: 2.2.4 -> 2.2.5
-Date: Mon, 18 Jul 2022 14:13:48 +0000
-Message-ID: <181936.c1187540573@nixpkgs.nixlore.dev>
-In-Reply-To: <181936@nixpkgs.nixlore.dev>
-References: <181936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sgtpuzzles: bump 2 years, and fix icons
+Date: Mon, 18 Jul 2022 14:14:13 +0000
+Message-ID: <181944.merged.1658153653@nixpkgs.nixlore.dev>
+In-Reply-To: <181944@nixpkgs.nixlore.dev>
+References: <181944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181936#issuecomment-1187540573
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181944
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-already in #181620
+Merged into master as 3aa086b0f0ef1c7e7a8239326bdecb16bc1c3b7f.
