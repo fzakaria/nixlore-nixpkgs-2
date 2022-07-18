@@ -1,36 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-tasks: 2.9.1 -> 2.10.0
-Date: Mon, 18 Jul 2022 17:45:58 +0000
-Message-ID: <181989.patch.169456dd918b@nixpkgs.nixlore.dev>
-In-Reply-To: <181989@nixpkgs.nixlore.dev>
-References: <181989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tinycc: fix for darwin
+Date: Mon, 18 Jul 2022 17:48:01 +0000
+Message-ID: <181990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181989/commits/169456dd918bcec3c32c6c205b25818433a78ec0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181990
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-tasks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+```
+ld: malformed 32-bit x.y.z version number: 0.9.27+date=2022-01-11
+clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
+```
+https://hydra.nixos.org/build/178186865/nixlog/2
 
-diff --git a/pkgs/development/python-modules/google-cloud-tasks/default.nix b/pkgs/development/python-modules/google-cloud-tasks/default.nix
-index 7f4c31419839..44ef6afed987 100644
---- a/pkgs/development/python-modules/google-cloud-tasks/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-tasks/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-tasks";
--  version = "2.9.1";
-+  version = "2.10.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-wIO22BScrDJdbia6oOEuuXptedxrCehqWKLXmxTJmKE=";
-+    sha256 = "sha256-bN5nW/vqDXiSy/gGC/OVxhRQRJl0VLWL/G5BqViueY0=";
-   };
- 
-   propagatedBuildInputs = [ google-api-core grpc-google-iam-v1 libcst proto-plus ];
+---
+
+There may be other issues, especially on aarch64-darwin but I don't have a machine
+
+---
+
+Should resolve #181982
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/181990
+base-commit: 0417e8e11fcd58dc571f045c51bbad50d0cf438e
