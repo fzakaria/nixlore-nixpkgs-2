@@ -1,15 +1,15 @@
-From: "fomichevmi" <fomichevmi@users.noreply.github.com>
+From: "oati" <oati@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yajl: fix url for fetching archive
-Date: Thu, 14 Jul 2022 17:17:10 +0000
-Message-ID: <169589.c1184699416@nixpkgs.nixlore.dev>
-In-Reply-To: <169589@nixpkgs.nixlore.dev>
-References: <169589@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild test leaves around result link with a flake configuration
+Date: Mon, 18 Jul 2022 04:30:26 +0000
+Message-ID: <170000.c1186756850@nixpkgs.nixlore.dev>
+In-Reply-To: <170000@nixpkgs.nixlore.dev>
+References: <170000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169589#issuecomment-1184699416
-X-GitHub-Login: fomichevmi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170000#issuecomment-1186756850
+X-GitHub-Login: oati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when will it be merged?
+`nixos-rebuild dry-activate` also leaves behind a symlink
