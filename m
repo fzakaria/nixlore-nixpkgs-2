@@ -1,38 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: netcoredbg fails to build
-Date: Mon, 18 Jul 2022 18:13:23 +0000
-Message-ID: <181998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: 2022.Q2.2 -> 2022.Q3.3
+Date: Mon, 18 Jul 2022 18:15:07 +0000
+Message-ID: <181964.c1188027744@nixpkgs.nixlore.dev>
+In-Reply-To: <181964@nixpkgs.nixlore.dev>
+References: <181964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181998
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181964#issuecomment-1188027744
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build *netcoredbg*
-
-### Build log
-https://gist.github.com/mdarocha/2625e779c17587bfe6010f8bfa7d410d
-
-### Notify maintainers
-
-@leo60228
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.53, NixOS, 22.11 (Raccoon), 22.11.20220716.8f48571`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - nixpkgs: `/nix/store/a885zpv9ys2p2x7qnzqvxlsy321mclip-source`
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/181998
+Successfully launched a Wine game with DXVK.
