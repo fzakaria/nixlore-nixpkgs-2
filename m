@@ -1,26 +1,41 @@
-From: "tlaurion" <tlaurion@users.noreply.github.com>
+From: "dfithian" <dfithian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: muslcross for ppc64le target
-Date: Mon, 18 Jul 2022 18:40:01 +0000
-Message-ID: <182000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] beats: add dfithian as maintainer
+Date: Mon, 18 Jul 2022 18:47:34 +0000
+Message-ID: <182001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182000
-X-GitHub-Login: tlaurion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182001
+X-GitHub-Login: dfithian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-We are planning to move Heads buildsystem to linux-builder on top of NixOS, but for that we would need to have a [muslcross ppc64le target](https://github.com/osresearch/heads/pull/1002/files#diff-bb456d01d99b64ae2c7e2e9147304be7ebc9caa11a9f45589bb6633b0a5fc873R7-R14)
+###### Description of changes
 
-Reference: https://github.com/osresearch/heads/issues/1190#issuecomment-1188059876
+Adding myself as a maintainer of `beats` so that I can manage updates to it.
 
-**Metadata**
+###### Things done
 
-* homepage URL: https://musl.libc.org/
-* source URL: https://github.com/NixOS/nixpkgs/blob/nixos-22.05/pkgs/os-specific/linux/musl/default.nix#L146
-* license: mit
-* platforms:  linux
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/182000
+GitHub: https://github.com/NixOS/nixpkgs/pull/182001
+base-commit: 0640ef2ccc3bcefbc256d31e9ea53f5ff3f4f60e
