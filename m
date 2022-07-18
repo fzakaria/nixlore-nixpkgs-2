@@ -1,29 +1,29 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: init at 3.11.33-jupiter-3.3-2
-Date: Mon, 18 Jul 2022 14:11:25 +0000
-Message-ID: <181788.c1187534883@nixpkgs.nixlore.dev>
-In-Reply-To: <181788@nixpkgs.nixlore.dev>
-References: <181788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rt: 5.0.2 -> 5.0.3
+Date: Mon, 18 Jul 2022 14:12:03 +0000
+Message-ID: <181949.r1041924129@nixpkgs.nixlore.dev>
+In-Reply-To: <181949@nixpkgs.nixlore.dev>
+References: <181949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181788#issuecomment-1187534883
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181949#pullrequestreview-1041924129
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still waiting for my Steam Deck to arrive, but could the touch problem be related to the `--default-touch-mode` flag? I was looking at the stock `gamescope-session` and it seems to pass a lot of flags:
+Approved.
 
-```
-gamescope \
-        --generate-drm-mode fixed \
-        --xwayland-count 2 \
-        -w 1280 -h 800 \
-        --default-touch-mode 4 \
-        --hide-cursor-delay 3000 \
-        --max-scale 2 \
-        --fade-out-duration 200 \
-        -e -R "$socket" -T "$stats" \
-        -O '*',eDP-1 \
-        --cursor-hotspot 5,3 --cursor ...
-```
+LGTM
+- Builds OK on x86_64-linux
+- Versions OK
+
+Result of `nixpkgs-review pr 181949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- perl532Packages.DBIxSearchBuilder
+- perl534Packages.DBIxSearchBuilder
+- rt
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
