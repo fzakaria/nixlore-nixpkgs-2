@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "RTUnreal" <RTUnreal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: enable jemalloc
-Date: Mon, 18 Jul 2022 11:53:07 +0000
-Message-ID: <174237.merged.1658145187@nixpkgs.nixlore.dev>
-In-Reply-To: <174237@nixpkgs.nixlore.dev>
-References: <174237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl88x2bu: unstable-2022-02-22 -> unstable-2022-05-23
+Date: Mon, 18 Jul 2022 17:15:00 +0000
+Message-ID: <174109.c1187807597@nixpkgs.nixlore.dev>
+In-Reply-To: <174109@nixpkgs.nixlore.dev>
+References: <174109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174237
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174109#issuecomment-1187807597
+X-GitHub-Login: RTUnreal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b09ad47725dd100eb59ae67abb99c41c0a0d225.
+Hello everyone, 
+is there an update for this pull request or is the package abandoned?
+
+While I have manually updated the version in my local configuration. IT would be nice to updated (or at least buildable/working) packages upstream
+
+Thanks
