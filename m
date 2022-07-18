@@ -1,22 +1,34 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] p4est: fixed versioning
-Date: Mon, 18 Jul 2022 10:10:42 +0000
-Message-ID: <180737.c1187013514@nixpkgs.nixlore.dev>
-In-Reply-To: <180737@nixpkgs.nixlore.dev>
-References: <180737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] instaloader: init at 4.9.2
+Date: Mon, 18 Jul 2022 10:10:49 +0000
+Message-ID: <180851.rc923175236@nixpkgs.nixlore.dev>
+In-Reply-To: <180851@nixpkgs.nixlore.dev>
+References: <180851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180737#issuecomment-1187013514
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180851#discussion_r923175236
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 180737` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/instaloader/default.nix b/pkgs/development/python-modules/instaloader/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  format = "pyproject";
+> +
+> +  disabled = pythonOlder "3.6";
+> +
+> +  src = fetchFromGitHub {
+> +    owner=pname;
+> +    repo=pname;
+> +    rev="v"+version;
 
-  4 packages built:
-
-- getdp
-- p4est
-- p4est-dbg
-- petsc
+Change to
+```suggestion
+    rev="refs/tags/v${version}";
+```
+or at least to
+```suggestion
+    rev="v${version}";
+```
