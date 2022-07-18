@@ -1,43 +1,52 @@
 From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duplicity: 0.8.20 -> 0.8.23
-Date: Mon, 18 Jul 2022 23:10:15 +0000
-Message-ID: <182022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duplicity: 0.8.20 -> 0.8.23
+Date: Mon, 18 Jul 2022 23:10:16 +0000
+Message-ID: <182022.patch.f2187ade7544@nixpkgs.nixlore.dev>
+In-Reply-To: <182022@nixpkgs.nixlore.dev>
+References: <182022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182022/commits/f2187ade7544a405bd2ffeed9a264a6518600855
 X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- [0.8.23](https://gitlab.com/duplicity/duplicity/-/blob/main/CHANGELOG.md#rel0823-2022-05-15)
-- [0.8.22](https://gitlab.com/duplicity/duplicity/-/blob/main/CHANGELOG.md#rel0822-2022-03-04)
-- [0.8.21](https://gitlab.com/duplicity/duplicity/-/blob/main/CHANGELOG.md#rel0821-2021-11-09)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182022
-base-commit: 5d3aac18a259249fdb6f01ae30eca05d691f7f0f
+ pkgs/tools/backup/duplicity/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/backup/duplicity/default.nix b/pkgs/tools/backup/duplicity/default.nix
+index 46f841c8f5b3..d6ab926c0caf 100644
+--- a/pkgs/tools/backup/duplicity/default.nix
++++ b/pkgs/tools/backup/duplicity/default.nix
+@@ -19,13 +19,13 @@ let
+ in
+ pythonPackages.buildPythonApplication rec {
+   pname = "duplicity";
+-  version = "0.8.20";
++  version = "0.8.23";
+ 
+   src = fetchFromGitLab {
+     owner = "duplicity";
+     repo = "duplicity";
+     rev = "rel.${version}";
+-    sha256 = "13ghra0myq6h6yx8qli55bh8dg91nf1hpd8l7d7xamgrw6b188sm";
++    sha256 = "0my015zc8751smjgbsysmca7hvdm96cjw5zilqn3zq971nmmrksb";
+   };
+ 
+   patches = [
+@@ -35,13 +35,6 @@ pythonPackages.buildPythonApplication rec {
+     # Our Python infrastructure runs test in installCheckPhase so we need
+     # to make the testing code stop assuming it is run from the source directory.
+     ./use-installed-scripts-in-test.patch
+-
+-    # https://gitlab.com/duplicity/duplicity/-/merge_requests/64
+-    # remove on next release
+-    (fetchpatch {
+-      url = "https://gitlab.com/duplicity/duplicity/-/commit/5c229a9b42f67257c747fbc0022c698fec405bbc.patch";
+-      sha256 = "05v931rnawfv11cyxj8gykmal8rj5vq2ksdysyr2mb4sl81mi7v0";
+-    })
+   ] ++ lib.optionals stdenv.isLinux [
+     # Broken on Linux in Nix' build environment
+     ./linux-disable-timezone-test.patch
