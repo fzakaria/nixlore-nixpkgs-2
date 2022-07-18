@@ -1,12 +1,12 @@
 From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/haskell: begin bringing back haskell documentation to the nixpkgs manual
-Date: Mon, 18 Jul 2022 21:31:38 +0000
-Message-ID: <126674.rc923877524@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jul 2022 21:33:34 +0000
+Message-ID: <126674.rc923878994@nixpkgs.nixlore.dev>
 In-Reply-To: <126674.patch.590f40b174f8@nixpkgs.nixlore.dev>
 References: <126674@nixpkgs.nixlore.dev> <126674.patch.590f40b174f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126674#discussion_r923877524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126674#discussion_r923878994
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
 > @@ -1,7 +1,877 @@
 > [...]
-> +restrictions of nixpkgs, partially in the name of maintainability:
+> +be compiled together.
 > +
-> +* Only the packages built with the default compiler see extensive testing of the
-> +  whole package set. The experience using an older or newer packaged compiler
-> +  may be worse.
+> +In particular, it is not possible to get the dependencies of a legacy project
+> +from nixpkgs or to use a specific stack solver for compiling a project.
 > +
-> +* We aim for a “blessed” package set which only contains one version of each
-> +  package.
+> +Now for the actual development environments: By default every derivation built
+> +using [`haskellPackages.mkDerivation`](#haskell-mkderivation) exposes an
+> +environment suitable for building it interactively as the `env` attribute. For
 
-This section is slightly redundant to the introduction. I think I would prefer dropping the disclaimer at the start and expect people to read the more nuanced version down here.
+Can we add a sentence that this a convience attribute better suited for development than the environment the builder uses by default?
