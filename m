@@ -1,83 +1,88 @@
-From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.scikitimage: 0.18.3 -> 0.19.3
-Date: Mon, 18 Jul 2022 16:39:00 +0000
-Message-ID: <181972.patch.1d143536d38e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikitimage: 0.18.3 -> 0.19.3 + broken packages
+Date: Mon, 18 Jul 2022 16:41:43 +0000
+Message-ID: <181972.c1187724262@nixpkgs.nixlore.dev>
 In-Reply-To: <181972@nixpkgs.nixlore.dev>
 References: <181972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181972/commits/1d143536d38e33f84184ee994297fca41796d750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181972#issuecomment-1187724262
 X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also marked `python3Packages.imgaug` as broken.
----
- pkgs/development/python-modules/imgaug/default.nix     |  3 +++
- .../python-modules/scikit-image/default.nix            | 10 +++++-----
- 2 files changed, 8 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 181972` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/imgaug/default.nix b/pkgs/development/python-modules/imgaug/default.nix
-index 50faf89d600a..2c84f5c00c50 100644
---- a/pkgs/development/python-modules/imgaug/default.nix
-+++ b/pkgs/development/python-modules/imgaug/default.nix
-@@ -77,5 +77,8 @@ buildPythonPackage rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ cmcdragonkai rakesh4g ];
-     platforms = platforms.linux;
-+    # Scikit-image 0.19 update broke API, see https://github.com/scikit-image/scikit-image/releases/tag/v0.19.0
-+    # and https://github.com/scikit-image/scikit-image/issues/6093
-+    broken = lib.versionAtLeast scikitimage.version "0.19";
-   };
- }
-diff --git a/pkgs/development/python-modules/scikit-image/default.nix b/pkgs/development/python-modules/scikit-image/default.nix
-index 45239f64fbef..9098724da42a 100644
---- a/pkgs/development/python-modules/scikit-image/default.nix
-+++ b/pkgs/development/python-modules/scikit-image/default.nix
-@@ -4,6 +4,7 @@
- , buildPythonPackage
- , python
- , cython
-+, pythran
- , numpy
- , scipy
- , matplotlib
-@@ -16,25 +17,24 @@
- , imageio
- , tifffile
- , pytestCheckHook
--, doCheck ? false
- }:
- 
- let
-   installedPackageRoot = "${builtins.placeholder "out"}/${python.sitePackages}";
-   self = buildPythonPackage rec {
-     pname = "scikit-image";
--    version = "0.18.3";
-+    version = "0.19.3";
- 
-     src = fetchFromGitHub {
-       owner = pname;
-       repo = pname;
-       rev = "v${version}";
--      sha256 = "0a2h3bw5rkk23k4r04qc9maccg00nddssd7lfsps8nhp5agk1vyh";
-+      sha256 = "sha256-zvXgZdvYycFbbMsBFSqMDzLanEtF9+JuVSQ3AM8/LQk=";
-     };
- 
-     patches = [ ./add-testing-data.patch ];
- 
--    nativeBuildInputs = [ cython ];
-+    nativeBuildInputs = [ cython pythran ];
- 
-     propagatedBuildInputs = [
-       cloudpickle
-@@ -51,7 +51,7 @@ let
-     ];
- 
-     # test suite is very cpu intensive, move to passthru.tests
--    inherit doCheck;
-+    doCheck = false;
-     checkInputs = [ pytestCheckHook ];
- 
-     # (1) The package has cythonized modules, whose .so libs will appear only in the wheel, i.e. in nix store;
+  7 packages marked as broken and skipped:
+
+- intensity-normalization
+- python310Packages.caffe
+- python310Packages.caffeWithCuda
+- python310Packages.intensity-normalization
+- python310Packages.rl-coach
+- python39Packages.intensity-normalization
+- python39Packages.rl-coach
+
+  60 packages built:
+
+- python310Packages.aplpy
+- python310Packages.asdf
+- python310Packages.astroquery
+- python310Packages.batchgenerators
+- python310Packages.boxx
+- python310Packages.bpycv
+- python310Packages.bsuite
+- python310Packages.dask-image
+- python310Packages.dm-sonnet
+- python310Packages.glymur
+- python310Packages.image-match
+- python310Packages.imagecorruptions
+- python310Packages.imgaug
+- python310Packages.mask-rcnn
+- python310Packages.pims
+- python310Packages.pyregion
+- python310Packages.pytest-astropy
+- python310Packages.pytest-astropy-header
+- python310Packages.pyvo
+- python310Packages.reproject
+- python310Packages.rlax
+- python310Packages.scikitimage
+- python310Packages.scikitimage_0_18
+- python310Packages.slicedimage
+- python310Packages.spectral-cube
+- python310Packages.stytra
+- python310Packages.sunpy
+- python310Packages.tensorflow-datasets
+- python310Packages.zcs
+- python39Packages.aplpy
+- python39Packages.asdf
+- python39Packages.astroquery
+- python39Packages.batchgenerators
+- python39Packages.boxx
+- python39Packages.bpycv
+- python39Packages.bsuite
+- python39Packages.caffe
+- python39Packages.caffeWithCuda
+- python39Packages.dask-image
+- python39Packages.dm-sonnet
+- python39Packages.glymur
+- python39Packages.image-match
+- python39Packages.imagecorruptions
+- python39Packages.imgaug
+- python39Packages.mask-rcnn
+- python39Packages.pims
+- python39Packages.pyregion
+- python39Packages.pytest-astropy
+- python39Packages.pytest-astropy-header
+- python39Packages.pyvo
+- python39Packages.reproject
+- python39Packages.rlax
+- python39Packages.scikitimage
+- python39Packages.scikitimage_0_18
+- python39Packages.slicedimage
+- python39Packages.spectral-cube
+- python39Packages.stytra
+- python39Packages.sunpy
+- python39Packages.tensorflow-datasets
+- python39Packages.zcs
