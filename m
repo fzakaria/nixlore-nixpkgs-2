@@ -1,41 +1,195 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dealii: init at 9.4.0
-Date: Mon, 18 Jul 2022 12:43:05 +0000
-Message-ID: <181948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dealii: init at 9.4.0
+Date: Mon, 18 Jul 2022 12:43:06 +0000
+Message-ID: <181948.patch.23b79b96674a@nixpkgs.nixlore.dev>
+In-Reply-To: <181948@nixpkgs.nixlore.dev>
+References: <181948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181948/commits/23b79b96674a81793d0c75bf3757367c801e42b8
 X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-deal.II is a comprehensive C++ library for solving partial differential equations focused on finite element methods.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181948
-base-commit: 12d4da698a32b5446c65f95bcc56acdf8c206110
+ .../libraries/science/math/dealii/default.nix | 156 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 158 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/math/dealii/default.nix
+
+diff --git a/pkgs/development/libraries/science/math/dealii/default.nix b/pkgs/development/libraries/science/math/dealii/default.nix
+new file mode 100644
+index 000000000000..5ed3952c5078
+--- /dev/null
++++ b/pkgs/development/libraries/science/math/dealii/default.nix
+@@ -0,0 +1,156 @@
++{ lib
++, stdenv
++, fetchzip
++, fetchFromGitHub
++, symlinkJoin
++, cmake
++, boost
++, withThreading ? true, tbb
++, withMPI ? true, mpi
++, with64bitIndices ? false
++, minimal ? false
++, doxygen
++, perl
++, graphviz
++, arpack
++, assimp
++, blas
++, lapack
++, gmsh
++, gsl
++, hdf5
++, hdf5-mpi
++, metis
++, muparser
++, p4est
++, p4est-sc
++, petsc
++, scalapack
++, symengine
++, zlib
++, suitesparse
++, openssh
++}:
++
++# Check PETSc compatibility
++assert withMPI -> petsc.mpiSupport;
++
++let
++  version = "9.4.0";
++
++  hdf5ToUse = if withMPI then hdf5-mpi else hdf5;
++
++  # default PETSc in nixpkgs doesn't support 64-bit indices
++  petscEnabled = (!minimal) && (!with64bitIndices);
++
++  offlineDocs = fetchzip {
++    url = "https://dealii.43-1.org/downloads/dealii-${version}-offline_documentation.tar.gz";
++    sha256 = "sha256-368Dd8DCgoXw0vSyuDQYiDlZjNjVVf23RvyCX/RC9+4=";
++    stripRoot = false;
++  };
++in stdenv.mkDerivation rec {
++  pname = "dealii";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-2ZzeSXqUaZ/yRyQy80XugEwKmLkED+stQx+KRyv25LA=";
++  };
++
++  postPatch = ''
++    patchShebangs doc/doxygen/scripts/
++  '';
++
++
++  nativeBuildInputs = [ cmake doxygen perl graphviz ];
++  buildInputs = [ boost hdf5ToUse zlib blas lapack ]
++    ++ lib.optionals withThreading [ tbb ]
++    ++ lib.optionals withMPI [ mpi metis p4est p4est-sc ]
++    ++ lib.optionals petscEnabled [ petsc ]
++    ++ lib.optionals (!minimal) [
++      arpack assimp gmsh gsl muparser suitesparse symengine scalapack
++    ];
++  checkInputs = lib.optionals (withMPI && mpi.pname == "openmpi") [ openssh ];
++
++  outputs = [ "out" "doc" ];
++
++  cmakeFlags = [
++      "-DCMAKE_BUILD_TYPE=DebugRelease"
++      "-DDEAL_II_ALLOW_BUNDLED=OFF"
++      "-DDEAL_II_ALLOW_AUTODETECTION=OFF"
++      "-DDEAL_II_WITH_BOOST=ON" "-DBOOST_DIR=${boost}"
++      "-DDEAL_II_WITH_ZLIB=ON" "-DZLIB_DIR=${zlib}"
++      "-DDEAL_II_WITH_HDF5=ON" "-DHDF5_DIR=${hdf5ToUse.dev}"
++      "-DBLAS_DIR=${blas}"
++      "-DDEAL_II_WITH_LAPACK=ON" "-DLAPACK_DIR=${lapack}"
++      "-DDEAL_II_COMPONENT_DOCUMENTATION=ON"
++      "-DDEAL_II_COMPONENT_EXAMPLES=OFF"
++      "-DDEAL_II_DOXYGEN_USE_MATHJAX=ON"
++      # deal.II needs mathjax 2, which isn't available in Nixpkgs
++      "-DDEAL_II_DOXYGEN_USE_ONLINE_MATHJAX=ON"
++    ]
++    ++ lib.optionals withThreading  [
++      "-DDEAL_II_WITH_TBB=ON" "-DTBB_DIR=${tbb}"
++    ]
++    ++ lib.optionals withMPI [
++      "-DDEAL_II_WITH_MPI=ON"
++      "-DDEAL_II_WITH_METIS=ON" "-DMETIS_DIR=${metis}"
++      "-DDEAL_II_WITH_P4EST=ON" "-DP4EST_DIR=${p4est}" "-DSC_DIR=${p4est-sc}"
++    ]
++    ++ lib.optionals with64bitIndices [ "-DDEAL_II_WITH_64BIT_INDICES=ON" ]
++    ++ lib.optionals petscEnabled [
++      "-DDEAL_II_WITH_PETSC=ON" "-DPETSC_DIR=${petsc}"
++    ]
++    ++ lib.optionals (!minimal) [
++      "-DDEAL_II_WITH_MUPARSER=ON" "-DMUPARSER_DIR=${muparser}"
++      "-DDEAL_II_WITH_ARPACK=ON" "-DARPACK_DIR=${arpack}"
++      "-DDEAL_II_WITH_ASSIMP=ON" "-DASSIMP_DIR=${assimp}"
++      "-DDEAL_II_WITH_GMSH=ON" "-DGMSH_DIR=${gmsh}"
++      "-DDEAL_II_WITH_GSL=ON" "-DGSL_DIR=${gsl}"
++      "-DDEAL_II_WITH_SCALAPACK=ON" "-DSCALAPACK_DIR=${scalapack}"
++      "-DDEAL_II_WITH_SYMENGINE=ON" "-DSYMENGINE_DIR=${symengine}"
++      "-DDEAL_II_WITH_UMFPACK=ON" "-DUMFPACK_DIR=${suitesparse}"
++    ];
++
++  postBuild = ''
++    make documentation
++    cp -r ${offlineDocs}/doc/doxygen/deal.II/images doc/doxygen/deal.II
++  '';
++
++  postInstall = ''
++    for fname in detailed.log summary.log; do
++      install -Dm644 $fname $out/$fname
++    done
++
++    for f in $(find $outputDoc -name '*.html'); do
++      sed -i 's#"https://www.dealii.org/images/#"images/#g' $f
++    done
++  '';
++
++  doCheck = true;
++  preCheck = ''
++    export LD_LIBRARY_PATH=$PWD/lib:$LD_LIBRARY_PATH
++    export PATH=${mpi}/bin:$PATH
++  '';
++
++  passthru = {
++    inherit withMPI mpi;
++  };
++
++  meta = with lib; {
++    description = "C++ software library supporting the creation of finite element codes";
++    longDescription = ''
++      deal.II is a C++ program library targeted at the computational solution of
++      partial differential equations using adaptive finite elements. It uses
++      state-of-the-art programming techniques to offer you a modern interface to
++      the complex data structures and algorithms required.
++    '';
++    homepage = "https://www.dealii.org/";
++    downloadPage = "https://github.com/dealii/dealii/releases";
++    license = licenses.lgpl21Plus;
++    maintainers = with maintainers; [ yl3dy ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 58a47d5ed77c..4355fe3914f7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33592,6 +33592,8 @@ with pkgs;
+ 
+   cliquer = callPackage ../development/libraries/science/math/cliquer { };
+ 
++  dealii = callPackage ../development/libraries/science/math/dealii { };
++
+   ecos = callPackage ../development/libraries/science/math/ecos { };
+ 
+   flintqs = callPackage ../development/libraries/science/math/flintqs { };
