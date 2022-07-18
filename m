@@ -1,33 +1,17 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/audio/midi-trigger/default.nix
-Date: Mon, 18 Jul 2022 21:34:33 +0000
-Message-ID: <182015.patch.1afba370b9e3@nixpkgs.nixlore.dev>
-In-Reply-To: <182015@nixpkgs.nixlore.dev>
-References: <182015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python Updates 2022-07-15
+Date: Mon, 18 Jul 2022 21:37:57 +0000
+Message-ID: <181620.c1188343028@nixpkgs.nixlore.dev>
+In-Reply-To: <181620@nixpkgs.nixlore.dev>
+References: <181620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182015/commits/1afba370b9e34cbee74053af4ae5f1ae4fb78f4d
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181620#issuecomment-1188343028
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/midi-trigger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Neither Numba 0.55.2 and the current RC 0.56.0rc1 support NumPy 1.23. NumPy 1.23 support is planned for the next release (0.57).
 
-diff --git a/pkgs/applications/audio/midi-trigger/default.nix b/pkgs/applications/audio/midi-trigger/default.nix
-index 924f280d6e34..9fcf49e5ae66 100644
---- a/pkgs/applications/audio/midi-trigger/default.nix
-+++ b/pkgs/applications/audio/midi-trigger/default.nix
-@@ -20,8 +20,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   installPhase = ''
--    mkdir -p -- "$out/lib/lv2"
--    mv -- "$pname".lv2 "$out/lib/lv2"
-+    mkdir -p "$out/lib/lv2"
-+    mv midi-trigger.lv2 "$out/lib/lv2"
-   '';
- 
-   meta = with lib; {
+I just changed the numbers in their assertions to "make" them compatible. We run the test suite which gives us some guarantee that they are compatible (although not officially supported).
