@@ -1,15 +1,52 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Jiajie Chen" <c@jia.je>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/40] Merge branch 'release-22.05' into staging-22.05
-Date: Mon, 18 Jul 2022 08:44:19 +0000
-Message-ID: <181922.patch.965d2156a867@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/40] hdf5: 1.12.1 -> 1.12.2
+Date: Mon, 18 Jul 2022 08:44:20 +0000
+Message-ID: <181922.patch.08e2dff6b0d2@nixpkgs.nixlore.dev>
 In-Reply-To: <181922@nixpkgs.nixlore.dev>
 References: <181922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181922/commits/965d2156a867b9a5003b286afb4662cb282ef13d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181922/commits/08e2dff6b0d2eef2b36b66deb62cee375a92af28
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 965d2156a867b9a5003b286afb4662cb282ef13d is a merge and has no patch of its own.]
+The bin-mv.patch is applied upstream.
+
+(cherry picked from commit 8a84ef79723c5a34476f01ad3a6692a5c2405a35)
+---
+ pkgs/tools/misc/hdf5/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+index d34282259026..76efc7667811 100644
+--- a/pkgs/tools/misc/hdf5/default.nix
++++ b/pkgs/tools/misc/hdf5/default.nix
+@@ -25,7 +25,7 @@ assert !cppSupport || !mpiSupport;
+ let inherit (lib) optional optionals; in
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.12.1";
++  version = "1.12.2";
+   pname = "hdf5"
+     + lib.optionalString cppSupport "-cpp"
+     + lib.optionalString fortranSupport "-fortran"
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-${lib.versions.majorMinor version}/hdf5-${version}/src/hdf5-${version}.tar.bz2";
+-    sha256 = "sha256-qvn1MrPtqD09Otyfi0Cpt2MVIhj6RTScO8d1Asofjxw=";
++    sha256 = "sha256-Goi742ITos6gyDlyAaRZZD5xVcnckeBiZ1s/sH7jiv4=";
+   };
+ 
+   passthru = {
+@@ -74,8 +74,6 @@ stdenv.mkDerivation rec {
+     ++ optionals threadsafe [ "--enable-threadsafe" "--disable-hl" ];
+ 
+   patches = [
+-    ./bin-mv.patch
+-
+     # Avoid non-determinism in autoconf build system:
+     # - build time
+     # - build user
