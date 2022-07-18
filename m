@@ -1,41 +1,43 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] ncspot: add extra features
-Date: Mon, 18 Jul 2022 14:39:36 +0000
-Message-ID: <181959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nats-top: 0.5.3 -> 0.6.0
+Date: Mon, 18 Jul 2022 14:39:37 +0000
+Message-ID: <181959.patch.7f189ff398a8@nixpkgs.nixlore.dev>
+In-Reply-To: <181959@nixpkgs.nixlore.dev>
+References: <181959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181959/commits/7f189ff398a890bc0945910a3546f0c7f904770e
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also compile with default features according to it's README
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/nats-io/nats-top/compare/v0.5.3...v0.6.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/181959
-base-commit: ce0ee58e84303b9b1ac2bf35767a85f0e03f3668
+ pkgs/tools/system/nats-top/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/nats-top/default.nix b/pkgs/tools/system/nats-top/default.nix
+index f394f54ff39e..5df0ffd3cae7 100644
+--- a/pkgs/tools/system/nats-top/default.nix
++++ b/pkgs/tools/system/nats-top/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "nats-top";
+-  version = "0.5.3";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nats-io";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-G2rUN+eFYWz78xDJcwYVtooTtNSNWR2nUTzar5ztWwE=";
++    sha256 = "sha256-ZSPv4meyIYqNJm6SvqnpOjTtRGvfkUOAxn3JHmK5UEQ=";
+   };
+ 
+-  vendorSha256 = "sha256-UOy3kyKtOXADdyoZ2rVgIQEOPs2oPBkMTYXxfQzVFmc=";
++  vendorSha256 = "sha256-8UcHRFt/O8RgZRxODIJZ16zvBi7FmadYdA/NUH9kfEo=";
+ 
+   meta = with lib; {
+     description = "top-like tool for monitoring NATS servers";
