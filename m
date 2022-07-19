@@ -1,23 +1,24 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata module: fix ExecStartPost
-Date: Tue, 19 Jul 2022 04:20:03 +0000
-Message-ID: <181976.rc924044645@nixpkgs.nixlore.dev>
-In-Reply-To: <181976.rc923798745@nixpkgs.nixlore.dev>
-References: <181976@nixpkgs.nixlore.dev> <181976.rc923798745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackage.odoc: 1.5.3 -> 2.1.1
+Date: Tue, 19 Jul 2022 04:23:07 +0000
+Message-ID: <181884.rc924045849@nixpkgs.nixlore.dev>
+In-Reply-To: <181884.patch.d4b86aa95654@nixpkgs.nixlore.dev>
+References: <181884@nixpkgs.nixlore.dev> <181884.patch.d4b86aa95654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181976#discussion_r924044645
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181884#discussion_r924045849
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-> @@ -201,7 +201,9 @@ in {
->        serviceConfig = {
->          ExecStart = "${cfg.package}/bin/netdata -P /run/netdata/netdata.pid -D -c /etc/netdata/netdata.conf";
->          ExecReload = "${pkgs.util-linux}/bin/kill -s HUP -s USR1 -s USR2 $MAINPID";
-> -        ExecStartPost = ''while [ "$(netdatacli ping)" != pong ]; do sleep 0.5; done'';
-> +        ExecStartPost = pkgs.writeScript "wait-for-netdata-up" ''
+> diff --git a/pkgs/development/ocaml-modules/odoc/default.nix b/pkgs/development/ocaml-modules/odoc/default.nix
+> @@ -1,25 +1,32 @@
+>  { lib, fetchurl, buildDunePackage, ocaml
+>  , astring, cmdliner, cppo, fpath, result, tyxml
+> -, markup, alcotest, yojson, sexplib, jq
+> +, markup, alcotest, yojson, sexplib0, jq
 
-should be ok now :-)
+```suggestion
+, markup, yojson, sexplib0, jq
+```
