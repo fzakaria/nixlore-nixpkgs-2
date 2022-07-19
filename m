@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/flannel: upgrade to etcdv3
-Date: Tue, 19 Jul 2022 06:09:42 +0000
-Message-ID: <180315.merged.1658210982@nixpkgs.nixlore.dev>
-In-Reply-To: <180315@nixpkgs.nixlore.dev>
-References: <180315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emscripten: 3.1.14 -> 3.1.15
+Date: Tue, 19 Jul 2022 19:00:26 +0000
+Message-ID: <180524.c1189447607@nixpkgs.nixlore.dev>
+In-Reply-To: <180524@nixpkgs.nixlore.dev>
+References: <180524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180315
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180524#issuecomment-1189447607
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0a0087d53b276b3e3f9bed8788f9c2dd8481ebc.
+Addressed by #181362.
