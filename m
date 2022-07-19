@@ -1,29 +1,23 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mate: reformat nix expressions and use git repository to list versions for the update script
-Date: Tue, 19 Jul 2022 16:20:15 +0000
-Message-ID: <181225.rc924710420@nixpkgs.nixlore.dev>
-In-Reply-To: <181225.rc924340409@nixpkgs.nixlore.dev>
-References: <181225@nixpkgs.nixlore.dev> <181225.rc924340409@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager doesn't start up automatically when NetworkManager-wait-online is disabled
+Date: Tue, 19 Jul 2022 16:28:47 +0000
+Message-ID: <181237.c1189305651@nixpkgs.nixlore.dev>
+In-Reply-To: <181237@nixpkgs.nixlore.dev>
+References: <181237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181225#discussion_r924710420
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181237#issuecomment-1189305651
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/mate/libmatemixer/default.nix b/pkgs/desktops/mate/libmatemixer/default.nix
-> @@ -1,6 +1,14 @@
-> [...]
-> +, stdenv
-> +, fetchurl
-> +, pkg-config
-> +, gettext
-> +, glib
-> +, alsaSupport ? stdenv.isLinux
-> +, alsa-lib
-> +, pulseaudioSupport ? config.pulseaudio or true
+> Hi! Sorry from the NixOS Wiki page I can not see what we should do. The example with flakes seems to test the branch `pipewireldpath`, and includes some `pipewire` specific configuration settings. Maybe we could improve the Wiki page?
 
-Never mind. I have found the documentation: https://nixos.org/manual/nix/stable/expressions/language-operators.html.
+yes since its an example
 
-This `or` is not an operator on itself, but it is an optional part of the syntax of the select (`.`) operator.
+> Anyways, I saw that the PR was merged a few hours ago, so I guess it works!
+
+i only tested it by running the tests with `nix build -f . "nixosTests.networking.scripted"` 
+
+though all of those already worked before
