@@ -1,41 +1,47 @@
-From: "robertodr" <robertodr@users.noreply.github.com>
+From: "Roberto Di Remigio" <roberto.diremigio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simdjson: 1.0.2 -> 2.2.0
-Date: Tue, 19 Jul 2022 11:03:35 +0000
-Message-ID: <182083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simdjson: 1.0.2 -> 2.2.0
+Date: Tue, 19 Jul 2022 11:03:36 +0000
+Message-ID: <182083.patch.d99c2fb44799@nixpkgs.nixlore.dev>
+In-Reply-To: <182083@nixpkgs.nixlore.dev>
+References: <182083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182083/commits/d99c2fb447990ed86f15069c5ac7207aa738622b
 X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates simdjon: https://github.com/simdjson/simdjson/compare/v1.0.2...v2.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182083
-base-commit: c8585bf4a88d6ec2b659cf5fd02a10cac2d31c82
+ pkgs/development/libraries/simdjson/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/simdjson/default.nix b/pkgs/development/libraries/simdjson/default.nix
+index 56b76ba8875f..3bef58cf212e 100644
+--- a/pkgs/development/libraries/simdjson/default.nix
++++ b/pkgs/development/libraries/simdjson/default.nix
+@@ -2,20 +2,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "simdjson";
+-  version = "1.0.2";
++  version = "2.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "simdjson";
+     repo = "simdjson";
+     rev = "v${version}";
+-    sha256 = "sha256-WuqBR1/Iqly+Y8kJxTuZLTVkR3ltXdyr+/6J3zhBNkQ=";
++    sha256 = "sha256-n+W5xvWC3sPSX0SF5x1ArUtWZayoyQRThgWWhRG4Fac=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+   cmakeFlags = [
+-    "-DSIMDJSON_JUST_LIBRARY=ON"
+-  ] ++ lib.optional stdenv.hostPlatform.isStatic "-DSIMDJSON_BUILD_STATIC=ON";
++    "-DSIMDJSON_DEVELOPER_MODE=OFF"
++  ] ++ lib.optional stdenv.hostPlatform.isStatic "-DBUILD_SHARED_LIBS=OFF";
+ 
+   meta = with lib; {
+     homepage = "https://simdjson.org/";
