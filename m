@@ -1,38 +1,58 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] qogir-icon-theme: 2022-01-12 -> 2022-07-20
-Date: Tue, 19 Jul 2022 18:15:33 +0000
-Message-ID: <182121.patch.cd171a5c76d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] qogir-icon-theme: add optional arguments
+Date: Tue, 19 Jul 2022 18:15:34 +0000
+Message-ID: <182121.patch.f2f47a772d9a@nixpkgs.nixlore.dev>
 In-Reply-To: <182121@nixpkgs.nixlore.dev>
 References: <182121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182121/commits/cd171a5c76d3f39995697562dbfa171a601ffc26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182121/commits/f2f47a772d9a166a5392af2f891b0d9b3ef96e00
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/icons/qogir-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/icons/qogir-icon-theme/default.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/data/icons/qogir-icon-theme/default.nix b/pkgs/data/icons/qogir-icon-theme/default.nix
-index 476c3d916e35..2629b7021bd2 100644
+index 2629b7021bd2..e2f3e6cb3bb6 100644
 --- a/pkgs/data/icons/qogir-icon-theme/default.nix
 +++ b/pkgs/data/icons/qogir-icon-theme/default.nix
-@@ -9,13 +9,13 @@
+@@ -5,10 +5,19 @@
+ , gtk3
+ , hicolor-icon-theme
+ , jdupes
++, colorVariants ? [] # default is all
++, themeVariants ? [] # default is all
+ }:
  
- stdenvNoCC.mkDerivation rec {
+-stdenvNoCC.mkDerivation rec {
++let
    pname = "qogir-icon-theme";
--  version = "2022-01-12";
-+  version = "2022-07-20";
++
++in
++lib.checkListOfEnum "${pname}: color variants" [ "default" "dark" "all" ] colorVariants
++lib.checkListOfEnum "${pname}: theme variants" [ "default" "manjaro" "ubuntu" "all" ] themeVariants
++
++stdenvNoCC.mkDerivation rec {
++  inherit pname;
+   version = "2022-07-20";
  
    src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    sha256 = "1daayxsqh7di3bvfnl39h1arsj1fypd3ba30mas6dl1d0qy17z1p";
-+    sha256 = "sha256-I+eojCTR3fXcp7v5Bdie9vstmJja9HB71aQSF5jLDD4=";
-   };
+@@ -34,8 +43,13 @@ stdenvNoCC.mkDerivation rec {
  
-   nativeBuildInputs = [ gtk3 jdupes ];
+   installPhase = ''
+     runHook preInstall
++
+     mkdir -p $out/share/icons
+-    name= ./install.sh -d $out/share/icons
++
++    name= ./install.sh \
++      ${lib.optionalString (themeVariants != []) ("--theme " + builtins.toString themeVariants)} \
++      ${lib.optionalString (colorVariants != []) ("--color " + builtins.toString colorVariants)} \
++      --dest $out/share/icons
+ 
+     jdupes --quiet --link-soft --recurse $out/share
+ 
