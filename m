@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptcollab: 0.6.1.0 -> 0.6.1.1
-Date: Tue, 19 Jul 2022 12:19:03 +0000
-Message-ID: <181580.merged.1658233143@nixpkgs.nixlore.dev>
-In-Reply-To: <181580@nixpkgs.nixlore.dev>
-References: <181580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.treex: Fix build
+Date: Tue, 19 Jul 2022 12:32:51 +0000
+Message-ID: <181938.merged.1658233971@nixpkgs.nixlore.dev>
+In-Reply-To: <181938@nixpkgs.nixlore.dev>
+References: <181938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181580
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181938
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e490ddae843cce273e6dab5697e2e9773aea09f9.
+Merged into master as 72ba7ecdd24bd54caf9aa91323395f4e70adafd9.
