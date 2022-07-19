@@ -1,15 +1,23 @@
 From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] netdata module: fix ExecStartPost
-Date: Tue, 19 Jul 2022 04:19:18 +0000
-Message-ID: <181976.merged.1658204358@nixpkgs.nixlore.dev>
-In-Reply-To: <181976@nixpkgs.nixlore.dev>
-References: <181976@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jul 2022 04:20:03 +0000
+Message-ID: <181976.rc924044645@nixpkgs.nixlore.dev>
+In-Reply-To: <181976.rc923798745@nixpkgs.nixlore.dev>
+References: <181976@nixpkgs.nixlore.dev> <181976.rc923798745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181976#discussion_r924044645
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ee8d4c909cae4e2a1b1aac8e5b4a379e79ec3a9.
+> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+> @@ -201,7 +201,9 @@ in {
+>        serviceConfig = {
+>          ExecStart = "${cfg.package}/bin/netdata -P /run/netdata/netdata.pid -D -c /etc/netdata/netdata.conf";
+>          ExecReload = "${pkgs.util-linux}/bin/kill -s HUP -s USR1 -s USR2 $MAINPID";
+> -        ExecStartPost = ''while [ "$(netdatacli ping)" != pong ]; do sleep 0.5; done'';
+> +        ExecStartPost = pkgs.writeScript "wait-for-netdata-up" ''
+
+should be ok now :-)
