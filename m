@@ -1,19 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.airsonic: fix failure (type error)
-Date: Tue, 19 Jul 2022 15:54:24 +0000
-Message-ID: <182100.r1043690522@nixpkgs.nixlore.dev>
-In-Reply-To: <182100@nixpkgs.nixlore.dev>
-References: <182100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] darwin.apple_sdk: remove print-reexports
+Date: Tue, 19 Jul 2022 15:57:26 +0000
+Message-ID: <182094.rc924687655@nixpkgs.nixlore.dev>
+In-Reply-To: <182094.patch.8e24473ce4e5@nixpkgs.nixlore.dev>
+References: <182094@nixpkgs.nixlore.dev> <182094.patch.8e24473ce4e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182100#pullrequestreview-1043690522
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182094#discussion_r924687655
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -300,12 +295,6 @@ rec {
+> [...]
+>              substituteInPlace $out/lib/libSystem.B.tbd --replace /usr/lib/system $out/lib/system
+>  
+> -            ln -s libSystem.B.tbd $out/lib/libSystem.tbd
+> -
+> -            for name in c dbm dl info m mx poll proc pthread rpcsvc util gcc_s.10.4 gcc_s.10.5; do
+> -              ln -s libSystem.tbd $out/lib/lib$name.tbd
+> -            done
+> -
 
-Small typo in commit message: s/machine.succeeds/machine.succeed/ (remove trailing 's').
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Was this only necessary for print-reexports?
