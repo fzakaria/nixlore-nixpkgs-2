@@ -1,25 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/prometheus-mail-exporter: support storing `passphrase` outside of the store, use umask when using envsubst
-Date: Tue, 19 Jul 2022 15:47:36 +0000
-Message-ID: <182104.rc924676806@nixpkgs.nixlore.dev>
-In-Reply-To: <182104.rc924673517@nixpkgs.nixlore.dev>
-References: <182104@nixpkgs.nixlore.dev> <182104.rc924673517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] darwin.apple_sdk: remove print-reexports
+Date: Tue, 19 Jul 2022 15:53:30 +0000
+Message-ID: <182094.rc924683372@nixpkgs.nixlore.dev>
+In-Reply-To: <182094.patch.b2c1491e3844@nixpkgs.nixlore.dev>
+References: <182094@nixpkgs.nixlore.dev> <182094.patch.b2c1491e3844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182104#discussion_r924676806
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182094#discussion_r924683372
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/mail.nix b/nixos/modules/services/monitoring/prometheus/exporters/mail.nix
-> @@ -162,13 +171,16 @@ in
->    serviceOpts = {
->      serviceConfig = {
->        DynamicUser = false;
-> +      EnvironmentFile = mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
-> +      RuntimeDirectory = "prometheus-mail-exporter";
-> +      ExecStartPre = [
-> +        "${pkgs.envsubst}/bin/envsubst -i ${configFile} -o \${RUNTIME_DIRECTORY}/mail-exporter.json"
+> diff --git a/pkgs/os-specific/darwin/rewrite-tbd/setup-hook.sh b/pkgs/os-specific/darwin/rewrite-tbd/setup-hook.sh
+> @@ -0,0 +1,10 @@
+> [...]
+> +
+> +checkTbdReexports() {
+> +  local dir="$1"
+> +
+> +  while IFS= read -r -d $'\0' tbd; do
+> +    echo "checkTbdRexports: checking re-exports in $tbd"
+> +    rewrite-tbd -r "$NIX_STORE" "$tbd"
+> +  done < <(find $prefix -type f -name '*.tbd' -print0)
 
-Good point, thanks!
+Any reason the hook uses a different style from the apple_sdk installPhase? Very minor issue, feel free to ignore.
