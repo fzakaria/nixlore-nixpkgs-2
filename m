@@ -1,28 +1,36 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "DeskworkTrickster" <DeskworkTrickster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Upgrade ocamlPackages.odoc-parser and ocamlformat
-Date: Tue, 19 Jul 2022 09:20:02 +0000
-Message-ID: <182070.rc924265479@nixpkgs.nixlore.dev>
-In-Reply-To: <182070.patch.aaf2ef03d0bf@nixpkgs.nixlore.dev>
-References: <182070@nixpkgs.nixlore.dev> <182070.patch.aaf2ef03d0bf@nixpkgs.nixlore.dev>
+Subject: The protonvpn-cli reconnect service fails on start
+Date: Tue, 19 Jul 2022 09:28:18 +0000
+Message-ID: <182071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182070#discussion_r924265479
-X-GitHub-Login: Julow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182071
+X-GitHub-Login: DeskworkTrickster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/ocamlformat/generic.nix b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-> @@ -48,8 +49,10 @@ buildDunePackage {
->      uutf
->    ]
->    ++ lib.optionals (lib.versionAtLeast version "0.20.0") [ ocaml-version either ]
-> -  ++ (if lib.versionAtLeast version "0.20.1"
-> +  ++ (if lib.versionAtLeast version "0.24.0"
->        then [ odoc-parser ]
-> +      else if lib.versionAtLeast version "0.20.1"
-> +      then [ (odoc-parser.override { version = "1.0.1"; }) ]
+### Describe the bug
+The `protonvpn_reconnect.service` fails on start.
 
-This was implicitly `1.0.0` before. With this change, versions `0.20.1` to `0.23.0` are different outputs.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Try to tart the `protonvpn_reconnect.service`
 
-Version 1.0.1 adds compatibility with OCaml 5.0, so I thought it might be a good idea to put it here.
+### Expected behavior
+`protonvpn_reconnect.service` starts without errors.
+
+### Additional context
+Jul 19 07:57:25 nixos-fw135 systemd[1353]: Started Proton VPN Reconnector.
+Jul 19 07:57:25 nixos-fw135 python3.10[77587]: Traceback (most recent call last):
+Jul 19 07:57:25 nixos-fw135 python3.10[77587]:   File "/nix/store/dlcmn14jm9xj06mj5igb7db862q2hi90-python3.10-protonvpn-nm-lib-3.10.0/lib/python3.10/site-packages/protonvpn_nm_lib/daemon/dbus_daemon_reconnector.py", line 3, in <module>
+Jul 19 07:57:25 nixos-fw135 python3.10[77587]:     import dbus
+Jul 19 07:57:25 nixos-fw135 python3.10[77587]: ModuleNotFoundError: No module named 'dbus'
+Jul 19 07:57:26 nixos-fw135 systemd[1353]: protonvpn_reconnect.service: Main process exited, code=exited, status=1/FAILURE
+Jul 19 07:57:26 nixos-fw135 systemd[1353]: protonvpn_reconnect.service: Failed with result 'exit-code'.
+
+### Notify maintainers
+@WolfangAukang
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/182071
