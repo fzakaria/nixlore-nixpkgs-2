@@ -1,19 +1,16 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "aiotter" <aiotter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tinyscheme: fix build on macOS
-Date: Tue, 19 Jul 2022 01:14:06 +0000
-Message-ID: <182017.c1188488535@nixpkgs.nixlore.dev>
-In-Reply-To: <182017@nixpkgs.nixlore.dev>
-References: <182017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
+Date: Tue, 19 Jul 2022 01:20:52 +0000
+Message-ID: <181963.c1188492015@nixpkgs.nixlore.dev>
+In-Reply-To: <181963@nixpkgs.nixlore.dev>
+References: <181963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182017#issuecomment-1188488535
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#issuecomment-1188492015
+X-GitHub-Login: aiotter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 182017` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tinyscheme
+Resolved all the discussion above🎉
+Thanks all of you guys for your review! Please let me know if I still missing something
