@@ -1,43 +1,114 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: =?utf-8?q?Luka_Bla=C5=A1kovi=C4=87?= <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] rust 1.61.0: Init
-Date: Tue, 19 Jul 2022 22:41:29 +0000
-Message-ID: <182146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust 1.61.0: Init
+Date: Tue, 19 Jul 2022 22:41:30 +0000
+Message-ID: <182146.patch.2c7d266b8811@nixpkgs.nixlore.dev>
+In-Reply-To: <182146@nixpkgs.nixlore.dev>
+References: <182146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182146/commits/2c7d266b8811339cef50d58dfd40df2275e5fdd6
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I have need for Rust >= 1.61 on Nixpkgs stable, so I'd like to add it as a non-default version. Based on the commit which bumped it on unstable, but modified to add new version rather than bump.
-
 (Based on commit 55c8e2729042bfab9b91bc01b14a504cbf2702e2)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182146
-base-commit: e732e1fdbf79bec59f7ade4a3675b091b4a9f6d6
+ pkgs/development/compilers/rust/1_61.nix | 64 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  5 ++
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/compilers/rust/1_61.nix
+
+diff --git a/pkgs/development/compilers/rust/1_61.nix b/pkgs/development/compilers/rust/1_61.nix
+new file mode 100644
+index 000000000000..7726c2db10ea
+--- /dev/null
++++ b/pkgs/development/compilers/rust/1_61.nix
+@@ -0,0 +1,64 @@
++# New rust versions should first go to staging.
++# Things to check after updating:
++# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
++#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
++#    This testing can be also done by other volunteers as part of the pull
++#    request review, in case platforms cannot be covered.
++# 2. The LLVM version used for building should match with rust upstream.
++#    Check the version number in the src/llvm-project git submodule in:
++#    https://github.com/rust-lang/rust/blob/<version-tag>/.gitmodules
++# 3. Firefox and Thunderbird should still build on x86_64-linux.
++
++{ stdenv, lib
++, buildPackages
++, newScope, callPackage
++, CoreFoundation, Security, SystemConfiguration
++, pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost
++, makeRustPlatform
++, llvmPackages_11
++, llvmPackages_14, llvm_14
++} @ args:
++
++import ./default.nix {
++  rustcVersion = "1.61.0";
++  rustcSha256 = "1vfs05hkf9ilk19b2vahqn8l6k17pl9nc1ky9kgspaascx8l62xd";
++
++  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_14.libllvm.override { enableSharedLibraries = true; };
++  llvmSharedForHost = pkgsBuildHost.llvmPackages_14.libllvm.override { enableSharedLibraries = true; };
++  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_14.libllvm.override { enableSharedLibraries = true; };
++
++  llvmBootstrapForDarwin = llvmPackages_11;
++
++  # For use at runtime
++  llvmShared = llvm_14.override { enableSharedLibraries = true; };
++
++  # Expose llvmPackages used for rustc from rustc via passthru for LTO in Firefox
++  llvmPackages = llvmPackages_14;
++
++  # Note: the version MUST be one version prior to the version we're
++  # building
++  bootstrapVersion = "1.60.0";
++
++  # fetch hashes by running `print-hashes.sh ${bootstrapVersion}`
++  bootstrapHashes = {
++    i686-unknown-linux-gnu = "2a635269dc9ad8f7bbdf168cdf120e1ec803d36adc832c0804f38e0acc3e2357";
++    x86_64-unknown-linux-gnu = "b8a4c3959367d053825e31f90a5eb86418eb0d80cacda52bfa80b078e18150d5";
++    x86_64-unknown-linux-musl = "f0feefcb1985c5c894ad9b0f44e6f09900b31c0eb5f49827da9f37d332a63894";
++    arm-unknown-linux-gnueabihf = "161b2b97d4512080350cc6656b0765ebae870335e86c2896bed08b32c66fbdf4";
++    armv7-unknown-linux-gnueabihf = "f2d76e9458949675bab8fcae44f600d30d91f62bf93c127b6b1fe3130e67d5d9";
++    aarch64-unknown-linux-gnu = "99c419c2f35d4324446481c39402c7baecd7a8baed7edca9f8d6bbd33c05550c";
++    aarch64-unknown-linux-musl = "fe7e9bad8beea84973f7ffa39879929de4ac8afad872650fb0af6b068f05faa6";
++    x86_64-apple-darwin = "0b10dc45cddc4d2355e38cac86d71a504327cb41d41d702d4050b9847ad4258c";
++    aarch64-apple-darwin = "b532672c278c25683ca63d78e82bae829eea1a32308e844954fb66cfe34ad222";
++    powerpc64le-unknown-linux-gnu = "80125e90285b214c2b1f56ab86a09c8509aa17aec9d7127960a86a7008e8f7de";
++    riscv64gc-unknown-linux-gnu = "9cc7c6804bcbbecb9c35232035fc488dbcc8487606cc6be3da553cc446bf0fcd";
++    mips64el-unknown-linux-gnuabi64 = "d413681c22511259f7cd15414a00050cf151d46ac0f9282e765faeb86688deac";
++  };
++
++  selectRustPackage = pkgs: pkgs.rust_1_61;
++
++  rustcPatches = [
++  ];
++}
++
++(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_11" "llvmPackages_14" "llvm_14"])
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2f187b3ae48..b064277e8510 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13733,6 +13733,10 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
+     llvm_14 = llvmPackages_14.libllvm;
+   };
++  rust_1_61 = callPackage ../development/compilers/rust/1_61.nix {
++    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
++    llvm_14 = llvmPackages_14.libllvm;
++  };
+   rust = rust_1_60;
+ 
+   mrustc = callPackage ../development/compilers/mrustc { };
+@@ -13740,6 +13744,7 @@ with pkgs;
+   mrustc-bootstrap = callPackage ../development/compilers/mrustc/bootstrap.nix { stdenv = gcc10StdenvCompat; };
+ 
+   rustPackages_1_60 = rust_1_60.packages.stable;
++  rustPackages_1_61 = rust_1_61.packages.stable;
+   rustPackages = rustPackages_1_60;
+ 
+   inherit (rustPackages) cargo clippy rustc rustPlatform;
