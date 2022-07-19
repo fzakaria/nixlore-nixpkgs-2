@@ -1,41 +1,74 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] arrow-glib: init at 8.0.0
-Date: Tue, 19 Jul 2022 23:16:35 +0000
-Message-ID: <182148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] arrow-cpp-glib: init at 8.0.0
+Date: Tue, 19 Jul 2022 23:16:36 +0000
+Message-ID: <182148.patch.5b2bf60e0b0a@nixpkgs.nixlore.dev>
+In-Reply-To: <182148@nixpkgs.nixlore.dev>
+References: <182148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182148/commits/5b2bf60e0b0a32669cef4d61179f3ad2887f056a
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is necessary for some Arrow language libraries, notably the Ruby Arrow library ([red-arrow](https://rubygems.org/gems/red-arrow)).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182148
-base-commit: e0c9afb6e852466109609947ca76e3ed9f911b9a
+ .../libraries/arrow-glib/default.nix          | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/libraries/arrow-glib/default.nix
+
+diff --git a/pkgs/development/libraries/arrow-glib/default.nix b/pkgs/development/libraries/arrow-glib/default.nix
+new file mode 100644
+index 000000000000..9c396f89d11c
+--- /dev/null
++++ b/pkgs/development/libraries/arrow-glib/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv
++, arrow-cpp
++, fetchurl
++, glib
++, gobject-introspection
++, lib
++, meson
++, ninja
++, pkg-config
++}:
++
++stdenv.mkDerivation rec {
++  pname = "arrow-glib";
++  inherit (arrow-cpp) src version;
++  sourceRoot = "apache-arrow-${version}/c_glib";
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    arrow-cpp
++    glib
++    gobject-introspection
++  ];
++
++  meta = with lib; {
++    inherit (arrow-cpp.meta) license platforms;
++    description = "GLib bindings for Apache Arrow";
++    homepage = "https://arrow.apache.org/docs/c_glib/";
++    maintainers = with maintainers; [ amarshall ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 353bb602ec6f..a46a5f07a823 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16957,6 +16957,8 @@ with pkgs;
+ 
+   arrow-cpp = callPackage ../development/libraries/arrow-cpp {};
+ 
++  arrow-glib = callPackage ../development/libraries/arrow-glib {};
++
+   arsenal = callPackage ../tools/security/arsenal { };
+ 
+   assimp = callPackage ../development/libraries/assimp { };
