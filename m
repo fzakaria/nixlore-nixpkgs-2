@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 2022.7.8 -> 2022.7.9
-Date: Tue, 19 Jul 2022 10:42:30 +0000
-Message-ID: <181902.r1043212708@nixpkgs.nixlore.dev>
-In-Reply-To: <181902@nixpkgs.nixlore.dev>
-References: <181902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.homematicip: 1.0.4 -> 1.0.5
+Date: Tue, 19 Jul 2022 10:42:43 +0000
+Message-ID: <181841.r1043212963@nixpkgs.nixlore.dev>
+In-Reply-To: <181841@nixpkgs.nixlore.dev>
+References: <181841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181902#pullrequestreview-1043212708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181841#pullrequestreview-1043212963
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
