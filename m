@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 4.5.0 -> 4.10.1
-Date: Tue, 19 Jul 2022 09:05:44 +0000
-Message-ID: <181793.r1043084758@nixpkgs.nixlore.dev>
-In-Reply-To: <181793@nixpkgs.nixlore.dev>
-References: <181793@nixpkgs.nixlore.dev>
+Subject: Re: Openldap clients ignore system-wide LDAP client configuraiton in /etc/ldap.conf
+Date: Tue, 19 Jul 2022 09:06:32 +0000
+Message-ID: <181937.c1188795892@nixpkgs.nixlore.dev>
+In-Reply-To: <181937@nixpkgs.nixlore.dev>
+References: <181937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181793#pullrequestreview-1043084758
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181937#issuecomment-1188795892
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, but since there appears to be no tests it would be great if someone could verify that the bump works.
+Oops, sorry about that. I forgot that the maintainer handles listed in the package do not necessarily correspond to their Github usernames.
