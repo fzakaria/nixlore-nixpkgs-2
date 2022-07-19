@@ -1,25 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conserver: init at 8.2.7
-Date: Tue, 19 Jul 2022 04:34:32 +0000
-Message-ID: <181543.r1042806457@nixpkgs.nixlore.dev>
-In-Reply-To: <181543@nixpkgs.nixlore.dev>
-References: <181543@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.flocq:_3.4.3_=E2=86=92_4.1.0;_compc?= =?utf-8?q?ert:_3.10_=E2=86=92_3.11;_coqPackages.VST:_2.9_=E2=86=92_2.10?=
+Date: Tue, 19 Jul 2022 04:52:13 +0000
+Message-ID: <181085.merged.1658206333@nixpkgs.nixlore.dev>
+In-Reply-To: <181085@nixpkgs.nixlore.dev>
+References: <181085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181543#pullrequestreview-1042806457
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181085
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 181543` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- conserver
-
-When trying the test config on darwin I get `ERROR: Master(): can't write pid to /var/run/conserver.pid: Permission denied`, which could be related to test failures too.
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+Merged into master as fa3c3c1a330e52e85f62ff874bc7cc401e087363.
