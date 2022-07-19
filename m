@@ -1,40 +1,20 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "DeskworkTrickster" <DeskworkTrickster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: redis-7.0.4 build failure
-Date: Tue, 19 Jul 2022 12:07:21 +0000
-Message-ID: <182088@nixpkgs.nixlore.dev>
+Subject: restic: Use ExecStopPost instead of ExecStartPost for the backupCleanupCommand?
+Date: Tue, 19 Jul 2022 12:18:08 +0000
+Message-ID: <182089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182088
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182089
+X-GitHub-Login: DeskworkTrickster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build redis on master
+Wouldn't it make sense to use `ExecStopPost` instead of `ExecStartPost` for the `restic` `backupCleanupCommand`?
 
-### Build log
-[build.log](https://github.com/NixOS/nixpkgs/files/9140853/build.log)
+That way the `backupCleanupCommand` can also run when the backup service failed for some reason.
 
-### Additional context
-Discovered by building the nextcloud NixOS test in #182067
-
-### Notify maintainers
-
-@berdario @globin @marsam
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.10, NixOS, 22.05 (Quokka), 22.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - nixpkgs: `/etc/src/nixpkgs`
-```
+@otavio
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/182088
+GitHub: https://github.com/NixOS/nixpkgs/issues/182089
