@@ -1,22 +1,25 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 0.14.15 -> 0.15.6
-Date: Tue, 19 Jul 2022 03:31:32 +0000
-Message-ID: <181329.c1188555344@nixpkgs.nixlore.dev>
-In-Reply-To: <181329@nixpkgs.nixlore.dev>
-References: <181329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conserver: init at 8.2.7
+Date: Tue, 19 Jul 2022 04:34:32 +0000
+Message-ID: <181543.r1042806457@nixpkgs.nixlore.dev>
+In-Reply-To: <181543@nixpkgs.nixlore.dev>
+References: <181543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181329#issuecomment-1188555344
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181543#pullrequestreview-1042806457
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gotcha, that's a bit of a bummer.
-I've tried rebuilding locally, but got a different hash mismatch:
-```
-error: hash mismatch in fixed-output derivation '/nix/store/h5d233rrpi6ri9cykj985sxkamh0v31y-Obsidian-0.15.6-universal.dmg.drv':
-         specified: sha256-pRJ7j4aA/aW6HLJbXsQMCTv12Id1GszZixG/ZUsRhYE=
-            got:    sha256-gaFNHbyuhCCygNuBQTxmJodX+4ufbuqjmp/NZI5uH4g=
-```
-Where can one obtain the correct hash? (and the correct format? was expecting to see `specified: 10c5255nbgqiigcwq6kmhzcgafq91k25wnxj3jxabzc0hs7pn4m5  got: ...)
+Approved.
+
+Result of `nixpkgs-review pr 181543` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- conserver
+
+When trying the test config on darwin I get `ERROR: Master(): can't write pid to /var/run/conserver.pid: Permission denied`, which could be related to test failures too.
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
