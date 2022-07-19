@@ -1,43 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] mangal: 3.11.0 -> 3.12.0
-Date: Tue, 19 Jul 2022 04:49:44 +0000
-Message-ID: <182043.patch.127120551a5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] minio-client: 2022-10-06T01-20-06Z -> 2022-10-09T21-10-59Z
+Date: Tue, 19 Jul 2022 04:49:45 +0000
+Message-ID: <182043.patch.2230d0f441af@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/127120551a5c75a84d30705ce7064ee6be871fff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/2230d0f441af812b0e890964d4e57f7456cc0fc6
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/mangal/default.nix | 6 +++---
+ pkgs/tools/networking/minio-client/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/mangal/default.nix b/pkgs/applications/misc/mangal/default.nix
-index bd27a60e7443..f14084a865e5 100644
---- a/pkgs/applications/misc/mangal/default.nix
-+++ b/pkgs/applications/misc/mangal/default.nix
-@@ -2,17 +2,17 @@
+diff --git a/pkgs/tools/networking/minio-client/default.nix b/pkgs/tools/networking/minio-client/default.nix
+index e6bde05e892e..afc0c9022b0f 100644
+--- a/pkgs/tools/networking/minio-client/default.nix
++++ b/pkgs/tools/networking/minio-client/default.nix
+@@ -2,16 +2,16 @@
  
  buildGoModule rec {
-   pname = "mangal";
--  version = "3.11.0";
-+  version = "3.12.0";
+   pname = "minio-client";
+-  version = "2022-10-06T01-20-06Z";
++  version = "2022-10-09T21-10-59Z";
  
    src = fetchFromGitHub {
-     owner = "metafates";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-gBHNB3s7RHHxlxgeUFmxOdYvPaI78AzL4vRaCmXKgus=";
-+    hash = "sha256-1fWy7riInrbReQ0sQ1TF8GhqWQG0KXk1JzhmxlSuvmk=";
+     owner = "minio";
+     repo = "mc";
+     rev = "RELEASE.${version}";
+-    sha256 = "sha256-nwtPsrNFUnFMs8fj+T4SnHFeAafU3xwLwnaIE4rrU78=";
++    sha256 = "sha256-nsszO0sxQWtukBI4qiiU5gL1yI4rpbG5MGhtCFPUY2c=";
    };
  
-   proxyVendor = true;
--  vendorSha256 = "sha256-dHwookjeF8U/2i0Totho0HY7FdOr/jABmqlQelthc6E=";
-+  vendorSha256 = "sha256-+HDuGSZinotUtCqffrmFkjHegxdArSJMWwnUG/tnLRc=";
+-  vendorSha256 = "sha256-DCvUTtrkM+5LAivgKllKosD4mQY3zggjnc1jig9vJW0=";
++  vendorSha256 = "sha256-kAbbvaMREGlZYtSikZmB4J7uFwZ9SjRdf2B5g9PvBOc=";
  
-   ldflags = [ "-s" "-w" ];
+   subPackages = [ "." ];
  
