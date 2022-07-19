@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.25.21 -> 0.26.0
-Date: Tue, 19 Jul 2022 16:13:02 +0000
-Message-ID: <182109.merged.1658247182@nixpkgs.nixlore.dev>
-In-Reply-To: <182109@nixpkgs.nixlore.dev>
-References: <182109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix fallout from 'cmake/setup-hook.sh: Don't skip build-RPATH'
+Date: Tue, 19 Jul 2022 16:14:45 +0000
+Message-ID: <182097.merged.1658247285@nixpkgs.nixlore.dev>
+In-Reply-To: <182097@nixpkgs.nixlore.dev>
+References: <182097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182109
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182097
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8949f6984d90d3f6d16883d60ace71f04220ebb2.
+Merged into staging-next as c698c07cfa935a1d4def9c3913a74622b6c9c699.
