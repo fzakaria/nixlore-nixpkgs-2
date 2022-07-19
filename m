@@ -1,42 +1,15 @@
-From: "figsoda" <figsoda@pm.me>
+From: "gkb" <gkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] ruff: 0.0.63 -> 0.0.65
-Date: Tue, 19 Jul 2022 04:49:12 +0000
-Message-ID: <182043.patch.8ab372812329@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] Merge pull request #195261 from figsoda/genact
+Date: Tue, 19 Jul 2022 04:49:13 +0000
+Message-ID: <182043.patch.9fdb5a622825@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/8ab372812329670a886a775e1879708c0f55db75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/9fdb5a6228252441ecb40431313326f5996fe8bf
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ruff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index 6a6befd30fa8..84518ecdb922 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.0.63";
-+  version = "0.0.65";
- 
-   src = fetchFromGitHub {
-     owner = "charliermarsh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-mbwBTKC6ibYBYDSA6A0AGHWj9NzHgdfmcIYnFh8c+do=";
-+    sha256 = "sha256-aRi9csYpCa0i/PDRjR2QhlxSDxcWtGyYj2a7gxjBmyM=";
-   };
- 
--  cargoSha256 = "sha256-g/TNPBKc1pEoWRNclmtJsiSXxXmPn+T30e4JSt/wqE4=";
-+  cargoSha256 = "sha256-FTLjEIbvguq5hvrZYffyZ4y2A+AKD+MVJ+b/2TB0V+4=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     CoreServices
+[nixlore: commit 9fdb5a6228252441ecb40431313326f5996fe8bf is a merge and has no patch of its own.]
