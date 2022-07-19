@@ -1,21 +1,19 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt515: fix on darwin
-Date: Tue, 19 Jul 2022 10:41:25 +0000
-Message-ID: <182035.c1188895912@nixpkgs.nixlore.dev>
-In-Reply-To: <182035@nixpkgs.nixlore.dev>
-References: <182035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dvc-objects: 0.0.24 -> 0.0.26
+Date: Tue, 19 Jul 2022 10:42:09 +0000
+Message-ID: <181951.r1043212308@nixpkgs.nixlore.dev>
+In-Reply-To: <181951@nixpkgs.nixlore.dev>
+References: <181951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182035#issuecomment-1188895912
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181951#pullrequestreview-1043212308
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, just finished a nixpkgs-review >.<
+Approved.
 
-Result of `nixpkgs-review pr 182035` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Change looks good to me.
 
-  1 package built:
-
-- libsForQt515.qtbase
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
