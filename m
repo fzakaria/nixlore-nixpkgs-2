@@ -1,19 +1,22 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: 0.22.3 -> 0.23.0
-Date: Tue, 19 Jul 2022 00:08:50 +0000
-Message-ID: <181168.c1188455805@nixpkgs.nixlore.dev>
-In-Reply-To: <181168@nixpkgs.nixlore.dev>
-References: <181168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: cabal2json
+Date: Tue, 19 Jul 2022 01:52:32 +0000
+Message-ID: <181242.rc923990568@nixpkgs.nixlore.dev>
+In-Reply-To: <181242.rc919181705@nixpkgs.nixlore.dev>
+References: <181242@nixpkgs.nixlore.dev> <181242.rc919181705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181168#issuecomment-1188455805
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242#discussion_r923990568
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey, I figured out the cause, but I can't get through to the root cause.
-Somehow having a feature with a question mark in it, breaks the build in nix (it ends up not passing in any features at all).
-I really don't know why.
-I'm going to leave it at version 0.22.3 for now and I will disable kafka completely (by default) on the next version upgrade.
-(unless someone figures out the problem, unfortunately I don't really have time).
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2566,6 +2566,10 @@ self: super: {
+>      lsp = self.lsp_1_5_0_0;
+>    };
+>  
+> +  autodocodec-yaml = super.autodocodec-yaml.override {
+
+This should be un-done to get rid of the multiple dependencies problem. @maralorn
