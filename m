@@ -1,49 +1,26 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emscripten: 3.1.15 -> 3.1.17
-Date: Tue, 19 Jul 2022 21:00:43 +0000
-Message-ID: <182124.c1189545417@nixpkgs.nixlore.dev>
-In-Reply-To: <182124@nixpkgs.nixlore.dev>
-References: <182124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giflib_4_1: reinit at 4.1.6 to fix libAfterImage
+Date: Tue, 19 Jul 2022 21:07:30 +0000
+Message-ID: <182105.c1189550670@nixpkgs.nixlore.dev>
+In-Reply-To: <182105@nixpkgs.nixlore.dev>
+References: <182105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182124#issuecomment-1189545417
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182105#issuecomment-1189550670
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 182124` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 182105` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  8 packages built:
 
-- faustStk
-- magnetophonDSP.ConstantDetuneChorus
-
-  26 packages built:
-
-- emscripten
-- faust (faust2)
-- faust2alqt
-- faust2alsa
-- faust2csound
-- faust2firefox
-- faust2jack
-- faust2jackrust
-- faust2jaqt
-- faust2ladspa
-- faust2lv2
-- faustPhysicalModeling
-- faustlive
-- kapitonov-plugins-pack
-- magnetophonDSP.CharacterCompressor
-- magnetophonDSP.CompBus
-- magnetophonDSP.LazyLimiter
-- magnetophonDSP.MBdistortion
-- magnetophonDSP.RhythmDelay
-- magnetophonDSP.VoiceOfFaust
-- magnetophonDSP.faustCompressors
-- magnetophonDSP.pluginUtils
-- magnetophonDSP.shelfMultiBand
-- mooSpace
-- open-music-kontrollers.mephisto
-- tambura
+- giflib_4_1
+- hepmc3
+- libAfterImage
+- python310Packages.hepmc3
+- python39Packages.hepmc3
+- root
+- xfitter
+- yoda-with-root
