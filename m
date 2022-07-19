@@ -1,45 +1,35 @@
-From: "squarepear" <squarepear@users.noreply.github.com>
+From: "Jeffrey Harmon" <16364318+SquarePear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] steam-rom-manager: init at 2.3.40
-Date: Tue, 19 Jul 2022 03:10:04 +0000
-Message-ID: <182036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add squarepear
+Date: Tue, 19 Jul 2022 03:10:05 +0000
+Message-ID: <182036.patch.bb5955f59abf@nixpkgs.nixlore.dev>
+In-Reply-To: <182036@nixpkgs.nixlore.dev>
+References: <182036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182036/commits/bb5955f59abf49b3356432bccdf5a4ec6299cd95
 X-GitHub-Login: squarepear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[steam-rom-manager](https://github.com/SteamGridDB/steam-rom-manager): An app for managing ROMs in Steam
-
-Tested in NixOS and everything seems to work great!
-
-Not 100% sure if I put the file in the correct place, so let me know if I should move it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182036
-base-commit: 3b274c5fdb2fc06625ca66b539174aeb6b35c4e6
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 31d23c6c3458..4607369273a3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11709,6 +11709,12 @@
+     githubId = 36899624;
+     name = "squalus";
+   };
++  squarepear = {
++    email = "contact@jeffreyharmon.dev";
++    github = "SquarePear";
++    githubId = 16364318;
++    name = "Jeffrey Harmon";
++  };
+   srapenne = {
+     email = "solene@perso.pw";
+     github = "rapenne-s";
