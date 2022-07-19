@@ -1,50 +1,15 @@
-From: "Rhys Davies" <rhys@memes.nz>
+From: "gkb" <gkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] fend: install man page
-Date: Tue, 19 Jul 2022 04:50:13 +0000
-Message-ID: <182043.patch.852bf558eb90@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] Merge pull request #195332 from r-ryantm/auto-update/minio
+Date: Tue, 19 Jul 2022 04:50:14 +0000
+Message-ID: <182043.patch.d27a1e6d4938@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/852bf558eb909143aacb7d40262746468be4a3d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/d27a1e6d4938f83270ab33bc1e39ae5416660781
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fend/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/pkgs/tools/misc/fend/default.nix b/pkgs/tools/misc/fend/default.nix
-index 7bb3cb200d3a..453697e8a5cc 100644
---- a/pkgs/tools/misc/fend/default.nix
-+++ b/pkgs/tools/misc/fend/default.nix
-@@ -3,6 +3,8 @@
- , fetchFromGitHub
- , rustPlatform
- , darwin
-+, pandoc
-+, installShellFiles
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -18,8 +20,18 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "sha256-jGPS9x4DKQCXZkaJu9qIEqoxIu+1WraqfqxGFRV5z7A=";
- 
-+  nativeBuildInputs = [ pandoc installShellFiles ];
-   buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
- 
-+  postBuild = ''
-+    patchShebangs --build ./documentation/build.sh
-+    ./documentation/build.sh
-+  '';
-+
-+  preFixup = ''
-+    installManPage documentation/fend.1
-+  '';
-+
-   doInstallCheck = true;
- 
-   installCheckPhase = ''
+[nixlore: commit d27a1e6d4938f83270ab33bc1e39ae5416660781 is a merge and has no patch of its own.]
