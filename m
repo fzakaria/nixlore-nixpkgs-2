@@ -1,15 +1,15 @@
 From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mlkit: 4.5.9 -> 4.5.14
-Date: Tue, 19 Jul 2022 11:21:33 +0000
-Message-ID: <152123.c1188930807@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jul 2022 11:21:34 +0000
+Message-ID: <152123.closed.1658229694@nixpkgs.nixlore.dev>
 In-Reply-To: <152123@nixpkgs.nixlore.dev>
 References: <152123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152123#issuecomment-1188930807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152123
 X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superceded by newer versions.
+Closed without merging.
