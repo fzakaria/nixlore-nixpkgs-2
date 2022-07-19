@@ -1,37 +1,40 @@
-From: "Winter" <winter@winter.cafe>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update nixos/modules/services/games/minecraft-server.nix
-Date: Tue, 19 Jul 2022 23:26:07 +0000
-Message-ID: <182149.patch.63cdae620be2@nixpkgs.nixlore.dev>
-In-Reply-To: <182149@nixpkgs.nixlore.dev>
-References: <182149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] millet: 0.1.14 -> 0.2.5
+Date: Tue, 19 Jul 2022 23:31:36 +0000
+Message-ID: <182150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182149/commits/63cdae620be26b94eb240def6e3b11c44ecb7850
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182150
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/games/minecraft-server.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
-index 5370db9f56e9..309fe43eaf4c 100644
---- a/nixos/modules/services/games/minecraft-server.nix
-+++ b/nixos/modules/services/games/minecraft-server.nix
-@@ -22,11 +22,11 @@ let
-   '' + concatStringsSep "\n" (mapAttrsToList
-     (n: v: "${n}=${cfgToString v}") cfg.serverProperties));
- 
--  stopScript = pkgs.writeShellScript "minecraft-stop" ''
-+  stopScript = pkgs.writeShellScript "minecraft-server-stop" ''
-     echo stop > ${config.systemd.sockets.minecraft-server.socketConfig.ListenFIFO}
- 
--    # Wait for the PID of the minecraft server to dissapear before
--    # returning, so systemd doesnt attempt to SIGKILL it.
-+    # Wait for the PID of the minecraft server to disappear before
-+    # returning, so systemd doesn't attempt to SIGKILL it.
-     while kill -0 "$1" 2> /dev/null; do
-       sleep 1s
-     done
+https://github.com/azdavis/millet/raw/v0.2.5/docs/changelog.md
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182150
+base-commit: ec5b1456725164f4ce3ae8a5b11bc382b2be272a
