@@ -1,39 +1,46 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pleroma: fix create release cookie
-Date: Tue, 19 Jul 2022 07:49:17 +0000
-Message-ID: <182063.patch.d04316b21fd6@nixpkgs.nixlore.dev>
-In-Reply-To: <182063@nixpkgs.nixlore.dev>
-References: <182063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-sso-cli: drop nix store path from config
+Date: Tue, 19 Jul 2022 07:59:15 +0000
+Message-ID: <182064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182063/commits/d04316b21fd6cb5eba4cb64bcd19e201ff747952
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182064
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/pleroma.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/networking/pleroma.nix b/nixos/modules/services/networking/pleroma.nix
-index 9b8382392c0a..95c10fa8e0a8 100644
---- a/nixos/modules/services/networking/pleroma.nix
-+++ b/nixos/modules/services/networking/pleroma.nix
-@@ -101,6 +101,7 @@ in {
-       wantedBy = [ "multi-user.target" ];
-       restartTriggers = [ config.environment.etc."/pleroma/config.exs".source ];
-       environment.RELEASE_COOKIE = "/var/lib/pleroma/.cookie";
-+      path = [ pkgs.util-linux pkgs.gawk ];
-       serviceConfig = {
-         User = cfg.user;
-         Group = cfg.group;
-@@ -121,7 +122,7 @@ in {
-             if [ ! -f /var/lib/pleroma/.cookie ]
-             then
-               echo "Creating cookie file"
--              dd if=/dev/urandom bs=1 count=16 | hexdump -e '16/1 "%02x"' > /var/lib/pleroma/.cookie
-+              dd if=/dev/urandom bs=1 count=16 2> /dev/null | hexdump -e '16/1 "%02x"' > /var/lib/pleroma/.cookie
-             fi
-             ${cfg.package}/bin/pleroma_ctl migrate
-           '';
+During the initial configuration the tool populates ~/.aws/config.
+This leads to hard coded nix store paths in the config.
+Workaround: `aws-sso config-profiles` to regenerate ~/.aws/config
+after every version bump.
+The patch removes nix store path from the config and makes the upgrade
+process slightly smoother.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182064
+base-commit: d2db10786f27619d5519b12b03fb10dc8ca95e59
