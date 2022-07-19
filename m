@@ -1,15 +1,17 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coq-elpi 1.14.0 -> 1.15.1
-Date: Tue, 19 Jul 2022 11:07:32 +0000
-Message-ID: <182066.c1188918742@nixpkgs.nixlore.dev>
-In-Reply-To: <182066@nixpkgs.nixlore.dev>
-References: <182066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: load client config from /etc, not the nix store
+Date: Tue, 19 Jul 2022 11:16:39 +0000
+Message-ID: <182080.c1188926648@nixpkgs.nixlore.dev>
+In-Reply-To: <182080@nixpkgs.nixlore.dev>
+References: <182080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182066#issuecomment-1188918742
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182080#issuecomment-1188926648
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+Ideally we would now create a test case to make sure we don't break this again. Do you think that's something you could contribute?
+
+https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/openldap.nix
