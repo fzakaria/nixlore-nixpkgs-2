@@ -1,47 +1,24 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k9s: 0.25.21 -> 0.26.0
-Date: Tue, 19 Jul 2022 16:03:46 +0000
-Message-ID: <182109.patch.9dc08e79797b@nixpkgs.nixlore.dev>
-In-Reply-To: <182109@nixpkgs.nixlore.dev>
-References: <182109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/prometheus-mail-exporter: support storing `passphrase` outside of the store, use umask when using envsubst
+Date: Tue, 19 Jul 2022 16:05:07 +0000
+Message-ID: <182104.rc924695833@nixpkgs.nixlore.dev>
+In-Reply-To: <182104.patch.92bd77e85e02@nixpkgs.nixlore.dev>
+References: <182104@nixpkgs.nixlore.dev> <182104.patch.92bd77e85e02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182109/commits/9dc08e79797bcd4457bd9d96f83807200e2214e7
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182104#discussion_r924695833
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/k9s/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/mail.nix b/nixos/modules/services/monitoring/prometheus/exporters/mail.nix
+> @@ -137,6 +139,13 @@ in
+>  {
+>    port = 9225;
+>    extraOpts = {
+> +    environmentFile = mkOption {
 
-diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
-index e31c9dc4b933..415672fed8e0 100644
---- a/pkgs/applications/networking/cluster/k9s/default.nix
-+++ b/pkgs/applications/networking/cluster/k9s/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "k9s";
--  version = "0.25.21";
-+  version = "0.26.0";
- 
-   src = fetchFromGitHub {
-     owner  = "derailed";
-     repo   = "k9s";
-     rev    = "v${version}";
--    sha256 = "sha256-ziIMTMK6G8vXje6GWPvcIWmlubq75XVrJUzZlA+R0Rc=";
-+    sha256 = "sha256-6A6RxvobT0T/Pbd7Zcn8++I/7OVAhXSZI1NhYeDB3iY=";
-   };
- 
-   ldflags = [
-@@ -20,7 +20,7 @@ buildGoModule rec {
- 
-   tags = [ "netgo" ];
- 
--  vendorSha256 = "sha256-wL8Unht/ZRAGDuC/U4SFV5PdExy78F4DMyM8+7CMtOY=";
-+  vendorSha256 = "sha256-1FmhoLfTQSygAScbvABHZJO3611T7cfuCboyu2ShbNo=";
- 
-   # TODO investigate why some config tests are failing
-   doCheck = !(stdenv.isDarwin && stdenv.isAarch64);
+(Sorry if this is out-of-place, as I haven't grokked this module yet, but am curious since I recently looked into "keeping secrets out of the Nix store".)
+
+What are your thoughts on having specific options like `passphraseFile` instead of generic `environmentFile`? (Context: I had to play around with envsubst a bit, since I wasn't familiar with it.)
