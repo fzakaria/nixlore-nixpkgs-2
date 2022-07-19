@@ -1,45 +1,73 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glib: add man pages, make bash completion work
-Date: Tue, 19 Jul 2022 06:16:54 +0000
-Message-ID: <182054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] glib: add command man pages
+Date: Tue, 19 Jul 2022 06:16:55 +0000
+Message-ID: <182054.patch.ecc304df445b@nixpkgs.nixlore.dev>
+In-Reply-To: <182054@nixpkgs.nixlore.dev>
+References: <182054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182054/commits/ecc304df445bae378c503d9c870683e4fdd45039
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This change adds man pages for commands provided by glib. Namely, the
+$bin output now includes man pages (section 1) for:
 
-This contains two commits:
-1. The first adds man pages to binaries provided by the glib package.
-2. The second moves bash completion scripts to the same output as the respective binaries, which makes the completion work out of the box.
+   gapplication gdbus gio gsettings
 
-More details in commit messages.
+The $dev output for:
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of about 500 depending packages that are affected by this change.
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+   gdbus-codegen gio-querymodules glib-compile-resources
+   glib-compile-schemas glib-genmarshal glib-gettextize glib-mkenums
+   gobject-query gresource gtester-report gtester
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182054
-base-commit: 7f269ba85a5d8acdfa3d5a651fcdb7d078d5e8a1
+ pkgs/development/libraries/glib/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 8fb12fc0203a..7d7df5c312c2 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -1,5 +1,5 @@
+ { config, lib, stdenv, fetchurl, gettext, meson, ninja, pkg-config, perl, python3
+-, libiconv, zlib, libffi, pcre, libelf, gnome, libselinux, bash, gnum4, gtk-doc, docbook_xsl, docbook_xml_dtd_45
++, libiconv, zlib, libffi, pcre, libelf, gnome, libselinux, bash, gnum4, gtk-doc, docbook_xsl, docbook_xml_dtd_45, libxslt
+ # use util-linuxMinimal to avoid circular dependency (util-linux, systemd, glib)
+ , util-linuxMinimal ? null
+ , buildPackages
+@@ -124,7 +124,7 @@ stdenv.mkDerivation rec {
+     (buildPackages.meson.override {
+       withDarwinFrameworksGtkDocPatch = stdenv.isDarwin;
+     })
+-    ninja pkg-config perl python3 gettext gtk-doc docbook_xsl docbook_xml_dtd_45 libxml2
++    ninja pkg-config perl python3 gettext gtk-doc docbook_xsl docbook_xml_dtd_45 libxml2 libxslt
+   ];
+ 
+   propagatedBuildInputs = [ zlib libffi gettext libiconv ];
+@@ -135,6 +135,8 @@ stdenv.mkDerivation rec {
+     "-Dgtk_doc=${boolToString (stdenv.hostPlatform == stdenv.buildPlatform)}"
+     "-Dnls=enabled"
+     "-Ddevbindir=${placeholder "dev"}/bin"
++  ] ++ optionals (!stdenv.isDarwin) [
++    "-Dman=true"                # broken on Darwin
+   ];
+ 
+   NIX_CFLAGS_COMPILE = toString [
+@@ -171,6 +173,15 @@ stdenv.mkDerivation rec {
+     cp -r ${buildPackages.glib.devdoc} $devdoc
+   '';
+ 
++  # Move man pages to the same output as their binaries (needs to be
++  # done after preFixupHooks which moves man pages too - in
++  # _multioutDocs)
++  postFixup = ''
++    for i in $dev/bin/*; do
++      moveToOutput "share/man/man1/''${i##*/}.1.*" "$dev"
++    done
++  '';
++
+   checkInputs = [ tzdata desktop-file-utils shared-mime-info ];
+ 
+   preCheck = optionalString doCheck ''
