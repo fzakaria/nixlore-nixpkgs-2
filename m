@@ -1,15 +1,40 @@
-From: "gkb" <gkb@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] Merge master into staging-next
-Date: Tue, 19 Jul 2022 04:50:06 +0000
-Message-ID: <182043.patch.265121ef549b@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python310Packages.transmission-rpc: 3.3.2 -> 3.4.0
+Date: Tue, 19 Jul 2022 04:50:07 +0000
+Message-ID: <182043.patch.282ac9121fbd@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/265121ef549be513ffddda5e69704238691649b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/282ac9121fbd772ff461d16bc57ccdb8e8db8d84
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 265121ef549be513ffddda5e69704238691649b9 is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/transmission-rpc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/transmission-rpc/default.nix b/pkgs/development/python-modules/transmission-rpc/default.nix
+index 2788d0ec8cb8..96df7bdbcf3d 100644
+--- a/pkgs/development/python-modules/transmission-rpc/default.nix
++++ b/pkgs/development/python-modules/transmission-rpc/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "transmission-rpc";
+-  version = "3.3.2";
++  version = "3.4.0";
+   disabled = pythonOlder "3.6";
+ 
+   format = "pyproject";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "Trim21";
+     repo = "transmission-rpc";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-GkhNOKatT/hJFw1l1xrf43jtgxvJ+WVvhz83Oe0MZ6w=";
++    sha256 = "sha256-O+VimSIVsO4P7v+8HHdYujaKpPx4FV8bF/Nn4EHP2vo=";
+   };
+ 
+   # remove once upstream has tagged version with dumped typing-extensions
