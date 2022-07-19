@@ -1,15 +1,40 @@
-From: "gkb" <gkb@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] Merge pull request #195330 from r-ryantm/auto-update/minio-client
-Date: Tue, 19 Jul 2022 04:50:15 +0000
-Message-ID: <182043.patch.796d4cc2abd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] rust-analyzer-unwrapped: 2022-10-03 -> 2022-10-10
+Date: Tue, 19 Jul 2022 04:50:16 +0000
+Message-ID: <182043.patch.2182ed706469@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/796d4cc2abd7e8b76be12208fe849bee25a2d8a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/2182ed7064699d395f07177295ba835eb672750f
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 796d4cc2abd7e8b76be12208fe849bee25a2d8a1 is a merge and has no patch of its own.]
+---
+ pkgs/development/tools/rust/rust-analyzer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
+index 71d397b6a5bb..056b15fc18ae 100644
+--- a/pkgs/development/tools/rust/rust-analyzer/default.nix
++++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
+@@ -12,14 +12,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rust-analyzer-unwrapped";
+-  version = "2022-10-03";
+-  cargoSha256 = "sha256-G6eCAlcsyRIuq0uOwosLO4ZrSAQvwDi36bkARjDQXSA=";
++  version = "2022-10-10";
++  cargoSha256 = "sha256-9ykD9CMvrg6WG2jyKDNdkzZejla7WCXgAxuLGGrx62g=";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang";
+     repo = "rust-analyzer";
+     rev = version;
+-    sha256 = "sha256-mVf9fjQbtYbrVvQSaJOCwArWIvXHrXqVVUhP0x9ZcVY=";
++    sha256 = "sha256-Ssoxr1ggoPsvFBsCWNQTleYLOTqx6hFKFvktzGDC51A=";
+   };
+ 
+   cargoBuildFlags = [ "--bin" "rust-analyzer" "--bin" "rust-analyzer-proc-macro-srv" ];
