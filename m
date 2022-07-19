@@ -1,49 +1,17 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/rust/lib: make arch and os functions respect target JSON
-Date: Tue, 19 Jul 2022 23:03:28 +0000
-Message-ID: <182147.patch.b49c1ce29f34@nixpkgs.nixlore.dev>
-In-Reply-To: <182147@nixpkgs.nixlore.dev>
-References: <182147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.62.0 -> 1.62.1
+Date: Tue, 19 Jul 2022 23:06:03 +0000
+Message-ID: <182140.c1189634732@nixpkgs.nixlore.dev>
+In-Reply-To: <182140@nixpkgs.nixlore.dev>
+References: <182140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182147/commits/b49c1ce29f34a503a9e11038a156729ad7bf1fde
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182140#issuecomment-1189634732
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 39811b1da9fb1c97c65ff09dd27dc3a68e6d4e65)
----
- pkgs/build-support/rust/lib/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
-index 24adcf2cb4e2..34aaa8c516a9 100644
---- a/pkgs/build-support/rust/lib/default.nix
-+++ b/pkgs/build-support/rust/lib/default.nix
-@@ -3,12 +3,14 @@
- rec {
-   # https://doc.rust-lang.org/reference/conditional-compilation.html#target_arch
-   toTargetArch = platform:
--    if platform.isAarch32 then "arm"
-+    /**/ if platform ? rustc.platform then platform.rustc.platform.arch
-+    else if platform.isAarch32 then "arm"
-     else platform.parsed.cpu.name;
- 
-   # https://doc.rust-lang.org/reference/conditional-compilation.html#target_os
-   toTargetOs = platform:
--    if platform.isDarwin then "macos"
-+    /**/ if platform ? rustc.platform then platform.rustc.platform.os or "none"
-+    else if platform.isDarwin then "macos"
-     else platform.parsed.kernel.name;
- 
-   # Returns the name of the rust target, even if it is custom. Adjustments are
-@@ -31,7 +33,7 @@ rec {
-   # Returns the name of the rust target if it is standard, or the json file
-   # containing the custom target spec.
-   toRustTargetSpec = platform:
--    if (platform.rustc or {}) ? platform
-+    if platform ? rustc.platform
-     then builtins.toFile (toRustTarget platform + ".json") (builtins.toJSON platform.rustc.platform)
-     else toRustTarget platform;
- }
+Built:
+- `fd` on `x86_64-darwin`
+- `fd`, `firefox`, `thunderbird` on `x86_64-linux`
