@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] rust-analyzer-unwrapped: 2022-10-03 -> 2022-10-10
-Date: Tue, 19 Jul 2022 04:50:16 +0000
-Message-ID: <182043.patch.2182ed706469@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python310Packages.wallbox: 0.4.9 -> 0.4.10
+Date: Tue, 19 Jul 2022 04:50:17 +0000
+Message-ID: <182043.patch.b0b4b047ae6e@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/2182ed7064699d395f07177295ba835eb672750f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/b0b4b047ae6eb03f907ca705db02559953c467b7
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/rust-analyzer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/wallbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-index 71d397b6a5bb..056b15fc18ae 100644
---- a/pkgs/development/tools/rust/rust-analyzer/default.nix
-+++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/wallbox/default.nix b/pkgs/development/python-modules/wallbox/default.nix
+index 20896da9d222..8e0fa5311283 100644
+--- a/pkgs/development/python-modules/wallbox/default.nix
++++ b/pkgs/development/python-modules/wallbox/default.nix
+@@ -9,13 +9,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "rust-analyzer-unwrapped";
--  version = "2022-10-03";
--  cargoSha256 = "sha256-G6eCAlcsyRIuq0uOwosLO4ZrSAQvwDi36bkARjDQXSA=";
-+  version = "2022-10-10";
-+  cargoSha256 = "sha256-9ykD9CMvrg6WG2jyKDNdkzZejla7WCXgAxuLGGrx62g=";
+ buildPythonPackage rec {
+   pname = "wallbox";
+-  version = "0.4.9";
++  version = "0.4.10";
  
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "rust-analyzer";
-     rev = version;
--    sha256 = "sha256-mVf9fjQbtYbrVvQSaJOCwArWIvXHrXqVVUhP0x9ZcVY=";
-+    sha256 = "sha256-Ssoxr1ggoPsvFBsCWNQTleYLOTqx6hFKFvktzGDC51A=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "90e664cf7d99eb1baf20a9ff5fd415dfa14ddafabcefd606e15b5bcd25f969e9";
++    sha256 = "sha256-+LJ0ggRUXFfqmiDbIF2ZWL6qsE6gOzp5OKMFSY3dGG0=";
    };
  
-   cargoBuildFlags = [ "--bin" "rust-analyzer" "--bin" "rust-analyzer-proc-macro-srv" ];
+   propagatedBuildInputs = [
