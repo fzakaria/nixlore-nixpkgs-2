@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wafw00f: 2.1.0 -> 2.2.0
-Date: Tue, 19 Jul 2022 10:28:27 +0000
-Message-ID: <182033.merged.1658226507@nixpkgs.nixlore.dev>
-In-Reply-To: <182033@nixpkgs.nixlore.dev>
-References: <182033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.safety: 2.0.0 -> 2.1.1
+Date: Tue, 19 Jul 2022 10:29:14 +0000
+Message-ID: <182008.r1043197229@nixpkgs.nixlore.dev>
+In-Reply-To: <182008@nixpkgs.nixlore.dev>
+References: <182008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182008#pullrequestreview-1043197229
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76ab9c0da850397366905cecd9fbea44beda0f1c.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
