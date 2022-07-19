@@ -1,27 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode, vscodium: 1.68.1 -> 1.69.1
-Date: Tue, 19 Jul 2022 10:46:53 +0000
-Message-ID: <181682.rc924346586@nixpkgs.nixlore.dev>
-In-Reply-To: <181682.patch.81c37cf5f249@nixpkgs.nixlore.dev>
-References: <181682@nixpkgs.nixlore.dev> <181682.patch.81c37cf5f249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/github-runner: add PAT support
+Date: Tue, 19 Jul 2022 10:48:24 +0000
+Message-ID: <181823.rc924347948@nixpkgs.nixlore.dev>
+In-Reply-To: <181823.patch.68a101f5d266@nixpkgs.nixlore.dev>
+References: <181823@nixpkgs.nixlore.dev> <181823.patch.68a101f5d266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181682#discussion_r924346586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181823#discussion_r924347948
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-> @@ -14,11 +14,11 @@ let
-> [...]
-> -    aarch64-darwin = "0mnj3lckpqwb3kmg7x7r34idaxyhy55gpiiyj0gmpqp8hp0ai5sc";
-> -    armv7l-linux = "0cvvigzmqp21jxwdfpkspdj7sva9bj977f9689qgb012kqvy41b2";
-> +    x86_64-linux = "0nsqrhijx5ic467fk2d803x93yazjkybg9cwmkk2l343fdg86kyq";
-> +    x86_64-darwin = "0hxafssjjx4gvbqpra517ar8dik5hkrnzx54v89g8p6s7kzkp1j0";
-> +    aarch64-linux = "1sl3w17a0j4b6rgl3xkna34i24s5ig8fs8kh2ysigb34h2izjdwi";
-> +    aarch64-darwin = "08wqiplyb16s7nvhlik7307jm3jznq7g611bp01q12bkxfa3bpp8";
-> +    armv7l-linux = "0vzl70545dplvd7nkl5g8x7mninjv3bkdp6d2ww6g2hdbdx0hlhr";
->    }.${system};
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -338,7 +338,7 @@
+>    ./services/continuous-integration/hail.nix
+>    ./services/continuous-integration/hercules-ci-agent/default.nix
+>    ./services/continuous-integration/hydra/default.nix
+> -  ./services/continuous-integration/github-runner.nix
+> +  ./services/continuous-integration/github-runner/default.nix
 
-Same here
+default.nix can be dropped
