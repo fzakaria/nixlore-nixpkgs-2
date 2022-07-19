@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] perlPackages.MinionBackendSQLite: 5.0.4 -> 5.0.6
-Date: Tue, 19 Jul 2022 13:30:13 +0000
-Message-ID: <182093.patch.33f153db807f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] perlPackages.MinionBackendmysql: 0.21 -> 1.000
+Date: Tue, 19 Jul 2022 13:30:14 +0000
+Message-ID: <182093.patch.27b68fc26a86@nixpkgs.nixlore.dev>
 In-Reply-To: <182093@nixpkgs.nixlore.dev>
 References: <182093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182093/commits/33f153db807fa77bc7da245d6c2de9df209803de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182093/commits/27b68fc26a8616857de882096ae04be4b3a0a94c
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c7f7b2462fa8..9b8d4cc7fd0e 100644
+index 9b8d4cc7fd0e..ec641049fb93 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14078,10 +14078,10 @@ let
+@@ -14095,10 +14095,10 @@ let
  
-   MinionBackendSQLite = buildPerlModule {
-     pname = "Minion-Backend-SQLite";
--    version = "5.0.4";
-+    version = "5.0.6";
+   MinionBackendmysql = buildPerlPackage {
+     pname = "Minion-Backend-mysql";
+-    version = "0.21";
++    version = "1.000";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DB/DBOOK/Minion-Backend-SQLite-v5.0.4.tar.gz";
--      sha256 = "0xhcsxm3x5v9azmyy12wiwlbpiisq06hgj3yf9ggqx8fp9jqppb1";
-+      url = "mirror://cpan/authors/id/D/DB/DBOOK/Minion-Backend-SQLite-v5.0.6.tar.gz";
-+      sha256 = "sha256-/uDUEe9WsAkru8BTN5InaH3hQZUoy2t0T3U9vcH7FNk=";
+-      url = "mirror://cpan/authors/id/P/PR/PREACTION/Minion-Backend-mysql-0.21.tar.gz";
+-      sha256 = "0dbq0pmyjcrmdjpsrkr1pxvzvdphn6mb6lk5yyyhm380prwrjahn";
++      url = "mirror://cpan/authors/id/P/PR/PREACTION/Minion-Backend-mysql-1.000.tar.gz";
++      sha256 = "sha256-cGS+CHHxmbSwTl1yQprfNbLkr2qHGorM0Mm1wqP9E00=";
      };
-     buildInputs = [ ModuleBuildTiny ];
-     propagatedBuildInputs = [ Minion MojoSQLite ];
+     buildInputs = [ Testmysqld ];
+     propagatedBuildInputs = [ Minion Mojomysql ];
