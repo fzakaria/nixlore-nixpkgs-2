@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python310Packages.typed-settings: 1.1.0 -> 1.1.1
-Date: Tue, 19 Jul 2022 04:50:08 +0000
-Message-ID: <182043.patch.f859f274b18f@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] tilt: 0.30.8 -> 0.30.9
+Date: Tue, 19 Jul 2022 04:50:09 +0000
+Message-ID: <182043.patch.8f2f7c109725@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/f859f274b18f4434050efcf043a9e5c009105790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/8f2f7c1097258ee2ed91a85c33a40ad4963ae6c8
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/typed-settings/default.nix | 4 ++--
+ pkgs/applications/networking/cluster/tilt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typed-settings/default.nix b/pkgs/development/python-modules/typed-settings/default.nix
-index 8d04df43efeb..81ca0bfd0bf3 100644
---- a/pkgs/development/python-modules/typed-settings/default.nix
-+++ b/pkgs/development/python-modules/typed-settings/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
+index 9245a5439147..339564f52a04 100644
+--- a/pkgs/applications/networking/cluster/tilt/default.nix
++++ b/pkgs/applications/networking/cluster/tilt/default.nix
+@@ -5,13 +5,13 @@ buildGoModule rec {
+   /* Do not use "dev" as a version. If you do, Tilt will consider itself
+     running in development environment and try to serve assets from the
+     source tree, which is not there once build completes.  */
+-  version = "0.30.8";
++  version = "0.30.9";
  
- buildPythonPackage rec {
-   pname = "typed-settings";
--  version = "1.1.0";
-+  version = "1.1.1";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Ja2ZLqzJSSvK5hIMhayMztJta/Jc3tmb2tzdlxageAs=";
-+    sha256 = "sha256-fbo4oj84j7Vkz2V6B/EqoyRl9OutSpm5Ko9Tctu2DYM=";
+   src = fetchFromGitHub {
+     owner  = "tilt-dev";
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "sha256-dVaLeooTEiKYWp9CmEcSFOunLyJecB8jR9LIKRO8b9g=";
++    sha256 = "sha256-vZthFaIsgpZ2aap9kRSH//AHHnOpekPIkwpz9Tt0lI4=";
    };
+   vendorSha256 = null;
  
-   nativeBuildInputs = [
