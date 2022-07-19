@@ -1,36 +1,33 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_072/100]_jasmin-compiler:_2022.04.0_=E2=86=92_2022.09.0?=
-Date: Tue, 19 Jul 2022 04:49:49 +0000
-Message-ID: <182043.patch.91d1eb9f2a9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] plib: patch for CVE-2021-38714
+Date: Tue, 19 Jul 2022 04:49:50 +0000
+Message-ID: <182043.patch.b2f0054dd0a8@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/91d1eb9f2a9c4e3c9d68a59f6c0cada8c63d5340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/b2f0054dd0a8644956b5cf27e132eb06d696237a
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/jasmin-compiler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/plib/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/compilers/jasmin-compiler/default.nix b/pkgs/development/compilers/jasmin-compiler/default.nix
-index 140de4245192..bca3a166af39 100644
---- a/pkgs/development/compilers/jasmin-compiler/default.nix
-+++ b/pkgs/development/compilers/jasmin-compiler/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/plib/default.nix b/pkgs/development/libraries/plib/default.nix
+index da95f9ef698c..49c50ed7bdc5 100644
+--- a/pkgs/development/libraries/plib/default.nix
++++ b/pkgs/development/libraries/plib/default.nix
+@@ -20,6 +20,10 @@ stdenv.mkDerivation rec {
+       url = "https://sources.debian.net/data/main/p/plib/1.8.5-7/debian/patches/05_CVE-2012-4552.diff";
+       sha256 = "0b6cwdwii5b5vy78sbw5cw1s96l4jyzr4dk69v63pa0wwi2b5dki";
+     })
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/p/plib/1.8.5-13/debian/patches/08_CVE-2021-38714.patch";
++      sha256 = "sha256-3f1wZn0QqK/hPWCg1KEzbB95IGoxBjLZoCOFlW98t5w=";
++    })
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "jasmin-compiler";
--  version = "2022.04.0";
-+  version = "2022.09.0";
- 
-   src = fetchurl {
-     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${version}/jasmin-compiler-v${version}.tar.bz2";
--    sha256 = "sha256:0yf3lp469m8jdpqmqq3sw3h8l3psrzdp134wp3l1q31j3akskn2s";
-+    sha256 = "sha256-QiOnDhh1VI5c6AZ4/uwLdGBkP76HxN4cfnPJD4R2hlA=";
-   };
- 
-   sourceRoot = "jasmin-compiler-v${version}/compiler";
+   propagatedBuildInputs = [
