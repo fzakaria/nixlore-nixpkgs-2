@@ -1,15 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/rust/lib: make arch and os functions respect target JSON
-Date: Tue, 19 Jul 2022 23:03:28 +0000
-Message-ID: <182031.c1189633204@nixpkgs.nixlore.dev>
-In-Reply-To: <182031@nixpkgs.nixlore.dev>
-References: <182031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 3.3.19 -> 3.3.21
+Date: Tue, 19 Jul 2022 23:04:52 +0000
+Message-ID: <181794.c1189634034@nixpkgs.nixlore.dev>
+In-Reply-To: <181794@nixpkgs.nixlore.dev>
+References: <181794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182031#issuecomment-1189633204
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181794#issuecomment-1189634034
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #182147 for `release-22.05`.
+Causes hash mismatches on darwin.
+
+https://hydra.nixos.org/build/184058421
+https://hydra.nixos.org/log/wjd1q2m75xf1x8hq35cvcl1gsb6xm54y-source.drv
