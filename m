@@ -1,116 +1,41 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "eigengrau" <eigengrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgit2-glib: 1.0.0.1 -> 1.1.0
-Date: Tue, 19 Jul 2022 05:59:54 +0000
-Message-ID: <182052.patch.01db7451da68@nixpkgs.nixlore.dev>
-In-Reply-To: <182052@nixpkgs.nixlore.dev>
-References: <182052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] forge-mtg: init at 1.6.53
+Date: Tue, 19 Jul 2022 06:02:56 +0000
+Message-ID: <182053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182052/commits/01db7451da68b9a66829ad5b737bf27273927737
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182053
+X-GitHub-Login: eigengrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libgit2-glib/-/compare/v1.0.0.1...v1.1.0
+###### Description of changes
 
-- Format the expression.
-- Reorder the attributes to more conventional order.
-- Build API docs.
-- Split outputs.
-- Correct license.
+[Forge](https://www.slightlymagic.net/forum/viewforum.php?f=26) is an implementation of the game “Magic: the Gathering” that features single- and multiplayer with rule enforcement.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../libraries/libgit2-glib/default.nix        | 65 +++++++++++++------
- 1 file changed, 46 insertions(+), 19 deletions(-)
-
-diff --git a/pkgs/development/libraries/libgit2-glib/default.nix b/pkgs/development/libraries/libgit2-glib/default.nix
-index 2cd1be1fff2b..917fc831ab4b 100644
---- a/pkgs/development/libraries/libgit2-glib/default.nix
-+++ b/pkgs/development/libraries/libgit2-glib/default.nix
-@@ -1,15 +1,56 @@
--{ lib, stdenv, fetchurl, gnome, meson, ninja, pkg-config, vala, libssh2
--, gtk-doc, gobject-introspection, libgit2, glib, python3 }:
-+{ stdenv
-+, lib
-+, fetchurl
-+, gnome
-+, meson
-+, ninja
-+, pkg-config
-+, vala
-+, libssh2
-+, gtk-doc
-+, gobject-introspection
-+, gi-docgen
-+, libgit2
-+, glib
-+, python3
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libgit2-glib";
--  version = "1.0.0.1";
-+  version = "1.1.0";
-+
-+  outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "RgpdaTaVDKCNLYUYv8kMErsYfPbmdN5xX3BV/FgQK1c=";
-+    sha256 = "w43XV12vgUHh5CIzOldfr2XzySEMCOg+mBuI3UG/HvM=";
-   };
- 
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    vala
-+    gtk-doc
-+    gobject-introspection
-+    gi-docgen
-+  ];
-+
-+  propagatedBuildInputs = [
-+    # Required by libgit2-glib-1.0.pc
-+    libgit2
-+    glib
-+  ];
-+
-+  buildInputs = [
-+    libssh2
-+    python3.pkgs.pygobject3 # this should really be a propagated input of python output
-+  ];
-+
-+  mesonFlags = [
-+    "-Dgtk_doc=true"
-+  ];
-+
-   postPatch = ''
-     for f in meson_vapi_link.py meson_python_compile.py; do
-       chmod +x $f
-@@ -24,24 +65,10 @@ stdenv.mkDerivation rec {
-     };
-   };
- 
--  nativeBuildInputs = [
--    meson ninja pkg-config vala gtk-doc gobject-introspection
--  ];
--
--  propagatedBuildInputs = [
--    # Required by libgit2-glib-1.0.pc
--    libgit2 glib
--  ];
--
--  buildInputs = [
--    libssh2
--    python3.pkgs.pygobject3 # this should really be a propagated input of python output
--  ];
--
-   meta = with lib; {
-     description = "A glib wrapper library around the libgit2 git access library";
-     homepage = "https://wiki.gnome.org/Projects/Libgit2-glib";
--    license = licenses.lgpl21;
-+    license = licenses.lgpl21Plus;
-     maintainers = teams.gnome.members;
-     platforms = platforms.linux;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/182053
+base-commit: c1cab18503f28ee7d79222731b50cc8038b21b9e
