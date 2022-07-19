@@ -1,246 +1,321 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] darwin.apple_sdk.frameworks: replace print-reexports with rewrite-tbd
-Date: Tue, 19 Jul 2022 14:08:43 +0000
-Message-ID: <182094.patch.ca61b7a48d45@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] darwin.print-reexports: drop; use rewrite-tbd instead
+Date: Tue, 19 Jul 2022 14:08:44 +0000
+Message-ID: <182094.patch.8e24473ce4e5@nixpkgs.nixlore.dev>
 In-Reply-To: <182094@nixpkgs.nixlore.dev>
 References: <182094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182094/commits/ca61b7a48d45702b32e2d17dc016b52dde9a4992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182094/commits/8e24473ce4e58d0538c0e23ee048f0fb65a3612d
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/apple-sdk/default.nix | 90 +++++++++++--------
- .../apple-source-releases/objc4/default.nix   | 10 ++-
- pkgs/top-level/darwin-packages.nix            |  1 -
- 3 files changed, 63 insertions(+), 38 deletions(-)
+ .../darwin/print-reexports/default.nix        |  17 --
+ .../os-specific/darwin/print-reexports/main.c | 213 ------------------
+ .../darwin/print-reexports/setup-hook.sh      |  19 --
+ pkgs/stdenv/darwin/default.nix                |   5 -
+ pkgs/top-level/darwin-packages.nix            |   2 -
+ 5 files changed, 256 deletions(-)
+ delete mode 100644 pkgs/os-specific/darwin/print-reexports/default.nix
+ delete mode 100644 pkgs/os-specific/darwin/print-reexports/main.c
+ delete mode 100644 pkgs/os-specific/darwin/print-reexports/setup-hook.sh
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
-index 773b418707c2..7c3e632cf3f5 100644
---- a/pkgs/os-specific/darwin/apple-sdk/default.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, xar, cpio, pkgs, python3, pbzx, lib, darwin-stubs, print-reexports }:
-+{ stdenv, buildPackages, fetchurl, xar, cpio, pkgs, python3, pbzx, lib, darwin-stubs }:
- 
- let
-   # sadly needs to be exported because security_tool needs it
-@@ -48,13 +48,28 @@ let
-     };
-   };
- 
--  mkFrameworkSubs = name: deps:
-+  standardFrameworkPath = name: private:
-+    "/System/Library/${lib.optionalString private "Private"}Frameworks/${name}.framework";
-+
-+  mkDepsRewrites = deps:
-   let
--    deps' = deps // { "${name}" = placeholder "out"; };
--    substArgs = lib.concatMap (x: [ "--subst-var-by" x deps'."${x}" ]) (lib.attrNames deps');
--  in lib.escapeShellArgs substArgs;
-+    mergeRewrites = x: y: {
-+      prefix = lib.mergeAttrs (x.prefix or {}) (y.prefix or {});
-+      const = lib.mergeAttrs (x.const or {}) (y.const or {});
-+    };
-+
-+    rewriteArgs = { prefix ? {}, const ? {} }: lib.concatLists (
-+      (lib.mapAttrsToList (from: to: [ "-p" "${from}:${to}" ]) prefix) ++
-+      (lib.mapAttrsToList (from: to: [ "-c" "${from}:${to}" ]) const)
-+    );
-+
-+    rewrites = depList: lib.fold mergeRewrites {}
-+      (map (dep: dep.tbdRewrites)
-+        (lib.filter (dep: dep ? tbdRewrites) depList));
-+  in
-+    lib.escapeShellArgs (rewriteArgs (rewrites (builtins.attrValues deps)));
- 
--  framework = name: deps: stdenv.mkDerivation {
-+  framework = name: deps: stdenv.mkDerivation (finalAttrs: {
-     name = "apple-framework-${name}";
- 
-     dontUnpack = true;
-@@ -64,7 +79,7 @@ let
- 
-     disallowedRequisites = [ sdk ];
- 
--    nativeBuildInputs = [ print-reexports ];
-+    nativeBuildInputs = [ buildPackages.darwin.rewrite-tbd ];
- 
-     extraTBDFiles = [];
- 
-@@ -142,22 +157,15 @@ let
-       done
- 
-       # Fix and check tbd re-export references
--      find $out -name '*.tbd' | while read tbd; do
-+      chmod u+w -R $out
-+      while IFS= read -r -d $'\0' tbd; do
-         echo "Fixing re-exports in $tbd"
--        substituteInPlace "$tbd" ${mkFrameworkSubs name deps}
+diff --git a/pkgs/os-specific/darwin/print-reexports/default.nix b/pkgs/os-specific/darwin/print-reexports/default.nix
+deleted file mode 100644
+index 740bcb48ef59..000000000000
+--- a/pkgs/os-specific/darwin/print-reexports/default.nix
++++ /dev/null
+@@ -1,17 +0,0 @@
+-{ lib, stdenv, libyaml }:
 -
--        echo "Checking re-exports in $tbd"
--        print-reexports "$tbd" | while read target; do
--          local expected="''${target%.dylib}.tbd"
--          if ! [ -e "$expected" ]; then
--            echo -e "Re-export missing:\n\t$target\n\t(expected $expected)"
--            echo -e "While processing\n\t$tbd"
--            exit 1
--          else
--            echo "Re-exported target $target ok"
--          fi
--        done
--      done
-+        rewrite-tbd \
-+          -p ${standardFrameworkPath name false}/:$out/Library/Frameworks/${name}.framework/ \
-+          ${mkDepsRewrites deps} \
-+          -r ${builtins.storeDir} \
-+          "$tbd"
-+      done < <(find "$out" -type f -name '*.tbd' -print0)
-     '';
- 
-     propagatedBuildInputs = builtins.attrValues deps;
-@@ -173,14 +181,20 @@ let
-       "/System/Library/Frameworks/${name}.framework/${name}"
-     ];
- 
-+    passthru = {
-+      tbdRewrites = {
-+        prefix."${standardFrameworkPath name false}/" = "${finalAttrs.finalPackage}/Library/Frameworks/${name}.framework/";
-+      };
-+    };
-+
-     meta = with lib; {
-       description = "Apple SDK framework ${name}";
-       maintainers = with maintainers; [ copumpkin ];
-       platforms   = platforms.darwin;
-     };
--  };
-+  });
- 
--  tbdOnlyFramework = name: { private ? true }: stdenv.mkDerivation {
-+  tbdOnlyFramework = name: { private ? true }: stdenv.mkDerivation (finalAttrs: {
-     name = "apple-framework-${name}";
-     dontUnpack = true;
-     installPhase = ''
-@@ -203,7 +217,13 @@ let
- 
-       # NOTE there's no re-export checking here, this is probably wrong
-     '';
--  };
-+
-+    passthru = {
-+      tbdRewrites = {
-+        prefix."${standardFrameworkPath name private}/" = "${finalAttrs.finalPackage}/Library/Frameworks/${name}.framework/";
-+      };
-+    };
-+  });
- in rec {
-   libs = {
-     xpc = stdenv.mkDerivation {
-@@ -265,42 +285,42 @@ in rec {
-   };
- 
-   overrides = super: {
--    AppKit = lib.overrideDerivation super.AppKit (drv: {
-+    AppKit = super.AppKit.overrideAttrs (drv: {
-       __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps or [] ++ [
-         "/System/Library/PrivateFrameworks/"
-       ];
-     });
- 
--    Carbon = lib.overrideDerivation super.Carbon (drv: {
-+    Carbon = super.Carbon.overrideAttrs (drv: {
-       extraTBDFiles = [ "Versions/A/Frameworks/HTMLRendering.framework/Versions/A/HTMLRendering.tbd" ];
-     });
- 
--    CoreFoundation = lib.overrideDerivation super.CoreFoundation (drv: {
-+    CoreFoundation = super.CoreFoundation.overrideAttrs (drv: {
-       setupHook = ./cf-setup-hook.sh;
-     });
- 
--    CoreMedia = lib.overrideDerivation super.CoreMedia (drv: {
-+    CoreMedia = super.CoreMedia.overrideAttrs (drv: {
-       __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps or [] ++ [
-         "/System/Library/Frameworks/CoreImage.framework"
-       ];
-     });
- 
--    CoreMIDI = lib.overrideDerivation super.CoreMIDI (drv: {
-+    CoreMIDI = super.CoreMIDI.overrideAttrs (drv: {
-       __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps or [] ++ [
-         "/System/Library/PrivateFrameworks/"
-       ];
-       setupHook = ./private-frameworks-setup-hook.sh;
-     });
- 
--    IMServicePlugIn = lib.overrideDerivation super.IMServicePlugIn (drv: {
-+    IMServicePlugIn = super.IMServicePlugIn.overrideAttrs (drv: {
-       extraTBDFiles = [ "Versions/A/Frameworks/IMServicePlugInSupport.framework/Versions/A/IMServicePlugInSupport.tbd" ];
-     });
- 
--    Security = lib.overrideDerivation super.Security (drv: {
-+    Security = super.Security.overrideAttrs (drv: {
-       setupHook = ./security-setup-hook.sh;
-     });
- 
--    QuartzCore = lib.overrideDerivation super.QuartzCore (drv: {
-+    QuartzCore = super.QuartzCore.overrideAttrs (drv: {
-       installPhase = drv.installPhase + ''
-         f="$out/Library/Frameworks/QuartzCore.framework/Headers/CoreImage.h"
-         substituteInPlace "$f" \
-@@ -308,14 +328,14 @@ in rec {
-       '';
-     });
- 
--    MetalKit = lib.overrideDerivation super.MetalKit (drv: {
-+    MetalKit = super.MetalKit.overrideAttrs (drv: {
-       installPhase = drv.installPhase + ''
-         mkdir -p $out/include/simd
-         cp ${lib.getDev sdk}/include/simd/*.h $out/include/simd/
-       '';
-     });
- 
--    WebKit = lib.overrideDerivation super.WebKit (drv: {
-+    WebKit = super.WebKit.overrideAttrs (drv: {
-       extraTBDFiles = [
-         "Versions/A/Frameworks/WebCore.framework/Versions/A/WebCore.tbd"
-         "Versions/A/Frameworks/WebKitLegacy.framework/Versions/A/WebKitLegacy.tbd"
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix b/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix
-index 2fc4afa77d9f..412181e1da63 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix
-@@ -1,6 +1,6 @@
- { appleDerivation, darwin-stubs }:
- 
--appleDerivation {
-+let self = appleDerivation {
-   phases = [ "unpackPhase" "installPhase" ];
- 
-   # Not strictly necessary, since libSystem depends on it, but it's nice to be explicit so we
-@@ -34,4 +34,10 @@ appleDerivation {
-     cp runtime/objc.h $out/include/objc/objc.h
-     cp runtime/runtime.h $out/include/objc/runtime.h
-   '';
+-stdenv.mkDerivation {
+-  name = "print-reexports";
+-  src = lib.sourceFilesBySuffices ./. [".c"];
+-
+-  buildInputs = [ libyaml ];
+-
+-  buildPhase = ''
+-    $CC -lyaml -o print-reexports main.c
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    mv print-reexports $out/bin
+-  '';
 -}
-+
-+  passthru = {
-+    tbdRewrites = {
-+      const."/usr/lib/libobjc.A.dylib" = "${self}/lib/libobjc.A.dylib";
-+    };
-+  };
-+}; in self
+diff --git a/pkgs/os-specific/darwin/print-reexports/main.c b/pkgs/os-specific/darwin/print-reexports/main.c
+deleted file mode 100644
+index e6ff527da966..000000000000
+--- a/pkgs/os-specific/darwin/print-reexports/main.c
++++ /dev/null
+@@ -1,213 +0,0 @@
+-/**
+- * Display the list of re-exported libraries from a TAPI v2 .tbd file, one per
+- * line on stdout.
+- *
+- * TAPI files are the equivalent of library files for the purposes of linking.
+- * Like dylib files, they may re-export other libraries. In upstream usage
+- * these refer to the absolute paths of dylibs, and are resolved to .tbd files
+- * in combination with the syslibroot option. In nixpkgs, the .tbd files refer
+- * directly to other .tbd files without a syslibroot. Note that each .tbd file
+- * contains an install name, so the re-exported path does not affect the final
+- * result.
+- *
+- * In nixpkgs each framework is a distinct store path and some frameworks
+- * re-export other frameworks. The re-exported names are rewritten to refer to
+- * the store paths of dependencies via textual substitution. This utility is
+- * used to emit every file that is listed as a re-exported library, which
+- * allows the framework builder to verify their existence.
+- */
+-
+-#include <stdio.h>
+-#include <sys/errno.h>
+-#include <yaml.h>
+-
+-#define LOG(str, ...) fprintf(stderr, "%s", str)
+-
+-#define LOGF(...) fprintf(stderr, __VA_ARGS__)
+-
+-static yaml_node_t *get_mapping_entry(yaml_document_t *document, yaml_node_t *mapping, const char *name) {
+-  if (!mapping) {
+-    fprintf(stderr, "get_mapping_entry: mapping is null\n");
+-    return NULL;
+-  }
+-
+-  for (
+-      yaml_node_pair_t *pair = mapping->data.mapping.pairs.start;
+-      pair < mapping->data.mapping.pairs.top;
+-      ++pair
+-  ) {
+-    yaml_node_t *key = yaml_document_get_node(document, pair->key);
+-
+-    if (!key) {
+-      LOGF("key (%d) is null\n", pair->key);
+-      return NULL;
+-    }
+-
+-    if (key->type != YAML_SCALAR_NODE) {
+-      LOG("get_mapping_entry: key is not a scalar\n");
+-      return NULL;
+-    }
+-
+-    if (strncmp((const char *)key->data.scalar.value, name, key->data.scalar.length) != 0) {
+-      continue;
+-    }
+-
+-    return yaml_document_get_node(document, pair->value);
+-  }
+-
+-  return NULL;
+-}
+-
+-static int emit_reexports_v2(yaml_document_t *document) {
+-  yaml_node_t *root = yaml_document_get_root_node(document);
+-
+-  yaml_node_t *exports = get_mapping_entry(document, root, "exports");
+-
+-  if (!exports) {
+-    return 1;
+-  }
+-
+-  if (exports->type != YAML_SEQUENCE_NODE) {
+-    LOG("value is not a sequence\n");
+-    return 0;
+-  }
+-
+-  for (
+-      yaml_node_item_t *export = exports->data.sequence.items.start;
+-      export < exports->data.sequence.items.top;
+-      ++export
+-  ) {
+-    yaml_node_t *export_node = yaml_document_get_node(document, *export);
+-
+-    yaml_node_t *reexports = get_mapping_entry(document, export_node, "re-exports");
+-
+-    if (!reexports) {
+-      continue;
+-    }
+-
+-    if (reexports->type != YAML_SEQUENCE_NODE) {
+-      LOG("re-exports is not a sequence\n");
+-      return 0;
+-    }
+-
+-    for (
+-        yaml_node_item_t *reexport = reexports->data.sequence.items.start;
+-        reexport < reexports->data.sequence.items.top;
+-        ++reexport
+-    ) {
+-      yaml_node_t *val = yaml_document_get_node(document, *reexport);
+-
+-      if (val->type != YAML_SCALAR_NODE) {
+-        LOG("item is not a scalar\n");
+-        return 0;
+-      }
+-
+-      fwrite(val->data.scalar.value, val->data.scalar.length, 1, stdout);
+-      putchar('\n');
+-    }
+-  }
+-
+-  return 1;
+-}
+-
+-static int emit_reexports_v4(yaml_document_t *document) {
+-  yaml_node_t *root = yaml_document_get_root_node(document);
+-  yaml_node_t *reexports = get_mapping_entry(document, root, "reexported-libraries");
+-
+-  if (!reexports) {
+-    return 1;
+-  }
+-
+-  if (reexports->type != YAML_SEQUENCE_NODE) {
+-    LOG("value is not a sequence\n");
+-    return 0;
+-  }
+-
+-  for (
+-      yaml_node_item_t *entry = reexports->data.sequence.items.start;
+-      entry < reexports->data.sequence.items.top;
+-      ++entry
+-  ) {
+-    yaml_node_t *entry_node = yaml_document_get_node(document, *entry);
+-
+-    yaml_node_t *libs = get_mapping_entry(document, entry_node, "libraries");
+-
+-    if (!libs) {
+-      continue;
+-    }
+-
+-    if (libs->type != YAML_SEQUENCE_NODE) {
+-      LOG("libraries is not a sequence\n");
+-      return 0;
+-    }
+-
+-    for (
+-        yaml_node_item_t *lib = libs->data.sequence.items.start;
+-        lib < libs->data.sequence.items.top;
+-        ++lib
+-    ) {
+-      yaml_node_t *val = yaml_document_get_node(document, *lib);
+-
+-      if (val->type != YAML_SCALAR_NODE) {
+-        LOG("item is not a scalar\n");
+-        return 0;
+-      }
+-
+-      fwrite(val->data.scalar.value, val->data.scalar.length, 1, stdout);
+-      putchar('\n');
+-    }
+-  }
+-
+-  return 1;
+-}
+-
+-int main(int argc, char **argv) {
+-  int result = 0;
+-
+-  if (argc != 2) {
+-    fprintf(stderr, "Invalid usage\n");
+-    result = 2;
+-    goto done;
+-  }
+-
+-  FILE *f = fopen(argv[1], "r");
+-  if (!f) {
+-    perror("opening input file");
+-    result = errno;
+-    goto done;
+-  }
+-
+-  yaml_parser_t yaml_parser;
+-  if (!yaml_parser_initialize(&yaml_parser)) {
+-    fprintf(stderr, "Failed to initialize yaml parser\n");
+-    result = 1;
+-    goto err_file;
+-  }
+-
+-  yaml_parser_set_input_file(&yaml_parser, f);
+-
+-  yaml_document_t yaml_document;
+-
+-  if(!yaml_parser_load(&yaml_parser, &yaml_document)) {
+-    fprintf(stderr, "Failed to load yaml file\n");
+-    result = 1;
+-    goto err_yaml;
+-  }
+-
+-  // Try both, only fail if one reports an error.  A lack of re-exports is not
+-  // considered an error.
+-  int ok = 1;
+-  ok = ok && emit_reexports_v2(&yaml_document);
+-  ok = ok && emit_reexports_v4(&yaml_document);
+-
+-  result = !ok;
+-
+-err_yaml:
+-  yaml_parser_delete(&yaml_parser);
+-
+-err_file:
+-  fclose(f);
+-
+-done:
+-  return result;
+-}
+diff --git a/pkgs/os-specific/darwin/print-reexports/setup-hook.sh b/pkgs/os-specific/darwin/print-reexports/setup-hook.sh
+deleted file mode 100644
+index 9efb00aeb4dc..000000000000
+--- a/pkgs/os-specific/darwin/print-reexports/setup-hook.sh
++++ /dev/null
+@@ -1,19 +0,0 @@
+-fixupOutputHooks+=('checkTbdReexports')
+-
+-checkTbdReexports() {
+-  local dir="$1"
+-
+-  while IFS= read -r -d $'\0' tbd; do
+-    echo "checkTbdRexports: checking re-exports in $tbd"
+-    while read -r target; do
+-      local expected="${target%.dylib}.tbd"
+-      if ! [ -e "$expected" ]; then
+-        echo -e "Re-export missing:\n\t'$target'\n\t(expected '$expected')"
+-        echo -e "While processing\n\t'$tbd'"
+-        exit 1
+-      else
+-        echo "Re-exported target '$target' ok"
+-      fi
+-    done < <(print-reexports "$tbd")
+-  done < <(find $prefix -type f -name '*.tbd' -print0)
+-}
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 768d4f6ed3ca..1636dd4c6eb4 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -252,11 +252,6 @@ rec {
+            ln -s ${bootstrapTools}/bin/codesign $out/bin
+         '';
+ 
+-        print-reexports = self.runCommandLocal "bootstrap-stage0-print-reexports" { } ''
+-          mkdir -p $out/bin
+-          ln -s ${bootstrapTools}/bin/print-reexports $out/bin
+-        '';
+-
+         rewrite-tbd = self.runCommandLocal "bootstrap-stage0-rewrite-tbd" { } ''
+           mkdir -p $out/bin
+           ln -s ${bootstrapTools}/bin/rewrite-tbd $out/bin
 diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 220c4d2ed170..a62499d09813 100644
+index a62499d09813..63c6ff2e8f0a 100644
 --- a/pkgs/top-level/darwin-packages.nix
 +++ b/pkgs/top-level/darwin-packages.nix
-@@ -34,7 +34,6 @@ lib.makeScopeWithSplicing splicePackages newScope otherSplices (_: {}) (spliced:
+@@ -104,8 +104,6 @@ impure-cmds // appleSourcePackages // chooseLibs // {
  
-   # macOS 10.12 SDK
-   apple_sdk_10_12 = pkgs.callPackage ../os-specific/darwin/apple-sdk {
--    inherit (buildPackages.darwin) print-reexports;
-     inherit (self) darwin-stubs;
-   };
+   darwin-stubs = callPackage ../os-specific/darwin/darwin-stubs { };
  
+-  print-reexports = callPackage ../os-specific/darwin/print-reexports { };
+-
+   rewrite-tbd = callPackage ../os-specific/darwin/rewrite-tbd { };
+ 
+   checkReexportsHook = pkgs.makeSetupHook {
