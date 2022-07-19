@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.screenlogicpy: 0.5.4 -> 0.5.5
-Date: Tue, 19 Jul 2022 10:41:06 +0000
-Message-ID: <181984.merged.1658227266@nixpkgs.nixlore.dev>
-In-Reply-To: <181984@nixpkgs.nixlore.dev>
-References: <181984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt515: fix on darwin
+Date: Tue, 19 Jul 2022 10:41:25 +0000
+Message-ID: <182035.c1188895912@nixpkgs.nixlore.dev>
+In-Reply-To: <182035@nixpkgs.nixlore.dev>
+References: <182035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181984
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182035#issuecomment-1188895912
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55ba79640e26efbd04efcc83b4abe81d477faa54.
+Ah, just finished a nixpkgs-review >.<
+
+Result of `nixpkgs-review pr 182035` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- libsForQt515.qtbase
