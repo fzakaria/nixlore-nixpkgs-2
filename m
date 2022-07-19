@@ -1,46 +1,40 @@
-From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] metals: remove client specific wrappers
-Date: Tue, 19 Jul 2022 12:00:42 +0000
-Message-ID: <182087.patch.f49a09b5a2ef@nixpkgs.nixlore.dev>
-In-Reply-To: <182087@nixpkgs.nixlore.dev>
-References: <182087@nixpkgs.nixlore.dev>
+Subject: redis-7.0.4 build failure
+Date: Tue, 19 Jul 2022 12:07:21 +0000
+Message-ID: <182088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182087/commits/f49a09b5a2effde9bc1cdbab8133935a9ab3b9ea
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182088
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/metals/default.nix | 15 ---------------
- 1 file changed, 15 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build redis on master
 
-diff --git a/pkgs/development/tools/metals/default.nix b/pkgs/development/tools/metals/default.nix
-index 4154eb4623ee..27e8ec08752a 100644
---- a/pkgs/development/tools/metals/default.nix
-+++ b/pkgs/development/tools/metals/default.nix
-@@ -29,23 +29,8 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     mkdir -p $out/bin
- 
--    # This variant is not targeted at any particular client, clients are
--    # expected to declare their supported features in initialization options.
-     makeWrapper ${jre}/bin/java $out/bin/metals \
-       --add-flags "${extraJavaOpts} -cp $CLASSPATH scala.meta.metals.Main"
--
--    # Further variants targeted at clients with featuresets pre-set.
--    makeWrapper ${jre}/bin/java $out/bin/metals-emacs \
--      --add-flags "${extraJavaOpts} -Dmetals.client=emacs -cp $CLASSPATH scala.meta.metals.Main"
--
--    makeWrapper ${jre}/bin/java $out/bin/metals-vim \
--      --add-flags "${extraJavaOpts} -Dmetals.client=coc.nvim -cp $CLASSPATH scala.meta.metals.Main"
--
--    makeWrapper ${jre}/bin/java $out/bin/metals-vim-lsc \
--      --add-flags "${extraJavaOpts} -Dmetals.client=vim-lsc -cp $CLASSPATH scala.meta.metals.Main"
--
--    makeWrapper ${jre}/bin/java $out/bin/metals-sublime \
--      --add-flags "${extraJavaOpts} -Dmetals.client=sublime -cp $CLASSPATH scala.meta.metals.Main"
-   '';
- 
-   meta = with lib; {
+### Build log
+[build.log](https://github.com/NixOS/nixpkgs/files/9140853/build.log)
+
+### Additional context
+Discovered by building the nextcloud NixOS test in #182067
+
+### Notify maintainers
+
+@berdario @globin @marsam
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.10, NixOS, 22.05 (Quokka), 22.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - nixpkgs: `/etc/src/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/182088
