@@ -1,61 +1,75 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 23.0.6 -> 23.0.7
-Date: Tue, 19 Jul 2022 11:49:52 +0000
-Message-ID: <182067.c1188955776@nixpkgs.nixlore.dev>
-In-Reply-To: <182067@nixpkgs.nixlore.dev>
-References: <182067@nixpkgs.nixlore.dev>
+Subject: k3s: support HA cluster
+Date: Tue, 19 Jul 2022 11:56:53 +0000
+Message-ID: <182085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182067#issuecomment-1188955776
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182085
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS test failed.
+### Describe the bug
+While trying to set up a NixOS HA k3s cluster, I found this: https://github.com/NixOS/nixpkgs/blob/c8585bf4a88d6ec2b659cf5fd02a10cac2d31c82/nixos/modules/services/cluster/k3s/default.nix#L34-L55
 
-Cannot build redis-7.0.4 on master:
+Notice how it says that those options only make sense for an agent? [It's not true](https://rancher.com/docs/k3s/latest/en/installation/ha-embedded/). Otherwise, how are we supposed to build a HA cluster? (With 3 or more servers)
+
+### Expected behavior
+There should be a documented path towards building an HA cluster.
+
+### Additional context
+Embedded etcd is these days the default storage endpoint for k3s. This means that HA clusters are supported out of the box.
+
+For NixOS, all I had to do is deploy this module on all servers:
+```nix
+firstServer: firstServerEndpoint: host: {
+  services.k3s.enable = true;
+  environment.systemPackages = [pkgs.k3s];
+  services.k3s.extraFlags = "--secrets-encryption ${
+    if host == firstServer
+    then "--cluster-init"
+    else ""
+  }";
+  networking.firewall.allowedTCPPorts = [6443];
+
+  # These work fine for servers, no matter what option docs say
+  services.k3s.token = "mySecretToken";
+  services.k3s.serverAddr =
+    if host == firstServer
+    then ""
+    else firstServerEndpoint;
+
+  # This is important for server nodes to reach each other
+  networking.firewall.allowedTCPPortRanges = [
+    {
+      from = 2379;
+      to = 2380;
+    }
+  ];
+}
 ```
-[...]
-redis> !!! WARNING The following tests failed:
-redis> *** [err]: replica buffer don't induce eviction in tests/unit/maxmemory.tcl
-redis> Expected 24624 > 2*1024*1024 (context: type eval line 78 cmd {assert {$slave_buf > 2*1024*1024} } proc ::test)
-redis> *** [TIMEOUT]: clients state report follows.
-redis> Cleanup: may take some time... OK
-error: build of '/nix/store/bh3vhvsjnhq16idixwj75vfnaip5m7y8-redis-7.0.4.drv' failed: builder for '/nix/store/bh3vhvsjnhq16idixwj75vfnaip5m7y8-redis-7.0.4.drv' failed with exit code 1;
-       last 10 log lines:
-       >   119 seconds - integration/replication
-       >   129 seconds - integration/aof-multi-part
-       >   196 seconds - integration/replication-psync
-       >
-       > !!! WARNING The following tests failed:
-       >
-       > *** [err]: replica buffer don't induce eviction in tests/unit/maxmemory.tcl
-       > Expected 24624 > 2*1024*1024 (context: type eval line 78 cmd {assert {$slave_buf > 2*1024*1024} } proc ::test)
-       > *** [TIMEOUT]: clients state report follows.
-       > Cleanup: may take some time... OK
-       For full logs, run 'nix log /nix/store/bh3vhvsjnhq16idixwj75vfnaip5m7y8-redis-7.0.4.drv'.
-error: builder for '/nix/store/bh3vhvsjnhq16idixwj75vfnaip5m7y8-redis-7.0.4.drv' failed with exit code 1;
-       last 10 log lines:
-       >   119 seconds - integration/replication
-       >   129 seconds - integration/aof-multi-part
-       >   196 seconds - integration/replication-psync
-       >
-       > !!! WARNING The following tests failed:
-       >
-       > *** [err]: replica buffer don't induce eviction in tests/unit/maxmemory.tcl
-       > Expected 24624 > 2*1024*1024 (context: type eval line 78 cmd {assert {$slave_buf > 2*1024*1024} } proc ::test)
-       > *** [TIMEOUT]: clients state report follows.
-       > Cleanup: may take some time... OK
-       For full logs, run 'nix log /nix/store/bh3vhvsjnhq16idixwj75vfnaip5m7y8-redis-7.0.4.drv'.
-error: 1 dependencies of derivation '/nix/store/5ilmjj0mwjyzirvd64z170b8ywjhjab7-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/hf642qjsrgainkgsjpkg8k008cjjvfv4-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/754l7n1yb1kmvq2nl59fk3d86pxvd9df-unit-redis.service.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/7nz5s91dba1nyyn54jnrhmap6amlb602-nixos-system-nextcloud-22.11pre-git.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/xyi4klmw8fy96avslsp4r8d85nc8c3h3-nixos-system-nextcloud-22.11pre-git.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/gwbkj2x1n65ysabi4a5614p7y5xxklp3-nixos-vm.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/xgq8lhs0rv2r4hi72rw6hqwwfys9zm89-nixos-vm.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/4f4mgvfcif44gdqdmpwjy1dcag0jkh1n-nixos-test-driver-nextcloud-with-postgresql-and-redis.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/h5c0cxclik0grv15j7jnyls2q4xcdc52-nixos-test-driver-nextcloud-with-postgresql-and-redis.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/mrv2xsxkqqjvnvqhqs4idyh8nbpssgdd-vm-test-run-nextcloud-with-postgresql-and-redis.drv' failed to build
+Another key point is [the etcd port range that has to be open for multiple servers to join together](https://rancher.com/docs/k3s/latest/en/installation/installation-requirements/#networking). [The wiki](https://nixos.wiki/wiki/K3s) doesn't mention that.
+
+Finally, if you're deploying in parallel (NixOps or similar), not-first nodes (agents or servers) can have a race condition waiting for the 1st server to be available. It'd be nice to be able to configure those services to wait automatically for some kind of socket availability (maybe defined as a systemd unit?).
+
+### Notify maintainers
+
+@euank @mic92 @superherointj
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.54, NixOS, 22.05 (Quokka), 22.05.20220710.cf034a8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
+@moduon MT-904
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/182085
