@@ -1,23 +1,35 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager doesn't start up automatically when NetworkManager-wait-online is disabled
-Date: Tue, 19 Jul 2022 16:28:47 +0000
-Message-ID: <181237.c1189305651@nixpkgs.nixlore.dev>
-In-Reply-To: <181237@nixpkgs.nixlore.dev>
-References: <181237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mate: reformat nix expressions and use git repository to list versions for the update script
+Date: Tue, 19 Jul 2022 16:31:35 +0000
+Message-ID: <181225.rc924720950@nixpkgs.nixlore.dev>
+In-Reply-To: <181225.rc924340409@nixpkgs.nixlore.dev>
+References: <181225@nixpkgs.nixlore.dev> <181225.rc924340409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181237#issuecomment-1189305651
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181225#discussion_r924720950
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi! Sorry from the NixOS Wiki page I can not see what we should do. The example with flakes seems to test the branch `pipewireldpath`, and includes some `pipewire` specific configuration settings. Maybe we could improve the Wiki page?
+> diff --git a/pkgs/desktops/mate/libmatemixer/default.nix b/pkgs/desktops/mate/libmatemixer/default.nix
+> @@ -1,6 +1,14 @@
+> [...]
+> +, stdenv
+> +, fetchurl
+> +, pkg-config
+> +, gettext
+> +, glib
+> +, alsaSupport ? stdenv.isLinux
+> +, alsa-lib
+> +, pulseaudioSupport ? config.pulseaudio or true
 
-yes since its an example
+> pulseaudio only works on linux. Also config.pulseaudio is mostly undocumented and not well defined.
+> 
+> Changing it to stdenv.isLinux makes darwin support easier.
 
-> Anyways, I saw that the PR was merged a few hours ago, so I guess it works!
+But it would be more restrictive, as the global configuration to enable/disable pulseaudio would be ignored.
 
-i only tested it by running the tests with `nix build -f . "nixosTests.networking.scripted"` 
+Maybe `config.pulseaudio or stdenv.isLinux` is a better default.
 
-though all of those already worked before
+Or even `config.pulseaudio or stdenv.isLinux or false`.
