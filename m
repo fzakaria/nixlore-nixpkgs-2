@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-tasks: 2.9.1 -> 2.10.0
-Date: Tue, 19 Jul 2022 10:32:34 +0000
-Message-ID: <181989.merged.1658226754@nixpkgs.nixlore.dev>
-In-Reply-To: <181989@nixpkgs.nixlore.dev>
-References: <181989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-firestore: 2.5.3 -> 2.6.0
+Date: Tue, 19 Jul 2022 10:32:52 +0000
+Message-ID: <181986.r1043201460@nixpkgs.nixlore.dev>
+In-Reply-To: <181986@nixpkgs.nixlore.dev>
+References: <181986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181986#pullrequestreview-1043201460
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0cbae6bf078b1badcfff4f9b17f9c414f50549d.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
