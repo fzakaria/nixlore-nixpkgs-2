@@ -1,39 +1,40 @@
 From: "gkb" <gkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_047/100]_terraform-providers.ksyun:_1.3.54_=E2=86=92_1.3?= =?utf-8?q?.55?=
-Date: Tue, 19 Jul 2022 04:49:24 +0000
-Message-ID: <182043.patch.3c22ee3fd0ad@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_048/100]_terraform-providers.libvirt:_0.6.14_=E2=86=92_0?= =?utf-8?q?.7.0?=
+Date: Tue, 19 Jul 2022 04:49:25 +0000
+Message-ID: <182043.patch.a54bf00865f2@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/3c22ee3fd0ad7e39544af76e6c34f6effb421244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/a54bf00865f2f297b3b0157d8cbd1509e56c8d3d
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d0961f87256a..d4a48e1f8766 100644
+index d4a48e1f8766..72e4895f001d 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -623,13 +623,13 @@
-     "version": "3.10.0"
+@@ -659,13 +659,13 @@
+     "version": "2.9.3"
    },
-   "ksyun": {
--    "hash": "sha256-y7F6eCyiYVtiBaHCaZyUUPAE9GkKo/m/OY98EeBd8DU=",
-+    "hash": "sha256-sfvmDByxAQbbdPHb9l5tIT5dyu8eA3r63i5FZJYEYTI=",
-     "owner": "kingsoftcloud",
-     "provider-source-address": "registry.terraform.io/kingsoftcloud/ksyun",
-     "repo": "terraform-provider-ksyun",
--    "rev": "v1.3.54",
-+    "rev": "v1.3.55",
-     "vendorHash": "sha256-miHKAz+ONXtuC1DNukcyZbbaYReY69dz9Zk6cJdORdQ=",
--    "version": "1.3.54"
-+    "version": "1.3.55"
+   "libvirt": {
+-    "hash": "sha256-PmaGBKAaOInLId6r6D29YOedqEA1EreVvI1oRtegPfQ=",
++    "hash": "sha256-j5EcxmkCyHwbXzvJ9lfQBRBYa3SbrKc3kbt1KZTm0gY=",
+     "owner": "dmacvicar",
+     "provider-source-address": "registry.terraform.io/dmacvicar/libvirt",
+     "repo": "terraform-provider-libvirt",
+-    "rev": "v0.6.14",
+-    "vendorHash": "sha256-yrz6o2iEAVtc8+dn+KNAGaGy5TtfFMrL4I9sff7SAM8=",
+-    "version": "0.6.14"
++    "rev": "v0.7.0",
++    "vendorHash": "sha256-4jAJf2FC83NdH4t1l7EA26yQ0pqteWmTIyrZDJdi7fg=",
++    "version": "0.7.0"
    },
-   "kubectl": {
-     "hash": "sha256-UkUwWi7Z9cSMyZakD6JxMl+qdczAYfZQgwroCUjFIUM=",
+   "linode": {
+     "hash": "sha256-gysdJOGUmhwFoRpR0Yp2p/Vjb69k+fDzcWatOgA+/AQ=",
