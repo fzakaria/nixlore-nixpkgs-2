@@ -1,53 +1,75 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] dive: fix build on aarch64-darwin
-Date: Tue, 19 Jul 2022 15:57:37 +0000
-Message-ID: <182106.patch.1131c38b3b9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] noti: bump golang.org/x/sys
+Date: Tue, 19 Jul 2022 15:57:38 +0000
+Message-ID: <182106.patch.df5c71b008ca@nixpkgs.nixlore.dev>
 In-Reply-To: <182106@nixpkgs.nixlore.dev>
 References: <182106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182106/commits/1131c38b3b9bb49c0ad8ffed7c83708544852ab6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182106/commits/df5c71b008ca914712c1f9c73f51f722f1ca12c3
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/dive/default.nix | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/noti/default.nix | 36 ++++++++++++++++++++++++--------
+ 1 file changed, 27 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/dive/default.nix b/pkgs/development/tools/dive/default.nix
-index d6217671b0c1..0d19a1071dcf 100644
---- a/pkgs/development/tools/dive/default.nix
-+++ b/pkgs/development/tools/dive/default.nix
-@@ -1,4 +1,13 @@
--{ lib, stdenv, buildGoModule, fetchFromGitHub, pkg-config, btrfs-progs, gpgme, lvm2 }:
-+{ lib
-+, stdenv
+diff --git a/pkgs/tools/misc/noti/default.nix b/pkgs/tools/misc/noti/default.nix
+index c964a8872f83..ac3ff7a59b70 100644
+--- a/pkgs/tools/misc/noti/default.nix
++++ b/pkgs/tools/misc/noti/default.nix
+@@ -1,7 +1,13 @@
+-{ stdenv, lib, buildGoPackage, fetchFromGitHub
+-, Cocoa ? null }:
+-
+-buildGoPackage rec {
++{ stdenv
++, lib
 +, buildGoModule
 +, fetchFromGitHub
-+, fetchpatch
-+, pkg-config
-+, btrfs-progs
-+, gpgme
-+, lvm2
++, fetchurl
++, Cocoa
++, installShellFiles
 +}:
++
++buildGoModule rec {
+   pname = "noti";
+   version = "3.5.0";
  
- buildGoModule rec {
-   pname = "dive";
-@@ -11,7 +20,14 @@ buildGoModule rec {
-     sha256 = "sha256-1pmw8pUlek5FlI1oAuvLSqDow7hw5rw86DRDZ7pFAmA=";
+@@ -12,17 +18,29 @@ buildGoPackage rec {
+     sha256 = "12r9wawwl6x0rfv1kahwkamfa0pjq24z60az9pn9nsi2z1rrlwkd";
    };
  
--  vendorSha256 = "sha256-0gJ3dAPoilh3IWkuesy8geNsuI1T0DN64XvInc9LvlM=";
+-  buildInputs = lib.optional stdenv.isDarwin Cocoa;
 +  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/wagoodman/dive/commit/fe9411c414418d839a8638bb9a12ccfc892b5845.patch";
-+      sha256 = "sha256-c0TcUQ87CeOiXHoTQ3z/04i72aDr403DL7fIbXTJ9cY=";
++    # update golang.org/x/sys to fix building on aarch64-darwin
++    # using fetchurl because fetchpatch breaks the patch
++    (fetchurl {
++      url = "https://github.com/variadico/noti/commit/a90bccfdb2e6a0adc2e92f9a4e7be64133832ba9.patch";
++      sha256 = "sha256-vSAwuAR9absMSFqGOlzmRZoOGC/jpkmh8CMCVjeleUo=";
 +    })
 +  ];
+ 
+-  goPackagePath = "github.com/variadico/noti";
++  vendorSha256 = null;
 +
-+  vendorSha256 = "sha256-YPkEei7d7mXP+5FhooNoMDARQLosH2fdSaLXGZ5C27o=";
++  nativeBuildInputs = [ installShellFiles ];
++
++  buildInputs = lib.optional stdenv.isDarwin Cocoa;
  
-   nativeBuildInputs = [ pkg-config ];
+   ldflags = [
+-    "-X ${goPackagePath}/internal/command.Version=${version}"
++    "-s"
++    "-w"
++    "-X github.com/variadico/noti/internal/command.Version=${version}"
+   ];
  
+   postInstall = ''
+-    install -Dm444 -t $out/share/man/man1 $src/docs/man/*.1
+-    install -Dm444 -t $out/share/man/man5 $src/docs/man/*.5
++    installManPage docs/man/*
+   '';
+ 
+   meta = with lib; {
