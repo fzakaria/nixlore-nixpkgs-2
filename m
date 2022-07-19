@@ -1,15 +1,35 @@
-From: "gkb" <gkb@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] Merge pull request #195194 from anthonyroussel/thrift_0_17_0
-Date: Tue, 19 Jul 2022 04:49:14 +0000
-Message-ID: <182043.patch.94716867c3ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] nixopsUnstable: remove hacky override of pythonOutputDistPhase
+Date: Tue, 19 Jul 2022 04:49:15 +0000
+Message-ID: <182043.patch.1d8fe07ab9a4@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/94716867c3ab5b0ec58f3de2f5722ea221bfdd14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/1d8fe07ab9a46998429782a18d8c5fba0aa55184
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 94716867c3ab5b0ec58f3de2f5722ea221bfdd14 is a merge and has no patch of its own.]
+poetry2nix is completely opting out of this hook and hence it's a non-issue.
+---
+ pkgs/applications/networking/cluster/nixops/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/nixops/default.nix b/pkgs/applications/networking/cluster/nixops/default.nix
+index ab7afa921c82..a3ad35a4eabe 100644
+--- a/pkgs/applications/networking/cluster/nixops/default.nix
++++ b/pkgs/applications/networking/cluster/nixops/default.nix
+@@ -64,11 +64,6 @@ let
+ 
+               html=$(mktemp -d)
+               sphinx-build -b html -d $doc_cache doc/ $out/share/nixops/doc
+-
+-              # Override buggy nixpkgs function
+-              pythonOutputDistPhase() {
+-                echo "no-op output dist phase"
+-              }
+             '';
+ 
+           };
