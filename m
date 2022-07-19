@@ -1,31 +1,46 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] nixos/fwupd: Fix configuration file merging
-Date: Tue, 19 Jul 2022 04:49:34 +0000
-Message-ID: <182043.patch.bbbda58c4e99@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] ungoogled-chromium: 106.0.5249.91 -> 106.0.5249.103
+Date: Tue, 19 Jul 2022 04:49:35 +0000
+Message-ID: <182043.patch.00a62633db08@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/bbbda58c4e99601935728cc568874897d98221c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/00a62633db0819ebc0397a934d69bf57eb1a26c1
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/fwupd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/fwupd.nix b/nixos/modules/services/hardware/fwupd.nix
-index 1be2d49f9708..98f837bd7824 100644
---- a/nixos/modules/services/hardware/fwupd.nix
-+++ b/nixos/modules/services/hardware/fwupd.nix
-@@ -50,7 +50,7 @@ let
-     # to install it because it would create a cyclic dependency between
-     # the outputs. We also need to enable the remote,
-     # which should not be done by default.
--    mkIf cfg.enableTestRemote (enableRemote cfg.package.installedTests "fwupd-tests")
-+    if cfg.enableTestRemote then (enableRemote cfg.package.installedTests "fwupd-tests") else {}
-   );
- 
- in {
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index f63db845d583..46d4bd2b876c 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -45,9 +45,9 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "106.0.5249.91",
+-    "sha256": "16jlwzlfqdhhyajsxxrdfcqmh76ds8g1w4xd5mz3bdbd81mljh2p",
+-    "sha256bin64": "1cfhsar79f319417cx4blcg5hk7b7ix45r7vhrbbwla18p0jij5y",
++    "version": "106.0.5249.103",
++    "sha256": "0k2f3hc6mdmwzw9zzwcv6pnpibdz47a3xxkhfcvdki5gbag6cpr2",
++    "sha256bin64": "0bg6d9fv3ha7iql17nj8h22klbs3ls2nlvabczhh067mh3fpzf5x",
+     "deps": {
+       "gn": {
+         "version": "2022-08-11",
+@@ -56,8 +56,8 @@
+         "sha256": "13zks2z65kg7fzzsysq4mswd4bhhy3h7ycdrpxfilcvixx2n2gac"
+       },
+       "ungoogled-patches": {
+-        "rev": "106.0.5249.91-1",
+-        "sha256": "1cih72ay2gr9xjwwa8iw0wmpmfs4xm4200c4z04v7vi9sxadxnrd"
++        "rev": "106.0.5249.103-1",
++        "sha256": "00acfq9hsdjqqlxddr9lr45l4372mpqxj717qpf78z8iyrccjm23"
+       }
+     }
+   }
