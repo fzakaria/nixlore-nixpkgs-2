@@ -1,30 +1,19 @@
-From: "danc86" <danc86@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Openldap clients ignore system-wide LDAP client configuraiton in /etc/ldap.conf
-Date: Tue, 19 Jul 2022 09:13:35 +0000
-Message-ID: <181937.c1188803591@nixpkgs.nixlore.dev>
-In-Reply-To: <181937@nixpkgs.nixlore.dev>
-References: <181937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.24.2+k3s2 -> 1.24.3+k3s1
+Date: Tue, 19 Jul 2022 09:28:02 +0000
+Message-ID: <182050.c1188819616@nixpkgs.nixlore.dev>
+In-Reply-To: <182050@nixpkgs.nixlore.dev>
+References: <182050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181937#issuecomment-1188803591
-X-GitHub-Login: danc86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182050#issuecomment-1188819616
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I realised that changing `schemadir` is probably unwise. Not only does it break some other packages (like python-ldap) and some Nixos tests, it will also break any users who have configured slapd to refer to the schemas under `etc/schema`, as I myself have:
+Result of `nixpkgs-review pr 182050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-      children = {
-        "cn=schema".includes = [
-          "${pkgs.openldap}/etc/schema/core.ldif"
-          "${pkgs.openldap}/etc/schema/cosine.ldif"
-          "${pkgs.openldap}/etc/schema/inetorgperson.ldif"
-          "${pkgs.openldap}/etc/schema/nis.ldif"
-          ./files/openssh-lpk.ldif
-          #./files/pgpkeyowner.ldif
-        ];
-        ...
-```
+  1 package built:
 
-And changing `schemadir` is not necessary to fix the bug anyway. It seems that the approach of passing `sysconfdir` differently in compile and install works. I'll send a PR for it.
+- k3s
