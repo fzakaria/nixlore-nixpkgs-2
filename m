@@ -1,19 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/haskell: begin bringing back haskell documentation to the nixpkgs manual
-Date: Mon, 18 Jul 2022 21:43:21 +0000
-Message-ID: <126674.r1042559188@nixpkgs.nixlore.dev>
-In-Reply-To: <126674@nixpkgs.nixlore.dev>
-References: <126674@nixpkgs.nixlore.dev>
+Subject: Re: `interception-tools` service no longer working
+Date: Tue, 19 Jul 2022 03:44:12 +0000
+Message-ID: <126681.c1188561317@nixpkgs.nixlore.dev>
+In-Reply-To: <126681@nixpkgs.nixlore.dev>
+References: <126681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126674#pullrequestreview-1042559188
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126681#issuecomment-1188561317
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Absolutely great. Can‘t wait to see this merged so that we can all elaborate on it.
-
-Reviewed-by: maralorn <maralorn@users.noreply.github.com>
+https://discourse.nixos.org/t/troubleshooting-help-services-interception-tools/20389/5
