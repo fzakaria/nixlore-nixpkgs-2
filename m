@@ -1,15 +1,39 @@
-From: "gkb" <gkb@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] Merge pull request #195308 from r-ryantm/auto-update/cudatext
-Date: Tue, 19 Jul 2022 04:49:19 +0000
-Message-ID: <182043.patch.ddb112fa21d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] flexget: 3.3.32 -> 3.3.33
+Date: Tue, 19 Jul 2022 04:49:20 +0000
+Message-ID: <182043.patch.f8c5fbfb54d5@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/ddb112fa21d2b756b17b54982436780468d0cfac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/f8c5fbfb54d59a86ec2b9b401ba50834b4ca1d24
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ddb112fa21d2b756b17b54982436780468d0cfac is a merge and has no patch of its own.]
+---
+ pkgs/applications/networking/flexget/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+index 931cb683d3cb..110bcaa081a0 100644
+--- a/pkgs/applications/networking/flexget/default.nix
++++ b/pkgs/applications/networking/flexget/default.nix
+@@ -5,14 +5,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "flexget";
+-  version = "3.3.32";
++  version = "3.3.33";
+ 
+   # Fetch from GitHub in order to use `requirements.in`
+   src = fetchFromGitHub {
+     owner = "flexget";
+     repo = "flexget";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-AeEVsgJtg9QVSstliKNbwogbXKpVhL3VnnsnEqg27wc=";
++    hash = "sha256-dJdRGqHBPbdGrxqhOmQJSZmR+YacQCDKgu03WtrGqVA=";
+   };
+ 
+   postPatch = ''
