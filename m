@@ -1,8 +1,8 @@
 From: "tanshihaj" <tanshihaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qtbase: Fix build for aarch64-darwin
-Date: Tue, 19 Jul 2022 21:45:10 +0000
-Message-ID: <180327.closed.1658267110@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jul 2022 21:51:13 +0000
+Message-ID: <180327.reopened.1658267473@nixpkgs.nixlore.dev>
 In-Reply-To: <180327@nixpkgs.nixlore.dev>
 References: <180327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
