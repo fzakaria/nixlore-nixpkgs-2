@@ -1,38 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] makePkgconfigItem: init new function to generate pc files
-Date: Tue, 19 Jul 2022 01:18:18 +0000
-Message-ID: <178567.c1188490593@nixpkgs.nixlore.dev>
-In-Reply-To: <178567@nixpkgs.nixlore.dev>
-References: <178567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CuteMarkEd-NG: init at unstable-2021-07-29
+Date: Tue, 19 Jul 2022 06:38:22 +0000
+Message-ID: <178740.rc924114262@nixpkgs.nixlore.dev>
+In-Reply-To: <178740.rc914604624@nixpkgs.nixlore.dev>
+References: <178740@nixpkgs.nixlore.dev> <178740.rc914604624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178567#issuecomment-1188490593
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178740#discussion_r924114262
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-files which should be converted
+> diff --git a/pkgs/applications/office/cutemarked-ng/default.nix b/pkgs/applications/office/cutemarked-ng/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  buildInputs = [
+> +    qtwebengine
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace app/app.pro \
+> +      --replace '$$[QT_INSTALL_BINS]/lrelease' "lrelease"
+> +  '';
 
-```
-pkgs/development/libraries/v8/8_x.nix
-pkgs/development/libraries/leveldb/default.nix
-pkgs/development/libraries/wayland/default.nix
-pkgs/development/libraries/snappy/default.nix
-pkgs/development/libraries/v8/default.nix
-pkgs/development/libraries/dxflib/default.nix
-pkgs/development/libraries/lmdb/default.nix
-pkgs/development/libraries/science/math/tensorflow/bin.nix
-pkgs/development/libraries/science/math/openblas/default.nix
-pkgs/development/libraries/mesa/stubs.nix
-pkgs/development/web/nodejs/nodejs.nix
-pkgs/applications/misc/mupdf/default.nix
-pkgs/applications/misc/mupdf/1.17.nix
-pkgs/development/python-modules/tensorflow/default.nix
-pkgs/development/interpreters/lua-5/interpreter.nix
-pkgs/build-support/alternatives/lapack/default.nix
-pkgs/build-support/alternatives/blas/default.nix
-pkgs/misc/apulse/pressureaudio.nix
-``` 
+> I didn't remove it, I only moved it to a more standard location.
 
-`rg -C5 "cat.+pkgconfig.+\.pc"`
+Sorry，I misread it
