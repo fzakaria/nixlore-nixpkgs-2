@@ -1,15 +1,16 @@
-From: "sandangel" <sandangel@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 12.2.1-41615 -> 17.1.4-51567
-Date: Tue, 19 Jul 2022 17:08:30 +0000
-Message-ID: <179582.c1189344056@nixpkgs.nixlore.dev>
-In-Reply-To: <179582@nixpkgs.nixlore.dev>
-References: <179582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.61.0 -> 1.62.0
+Date: Tue, 19 Jul 2022 17:22:40 +0000
+Message-ID: <179782.c1189358360@nixpkgs.nixlore.dev>
+In-Reply-To: <179782@nixpkgs.nixlore.dev>
+References: <179782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179582#issuecomment-1189344056
-X-GitHub-Login: sandangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179782#issuecomment-1189358360
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 , hi, could you share the code? currently I already copied the module code into local folder. but I would like to remove that and somehow pull it from nix unstable branch.
+I would say, see if there is an update to these otherwise mark them as broken and ping the maintainer.
+Rust usually does not have many backwards compatibility problems so packages that break after an update are probably way behind in maintenance.
