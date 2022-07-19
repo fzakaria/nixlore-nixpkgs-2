@@ -1,49 +1,90 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum-ltc: 4.0.9.3 -> 4.2.2.1
-Date: Tue, 19 Jul 2022 09:34:06 +0000
-Message-ID: <182072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum-ltc: 4.0.9.3 -> 4.2.2.1
+Date: Tue, 19 Jul 2022 09:34:07 +0000
+Message-ID: <182072.patch.3cc2fa21dcc7@nixpkgs.nixlore.dev>
+In-Reply-To: <182072@nixpkgs.nixlore.dev>
+References: <182072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182072/commits/3cc2fa21dcc7a3e8f60966168a2d23a61c27bdd3
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
-- [x] signature matches:
-```
-gpg: Signature faite le dim 05 jun 2022 15:29:30 CEST
-gpg:                avec la clef RSA CAE1092AD3553FFD21C05DE36FC4C9F7F1BE8FEA
-gpg: vérification de la base de confiance
-gpg: marginals needed: 3  completes needed: 1  trust model: pgp
-gpg: profondeur : 0  valables :   3  signées :   0
-     confiance : 0 i., 0 n.d., 0 j., 0 m., 0 t., 3 u.
-gpg: Bonne signature de « pooler <pooler@litecoinpool.org> » [ultime]
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182072
-base-commit: e4849f4b33439c4cec6a5bba13d11bbc54084a45
+ pkgs/applications/misc/electrum/ltc.nix | 31 ++++---------------------
+ 1 file changed, 4 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/applications/misc/electrum/ltc.nix b/pkgs/applications/misc/electrum/ltc.nix
+index 5f65fd4a368a..c9332be23094 100644
+--- a/pkgs/applications/misc/electrum/ltc.nix
++++ b/pkgs/applications/misc/electrum/ltc.nix
+@@ -20,7 +20,7 @@
+ }:
+ 
+ let
+-  version = "4.0.9.3";
++  version = "4.2.2.1";
+ 
+   libsecp256k1_name =
+     if stdenv.isLinux then "libsecp256k1.so.0"
+@@ -36,7 +36,7 @@ let
+     owner = "pooler";
+     repo = "electrum-ltc";
+     rev = version;
+-    sha256 = "sha256-oZjQnrnj8nCaQjrIz8bWNt6Ib8Wu2ZMXHEPfCCy2fjk=";
++    sha256 = "sha256-qu72LIV07pgHqvKv+Kcw9ZmNk6IBz+4/vdJELlT5tE4=";
+ 
+     postFetch = ''
+       mv $out ./all
+@@ -44,19 +44,6 @@ let
+     '';
+   };
+ 
+-  py = python3.override {
+-    packageOverrides = self: super: {
+-
+-      aiorpcx = super.aiorpcx.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.18.7";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          sha256 = "1rswrspv27x33xa5bnhrkjqzhv0sknv5kd7pl1vidw9d2z4rx2l0";
+-        };
+-      });
+-    };
+-  };
+-
+ in
+ 
+ python3.pkgs.buildPythonApplication {
+@@ -65,7 +52,7 @@ python3.pkgs.buildPythonApplication {
+ 
+   src = fetchurl {
+     url = "https://electrum-ltc.org/download/Electrum-LTC-${version}.tar.gz";
+-    sha256 = "sha256-+oox0BGqkvj0OGOKJF8tUoKdsZFeffNb6rTF8E8mo08=";
++    sha256 = "sha256-7F28cve+HD5JDK5igfkGD/NvTCfA33g+DmQJ5mwPM9Q=";
+   };
+ 
+   postUnpack = ''
+@@ -73,19 +60,9 @@ python3.pkgs.buildPythonApplication {
+     cp -ar ${tests} $sourceRoot/electrum_ltc/tests
+   '';
+ 
+-  prePatch = ''
+-    substituteInPlace contrib/requirements/requirements.txt \
+-      --replace "dnspython>=2.0,<2.1" "dnspython>=2.0"
+-
+-    # according to upstream, this is fine
+-    # https://github.com/spesmilo/electrum/issues/7361
+-    substituteInPlace contrib/requirements/requirements.txt \
+-      --replace "qdarkstyle<2.9" "qdarkstyle>=2.7"
+-  '';
+-
+   nativeBuildInputs = lib.optionals enableQt [ wrapQtAppsHook ];
+ 
+-  propagatedBuildInputs = with py.pkgs; [
++  propagatedBuildInputs = with python3.pkgs; [
+     aiohttp
+     aiohttp-socks
+     aiorpcx
