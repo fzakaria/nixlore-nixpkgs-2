@@ -1,10 +1,12 @@
-From: "treed" <treed@users.noreply.github.com>
+From: "Ted Reed" <ted.reed@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] barman: patch out subprocess wrapper
-Date: Tue, 19 Jul 2022 21:58:15 +0000
-Message-ID: <182142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] barman: patch out subprocess wrapper
+Date: Tue, 19 Jul 2022 21:58:16 +0000
+Message-ID: <182142.patch.a05a338df5f4@nixpkgs.nixlore.dev>
+In-Reply-To: <182142@nixpkgs.nixlore.dev>
+References: <182142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182142/commits/a05a338df5f42676a64347122d9fe94e05e92f79
 X-GitHub-Login: treed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,31 +23,60 @@ Python, this internal wrapping is unnecessary, and so we patch it to
 execute the command directly.
 
 Fixes #135238
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182142
-base-commit: 78a498395ae41887abc7564b89ff701164611344
+ pkgs/tools/misc/barman/default.nix            |  4 +++
+ .../tools/misc/barman/unwrap-subprocess.patch | 30 +++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/misc/barman/unwrap-subprocess.patch
+
+diff --git a/pkgs/tools/misc/barman/default.nix b/pkgs/tools/misc/barman/default.nix
+index 4ad66a98ad5a..f3329e4f1fc5 100644
+--- a/pkgs/tools/misc/barman/default.nix
++++ b/pkgs/tools/misc/barman/default.nix
+@@ -13,6 +13,10 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "sha256-WLKtra1kNxvm4iO3NEhMNCSioHL9I8GIgkbtu95IyTQ=";
+   };
+ 
++  patches = [
++    ./unwrap-subprocess.patch
++  ];
++
+   checkInputs = with python3Packages; [
+     mock
+     python-snappy
+diff --git a/pkgs/tools/misc/barman/unwrap-subprocess.patch b/pkgs/tools/misc/barman/unwrap-subprocess.patch
+new file mode 100644
+index 000000000000..7dfd6529a293
+--- /dev/null
++++ b/pkgs/tools/misc/barman/unwrap-subprocess.patch
+@@ -0,0 +1,30 @@
++--- a/barman/command_wrappers.py
+++++ b/barman/command_wrappers.py
++@@ -1144,5 +1144,5 @@
++         # * pass the current configuration file with -c
++         # * set it quiet with -q
++-        self.command = [sys.executable, command, "-c", config, "-q", subcommand]
+++        self.command = [command, "-c", config, "-q", subcommand]
++         self.keep_descriptors = keep_descriptors
++         # Handle args for the sub-command (like the server name)
++
++--- a/tests/test_command_wrappers.py
+++++ a/tests/test_command_wrappers.py
++@@ -1595,5 +1595,4 @@
++         )
++         assert subprocess.command == [
++-            sys.executable,
++             sys.argv[0],
++             "-c",
++@@ -1622,5 +1621,4 @@
++         )
++         assert subprocess.command == [
++-            sys.executable,
++             "path/to/barman",
++             "-c",
++@@ -1644,5 +1642,4 @@
++ 
++         command = [
++-            sys.executable,
++             "path/to/barman",
++             "-c",
