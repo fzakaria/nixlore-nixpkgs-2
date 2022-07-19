@@ -1,15 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "0xnook" <0xnook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prusa-slicer: Simple STL file crashes PrusaSlicer
-Date: Tue, 12 Jul 2022 09:41:11 +0000
-Message-ID: <168358.closed.1657618871@nixpkgs.nixlore.dev>
-In-Reply-To: <168358@nixpkgs.nixlore.dev>
-References: <168358@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Frame
+Date: Tue, 19 Jul 2022 08:09:11 +0000
+Message-ID: <168384.c1188736877@nixpkgs.nixlore.dev>
+In-Reply-To: <168384@nixpkgs.nixlore.dev>
+References: <168384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168358
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168384#issuecomment-1188736877
+X-GitHub-Login: 0xnook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Package got added by #175379
