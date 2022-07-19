@@ -1,15 +1,41 @@
 From: "gkb" <gkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_045/100]_Merge_pull_request_#195314_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python310Package=E2=80=A6?=
-Date: Tue, 19 Jul 2022 04:49:22 +0000
-Message-ID: <182043.patch.bdde5da09f75@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_046/100]_terraform-providers.fortios:_1.15.0_=E2=86=92_1?= =?utf-8?q?.16.0?=
+Date: Tue, 19 Jul 2022 04:49:23 +0000
+Message-ID: <182043.patch.7f4114fd2edd@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/bdde5da09f7593e44fc39df28014088d239ecd3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/7f4114fd2edd6710d175db33a408dea6af3aea95
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bdde5da09f7593e44fc39df28014088d239ecd3a is a merge and has no patch of its own.]
+---
+ .../networking/cluster/terraform-providers/providers.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 47d7e2ccbced..d0961f87256a 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -403,14 +403,14 @@
+   },
+   "fortios": {
+     "deleteVendor": true,
+-    "hash": "sha256-jXaEGWt/O0Cv15ksFax571f6aoDhVpNZSbvbOFj6TZ4=",
++    "hash": "sha256-nvK5mbQdCB6lmdyhJbMS15eOER8eIAYv26mc1FCifXs=",
+     "owner": "fortinetdev",
+     "provider-source-address": "registry.terraform.io/fortinetdev/fortios",
+     "proxyVendor": true,
+     "repo": "terraform-provider-fortios",
+-    "rev": "v1.15.0",
+-    "vendorHash": "sha256-QsUJ9BqoCtMC9PpGzwlKvBn+BDlcjUR2rU9zx8FvLCk=",
+-    "version": "1.15.0"
++    "rev": "v1.16.0",
++    "vendorHash": "sha256-ZgVA2+2tu17dnAc51Aw3k6v8k7QosNTmFjFhmeknxa8=",
++    "version": "1.16.0"
+   },
+   "gandi": {
+     "hash": "sha256-uXZcYiNsBf5XsMjOjjQeNtGwLhTgYES1E9t63fBEI6Q=",
