@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] txr: 275 -> 278
-Date: Tue, 19 Jul 2022 18:27:32 +0000
-Message-ID: <181502.merged.1658255252@nixpkgs.nixlore.dev>
-In-Reply-To: <181502@nixpkgs.nixlore.dev>
-References: <181502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dotnet-sdk: 6.0.301 -> 6.0.400, refactor to streamline dotnet updates
+Date: Tue, 19 Jul 2022 18:28:20 +0000
+Message-ID: <181512.c1189419913@nixpkgs.nixlore.dev>
+In-Reply-To: <181512@nixpkgs.nixlore.dev>
+References: <181512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181502
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181512#issuecomment-1189419913
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f805950dc7dfcfd0fae5bfa4406089571c60f77.
+Hi, @mdarocha many packages fail to build with this PR. Tip: Run `nixpkgs-review`
