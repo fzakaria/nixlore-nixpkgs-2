@@ -1,46 +1,40 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] ungoogled-chromium: 106.0.5249.91 -> 106.0.5249.103
-Date: Tue, 19 Jul 2022 04:49:35 +0000
-Message-ID: <182043.patch.00a62633db08@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] elfutils: move libmicrohttpd to 0.9.71
+Date: Tue, 19 Jul 2022 04:49:36 +0000
+Message-ID: <182043.patch.e907371b6199@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/00a62633db0819ebc0397a934d69bf57eb1a26c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/e907371b6199c5ef77364aea81a57989d0e1edd0
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/tools/misc/elfutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index f63db845d583..46d4bd2b876c 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -45,9 +45,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "106.0.5249.91",
--    "sha256": "16jlwzlfqdhhyajsxxrdfcqmh76ds8g1w4xd5mz3bdbd81mljh2p",
--    "sha256bin64": "1cfhsar79f319417cx4blcg5hk7b7ix45r7vhrbbwla18p0jij5y",
-+    "version": "106.0.5249.103",
-+    "sha256": "0k2f3hc6mdmwzw9zzwcv6pnpibdz47a3xxkhfcvdki5gbag6cpr2",
-+    "sha256bin64": "0bg6d9fv3ha7iql17nj8h22klbs3ls2nlvabczhh067mh3fpzf5x",
-     "deps": {
-       "gn": {
-         "version": "2022-08-11",
-@@ -56,8 +56,8 @@
-         "sha256": "13zks2z65kg7fzzsysq4mswd4bhhy3h7ycdrpxfilcvixx2n2gac"
-       },
-       "ungoogled-patches": {
--        "rev": "106.0.5249.91-1",
--        "sha256": "1cih72ay2gr9xjwwa8iw0wmpmfs4xm4200c4z04v7vi9sxadxnrd"
-+        "rev": "106.0.5249.103-1",
-+        "sha256": "00acfq9hsdjqqlxddr9lr45l4372mpqxj717qpf78z8iyrccjm23"
-       }
-     }
-   }
+diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
+index 16989c13b825..60afcbf258a5 100644
+--- a/pkgs/development/tools/misc/elfutils/default.nix
++++ b/pkgs/development/tools/misc/elfutils/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl, fetchpatch, pkg-config, musl-fts
+ , musl-obstack, m4, zlib, zstd, bzip2, bison, flex, gettext, xz, setupDebugInfoDirs
+ , argp-standalone
+-, enableDebuginfod ? false, sqlite, curl, libmicrohttpd_0_9_70, libarchive
++, enableDebuginfod ? false, sqlite, curl, libmicrohttpd, libarchive
+ , gitUpdater
+ }:
+ 
+@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals enableDebuginfod [
+     sqlite
+     curl
+-    libmicrohttpd_0_9_70
++    libmicrohttpd
+     libarchive
+   ];
+ 
