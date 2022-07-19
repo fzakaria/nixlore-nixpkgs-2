@@ -1,19 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] txr: 275 -> 278
-Date: Tue, 19 Jul 2022 18:27:25 +0000
-Message-ID: <181502.r1043907069@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jul 2022 18:27:32 +0000
+Message-ID: <181502.merged.1658255252@nixpkgs.nixlore.dev>
 In-Reply-To: <181502@nixpkgs.nixlore.dev>
 References: <181502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181502#pullrequestreview-1043907069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181502
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into master as 9f805950dc7dfcfd0fae5bfa4406089571c60f77.
