@@ -1,16 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.61.0 -> 1.62.0
-Date: Tue, 19 Jul 2022 17:22:40 +0000
-Message-ID: <179782.c1189358360@nixpkgs.nixlore.dev>
-In-Reply-To: <179782@nixpkgs.nixlore.dev>
-References: <179782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] remove mkFlag usage where lib.enableFeature and/or lib.withFeature can be used
+Date: Tue, 19 Jul 2022 17:41:01 +0000
+Message-ID: <179611.merged.1658252461@nixpkgs.nixlore.dev>
+In-Reply-To: <179611@nixpkgs.nixlore.dev>
+References: <179611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179782#issuecomment-1189358360
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179611
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would say, see if there is an update to these otherwise mark them as broken and ping the maintainer.
-Rust usually does not have many backwards compatibility problems so packages that break after an update are probably way behind in maintenance.
+Merged into master as 3e3c3643c740087e7bafa5203770677873e62a8d.
