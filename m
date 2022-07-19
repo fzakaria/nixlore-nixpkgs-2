@@ -1,15 +1,38 @@
-From: "gkb" <gkb@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_025/100]_Merge_pull_request_#195256_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python310Package=E2=80=A6?=
-Date: Tue, 19 Jul 2022 04:49:02 +0000
-Message-ID: <182043.patch.d05a6095ca73@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] bemenu: 0.6.11 -> 0.6.12
+Date: Tue, 19 Jul 2022 04:49:03 +0000
+Message-ID: <182043.patch.6886c7f218ba@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/d05a6095ca7339f47e3e6dbf10d991e57c023af3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/6886c7f218ba1c5812c3905057426ce71704ada4
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d05a6095ca7339f47e3e6dbf10d991e57c023af3 is a merge and has no patch of its own.]
+---
+ pkgs/applications/misc/bemenu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/bemenu/default.nix b/pkgs/applications/misc/bemenu/default.nix
+index 9a4b9d5af184..9f69cdc5d2d0 100644
+--- a/pkgs/applications/misc/bemenu/default.nix
++++ b/pkgs/applications/misc/bemenu/default.nix
+@@ -11,13 +11,13 @@ assert x11Support -> xorg != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "bemenu";
+-  version = "0.6.11";
++  version = "0.6.12";
+ 
+   src = fetchFromGitHub {
+     owner = "Cloudef";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-M8ezaXu62GYzP8xt5ke1I1IIdUcyTk6vtVbJszU7/6g=";
++    sha256 = "sha256-u8DQn1WIQjt1Be3WMAUNr/4qQm4vLGaj5RY49sQVpFI=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config pcre ];
