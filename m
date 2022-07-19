@@ -1,15 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: julia-bin is broken
-Date: Tue, 19 Jul 2022 00:35:06 +0000
-Message-ID: <181960.closed.1658190906@nixpkgs.nixlore.dev>
-In-Reply-To: <181960@nixpkgs.nixlore.dev>
-References: <181960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
+Date: Tue, 19 Jul 2022 00:36:32 +0000
+Message-ID: <181963.rc923962983@nixpkgs.nixlore.dev>
+In-Reply-To: <181963.rc923959178@nixpkgs.nixlore.dev>
+References: <181963@nixpkgs.nixlore.dev> <181963.rc923959178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181960
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#discussion_r923962983
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/shells/bash/ble.sh/default.nix b/pkgs/shells/bash/ble.sh/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, stdenv, git, fetchgit }:
+> +
+> +stdenv.mkDerivation {
+> +  name = "ble.sh";
+> +  version = "0.3.3";
+> +
+> +  nativeBuildInputs = [ git ];
+
+Also, it should be after `src`.
