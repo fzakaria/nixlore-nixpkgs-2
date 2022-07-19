@@ -1,17 +1,19 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "nbr" <nbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jupyterlab_server: fix build on darwin
-Date: Tue, 19 Jul 2022 14:00:33 +0000
-Message-ID: <181426.c1189091604@nixpkgs.nixlore.dev>
-In-Reply-To: <181426@nixpkgs.nixlore.dev>
-References: <181426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wkhtmltopdf-bin: add support for Linux
+Date: Tue, 19 Jul 2022 14:06:46 +0000
+Message-ID: <181407.c1189098963@nixpkgs.nixlore.dev>
+In-Reply-To: <181407@nixpkgs.nixlore.dev>
+References: <181407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181426#issuecomment-1189091604
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181407#issuecomment-1189098963
+X-GitHub-Login: nbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should be backported, right? Or Darwin users on 22.05 will be left without Jupyter.
+Result of `nixpkgs-review pr 181407` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Maybe together with #181547 and #181493.
+  1 package built:
+
+- wkhtmltopdf-bin
