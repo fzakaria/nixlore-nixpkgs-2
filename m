@@ -1,17 +1,15 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnucash: Getting quotes is broken in 22.05
-Date: Tue, 19 Jul 2022 14:45:39 +0000
-Message-ID: <176230.c1189146710@nixpkgs.nixlore.dev>
-In-Reply-To: <176230@nixpkgs.nixlore.dev>
-References: <176230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zchaff: 2004.5.13 -> 2007.3.12, fix coqPackages.smtcoq
+Date: Tue, 19 Jul 2022 17:53:25 +0000
+Message-ID: <176321.c1189385959@nixpkgs.nixlore.dev>
+In-Reply-To: <176321@nixpkgs.nixlore.dev>
+References: <176321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176230#issuecomment-1189146710
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176321#issuecomment-1189385959
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->@rski ... I see you added yourself as a maintainer. Any interest in taking a stab at this?
-
-still getting my head together after a bad bout of covid, not sure I'll be able to work on anything serious any time soon
+@vbgl what error do you get?
