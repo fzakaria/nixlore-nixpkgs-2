@@ -1,119 +1,372 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] stdenvBootstrapTools: revert "inherit {cross,local}System"
-Date: Tue, 19 Jul 2022 06:59:39 +0000
-Message-ID: <182058.patch.9c8e3847993b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pkgs/top-level/release.nix: disallow symbol clash between 'pkgs' and local jobs
+Date: Tue, 19 Jul 2022 06:59:40 +0000
+Message-ID: <182058.patch.3c017440b41e@nixpkgs.nixlore.dev>
 In-Reply-To: <182058@nixpkgs.nixlore.dev>
 References: <182058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182058/commits/9c8e3847993b61000085f64259423dad1ca9549e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182058/commits/3c017440b41eefcd413b5bf828311df77155d62a
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 5643714dea562f0161529ab23058562afeff46d0.
+This change exposes symbol override that accidentally caused job loss on hydra:
 
-The change was based on e663518d ("all-packages.nix: add bootstrapTools
-to top-level.nix"). Unfortunately that change had intended side-effect
-in releases.nix that turned stdenvBootstrapTools into a no-op.
+    $ nix repl ./release.nix
+    error: jobs: Unexpected attribute collision between 'jobs' and 'pkgs': stdenvBootstrapTools
 
-As a result 5643714dea562 "stdenvBootstrapTools: inherit {cross,local}System"
-change dropped the locaSystem argument without evaluation failure.
-
-Once the accidental change was fixed unexpected `localSystem` parameter
-started failing evals:
-
-    $ nix build -f pkgs/top-level/release.nix stdenvBootstrapTools.x86_64-linux.dist
-    error: anonymous function at pkgs/stdenv/linux/make-bootstrap-tools.nix:1:1 called with unexpected argument 'localSystem'
-
-       at /home/slyfox/dev/git/nixpkgs-master/pkgs/top-level/release.nix:169:16:
-
-          168|             inherit
-          169|               (import ../stdenv/linux/make-bootstrap-tools.nix {
-             |                ^
-          170|                 localSystem = { inherit system; };
-
-Let's roll it back cleanly to restore stdenvBootstrapTools builds on hydra.
+Added assert makes sure attribute clashes would not be re-introduced.
 ---
- pkgs/stdenv/darwin/make-bootstrap-tools.nix |  8 +++-----
- pkgs/stdenv/linux/make-bootstrap-tools.nix  |  5 ++++-
- pkgs/top-level/all-packages.nix             | 19 +++++++------------
- 3 files changed, 14 insertions(+), 18 deletions(-)
+ pkgs/top-level/release.nix | 335 +++++++++++++++++++------------------
+ 1 file changed, 174 insertions(+), 161 deletions(-)
 
-diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-index da4a94e34b01..1fed692fd1ce 100644
---- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-@@ -1,7 +1,5 @@
- { pkgspath ? ../../.., test-pkgspath ? pkgspath
--, localSystem ? { system = builtins.currentSystem; }
--, crossSystem ? null
--, bootstrapFiles ? null
-+, system ? builtins.currentSystem, crossSystem ? null, bootstrapFiles ? null
- }:
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index bac3d1b1171d..2381224c7872 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -31,169 +31,182 @@ let
+   ] (arch: builtins.elem "${arch}-darwin" systemsWithAnySupport);
  
- let cross = if crossSystem != null
-@@ -13,7 +11,7 @@ let cross = if crossSystem != null
-               in (import "${pkgspath}/pkgs/stdenv/darwin" args').stagesDarwin;
-            }
-       else {};
--in with import pkgspath ({ inherit localSystem; } // cross // custom-bootstrap);
-+in with import pkgspath ({ inherit system; } // cross // custom-bootstrap);
+   jobs =
+-    { tarball = import ./make-tarball.nix { inherit pkgs nixpkgs officialRelease supportedSystems; };
+-
+-      metrics = import ./metrics.nix { inherit pkgs nixpkgs; };
+-
+-      manual = import ../../doc { inherit pkgs nixpkgs; };
+-      lib-tests = import ../../lib/tests/release.nix { inherit pkgs; };
+-      pkgs-lib-tests = import ../pkgs-lib/tests { inherit pkgs; };
+-
+-      darwin-tested = if supportDarwin.x86_64 then pkgs.releaseTools.aggregate
+-        { name = "nixpkgs-darwin-${jobs.tarball.version}";
+-          meta.description = "Release-critical builds for the Nixpkgs darwin channel";
+-          constituents =
+-            [ jobs.tarball
+-              jobs.cabal2nix.x86_64-darwin
+-              jobs.ghc.x86_64-darwin
+-              jobs.git.x86_64-darwin
+-              jobs.go.x86_64-darwin
+-              jobs.mariadb.x86_64-darwin
+-              jobs.nix.x86_64-darwin
+-              jobs.nixpkgs-review.x86_64-darwin
+-              jobs.nix-info.x86_64-darwin
+-              jobs.nix-info-tested.x86_64-darwin
+-              jobs.openssh.x86_64-darwin
+-              jobs.openssl.x86_64-darwin
+-              jobs.pandoc.x86_64-darwin
+-              jobs.postgresql.x86_64-darwin
+-              jobs.python3.x86_64-darwin
+-              jobs.ruby.x86_64-darwin
+-              jobs.rustc.x86_64-darwin
+-              # blocking ofBorg CI 2020-02-28
+-              # jobs.stack.x86_64-darwin
+-              jobs.stdenv.x86_64-darwin
+-              jobs.vim.x86_64-darwin
+-              jobs.cachix.x86_64-darwin
+-
+-              # UI apps
+-              # jobs.firefox-unwrapped.x86_64-darwin
+-              jobs.qt5.qtmultimedia.x86_64-darwin
+-              jobs.inkscape.x86_64-darwin
+-              jobs.gimp.x86_64-darwin
+-              jobs.emacs.x86_64-darwin
+-              jobs.wireshark.x86_64-darwin
+-              jobs.transmission-gtk.x86_64-darwin
+-
+-              # Tests
+-              /*
+-              jobs.tests.cc-wrapper.x86_64-darwin
+-              jobs.tests.cc-wrapper-clang.x86_64-darwin
+-              jobs.tests.cc-wrapper-libcxx.x86_64-darwin
+-              jobs.tests.stdenv-inputs.x86_64-darwin
+-              jobs.tests.macOSSierraShared.x86_64-darwin
+-              jobs.tests.patch-shebangs.x86_64-darwin
+-              */
+-            ];
+-        } else null;
+-
+-      unstable = pkgs.releaseTools.aggregate
+-        { name = "nixpkgs-${jobs.tarball.version}";
+-          meta.description = "Release-critical builds for the Nixpkgs unstable channel";
+-          constituents =
+-            [ jobs.tarball
+-              jobs.metrics
+-              jobs.manual
+-              jobs.lib-tests
+-              jobs.pkgs-lib-tests
+-              jobs.stdenv.x86_64-linux
+-              jobs.cargo.x86_64-linux
+-              jobs.go.x86_64-linux
+-              jobs.linux.x86_64-linux
+-              jobs.pandoc.x86_64-linux
+-              jobs.python3.x86_64-linux
+-              # Needed by contributors to test PRs (by inclusion of the PR template)
+-              jobs.nixpkgs-review.x86_64-linux
+-              # Needed for support
+-              jobs.nix-info.x86_64-linux
+-              jobs.nix-info-tested.x86_64-linux
+-              # Ensure that X11/GTK are in order.
+-              jobs.firefox-unwrapped.x86_64-linux
+-              jobs.cachix.x86_64-linux
+-
+-              /*
+-              jobs.tests.cc-wrapper.x86_64-linux
+-              jobs.tests.cc-wrapper-gcc7.x86_64-linux
+-              jobs.tests.cc-wrapper-gcc8.x86_64-linux
+-
+-              # broken see issue #40038
+-
+-              jobs.tests.cc-wrapper-clang.x86_64-linux
+-              jobs.tests.cc-wrapper-libcxx.x86_64-linux
+-              jobs.tests.cc-wrapper-clang-5.x86_64-linux
+-              jobs.tests.cc-wrapper-libcxx-5.x86_64-linux
+-              jobs.tests.cc-wrapper-clang-6.x86_64-linux
+-              jobs.tests.cc-wrapper-libcxx-6.x86_64-linux
+-              jobs.tests.cc-multilib-gcc.x86_64-linux
+-              jobs.tests.cc-multilib-clang.x86_64-linux
+-              jobs.tests.stdenv-inputs.x86_64-linux
+-              jobs.tests.patch-shebangs.x86_64-linux
+-              */
+-            ]
+-            ++ lib.collect lib.isDerivation jobs.stdenvBootstrapTools
+-            ++ lib.optionals supportDarwin.x86_64 [
+-              jobs.stdenv.x86_64-darwin
+-              jobs.cargo.x86_64-darwin
+-              jobs.cachix.x86_64-darwin
+-              jobs.go.x86_64-darwin
+-              jobs.python3.x86_64-darwin
+-              jobs.nixpkgs-review.x86_64-darwin
+-              jobs.nix-info.x86_64-darwin
+-              jobs.nix-info-tested.x86_64-darwin
+-              jobs.git.x86_64-darwin
+-              jobs.mariadb.x86_64-darwin
+-              jobs.vim.x86_64-darwin
+-              jobs.inkscape.x86_64-darwin
+-              jobs.qt5.qtmultimedia.x86_64-darwin
+-              /*
+-              jobs.tests.cc-wrapper.x86_64-darwin
+-              jobs.tests.cc-wrapper-gcc7.x86_64-darwin
+-              # jobs.tests.cc-wrapper-gcc8.x86_64-darwin
+-              jobs.tests.cc-wrapper-clang.x86_64-darwin
+-              jobs.tests.cc-wrapper-libcxx.x86_64-darwin
+-              jobs.tests.cc-wrapper-clang-5.x86_64-darwin
+-              jobs.tests.cc-wrapper-libcxx-6.x86_64-darwin
+-              jobs.tests.cc-wrapper-clang-6.x86_64-darwin
+-              jobs.tests.cc-wrapper-libcxx-6.x86_64-darwin
+-              jobs.tests.stdenv-inputs.x86_64-darwin
+-              jobs.tests.macOSSierraShared.x86_64-darwin
+-              jobs.tests.patch-shebangs.x86_64-darwin
+-              */
+-            ];
+-        };
+-
+-      stdenvBootstrapTools = with lib;
+-        genAttrs systemsWithAnySupport
+-          (system: {
+-            inherit
+-              (import ../stdenv/linux/make-bootstrap-tools.nix {
+-                localSystem = { inherit system; };
+-              })
+-              dist test;
+-          })
+-        # darwin is special in this
+-        // optionalAttrs supportDarwin.x86_64 {
+-          x86_64-darwin =
+-            let
+-              bootstrap = import ../stdenv/darwin/make-bootstrap-tools.nix { system = "x86_64-darwin"; };
+-            in {
+-              # Lightweight distribution and test
+-              inherit (bootstrap) dist test;
+-              # Test a full stdenv bootstrap from the bootstrap tools definition
+-              inherit (bootstrap.test-pkgs) stdenv;
+-            };
+-        } // optionalAttrs supportDarwin.aarch64 {
+-          # Cross compiled bootstrap tools
+-          aarch64-darwin =
+-            let
+-              bootstrap = import ../stdenv/darwin/make-bootstrap-tools.nix { system = "x86_64-darwin"; crossSystem = "aarch64-darwin"; };
+-            in {
+-              # Distribution only for now
+-              inherit (bootstrap) dist;
+-            };
++    let nonPackageJobs =
++      { tarball = import ./make-tarball.nix { inherit pkgs nixpkgs officialRelease supportedSystems; };
++
++        metrics = import ./metrics.nix { inherit pkgs nixpkgs; };
++
++        manual = import ../../doc { inherit pkgs nixpkgs; };
++        lib-tests = import ../../lib/tests/release.nix { inherit pkgs; };
++        pkgs-lib-tests = import ../pkgs-lib/tests { inherit pkgs; };
++
++        darwin-tested = if supportDarwin.x86_64 then pkgs.releaseTools.aggregate
++          { name = "nixpkgs-darwin-${jobs.tarball.version}";
++            meta.description = "Release-critical builds for the Nixpkgs darwin channel";
++            constituents =
++              [ jobs.tarball
++                jobs.cabal2nix.x86_64-darwin
++                jobs.ghc.x86_64-darwin
++                jobs.git.x86_64-darwin
++                jobs.go.x86_64-darwin
++                jobs.mariadb.x86_64-darwin
++                jobs.nix.x86_64-darwin
++                jobs.nixpkgs-review.x86_64-darwin
++                jobs.nix-info.x86_64-darwin
++                jobs.nix-info-tested.x86_64-darwin
++                jobs.openssh.x86_64-darwin
++                jobs.openssl.x86_64-darwin
++                jobs.pandoc.x86_64-darwin
++                jobs.postgresql.x86_64-darwin
++                jobs.python3.x86_64-darwin
++                jobs.ruby.x86_64-darwin
++                jobs.rustc.x86_64-darwin
++                # blocking ofBorg CI 2020-02-28
++                # jobs.stack.x86_64-darwin
++                jobs.stdenv.x86_64-darwin
++                jobs.vim.x86_64-darwin
++                jobs.cachix.x86_64-darwin
++
++                # UI apps
++                # jobs.firefox-unwrapped.x86_64-darwin
++                jobs.qt5.qtmultimedia.x86_64-darwin
++                jobs.inkscape.x86_64-darwin
++                jobs.gimp.x86_64-darwin
++                jobs.emacs.x86_64-darwin
++                jobs.wireshark.x86_64-darwin
++                jobs.transmission-gtk.x86_64-darwin
++
++                # Tests
++                /*
++                jobs.tests.cc-wrapper.x86_64-darwin
++                jobs.tests.cc-wrapper-clang.x86_64-darwin
++                jobs.tests.cc-wrapper-libcxx.x86_64-darwin
++                jobs.tests.stdenv-inputs.x86_64-darwin
++                jobs.tests.macOSSierraShared.x86_64-darwin
++                jobs.tests.patch-shebangs.x86_64-darwin
++                */
++              ];
++          } else null;
++
++        unstable = pkgs.releaseTools.aggregate
++          { name = "nixpkgs-${jobs.tarball.version}";
++            meta.description = "Release-critical builds for the Nixpkgs unstable channel";
++            constituents =
++              [ jobs.tarball
++                jobs.metrics
++                jobs.manual
++                jobs.lib-tests
++                jobs.pkgs-lib-tests
++                jobs.stdenv.x86_64-linux
++                jobs.cargo.x86_64-linux
++                jobs.go.x86_64-linux
++                jobs.linux.x86_64-linux
++                jobs.pandoc.x86_64-linux
++                jobs.python3.x86_64-linux
++                # Needed by contributors to test PRs (by inclusion of the PR template)
++                jobs.nixpkgs-review.x86_64-linux
++                # Needed for support
++                jobs.nix-info.x86_64-linux
++                jobs.nix-info-tested.x86_64-linux
++                # Ensure that X11/GTK are in order.
++                jobs.firefox-unwrapped.x86_64-linux
++                jobs.cachix.x86_64-linux
++
++                /*
++                jobs.tests.cc-wrapper.x86_64-linux
++                jobs.tests.cc-wrapper-gcc7.x86_64-linux
++                jobs.tests.cc-wrapper-gcc8.x86_64-linux
++
++                # broken see issue #40038
++
++                jobs.tests.cc-wrapper-clang.x86_64-linux
++                jobs.tests.cc-wrapper-libcxx.x86_64-linux
++                jobs.tests.cc-wrapper-clang-5.x86_64-linux
++                jobs.tests.cc-wrapper-libcxx-5.x86_64-linux
++                jobs.tests.cc-wrapper-clang-6.x86_64-linux
++                jobs.tests.cc-wrapper-libcxx-6.x86_64-linux
++                jobs.tests.cc-multilib-gcc.x86_64-linux
++                jobs.tests.cc-multilib-clang.x86_64-linux
++                jobs.tests.stdenv-inputs.x86_64-linux
++                jobs.tests.patch-shebangs.x86_64-linux
++                */
++              ]
++              ++ lib.collect lib.isDerivation jobs.stdenvBootstrapTools
++              ++ lib.optionals supportDarwin.x86_64 [
++                jobs.stdenv.x86_64-darwin
++                jobs.cargo.x86_64-darwin
++                jobs.cachix.x86_64-darwin
++                jobs.go.x86_64-darwin
++                jobs.python3.x86_64-darwin
++                jobs.nixpkgs-review.x86_64-darwin
++                jobs.nix-info.x86_64-darwin
++                jobs.nix-info-tested.x86_64-darwin
++                jobs.git.x86_64-darwin
++                jobs.mariadb.x86_64-darwin
++                jobs.vim.x86_64-darwin
++                jobs.inkscape.x86_64-darwin
++                jobs.qt5.qtmultimedia.x86_64-darwin
++                /*
++                jobs.tests.cc-wrapper.x86_64-darwin
++                jobs.tests.cc-wrapper-gcc7.x86_64-darwin
++                # jobs.tests.cc-wrapper-gcc8.x86_64-darwin
++                jobs.tests.cc-wrapper-clang.x86_64-darwin
++                jobs.tests.cc-wrapper-libcxx.x86_64-darwin
++                jobs.tests.cc-wrapper-clang-5.x86_64-darwin
++                jobs.tests.cc-wrapper-libcxx-6.x86_64-darwin
++                jobs.tests.cc-wrapper-clang-6.x86_64-darwin
++                jobs.tests.cc-wrapper-libcxx-6.x86_64-darwin
++                jobs.tests.stdenv-inputs.x86_64-darwin
++                jobs.tests.macOSSierraShared.x86_64-darwin
++                jobs.tests.patch-shebangs.x86_64-darwin
++                */
++              ];
+           };
  
- let
-   llvmPackages = llvmPackages_11;
-@@ -366,7 +364,7 @@ in rec {
-   test-pkgs = import test-pkgspath {
-     # if the bootstrap tools are for another platform, we should be testing
-     # that platform.
--    localSystem = if crossSystem != null then crossSystem else localSystem;
-+    system = if crossSystem != null then crossSystem else system;
- 
-     stdenvStages = args: let
-         args' = args // { inherit bootstrapLlvmVersion bootstrapFiles; };
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-index b2d04c8667d5..d23a996dfcb4 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-@@ -1,6 +1,9 @@
--{ pkgs ? import ../../.. {} }:
-+{ localSystem ? { system = builtins.currentSystem; }
-+, crossSystem ? null
-+}:
- 
- let
-+  pkgs = import ../../.. { inherit localSystem crossSystem; };
-   libc = pkgs.stdenv.cc.libc;
- in with pkgs; rec {
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9af17a4d2253..dcdae6713d01 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2054,18 +2054,13 @@ with pkgs;
- 
-   brewtarget = libsForQt514.callPackage ../applications/misc/brewtarget { } ;
- 
--  # Derivation's result is not used by nixpkgs. Useful for validation for
--  # regressions of bootstrapTools on hydra and on ofborg. Example:
--  #     pkgsCross.aarch64-multiplatform.freshBootstrapTools.build
--  freshBootstrapTools = if stdenv.hostPlatform.isDarwin then
--    callPackage ../stdenv/darwin/make-bootstrap-tools.nix {
--      localSystem = stdenv.buildPlatform;
--      crossSystem =
--        if stdenv.buildPlatform == stdenv.hostPlatform then null else stdenv.hostPlatform;
--    }
--  else if stdenv.hostPlatform.isLinux then
--    callPackage ../stdenv/linux/make-bootstrap-tools.nix {}
--  else throw "freshBootstrapTools: unknown hostPlatform ${stdenv.hostPlatform.config}";
-+  freshBootstrapTools =
-+    let args = { crossSystem = stdenv.hostPlatform.system; }; in
-+    if stdenv.hostPlatform.isDarwin
-+    then callPackage ../stdenv/darwin/make-bootstrap-tools.nix args
-+    else if stdenv.hostPlatform.isLinux
-+    then callPackage ../stdenv/linux/make-bootstrap-tools.nix args
-+    else throw "freshBootstrapTools: unknown hostPlatform ${stdenv.hostPlatform.config}";
- 
-   boxes = callPackage ../tools/text/boxes { };
- 
+-    } // (mapTestOn ((packagePlatforms pkgs) // {
++        stdenvBootstrapTools = with lib;
++          genAttrs systemsWithAnySupport
++            (system: {
++              inherit
++                (import ../stdenv/linux/make-bootstrap-tools.nix {
++                  localSystem = { inherit system; };
++                })
++                dist test;
++            })
++          # darwin is special in this
++          // optionalAttrs supportDarwin.x86_64 {
++            x86_64-darwin =
++              let
++                bootstrap = import ../stdenv/darwin/make-bootstrap-tools.nix { system = "x86_64-darwin"; };
++              in {
++                # Lightweight distribution and test
++                inherit (bootstrap) dist test;
++                # Test a full stdenv bootstrap from the bootstrap tools definition
++                inherit (bootstrap.test-pkgs) stdenv;
++              };
++          } // optionalAttrs supportDarwin.aarch64 {
++            # Cross compiled bootstrap tools
++            aarch64-darwin =
++              let
++                bootstrap = import ../stdenv/darwin/make-bootstrap-tools.nix { system = "x86_64-darwin"; crossSystem = "aarch64-darwin"; };
++              in {
++                # Distribution only for now
++                inherit (bootstrap) dist;
++              };
++            };
++
++       };
++    # Do not allow attribute collision between jobs inserted in
++    # 'nonPackageAttrs' and jobs pulled in from 'pkgs'.
++    # Conflicts usually cause silent job drops like in
++    #   https://github.com/NixOS/nixpkgs/pull/182058
++    nonPackageAttrs = lib.attrNames nonPackageJobs;
++    packageAttrs = lib.attrNames pkgs;
++    attributeCollisions = lib.intersectLists nonPackageAttrs packageAttrs;
++    in assert lib.assertMsg
++              (attributeCollisions == [])
++              "jobs: Unexpected attribute collision between 'jobs' and 'pkgs': ${lib.concatStringsSep " " attributeCollisions}";
++
++    nonPackageJobs // (mapTestOn ((packagePlatforms pkgs) // {
+       haskell.compiler = packagePlatforms pkgs.haskell.compiler;
+       haskellPackages = packagePlatforms pkgs.haskellPackages;
+       idrisPackages = packagePlatforms pkgs.idrisPackages;
