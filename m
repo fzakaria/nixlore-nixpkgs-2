@@ -1,10 +1,12 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] defaultGemConfig.grpc: Fix build on v1.48.0+
-Date: Tue, 19 Jul 2022 23:32:35 +0000
-Message-ID: <182151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] defaultGemConfig.grpc: Fix build on v1.48.0+
+Date: Tue, 19 Jul 2022 23:32:36 +0000
+Message-ID: <182151.patch.ffd3da44f346@nixpkgs.nixlore.dev>
+In-Reply-To: <182151@nixpkgs.nixlore.dev>
+References: <182151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182151/commits/ffd3da44f346f8b7fa2c07761459389904098b1c
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,24 @@ Content-Transfer-Encoding: 8bit
 Upstream commit 0a5d9828c1f6b32e8462a00029b1ba2a720c867b changed how the
 extension build script detects an Apple toolchain; adjust accordingly by
 forcing it to be false. Keep both fixes so this is more compatible.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182151
-base-commit: ec5b1456725164f4ce3ae8a5b11bc382b2be272a
+ pkgs/development/ruby-modules/gem-config/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 6f9da13f5034..5a6d885159a5 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -321,8 +321,12 @@ in
+       substituteInPlace Makefile \
+         --replace '-Wno-invalid-source-encoding' ""
+     '' + lib.optionalString stdenv.isDarwin ''
++      # For < v1.48.0
+       substituteInPlace src/ruby/ext/grpc/extconf.rb \
+         --replace "ENV['AR'] = 'libtool -o' if RUBY_PLATFORM =~ /darwin/" ""
++      # For >= v1.48.0
++      substituteInPlace src/ruby/ext/grpc/extconf.rb \
++        --replace 'apple_toolchain = ' 'apple_toolchain = false && '
+     '';
+   };
+ 
