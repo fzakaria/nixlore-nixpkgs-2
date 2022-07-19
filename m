@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gkb" <gkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] minio: 2022-10-05T14-58-27Z -> 2022-10-08T20-11-00Z
-Date: Tue, 19 Jul 2022 04:49:46 +0000
-Message-ID: <182043.patch.e77f9f2f9b32@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] Merge pull request #195316 from adisbladis/poetry2nix-1_34_0
+Date: Tue, 19 Jul 2022 04:49:47 +0000
+Message-ID: <182043.patch.39490a5f2442@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/e77f9f2f9b32c61a9493ef04154518394c8191b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/39490a5f2442992a5e89313fbe0b02d09607ea7d
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/minio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 2c783e5fc492..b7171a4bdecf 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -15,16 +15,16 @@ let
- in
- buildGoModule rec {
-   pname = "minio";
--  version = "2022-10-05T14-58-27Z";
-+  version = "2022-10-08T20-11-00Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    sha256 = "sha256-LDBv00l+f6tLDxS8JRh+l0SGfKvqd/dcxDrw268qFbU=";
-+    sha256 = "sha256-mLyhKiCSQcGXykoGUA+alzOadyI68MNlg0WL7ko8D7c=";
-   };
- 
--  vendorSha256 = "sha256-tePKsEiUHeHgxtTP0wbRGVkYOQFMwgVkpXOYLnP13NA=";
-+  vendorSha256 = "sha256-POls1yyNRdXeMgis5otcVFNf3w/x4QGKDtxVfRoQJck=";
- 
-   doCheck = false;
- 
+[nixlore: commit 39490a5f2442992a5e89313fbe0b02d09607ea7d is a merge and has no patch of its own.]
