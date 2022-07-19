@@ -1,30 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dive now failing to build on Darwin
-Date: Tue, 19 Jul 2022 00:26:18 +0000
-Message-ID: <181991.c1188464843@nixpkgs.nixlore.dev>
-In-Reply-To: <181991@nixpkgs.nixlore.dev>
-References: <181991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
+Date: Tue, 19 Jul 2022 00:26:26 +0000
+Message-ID: <181963.rc923959409@nixpkgs.nixlore.dev>
+In-Reply-To: <181963.patch.f117985a0fa9@nixpkgs.nixlore.dev>
+References: <181963@nixpkgs.nixlore.dev> <181963.patch.f117985a0fa9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181991#issuecomment-1188464843
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#discussion_r923959409
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like dive doesn't build with go 1.18 yet. You can fix it with:
-```diff
---- i/pkgs/top-level/all-packages.nix
-+++ w/pkgs/top-level/all-packages.nix
-@@ -15733,7 +15733,9 @@ with pkgs;
-       binutils = binutils;
-     };
- 
--  dive = callPackage ../development/tools/dive { };
-+  dive = callPackage ../development/tools/dive {
-+    buildGoModule = buildGo117Module;
-+  };
- 
-   doclifter = callPackage ../development/tools/misc/doclifter { };
- 
-```
+> diff --git a/pkgs/shells/bash/ble.sh/default.nix b/pkgs/shells/bash/ble.sh/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  name = "ble.sh";
+> +  version = "0.3.3";
+> +
+> +  nativeBuildInputs = [ git ];
+> +
+> +  src = fetchgit {
+> +    url = "https://github.com/akinomyoga/ble.sh.git";
+> +    rev = "refs/tags/v0.3.3";
+
+Use `fetchFromGitHub`.
