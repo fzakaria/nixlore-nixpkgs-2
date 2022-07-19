@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] wtf: 0.41.0 -> 0.42.0
-Date: Tue, 19 Jul 2022 04:48:47 +0000
-Message-ID: <182043.patch.8b370b3d62f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] nixos/sssd: fix race condition in test
+Date: Tue, 19 Jul 2022 04:48:48 +0000
+Message-ID: <182043.patch.51b9e2857f05@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/8b370b3d62f0fbf79f2c8037b4b193eee1f34336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/51b9e2857f057308ce9c95b8d3440b59ab7d617d
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/wtf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/sssd-ldap.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
-index 0ba8c5a97ad9..e7a871a171df 100644
---- a/pkgs/applications/misc/wtf/default.nix
-+++ b/pkgs/applications/misc/wtf/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "wtf";
--  version = "0.41.0";
-+  version = "0.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "wtfutil";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Y8Vdh6sMMX8pS4zIuOfcejfsOB5z5mXEpRskJXQgU1Y=";
-+    sha256 = "sha256-6dSKambBAi1JHVyhq9xBUx5X6QmjsZCV8lENB55Wzto=";
-   };
- 
--  vendorSha256 = "sha256-UE7BYal8ycU7mM1TLJMhoNxQKZjtsO9rJ+YXmLiOSk0=";
-+  vendorSha256 = "sha256-Qe+u0u/NBXpEDvfKAF50Uxu5rh8BLa7N0wJ4bEuKOps=";
- 
-   doCheck = false;
- 
+diff --git a/nixos/tests/sssd-ldap.nix b/nixos/tests/sssd-ldap.nix
+index 27dce6ceb98c..ff83e96068a9 100644
+--- a/nixos/tests/sssd-ldap.nix
++++ b/nixos/tests/sssd-ldap.nix
+@@ -91,6 +91,11 @@ in import ./make-test-python.nix ({pkgs, ...}: {
+     machine.start()
+     machine.wait_for_unit("openldap.service")
+     machine.wait_for_unit("sssd.service")
+-    machine.succeed("getent passwd ${testUser}")
++    result = machine.execute("getent passwd ${testUser}")
++    if result[0] == 0:
++      assert "${testUser}" in result[1]
++    else:
++      machine.wait_for_console_text("Backend is online")
++      machine.succeed("getent passwd ${testUser}")
+   '';
+ })
