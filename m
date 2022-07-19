@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aioaladdinconnect: 0.1.25 -> 0.1.27
-Date: Tue, 19 Jul 2022 09:38:49 +0000
-Message-ID: <182073.patch.3929a3bed79f@nixpkgs.nixlore.dev>
-In-Reply-To: <182073@nixpkgs.nixlore.dev>
-References: <182073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] platformio: unset broken on aarch64
+Date: Tue, 19 Jul 2022 09:46:17 +0000
+Message-ID: <182074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182073/commits/3929a3bed79f19d7e17f6f267b91733d6d06c207
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182074
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioaladdinconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #182042.
 
-diff --git a/pkgs/development/python-modules/aioaladdinconnect/default.nix b/pkgs/development/python-modules/aioaladdinconnect/default.nix
-index 52680d09639a..fec40a9e0c0b 100644
---- a/pkgs/development/python-modules/aioaladdinconnect/default.nix
-+++ b/pkgs/development/python-modules/aioaladdinconnect/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioaladdinconnect";
--  version = "0.1.25";
-+  version = "0.1.27";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "AIOAladdinConnect";
-     inherit version;
--    hash = "sha256-ruuiRhPPqsZxJgaKVtwQK8Zf7gG9r2NYnrBCosTtL/M=";
-+    hash = "sha256-c9biuawy0EBXbRv/Ihl5q756LADsGJpg61CPU4BFmaQ=";
-   };
- 
-   propagatedBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182074
+base-commit: 008f63ba1da58957a116d14c3feabf5942a98578
