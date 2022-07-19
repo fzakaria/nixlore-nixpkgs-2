@@ -1,34 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Revert "dive: fix build"
-Date: Tue, 19 Jul 2022 15:57:35 +0000
-Message-ID: <182106.patch.55ce7255bcde@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Revert "noti: fix build"
+Date: Tue, 19 Jul 2022 15:57:36 +0000
+Message-ID: <182106.patch.9b79ff3a1034@nixpkgs.nixlore.dev>
 In-Reply-To: <182106@nixpkgs.nixlore.dev>
 References: <182106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182106/commits/55ce7255bcdec7fbbce26271fe9e6484cec012bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182106/commits/9b79ff3a1034f87c27ed7b616127e60aa1595340
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit cdd324d59bb0c5d9cff235b1baa9b7c5e20b7fb8.
+This reverts commit 538d28ff3321c706969b9c430ef03bfbf038260d.
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7babea48246b..117009cfb241 100644
+index 117009cfb241..0ec31ac22b93 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15735,9 +15735,7 @@ with pkgs;
-       binutils = binutils;
-     };
+@@ -4246,7 +4246,6 @@ with pkgs;
  
--  dive = callPackage ../development/tools/dive {
--    buildGoModule = buildGo117Module;
--  };
-+  dive = callPackage ../development/tools/dive { };
+   noti = callPackage ../tools/misc/noti {
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
+-    buildGoPackage = buildGo117Package;
+   };
  
-   doclifter = callPackage ../development/tools/misc/doclifter { };
- 
+   notify = callPackage ../tools/misc/notify { };
