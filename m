@@ -1,15 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: lib{gmp,mpc,mpfr,isl}-stage3: isPower64 -> no -fstack-protector
-Date: Tue, 19 Jul 2022 07:08:28 +0000
-Message-ID: <181802.c1188681474@nixpkgs.nixlore.dev>
-In-Reply-To: <181802@nixpkgs.nixlore.dev>
-References: <181802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] rt: 5.0.2 -> 5.0.3
+Date: Tue, 19 Jul 2022 07:31:51 +0000
+Message-ID: <181957.r1042953827@nixpkgs.nixlore.dev>
+In-Reply-To: <181957@nixpkgs.nixlore.dev>
+References: <181957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181802#issuecomment-1188681474
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181957#pullrequestreview-1042953827
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Edit: I'm going to repost this comment in #181943)
+Approved.
+
+Result of `nixpkgs-review pr 181957` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- perl532Packages.DBIxSearchBuilder
+- perl534Packages.DBIxSearchBuilder
+- rt
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
