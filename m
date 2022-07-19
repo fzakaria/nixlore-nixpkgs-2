@@ -1,10 +1,12 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlc: 3.9 -> 3.9a
-Date: Tue, 19 Jul 2022 16:52:34 +0000
-Message-ID: <182113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlc: 3.9 -> 3.9a
+Date: Tue, 19 Jul 2022 16:52:35 +0000
+Message-ID: <182113.patch.59dca5cc5772@nixpkgs.nixlore.dev>
+In-Reply-To: <182113@nixpkgs.nixlore.dev>
+References: <182113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182113/commits/59dca5cc57720cb54622f5dc57967b630d9e9372
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 The previous version is also now unavailable, and the URL appears to
 have been changed.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182113
-base-commit: 2543ab976c892bbdc5afe5bc05fbdbdce264803d
+ pkgs/tools/system/mlc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/mlc/default.nix b/pkgs/tools/system/mlc/default.nix
+index 447ab30d4975..5df3579ca9a1 100644
+--- a/pkgs/tools/system/mlc/default.nix
++++ b/pkgs/tools/system/mlc/default.nix
+@@ -1,11 +1,11 @@
+ { lib, stdenv, fetchurl, patchelf }:
+ stdenv.mkDerivation rec {
+   pname = "mlc";
+-  version = "3.9";
++  version = "3.9a";
+ 
+   src = fetchurl {
+-    url = "https://software.intel.com/content/dam/develop/external/us/en/protected/mlc_v${version}.tgz";
+-    sha256 = "1x7abm9hbv9hkqa3cgxz6l04m3ycyl40i4zgx1w819pc10n6dhdb";
++    url = "https://downloadmirror.intel.com/736634/mlc_v${version}.tgz";
++    sha256 = "3vNI/CQwyY4KMFest1wkVYecsxigjXyGIUIKai979W4=";
+   };
+ 
+   sourceRoot = "Linux";
