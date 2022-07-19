@@ -1,33 +1,35 @@
-From: "akinomyoga" <akinomyoga@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
-Date: Tue, 19 Jul 2022 00:33:53 +0000
-Message-ID: <181963.rc923962068@nixpkgs.nixlore.dev>
-In-Reply-To: <181963.rc923710664@nixpkgs.nixlore.dev>
-References: <181963@nixpkgs.nixlore.dev> <181963.rc923710664@nixpkgs.nixlore.dev>
+Subject: Re: julia-bin is broken
+Date: Tue, 19 Jul 2022 00:34:26 +0000
+Message-ID: <181960.c1188468664@nixpkgs.nixlore.dev>
+In-Reply-To: <181960@nixpkgs.nixlore.dev>
+References: <181960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#discussion_r923962068
-X-GitHub-Login: akinomyoga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181960#issuecomment-1188468664
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/bash/ble.sh/default.nix b/pkgs/shells/bash/ble.sh/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    hash = "sha256-Gfo2S1t5Kdy+8TEDS4M5yhyRShvzQIljdE0MQK1CL+4=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  doCheck = true;
-> +
-> +  postInstall = ''
-> +    mkdir -p "$out/bin"
+On Mon 18 Jul 2022, Morten Piibeleht wrote:
+> 
+> I have a hunch that this is the same as https://github.com/JuliaPackaging/Yggdrasil/issues/4046 maybe? In any case, a smaller MWE should be:
+> 
+> ```julia
+> julia> using Pkg; Pkg.add("OpenSSH_jll")
+> julia> using OpenSSH_jll
+> julia> run(`$(ssh_keygen())`)
+> ```
+> 
+> And this should fail due to not finding the `ssh-keygen` binary, e.g.:
+> 
+> ```
+> ERROR: IOError: could not spawn setenv(`/home/.../.julia/artifacts/.../bin/ssh-keygen`, ...): no such file or directory (ENOENT)
+> ```
 
-Not really, I guess. I think it is finally up to you as there are no strong reasons, but here are my naive thoughts:
+Correct Morten, this is a known issue and as I pointed out over at the Yggdrasil issue that you linked [1]: We either need to patch Julia so that it will patch the interpreter for binaries brought in by BinaryBuilder upon intallation (akin to how rustp does it) or you need to patch them manually yourself. For the former, I have a clear idea of what it would look like, but lack the cycles to take a stab at it.
 
-One of the reasons that I didn't want to put ble.sh in `bin` is that unfortunately, a certain amount of users do not read README at all but just download ble.sh and try to run `ble.sh` as an independent executable by manually changing the permission. I am a bit afraid that ble.sh located in `bin` would promote it unexpectedly because typical users do not have an idea that scripts to source can also be placed in `PATH`.
+[1]: https://github.com/JuliaPackaging/Yggdrasil/issues/4046#issuecomment-992382322
 
-Another thing is that ble.sh might conflict with the existing script name users make. This is what I noticed after several years since I named `ble.sh`, but it seems `ble.sh` is a typical name for a small script that users put commands to control the state of Bluetooth Low Energy. If it is present in e.g. `~/bin`, `source ble.sh` will pick up such a script and source it.
-
-My original point was that if there is a standard way to achieve that, my preference is to follow the standard way even if it might have fork/exec overhead. The intent of putting `ble.sh` in `bin` is not so clear for everyone and is thus confusing inherently. Also, I feel the fork/exec overhead of nix commands seems to be a general problem that affects all the similar packages of bash configurations and should be solved consistently among all such packages.
+Closing as known issue. Feel free to open a meta issue with a better title and description.
