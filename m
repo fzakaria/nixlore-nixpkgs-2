@@ -1,43 +1,48 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "Jiajie Chen" <c@jia.je>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hal-hardware-analyzer: fix build with python 3.10
-Date: Tue, 19 Jul 2022 07:35:52 +0000
-Message-ID: <182062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hal-hardware-analyzer: fix build with python 3.10
+Date: Tue, 19 Jul 2022 07:35:53 +0000
+Message-ID: <182062.patch.7519d550fabd@nixpkgs.nixlore.dev>
+In-Reply-To: <182062@nixpkgs.nixlore.dev>
+References: <182062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182062/commits/7519d550fabdee47ef113185bc57bb434933162a
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 The build fails with Python 3.10. Applied upstream pr to fix it.
-
-Failing hydra build: https://hydra.nixos.org/build/183103012
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182062
-base-commit: 428ae9aabee114792c5ddf716c9e6ec52b902ce8
+ .../electronics/hal-hardware-analyzer/default.nix  | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix b/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
+index f1d34062d2aa..6b5f04fe7349 100644
+--- a/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
++++ b/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, ninja, pkg-config, python3Packages
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, ninja, pkg-config, python3Packages
+ , boost, rapidjson, qtbase, qtsvg, igraph, spdlog, wrapQtAppsHook
+ , graphviz, llvmPackages, z3
+ }:
+@@ -13,6 +13,18 @@ stdenv.mkDerivation rec {
+     rev = "v${version}";
+     sha256 = "sha256-uNpELHhSAVRJL/4iypvnl3nX45SqB419r37lthd2WmQ=";
+   };
++
++  patches = [
++    (fetchpatch {
++      # Fix build with python 3.10
++      # https://github.com/emsec/hal/pull/463
++      name = "hal-fix-python-3.10.patch";
++      url = "https://github.com/emsec/hal/commit/f695f55cb2209676ef76366185b7c419417fbbc9.patch";
++      sha256 = "sha256-HsCdG3tPllUsLw6kQtGaaEGkEHqZPSC2v9k6ycO2I/8=";
++      includes = [ "plugins/gui/src/python/python_context.cpp" ];
++    })
++  ];
++
+   # make sure bundled dependencies don't get in the way - install also otherwise
+   # copies them in full to the output, bloating the package
+   postPatch = ''
