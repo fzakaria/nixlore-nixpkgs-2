@@ -1,29 +1,15 @@
 From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] CuteMarkEd-NG: init at unstable-2021-07-29
-Date: Tue, 19 Jul 2022 06:38:22 +0000
-Message-ID: <178740.rc924114262@nixpkgs.nixlore.dev>
-In-Reply-To: <178740.rc914604624@nixpkgs.nixlore.dev>
-References: <178740@nixpkgs.nixlore.dev> <178740.rc914604624@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jul 2022 06:41:07 +0000
+Message-ID: <178740.c1188661067@nixpkgs.nixlore.dev>
+In-Reply-To: <178740@nixpkgs.nixlore.dev>
+References: <178740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178740#discussion_r924114262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178740#issuecomment-1188661067
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/cutemarked-ng/default.nix b/pkgs/applications/office/cutemarked-ng/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  buildInputs = [
-> +    qtwebengine
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace app/app.pro \
-> +      --replace '$$[QT_INSTALL_BINS]/lrelease' "lrelease"
-> +  '';
-
-> I didn't remove it, I only moved it to a more standard location.
-
-Sorry，I misread it
+Maybe I should add a pkgconfig patch，rather then use `NIX_CFLAGS_COMPILE`
