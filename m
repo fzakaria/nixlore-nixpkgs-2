@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] freshBootstrapTools: rename from stdenvBootstrapTools
-Date: Tue, 19 Jul 2022 06:59:37 +0000
-Message-ID: <182058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] freshBootstrapTools: rename from stdenvBootstrapTools
+Date: Tue, 19 Jul 2022 06:59:38 +0000
+Message-ID: <182058.patch.94f95bf403e4@nixpkgs.nixlore.dev>
+In-Reply-To: <182058@nixpkgs.nixlore.dev>
+References: <182058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182058/commits/94f95bf403e406233248289524b50411b1005ba1
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,31 +21,32 @@ jobsets. This makes hydra view a bit confusing:
 
 The change renames jobset to be distinct. At least it improves grep
 experience.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182058
-base-commit: 3518b4ac5a0a9dfdff7efb77eea87b4ebe0b4b06
+ pkgs/top-level/all-packages.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4221ad132814..9af17a4d2253 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2054,7 +2054,10 @@ with pkgs;
+ 
+   brewtarget = libsForQt514.callPackage ../applications/misc/brewtarget { } ;
+ 
+-  stdenvBootstrapTools = if stdenv.hostPlatform.isDarwin then
++  # Derivation's result is not used by nixpkgs. Useful for validation for
++  # regressions of bootstrapTools on hydra and on ofborg. Example:
++  #     pkgsCross.aarch64-multiplatform.freshBootstrapTools.build
++  freshBootstrapTools = if stdenv.hostPlatform.isDarwin then
+     callPackage ../stdenv/darwin/make-bootstrap-tools.nix {
+       localSystem = stdenv.buildPlatform;
+       crossSystem =
+@@ -2062,7 +2065,7 @@ with pkgs;
+     }
+   else if stdenv.hostPlatform.isLinux then
+     callPackage ../stdenv/linux/make-bootstrap-tools.nix {}
+-  else throw "stdenvBootstrapTools: unknown hostPlatform ${stdenv.hostPlatform.config}";
++  else throw "freshBootstrapTools: unknown hostPlatform ${stdenv.hostPlatform.config}";
+ 
+   boxes = callPackage ../tools/text/boxes { };
+ 
