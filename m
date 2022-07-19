@@ -1,55 +1,49 @@
-From: "K900" <me@0upti.me>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdesktop: add missing deps
-Date: Tue, 19 Jul 2022 20:57:15 +0000
-Message-ID: <182138.patch.1a543290a082@nixpkgs.nixlore.dev>
-In-Reply-To: <182138@nixpkgs.nixlore.dev>
-References: <182138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emscripten: 3.1.15 -> 3.1.17
+Date: Tue, 19 Jul 2022 21:00:43 +0000
+Message-ID: <182124.c1189545417@nixpkgs.nixlore.dev>
+In-Reply-To: <182124@nixpkgs.nixlore.dev>
+References: <182124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182138/commits/1a543290a0828c90069292dc135c87351b05b38f
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182124#issuecomment-1189545417
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what happened in staging, but it's broken.
----
- .../instant-messengers/telegram/tdesktop/default.nix          | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 182124` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index 212092d8a1ff..5b7416555ff5 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -23,6 +23,7 @@
- , libopus
- , alsa-lib
- , libpulseaudio
-+, pipewire
- , range-v3
- , tl-expected
- , hunspell
-@@ -35,6 +36,7 @@
- , util-linuxMinimal
- , pcre
- , libpthreadstubs
-+, libXdamage
- , libXdmcp
- , libselinux
- , libsepol
-@@ -127,6 +129,7 @@ env.mkDerivation rec {
-     libopus
-     alsa-lib
-     libpulseaudio
-+    pipewire
-     range-v3
-     tl-expected
-     hunspell
-@@ -139,6 +142,7 @@ env.mkDerivation rec {
-     util-linuxMinimal # Required for libmount thus not nativeBuildInputs.
-     pcre
-     libpthreadstubs
-+    libXdamage
-     libXdmcp
-     libselinux
-     libsepol
+  2 packages failed to build:
+
+- faustStk
+- magnetophonDSP.ConstantDetuneChorus
+
+  26 packages built:
+
+- emscripten
+- faust (faust2)
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faustPhysicalModeling
+- faustlive
+- kapitonov-plugins-pack
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- mooSpace
+- open-music-kontrollers.mephisto
+- tambura
