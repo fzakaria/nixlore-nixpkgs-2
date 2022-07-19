@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] minio-client: 2022-10-06T01-20-06Z -> 2022-10-09T21-10-59Z
-Date: Tue, 19 Jul 2022 04:49:45 +0000
-Message-ID: <182043.patch.2230d0f441af@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] minio: 2022-10-05T14-58-27Z -> 2022-10-08T20-11-00Z
+Date: Tue, 19 Jul 2022 04:49:46 +0000
+Message-ID: <182043.patch.e77f9f2f9b32@nixpkgs.nixlore.dev>
 In-Reply-To: <182043@nixpkgs.nixlore.dev>
 References: <182043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/2230d0f441af812b0e890964d4e57f7456cc0fc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043/commits/e77f9f2f9b32c61a9493ef04154518394c8191b1
 X-GitHub-Login: gkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/minio-client/default.nix | 6 +++---
+ pkgs/servers/minio/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/minio-client/default.nix b/pkgs/tools/networking/minio-client/default.nix
-index e6bde05e892e..afc0c9022b0f 100644
---- a/pkgs/tools/networking/minio-client/default.nix
-+++ b/pkgs/tools/networking/minio-client/default.nix
-@@ -2,16 +2,16 @@
- 
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index 2c783e5fc492..b7171a4bdecf 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -15,16 +15,16 @@ let
+ in
  buildGoModule rec {
-   pname = "minio-client";
--  version = "2022-10-06T01-20-06Z";
-+  version = "2022-10-09T21-10-59Z";
+   pname = "minio";
+-  version = "2022-10-05T14-58-27Z";
++  version = "2022-10-08T20-11-00Z";
  
    src = fetchFromGitHub {
      owner = "minio";
-     repo = "mc";
+     repo = "minio";
      rev = "RELEASE.${version}";
--    sha256 = "sha256-nwtPsrNFUnFMs8fj+T4SnHFeAafU3xwLwnaIE4rrU78=";
-+    sha256 = "sha256-nsszO0sxQWtukBI4qiiU5gL1yI4rpbG5MGhtCFPUY2c=";
+-    sha256 = "sha256-LDBv00l+f6tLDxS8JRh+l0SGfKvqd/dcxDrw268qFbU=";
++    sha256 = "sha256-mLyhKiCSQcGXykoGUA+alzOadyI68MNlg0WL7ko8D7c=";
    };
  
--  vendorSha256 = "sha256-DCvUTtrkM+5LAivgKllKosD4mQY3zggjnc1jig9vJW0=";
-+  vendorSha256 = "sha256-kAbbvaMREGlZYtSikZmB4J7uFwZ9SjRdf2B5g9PvBOc=";
+-  vendorSha256 = "sha256-tePKsEiUHeHgxtTP0wbRGVkYOQFMwgVkpXOYLnP13NA=";
++  vendorSha256 = "sha256-POls1yyNRdXeMgis5otcVFNf3w/x4QGKDtxVfRoQJck=";
  
-   subPackages = [ "." ];
+   doCheck = false;
  
