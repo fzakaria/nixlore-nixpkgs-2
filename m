@@ -1,29 +1,27 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rainloop-{community,standard}: CVE-2022-29360
-Date: Tue, 19 Jul 2022 18:31:26 +0000
-Message-ID: <182122@nixpkgs.nixlore.dev>
+Subject: Packaging request: SnappyMail
+Date: Tue, 19 Jul 2022 18:34:19 +0000
+Message-ID: <182123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182123
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-29360
-* https://www.ddosi.org/cve-2022-29360/
+**Project description**
 
-via https://github.com/RainLoop/rainloop-webmail/issues/2180
+SnappyMail is a simple, modern, lightweight & fast web-based email client.
+It is a drastically upgraded & secured fork of the currently packaged [RainLoop Webmail Community edition](https://github.com/RainLoop/rainloop-webmail), which is currently not being maintained and subject to #182122
 
-_In short:_ rainloop, a php-based webmail client, features a trivially exploitable stored xss vulnerability.
 
-Upstream is unresponsive, and seem to have ceased development.
+**Metadata**
 
-This page explains how the XSS works and **proposes an unofficial patch**:
-https://blog.sonarsource.com/rainloop-emails-at-risk-due-to-code-flaw/
-
-Example of an other distro applying this very patch:
-https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=263749
+* homepage URL: https://snappymail.eu/
+* source URL: https://github.com/the-djmaze/snappymail
+* license: agpl3
+* platforms: all
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/182122
+GitHub: https://github.com/NixOS/nixpkgs/issues/182123
