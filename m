@@ -1,15 +1,22 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "pschyska" <pschyska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix android prebuilt toolchains
-Date: Mon, 18 Jul 2022 08:01:00 +0000
-Message-ID: <160554.merged.1658131260@nixpkgs.nixlore.dev>
-In-Reply-To: <160554@nixpkgs.nixlore.dev>
-References: <160554@nixpkgs.nixlore.dev>
+Subject: Re: JetBrains JDK does not support JCEF
+Date: Tue, 19 Jul 2022 12:18:32 +0000
+Message-ID: <160468.c1188981746@nixpkgs.nixlore.dev>
+In-Reply-To: <160468@nixpkgs.nixlore.dev>
+References: <160468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160554
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160468#issuecomment-1188981746
+X-GitHub-Login: pschyska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9532db9eb78f59c167e577e524dc35a2217e9e3f.
+@DAlperin I think someone just needs to open a PR for it 😄 You are talking about the patched binaries? I never got the build from source to work.
+
+I'm not sure if nixpkgs wants more haphazardly patched binary packages though, it would be much better to figure out the build.
+Also, the fixups I added are a result of trial and error basically and I don't feel like I understand it enough to maintain it.
+Lastly, JetBrains Runtime 17 is not officially released as far as I understand, so it might be better to just add 11. The derivation seems to work for 11 by just updating the source, but there are probably some libraries extraneous or missing.
+
+Maybe I can make an overlay repo making it easier to consume in the meantime?
+@edwtjo is listed as the maintainer of jetbrains-jdk, maybe he can chime in.
