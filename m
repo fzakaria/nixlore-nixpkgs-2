@@ -1,20 +1,15 @@
-From: "erincandescent" <erincandescent@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-userdbd: add option to enable
-Date: Tue, 19 Jul 2022 11:35:10 +0000
-Message-ID: <180952.c1188942786@nixpkgs.nixlore.dev>
-In-Reply-To: <180952@nixpkgs.nixlore.dev>
-References: <180952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-desktop: 2.9.12 -> 3.0.3
+Date: Tue, 19 Jul 2022 12:23:30 +0000
+Message-ID: <180558.c1188986487@nixpkgs.nixlore.dev>
+In-Reply-To: <180558@nixpkgs.nixlore.dev>
+References: <180558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180952#issuecomment-1188942786
-X-GitHub-Login: erincandescent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180558#issuecomment-1188986487
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `userdbctl` command isn't helpful here, because if it can't talk to `userdbd` it falls back on its own internal implementation of it.
-
-So I think the best bet is to pull in `libvarlink` and do a direct call to the service. Something like checking the following succeeds:
-```
-varlink call unix:/run/systemd/userdb/io.systemd.Multiplexer/io.systemd.UserDatabase.GetUserRecord '{"uid":0, "service":"io.systemd.Multiplexer"}'
-```
+I can't reproduce the issue with version 3.0.3. For me, `github-desktop` opens after you log in to the browser.
