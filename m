@@ -1,41 +1,101 @@
-From: "danc86" <danc86@users.noreply.github.com>
+From: "Dan Callaghan" <djc@djc.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openldap: load client config from /etc, not the nix store
-Date: Tue, 19 Jul 2022 10:05:49 +0000
-Message-ID: <182080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openldap: load client config from /etc, not the nix store
+Date: Tue, 19 Jul 2022 10:05:50 +0000
+Message-ID: <182080.patch.be2175dc949a@nixpkgs.nixlore.dev>
+In-Reply-To: <182080@nixpkgs.nixlore.dev>
+References: <182080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182080/commits/be2175dc949a34334f1ad9a81d95279ead470bb1
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+We want Openldap clients to load /etc/ldap.conf at runtime, not
+${pkgs.openldap}/etc/ldap.conf which is always a sample config.
 
-Fixes #181937 by passing `sysconfdir=` twice.
+Pass sysconfdir=/etc at compile time, so that /etc/krb5.conf is embedded
+in the library as the path of its config file.
 
-###### Things done
+Pass sysconfdir=${out}/etc at install time, so that the sample configs
+and schema files are correctly included in the build output.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+This hack works because the Makefiles are not smart enough to notice
+that the sysconfdir variable has changed across invocations -- because
+nobody ever writes their Makefiles to be that smart. :-)
 
+Fixes #181937.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182080
-base-commit: 72ba7ecdd24bd54caf9aa91323395f4e70adafd9
+ nixos/tests/openldap.nix                        | 12 +++++++++++-
+ pkgs/development/libraries/openldap/default.nix |  3 ++-
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/openldap.nix b/nixos/tests/openldap.nix
+index 3c388119d5d2..96459d21a5ef 100644
+--- a/nixos/tests/openldap.nix
++++ b/nixos/tests/openldap.nix
+@@ -13,10 +13,17 @@ let
+     objectClass: organizationalUnit
+     ou: users
+   '';
++  ldapClientConfig = {
++    enable = true;
++    loginPam = false;
++    nsswitch = false;
++    server = "ldap://";
++    base = "dc=example";
++  };
+   testScript = ''
+     machine.wait_for_unit("openldap.service")
+     machine.succeed(
+-        'ldapsearch -LLL -D "cn=root,dc=example" -w notapassword -b "dc=example"',
++        'ldapsearch -LLL -D "cn=root,dc=example" -w notapassword',
+     )
+   '';
+ in {
+@@ -57,6 +64,7 @@ in {
+         };
+         declarativeContents."dc=example" = dbContents;
+       };
++      users.ldap = ldapClientConfig;
+     };
+   }) { inherit pkgs system; };
+ 
+@@ -76,6 +84,7 @@ in {
+         rootpw = "notapassword";
+         declarativeContents."dc=example" = dbContents;
+       };
++      users.ldap = ldapClientConfig;
+     };
+   }) { inherit system pkgs; };
+ 
+@@ -88,6 +97,7 @@ in {
+         enable = true;
+         configDir = "/var/db/slapd.d";
+       };
++      users.ldap = ldapClientConfig;
+     };
+ 
+     testScript = let
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index 551a0827eee2..e6f2c218a5bf 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -97,7 +97,7 @@ stdenv.mkDerivation rec {
+     "CC=${stdenv.cc.targetPrefix}cc"
+     "STRIP="  # Disable install stripping as it breaks cross-compiling. We strip binaries anyway in fixupPhase.
+     "prefix=${placeholder "out"}"
+-    "sysconfdir=${placeholder "out"}/etc"
++    "sysconfdir=/etc"
+     "systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+     # contrib modules require these
+     "moduledir=${placeholder "out"}/lib/modules"
+@@ -134,6 +134,7 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = [
+     "prefix=${placeholder "out"}"
++    "sysconfdir=${placeholder "out"}/etc"
+     "moduledir=${placeholder "out"}/lib/modules"
+     "INSTALL=install"
+   ];
