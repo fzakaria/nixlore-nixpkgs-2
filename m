@@ -1,17 +1,42 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cairo: upstream fix for macOS Big Sur (or newer) quartz crash
-Date: Tue, 19 Jul 2022 06:42:28 +0000
-Message-ID: <181815.c1188662007@nixpkgs.nixlore.dev>
-In-Reply-To: <181815@nixpkgs.nixlore.dev>
-References: <181815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 7.0.3 -> 7.0.4
+Date: Tue, 19 Jul 2022 06:59:29 +0000
+Message-ID: <182044.r1042915573@nixpkgs.nixlore.dev>
+In-Reply-To: <182044@nixpkgs.nixlore.dev>
+References: <182044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181815#issuecomment-1188662007
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182044#pullrequestreview-1042915573
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This patch from MacPorts also includes https://gitlab.freedesktop.org/cairo/cairo/-/merge_requests/119 , which I think also fixes a memory leak.
+Approved.
 
-Sure, you can create a new pr for that fix.
+LGTM
+
+- Built on x86_64-linux OK
+- Tested basic usage of `redis-server` and `redis-cli` OK
+
+Result of `nixpkgs-review pr 182044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python310Packages.pyres
+- python39Packages.pyres
+
+  10 packages built:
+
+- baserow
+- discourse
+- discourseAllPlugins
+- netbox
+- python310Packages.django-redis
+- python310Packages.python-redis-lock
+- python39Packages.django-redis
+- python39Packages.python-redis-lock
+- redis
+- suricata
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
