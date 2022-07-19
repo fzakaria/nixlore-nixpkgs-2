@@ -1,15 +1,15 @@
-From: "khajavi" <khajavi@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Windscribe
-Date: Tue, 12 Jul 2022 19:41:13 +0000
-Message-ID: <158368.c1182383074@nixpkgs.nixlore.dev>
-In-Reply-To: <158368@nixpkgs.nixlore.dev>
-References: <158368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] v2raya: init at unstable-2022-02-06
+Date: Tue, 19 Jul 2022 06:44:12 +0000
+Message-ID: <158554.c1188663190@nixpkgs.nixlore.dev>
+In-Reply-To: <158554@nixpkgs.nixlore.dev>
+References: <158554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158368#issuecomment-1182383074
-X-GitHub-Login: khajavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158554#issuecomment-1188663190
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update on this?
+Is this still under maintenance?
