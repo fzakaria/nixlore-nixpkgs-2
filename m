@@ -1,15 +1,29 @@
-From: "danc86" <danc86@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: load client config from /etc, not the nix store
-Date: Tue, 19 Jul 2022 12:34:01 +0000
-Message-ID: <182080.c1188997537@nixpkgs.nixlore.dev>
-In-Reply-To: <182080@nixpkgs.nixlore.dev>
-References: <182080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions: properly split marketplace ref attributes
+Date: Tue, 19 Jul 2022 12:38:51 +0000
+Message-ID: <182090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182080#issuecomment-1188997537
-X-GitHub-Login: danc86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182090
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amended to make the tests rely on client config, so that they will fail if openldap isn't reading `/etc/ldap.conf` from the right place.
+So that e.g. `postPatch` isn't passed to `mktplcExtRefToFetchArgs.nix`, for example in
+
+```nix
+        {
+          name = "agda-mode";
+          publisher = "banacorn";
+          version = "0.3.9";
+          sha256 = "0iqp9mldlxbxh4zn3jid07m5cyyhvk0xd5iapqx020yw82s40fmb";
+          postPatch = ''
+            sed -i '/agda-mode-body {/,/font-size/{/font-size/d}' dist/style.css
+          '';
+        }
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182090
+base-commit: 4b90397139936f93c0347848cb7db8a5e3f3d4d4
