@@ -1,41 +1,65 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pystemd: 0.8.0 -> 0.10.0
-Date: Tue, 19 Jul 2022 09:56:52 +0000
-Message-ID: <182077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pystemd: 0.8.0 -> 0.10.0
+Date: Tue, 19 Jul 2022 09:56:53 +0000
+Message-ID: <182077.patch.eeb6cbfa5cf1@nixpkgs.nixlore.dev>
+In-Reply-To: <182077@nixpkgs.nixlore.dev>
+References: <182077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182077/commits/eeb6cbfa5cf1c09e7405345c81b0c88f279e6f77
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-update package and fix build ( https://hydra.nixos.org/build/183056907/nixlog/1 )
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182077
-base-commit: e8f68df62a918fb1733ad23f4e4a3869b74c82ca
+ .../python-modules/pystemd/default.nix        | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pystemd/default.nix b/pkgs/development/python-modules/pystemd/default.nix
+index 8dd24814cdcd..763ac34c5171 100644
+--- a/pkgs/development/python-modules/pystemd/default.nix
++++ b/pkgs/development/python-modules/pystemd/default.nix
+@@ -1,23 +1,36 @@
+-{ stdenv, lib, python, systemd }:
++{ stdenv
++, buildPythonPackage
++, lib
++, python
++, systemd
++, pytest
++, mock
++, pkg-config }:
+ 
+-python.pkgs.buildPythonPackage rec {
++buildPythonPackage rec {
+   pname = "pystemd";
+-  version = "0.8.0";
++  version = "0.10.0";
+   src = python.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "0wlrid2xd73dmzl4m0jgg6cqmkx3qs9v9nikvwxd8a5b8chf9hna";
++    sha256 = "sha256-10qBS/2gEIXbGorZC+PLJ9ryOlGrawPn4p7IEfoq6Fk=";
+   };
+ 
+   disabled = python.pythonOlder "3.4";
+ 
+   buildInputs = [ systemd ];
+ 
+-  checkInputs = with python.pkgs; [ pytest mock ];
++  nativeBuildInputs = [ pkg-config ];
++
++  checkInputs = [ pytest mock ];
++
+   checkPhase = "pytest tests";
+ 
+   meta = with lib; {
+     broken = (stdenv.isLinux && stdenv.isAarch64);
+-    description = "A thin Cython-based wrapper on top of libsystemd, focused on exposing the dbus API via sd-bus in an automated and easy to consume way.";
++    description = ''
++      Thin Cython-based wrapper on top of libsystemd, focused on exposing the
++      dbus API via sd-bus in an automated and easy to consume way
++    '';
+     homepage = "https://github.com/facebookincubator/pystemd/";
+     license = licenses.lgpl21Plus;
+     maintainers = with maintainers; [ flokli ];
