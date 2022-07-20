@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] strictdoc: init at 0.0.26
-Date: Sun, 17 Jul 2022 14:45:13 +0000
-Message-ID: <163964.merged.1658069113@nixpkgs.nixlore.dev>
-In-Reply-To: <163964@nixpkgs.nixlore.dev>
-References: <163964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dbx: 0.4.1
+Date: Wed, 20 Jul 2022 15:00:24 +0000
+Message-ID: <163709.c1190397248@nixpkgs.nixlore.dev>
+In-Reply-To: <163709@nixpkgs.nixlore.dev>
+References: <163709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163964
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163709#issuecomment-1190397248
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e59f65caf8c5e045f2bc6b0618e91d6227576bef.
+Closed in favor of https://github.com/NixOS/nixpkgs/pull/182217/files
