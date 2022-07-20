@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mloader: 1.1.8 -> 1.1.9
-Date: Wed, 20 Jul 2022 07:11:28 +0000
-Message-ID: <182179.merged.1658301088@nixpkgs.nixlore.dev>
-In-Reply-To: <182179@nixpkgs.nixlore.dev>
-References: <182179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grpc: 1.47.0 -> 1.48.0
+Date: Wed, 20 Jul 2022 07:13:04 +0000
+Message-ID: <182157.rc925253918@nixpkgs.nixlore.dev>
+In-Reply-To: <182157.patch.9c6b1fbce393@nixpkgs.nixlore.dev>
+References: <182157@nixpkgs.nixlore.dev> <182157.patch.9c6b1fbce393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182179
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182157#discussion_r925253918
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d76a8a81f1a918ae273225692eef5d684ea02ca.
+> diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+> @@ -20,15 +20,15 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "grpc";
+> -  version = "1.47.0"; # N.B: if you change this, please update:
+> +  version = "1.48.0"; # N.B: if you change this, please update:
+
+The comment says that those two python packages should also be updated 👇
