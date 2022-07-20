@@ -1,19 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss-mdns: 0.10.0 -> 0.15.1
-Date: Wed, 20 Jul 2022 18:29:09 +0000
-Message-ID: <182236.c1190616747@nixpkgs.nixlore.dev>
-In-Reply-To: <182236@nixpkgs.nixlore.dev>
-References: <182236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.26.2 -> 1.28.0
+Date: Wed, 20 Jul 2022 18:30:04 +0000
+Message-ID: <182202.r1045507122@nixpkgs.nixlore.dev>
+In-Reply-To: <182202@nixpkgs.nixlore.dev>
+References: <182202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182236#issuecomment-1190616747
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182202#pullrequestreview-1045507122
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's fine to drop the musl patch here. Openembedded dropped their patch anyway, stating:
+Approved.
 
-> There's no point in building an NSS module for a C library that doesn't support NSS.
-
-https://github.com/openembedded/openembedded-core/commit/e3197eeaf352cb5c578a675ce2a07881fad597e6
+Reviewed-by: danderson <danderson@users.noreply.github.com>
