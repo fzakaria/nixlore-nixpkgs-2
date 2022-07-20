@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] setserial: fix cross compilation
-Date: Wed, 20 Jul 2022 16:19:47 +0000
-Message-ID: <182224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] setserial: fix cross compilation
+Date: Wed, 20 Jul 2022 16:19:48 +0000
+Message-ID: <182224.patch.1f0f810fa47f@nixpkgs.nixlore.dev>
+In-Reply-To: <182224@nixpkgs.nixlore.dev>
+References: <182224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182224/commits/1f0f810fa47f7720fc9e77e08ce62fa444d7041e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #182169.
+The setserial derivation uses nroff at compile time, so groff should
+be in nativeBuildInputs rather than buildInputs.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit cb78371557f9f155c6ed5fc8e679e4f9df4fd497)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182224
-base-commit: 26fe7618c7efbbfe28db9a52a21fb87e67ebaf06
+ pkgs/tools/system/setserial/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/system/setserial/default.nix b/pkgs/tools/system/setserial/default.nix
+index da5d3b2a0d11..be4ffa3388e7 100644
+--- a/pkgs/tools/system/setserial/default.nix
++++ b/pkgs/tools/system/setserial/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0jkrnn3i8gbsl48k3civjmvxyv9rbm1qjha2cf2macdc439qfi3y";
+   };
+ 
+-  buildInputs = [ groff ];
++  nativeBuildInputs = [ groff ];
+ 
+   installFlags = [ "DESTDIR=$(out)" ];
+ 
