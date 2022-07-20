@@ -1,15 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: All pods crashing with latest version
-Date: Wed, 20 Jul 2022 02:12:20 +0000
-Message-ID: <181790.c1189728694@nixpkgs.nixlore.dev>
-In-Reply-To: <181790@nixpkgs.nixlore.dev>
-References: <181790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 3.3.19 -> 3.3.21
+Date: Wed, 20 Jul 2022 02:12:21 +0000
+Message-ID: <181794.c1189728700@nixpkgs.nixlore.dev>
+In-Reply-To: <181794@nixpkgs.nixlore.dev>
+References: <181794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181790#issuecomment-1189728694
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181794#issuecomment-1189728700
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now talking about hacks, how "ugly" is to have Network access in NixOS tests?
+Unfortunately, I can't reproduce it.  I did build it on darwin and ofborg also seems to match.
