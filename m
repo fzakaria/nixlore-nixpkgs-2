@@ -1,15 +1,15 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] aws-sso-cli: init at 1.9.2
-Date: Wed, 20 Jul 2022 05:21:34 +0000
-Message-ID: <182162.merged.1658294494@nixpkgs.nixlore.dev>
-In-Reply-To: <182162@nixpkgs.nixlore.dev>
-References: <182162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] awscli2: 2.7.9 -> 2.7.14
+Date: Wed, 20 Jul 2022 05:23:53 +0000
+Message-ID: <182161.c1189842487@nixpkgs.nixlore.dev>
+In-Reply-To: <182161@nixpkgs.nixlore.dev>
+References: <182161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182161#issuecomment-1189842487
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 68d9e69ba92e3b5ea3705d661b64ff8ccb55a9c4.
+@ofborg eval
