@@ -1,12 +1,12 @@
 From: "AngryAnt" <AngryAnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] avalonia-ilspy: Init at 7.2-rc
-Date: Wed, 20 Jul 2022 11:49:30 +0000
-Message-ID: <182196.rc925512135@nixpkgs.nixlore.dev>
-In-Reply-To: <182196.rc925491958@nixpkgs.nixlore.dev>
-References: <182196@nixpkgs.nixlore.dev> <182196.rc925491958@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jul 2022 11:50:58 +0000
+Message-ID: <182196.rc925513277@nixpkgs.nixlore.dev>
+In-Reply-To: <182196.rc925496011@nixpkgs.nixlore.dev>
+References: <182196@nixpkgs.nixlore.dev> <182196.rc925496011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196#discussion_r925512135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196#discussion_r925513277
 X-GitHub-Login: AngryAnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/ilspy/default.nix b/pkgs/applications/misc/ilspy/default.nix
 > @@ -0,0 +1,99 @@
 > [...]
-> +  version = "7.2-rc";
-> +  description = ".NET assembly browser and decompiler.";
+> +    cp -r artifacts/linux-x64/** $out/lib
+> +    cp -r $desktopItem/share/applications $out/share
+> +    ln -s $out/lib/Images/ILSpy.png $out/share/icons/hicolor/scalable/apps/${pname}.png
 > +
-> +  owner = "icsharpcode";
-> +  repo = "AvaloniaILSpy";
-> +
-> +  src = fetchzip {
-> +    url = "https://github.com/${owner}/${repo}/releases/download/v${version}/Linux.x64.Release.zip";
+> +    chmod +x $out/lib/${pname}
+> +    wrapProgram $out/lib/${pname} --prefix LD_LIBRARY_PATH : ${libraryPath}
+> +    mv $out/lib/${pname} $out/bin
+> +  '';
 
-Why the preference of reduced readability here? This breaks the homepage meta.
+Excellent! Thanks :)
