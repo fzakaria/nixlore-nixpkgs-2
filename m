@@ -1,55 +1,23 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dotnet-sdk: 6.0.301 -> 6.0.400, refactor to streamline dotnet updates
-Date: Wed, 20 Jul 2022 09:25:30 +0000
-Message-ID: <181512.c1190041997@nixpkgs.nixlore.dev>
-In-Reply-To: <181512@nixpkgs.nixlore.dev>
-References: <181512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onlyoffice-documentserver: init at 7.1.1-23; nixos/onlyoffice: init
+Date: Wed, 20 Jul 2022 10:50:35 +0000
+Message-ID: <181258.c1190124899@nixpkgs.nixlore.dev>
+In-Reply-To: <181258@nixpkgs.nixlore.dev>
+References: <181258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181512#issuecomment-1190041997
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181258#issuecomment-1190124899
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 181512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I'm now running your onlyoffice service in an isolated container with its own network and this works great ;)
 
-  1 package blacklisted:
+I have a Caddy web server which does the SSL certificate stuff for me. It has the domain `office.example.org` which is a reverse proxy to the internal `onlyoffice` container (port 80, non-SSL).
 
-- tests.writers
+Unfortunately the Nginx web server of the Onlyoffice module seems to redirect to `http://` so I'm not able to use it in Nextcloud:
 
-  25 packages failed to build:
+![image](https://user-images.githubusercontent.com/757752/179964640-4d955391-940d-40f2-b206-e3b4a9f2f645.png)
 
-- alttpr-opentracker
-- baget
-- btcpayserver
-- depotdownloader
-- discordchatexporter-cli
-- eventstore
-- formula
-- github-runner
-- inklecate
-- jackett
-- jellyfin
-- jetbrains.rider
-- netcoredbg
-- nuget-to-nix
-- omnisharp-roslyn
-- opentabletdriver
-- osu-lazer
-- pinta
-- pre-commit
-- prowlarr
-- python-language-server
-- radarr
-- ryujinx
-- wasabibackend
-- xivlauncher
-
-  5 packages built:
-
-- ArchiSteamFarm
-- dotnet-aspnetcore (dotnetCorePackages.aspnetcore_6_0)
-- dotnet-runtime (dotnetCorePackages.runtime_6_0)
-- dotnet-sdk (dotnet-sdk_6 ,dotnetCorePackages.sdk_6_0)
-- nbxplorer
+Probably related to this issue https://github.com/ONLYOFFICE/docker-onlyoffice-nextcloud/issues/22
