@@ -1,41 +1,51 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] build-support/rust/lib: make arch and os functions respect target JSON
-Date: Wed, 20 Jul 2022 06:49:38 +0000
-Message-ID: <182180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/rust/lib: make arch and os functions respect target JSON
+Date: Wed, 20 Jul 2022 06:49:39 +0000
+Message-ID: <182180.patch.bb97a48cea74@nixpkgs.nixlore.dev>
+In-Reply-To: <182180@nixpkgs.nixlore.dev>
+References: <182180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182180/commits/bb97a48cea742dc4e2f02d5869a8e3f97a32c0bb
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Tertiary backport of https://github.com/NixOS/nixpkgs/pull/182178, backporting further to ensure smooth migrations.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 39811b1da9fb1c97c65ff09dd27dc3a68e6d4e65)
+(cherry picked from commit b49c1ce29f34a503a9e11038a156729ad7bf1fde)
+(cherry picked from commit 38d5ec716adf140532889312445a0c889a281b0e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182180
-base-commit: 046ee4af7a9f016a364f8f78eeaa356ba524ac31
+ pkgs/build-support/rust/lib/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
+index 24adcf2cb4e2..34aaa8c516a9 100644
+--- a/pkgs/build-support/rust/lib/default.nix
++++ b/pkgs/build-support/rust/lib/default.nix
+@@ -3,12 +3,14 @@
+ rec {
+   # https://doc.rust-lang.org/reference/conditional-compilation.html#target_arch
+   toTargetArch = platform:
+-    if platform.isAarch32 then "arm"
++    /**/ if platform ? rustc.platform then platform.rustc.platform.arch
++    else if platform.isAarch32 then "arm"
+     else platform.parsed.cpu.name;
+ 
+   # https://doc.rust-lang.org/reference/conditional-compilation.html#target_os
+   toTargetOs = platform:
+-    if platform.isDarwin then "macos"
++    /**/ if platform ? rustc.platform then platform.rustc.platform.os or "none"
++    else if platform.isDarwin then "macos"
+     else platform.parsed.kernel.name;
+ 
+   # Returns the name of the rust target, even if it is custom. Adjustments are
+@@ -31,7 +33,7 @@ rec {
+   # Returns the name of the rust target if it is standard, or the json file
+   # containing the custom target spec.
+   toRustTargetSpec = platform:
+-    if (platform.rustc or {}) ? platform
++    if platform ? rustc.platform
+     then builtins.toFile (toRustTarget platform + ".json") (builtins.toJSON platform.rustc.platform)
+     else toRustTarget platform;
+ }
