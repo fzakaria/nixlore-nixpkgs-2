@@ -1,39 +1,64 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "annaaurora" <anna@annaaurora.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pomodoro: init at 0.1.0
-Date: Wed, 20 Jul 2022 14:52:02 +0000
-Message-ID: <182212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pomodoro: init at unstable-2021-06-18
+Date: Wed, 20 Jul 2022 14:52:03 +0000
+Message-ID: <182212.patch.3a8f682cd1cf@nixpkgs.nixlore.dev>
+In-Reply-To: <182212@nixpkgs.nixlore.dev>
+References: <182212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182212/commits/3a8f682cd1cf8a6075e81ce6b79dcce30356ffd0
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182212
-base-commit: 6c960c4e0958f6a63627ee9531634eb3b5207d7b
+ pkgs/applications/misc/pomodoro/default.nix | 22 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  4 ++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/misc/pomodoro/default.nix
+
+diff --git a/pkgs/applications/misc/pomodoro/default.nix b/pkgs/applications/misc/pomodoro/default.nix
+new file mode 100644
+index 000000000000..7a1aa5388180
+--- /dev/null
++++ b/pkgs/applications/misc/pomodoro/default.nix
+@@ -0,0 +1,22 @@
++{ lib, fetchFromGitHub, rustPlatform, Foundation }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "pomodoro";
++  version = "unstable-2021-06-18";
++
++  src = fetchFromGitHub {
++    owner = "SanderJSA";
++    repo = "Pomodoro";
++    rev = "c833b9551ed0b09e311cdb369cc8226c5b9cac6a";
++    sha256 = "sha256-ZA1q1YVJcdSUF9NTikyT3vrRnqbsu5plzRI2gMu+qnQ=";
++  };
++
++  cargoSha256 = "sha256-6ZhWStZebXSwrej36DXifrsrmR1SWW3PwGUX0hqPwE4=";
++
++  meta = with lib; {
++    description = "A simple CLI pomodoro timer using desktop notifications written in Rust";
++    homepage = "https://github.com/SanderJSA/Pomodoro";
++    license = licenses.mit;
++    maintainers = with maintainers; [ annaaurora ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4221ad132814..6f25b0fc45aa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29663,6 +29663,10 @@ with pkgs;
+ 
+   polymake = callPackage ../applications/science/math/polymake { };
+ 
++  pomodoro = callPackage ../applications/misc/pomodoro {
++    inherit (darwin.apple_sdk.frameworks) Foundation;
++  };
++
+   pomotroid = callPackage ../applications/misc/pomotroid {
+     electron = electron_9;
+   };
