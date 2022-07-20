@@ -1,27 +1,17 @@
-From: "AngryAnt" <AngryAnt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] avalonia-ilspy: Init at 7.2-rc
-Date: Wed, 20 Jul 2022 12:46:46 +0000
-Message-ID: <182196.rc925563397@nixpkgs.nixlore.dev>
-In-Reply-To: <182196.rc925489036@nixpkgs.nixlore.dev>
-References: <182196@nixpkgs.nixlore.dev> <182196.rc925489036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.7.6 -> 0.7.7
+Date: Wed, 20 Jul 2022 12:53:43 +0000
+Message-ID: <182186.r1044976940@nixpkgs.nixlore.dev>
+In-Reply-To: <182186@nixpkgs.nixlore.dev>
+References: <182186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196#discussion_r925563397
-X-GitHub-Login: AngryAnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182186#pullrequestreview-1044976940
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ilspy/default.nix b/pkgs/applications/misc/ilspy/default.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +, xorg
-> +, libX11
-> +, libICE
-> +, libSM
-> +, icu
-> +}:
-> +stdenv.mkDerivation rec {
-> +  pname = "ILSpy";
+Approved.
 
-@SuperSandro2000 Even though `ILSpy` is a _Windows_ based project?
+Reviewed-by: ghost <ghost@users.noreply.github.com>
