@@ -1,44 +1,31 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] glibc: improve configure options
-Date: Wed, 20 Jul 2022 22:52:00 +0000
-Message-ID: <182281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] glibc: remove obsolete configure option
+Date: Wed, 20 Jul 2022 22:52:01 +0000
+Message-ID: <182281.patch.34b92568d1de@nixpkgs.nixlore.dev>
+In-Reply-To: <182281@nixpkgs.nixlore.dev>
+References: <182281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182281/commits/34b92568d1dead83fef0a2e6bc6f466e9ba8cfae
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 see https://sourceware.org/bugzilla/show_bug.cgi?id=27872
-and https://www.gnu.org/software/libc/manual/html_node/Configuring-and-compiling.html
-
-This should maybe be merged together with some other glibc change(s).
-
-I don't have any CET hardware to test this on, but Arch Linux enables this as well.
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182281
-base-commit: 1136a4b3df2f90db55a072ab0dbde9c9979b286f
+ pkgs/development/libraries/glibc/common.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index 2fc89a968f88..cc6667e54bf1 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -178,7 +178,6 @@ stdenv.mkDerivation ({
+     [ "-C"
+       "--enable-add-ons"
+       "--sysconfdir=/etc"
+-      "--enable-stackguard-randomization"
+       "--enable-bind-now"
+       (lib.withFeatureAs withLinuxHeaders "headers" "${linuxHeaders}/include")
+       (lib.enableFeature profilingLibraries "profile")
