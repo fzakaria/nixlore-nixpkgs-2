@@ -1,17 +1,20 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastlane: 2.207.0 -> 2.208.0
-Date: Wed, 20 Jul 2022 05:38:07 +0000
-Message-ID: <182159.r1044443543@nixpkgs.nixlore.dev>
-In-Reply-To: <182159@nixpkgs.nixlore.dev>
-References: <182159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] elfcat: 0.1.7 -> 0.1.8
+Date: Wed, 20 Jul 2022 05:50:42 +0000
+Message-ID: <182174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182159#pullrequestreview-1044443543
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182174
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #181962.
 
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182174
+base-commit: 5ba1290abe98e143e7b046d6dac0159296583ee2
