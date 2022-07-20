@@ -1,15 +1,20 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pleroma: fix create release cookie
-Date: Wed, 20 Jul 2022 09:53:23 +0000
-Message-ID: <182063.c1190070416@nixpkgs.nixlore.dev>
-In-Reply-To: <182063@nixpkgs.nixlore.dev>
-References: <182063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-22.05] jitsi: update
+Date: Wed, 20 Jul 2022 09:55:59 +0000
+Message-ID: <182190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182063#issuecomment-1190070416
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182190
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then I close PR?
+Bot-based backport to `release-22.05`, triggered by a label in #179358.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182190
+base-commit: 5ba1290abe98e143e7b046d6dac0159296583ee2
