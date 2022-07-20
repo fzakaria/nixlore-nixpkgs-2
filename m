@@ -1,39 +1,138 @@
 From: "Emil \"AngryAnt\" Johansen" <git@eej.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainer: angryant
-Date: Wed, 20 Jul 2022 11:15:58 +0000
-Message-ID: <182196.patch.27b1aca59dc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] avalonia-ilspy: init at 7.2-rc
+Date: Wed, 20 Jul 2022 11:15:59 +0000
+Message-ID: <182196.patch.11f5cd7c05eb@nixpkgs.nixlore.dev>
 In-Reply-To: <182196@nixpkgs.nixlore.dev>
 References: <182196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196/commits/27b1aca59dc3e84e6f5ea52c961f34d1dd194b19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196/commits/11f5cd7c05eb7f3889e8505d9bad46b46f7b4f15
 X-GitHub-Login: AngryAnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/applications/misc/ilspy/default.nix | 99 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 101 insertions(+)
+ create mode 100644 pkgs/applications/misc/ilspy/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 68496e0d54c2..915c10bcd4a8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -845,6 +845,16 @@
-     githubId = 11699655;
-     name = "Stanislas Lange";
-   };
-+  AngryAnt = {
-+    name = "Emil Johansen";
-+  	email = "git@eej.dk";
-+  	matrix = "@angryant:envs.net";
-+  	github = "AngryAnt";
-+  	githubId = "102513";
-+  	keys = [{
-+      fingerprint = "B7B7 582E 564E 789B FCB8  71AB 0C6D FE2F B234 534A";
-+    }];
+diff --git a/pkgs/applications/misc/ilspy/default.nix b/pkgs/applications/misc/ilspy/default.nix
+new file mode 100644
+index 000000000000..56f950c9ebca
+--- /dev/null
++++ b/pkgs/applications/misc/ilspy/default.nix
+@@ -0,0 +1,99 @@
++{ lib
++, stdenv
++, pkgs
++
++, fetchzip
++, unzip
++, autoPatchelfHook
++, makeWrapper
++, makeDesktopItem
++
++#, stdenv.cc.cc.lib
++, lttng-ust
++, libkrb5
++, zlib
++, fontconfig
++
++, openssl_1_1
++, xorg
++, libX11
++, libICE
++, libSM
++, icu
++}:
++stdenv.mkDerivation rec {
++  pname = "ILSpy";
++  version = "7.2-rc";
++  description = ".NET assembly browser and decompiler.";
++
++  owner = "icsharpcode";
++  repo = "AvaloniaILSpy";
++
++  src = fetchzip {
++    url = "https://github.com/${owner}/${repo}/releases/download/v${version}/Linux.x64.Release.zip";
++    sha256 = "sha256:1crf0ng4l6x70wjlz3r6qw8l166gd52ys11j7ilb4nyy3mkjxk11";
 +  };
-   anhdle14 = {
-     name = "Le Anh Duc";
-     email = "anhdle14@icloud.com";
++
++  nativeBuildInputs = [
++    unzip
++    autoPatchelfHook
++    makeWrapper
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc.lib
++    lttng-ust
++    libkrb5 
++    zlib
++    fontconfig
++  ];
++
++  libraryPath = lib.makeLibraryPath [
++    openssl_1_1
++    libX11
++    libICE
++    libSM
++    icu
++  ];
++
++  unpackPhase = ''unzip -qq ${src}/ILSpy-linux-x64-Release.zip'';
++
++  installPhase = ''
++    mkdir -p $out/bin $out/lib $out/share/icons/hicolor/scalable/apps
++    cp -r artifacts/linux-x64/** $out/lib
++    cp -r $desktopItem/share/applications $out/share
++    ln -s $out/lib/Images/ILSpy.png $out/share/icons/hicolor/scalable/apps/${pname}.png
++
++    chmod +x $out/lib/${pname}
++    wrapProgram $out/lib/${pname} --prefix LD_LIBRARY_PATH : ${libraryPath}
++    mv $out/lib/${pname} $out/bin
++  '';
++
++  # dotnet runtime requirements
++  preFixup = ''patchelf --replace-needed liblttng-ust.so.0 liblttng-ust.so $out/lib/libcoreclrtraceptprovider.so'';
++  dontStrip = true;
++
++  desktopItem = makeDesktopItem {
++    name = pname;
++    desktopName = pname;
++    exec = pname;
++    icon = pname;
++    comment = description;
++    categories = [
++      "Development"
++    ];
++    keywords = [
++      ".net"
++      "il"
++      "assembly"
++    ];
++  };
++
++  meta = with lib; {
++    description = description;
++    homepage = "https://github.com/${owner}/${repo}";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [ AngryAnt ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7babea48246b..7aea992cd37f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27870,6 +27870,8 @@ with pkgs;
+     texinfo = texinfo6_7; # Uses @setcontentsaftertitlepage, removed in 6.8.
+   };
+ 
++  ilspy = callPackage ../applications/misc/ilspy { };
++
+   imag = callPackage ../applications/misc/imag {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
