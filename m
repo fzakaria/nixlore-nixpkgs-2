@@ -1,42 +1,27 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8812au: 5.9.3.2.20210427 -> 5.15.6.20210629
-Date: Wed, 20 Jul 2022 06:20:49 +0000
-Message-ID: <182177.c1189875494@nixpkgs.nixlore.dev>
-In-Reply-To: <182177@nixpkgs.nixlore.dev>
-References: <182177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] darwin.apple_sdk: remove print-reexports
+Date: Wed, 20 Jul 2022 06:26:35 +0000
+Message-ID: <182094.rc925219878@nixpkgs.nixlore.dev>
+In-Reply-To: <182094.rc924687655@nixpkgs.nixlore.dev>
+References: <182094@nixpkgs.nixlore.dev> <182094.rc924687655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182177#issuecomment-1189875494
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182094#discussion_r925219878
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 182177` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -300,12 +295,6 @@ rec {
+> [...]
+>              substituteInPlace $out/lib/libSystem.B.tbd --replace /usr/lib/system $out/lib/system
+>  
+> -            ln -s libSystem.B.tbd $out/lib/libSystem.tbd
+> -
+> -            for name in c dbm dl info m mx poll proc pthread rpcsvc util gcc_s.10.4 gcc_s.10.5; do
+> -              ln -s libSystem.tbd $out/lib/lib$name.tbd
+> -            done
+> -
 
-  9 packages marked as broken and skipped:
-
-- linuxKernel.packages.linux_4_14_hardened.rtl8812au
-- linuxKernel.packages.linux_4_19_hardened.rtl8812au
-- linuxKernel.packages.linux_4_9.rtl8812au
-- linuxKernel.packages.linux_5_10_hardened.rtl8812au
-- linuxKernel.packages.linux_5_15_hardened.rtl8812au
-- linuxKernel.packages.linux_5_18_hardened.rtl8812au
-- linuxKernel.packages.linux_5_4_hardened.rtl8812au
-- linuxKernel.packages.linux_hardened.rtl8812au
-- linuxKernel.packages.linux_testing_bcachefs.rtl8812au
-
-  12 packages built:
-
-- linuxKernel.packages.linux_4_14.rtl8812au
-- linuxKernel.packages.linux_4_19.rtl8812au
-- linuxKernel.packages.linux_5_10.rtl8812au
-- linuxKernel.packages.linux_5_15.rtl8812au
-- linuxKernel.packages.linux_5_18.rtl8812au
-- linuxKernel.packages.linux_5_4.rtl8812au
-- linuxKernel.packages.linux_latest_libre.rtl8812au
-- linuxKernel.packages.linux_libre.rtl8812au
-- linuxKernel.packages.linux_lqx.rtl8812au
-- linuxKernel.packages.linux_xanmod.rtl8812au
-- linuxKernel.packages.linux_xanmod_latest.rtl8812au
-- linuxKernel.packages.linux_zen.rtl8812au
+It's a consequence of updating the darwin stubs to include https://github.com/NixOS/darwin-stubs/pull/5. I'm not yet sure this is correct.
