@@ -1,19 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectx: pin to go 1.17
-Date: Wed, 20 Jul 2022 22:28:57 +0000
-Message-ID: <182213.c1190823886@nixpkgs.nixlore.dev>
-In-Reply-To: <182213@nixpkgs.nixlore.dev>
-References: <182213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ferium: 4.1.5 -> 4.1.8
+Date: Wed, 20 Jul 2022 22:30:49 +0000
+Message-ID: <182275.r1045745535@nixpkgs.nixlore.dev>
+In-Reply-To: <182275@nixpkgs.nixlore.dev>
+References: <182275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182213#issuecomment-1190823886
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182275#pullrequestreview-1045745535
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 182213` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  1 package built:
-
-- kubectx
+Please split into three commits:
+1. bumping the package
+2. installing the shell completions
+3. adding yourself as a maintainer
