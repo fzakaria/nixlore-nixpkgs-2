@@ -1,15 +1,15 @@
-From: "oati" <oati@users.noreply.github.com>
+From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild test leaves around result link with a flake configuration
-Date: Mon, 18 Jul 2022 04:30:26 +0000
-Message-ID: <170000.c1186756850@nixpkgs.nixlore.dev>
-In-Reply-To: <170000@nixpkgs.nixlore.dev>
-References: <170000@nixpkgs.nixlore.dev>
+Subject: Re: Unable to start Waydroid session (loop mountpoint busy)
+Date: Wed, 20 Jul 2022 22:55:56 +0000
+Message-ID: <169593.c1190847855@nixpkgs.nixlore.dev>
+In-Reply-To: <169593@nixpkgs.nixlore.dev>
+References: <169593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170000#issuecomment-1186756850
-X-GitHub-Login: oati
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169593#issuecomment-1190847855
+X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos-rebuild dry-activate` also leaves behind a symlink
+This could be related to the bug I ran into today. https://github.com/NixOS/nixpkgs/issues/182279
