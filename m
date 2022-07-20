@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-sso-cli: init at 1.9.2
-Date: Wed, 20 Jul 2022 02:50:43 +0000
-Message-ID: <176447.c1189747571@nixpkgs.nixlore.dev>
-In-Reply-To: <176447@nixpkgs.nixlore.dev>
-References: <176447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zchaff: 2004.5.13 -> 2007.3.12, fix coqPackages.smtcoq
+Date: Wed, 20 Jul 2022 15:30:08 +0000
+Message-ID: <176321.c1190432285@nixpkgs.nixlore.dev>
+In-Reply-To: <176321@nixpkgs.nixlore.dev>
+References: <176321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176447#issuecomment-1189747571
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176321#issuecomment-1190432285
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #182162 for `release-22.05`.
+@siraben: Are you working on a fix? Just FYI, this is blocking the nixpkgs update in https://github.com/coq-community/coq-nix-toolbox/pull/114.
