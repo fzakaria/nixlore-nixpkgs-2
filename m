@@ -1,39 +1,39 @@
-From: "AngryAnt" <AngryAnt@users.noreply.github.com>
+From: "Emil \"AngryAnt\" Johansen" <git@eej.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] avalonia-ilspy: Init at 7.2-rc
-Date: Wed, 20 Jul 2022 11:15:57 +0000
-Message-ID: <182196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainer: angryant
+Date: Wed, 20 Jul 2022 11:15:58 +0000
+Message-ID: <182196.patch.27b1aca59dc3@nixpkgs.nixlore.dev>
+In-Reply-To: <182196@nixpkgs.nixlore.dev>
+References: <182196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196/commits/27b1aca59dc3e84e6f5ea52c961f34d1dd194b19
 X-GitHub-Login: AngryAnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182196
-base-commit: 0952243f1f5194f7a8defcd6681c9d905681daea
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 68496e0d54c2..915c10bcd4a8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -845,6 +845,16 @@
+     githubId = 11699655;
+     name = "Stanislas Lange";
+   };
++  AngryAnt = {
++    name = "Emil Johansen";
++  	email = "git@eej.dk";
++  	matrix = "@angryant:envs.net";
++  	github = "AngryAnt";
++  	githubId = "102513";
++  	keys = [{
++      fingerprint = "B7B7 582E 564E 789B FCB8  71AB 0C6D FE2F B234 534A";
++    }];
++  };
+   anhdle14 = {
+     name = "Le Anh Duc";
+     email = "anhdle14@icloud.com";
