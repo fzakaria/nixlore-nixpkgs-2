@@ -1,33 +1,27 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] setserial: fix cross compilation
-Date: Wed, 20 Jul 2022 04:19:52 +0000
-Message-ID: <182169.patch.cb78371557f9@nixpkgs.nixlore.dev>
-In-Reply-To: <182169@nixpkgs.nixlore.dev>
-References: <182169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer: 2022.709.1 -> 2022.719.0
+Date: Wed, 20 Jul 2022 04:21:01 +0000
+Message-ID: <182145.r1044400114@nixpkgs.nixlore.dev>
+In-Reply-To: <182145@nixpkgs.nixlore.dev>
+References: <182145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182169/commits/cb78371557f9f155c6ed5fc8e679e4f9df4fd497
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182145#pullrequestreview-1044400114
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The setserial derivation uses nroff at compile time, so groff should
-be in nativeBuildInputs rather than buildInputs.
----
- pkgs/tools/system/setserial/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/system/setserial/default.nix b/pkgs/tools/system/setserial/default.nix
-index da5d3b2a0d11..be4ffa3388e7 100644
---- a/pkgs/tools/system/setserial/default.nix
-+++ b/pkgs/tools/system/setserial/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0jkrnn3i8gbsl48k3civjmvxyv9rbm1qjha2cf2macdc439qfi3y";
-   };
- 
--  buildInputs = [ groff ];
-+  nativeBuildInputs = [ groff ];
- 
-   installFlags = [ "DESTDIR=$(out)" ];
- 
+Plays well.
+
+---
+
+Result of `nixpkgs-review pr 182145` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- osu-lazer
+
+Reviewed-by: oxalica <oxalica@users.noreply.github.com>
