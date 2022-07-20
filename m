@@ -1,39 +1,55 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc: don't advise to build master
-Date: Wed, 20 Jul 2022 17:28:10 +0000
-Message-ID: <182233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc: don't advise to build master
+Date: Wed, 20 Jul 2022 17:28:11 +0000
+Message-ID: <182233.patch.b9962699889e@nixpkgs.nixlore.dev>
+In-Reply-To: <182233@nixpkgs.nixlore.dev>
+References: <182233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182233/commits/b9962699889e8b61df146edc76d9f740382c8d58
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182233
-base-commit: 28b9471fc35dd9bcd4e1879814fcff0db808a842
+ .../manual/from_md/installation/building-nixos.chapter.xml   | 5 +++++
+ nixos/doc/manual/installation/building-nixos.chapter.md      | 3 +++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/nixos/doc/manual/from_md/installation/building-nixos.chapter.xml b/nixos/doc/manual/from_md/installation/building-nixos.chapter.xml
+index e7a76a6d715d..ea2d01bebcc2 100644
+--- a/nixos/doc/manual/from_md/installation/building-nixos.chapter.xml
++++ b/nixos/doc/manual/from_md/installation/building-nixos.chapter.xml
+@@ -33,9 +33,14 @@
+   </para>
+   <section xml:id="sec-building-image-instructions">
+     <title>Practical Instructions</title>
++    <para>
++      To build an ISO image for the channel
++      <literal>nixos-unstable</literal>:
++    </para>
+     <programlisting>
+ $ git clone https://github.com/NixOS/nixpkgs.git
+ $ cd nixpkgs/nixos
++$ git switch nixos-unstable
+ $ nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-minimal.nix default.nix
+ </programlisting>
+     <para>
+diff --git a/nixos/doc/manual/installation/building-nixos.chapter.md b/nixos/doc/manual/installation/building-nixos.chapter.md
+index 27d7e1d38553..17da261fbdaa 100644
+--- a/nixos/doc/manual/installation/building-nixos.chapter.md
++++ b/nixos/doc/manual/installation/building-nixos.chapter.md
+@@ -18,9 +18,12 @@ enforced values with `mkForce`.
+ 
+ ## Practical Instructions {#sec-building-image-instructions}
+ 
++To build an ISO image for the channel `nixos-unstable`:
++
+ ```ShellSession
+ $ git clone https://github.com/NixOS/nixpkgs.git
+ $ cd nixpkgs/nixos
++$ git switch nixos-unstable
+ $ nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-minimal.nix default.nix
+ ```
+ 
