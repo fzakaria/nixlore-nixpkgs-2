@@ -1,44 +1,69 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade Lovelace" <jadel@mercury.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.fast-tags: unbreak
-Date: Wed, 20 Jul 2022 18:38:46 +0000
-Message-ID: <182238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.fast-tags: unbreak
+Date: Wed, 20 Jul 2022 18:38:47 +0000
+Message-ID: <182238.patch.5fbeebb56b7f@nixpkgs.nixlore.dev>
+In-Reply-To: <182238@nixpkgs.nixlore.dev>
+References: <182238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182238/commits/5fbeebb56b7ff374164576a1b397598e3ff00f08
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-The patch we were holding to fix the testsuite got merged, and instead of the patch being
+The patch we were holding got merged, and instead of the patch being
 removed, the package was marked broken. So I deleted the patch and
 unbroke.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182238
-base-commit: a115cf16e7741a7e0591e126cab694b75cd51a04
+ .../development/haskell-modules/configuration-common.nix | 9 ---------
+ .../configuration-hackage2nix/broken.yaml                | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix    | 2 --
+ 3 files changed, 12 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 50c88622c46b..d3ace213c00b 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2553,15 +2553,6 @@ self: super: {
+   })
+   super.polynomial);
+ 
+-  fast-tags = appendPatches [
+-    (fetchpatch {
+-      name = "fast-tags-ghc-9.0-fix-test-nondeterminism.patch";
+-      url = "https://github.com/elaforge/fast-tags/commit/af861acc2dd239fedd8b169ddc5e3fa694e7af57.patch";
+-      sha256 = "0ml678q1n29daqnxsb5p94s5lf7a6dk4lqbbgmiayxrbyxnlbi4f";
+-      excludes = [ ".github/**" ];
+-    })
+-  ] super.fast-tags;
+-
+   # lucid-htmx has restrictive upper bounds on lucid and servant:
+   #
+   #   Setup: Encountered missing or private dependencies:
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 0ca1c789d545..b141152f7f1e 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1424,7 +1424,6 @@ broken-packages:
+   - fast-nats
+   - fastpbkdf2
+   - FastPush
+-  - fast-tags
+   - FastxPipe
+   - fathead-util
+   - fb
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 42718c37a1fe..e1f5638b58a1 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -95044,9 +95044,7 @@ self: {
+        ];
+        description = "Fast incremental vi and emacs tags";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "fast-tags";
+-       broken = true;
+      }) {};
+ 
+   "fast-tagsoup" = callPackage
