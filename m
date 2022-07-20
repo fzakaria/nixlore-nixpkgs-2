@@ -1,27 +1,15 @@
-From: "AngryAnt" <AngryAnt@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] avalonia-ilspy: Init at 7.2-rc
-Date: Wed, 20 Jul 2022 13:05:22 +0000
-Message-ID: <182196.rc925582733@nixpkgs.nixlore.dev>
-In-Reply-To: <182196.rc925493327@nixpkgs.nixlore.dev>
-References: <182196@nixpkgs.nixlore.dev> <182196.rc925493327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrow-glib: init at 8.0.0
+Date: Wed, 20 Jul 2022 13:18:49 +0000
+Message-ID: <182148.c1190277348@nixpkgs.nixlore.dev>
+In-Reply-To: <182148@nixpkgs.nixlore.dev>
+References: <182148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196#discussion_r925582733
-X-GitHub-Login: AngryAnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182148#issuecomment-1190277348
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ilspy/default.nix b/pkgs/applications/misc/ilspy/default.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +    openssl_1_1
-> +    libX11
-> +    libICE
-> +    libSM
-> +    icu
-> +  ];
-> +
-> +  unpackPhase = ''unzip -qq ${src}/ILSpy-linux-x64-Release.zip'';
-
-Oh sorry now I'm remembering what is going on here (wrote this package a long time ago): The zip is nested in the downloaded zip. The downloaded zip is unzipped as expected, but the nested one is not.
+Hi @veprbl! Thank you for the review. I have adjusted the package name as suggested, and have also updated the homepage for this and arrow-cpp to be more specific.
