@@ -1,13 +1,13 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] avalonia-ilspy: Init at 7.2-rc
-Date: Wed, 20 Jul 2022 11:21:21 +0000
-Message-ID: <182196.rc925486414@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jul 2022 11:22:47 +0000
+Message-ID: <182196.rc925487567@nixpkgs.nixlore.dev>
 In-Reply-To: <182196.patch.41b32f6abae0@nixpkgs.nixlore.dev>
 References: <182196@nixpkgs.nixlore.dev> <182196.patch.41b32f6abae0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196#discussion_r925486414
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196#discussion_r925487567
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,29 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/ilspy/default.nix b/pkgs/applications/misc/ilspy/default.nix
 > @@ -0,0 +1,99 @@
 > [...]
-> +    autoPatchelfHook
-> +    makeWrapper
-> +  ];
+> +#, stdenv.cc.cc.lib
+> +, lttng-ust
+> +, libkrb5
+> +, zlib
+> +, fontconfig
 > +
-> +  buildInputs = [
-> +    stdenv.cc.cc.lib
-> +    lttng-ust
-> +    libkrb5
+> +, openssl_1_1
+> +, xorg
 
 ```suggestion
-    libkrb5
+
+, fetchzip
+, unzip
+, autoPatchelfHook
+, makeWrapper
+, makeDesktopItem
+
+, lttng-ust
+, libkrb5
+, zlib
+, fontconfig
+
+, openssl_1_1
 ```
+
+unused
