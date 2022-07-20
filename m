@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sogo: 5.5.0 -> 5.7.0 & optional EAS support
-Date: Wed, 20 Jul 2022 18:36:18 +0000
-Message-ID: <181953.merged.1658342178@nixpkgs.nixlore.dev>
-In-Reply-To: <181953@nixpkgs.nixlore.dev>
-References: <181953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt5: build with Apple SDK 11.0, drop awful patches
+Date: Wed, 20 Jul 2022 18:54:46 +0000
+Message-ID: <181862.c1190639155@nixpkgs.nixlore.dev>
+In-Reply-To: <181862@nixpkgs.nixlore.dev>
+References: <181862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181953
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181862#issuecomment-1190639155
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a115cf16e7741a7e0591e126cab694b75cd51a04.
+Going to close this for now, more stdenv changes seem to be required.
