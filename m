@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hal-hardware-analyzer: fix build with python 3.10
-Date: Wed, 20 Jul 2022 18:22:04 +0000
-Message-ID: <182062.merged.1658341324@nixpkgs.nixlore.dev>
-In-Reply-To: <182062@nixpkgs.nixlore.dev>
-References: <182062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss-mdns: 0.10.0 -> 0.15.1
+Date: Wed, 20 Jul 2022 18:29:09 +0000
+Message-ID: <182236.c1190616747@nixpkgs.nixlore.dev>
+In-Reply-To: <182236@nixpkgs.nixlore.dev>
+References: <182236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182062
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182236#issuecomment-1190616747
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d626b5e11ba5b3c0a2d98e953f3b624385ab969.
+I think it's fine to drop the musl patch here. Openembedded dropped their patch anyway, stating:
+
+> There's no point in building an NSS module for a C library that doesn't support NSS.
+
+https://github.com/openembedded/openembedded-core/commit/e3197eeaf352cb5c578a675ce2a07881fad597e6
