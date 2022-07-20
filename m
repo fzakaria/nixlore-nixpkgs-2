@@ -1,22 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/prometheus-mail-exporter: support storing `passphrase` outside of the store, use umask when using envsubst
-Date: Wed, 20 Jul 2022 19:30:45 +0000
-Message-ID: <182104.rc925983071@nixpkgs.nixlore.dev>
-In-Reply-To: <182104.rc924695833@nixpkgs.nixlore.dev>
-References: <182104@nixpkgs.nixlore.dev> <182104.rc924695833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] atlassian-crowd: 4.4.0 -> 5.0.1
+Date: Wed, 20 Jul 2022 19:33:41 +0000
+Message-ID: <182246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182104#discussion_r925983071
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182246
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/mail.nix b/nixos/modules/services/monitoring/prometheus/exporters/mail.nix
-> @@ -137,6 +139,13 @@ in
->  {
->    port = 9225;
->    extraOpts = {
-> +    environmentFile = mkOption {
+Bot-based backport to `release-22.05`, triggered by a label in #182239.
 
-Thanks, that makes sense.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182246
+base-commit: 2bee7df80612eda72b913cfae602ac3d863134d1
