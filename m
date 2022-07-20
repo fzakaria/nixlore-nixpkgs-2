@@ -1,17 +1,27 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.58.5 -> 0.59.0
-Date: Wed, 20 Jul 2022 20:09:56 +0000
-Message-ID: <181893.r1045614708@nixpkgs.nixlore.dev>
-In-Reply-To: <181893@nixpkgs.nixlore.dev>
-References: <181893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] midi-trigger: init at 0.0.4
+Date: Wed, 20 Jul 2022 20:17:01 +0000
+Message-ID: <182015.rc926017219@nixpkgs.nixlore.dev>
+In-Reply-To: <182015.rc925997449@nixpkgs.nixlore.dev>
+References: <182015@nixpkgs.nixlore.dev> <182015.rc925997449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181893#pullrequestreview-1045614708
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182015#discussion_r926017219
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/midi-trigger/default.nix b/pkgs/applications/audio/midi-trigger/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "unclechu";
+> +    repo = "MIDI-Trigger";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-tMnN8mTd6Bm46ZIDy0JPSVe77xCZws2XwQLQexDWPgU=";
+> +  };
+> +
+> +  nativeBuildInputs = [ gnumake pkg-config gcc ];
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Removed those.
