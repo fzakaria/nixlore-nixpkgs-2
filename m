@@ -1,15 +1,29 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinycc: unstable-2021-10-09 -> 0.9.27+date=2022-01-11
-Date: Wed, 20 Jul 2022 10:55:09 +0000
-Message-ID: <154980.c1190128958@nixpkgs.nixlore.dev>
-In-Reply-To: <154980@nixpkgs.nixlore.dev>
-References: <154980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findup: init at 1.0
+Date: Wed, 20 Jul 2022 12:59:03 +0000
+Message-ID: <154860.rc925576033@nixpkgs.nixlore.dev>
+In-Reply-To: <154860.patch.f78e768d4971@nixpkgs.nixlore.dev>
+References: <154860@nixpkgs.nixlore.dev> <154860.patch.f78e768d4971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154980#issuecomment-1190128958
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154860#discussion_r925576033
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a look at the change/pr and while I haven't tested it I doubt `unstable-xxxx-xx-xx` would be accepted by clang ld either so in #181990 I put it back to the `0.9.27+date=xxxx-xx-xx` format + the cleaner
+> diff --git a/pkgs/tools/misc/findup/default.nix b/pkgs/tools/misc/findup/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    zig build -Drelease-safe -Dcpu=baseline --prefix $out
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.tests.version = testVersion { package = findup; };
+
+aliases (in general) are not allowed in nixpkgs. `testVersion` is an alias of `testers.testVersion`.
+
+so change it to testers.testVersion.
