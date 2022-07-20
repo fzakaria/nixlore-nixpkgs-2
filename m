@@ -1,17 +1,18 @@
-From: "cw789" <cw789@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlang: 25.0 -> 25.0.3
-Date: Wed, 20 Jul 2022 09:36:34 +0000
-Message-ID: <181603.c1190053362@nixpkgs.nixlore.dev>
-In-Reply-To: <181603@nixpkgs.nixlore.dev>
-References: <181603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tinycc: fix for darwin
+Date: Wed, 20 Jul 2022 09:39:21 +0000
+Message-ID: <181990.c1190056409@nixpkgs.nixlore.dev>
+In-Reply-To: <181990@nixpkgs.nixlore.dev>
+References: <181990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181603#issuecomment-1190053362
-X-GitHub-Login: cw789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181990#issuecomment-1190056409
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If my opinion counts - Yes.
-I always would say at least the latest Erlang (currently 25) should get backported.
-But I don't now the current backport policy in general.
+![mac](https://user-images.githubusercontent.com/9866621/179949014-3a36749a-bee8-474c-b664-be6e9155fe8f.png)
+
+Success on x86_64 darwin, building deno now to check
+Need to double check with aarch64
