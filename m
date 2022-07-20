@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heartbeat service: specify package
-Date: Mon, 18 Jul 2022 19:00:24 +0000
-Message-ID: <180231.c1188141792@nixpkgs.nixlore.dev>
-In-Reply-To: <180231@nixpkgs.nixlore.dev>
-References: <180231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] kexec-tools: fix build with elfv2 abi on ppc64be
+Date: Wed, 20 Jul 2022 18:46:14 +0000
+Message-ID: <180057.merged.1658342774@nixpkgs.nixlore.dev>
+In-Reply-To: <180057@nixpkgs.nixlore.dev>
+References: <180057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180231#issuecomment-1188141792
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180057
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+Merged into staging as 81574178072fdba67a1ace981a10fae94c39550d.
