@@ -1,15 +1,15 @@
 From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dbx: 0.4.1
-Date: Wed, 20 Jul 2022 15:00:24 +0000
-Message-ID: <163709.closed.1658329224@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jul 2022 15:00:57 +0000
+Message-ID: <163709.c1190397928@nixpkgs.nixlore.dev>
 In-Reply-To: <163709@nixpkgs.nixlore.dev>
 References: <163709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163709#issuecomment-1190397928
 X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+By the way, thanks @SuperSandro2000 for the extensive review :+1:
