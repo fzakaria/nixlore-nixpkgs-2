@@ -1,17 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remove some maintainerships
-Date: Wed, 20 Jul 2022 15:33:42 +0000
-Message-ID: <182219.r1045247641@nixpkgs.nixlore.dev>
-In-Reply-To: <182219@nixpkgs.nixlore.dev>
-References: <182219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcoredbg: fix build
+Date: Wed, 20 Jul 2022 15:52:52 +0000
+Message-ID: <182211.rc925779220@nixpkgs.nixlore.dev>
+In-Reply-To: <182211.patch.f9b5d5dcbf84@nixpkgs.nixlore.dev>
+References: <182211@nixpkgs.nixlore.dev> <182211.patch.f9b5d5dcbf84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182219#pullrequestreview-1045247641
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182211#discussion_r925779220
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/misc/netcoredbg/default.nix b/pkgs/development/tools/misc/netcoredbg/default.nix
+> @@ -30,7 +30,9 @@ let
+>      hardeningDisable = [ "strictoverflow" ];
+>  
+>      preConfigure = ''
+> +      export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
+>        dotnetVersion="$(${dotnet-sdk}/bin/dotnet --list-runtimes | grep -Po '^Microsoft.NETCore.App \K.*?(?= )')"
+> +
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+This whitespace change seems unrelated to the PR itself, but I don't have a problem with it.
