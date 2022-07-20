@@ -1,15 +1,15 @@
-From: "bootstrap-prime" <bootstrap-prime@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] libfido2: 1.10.0 -> 1.11.0 and refactor to enable NFC support via pcsc
-Date: Tue, 19 Jul 2022 22:29:30 +0000
-Message-ID: <179472.c1189613557@nixpkgs.nixlore.dev>
-In-Reply-To: <179472@nixpkgs.nixlore.dev>
-References: <179472@nixpkgs.nixlore.dev>
+Subject: Re: paperless is not able to access redis
+Date: Wed, 20 Jul 2022 06:55:08 +0000
+Message-ID: <179432.c1189899623@nixpkgs.nixlore.dev>
+In-Reply-To: <179432@nixpkgs.nixlore.dev>
+References: <179432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179472#issuecomment-1189613557
-X-GitHub-Login: bootstrap-prime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179432#issuecomment-1189899623
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird, ofborg is hanging but the logs look fine?
+Hey @ju1m and @lukegb - care to investigate?
