@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "putchar" <putchar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.40.113 -> 1.41.96
-Date: Wed, 20 Jul 2022 04:22:01 +0000
-Message-ID: <181420.c1189811219@nixpkgs.nixlore.dev>
-In-Reply-To: <181420@nixpkgs.nixlore.dev>
-References: <181420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_18: 1.18.3 -> 1.18.4
+Date: Wed, 20 Jul 2022 07:37:19 +0000
+Message-ID: <181281.c1189934272@nixpkgs.nixlore.dev>
+In-Reply-To: <181281@nixpkgs.nixlore.dev>
+References: <181281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181420#issuecomment-1189811219
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181281#issuecomment-1189934272
+X-GitHub-Login: putchar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-181420-to-release-22.05 origin/release-22.05
-cd .worktree/backport-181420-to-release-22.05
-git checkout -b backport-181420-to-release-22.05
-ancref=$(git merge-base 8d28fdd57af396b622beeaf22450996e7c824bcd 867c47e611cfe29f2afef692e3748b601e11ad17)
-git cherry-pick -x $ancref..867c47e611cfe29f2afef692e3748b601e11ad17
-```
+I just noticed the package `gopass` does not build anymore since this PR has been merged
