@@ -1,38 +1,42 @@
-From: "Matthieu Barthel" <matthieu@imatt.ch>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clipqr: add myself as maintainer
-Date: Wed, 20 Jul 2022 16:17:00 +0000
-Message-ID: <182222.patch.85518f0ef0c2@nixpkgs.nixlore.dev>
-In-Reply-To: <182222@nixpkgs.nixlore.dev>
-References: <182222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fish: 3.5.0 -> 3.5.1
+Date: Wed, 20 Jul 2022 16:19:18 +0000
+Message-ID: <182223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182222/commits/85518f0ef0c20cdc7852207eaf47bec55c4d86bb
-X-GitHub-Login: MatthieuBarthel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182223
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index acc04a533f60..7fed606607b8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8022,6 +8022,15 @@
-     githubId = 427866;
-     name = "Matthias Beyer";
-   };
-+  MatthieuBarthel = {
-+    email = "matthieu@imatt.ch";
-+    name = "Matthieu Barthel";
-+    github = "MatthieuBarthel";
-+    githubId = 435534;
-+    keys = [{
-+      fingerprint = "80EB 0F2B 484A BB80 7BEF  4145 BA23 F10E AADC 2E26";
-+    }];
-+  };
-   matthuszagh = {
-     email = "huszaghmatt@gmail.com";
-     github = "matthuszagh";
+this is a minor update for the fish shell
+
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182223
+base-commit: 4e4e98cf9fa157f674ea13982fa09260dc5e4f72
