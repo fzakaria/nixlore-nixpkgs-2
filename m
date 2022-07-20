@@ -1,19 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.63.0 -> 1.63.1
-Date: Wed, 20 Jul 2022 16:56:21 +0000
-Message-ID: <182231.r1045382086@nixpkgs.nixlore.dev>
-In-Reply-To: <182231@nixpkgs.nixlore.dev>
-References: <182231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 3.5.0 -> 3.5.1
+Date: Wed, 20 Jul 2022 16:56:50 +0000
+Message-ID: <182220.r1045382664@nixpkgs.nixlore.dev>
+In-Reply-To: <182220@nixpkgs.nixlore.dev>
+References: <182220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182231#pullrequestreview-1045382086
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182220#pullrequestreview-1045382664
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Let's see if the automatic backport will go through... *crosses fingers*
-
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
