@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] midi-trigger: init at 0.0.4
-Date: Wed, 20 Jul 2022 20:45:34 +0000
-Message-ID: <182015.rc926039268@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jul 2022 20:47:53 +0000
+Message-ID: <182015.rc926041209@nixpkgs.nixlore.dev>
 In-Reply-To: <182015.rc925997957@nixpkgs.nixlore.dev>
 References: <182015@nixpkgs.nixlore.dev> <182015.rc925997957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182015#discussion_r926039268
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182015#discussion_r926041209
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p -- "$out/lib/lv2"
 > +    mv -- "$pname".lv2 "$out/lib/lv2"
 
-Hold on, it's a directory, not a file. In that case this is probably fine.
+@K900 do you mean no change requested in this case? So I can resolve the thread?
