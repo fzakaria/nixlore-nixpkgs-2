@@ -1,17 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: 2.6.2 -> 2.6.3
-Date: Wed, 20 Jul 2022 09:57:44 +0000
-Message-ID: <182078.c1190074742@nixpkgs.nixlore.dev>
-In-Reply-To: <182078@nixpkgs.nixlore.dev>
-References: <182078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] erlang: 25.0 -> 25.0.3
+Date: Wed, 20 Jul 2022 10:13:08 +0000
+Message-ID: <182191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182078#issuecomment-1190074742
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182191
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> error: building of '/nix/store/a5c5dn3i9a4xpmjc8r2fjs4smcj4njk7-llvm-11.1.0.drv!lib,out' from .drv file timed out after 3600 seconds
+Bot-based backport to `release-22.05`, triggered by a label in #181603.
 
-That's basically no result at all.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182191
+base-commit: 5ba1290abe98e143e7b046d6dac0159296583ee2
