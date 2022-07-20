@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyswitchbot: 0.14.0 -> 0.14.1
-Date: Wed, 20 Jul 2022 16:38:28 +0000
-Message-ID: <182225.r1045359763@nixpkgs.nixlore.dev>
-In-Reply-To: <182225@nixpkgs.nixlore.dev>
-References: <182225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModules: don't add kalbasit as maintainer to every go package
+Date: Wed, 20 Jul 2022 16:39:04 +0000
+Message-ID: <182228.c1190507771@nixpkgs.nixlore.dev>
+In-Reply-To: <182228@nixpkgs.nixlore.dev>
+References: <182228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182225#pullrequestreview-1045359763
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182228#issuecomment-1190507771
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Long overdue.
