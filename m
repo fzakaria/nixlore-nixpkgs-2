@@ -1,41 +1,170 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] WIP: Python: override style derivations
-Date: Wed, 20 Jul 2022 07:39:32 +0000
-Message-ID: <182184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.customisation.makeDerivationExtensible: factor out from stdenv
+Date: Wed, 20 Jul 2022 07:39:33 +0000
+Message-ID: <182184.patch.8f3412705a74@nixpkgs.nixlore.dev>
+In-Reply-To: <182184@nixpkgs.nixlore.dev>
+References: <182184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182184/commits/8f3412705a743ed84746636a73a09c2f267d0120
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Attempt at providing override-style for Python packages.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This function can be reused for builders such as the Python or Haskell
+builder.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182184
-base-commit: 4d76a8a81f1a918ae273225692eef5d684ea02ca
+ lib/customisation.nix                   | 63 +++++++++++++++++++++++++
+ pkgs/stdenv/generic/make-derivation.nix | 62 +-----------------------
+ 2 files changed, 65 insertions(+), 60 deletions(-)
+
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index cc9a9b1c55d0..0b61d21ec2bc 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -293,4 +293,67 @@ rec {
+       };
+     in self;
+ 
++  /* Convert a builder to take not only `args` but also `self: args`. */
++  makeDerivationExtensible = makeDerivation: let
++
++    # Based off lib.makeExtensible, with modifications:
++    makeDerivationExtensible_ = rattrs:
++      let
++        # NOTE: The following is a hint that will be printed by the Nix cli when
++        # encountering an infinite recursion. It must not be formatted into
++        # separate lines, because Nix would only show the last line of the comment.
++
++        # An infinite recursion here can be caused by having the attribute names of expression `e` in `.overrideAttrs(finalAttrs: previousAttrs: e)` depend on `finalAttrs`. Only the attribute values of `e` can depend on `finalAttrs`.
++        args = rattrs (args // { inherit finalPackage; });
++        #              ^^^^
++
++        finalPackage =
++          mkDerivationSimple
++            (f0:
++              let
++                f = self: super:
++                  # Convert f0 to an overlay. Legacy is:
++                  #   overrideAttrs (super: {})
++                  # We want to introduce self. We follow the convention of overlays:
++                  #   overrideAttrs (self: super: {})
++                  # Which means the first parameter can be either self or super.
++                  # This is surprising, but far better than the confusion that would
++                  # arise from flipping an overlay's parameters in some cases.
++                  let x = f0 super;
++                  in
++                    if builtins.isFunction x
++                    then
++                      # Can't reuse `x`, because `self` comes first.
++                      # Looks inefficient, but `f0 super` was a cheap thunk.
++                      f0 self super
++                    else x;
++              in
++                makeDerivationExtensible_
++                  (self: let super = rattrs self; in super // f self super))
++            args;
++      in finalPackage;
++
++    # makeDerivationExtensibleConst == makeDerivationExtensible_ (_: attrs),
++    # but pre-evaluated for a slight improvement in performance.
++    makeDerivationExtensibleConst = attrs:
++      mkDerivationSimple
++        (f0:
++          let
++            f = self: super:
++              let x = f0 super;
++              in
++                if builtins.isFunction x
++                then
++                  f0 self super
++                else x;
++          in
++            makeDerivationExtensible_ (self: attrs // f self attrs))
++        attrs;
++
++    mkDerivationSimple = makeDerivation;
++
++  in fnOrAttrs:
++    if builtins.isFunction fnOrAttrs
++    then makeDerivationExtensible_ fnOrAttrs
++    else makeDerivationExtensibleConst fnOrAttrs;
+ }
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 871aed59e35e..4a96334897e9 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -10,61 +10,7 @@ let
+     inherit (stdenv) hostPlatform;
+   };
+ 
+-  # Based off lib.makeExtensible, with modifications:
+-  makeDerivationExtensible = rattrs:
+-    let
+-      # NOTE: The following is a hint that will be printed by the Nix cli when
+-      # encountering an infinite recursion. It must not be formatted into
+-      # separate lines, because Nix would only show the last line of the comment.
+-
+-      # An infinite recursion here can be caused by having the attribute names of expression `e` in `.overrideAttrs(finalAttrs: previousAttrs: e)` depend on `finalAttrs`. Only the attribute values of `e` can depend on `finalAttrs`.
+-      args = rattrs (args // { inherit finalPackage; });
+-      #              ^^^^
+-
+-      finalPackage =
+-        mkDerivationSimple
+-          (f0:
+-            let
+-              f = self: super:
+-                # Convert f0 to an overlay. Legacy is:
+-                #   overrideAttrs (super: {})
+-                # We want to introduce self. We follow the convention of overlays:
+-                #   overrideAttrs (self: super: {})
+-                # Which means the first parameter can be either self or super.
+-                # This is surprising, but far better than the confusion that would
+-                # arise from flipping an overlay's parameters in some cases.
+-                let x = f0 super;
+-                in
+-                  if builtins.isFunction x
+-                  then
+-                    # Can't reuse `x`, because `self` comes first.
+-                    # Looks inefficient, but `f0 super` was a cheap thunk.
+-                    f0 self super
+-                  else x;
+-            in
+-              makeDerivationExtensible
+-                (self: let super = rattrs self; in super // f self super))
+-          args;
+-    in finalPackage;
+-
+-  # makeDerivationExtensibleConst == makeDerivationExtensible (_: attrs),
+-  # but pre-evaluated for a slight improvement in performance.
+-  makeDerivationExtensibleConst = attrs:
+-    mkDerivationSimple
+-      (f0:
+-        let
+-          f = self: super:
+-            let x = f0 super;
+-            in
+-              if builtins.isFunction x
+-              then
+-                f0 self super
+-              else x;
+-        in
+-          makeDerivationExtensible (self: attrs // f self attrs))
+-      attrs;
+-
+-  mkDerivationSimple = overrideAttrs:
++  makeDerivation = overrideAttrs:
+ 
+ 
+ # `mkDerivation` wraps the builtin `derivation` function to
+@@ -511,8 +457,4 @@ lib.extendDerivation
+    passthru)
+   (derivation derivationArg);
+ 
+-in
+-  fnOrAttrs:
+-    if builtins.isFunction fnOrAttrs
+-    then makeDerivationExtensible fnOrAttrs
+-    else makeDerivationExtensibleConst fnOrAttrs
++in lib.customisation.makeDerivationExtensible makeDerivation
