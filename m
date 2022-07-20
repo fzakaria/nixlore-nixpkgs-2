@@ -1,83 +1,113 @@
 From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/github-runner: add PAT support
-Date: Wed, 20 Jul 2022 09:51:54 +0000
-Message-ID: <182189.patch.e16c98459d59@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/github-runner: add support for ephemeral runners
+Date: Wed, 20 Jul 2022 09:51:55 +0000
+Message-ID: <182189.patch.41853d187eaf@nixpkgs.nixlore.dev>
 In-Reply-To: <182189@nixpkgs.nixlore.dev>
 References: <182189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182189/commits/e16c98459d594fe216b5ab30611a39402c6b2201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182189/commits/41853d187eaf849416ad820bf12a8745ef113986
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit introduces support for runner registrations through a
-personal access token (PAT). To use a PAT instead of a registration
-token, place an appropriately scoped PAT in `tokenFile`. If the file
-contains a PAT, the configuration script queries a new runner
-registration token. Using a runner registration token directly continues
-to work as before.
+Adds the module option `ephemeral`. If set to true, configures the
+runner registration with the `--ephemeral` option. This causes the
+runner to exit after processing a single job, to de-register itself, and
+to delete its configuration. Afterward, systemd restarts the service
+which triggers a new ephemeral registration with a clean state.
 ---
- .../continuous-integration/github-runner.nix  | 39 +++++++++++++------
- 1 file changed, 27 insertions(+), 12 deletions(-)
+ .../continuous-integration/github-runner.nix  | 48 +++++++++++++++----
+ 1 file changed, 39 insertions(+), 9 deletions(-)
 
 diff --git a/nixos/modules/services/continuous-integration/github-runner.nix b/nixos/modules/services/continuous-integration/github-runner.nix
-index ade6ee3aacd5..d1dea4d134dd 100644
+index d1dea4d134dd..fe446be0efa8 100644
 --- a/nixos/modules/services/continuous-integration/github-runner.nix
 +++ b/nixos/modules/services/continuous-integration/github-runner.nix
-@@ -49,9 +49,14 @@ in
-     tokenFile = mkOption {
-       type = types.path;
-       description = lib.mdDoc ''
--        The full path to a file which contains the runner registration token.
-+        The full path to a file which contains either a runner registration token or a
-+        personal access token (PAT).
-         The file should contain exactly one line with the token without any newline.
--        The token can be used to re-register a runner of the same name but is time-limited.
-+        If a registration token is given, it can be used to re-register a runner of the same
-+        name but is time-limited. If the file contains a PAT, the service creates a new
-+        registration token on startup as needed. Make sure the PAT has a scope of
-+        `admin:org` for organization-wide registrations or a scope of
-+        `repo` for a single repository.
+@@ -123,6 +123,24 @@ in
+       default = pkgs.github-runner;
+       defaultText = literalExpression "pkgs.github-runner";
+     };
++
++    ephemeral = mkOption {
++      type = types.bool;
++      description = lib.mdDoc ''
++        If enabled, causes the following behavior:
++
++        - Passes the `--ephemeral` flag to the runner configuration script
++        - De-registers and stops the runner with GitHub after it has processed one job
++        - On stop, systemd wipes the runtime directory (this always happens, even without using the ephemeral option)
++        - Restarts the service after its successful exit
++        - On start, wipes the state directory and configures a new runner
++
++        You should only enable this option if `tokenFile` points to a file which contains a
++        personal access token (PAT). If you're using the option with a registration token, restarting the
++        service will fail as soon as the registration token expired.
++      '';
++      default = false;
++    };
+   };
  
-         Changing this option or the file's content triggers a new runner registration.
-       '';
-@@ -213,17 +218,27 @@ in
-               if [[ -e "$STATE_DIRECTORY/${newConfigTokenFilename}" ]]; then
-                 echo "Configuring GitHub Actions Runner"
+   config = mkIf cfg.enable {
+@@ -184,7 +202,7 @@ in
+               ${lines}
+             '';
+             currentConfigPath = "$STATE_DIRECTORY/.nixos-current-config.json";
+-            runnerRegistrationConfig = getAttrs [ "name" "tokenFile" "url" "runnerGroup" "extraLabels" ] cfg;
++            runnerRegistrationConfig = getAttrs [ "name" "tokenFile" "url" "runnerGroup" "extraLabels" "ephemeral" ] cfg;
+             newConfigPath = builtins.toFile "${svcName}-config.json" (builtins.toJSON runnerRegistrationConfig);
+             newConfigTokenFilename = ".new-token";
+             runnerCredFiles = [
+@@ -194,17 +212,24 @@ in
+             ];
+             unconfigureRunner = writeScript "unconfigure" ''
+               differs=
+-              # Set `differs = 1` if current and new runner config differ or if `currentConfigPath` does not exist
+-              ${pkgs.diffutils}/bin/diff -q '${newConfigPath}' "${currentConfigPath}" >/dev/null 2>&1 || differs=1
+-              # Also trigger a registration if the token content changed
+-              ${pkgs.diffutils}/bin/diff -q \
+-                "$STATE_DIRECTORY"/${currentConfigTokenFilename} \
+-                ${escapeShellArg cfg.tokenFile} \
+-                >/dev/null 2>&1 || differs=1
++
++              if [[ "$(ls -A "$STATE_DIRECTORY")" ]]; then
++                # State directory is not empty
++                # Set `differs = 1` if current and new runner config differ or if `currentConfigPath` does not exist
++                ${pkgs.diffutils}/bin/diff -q '${newConfigPath}' "${currentConfigPath}" >/dev/null 2>&1 || differs=1
++                # Also trigger a registration if the token content changed
++                ${pkgs.diffutils}/bin/diff -q \
++                  "$STATE_DIRECTORY"/${currentConfigTokenFilename} \
++                  ${escapeShellArg cfg.tokenFile} \
++                  >/dev/null 2>&1 || differs=1
++                # If .credentials does not exist, assume a previous run de-registered the runner on stop (ephemeral mode)
++                [[ ! -f "$STATE_DIRECTORY/.credentials" ]] && differs=1
++              fi
  
--                token=$(< "$STATE_DIRECTORY"/${newConfigTokenFilename})
--                ${cfg.package}/bin/config.sh \
--                  --unattended \
--                  --disableupdate \
--                  --work "$RUNTIME_DIRECTORY" \
--                  --url ${escapeShellArg cfg.url} \
--                  --token "$token" \
--                  --labels ${escapeShellArg (concatStringsSep "," cfg.extraLabels)} \
--                  --name ${escapeShellArg cfg.name} \
--                  ${optionalString cfg.replace "--replace"} \
-+                args=(
-+                  --unattended
-+                  --disableupdate
-+                  --work "$RUNTIME_DIRECTORY"
-+                  --url ${escapeShellArg cfg.url}
-+                  --labels ${escapeShellArg (concatStringsSep "," cfg.extraLabels)}
-+                  --name ${escapeShellArg cfg.name}
-+                  ${optionalString cfg.replace "--replace"}
+               if [[ -n "$differs" ]]; then
+                 echo "Config has changed, removing old runner state."
+-                echo "The old runner will still appear in the GitHub Actions UI." \
++                # In ephemeral mode, the runner deletes the `.credentials` file after de-registering it with GitHub
++                [[ -f "$STATE_DIRECTORY/.credentials" ]] && echo "The old runner will still appear in the GitHub Actions UI." \
+                   "You have to remove it manually."
+                 find "$STATE_DIRECTORY/" -mindepth 1 -delete
+ 
+@@ -227,6 +252,7 @@ in
+                   --name ${escapeShellArg cfg.name}
+                   ${optionalString cfg.replace "--replace"}
                    ${optionalString (cfg.runnerGroup != null) "--runnergroup ${escapeShellArg cfg.runnerGroup}"}
-+                )
-+
-+                # If the token file contains a PAT (i.e., it starts with "ghp_"), we have to use the --pat option,
-+                # if it is not a PAT, we assume it contains a registration token and use the --token option
-+                token=$(<"$STATE_DIRECTORY/${newConfigTokenFilename}")
-+                if [[ "$token" =~ ^ghp_* ]]; then
-+                  args+=(--pat "$token")
-+                else
-+                  args+=(--token "$token")
-+                fi
-+
-+                ${cfg.package}/bin/config.sh "''${args[@]}"
++                  ${optionalString cfg.ephemeral "--ephemeral"}
+                 )
  
-                 # Move the automatically created _diag dir to the logs dir
-                 mkdir -p  "$STATE_DIRECTORY/_diag"
+                 # If the token file contains a PAT (i.e., it starts with "ghp_"), we have to use the --pat option,
+@@ -266,6 +292,10 @@ in
+             setupRuntimeDir
+           ];
+ 
++        # If running in ephemeral mode, restart the service on-exit (i.e., successful de-registration of the runner)
++        # to trigger a fresh registration.
++        Restart = if cfg.ephemeral then "on-success" else "no";
++
+         # Contains _diag
+         LogsDirectory = [ systemdDir ];
+         # Default RUNNER_ROOT which contains ephemeral Runner data
