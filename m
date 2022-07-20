@@ -1,15 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] json-directory: mark unbroken
-Date: Wed, 20 Jul 2022 14:18:22 +0000
-Message-ID: <182207.merged.1658326702@nixpkgs.nixlore.dev>
-In-Reply-To: <182207@nixpkgs.nixlore.dev>
-References: <182207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uniffi-bindgen: 0.17.0 -> 0.19.3
+Date: Wed, 20 Jul 2022 14:19:24 +0000
+Message-ID: <182193.c1190348020@nixpkgs.nixlore.dev>
+In-Reply-To: <182193@nixpkgs.nixlore.dev>
+References: <182193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182207
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182193#issuecomment-1190348020
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as af35e4970fbb638000727b59749227dbdf9681e8.
+Result of `nixpkgs-review pr 182193` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- uniffi-bindgen
