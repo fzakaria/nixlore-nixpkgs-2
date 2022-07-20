@@ -1,15 +1,27 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrow-glib: init at 8.0.0
-Date: Wed, 20 Jul 2022 13:18:49 +0000
-Message-ID: <182148.c1190277348@nixpkgs.nixlore.dev>
-In-Reply-To: <182148@nixpkgs.nixlore.dev>
-References: <182148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] avalonia-ilspy: Init at 7.2-rc
+Date: Wed, 20 Jul 2022 13:23:39 +0000
+Message-ID: <182196.rc925602358@nixpkgs.nixlore.dev>
+In-Reply-To: <182196.rc925489036@nixpkgs.nixlore.dev>
+References: <182196@nixpkgs.nixlore.dev> <182196.rc925489036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182148#issuecomment-1190277348
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196#discussion_r925602358
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @veprbl! Thank you for the review. I have adjusted the package name as suggested, and have also updated the homepage for this and arrow-cpp to be more specific.
+> diff --git a/pkgs/applications/misc/ilspy/default.nix b/pkgs/applications/misc/ilspy/default.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +, xorg
+> +, libX11
+> +, libICE
+> +, libSM
+> +, icu
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname = "ILSpy";
+
+Theoretically one could use nix on windows, though it's very niche
