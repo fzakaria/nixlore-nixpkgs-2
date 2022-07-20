@@ -1,19 +1,19 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jadx: 1.4.2 -> 1.4.3
-Date: Wed, 20 Jul 2022 18:14:35 +0000
-Message-ID: <182221.r1045489732@nixpkgs.nixlore.dev>
-In-Reply-To: <182221@nixpkgs.nixlore.dev>
-References: <182221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hal-hardware-analyzer: fix build with python 3.10
+Date: Wed, 20 Jul 2022 18:21:54 +0000
+Message-ID: <182062.r1045497815@nixpkgs.nixlore.dev>
+In-Reply-To: <182062@nixpkgs.nixlore.dev>
+References: <182062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182221#pullrequestreview-1045489732
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182062#pullrequestreview-1045497815
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Wow, that was fast :) LGTM, basic behavior testing (opening a random APK I have in jadx-gui) still works fine.
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. Runs, macos 10.15
 
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>
