@@ -1,19 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: properly split marketplace ref attributes
-Date: Wed, 20 Jul 2022 02:10:30 +0000
-Message-ID: <182090.r1044294407@nixpkgs.nixlore.dev>
-In-Reply-To: <182090@nixpkgs.nixlore.dev>
-References: <182090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-gateway: 2.10.3 -> 2.11.0
+Date: Wed, 20 Jul 2022 02:14:11 +0000
+Message-ID: <182156.merged.1658283251@nixpkgs.nixlore.dev>
+In-Reply-To: <182156@nixpkgs.nixlore.dev>
+References: <182156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182090#pullrequestreview-1044294407
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182156
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems to make sense.
-
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+Merged into master as 2e5b0b553ab52b963052a3ed76c166fd74eabbfd.
