@@ -1,88 +1,31 @@
 From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] eget: init at 1.1.0
-Date: Wed, 20 Jul 2022 03:34:42 +0000
-Message-ID: <182166.patch.803f097882f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Update platforms
+Date: Wed, 20 Jul 2022 03:34:43 +0000
+Message-ID: <182166.patch.949be9617724@nixpkgs.nixlore.dev>
 In-Reply-To: <182166@nixpkgs.nixlore.dev>
 References: <182166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182166/commits/803f097882f2235dfb2714fd8829d0d052c8de04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182166/commits/949be961772464ec98babd9aba9c57aaac2de14a
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/eget/default.nix | 49 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/tools/misc/eget/default.nix
+ pkgs/tools/misc/eget/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/eget/default.nix b/pkgs/tools/misc/eget/default.nix
-new file mode 100644
-index 000000000000..05b1e21eb847
---- /dev/null
+index 05b1e21eb847..d30fb5869886 100644
+--- a/pkgs/tools/misc/eget/default.nix
 +++ b/pkgs/tools/misc/eget/default.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, fetchFromGitHub
-+, buildGoModule
-+, pandoc
-+, installShellFiles
-+, nix-update-script
-+, testers
-+, eget
-+}:
-+
-+buildGoModule rec {
-+  pname = "eget";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "zyedidia";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-+sl98pOc3YSy7LnEWsoPQwUtmY/pgMKOX73glzu+3MM=";
-+  };
-+
-+  vendorSha256 = "sha256-axJqi41Fj+MJnaLzSOnSws9/c/0dSkUAtaWkVXNmFxI=";
-+
-+  ldflags = [ "-s" "-w" "-X main.Version=v${version}" ];
-+
-+  nativeBuildInputs = [ pandoc installShellFiles ];
-+
-+  postInstall = ''
-+    pandoc man/eget.md -s -t man -o eget.1
-+    installManPage eget.1
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { attrPath = pname; };
-+    tests.version = testers.testVersion {
-+      package = eget;
-+      command = "eget -v";
-+      version = "v${version}";
-+    };
-+  };
-+
-+  meta = with lib; {
-+    description = "Easily install prebuilt binaries from GitHub";
-+    homepage = "https://github.com/zyedidia/eget";
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ zendo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 353bb602ec6f..fa003bd2ba9b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5802,6 +5802,8 @@ with pkgs;
- 
-   efivar = callPackage ../tools/system/efivar { };
- 
-+  eget = callPackage ../tools/misc/eget { };
-+
-   evemu = callPackage ../tools/system/evemu { };
- 
-   # The latest version used by elasticsearch, logstash, kibana and the the beats from elastic.
+@@ -43,7 +43,7 @@ buildGoModule rec {
+     description = "Easily install prebuilt binaries from GitHub";
+     homepage = "https://github.com/zyedidia/eget";
+     license = licenses.mit;
+-    platforms = platforms.unix;
++    platforms = platforms.all;
+     maintainers = with maintainers; [ zendo ];
+   };
+ }
