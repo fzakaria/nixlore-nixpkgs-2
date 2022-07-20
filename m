@@ -1,125 +1,41 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] treewide: replace references to libgme with game-music-emu
-Date: Wed, 20 Jul 2022 14:52:50 +0000
-Message-ID: <182214.patch.698317297468@nixpkgs.nixlore.dev>
-In-Reply-To: <182214@nixpkgs.nixlore.dev>
-References: <182214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emulsion-palette: init at 3.3.9
+Date: Wed, 20 Jul 2022 14:55:17 +0000
+Message-ID: <182215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182214/commits/698317297468f59fb4d4d810ff9eb6d6d026e4e2
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182215
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/bad/default.nix | 4 ++--
- pkgs/games/srb2/default.nix                          | 6 +++---
- pkgs/games/srb2kart/default.nix                      | 6 +++---
- pkgs/games/zandronum/default.nix                     | 4 ++--
- 4 files changed, 10 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 28bcbe9a74c4..4ec321c0a042 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -78,7 +78,7 @@
- , libGLU
- , libGL
- , libintl
--, libgme
-+, game-music-emu
- , openssl
- , x265
- , libxml2
-@@ -166,7 +166,7 @@ stdenv.mkDerivation rec {
-     gnutls
-     libGL
-     libGLU
--    libgme
-+    game-music-emu
-     openssl
-     libxml2
-     libintl
-diff --git a/pkgs/games/srb2/default.nix b/pkgs/games/srb2/default.nix
-index 1a4862904abe..57488bdb8b16 100644
---- a/pkgs/games/srb2/default.nix
-+++ b/pkgs/games/srb2/default.nix
-@@ -8,7 +8,7 @@
- , nasm
- , libopenmpt
- , p7zip
--, libgme
-+, game-music-emu
- , libpng
- , SDL2
- , SDL2_mixer
-@@ -48,7 +48,7 @@ in stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     curl
--    libgme
-+    game-music-emu
-     libpng
-     libopenmpt
-     SDL2
-@@ -58,7 +58,7 @@ in stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DSRB2_ASSET_DIRECTORY=/build/source/assets"
--    "-DGME_INCLUDE_DIR=${libgme}/include"
-+    "-DGME_INCLUDE_DIR=${game-music-emu}/include"
-     "-DOPENMPT_INCLUDE_DIR=${libopenmpt.dev}/include"
-     "-DSDL2_MIXER_INCLUDE_DIR=${SDL2_mixer}/include/SDL2"
-     "-DSDL2_INCLUDE_DIR=${SDL2.dev}/include/SDL2"
-diff --git a/pkgs/games/srb2kart/default.nix b/pkgs/games/srb2kart/default.nix
-index 62f2915098de..e5a29aa56549 100644
---- a/pkgs/games/srb2kart/default.nix
-+++ b/pkgs/games/srb2kart/default.nix
-@@ -7,7 +7,7 @@
- , curl
- , nasm
- , unzip
--, libgme
-+, game-music-emu
- , libpng
- , SDL2
- , SDL2_mixer
-@@ -42,7 +42,7 @@ in stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     curl
--    libgme
-+    game-music-emu
-     libpng
-     SDL2
-     SDL2_mixer
-@@ -51,7 +51,7 @@ in stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     #"-DSRB2_ASSET_DIRECTORY=/build/source/assets"
--    "-DGME_INCLUDE_DIR=${libgme}/include"
-+    "-DGME_INCLUDE_DIR=${game-music-emu}/include"
-     "-DSDL2_MIXER_INCLUDE_DIR=${SDL2_mixer}/include/SDL2"
-     "-DSDL2_INCLUDE_DIR=${SDL2.dev}/include/SDL2"
-   ];
-diff --git a/pkgs/games/zandronum/default.nix b/pkgs/games/zandronum/default.nix
-index 58aa6daeeceb..436a8738b5b1 100644
---- a/pkgs/games/zandronum/default.nix
-+++ b/pkgs/games/zandronum/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchhg, cmake, pkg-config, makeWrapper, callPackage
--, soundfont-fluid, SDL, libGL, glew, bzip2, zlib, libjpeg, fluidsynth, openssl, gtk2, python3, libgme
-+, soundfont-fluid, SDL, libGL, glew, bzip2, zlib, libjpeg, fluidsynth, openssl, gtk2, python3, game-music-emu
- , serverOnly ? false
- }:
- 
-@@ -29,7 +29,7 @@ in stdenv.mkDerivation rec {
- 
-   # I have no idea why would SDL and libjpeg be needed for the server part!
-   # But they are.
--  buildInputs = [ openssl bzip2 zlib SDL libjpeg sqlite libgme ]
-+  buildInputs = [ openssl bzip2 zlib SDL libjpeg sqlite game-music-emu ]
-              ++ lib.optionals (!serverOnly) [ libGL glew fmod fluidsynth gtk2 ];
- 
-   nativeBuildInputs = [ cmake pkg-config makeWrapper python3 ];
+Add [Emulsion](https://github.com/lainsce/emulsion), a tool to manage your color palettes. Fits nicely in a GNOME desktop.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182215
+base-commit: 650cb466795614c4c07f58aaeca278fbe8bb3fa3
