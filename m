@@ -1,15 +1,20 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zchaff: 2004.5.13 -> 2007.3.12, fix coqPackages.smtcoq
-Date: Wed, 20 Jul 2022 16:47:10 +0000
-Message-ID: <176321.c1190515614@nixpkgs.nixlore.dev>
-In-Reply-To: <176321@nixpkgs.nixlore.dev>
-References: <176321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update vscode-extensions.haskell.haskell and vscode-extensions.justusadam.language-haskell
+Date: Wed, 20 Jul 2022 20:34:26 +0000
+Message-ID: <176507.c1190730151@nixpkgs.nixlore.dev>
+In-Reply-To: <176507@nixpkgs.nixlore.dev>
+References: <176507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176321#issuecomment-1190515614
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176507#issuecomment-1190730151
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am unable to replicate the issue on macOS. Let me know which platforms this is happening on.
+Result of `nixpkgs-review pr 176507` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- vscode-extensions.haskell.haskell
+- vscode-extensions.justusadam.language-haskell
