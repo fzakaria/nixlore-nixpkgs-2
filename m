@@ -1,15 +1,19 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] overgrowth: init
-Date: Wed, 20 Jul 2022 09:07:07 +0000
-Message-ID: <170874.c1190022808@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jul 2022 15:44:55 +0000
+Message-ID: <170874.c1190448716@nixpkgs.nixlore.dev>
 In-Reply-To: <170874@nixpkgs.nixlore.dev>
 References: <170874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170874#issuecomment-1190022808
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170874#issuecomment-1190448716
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I didn't notice that.
+Result of `nixpkgs-review pr 170874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- overgrowth
