@@ -1,13 +1,13 @@
-From: "AngryAnt" <AngryAnt@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] avalonia-ilspy: Init at 7.2-rc
-Date: Wed, 20 Jul 2022 11:44:31 +0000
-Message-ID: <182196.rc925506512@nixpkgs.nixlore.dev>
-In-Reply-To: <182196.rc925499302@nixpkgs.nixlore.dev>
-References: <182196@nixpkgs.nixlore.dev> <182196.rc925499302@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jul 2022 11:46:07 +0000
+Message-ID: <182196.rc925508160@nixpkgs.nixlore.dev>
+In-Reply-To: <182196.rc925489036@nixpkgs.nixlore.dev>
+References: <182196@nixpkgs.nixlore.dev> <182196.rc925489036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196#discussion_r925506512
-X-GitHub-Login: AngryAnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196#discussion_r925508160
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/ilspy/default.nix b/pkgs/applications/misc/ilspy/default.nix
 > @@ -0,0 +1,99 @@
 > [...]
+> +, xorg
 > +, libX11
 > +, libICE
 > +, libSM
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +}:
 > +stdenv.mkDerivation rec {
 > +  pname = "ILSpy";
-> +  version = "7.2-rc";
 
-This is the version I have thoroughly tested. Will bump version when I have had the chance to do the same with a more recent release. Would not want to push something insufficiently tested.
+we can conceivably package ilspy and avaloniailspy which are different things, there is no reason to avoid keeping the prefix
