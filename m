@@ -1,38 +1,75 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] (k)vdo: 8.1.1.360 -> 8.2.0.2
-Date: Wed, 20 Jul 2022 13:01:52 +0000
-Message-ID: <182204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] (k)vdo: 8.1.1.360 -> 8.2.0.2
+Date: Wed, 20 Jul 2022 13:01:53 +0000
+Message-ID: <182204.patch.c386f8658b81@nixpkgs.nixlore.dev>
+In-Reply-To: <182204@nixpkgs.nixlore.dev>
+References: <182204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182204/commits/c386f8658b817b3627011b60381f5fd2616f8bb3
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182204
-base-commit: e0c9afb6e852466109609947ca76e3ed9f911b9a
+ nixos/modules/tasks/lvm.nix             | 6 ++++--
+ pkgs/os-specific/linux/kvdo/default.nix | 2 +-
+ pkgs/os-specific/linux/vdo/default.nix  | 4 ++--
+ 3 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/tasks/lvm.nix b/nixos/modules/tasks/lvm.nix
+index 4108b482cce5..2f98e3e7da5b 100644
+--- a/nixos/modules/tasks/lvm.nix
++++ b/nixos/modules/tasks/lvm.nix
+@@ -85,13 +85,15 @@ in {
+           systemd.initrdBin = lib.mkIf config.boot.initrd.services.lvm.enable [ pkgs.vdo ];
+ 
+           extraUtilsCommands = mkIf (!config.boot.initrd.systemd.enable)''
+-            ls ${pkgs.vdo}/bin/ | grep -v adaptLVMVDO | while read BIN; do
++            ls ${pkgs.vdo}/bin/ | while read BIN; do
+               copy_bin_and_libs ${pkgs.vdo}/bin/$BIN
+             done
++            substituteInPlace $out/bin/vdorecover --replace "${pkgs.bash}/bin/bash" "/bin/sh"
++            substituteInPlace $out/bin/adaptLVMVDO.sh --replace "${pkgs.bash}/bin/bash" "/bin/sh"
+           '';
+ 
+           extraUtilsCommandsTest = mkIf (!config.boot.initrd.systemd.enable)''
+-            ls ${pkgs.vdo}/bin/ | grep -v adaptLVMVDO | while read BIN; do
++            ls ${pkgs.vdo}/bin/ | grep -vE '(adaptLVMVDO|vdorecover)' | while read BIN; do
+               $out/bin/$(basename $BIN) --help > /dev/null
+             done
+           '';
+diff --git a/pkgs/os-specific/linux/kvdo/default.nix b/pkgs/os-specific/linux/kvdo/default.nix
+index 3e0936cc8a95..7e7c765bd819 100644
+--- a/pkgs/os-specific/linux/kvdo/default.nix
++++ b/pkgs/os-specific/linux/kvdo/default.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+     owner = "dm-vdo";
+     repo = "kvdo";
+     rev = version;
+-    sha256 = "1xl7dwcqx00w1gbpb6vlkn8nchyfj1fsc8c06vgda0sgxp7qs5gn";
++    hash = "sha256-4FYTFUIvGjea3bh2GbQYG7hSswVDdNS3S+jWQ9+inpg=";
+   };
+ 
+   dontConfigure = true;
+diff --git a/pkgs/os-specific/linux/vdo/default.nix b/pkgs/os-specific/linux/vdo/default.nix
+index 1904445d4c2c..d9033e65876b 100644
+--- a/pkgs/os-specific/linux/vdo/default.nix
++++ b/pkgs/os-specific/linux/vdo/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vdo";
+-  version = "8.1.1.360";  # kvdo uses this!
++  version = "8.2.0.2";  # kvdo uses this!
+ 
+   src = fetchFromGitHub {
+     owner = "dm-vdo";
+     repo = pname;
+     rev = version;
+-    sha256 = "1zp8aaw0diramnlx5z96jcpbm6x0r204xf1vwq6k21rzcazczkwv";
++    hash = "sha256-IP/nL4jQ+rIWuUxXUiBtlIKTMZCNelvxgTfTcaB1it0=";
+   };
+ 
+   nativeBuildInputs = [
