@@ -1,15 +1,25 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] sshs init at 3.2.0
-Date: Wed, 20 Jul 2022 12:57:39 +0000
-Message-ID: <181901.merged.1658321859@nixpkgs.nixlore.dev>
-In-Reply-To: <181901@nixpkgs.nixlore.dev>
-References: <181901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tinycc: fix for darwin
+Date: Wed, 20 Jul 2022 13:03:20 +0000
+Message-ID: <181990.rc925580699@nixpkgs.nixlore.dev>
+In-Reply-To: <181990.rc925452585@nixpkgs.nixlore.dev>
+References: <181990@nixpkgs.nixlore.dev> <181990.rc925452585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181901
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181990#discussion_r925580699
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 26fe7618c7efbbfe28db9a52a21fb87e67ebaf06.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14344,7 +14344,7 @@ with pkgs;
+>      gconf = gnome2.GConf;
+>    };
+>  
+> -  tinycc = callPackage ../development/compilers/tinycc { };
+> +  tinycc = darwin.apple_sdk_11_0.callPackage ../development/compilers/tinycc { };
+
+yep. ideally we can just get this merged to unblock deno & have a discussion elsewhere.
+
+The new nixpkgs-architecture team might be interested https://github.com/nixpkgs-architecture
