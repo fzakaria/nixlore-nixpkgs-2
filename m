@@ -1,73 +1,43 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrow-glib: init at 8.0.0
-Date: Wed, 20 Jul 2022 20:19:35 +0000
-Message-ID: <182148.c1190716517@nixpkgs.nixlore.dev>
-In-Reply-To: <182148@nixpkgs.nixlore.dev>
-References: <182148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipewire: 0.3.55 -> 0.3.56
+Date: Wed, 20 Jul 2022 20:20:05 +0000
+Message-ID: <182260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182148#issuecomment-1190716517
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182260
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be used to enable tests
-```diff
-diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-index 64fc6a165c4..93ac8912438 100644
---- a/pkgs/development/libraries/arrow-cpp/default.nix
-+++ b/pkgs/development/libraries/arrow-cpp/default.nix
-@@ -2,6 +2,7 @@
- , lib
- , fetchurl
- , fetchFromGitHub
-+, fetchpatch
- , fixDarwinDylibNames
- , abseil-cpp
- , autoconf
-@@ -110,6 +111,14 @@ stdenv.mkDerivation rec {
-   patches = [
-     # patch to fix python-test
-     ./darwin.patch
-+
-+    # fix some breakage caused by multiple-outputs cmake options
-+    (fetchpatch {
-+      url = "https://github.com/apache/arrow/commit/a242eb17362c0352fc3291213542c48abfe18669.diff";
-+      hash = "sha256-y2YBHNaWtMy/LJXT83uJjekKvckABAibYbxJuRYjlrA=";
-+      stripLen = 2;
-+      extraPrefix = "";
-+    })
-   ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/libraries/arrow-glib/default.nix b/pkgs/development/libraries/arrow-glib/default.nix
-index 9c396f89d11..84c15d43c26 100644
---- a/pkgs/development/libraries/arrow-glib/default.nix
-+++ b/pkgs/development/libraries/arrow-glib/default.nix
-@@ -7,6 +7,8 @@
- , meson
- , ninja
- , pkg-config
-+, ruby
-+, rubyPackages
- }:
- 
- stdenv.mkDerivation rec {
-@@ -26,6 +28,18 @@ stdenv.mkDerivation rec {
-     gobject-introspection
-   ];
+###### Description of changes
 
-+  doInstallCheck = true;
-+  dontUseNinjaCheck = true;
-+  installCheckPhase = "ninjaCheckPhase";
-+  installCheckInputs = [
-+    ruby
-+    rubyPackages.gobject-introspection
-+  ];
-+
-   meta = with lib; {
-     inherit (arrow-cpp.meta) license platforms;
-     description = "GLib bindings for Apache Arrow";
+Mostly bug fixes this time around.
 
-````
+https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/0.3.56
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182260
+base-commit: 46aac4e5b561b08c273a312f58b9d45fa300887d
