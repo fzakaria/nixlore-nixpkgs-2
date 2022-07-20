@@ -1,19 +1,17 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix coqPackages.serapi version 8.15 for ocamlPackages.janeStreet version 0.15
-Date: Wed, 20 Jul 2022 04:32:50 +0000
-Message-ID: <182170.c1189817405@nixpkgs.nixlore.dev>
-In-Reply-To: <182170@nixpkgs.nixlore.dev>
-References: <182170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-http-server: 0.6.1 -> 0.6.2
+Date: Wed, 20 Jul 2022 04:40:27 +0000
+Message-ID: <182117.r1044409971@nixpkgs.nixlore.dev>
+In-Reply-To: <182117@nixpkgs.nixlore.dev>
+References: <182117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182170#issuecomment-1189817405
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182117#pullrequestreview-1044409971
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 182170` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  1 package built:
-
-- coqPackages.serapi
+Please follow the commit name guidelines from [the manual](https://nixos.org/manual/nixpkgs/stable/#submitting-changes-making-patches), i.e. `simple-http-server: 0.6.1 -> 0.6.2`.
