@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinycc: 2022-01-11 -> 2022-07-15
-Date: Wed, 20 Jul 2022 02:53:52 +0000
-Message-ID: <182030.merged.1658285632@nixpkgs.nixlore.dev>
-In-Reply-To: <182030@nixpkgs.nixlore.dev>
-References: <182030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] libuiohook: init at 1.2.2
+Date: Wed, 20 Jul 2022 03:32:18 +0000
+Message-ID: <182007.c1189777958@nixpkgs.nixlore.dev>
+In-Reply-To: <182007@nixpkgs.nixlore.dev>
+References: <182007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182030
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182007#issuecomment-1189777958
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5342fc6fb59d0595d26883c3cadff16ce58e44f3.
+@ofborg build
