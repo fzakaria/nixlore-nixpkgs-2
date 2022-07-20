@@ -1,21 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinycc: 2022-01-11 -> 2022-07-15
-Date: Wed, 20 Jul 2022 07:53:18 +0000
-Message-ID: <182030.c1189948618@nixpkgs.nixlore.dev>
-In-Reply-To: <182030@nixpkgs.nixlore.dev>
-References: <182030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/github-runner: add PAT support
+Date: Wed, 20 Jul 2022 08:01:21 +0000
+Message-ID: <181823.c1189956113@nixpkgs.nixlore.dev>
+In-Reply-To: <181823@nixpkgs.nixlore.dev>
+References: <181823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182030#issuecomment-1189948618
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181823#issuecomment-1189956113
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 182030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- deno
-- nrpl
-- tinycc
+While browsing the runner source code, I noticed that the configuration routine has PAT support built in which does pretty much the same thing like the Python script in this PR—it just isn't mentioned in the docs. Stay tuned for a follow-up PR.
