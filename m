@@ -1,15 +1,17 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grass: 8.0.1 -> 8.2.0
-Date: Wed, 20 Jul 2022 10:52:33 +0000
-Message-ID: <182114.c1190126767@nixpkgs.nixlore.dev>
-In-Reply-To: <182114@nixpkgs.nixlore.dev>
-References: <182114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchis-theme: 2022-05-29 -> 2022-07-20
+Date: Wed, 20 Jul 2022 10:52:37 +0000
+Message-ID: <182183.r1044820714@nixpkgs.nixlore.dev>
+In-Reply-To: <182183@nixpkgs.nixlore.dev>
+References: <182183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182114#issuecomment-1190126767
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182183#pullrequestreview-1044820714
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only that QGIS is still broken on Mac!
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
