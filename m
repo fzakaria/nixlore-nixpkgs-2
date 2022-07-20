@@ -1,48 +1,22 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] WIP: attempt at override style arguments for Python
-Date: Wed, 20 Jul 2022 07:39:34 +0000
-Message-ID: <182184.patch.31520495dacb@nixpkgs.nixlore.dev>
-In-Reply-To: <182184@nixpkgs.nixlore.dev>
-References: <182184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsd: fix cross-compilation
+Date: Wed, 20 Jul 2022 07:50:05 +0000
+Message-ID: <182175.rc925286961@nixpkgs.nixlore.dev>
+In-Reply-To: <182175.patch.ef51c1fb0cac@nixpkgs.nixlore.dev>
+References: <182175@nixpkgs.nixlore.dev> <182175.patch.ef51c1fb0cac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182184/commits/31520495dacb193e1d2b1d5dfebf26d68f1ea2be
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182175#discussion_r925286961
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/servers/gpsd/default.nix b/pkgs/servers/gpsd/default.nix
+> @@ -81,6 +81,7 @@ stdenv.mkDerivation rec {
+>      patchShebangs .
+>      sed -e "s|systemd_dir = .*|systemd_dir = '$out/lib/systemd/system'|" -i SConscript
+>      export TAR=noop
+> +    substituteInPlace SConscript --replace "env['CCVERSION']" "env['CC']"
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4f430c6bb183..c871d1c9eb01 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -38,15 +38,21 @@ let
-       }
-       else ff;
- 
--  buildPythonPackage = makeOverridablePythonPackage (lib.makeOverridable (callPackage ../development/interpreters/python/mk-python-derivation.nix {
-+  funcs = [
-+    makeOverridablePythonPackage
-+    lib.makeOverridable
-+    lib.customisation.makeDerivationExtensible
-+  ];
-+
-+  buildPythonPackage = lib.pipe (callPackage ../development/interpreters/python/mk-python-derivation.nix {
-     inherit namePrefix;     # We want Python libraries to be named like e.g. "python3.6-${name}"
-     inherit toPythonModule; # Libraries provide modules
--  }));
-+  }) funcs;
- 
--  buildPythonApplication = makeOverridablePythonPackage (lib.makeOverridable (callPackage ../development/interpreters/python/mk-python-derivation.nix {
-+  buildPythonApplication = lib.pipe (callPackage ../development/interpreters/python/mk-python-derivation.nix {
-     namePrefix = "";        # Python applications should not have any prefix
-     toPythonModule = x: x;  # Application does not provide modules.
--  }));
-+  }) funcs;
- 
-   # See build-setupcfg/default.nix for documentation.
-   buildSetupcfg = import ../build-support/build-setupcfg self;
+I wonder why Buildroot doesn't need this fix: https://git.buildroot.org/buildroot/tree/package/gpsd/gpsd.mk
