@@ -1,17 +1,18 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] closurecompiler: 20220502 -> 20220601
-Date: Wed, 20 Jul 2022 11:06:26 +0000
-Message-ID: <178973.r1044836597@nixpkgs.nixlore.dev>
-In-Reply-To: <178973@nixpkgs.nixlore.dev>
-References: <178973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix broken seafile
+Date: Wed, 20 Jul 2022 16:38:25 +0000
+Message-ID: <178873.c1190507112@nixpkgs.nixlore.dev>
+In-Reply-To: <178873@nixpkgs.nixlore.dev>
+References: <178873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178973#pullrequestreview-1044836597
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178873#issuecomment-1190507112
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I can reproduce on 142da70 (x86_64 linux)
+the exact command is nix-build nixos/tests/seafile.nix
 
-Reviewed-by: willcohen <willcohen@users.noreply.github.com>
+@GrahamcOfBorg test seafile
