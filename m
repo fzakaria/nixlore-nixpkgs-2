@@ -1,27 +1,15 @@
-From: "AngryAnt" <AngryAnt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] avalonia-ilspy: Init at 7.2-rc
-Date: Wed, 20 Jul 2022 11:59:33 +0000
-Message-ID: <182196.rc925520117@nixpkgs.nixlore.dev>
-In-Reply-To: <182196.rc925493327@nixpkgs.nixlore.dev>
-References: <182196@nixpkgs.nixlore.dev> <182196.rc925493327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.62.0 -> 1.63.0
+Date: Wed, 20 Jul 2022 11:59:34 +0000
+Message-ID: <182095.c1190185847@nixpkgs.nixlore.dev>
+In-Reply-To: <182095@nixpkgs.nixlore.dev>
+References: <182095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196#discussion_r925520117
-X-GitHub-Login: AngryAnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182095#issuecomment-1190185847
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ilspy/default.nix b/pkgs/applications/misc/ilspy/default.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +    openssl_1_1
-> +    libX11
-> +    libICE
-> +    libSM
-> +    icu
-> +  ];
-> +
-> +  unpackPhase = ''unzip -qq ${src}/ILSpy-linux-x64-Release.zip'';
-
-This was not my experience when constructing the package.
+Successfully created backport PR #182200 for `release-22.05`.
