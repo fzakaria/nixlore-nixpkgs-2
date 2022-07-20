@@ -1,20 +1,19 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mariadb:_1.1.4_=E2=86=92_1.1.6?=
-Date: Wed, 20 Jul 2022 04:44:44 +0000
-Message-ID: <182137.c1189823682@nixpkgs.nixlore.dev>
-In-Reply-To: <182137@nixpkgs.nixlore.dev>
-References: <182137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setserial: fix cross compilation
+Date: Wed, 20 Jul 2022 04:46:13 +0000
+Message-ID: <182169.r1044413071@nixpkgs.nixlore.dev>
+In-Reply-To: <182169@nixpkgs.nixlore.dev>
+References: <182169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182137#issuecomment-1189823682
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182169#pullrequestreview-1044413071
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 182137` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  2 packages built:
+Change looks good, but on a closer glance, I'm not sure if I like the commit message wording. This is *very* nitpicky (and I'm sorry, if you feel like this nit is unjustified, feel free not to not make any further changes and I'll merge anyways), but wouldn't it make more sense to say something loke "a native build dependency" instead of "a nativeBuildDependencies" in the commit description, especially considering the fact that the key is `nativeBuildInputs` (as opposed to it being `nativeBuildDependencies`)?
 
-- ocamlPackages.caqti-driver-mariadb
-- ocamlPackages.mariadb
+Let me know what you think, thanks.
