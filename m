@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosvm: add support for virgl_renderer{,_next}
-Date: Sat, 16 Jul 2022 08:31:11 +0000
-Message-ID: <165128.c1186119774@nixpkgs.nixlore.dev>
-In-Reply-To: <165128@nixpkgs.nixlore.dev>
-References: <165128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_optcomp: 0.14.3 -> 0.15.0
+Date: Wed, 20 Jul 2022 03:26:55 +0000
+Message-ID: <165062.c1189772571@nixpkgs.nixlore.dev>
+In-Reply-To: <165062@nixpkgs.nixlore.dev>
+References: <165062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165128#issuecomment-1186119774
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165062#issuecomment-1189772571
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out we can just use the system virglrenderer, and avoid all the complexity and hacks.  I wasn't sure this would work, because it won't be linked against minigbm, but it works fine in my testing with cross-domain virtio-gpu.
+Superseded by #166033
