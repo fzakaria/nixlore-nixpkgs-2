@@ -2,14 +2,14 @@ From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.ppx_optcomp: 0.14.3 -> 0.15.0
 Date: Wed, 20 Jul 2022 03:26:55 +0000
-Message-ID: <165062.c1189772571@nixpkgs.nixlore.dev>
+Message-ID: <165062.closed.1658287615@nixpkgs.nixlore.dev>
 In-Reply-To: <165062@nixpkgs.nixlore.dev>
 References: <165062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165062#issuecomment-1189772571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165062
 X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #166033
+Closed without merging.
