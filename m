@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awscli2: 2.7.9 -> 2.7.14
-Date: Wed, 20 Jul 2022 02:36:29 +0000
-Message-ID: <180881.c1189740882@nixpkgs.nixlore.dev>
-In-Reply-To: <180881@nixpkgs.nixlore.dev>
-References: <180881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmdstan: 2.29.2 -> 2.30.0
+Date: Wed, 20 Jul 2022 04:18:47 +0000
+Message-ID: <180648.merged.1658290727@nixpkgs.nixlore.dev>
+In-Reply-To: <180648@nixpkgs.nixlore.dev>
+References: <180648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180881#issuecomment-1189740882
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180648
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #182161 for `release-22.05`.
+Merged into master as a71cc944ad906d229303f6a3e125c086522c6506.
