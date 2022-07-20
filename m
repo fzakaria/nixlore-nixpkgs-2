@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] avalonia-ilspy: Init at 7.2-rc
-Date: Wed, 20 Jul 2022 12:18:20 +0000
-Message-ID: <182196.rc925536622@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jul 2022 12:18:29 +0000
+Message-ID: <182196.rc925536782@nixpkgs.nixlore.dev>
 In-Reply-To: <182196.patch.41b32f6abae0@nixpkgs.nixlore.dev>
 References: <182196@nixpkgs.nixlore.dev> <182196.patch.41b32f6abae0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196#discussion_r925536622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182196#discussion_r925536782
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/ilspy/default.nix b/pkgs/applications/misc/ilspy/default.nix
 > @@ -0,0 +1,103 @@
 > [...]
-> +  ];
 > +
 > +  unpackPhase = ''unzip -qq ${src}/ILSpy-linux-x64-Release.zip'';
 > +
@@ -23,7 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +  	useHook preInstall
 > +    mkdir -p $out/bin $out/lib $out/share/icons/hicolor/scalable/apps
 > +    cp -r artifacts/linux-x64/** $out/lib
+> +    cp -r $desktopItem/share/applications $out/share
 
-```suggestion
-    cp -r artifacts/linux-x64/* $out/lib
-```
+Please use copyDesktopItems
