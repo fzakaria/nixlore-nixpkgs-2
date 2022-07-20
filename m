@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm14: Skip broken tests on riscv
-Date: Wed, 20 Jul 2022 19:07:06 +0000
-Message-ID: <181798.c1190649917@nixpkgs.nixlore.dev>
-In-Reply-To: <181798@nixpkgs.nixlore.dev>
-References: <181798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] geos: 3.10.2 -> 3.11.0
+Date: Wed, 20 Jul 2022 19:33:21 +0000
+Message-ID: <181988.c1190674191@nixpkgs.nixlore.dev>
+In-Reply-To: <181988@nixpkgs.nixlore.dev>
+References: <181988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181798#issuecomment-1190649917
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181988#issuecomment-1190674191
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+`pkgsMusl` and `pkgsCross.aarch64-multiplatform` variants also build happily.
