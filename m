@@ -1,15 +1,15 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ppx_optcomp: 0.14.3 -> 0.15.0
-Date: Wed, 20 Jul 2022 03:26:55 +0000
-Message-ID: <165062.closed.1658287615@nixpkgs.nixlore.dev>
-In-Reply-To: <165062@nixpkgs.nixlore.dev>
-References: <165062@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs-maintainers team members notifications set to all activity
+Date: Wed, 20 Jul 2022 18:47:22 +0000
+Message-ID: <165471.closed.1658342842@nixpkgs.nixlore.dev>
+In-Reply-To: <165471@nixpkgs.nixlore.dev>
+References: <165471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165062
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165471
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
