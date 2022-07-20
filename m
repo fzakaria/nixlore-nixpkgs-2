@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/etcd: refactor, tests and bumps
-Date: Tue, 19 Jul 2022 05:17:42 +0000
-Message-ID: <146331.c1188608866@nixpkgs.nixlore.dev>
-In-Reply-To: <146331@nixpkgs.nixlore.dev>
-References: <146331@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser-bundle-bin segmentation fault
+Date: Wed, 20 Jul 2022 21:23:37 +0000
+Message-ID: <146401.c1190771726@nixpkgs.nixlore.dev>
+In-Reply-To: <146401@nixpkgs.nixlore.dev>
+References: <146401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146331#issuecomment-1188608866
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146401#issuecomment-1190771726
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is possible to test all etcd versions in nixos tests?
-
-I don't see why we would want to? If we switch to 3.5 we could drop the previous versions.
+unstable.tor-browser-bundle-bin works now on my system (NixOS 22.05)
