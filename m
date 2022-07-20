@@ -1,13 +1,13 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] midi-trigger: init at 0.0.4
-Date: Wed, 20 Jul 2022 19:56:21 +0000
-Message-ID: <182015.rc926002285@nixpkgs.nixlore.dev>
-In-Reply-To: <182015.rc925998131@nixpkgs.nixlore.dev>
-References: <182015@nixpkgs.nixlore.dev> <182015.rc925998131@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jul 2022 19:57:13 +0000
+Message-ID: <182015.rc926002913@nixpkgs.nixlore.dev>
+In-Reply-To: <182015.rc925997957@nixpkgs.nixlore.dev>
+References: <182015@nixpkgs.nixlore.dev> <182015.rc925997957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182015#discussion_r926002285
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182015#discussion_r926002913
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/midi-trigger/default.nix b/pkgs/applications/audio/midi-trigger/default.nix
 > @@ -0,0 +1,34 @@
 > [...]
-> +    mkdir -p -- "$out/lib/lv2"
-> +    mv -- "$pname".lv2 "$out/lib/lv2"
+> +
+> +  buildPhase = ''
+> +    make BUILD_DIR=.
 > +  '';
 > +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/unclechu/MIDI-Trigger";
-> +    description =
-> +      "LV2 plugin which generates MIDI notes by detected audio signal peaks";
+> +  installPhase = ''
+> +    mkdir -p -- "$out/lib/lv2"
+> +    mv -- "$pname".lv2 "$out/lib/lv2"
 
-@K900 nope, it’s `nixfmt` making it fit 80 chars line length limit.
+I mean using the `install` command.
