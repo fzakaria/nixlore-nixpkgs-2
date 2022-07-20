@@ -1,23 +1,22 @@
-From: "alex-courtis" <alex-courtis@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] way-displays 1.5.3 -> 1.6.0
-Date: Wed, 20 Jul 2022 00:51:28 +0000
-Message-ID: <182041.c1189686313@nixpkgs.nixlore.dev>
-In-Reply-To: <182041@nixpkgs.nixlore.dev>
-References: <182041@nixpkgs.nixlore.dev>
+Subject: Re: k3s: All pods crashing with latest version
+Date: Wed, 20 Jul 2022 01:02:04 +0000
+Message-ID: <181790.c1189692677@nixpkgs.nixlore.dev>
+In-Reply-To: <181790@nixpkgs.nixlore.dev>
+References: <181790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182041#issuecomment-1189686313
-X-GitHub-Login: alex-courtis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181790#issuecomment-1189692677
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I do not know how to encode the sha256.
-> 
-> change a letter from the hash and try building. Otherwise you can use nix-prefetch-git
+> Would you consider some improvement to the k3s testing to avoid this from happening again?
+> Somehow we should be checking for this situation of the cluster not working properly.
 
-Thanks for getting back to me.
+Yup, absolutely, we should have tests that would catch this.
 
-Unfortunately I'm just the application owner and don't actually run NixOS... I'm on Arch.
+I keep meaning to write a reasonable multi-node test, but keep not finding the time... If anyone wants to write one, I'd be happy to review, and if not, I'll probably eventually get to it :sweat_smile: 
 
-If someone could dig up the details as to what fetchFromGitHub does or run it for me, I'd be most grateful.
+For this one, I think any test that ran "long enough" would work, since I think the single-node test we have didn't catch it just because it ran so quickly, before the kubelet got the chance to poll and decide to recreate the pod.
