@@ -1,40 +1,21 @@
-From: "ckie" <git-525ff67@ckie.dev>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parallel: stop nagging
-Date: Wed, 20 Jul 2022 09:21:21 +0000
-Message-ID: <182188.patch.6c974f13a45e@nixpkgs.nixlore.dev>
-In-Reply-To: <182188@nixpkgs.nixlore.dev>
-References: <182188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pleroma: fix create release cookie
+Date: Wed, 20 Jul 2022 09:42:39 +0000
+Message-ID: <182063.c1190059836@nixpkgs.nixlore.dev>
+In-Reply-To: <182063@nixpkgs.nixlore.dev>
+References: <182063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182188/commits/6c974f13a45e88b1766bec9177a54764d1aba81c
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182063#issuecomment-1190059836
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/parallel/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+There is a long story behind this, but basically the file doesn't have to exist at all, and I would not really like to make any half-baked changes without agreeing on the desired end result.
 
-diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
-index b39cfda17d6f..301c2da43aa7 100644
---- a/pkgs/tools/misc/parallel/default.nix
-+++ b/pkgs/tools/misc/parallel/default.nix
-@@ -16,7 +16,8 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     wrapProgram $out/bin/parallel \
--      --prefix PATH : "${lib.makeBinPath [ procps perl coreutils ]}"
-+      --prefix PATH : "${lib.makeBinPath [ procps perl coreutils ]}" \
-+      --add-flags "--will-cite"
-   '';
- 
-   doCheck = true;
-@@ -43,6 +44,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.gnu.org/software/parallel/";
-     license = licenses.gpl3Plus;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ pSub vrthra tomberek ];
-+    maintainers = with maintainers; [ pSub vrthra tomberek ckie ];
-   };
- }
+
+When building this mechanism, we assumed that it would take $RELEASE_COOKIE as a file and read its contents.
+But this is not the case. Currently the release cookie is the string "/var/lib/pleroma/.cookie". So the proper creation of this file can't actually fix anything because it never attempts to read it.
+
+And all changes to the mechanism so far (wrapping the pleroma starter script so that it behaves like we initially expected) failed because of missing consensus of the end result.
