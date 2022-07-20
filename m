@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qtbase: Fix build for aarch64-darwin
-Date: Wed, 20 Jul 2022 17:24:49 +0000
-Message-ID: <180327.rc925871100@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jul 2022 17:25:21 +0000
+Message-ID: <180327.rc925871588@nixpkgs.nixlore.dev>
 In-Reply-To: <180327.rc924987970@nixpkgs.nixlore.dev>
 References: <180327@nixpkgs.nixlore.dev> <180327.rc924987970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180327#discussion_r925871100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180327#discussion_r925871588
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      (fetchurl {
 
-Please don't.  Probably commit it into nixpkgs repo.  The download will probably keep changing the hash over time, due to the way it's generated dynamically by GitHub.
+(that's the main motivation for `fetchpatch`, by the way)
