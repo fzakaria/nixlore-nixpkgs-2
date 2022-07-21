@@ -1,42 +1,95 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python3Packages.wled: 0.13.2 -> 0.14.1
-Date: Thu, 21 Jul 2022 21:58:39 +0000
-Message-ID: <182386.patch.a154dc0eb62b@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python3Packages.wrf-python: 1.3.3 -> 1.3.4.1
+Date: Thu, 21 Jul 2022 21:58:40 +0000
+Message-ID: <182386.patch.118877f60950@nixpkgs.nixlore.dev>
 In-Reply-To: <182386@nixpkgs.nixlore.dev>
 References: <182386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/a154dc0eb62bfe64e854625b0786ccad9e7f986f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/118877f6095032258eff3d3657d632458a4d9544
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wled/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/wrf-python/default.nix     | 29 ++++++++++---------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wled/default.nix b/pkgs/development/python-modules/wled/default.nix
-index 362d4e4d2b29..9d42c48a606f 100644
---- a/pkgs/development/python-modules/wled/default.nix
-+++ b/pkgs/development/python-modules/wled/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/wrf-python/default.nix b/pkgs/development/python-modules/wrf-python/default.nix
+index e839aa805ffe..2714169aaddd 100644
+--- a/pkgs/development/python-modules/wrf-python/default.nix
++++ b/pkgs/development/python-modules/wrf-python/default.nix
+@@ -3,17 +3,19 @@
+ , fetchFromGitHub
+ , pythonOlder
+ , buildPythonPackage
++, basemap
+ , gfortran
+-, xarray
+-, wrapt
+-, numpy
+ , netcdf4
++, numpy
++, python
+ , setuptools
++, xarray
++, wrapt
+ }:
  
  buildPythonPackage rec {
-   pname = "wled";
--  version = "0.13.2";
-+  version = "0.14.1";
-   format = "pyproject";
+   pname = "wrf-python";
+-  version = "1.3.3";
++  version = "1.3.4.1";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -23,8 +23,8 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
+@@ -21,19 +23,20 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-wled";
--    rev = "v${version}";
--    sha256 = "sha256-Rv0jaKkN6jQ7oiv1cBYx4HAr7IqPm57jZFykXayp0T0=";
+     owner = "NCAR";
+     repo = "wrf-python";
+-    rev = version;
+-    hash = "sha256-+v4FEK0FVE0oAIb18XDTOInHKfxXyykb1ngk9Uxwf0c=";
 +    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-ytjCjxnJOMmFlGS+AuEAbIZcV2yoTgaXSLdqxPg6Hew=";
++    hash = "sha256-4iIs/M9fzGJsnKCDSl09OTUoh7j6REBXuutE5uXFe3k=";
    };
  
-   nativeBuildInputs = [
++  nativeBuildInputs = [
++    gfortran
++  ];
++
+   propagatedBuildInputs = [
+-    wrapt
++    basemap
+     numpy
+     setuptools
+     xarray
+-  ];
+-
+-  nativeBuildInputs = [
+-    gfortran
++    wrapt
+   ];
+ 
+   checkInputs = [
+@@ -43,7 +46,7 @@ buildPythonPackage rec {
+   checkPhase = ''
+     runHook preCheck
+     cd ./test/ci_tests
+-    python utests.py
++    ${python.interpreter} utests.py
+     runHook postCheck
+   '';
+ 
+@@ -52,10 +55,10 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
+     description = "WRF postprocessing library for Python";
+     homepage = "http://wrf-python.rtfd.org";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ mhaselsteiner ];
++    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
+   };
+ }
