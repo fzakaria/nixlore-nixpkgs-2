@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinycc: fix for darwin
-Date: Thu, 21 Jul 2022 12:41:51 +0000
-Message-ID: <181990.c1191436661@nixpkgs.nixlore.dev>
-In-Reply-To: <181990@nixpkgs.nixlore.dev>
-References: <181990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] haskellPackages: update stackage and hackage
+Date: Thu, 21 Jul 2022 13:12:04 +0000
+Message-ID: <182019.c1191468360@nixpkgs.nixlore.dev>
+In-Reply-To: <182019@nixpkgs.nixlore.dev>
+References: <182019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181990#issuecomment-1191436661
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182019#issuecomment-1191468360
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mostly expected the aarch64 issue but I managed to build x86_64-darwin so ofborg's failure is a bit odd
+https://github.com/cdepillabout/nix-haskell-updates-status reports no maintained breakages. Does that mean that this PR can be merged?
 
-no idea where `error: unknown target CPU 'armv8.3-a+crypto+sha2+aes+crc+fp16+lse+simd+ras+rdm+rcpc'` is coming from
-
-there is an `xcrun` error logged but that also logged in the build I did that succeeded
+We can upgrade the hercules-ci / cachix `nix` pins in the next iteration. EDIT: iteration of all-cabal-hashes.
