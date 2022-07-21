@@ -1,15 +1,21 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "schlichtanders" <schlichtanders@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: KDE chromium based systems cannot attach files after sleep - report empty files everywhere
-Date: Thu, 21 Jul 2022 07:27:45 +0000
-Message-ID: <164685.c1191141224@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jul 2022 15:10:00 +0000
+Message-ID: <164685.c1191604118@nixpkgs.nixlore.dev>
 In-Reply-To: <164685@nixpkgs.nixlore.dev>
 References: <164685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164685#issuecomment-1191141224
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164685#issuecomment-1191604118
+X-GitHub-Login: schlichtanders
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the bug report you linked is for Fedora, I would argue this is not a NixOS bug. This should be fixed upstream, wherever that it is (Chromium or KDE/QT). I wonder though if it might be locale related? Could you try with `LC_ALL=de_DE.utf8`? Also, what's the output of `locale -a`?
+Thank you for the pointer
+
+I now found out that plasma creates (AND DOES NOT UPDATE) a file called `.config/plasma-localerc`, which still contained old wrong local information. Concretely I had configured en_DE.UTF-8 which unfortunately does not exist
+
+Also my zsh somehow always grabs these wrong locales despite they are perfectly fine in the config and also in bash... debugging where these come from was not successful which is really upsetting.
+
+I will try to debug a bit further but it seems the best workaround to fix this is to setup a clean home directory and reconfigure everything...
