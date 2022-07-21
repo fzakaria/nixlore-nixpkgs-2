@@ -1,24 +1,47 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Revert go 1.17 bumps because of outdated golang.org/x/sys
-Date: Thu, 21 Jul 2022 15:19:34 +0000
-Message-ID: <182106.rc926813934@nixpkgs.nixlore.dev>
-In-Reply-To: <182106.rc924965576@nixpkgs.nixlore.dev>
-References: <182106@nixpkgs.nixlore.dev> <182106.rc924965576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.30.0 -> 0.31.0
+Date: Thu, 21 Jul 2022 15:22:17 +0000
+Message-ID: <182343.c1191622675@nixpkgs.nixlore.dev>
+In-Reply-To: <182343@nixpkgs.nixlore.dev>
+References: <182343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182106#discussion_r926813934
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182343#issuecomment-1191622675
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/dive/default.nix b/pkgs/development/tools/dive/default.nix
-> @@ -11,7 +11,11 @@ buildGoModule rec {
->      sha256 = "sha256-1pmw8pUlek5FlI1oAuvLSqDow7hw5rw86DRDZ7pFAmA=";
->    };
->  
-> -  vendorSha256 = "sha256-0gJ3dAPoilh3IWkuesy8geNsuI1T0DN64XvInc9LvlM=";
-> +  patches = [
-> +    ./update-x-sys.patch
+Result of `nixpkgs-review pr 182343` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Didn't search for patches but we can use that one.
+  29 packages built:
+
+- adl
+- arsenal
+- fishPlugins.forgit
+- fishPlugins.fzf-fish
+- fontpreview
+- fzf
+- fzf-zsh
+- haskellPackages.neuron
+- kakounePlugins.fzf-kak
+- navi
+- neuron-notes
+- python310Packages.pyfzf
+- python39Packages.pyfzf
+- spacevim
+- sway-launcher-desktop
+- sysz
+- tmuxPlugins.extrakto
+- tmuxPlugins.tmux-fzf
+- unipicker
+- vimPlugins.fzf-hoogle-vim
+- vimPlugins.fzf-lua
+- vimPlugins.fzf-vim
+- vimPlugins.fzfWrapper
+- vimPlugins.telescope-zoxide
+- vimPlugins.vim-fzf-coauthorship
+- vimPlugins.zoxide-vim
+- xmloscopy
+- ytfzf
+- zoxide
