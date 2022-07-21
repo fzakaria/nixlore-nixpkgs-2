@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_latest: 3.80 -> 3.81
-Date: Thu, 21 Jul 2022 22:37:04 +0000
-Message-ID: <182341.c1191999732@nixpkgs.nixlore.dev>
-In-Reply-To: <182341@nixpkgs.nixlore.dev>
-References: <182341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: 2022-05-08T23-50-31Z -> 2022-07-17T15-43-14Z
+Date: Thu, 21 Jul 2022 22:37:42 +0000
+Message-ID: <182302.c1192000156@nixpkgs.nixlore.dev>
+In-Reply-To: <182302@nixpkgs.nixlore.dev>
+References: <182302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182341#issuecomment-1191999732
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182302#issuecomment-1192000156
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds, macos 10.15, nixos x86_64. `pkgsMusl` and `pkgsCross.aarch64-multiplatform` variants build.
+@ofborg build minio
