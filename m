@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] metals: 0.11.6 -> 0.11.7
-Date: Thu, 21 Jul 2022 04:16:07 +0000
-Message-ID: <182087.c1191018632@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jul 2022 04:17:07 +0000
+Message-ID: <182087.c1191019156@nixpkgs.nixlore.dev>
 In-Reply-To: <182087@nixpkgs.nixlore.dev>
 References: <182087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182087#issuecomment-1191018632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182087#issuecomment-1191019156
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
