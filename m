@@ -1,19 +1,30 @@
-From: "ylh" <ylh@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] moltenvk: refactor, update, and fix breakage
-Date: Thu, 21 Jul 2022 05:02:56 +0000
-Message-ID: <180988.c1191041579@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jul 2022 05:26:29 +0000
+Message-ID: <180988.c1191054187@nixpkgs.nixlore.dev>
 In-Reply-To: <180988@nixpkgs.nixlore.dev>
 References: <180988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180988#issuecomment-1191041579
-X-GitHub-Login: ylh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180988#issuecomment-1191054187
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-data point: under 3adeb79, `vkquake` successfully builds and plays on `aarch64-darwin`:
+Result of `nixpkgs-review pr 180988` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-![vkq](https://user-images.githubusercontent.com/9125590/180133149-7b627177-cd8e-4c20-8853-2c9bf7063e0b.png)
+  2 packages failed to build:
 
-and not a whiff of `/Applications/Xcode.app` in sight! this PR gets my vote of confidence ❤️
+- ddnet
+- vulkan-tools
+
+  7 packages built:
+
+- binocle
+- google-amber
+- libplacebo
+- ncnn
+- realesrgan-ncnn-vulkan
+- vulkan-loader
+- wgpu-utils
