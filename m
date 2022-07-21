@@ -1,95 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python310Packages.python-dbusmock: 0.28.1 -> 0.28.2
-Date: Thu, 21 Jul 2022 21:59:00 +0000
-Message-ID: <182386.patch.ab7cd518ad00@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.azure-core: disable transport tests
+Date: Thu, 21 Jul 2022 21:59:01 +0000
+Message-ID: <182386.patch.17b72e8fe19f@nixpkgs.nixlore.dev>
 In-Reply-To: <182386@nixpkgs.nixlore.dev>
 References: <182386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/ab7cd518ad0002124259ccec486e7abe4874a53a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/17b72e8fe19ff6d86b54525a1cab8b74b5eb7454
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-dbusmock/default.nix               | 43 +++++++++++--------
- 1 file changed, 24 insertions(+), 19 deletions(-)
+ pkgs/development/python-modules/azure-core/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-dbusmock/default.nix b/pkgs/development/python-modules/python-dbusmock/default.nix
-index ca71b32449cc..7be5389b21ac 100644
---- a/pkgs/development/python-modules/python-dbusmock/default.nix
-+++ b/pkgs/development/python-modules/python-dbusmock/default.nix
-@@ -6,29 +6,46 @@
- , dbus
- , dbus-python
- , pygobject3
--, which
--, pyflakes
--, pycodestyle
- , bluez
- , networkmanager
-+, setuptools-scm
- }:
- 
- buildPythonPackage rec {
-   pname = "python-dbusmock";
--  version = "0.28.1";
-+  version = "0.28.2";
- 
-   src = fetchFromGitHub {
-     owner = "martinpitt";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-r4WAMj+ROrFHJ5kcZ32mArI9+tYakKgIcEgDcD0hTFo=";
-+    sha256 = "sha256-GQU3aenqn61Flb4i+zXXwVJFx1TMb5h8AScv/k6rs/A=";
-   };
- 
-   postPatch = ''
--    substituteInPlace setup.py \
--      --replace 'dbus-python' ""
-+    substituteInPlace pyproject.toml \
-+      --replace '"dbus-python"' ""
-   '';
- 
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    dbus-python
-+  ];
-+
-+  checkInputs = [
-+    dbus
-+    pygobject3
-+    bluez
-+    (lib.getOutput "test" bluez)
-+    networkmanager
-+    nose
-+  ];
-+
-   # TODO: Get the rest of these tests running?
-   NOSE_EXCLUDE = lib.concatStringsSep "," [
-     "test_bluez4" # NixOS ships BlueZ5
-@@ -52,18 +69,6 @@ buildPythonPackage rec {
-     # "test_networkmanager"
+diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
+index bae168e26dd4..81a5f3432919 100644
+--- a/pkgs/development/python-modules/azure-core/default.nix
++++ b/pkgs/development/python-modules/azure-core/default.nix
+@@ -83,6 +83,8 @@ buildPythonPackage rec {
+     "tests/test_streaming.py"
+     # testserver tests require being in a very specific working directory to make it work
+     "tests/testserver_tests/"
++    # requires missing pytest plugin
++    "tests/async_tests/test_rest_asyncio_transport.py"
    ];
  
--  propagatedBuildInputs = [
--    dbus-python
--  ];
--
--  checkInputs = [
--    dbus
--    pygobject3
--    bluez
--    (lib.getOutput "test" bluez)
--    networkmanager
--    nose
--  ];
- 
-   checkPhase = ''
-     runHook preCheck
+   meta = with lib; {
