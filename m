@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.robotframework-requests: 0.9.2 -> 0.9.3
-Date: Thu, 21 Jul 2022 13:48:49 +0000
-Message-ID: <182340.patch.332a02e5a5f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.robotsuite: 2.2.1 -> 2.3.1
+Date: Thu, 21 Jul 2022 13:48:50 +0000
+Message-ID: <182340.patch.2bbd48179369@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/332a02e5a5f6f7529d3797c2ba0dfe2aba6b9049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/2bbd48179369f39750c7e71293e92aa9102d872d
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/robotframework-requests/default.nix        | 4 ++--
+ pkgs/development/python-modules/robotsuite/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/robotframework-requests/default.nix b/pkgs/development/python-modules/robotframework-requests/default.nix
-index b43227c8f539..a81c24db7a78 100644
---- a/pkgs/development/python-modules/robotframework-requests/default.nix
-+++ b/pkgs/development/python-modules/robotframework-requests/default.nix
-@@ -8,12 +8,12 @@
- }:
+diff --git a/pkgs/development/python-modules/robotsuite/default.nix b/pkgs/development/python-modules/robotsuite/default.nix
+index 5c46686adae4..6e7897413ec2 100644
+--- a/pkgs/development/python-modules/robotsuite/default.nix
++++ b/pkgs/development/python-modules/robotsuite/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
--  version = "0.9.2";
-+  version = "0.9.3";
-   pname = "robotframework-requests";
+   pname = "robotsuite";
+-  version = "2.2.1";
++  version = "2.3.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b40f7869312b37975b6705057f73ee335dba8176bb784b607680c57d58c9ef62";
-+    sha256 = "sha256-C754uOezq5vsSWilG/N5XiZxABp4Cyt+vyriFSmI2jU=";
+-    sha256 = "8764e01990ac6774e0c983579bcb9cb79f44373a61ad47fbae9a1dc7eedbdd61";
++    sha256 = "sha256-iugVKUPl6HTTO8K1EbSqAk1fl/fsEPoOcsOnnAgcEas=";
    };
  
    buildInputs = [ unittest2 ];
