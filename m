@@ -1,17 +1,15 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlx-cli: 0.5.13 -> 0.6.0
-Date: Thu, 21 Jul 2022 06:40:44 +0000
-Message-ID: <182283.r1046007507@nixpkgs.nixlore.dev>
-In-Reply-To: <182283@nixpkgs.nixlore.dev>
-References: <182283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvproxy: 0.3.0 -> 0.4.0
+Date: Thu, 21 Jul 2022 06:43:29 +0000
+Message-ID: <182301.merged.1658385809@nixpkgs.nixlore.dev>
+In-Reply-To: <182301@nixpkgs.nixlore.dev>
+References: <182301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182283#pullrequestreview-1046007507
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182301
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: greizgh <greizgh@users.noreply.github.com>
+Merged into master as b03a330ea1f9698a9a68b0525d4475fb0b43161a.
