@@ -1,43 +1,32 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stylua: 0.14.0 -> 0.14.1
-Date: Thu, 21 Jul 2022 21:58:54 +0000
-Message-ID: <182387.patch.c2d91c4d018c@nixpkgs.nixlore.dev>
-In-Reply-To: <182387@nixpkgs.nixlore.dev>
-References: <182387@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.fakeredis: update src hash
+Date: Thu, 21 Jul 2022 21:58:55 +0000
+Message-ID: <182386.patch.d33ddb3ef0b4@nixpkgs.nixlore.dev>
+In-Reply-To: <182386@nixpkgs.nixlore.dev>
+References: <182386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182387/commits/c2d91c4d018c8fca437b22bb46823b5f2936d66c
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/d33ddb3ef0b4480b571b8ae3c109d99b0d503b06
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/JohnnyMorganz/StyLua/releases/tag/v0.14.1
+Failed to build on hydra due to hash mismatch.
 ---
- pkgs/development/tools/stylua/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/fakeredis/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/stylua/default.nix b/pkgs/development/tools/stylua/default.nix
-index 3bba34c531ec..60d37177682a 100644
---- a/pkgs/development/tools/stylua/default.nix
-+++ b/pkgs/development/tools/stylua/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "stylua";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "johnnymorganz";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-G7fCLkvpO5GHqWCfy2m3GxSgDSHCcYOaXyPDtdmdSY0=";
-+    sha256 = "sha256-SoO5xujSPe+6TOBvPt09sm77cRUU4s9nYjR1EOpcTBY=";
+diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
+index 02f0d4927951..fae0141b8536 100644
+--- a/pkgs/development/python-modules/fakeredis/default.nix
++++ b/pkgs/development/python-modules/fakeredis/default.nix
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "dsoftwareinc";
+     repo = "fakeredis-py";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-gmQuQIlpE4PdgZ1J5aucSQkJpfrh1qTJNLfyI+cMCJU=";
++    hash = "sha256-IGrWHlWkydGyyQAvagvhzd2vcLQwTZHoasrMC9M/smw=";
    };
  
--  cargoSha256 = "sha256-MqRoGuRMEgOYvL2VI324EXZjrPVCbCE/c7aVEXr0xmw=";
-+  cargoSha256 = "sha256-L8nGAT7HoI67kxX+vf++iQ0NzY4hNW/H32LL6WZSJM4=";
- 
-   buildFeatures = lib.optional lua52Support "lua52"
-     ++ lib.optional luauSupport "luau";
+   nativeBuildInputs = [
