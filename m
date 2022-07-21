@@ -1,42 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.xarray-einstats: 0.2.2 -> 0.3.0
-Date: Thu, 21 Jul 2022 21:58:41 +0000
-Message-ID: <182386.patch.8d4fb9544796@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.xml2rfc: 3.12.4 -> 3.13.0
+Date: Thu, 21 Jul 2022 21:58:42 +0000
+Message-ID: <182386.patch.081c8b815664@nixpkgs.nixlore.dev>
 In-Reply-To: <182386@nixpkgs.nixlore.dev>
 References: <182386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/8d4fb9544796f6824f273f00628bc5ea865058d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/081c8b815664a58c80e53f0719fa13114cc16a50
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xarray-einstats/default.nix | 6 +++---
+ pkgs/development/python-modules/xml2rfc/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xarray-einstats/default.nix b/pkgs/development/python-modules/xarray-einstats/default.nix
-index 921bedaae8bc..244541f7d852 100644
---- a/pkgs/development/python-modules/xarray-einstats/default.nix
-+++ b/pkgs/development/python-modules/xarray-einstats/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
+index be9323c774d8..0612c98c8e7e 100644
+--- a/pkgs/development/python-modules/xml2rfc/default.nix
++++ b/pkgs/development/python-modules/xml2rfc/default.nix
+@@ -26,15 +26,15 @@
  
  buildPythonPackage rec {
-   pname = "xarray-einstats";
--  version = "0.2.2";
-+  version = "0.3.0";
-   format = "pyproject";
+   pname = "xml2rfc";
+-  version = "3.12.4";
++  version = "3.13.0";
  
-   disabled = pythonOlder "3.7";
-@@ -22,8 +22,8 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.6";
+ 
    src = fetchFromGitHub {
-     owner = "arviz-devs";
-     repo = pname;
+     owner = "ietf-tools";
+     repo = "xml2rfc";
 -    rev = "v${version}";
--    hash = "sha256-yc2dWKL9XhSSB7rUKS2uDCa4IyH/ajUf632Of2beY+4=";
+-    sha256 = "sha256-TAu2Ls553t7wJ/Jhgu+Ff+H4P6az0Du8OL00JjZyCDs=";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-N8ievasPaqusx51FCxcl1FGIjXooyBsRqsuRU73puRM=";
++    sha256 = "sha256-z+OVlqIuLP6D5qvS4VxJFjjLiYKH7pDKqYCrvv9FHJ4=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
