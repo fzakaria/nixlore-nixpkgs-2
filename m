@@ -1,43 +1,38 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/security/pam: fix u2f options leakage
-Date: Thu, 21 Jul 2022 21:15:49 +0000
-Message-ID: <182379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/security/pam: fix u2f options leakage
+Date: Thu, 21 Jul 2022 21:15:50 +0000
+Message-ID: <182379.patch.d07f3037e2f4@nixpkgs.nixlore.dev>
+In-Reply-To: <182379@nixpkgs.nixlore.dev>
+References: <182379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182379/commits/d07f3037e2f440ff4a059e63681efb2647352da2
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix bug where pam_u2f options would be partially included in other pam.d files if the module was enable for specific services, resulting in broken configuration.
-
-- #167514
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fix bug where pam_u2f options would be partially included in other pam.d
+files if the module was enable for specific services, resulting in
+broken configuration.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182379
-base-commit: d6a0bb7262cfd242d67e8cff895ba80ed8da456b
+ nixos/modules/security/pam.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index ce18af9fbc95..765163c83fea 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -482,10 +482,10 @@ let
+           (let p11 = config.security.pam.p11; in optionalString cfg.p11Auth ''
+             auth ${p11.control} ${pkgs.pam_p11}/lib/security/pam_p11.so ${pkgs.opensc}/lib/opensc-pkcs11.so
+           '') +
+-          (let u2f = config.security.pam.u2f; in optionalString cfg.u2fAuth ''
++          (let u2f = config.security.pam.u2f; in optionalString cfg.u2fAuth (''
+               auth ${u2f.control} ${pkgs.pam_u2f}/lib/security/pam_u2f.so ${optionalString u2f.debug "debug"} ${optionalString (u2f.authFile != null) "authfile=${u2f.authFile}"} ''
+                 + ''${optionalString u2f.interactive "interactive"} ${optionalString u2f.cue "cue"} ${optionalString (u2f.appId != null) "appid=${u2f.appId}"} ${optionalString (u2f.origin != null) "origin=${u2f.origin}"}
+-          '') +
++          '')) +
+           optionalString cfg.usbAuth ''
+             auth sufficient ${pkgs.pam_usb}/lib/security/pam_usb.so
+           '' +
