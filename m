@@ -1,74 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python3Packages.terminado: 0.13.3 -> 0.15.0
-Date: Thu, 21 Jul 2022 13:49:31 +0000
-Message-ID: <182340.patch.1325f4510fe1@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python3Packages.tern: 2.10.0 -> 2.10.1
+Date: Thu, 21 Jul 2022 13:49:32 +0000
+Message-ID: <182340.patch.fc32b3d59e78@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/1325f4510fe13585c0fcd0c5db1c5dcd228f22de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/fc32b3d59e78ce46aaeed3385d7722be754bc27f
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/terminado/default.nix      | 29 +++++++++++++++----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/tern/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/terminado/default.nix b/pkgs/development/python-modules/terminado/default.nix
-index 30673971a164..ac5481e13a8e 100644
---- a/pkgs/development/python-modules/terminado/default.nix
-+++ b/pkgs/development/python-modules/terminado/default.nix
-@@ -1,27 +1,46 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, hatchling
- , ptyprocess
- , tornado
-+, pytest-timeout
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/tern/default.nix b/pkgs/development/python-modules/tern/default.nix
+index c0bceca72b80..635733149504 100644
+--- a/pkgs/development/python-modules/tern/default.nix
++++ b/pkgs/development/python-modules/tern/default.nix
+@@ -8,6 +8,7 @@
+ , stevedore
+ , pbr
+ , debian-inspector
++, license-expression
+ , regex
+ , GitPython
+ , prettytable
+@@ -17,11 +18,11 @@
  
  buildPythonPackage rec {
-   pname = "terminado";
--  version = "0.13.3";
-+  version = "0.15.0";
-+  format = "pyproject";
+   pname = "tern";
+-  version = "2.10.0";
++  version = "2.10.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-lNHPq2NSWZP31cm0aaUKGNDN85Q1tZeFcVU53UHjbA0=";
-+    sha256 = "sha256-q07u3M/MHmE0v+6GEGr5CFLGnWAohOo6Hoym1Ehum/4=";
+-    sha256 = "sha256-KpkEnpItHC/9IswfboFZ5nCcGaM9bWFX/i+6jxGN5hg=";
++    sha256 = "sha256-MMsq8/Obe3ogQSjiP8EebYseUJGcchMOczUrxE9jht4=";
    };
  
--  propagatedBuildInputs = [ ptyprocess tornado ];
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    ptyprocess
-+    tornado
-+  ];
-+
-+  pythonImportsCheck = [
-+    "terminado"
-+  ];
-+
-+  checkInputs = [
-+    pytest-timeout
-+    pytestCheckHook
-+  ];
- 
--  # test_max_terminals fails
--  doCheck = false;
- 
-   meta = with lib; {
-     description = "Terminals served by Tornado websockets";
-     homepage = "https://github.com/jupyter/terminado";
-     license = licenses.bsd2;
-+    maintainers = with maintainers; [ ];
-   };
- }
+   preBuild = ''
+@@ -36,6 +37,7 @@ buildPythonPackage rec {
+     pyyaml
+     docker
+     dockerfile-parse
++    license-expression
+     requests
+     stevedore
+     debian-inspector
