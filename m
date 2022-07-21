@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinycc: fix for darwin
-Date: Thu, 21 Jul 2022 08:15:36 +0000
-Message-ID: <181990.c1191184538@nixpkgs.nixlore.dev>
-In-Reply-To: <181990@nixpkgs.nixlore.dev>
-References: <181990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.29.2 -> 0.30.0
+Date: Thu, 21 Jul 2022 08:46:10 +0000
+Message-ID: <181714.merged.1658393170@nixpkgs.nixlore.dev>
+In-Reply-To: <181714@nixpkgs.nixlore.dev>
+References: <181714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181990#issuecomment-1191184538
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181714
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it was working for both x86_64 and aarch64 (IIRC) on the commit we couldn't consistently pull
-
-In it's current state it's broken for both so we'd need to drop tinycc as a dependency for both.
-
-I tried it but the build was taking ages. The build generally takes ages so I'll try it again but it might not actually work
+Merged into master as 1a44a2d35581bd80520b6c7706c9dff4d775df3f.
