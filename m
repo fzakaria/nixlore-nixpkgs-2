@@ -1,41 +1,40 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] signal-desktop: 5.48.0 -> 5.49.0
-Date: Thu, 21 Jul 2022 16:28:53 +0000
-Message-ID: <182354.patch.5edcbe8b0adb@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] gnome.gnome-bluetooth: 42.1 -> 42.2
+Date: Thu, 21 Jul 2022 16:28:54 +0000
+Message-ID: <182354.patch.f0baa7ce769e@nixpkgs.nixlore.dev>
 In-Reply-To: <182354@nixpkgs.nixlore.dev>
 References: <182354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/5edcbe8b0adbf8f71d1761ea1d6265c7f83c3f9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/f0baa7ce769eb1607d21d295dfbb6eb63c7dc52e
 X-GitHub-Login: IzumiRaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0fd868d030c2820b453ac48e3682ba580d222e6c)
+(cherry picked from commit 09ee324674af3b89c72467894ad2e968ca292c63)
 ---
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ pkgs/desktops/gnome/core/gnome-bluetooth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 899bb9731590..c95dd82baad4 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix b/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
+index 678790217808..678895ffbb50 100644
+--- a/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
+@@ -26,14 +26,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.48.0"; # Please backport all updates to the stable channel.
-+  version = "5.49.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   pname = "gnome-bluetooth";
+-  version = "42.1";
++  version = "42.2";
+ 
+   # TODO: split out "lib"
+   outputs = [ "out" "dev" "devdoc" "man" ];
  
    src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "sha256-SJ3wO3lDEDyKuNuT8sadLfd3AcxB+DR2J5yKlkBUv24=";
-+    sha256 = "sha256-rrDUaFcqslSuJwTYx1exEfvuHKKnPZKh+RYerOcKGG0=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "2f5dZz8npAqGqeI9k8uZNn57Bt9Rhy6KxezJk45Vtes=";
++    sha256 = "jOjs+rKCctsYMKY/CPnMtTBHNNG+Lb/OeV/kAp5inww=";
    };
  
    nativeBuildInputs = [
