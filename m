@@ -1,39 +1,42 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.frozendict: 2.3.3 -> 2.3.4
-Date: Thu, 21 Jul 2022 18:01:30 +0000
-Message-ID: <182361.patch.44d41315bf31@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.frozendict: update meta
+Date: Thu, 21 Jul 2022 18:01:31 +0000
+Message-ID: <182361.patch.7c8c39c8faeb@nixpkgs.nixlore.dev>
 In-Reply-To: <182361@nixpkgs.nixlore.dev>
 References: <182361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182361/commits/44d41315bf315223342effb46aa9c16e97442673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182361/commits/7c8c39c8faebdc006c2ef1e99e4527ab4825d86d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/frozendict/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/frozendict/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/frozendict/default.nix b/pkgs/development/python-modules/frozendict/default.nix
-index aca84910d76f..a3c68ea49e9e 100644
+index a3c68ea49e9e..6b47dc77c167 100644
 --- a/pkgs/development/python-modules/frozendict/default.nix
 +++ b/pkgs/development/python-modules/frozendict/default.nix
-@@ -8,14 +8,14 @@
+@@ -3,7 +3,6 @@
+ , fetchPypi
+ , isPy3k
+ , pytestCheckHook
+-, python
+ }:
  
  buildPythonPackage rec {
-   pname = "frozendict";
--  version = "2.3.3";
-+  version = "2.3.4";
-   format = "setuptools";
+@@ -35,8 +34,8 @@ buildPythonPackage rec {
+   '';
  
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-OYU5xSrzxkfRAxhbuqEpFnnwUHrQNf47qyqLA2bVLPE=";
-+    sha256 = "15b4b18346259392b0d27598f240e9390fafbff882137a9c48a1e0104fb17f78";
+   meta = with lib; {
+-    homepage = "https://github.com/slezica/python-frozendict";
+-    description = "An immutable dictionary";
+-    license = licenses.mit;
++    homepage = "https://github.com/Marco-Sulla/python-frozendict";
++    description = "A simple immutable dictionary";
++    license = licenses.lgpl3Only;
    };
- 
-   pythonImportsCheck = [
+ }
