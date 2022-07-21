@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.icecream: 2.1.2 -> 2.1.3
-Date: Thu, 21 Jul 2022 22:06:17 +0000
-Message-ID: <182390.patch.a62e7e74ee86@nixpkgs.nixlore.dev>
-In-Reply-To: <182390@nixpkgs.nixlore.dev>
-References: <182390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] siglo: init at 0.9.9
+Date: Thu, 21 Jul 2022 22:06:20 +0000
+Message-ID: <182337.rc927139112@nixpkgs.nixlore.dev>
+In-Reply-To: <182337.patch.f7f2e41dd177@nixpkgs.nixlore.dev>
+References: <182337@nixpkgs.nixlore.dev> <182337.patch.f7f2e41dd177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182390/commits/a62e7e74ee866d27b9e39865c2a5b346b5bd7666
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182337#discussion_r927139112
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/icecream/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/siglo/default.nix b/pkgs/applications/misc/siglo/default.nix
+> @@ -0,0 +1,71 @@
+> +{ stdenv
+> +, lib
+> +, fetchFromGitHub
+> +, glib
+> +, meson
+> +, ninja
+> +, wrapGAppsHook4
 
-diff --git a/pkgs/development/python-modules/icecream/default.nix b/pkgs/development/python-modules/icecream/default.nix
-index 81fd7c8a693a..45dc837665cf 100644
---- a/pkgs/development/python-modules/icecream/default.nix
-+++ b/pkgs/development/python-modules/icecream/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "icecream";
--  version = "2.1.2";
-+  version = "2.1.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-CTALLRxnhxJBDL1HyVGY6xtYD2bzEaVUzNa551js4O4=";
-+    sha256 = "sha256-CqSnwzdOw2FTodCPgeMIDoPYrB7v2X0vT+lUTo+bSd4=";
-   };
- 
-   propagatedBuildInputs = [ asttokens colorama executing pygments ];
+Why is it `wrapGAppsHook4` but the GTK input is `gtk3`?
