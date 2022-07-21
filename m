@@ -1,39 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.trytond: 6.4.2 -> 6.4.3
-Date: Thu, 21 Jul 2022 21:58:08 +0000
-Message-ID: <182386.patch.ffc968548ad5@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.ttp: 0.8.4 -> 0.9.1
+Date: Thu, 21 Jul 2022 21:58:09 +0000
+Message-ID: <182386.patch.e5ddae0cc066@nixpkgs.nixlore.dev>
 In-Reply-To: <182386@nixpkgs.nixlore.dev>
 References: <182386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/ffc968548ad5f379a1f28c3ca83bf4faa8aafa2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/e5ddae0cc066df617e79f1e2fd284490761de912
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/trytond/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ttp/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trytond/default.nix b/pkgs/development/python-modules/trytond/default.nix
-index 24d8d61b5097..df877a2e7026 100644
---- a/pkgs/development/python-modules/trytond/default.nix
-+++ b/pkgs/development/python-modules/trytond/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/ttp/default.nix b/pkgs/development/python-modules/ttp/default.nix
+index a484ed9f76ac..afa66b288ab2 100644
+--- a/pkgs/development/python-modules/ttp/default.nix
++++ b/pkgs/development/python-modules/ttp/default.nix
+@@ -9,6 +9,7 @@
+ , netmiko
+ , openpyxl
+ , pytestCheckHook
++, poetry-core
+ , pyyaml
+ , tabulate
+ , ttp-templates
+@@ -17,16 +18,20 @@
  
  buildPythonPackage rec {
-   pname = "trytond";
--  version = "6.4.2";
-+  version = "6.4.3";
-   format = "setuptools";
+   pname = "ttp";
+-  version = "0.8.4";
+-  format = "setuptools";
++  version = "0.9.1";
++  format = "pyproject";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-ylRyTpTnciZiBeG/Mx9PGBXFdh4q3qENeygY3NDDPKU=";
-+    sha256 = "sha256-LzpEHUL1RUPtg4mQqViGHQ1iCfIwQ7KTlEcDZQfhHzA=";
+   src = fetchFromGitHub {
+     owner = "dmulyalin";
+     repo = pname;
+-    rev = version;
+-    hash = "sha256-vuKlddqm8KirqAJyvBPfRb5Nw9zo4Fl1bwbfVMhmH9g=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-FhuIYXktcNnOVX+KU5cDOd2Qk7AcWaSKvfB/BZYpsZo=";
    };
  
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
    propagatedBuildInputs = [
+     # https://github.com/dmulyalin/ttp/blob/master/docs/source/Installation.rst#additional-dependencies
+     cerberus
+@@ -87,6 +92,8 @@ buildPythonPackage rec {
+     "test_child_group_do_not_start_if_no_parent_started"
+     # Assertion Error
+     "test_in_threads_parsing"
++    # missing env var
++    "test_ttp_templates_dir_env_variable"
+   ];
+ 
+   pytestFlagsArray = [
