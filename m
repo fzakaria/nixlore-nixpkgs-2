@@ -1,15 +1,15 @@
-From: "0xnook" <0xnook@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Frame
-Date: Tue, 19 Jul 2022 08:09:11 +0000
-Message-ID: <168384.closed.1658218151@nixpkgs.nixlore.dev>
-In-Reply-To: <168384@nixpkgs.nixlore.dev>
-References: <168384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] popcorntime: init at 0.4.9
+Date: Thu, 21 Jul 2022 11:58:09 +0000
+Message-ID: <168121.c1191395637@nixpkgs.nixlore.dev>
+In-Reply-To: <168121@nixpkgs.nixlore.dev>
+References: <168121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168384
-X-GitHub-Login: 0xnook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168121#issuecomment-1191395637
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@happysalada Yeah, was able to build it with yarn2nix :) Unfortunately it doesn't run yet, probably due to an build error (missing dependencies) I need to fix
