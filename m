@@ -1,100 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.HTTPDaemon: 6.01 -> 6.14, patch for CVE-2022-3108
-Date: Thu, 21 Jul 2022 01:26:39 +0000
-Message-ID: <181632.c1190933349@nixpkgs.nixlore.dev>
-In-Reply-To: <181632@nixpkgs.nixlore.dev>
-References: <181632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwarfs: init at 0.6.1
+Date: Thu, 21 Jul 2022 01:28:28 +0000
+Message-ID: <181723.c1190934266@nixpkgs.nixlore.dev>
+In-Reply-To: <181723@nixpkgs.nixlore.dev>
+References: <181723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181632#issuecomment-1190933349
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181723#issuecomment-1190934266
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `ModuleBuildTiny` regressed the cross-compilation of a aarch64 iso
+You can do anything to the pull request as long as it's not closed.
 
-```
-perl5.34.1-File-ShareDir> Can't load module IO, dynamic loading not available in this perl.
-perl5.34.1-File-ShareDir>   (You may need to build a new perl executable which either supports
-perl5.34.1-File-ShareDir>   dynamic loading or has the IO module statically linked into it.)
-perl5.34.1-File-ShareDir>  at /nix/store/8i0lwxcrdwdacl9sr3na04mhikcw1q0g-perl-aarch64-unknown-linux-gnu-5.34.1/lib/perl5/5.34.1/aarch64-linux/IO/Handle.pm line 268.
-perl5.34.1-File-ShareDir> Compilation failed in require at /nix/store/8i0lwxcrdwdacl9sr3na04mhikcw1q0g-perl-aarch64-unknown-linux-gnu-5.34.1/lib/perl5/5.34.1/aarch64-linux/IO/Handle.pm line 268.
-perl5.34.1-File-ShareDir> BEGIN failed--compilation aborted at /nix/store/8i0lwxcrdwdacl9sr3na04mhikcw1q0g-perl-aarch64-unknown-linux-gnu-5.34.1/lib/perl5/5.34.1/aarch64-linux/IO/Handle.pm line 268.
-perl5.34.1-File-ShareDir> Compilation failed in require at /nix/store/8i0lwxcrdwdacl9sr3na04mhikcw1q0g-perl-aarch64-unknown-linux-gnu-5.34.1/lib/perl5/5.34.1/aarch64-linux/IO/Seekable.pm line 100.
-perl5.34.1-File-ShareDir> BEGIN failed--compilation aborted at /nix/store/8i0lwxcrdwdacl9sr3na04mhikcw1q0g-perl-aarch64-unknown-linux-gnu-5.34.1/lib/perl5/5.34.1/aarch64-linux/IO/Seekable.pm line 100.
-perl5.34.1-File-ShareDir> Compilation failed in require at /nix/store/8i0lwxcrdwdacl9sr3na04mhikcw1q0g-perl-aarch64-unknown-linux-gnu-5.34.1/lib/perl5/5.34.1/aarch64-linux/IO/File.pm line 132.
-perl5.34.1-File-ShareDir> BEGIN failed--compilation aborted at /nix/store/8i0lwxcrdwdacl9sr3na04mhikcw1q0g-perl-aarch64-unknown-linux-gnu-5.34.1/lib/perl5/5.34.1/aarch64-linux/IO/File.pm line 132.
-perl5.34.1-File-ShareDir> Compilation failed in require at inc/latest/private.pm line 10.
-perl5.34.1-File-ShareDir> BEGIN failed--compilation aborted at inc/latest/private.pm line 10.
-perl5.34.1-File-ShareDir> Compilation failed in require at inc/latest.pm line 5.
-perl5.34.1-File-ShareDir> Compilation failed in require at Makefile.PL line 18.
-perl5.34.1-File-ShareDir> BEGIN failed--compilation aborted at Makefile.PL line 18.
-```
-
-```
-$ nix why-depends ".#nixosConfigurations.cross-vm.config.system.build.sdImage" "/nix/store/l3hpy9zxgdasynii3n2zi7hcwawd98pd-perl5.34.1-File-ShareDir-1.118-aarch64-unknown-linux-gnu.drv" --derivation
-/nix/store/anmi6cx0lbq7g20a082fnkpccywwkigd-nixos-sd-image-22.11.20220721.f09c360-aarch64-linux.img-aarch64-unknown-linux-gnu.drv
-└───/nix/store/2zk1f55hbr4f4rgn81lrqs52j0psn290-ext4-fs.img.zst-aarch64-unknown-linux-gnu.drv
-    └───/nix/store/dkvg9ikxz1pdklqp4r8xcj8f2a233vhn-nixos-system-nixos-22.11.20220721.f09c360.drv
-        └───/nix/store/b0kwn69sswbk3fwf0081fkvq8hq0bvp4-perl-aarch64-unknown-linux-gnu-5.34.1-env.drv
-            └───/nix/store/b34582k94bbh4wflb5y1gzm62i2jahma-perl5.34.1-HTTP-Daemon-6.14-aarch64-unknown-linux-gnu.drv
-                └───/nix/store/lshjfyw5mn0kzbfqlhiyn20szyrsxjq4-perl5.34.1-Module-Build-Tiny-0.039-aarch64-unknown-linux-gnu.drv
-                    └───/nix/store/l3hpy9zxgdasynii3n2zi7hcwawd98pd-perl5.34.1-File-ShareDir-1.118-aarch64-unknown-linux-gnu.drv
-```
-
-```nix
-{
-  description = "cross-compile the sd-image-aarch64 on x86_64-linux to aarch64-multiplatform";
-  inputs = {
-    #nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    #nixpkgs.url = "/home/artturin/nixgits/my-nixpkgs/.worktree/1";
-    nixpkgs.url = "/home/artturin/nixgits/my-nixpkgs";
-  };
-
-  outputs = { self, nixpkgs }: {
-
-    nixosConfigurations.cross-vm = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      modules = [
-        ({ pkgs, lib, modulesPath, ... }: {
-          nixpkgs = {
-            crossSystem = lib.systems.examples.aarch64-multiplatform;
-          };
-
-          imports = [ (modulesPath + "/installer/sd-card/sd-image-aarch64.nix") ];
-
-          # very heavy to build
-          boot.kernelPatches = [
-            {
-              name = "no-debug-info";
-              patch = null;
-              extraConfig = ''
-                DEBUG_INFO n
-              '';
-            }
-          ];
-
-          users.mutableUsers = false;
-          users.users.root = {
-            password = "root";
-          };
-          users.users.user = {
-            password = "user";
-            isNormalUser = true;
-            extraGroups = [ "wheel" ];
-          };
-          system.stateVersion = "22.05";
-        })
-      ];
-    };
-
-    packages.x86_64-linux.default = self.nixosConfigurations.cross-vm.config.system.build.sdImage;
-    packages.x86_64-linux.vm = self.nixosConfigurations.cross-vm.config.system.build.vm;
-    apps.x86_64-linux.vm = {
-      type = "app";
-      program = "${self.defaultPackage.x86_64-linux}/bin/run-nixos-vm-cross";
-    };
-  };
-}
-```
+Here's how I would rebase it. With your PR branch checked out, run `EDITOR=nano git rebase -i HEAD~5` (or use your favorite editor). Follow the directions to change the last three `pick` commands to `squash`. Save the file, then edit the commit message when prompted (in this case it should be just `dwarfs: init at 0.6.1`. Finally, `git push --force` to update the pull request. It's a fairly simple process and good to know how to do.
