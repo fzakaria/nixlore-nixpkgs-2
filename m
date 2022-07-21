@@ -1,38 +1,17 @@
-From: "Winter" <winter@winter.cafe>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update nixos/modules/services/games/minecraft-server.nix
-Date: Thu, 21 Jul 2022 19:11:21 +0000
-Message-ID: <182369.patch.f57bdf8e68f6@nixpkgs.nixlore.dev>
-In-Reply-To: <182369@nixpkgs.nixlore.dev>
-References: <182369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glibc: improve configure options
+Date: Thu, 21 Jul 2022 19:14:39 +0000
+Message-ID: <182281.c1191842982@nixpkgs.nixlore.dev>
+In-Reply-To: <182281@nixpkgs.nixlore.dev>
+References: <182281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182369/commits/f57bdf8e68f6ec4856e6532452d001cb7f4fc7ae
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182281#issuecomment-1191842982
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63cdae620be26b94eb240def6e3b11c44ecb7850)
----
- nixos/modules/services/games/minecraft-server.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It's really useful to use nix to install new stuff on shared compute servers running old centos kernels, to the point that we have patches to make glibc accept 2.6.32 kernels: https://github.com/NixOS/nixpkgs/blob/1487fabf6091f169a4d70b5cf4dd3b89072aec1f/pkgs/development/libraries/glibc/common.nix#L88-L116
 
-diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
-index 5370db9f56e9..309fe43eaf4c 100644
---- a/nixos/modules/services/games/minecraft-server.nix
-+++ b/nixos/modules/services/games/minecraft-server.nix
-@@ -22,11 +22,11 @@ let
-   '' + concatStringsSep "\n" (mapAttrsToList
-     (n: v: "${n}=${cfgToString v}") cfg.serverProperties));
- 
--  stopScript = pkgs.writeShellScript "minecraft-stop" ''
-+  stopScript = pkgs.writeShellScript "minecraft-server-stop" ''
-     echo stop > ${config.systemd.sockets.minecraft-server.socketConfig.ListenFIFO}
- 
--    # Wait for the PID of the minecraft server to dissapear before
--    # returning, so systemd doesnt attempt to SIGKILL it.
-+    # Wait for the PID of the minecraft server to disappear before
-+    # returning, so systemd doesn't attempt to SIGKILL it.
-     while kill -0 "$1" 2> /dev/null; do
-       sleep 1s
-     done
+cc @veprbl
