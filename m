@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinycc: fix for darwin
-Date: Thu, 21 Jul 2022 11:20:35 +0000
-Message-ID: <181990.c1191362725@nixpkgs.nixlore.dev>
-In-Reply-To: <181990@nixpkgs.nixlore.dev>
-References: <181990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boinc: 7.20.1 -> 7.20.2
+Date: Thu, 21 Jul 2022 12:01:43 +0000
+Message-ID: <181946.merged.1658404903@nixpkgs.nixlore.dev>
+In-Reply-To: <181946@nixpkgs.nixlore.dev>
+References: <181946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181990#issuecomment-1191362725
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181946
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok yeah dropping tinycc from deno will require quite a hefty patch so fixing this here would be ideal.
+Merged into master as b536142220fa84fef7ea02004faeac746b09b69e.
