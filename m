@@ -1,15 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "samhug" <samhug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update vscode-extensions.haskell.haskell and vscode-extensions.justusadam.language-haskell
-Date: Wed, 20 Jul 2022 20:34:56 +0000
-Message-ID: <176507.merged.1658349296@nixpkgs.nixlore.dev>
-In-Reply-To: <176507@nixpkgs.nixlore.dev>
-References: <176507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pop-launcher: init at 1.2.1
+Date: Thu, 21 Jul 2022 01:27:51 +0000
+Message-ID: <176303.rc926174183@nixpkgs.nixlore.dev>
+In-Reply-To: <176303.rc922758341@nixpkgs.nixlore.dev>
+References: <176303@nixpkgs.nixlore.dev> <176303.rc922758341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176507
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176303#discussion_r926174183
+X-GitHub-Login: samhug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f93586904c5fe4a5b7ca4a93cdfff6442fb7478.
+> diff --git a/pkgs/applications/misc/pop-launcher/default.nix b/pkgs/applications/misc/pop-launcher/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  '';
+> +
+> +  cargoSha256 = "sha256-cTvrq0fH057UIx/O9u8zHMsg+psMGg1q9klV5OMxtok=";
+> +
+> +  nativeBuildInputs = [ just ];
+> +
+> +  buildPhase = ''
+> +    just
+
+@SuperSandro2000 I changed it to use the default build phase with a `postInstall` instead of overriding with the upstream build script
