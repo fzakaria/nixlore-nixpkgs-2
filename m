@@ -1,17 +1,19 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "replicant1197" <replicant1197@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwarfs: init at 0.6.1
-Date: Thu, 21 Jul 2022 01:28:28 +0000
-Message-ID: <181723.c1190934266@nixpkgs.nixlore.dev>
-In-Reply-To: <181723@nixpkgs.nixlore.dev>
-References: <181723@nixpkgs.nixlore.dev>
+Subject: Re: sway wrapper is not available
+Date: Thu, 21 Jul 2022 01:35:37 +0000
+Message-ID: <182034.c1190938102@nixpkgs.nixlore.dev>
+In-Reply-To: <182034@nixpkgs.nixlore.dev>
+References: <182034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181723#issuecomment-1190934266
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182034#issuecomment-1190938102
+X-GitHub-Login: replicant1197
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can do anything to the pull request as long as it's not closed.
+oh. I'm so sorry. I didn't think to open the file after grep told me it was a binary file.
 
-Here's how I would rebase it. With your PR branch checked out, run `EDITOR=nano git rebase -i HEAD~5` (or use your favorite editor). Follow the directions to change the last three `pick` commands to `squash`. Save the file, then edit the commit message when prompted (in this case it should be just `dwarfs: init at 0.6.1`. Finally, `git push --force` to update the pull request. It's a fairly simple process and good to know how to do.
+ok! I see everything is indeed where it should be. I'll close this issue.
+
+thank you!
