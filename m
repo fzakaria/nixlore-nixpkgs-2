@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zchaff: 2004.5.13 -> 2007.3.12, fix coqPackages.smtcoq
-Date: Thu, 21 Jul 2022 07:18:36 +0000
-Message-ID: <176321.c1191132693@nixpkgs.nixlore.dev>
-In-Reply-To: <176321@nixpkgs.nixlore.dev>
-References: <176321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nfs4-acl-tools: init at 0.3.7
+Date: Thu, 21 Jul 2022 22:30:55 +0000
+Message-ID: <176132.r1047204883@nixpkgs.nixlore.dev>
+In-Reply-To: <176132@nixpkgs.nixlore.dev>
+References: <176132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176321#issuecomment-1191132693
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176132#pullrequestreview-1047204883
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow the link I’ve put above: linux x86_64
+Approved.
+
+I haven't used this package in anger, but the tests look reasonable and the implementation is straightforward.
+
+Reviewed-by: kwohlfahrt <kwohlfahrt@users.noreply.github.com>
