@@ -1,64 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.python-gnupg: 0.4.8 -> 0.4.9
-Date: Thu, 21 Jul 2022 13:48:16 +0000
-Message-ID: <182340.patch.92be94e1f52e@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.python-gvm: 21.11.0 -> 22.6.1
+Date: Thu, 21 Jul 2022 13:48:17 +0000
+Message-ID: <182340.patch.74f6eee9413d@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/92be94e1f52e9b38fa35293040efac38158b71d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/74f6eee9413d92cebe4edb506d188ac89d24b20b
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-gnupg/default.nix   | 25 ++++++++++---------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/python-gvm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-gnupg/default.nix b/pkgs/development/python-modules/python-gnupg/default.nix
-index e26e60c43ec4..3ece771e7b5f 100644
---- a/pkgs/development/python-modules/python-gnupg/default.nix
-+++ b/pkgs/development/python-modules/python-gnupg/default.nix
-@@ -1,28 +1,29 @@
- { lib, buildPythonPackage, fetchPypi, gnupg }:
+diff --git a/pkgs/development/python-modules/python-gvm/default.nix b/pkgs/development/python-modules/python-gvm/default.nix
+index b98c44581887..09678f34b244 100644
+--- a/pkgs/development/python-modules/python-gvm/default.nix
++++ b/pkgs/development/python-modules/python-gvm/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
--  pname   = "python-gnupg";
--  version = "0.4.8";
-+  pname = "python-gnupg";
-+  version = "0.4.9";
-+
-+  format = "pyproject";
+   pname = "python-gvm";
+-  version = "21.11.0";
++  version = "22.6.1";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b64de1ae5cedf872b437201a566fa2c62ce0c95ea2e30177eb53aee1258507d7";
-+    sha256 = "sha256-qqdIeVVyWRqvEntKyJhWhPNnP/grOfNwyDawBuaPxTc=";
+   disabled = pythonOlder "3.7";
+@@ -20,8 +20,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "greenbone";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-H3cM+4YA6obYbo7qm7BhLlQxW4DKV6A3X0ZKsXWPDBs=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-MMVrq0Tbgl1rxPwsXs3BW9Gy+LFv8blxzmefje1qwSo=";
    };
  
--  # Let's make the library default to our gpg binary
--  patchPhase = ''
-+  postPatch = ''
-     substituteInPlace gnupg.py \
--    --replace "gpgbinary='gpg'" "gpgbinary='${gnupg}/bin/gpg'"
-+      --replace "gpgbinary='gpg'" "gpgbinary='${gnupg}/bin/gpg'"
-     substituteInPlace test_gnupg.py \
--    --replace "gpgbinary=GPGBINARY" "gpgbinary='${gnupg}/bin/gpg'" \
--    --replace "test_search_keys" "disabled__test_search_keys"
-+      --replace "os.environ.get('GPGBINARY', 'gpg')" "os.environ.get('GPGBINARY', '${gnupg}/bin/gpg')"
-   '';
- 
-+  pythonImportsCheck = [ "gnupg" ];
-+
-   meta = with lib; {
--    description = "A wrapper for the Gnu Privacy Guard";
--    homepage    = "https://pypi.python.org/pypi/python-gnupg";
--    license     = licenses.bsd3;
-+    description = "API for the GNU Privacy Guard (GnuPG)";
-+    homepage = "https://github.com/vsajip/python-gnupg";
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ copumpkin ];
--    platforms   = platforms.unix;
-   };
- }
+   nativeBuildInputs = [
