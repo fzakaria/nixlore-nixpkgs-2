@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.tableaudocumentapi: 0.9 -> 0.10
-Date: Thu, 21 Jul 2022 13:49:23 +0000
-Message-ID: <182340.patch.69ea08b18c2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.tabulate: 0.8.9 -> 0.8.10
+Date: Thu, 21 Jul 2022 13:49:24 +0000
+Message-ID: <182340.patch.06610f29b3b6@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/69ea08b18c2bae5aa8b43b910f8119b396c4911d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/06610f29b3b6e8460ee2680cd0de1a53a4958434
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/tableaudocumentapi/default.nix | 4 ++--
+ pkgs/development/python-modules/tabulate/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tableaudocumentapi/default.nix b/pkgs/development/python-modules/tableaudocumentapi/default.nix
-index 06a445450e5c..cf9a55d7391c 100644
---- a/pkgs/development/python-modules/tableaudocumentapi/default.nix
-+++ b/pkgs/development/python-modules/tableaudocumentapi/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/tabulate/default.nix b/pkgs/development/python-modules/tabulate/default.nix
+index 621445b2d516..462782d3b974 100644
+--- a/pkgs/development/python-modules/tabulate/default.nix
++++ b/pkgs/development/python-modules/tabulate/default.nix
+@@ -5,12 +5,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "tableaudocumentapi";
--  version = "0.9";
-+  version = "0.10";
+-  version = "0.8.9";
++  version = "0.8.10";
+   pname = "tabulate";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0c7d01f01758dd6e50ff2fc915c6087c0da17298635e6635581aaf25c934d6ce";
-+    sha256 = "sha256-ahR+o4UgFLm/9aFsEqmlwXkcgTjqI0wU2Tl9EjVjLZs=";
+-    sha256 = "eb1d13f25760052e8931f2ef80aaf6045a6cceb47514db8beab24cded16f13a7";
++    sha256 = "sha256-bFfz8916wngncBVfOtstsLGiaWN+QvJ1mZJeZLEU9Rk=";
    };
  
-   # tests not inclued with release
+   checkInputs = [ nose ];
