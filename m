@@ -1,15 +1,43 @@
-From: "IzumiRaine" <IzumiRaine@users.noreply.github.com>
+From: =?utf-8?q?Sebastian_Reu=C3=9Fe?= <seb@schattenkopie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] Merge #178761: networkmanager: Apply several fixes for OWE
-Date: Thu, 21 Jul 2022 16:29:00 +0000
-Message-ID: <182354.patch.4d35bc1b6a0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] zoom-us: 5.10.4.2845 -> 5.10.6.3192 on x86_64-linux
+Date: Thu, 21 Jul 2022 16:29:01 +0000
+Message-ID: <182354.patch.255616ada4c6@nixpkgs.nixlore.dev>
 In-Reply-To: <182354@nixpkgs.nixlore.dev>
 References: <182354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/4d35bc1b6a0e2f72c31b70efdc74bb39e32a1f62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/255616ada4c6b0df9afca2f3c253805e16f69530
 X-GitHub-Login: IzumiRaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4d35bc1b6a0e2f72c31b70efdc74bb39e32a1f62 is a merge and has no patch of its own.]
+Fixes #174147
+
+(cherry picked from commit 1b27e162e537681b318b4610d0bffb2a74c47b70)
+---
+ .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index 1b15c2aa0cca..06f9a2d3e8ee 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -46,7 +46,7 @@ let
+   version = {
+     aarch64-darwin = "5.10.4.6592";
+     x86_64-darwin = "5.10.4.6592";
+-    x86_64-linux = "5.10.4.2845";
++    x86_64-linux = "5.10.6.3192";
+    }.${system} or throwSystem;
+ 
+   srcs = {
+@@ -60,7 +60,7 @@ let
+     };
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
+-      sha256 = "9gspydrGaEjzAM0nK1u0XNm07HTupJ2wnPxCFWy+Nts=";
++      sha256 = "8QIkF5+875VFoGK6T0CROsqML6bJDG934c1gkuz8Klk=";
+     };
+   };
+ 
