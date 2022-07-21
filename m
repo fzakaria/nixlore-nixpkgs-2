@@ -1,45 +1,44 @@
-From: "sebastien" <sebastien@users.noreply.github.com>
+From: "ylh" <ylh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 8pk0rb4d3a09wb7klpdy9rdhrx0cx2lh-python3.10-awslambdaric-2.0.0.drv fails on x64
-Date: Thu, 21 Jul 2022 03:12:21 +0000
-Message-ID: <182298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpd: fix 0.23.8 on darwin
+Date: Thu, 21 Jul 2022 03:16:22 +0000
+Message-ID: <182299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182298
-X-GitHub-Login: sebastien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182299
+X-GitHub-Login: ylh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steps to reproduce the behavior:
+- 0.23.8 includes https://github.com/MusicPlayerDaemon/MPD/commit/c975d8b94316c86bf5950ed3abeba394e1263677
+- said change fixes deprecation warnings introduced in the 12.0 sdk, using definitions from the 12.0 sdk
+- nixpkgs uses 10.12 and 11.0, neither of which are the 12.0 sdk
+- this will gracefully degrade into a no-op when that changes
 
-1. build python3.10-awslambdaric on Nix 26fe7618c7efbbfe28db9a52a21fb87e67ebaf06 (nixos-22.05-small 2022-07-21)
+###### Description of changes
 
-### Build log
+###### Things done
 
-https://gist.github.com/91de4b430eab437250046a037d86d2d9
-
-### Additional context
-
-One unit test is failing, maybe it's a pytest change?
-
-### Notify maintainers
-
-@zowoq 
-
-### Metadata
-
-Note that I'm running Nix through a build system that checks out a specific commit of Nix, and I'm not sure the output below matches what is actually used (ie, the channel and nixpkgs).
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.11-200.fc36.x86_64, Fedora Linux, 36 (Workstation Edition)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(spierre): `"nixpkgs-21.11pre310022.14b0f20fa1f, home-manager"`
- - nixpkgs: `/home/spierre/.nix-defexpr/channels/nixpkgs`
-
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/182298
+GitHub: https://github.com/NixOS/nixpkgs/pull/182299
+base-commit: 6d1b077c1b9c3dd8b0e7403d8fa68831b9f5d50b
