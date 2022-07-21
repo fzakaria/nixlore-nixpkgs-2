@@ -1,39 +1,15 @@
-From: "Yestin L. Harrison" <yestin@ylh.io>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd: fix 0.23.8 on darwin
-Date: Thu, 21 Jul 2022 03:16:23 +0000
-Message-ID: <182299.patch.19b2875ec62a@nixpkgs.nixlore.dev>
-In-Reply-To: <182299@nixpkgs.nixlore.dev>
-References: <182299@nixpkgs.nixlore.dev>
+Subject: Re: 8pk0rb4d3a09wb7klpdy9rdhrx0cx2lh-python3.10-awslambdaric-2.0.0.drv fails on x64
+Date: Thu, 21 Jul 2022 03:16:55 +0000
+Message-ID: <182298.c1190991026@nixpkgs.nixlore.dev>
+In-Reply-To: <182298@nixpkgs.nixlore.dev>
+References: <182298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182299/commits/19b2875ec62a4215319a280f59a1d10a7e983489
-X-GitHub-Login: ylh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182298#issuecomment-1190991026
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- 0.23.8 includes https://github.com/MusicPlayerDaemon/MPD/commit/c975d8b94316c86bf5950ed3abeba394e1263677
-- said change fixes deprecation warnings introduced in the 12.0 sdk, using definitions from the 12.0 sdk
-- nixpkgs uses 10.12 and 11.0, neither of which are the 12.0 sdk
-- this will gracefully degrade into a no-op when that changes
----
- pkgs/servers/mpd/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-index 79a84f965bcd..82c5ac5ea5da 100644
---- a/pkgs/servers/mpd/default.nix
-+++ b/pkgs/servers/mpd/default.nix
-@@ -145,6 +145,12 @@ let
-       ]
-         ++ concatAttrVals features_ nativeFeatureDependencies;
- 
-+      postPatch = lib.optionalString (stdenv.isDarwin && lib.versionOlder stdenv.targetPlatform.darwinSdkVersion "12.0") ''
-+        substituteInPlace src/output/plugins/OSXOutputPlugin.cxx \
-+          --replace kAudioObjectPropertyElement{Main,Master} \
-+          --replace kAudioHardwareServiceDeviceProperty_Virtual{Main,Master}Volume
-+      '';
-+
-       # Otherwise, the meson log says:
-       #
-       #    Program zip found: NO
+Don't know why you've tagged me for this issue?
