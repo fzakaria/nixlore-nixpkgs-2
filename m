@@ -1,47 +1,38 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bintools-wrapper: symlink unsymlinked binaries from -unwrapped
-Date: Thu, 21 Jul 2022 21:50:42 +0000
-Message-ID: <182385.patch.e682dd84cff5@nixpkgs.nixlore.dev>
-In-Reply-To: <182385@nixpkgs.nixlore.dev>
-References: <182385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psipred: init at 4.0
+Date: Thu, 21 Jul 2022 21:51:30 +0000
+Message-ID: <182336.rc927130740@nixpkgs.nixlore.dev>
+In-Reply-To: <182336.patch.bb4fc0f6a219@nixpkgs.nixlore.dev>
+References: <182336@nixpkgs.nixlore.dev> <182336.patch.bb4fc0f6a219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182385/commits/e682dd84cff5d2420fcc0a40508557477f6cc9d3
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182336#discussion_r927130740
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this shouldn't change any binary available in the default build environment
-because bintools-unwrapped is already in path ( idk where it comes from but i know because objcopy is in path but not in the wrapper )
+> diff --git a/pkgs/applications/science/biology/psipred/default.nix b/pkgs/applications/science/biology/psipred/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    cd ./src
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin $out/data
+> +    cp psipred psipass2 chkparse seq2mtx ../BLAST+/runpsipredplus $out/bin
+> +    cp -r ../data $out/
+> +  '';
 
-this just makes all the binaries available under 'bintools' instead of
-having to use 'bintools-unwrapped'
-
-reduces confusion because now 'objcopy' and others will be in 'bintools'
----
- pkgs/build-support/bintools-wrapper/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index b5adae03df2d..119d3edfdc2e 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -164,11 +164,13 @@ stdenv.mkDerivation {
-       wrap ld-solaris ${./ld-solaris-wrapper.sh}
-     '')
- 
--    # Create a symlink to as (the assembler).
-+    # Create symlinks for rest of the binaries.
-     + ''
--      if [ -e $ldPath/${targetPrefix}as ]; then
--        ln -s $ldPath/${targetPrefix}as $out/bin/${targetPrefix}as
--      fi
-+      for binary in objdump objcopy size strings as nm gprof dwp c++filt addr2line ranlib readelf elfedit; do
-+        if [ -e $ldPath/${targetPrefix}''${binary} ]; then
-+          ln -s $ldPath/${targetPrefix}''${binary} $out/bin/${targetPrefix}''${binary}
-+        fi
-+      done
- 
-     '' + (if !useMacosReexportHack then ''
-       wrap ${targetPrefix}ld ${./ld-wrapper.sh} ''${ld:-$ldPath/${targetPrefix}ld}
+```suggestion
+  installPhase = ''
+    runHook preInstall
+    
+    mkdir -p $out/bin $out/data
+    cp psipred psipass2 chkparse seq2mtx ../BLAST+/runpsipredplus $out/bin
+    cp -r ../data $out/
+    
+    runHook postInstall
+  '';
+```
+Also, I suggest using `install -Dm755` instead of mkdir/cp here.
