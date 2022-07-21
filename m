@@ -1,27 +1,27 @@
 From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] criterion: 2.3.3 -> 2.4.1
-Date: Thu, 21 Jul 2022 10:18:19 +0000
-Message-ID: <181821.rc926507535@nixpkgs.nixlore.dev>
-In-Reply-To: <181821.rc922875300@nixpkgs.nixlore.dev>
-References: <181821@nixpkgs.nixlore.dev> <181821.rc922875300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanomsg: fix pkgconfig file
+Date: Thu, 21 Jul 2022 10:38:21 +0000
+Message-ID: <181813.rc926524614@nixpkgs.nixlore.dev>
+In-Reply-To: <181813.rc922835094@nixpkgs.nixlore.dev>
+References: <181813@nixpkgs.nixlore.dev> <181813.rc922835094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181821#discussion_r926507535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181813#discussion_r926524614
 X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/criterion/default.nix b/pkgs/development/libraries/criterion/default.nix
-> @@ -1,26 +1,31 @@
+> diff --git a/pkgs/development/libraries/nanomsg/pkgconfig.in.patch b/pkgs/development/libraries/nanomsg/pkgconfig.in.patch
+> @@ -0,0 +1,13 @@
 > [...]
->      rev = "v${version}";
-> -    sha256 = "0y1ay8is54k3y82vagdy0jsa3nfkczpvnqfcjm5n9iarayaxaq8p";
-> +    sha256 = "KT1XvhT9t07/ubsqzrVUp4iKcpVc1Z+saGF4pm2RsgQ=";
->      fetchSubmodules = true;
->    };
->  
-> -  nativeBuildInputs = [ cmake pkg-config ];
-> +  nativeBuildInputs = [ meson ninja cmake pkg-config protobuf git ];
+> +--- a/src/pkgconfig.in
+> ++++ b/src/pkgconfig.in
+> +@@ -1,7 +1,7 @@
+> + prefix=@CMAKE_INSTALL_PREFIX@
+> + exec_prefix=${prefix}
+> + includedir=${prefix}/include
+> +-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+> ++libdir=@CMAKE_INSTALL_LIBDIR@
 
-well I safely dropped Git after testing. No idea why Meson was complaining before
+Filed nanomsg/nanomsg#1085, now we wait.
