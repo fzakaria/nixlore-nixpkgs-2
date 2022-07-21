@@ -1,29 +1,50 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/minecraft-server: let server shutdown cleanly
-Date: Thu, 21 Jul 2022 14:12:17 +0000
-Message-ID: <182149.rc926728284@nixpkgs.nixlore.dev>
-In-Reply-To: <182149.rc925950339@nixpkgs.nixlore.dev>
-References: <182149@nixpkgs.nixlore.dev> <182149.rc925950339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Introducing lib.symbols
+Date: Thu, 21 Jul 2022 14:13:53 +0000
+Message-ID: <182320.rc926730348@nixpkgs.nixlore.dev>
+In-Reply-To: <182320.rc926451107@nixpkgs.nixlore.dev>
+References: <182320@nixpkgs.nixlore.dev> <182320.rc926451107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182149#discussion_r926728284
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182320#discussion_r926730348
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
-> @@ -172,16 +181,39 @@ in {
-> [...]
-> +        ExecStop = "${stopScript} $MAINPID";
->          Restart = "always";
->          User = "minecraft";
->          WorkingDirectory = cfg.dataDir;
+> diff --git a/lib/symbols.nix b/lib/symbols.nix
+> @@ -0,0 +1,29 @@
+> +rec {
+> +  /* mkSymbol returns a value that is only comparable to itself. The main
+> +     use is to create unique identifiers or labels and enables a form of weak
+> +     encapsulation, or information hiding.
 > +
-> +        KillSignal = "SIGCONT";
-> +        TimeoutStopSec = "120s";
-> +        RestartSec = "15s";
+> +     The reason this works is that function equality works by comparing the
+> +     memory location. So two mkSymbol calls with the same description will
+> +     generate two different singletons.
 
-I dont fully know what forge mods do exactly, but some get really really mad if you start them up inside the same second that it just shut down on. So a `RestartSec = "2s"` may have worked just as well, but i have just pushed it up in `5s` increments each time i had issues with a Forge modpack complaining about starting up too soon from its last shutdown.
+To illustrate the _abuse_; by using the legacy behavior, we lose referential transparency, a prized feature of the Nix language (modulo legacy behavior I guess).
 
-For the exacts, i sadly cant say, it was 2 years ago i put these defaults into my systemd service file. But they are not needed, so thanks for spotting that.
+```
+cd path-to/nixpkgs
+nix repl .
+
+nix-repl> lib.symbols.NOCHROOT == (import ./lib).symbols.NOCHROOT
+true
+
+nix-repl> lib.symbols.NOCHROOT == (builtins.getFlake ("git+file://" + toString ./.)).lib.symbols.NOCHROOT
+false
+
+```
+
+I'm afraid this won't be the last example.
+
+How about an alternative, also useful definition of symbol?: an abstract identifier that can not be serialized, so that it must be handled by another expression.
+
+Such a value may look like
+
+```nix
+{ _type = "symbol"; outPath = throw "nope"; value = "some-name"; }
+```
+
+This does require a function to compare symbols, but does not break referential transparency.
