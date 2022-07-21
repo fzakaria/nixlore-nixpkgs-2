@@ -1,37 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.websocket-client: 1.3.2 -> 1.3.3
-Date: Thu, 21 Jul 2022 21:58:36 +0000
-Message-ID: <182386.patch.8354d96d8150@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.whisper: 1.1.8 -> 1.1.10
+Date: Thu, 21 Jul 2022 21:58:37 +0000
+Message-ID: <182386.patch.8273fa97cba9@nixpkgs.nixlore.dev>
 In-Reply-To: <182386@nixpkgs.nixlore.dev>
 References: <182386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/8354d96d81508800339a22923689356f5c09c29b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/8273fa97cba94129a063394e782621246906af48
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/websocket-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/whisper/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
-index a1c0cfa82e1d..a73703f12a11 100644
---- a/pkgs/development/python-modules/websocket-client/default.nix
-+++ b/pkgs/development/python-modules/websocket-client/default.nix
-@@ -9,12 +9,12 @@
+diff --git a/pkgs/development/python-modules/whisper/default.nix b/pkgs/development/python-modules/whisper/default.nix
+index 28a2c15a8dbd..b36a5c9a23c8 100644
+--- a/pkgs/development/python-modules/whisper/default.nix
++++ b/pkgs/development/python-modules/whisper/default.nix
+@@ -8,13 +8,13 @@
  
  buildPythonPackage rec {
-   pname = "websocket-client";
--  version = "1.3.2";
-+  version = "1.3.3";
-   disabled = pythonOlder "3.6";
+   pname = "whisper";
+-  version = "1.1.8";
++  version = "1.1.10";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-ULIdsAWPepU9Z8wERb5LlI1/wZbsvrgIPWjZRijkq/Y=";
-+    sha256 = "sha256-1YxfKE1qm/g3natCMln+j4W3DV+l0pFtV5GoRZSxIrE=";
+   src = fetchFromGitHub {
+     owner = "graphite-project";
+     repo = pname;
+-    rev = version;
+-    sha256 = "11f7sarj62zgpw3ak4a2q55lj7ap4039l9ybc3a6yvs1ppvrcn7x";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-CnCbRmI2jc67mTtfupoE1uHtobrAiWoUXbfX8YeEV6A=";
    };
  
    propagatedBuildInputs = [
