@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.trimesh: 3.12.7 -> 3.12.8
-Date: Thu, 21 Jul 2022 21:58:06 +0000
-Message-ID: <182386.patch.8a49913f91ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.trio: 0.20.0 -> 0.21.0
+Date: Thu, 21 Jul 2022 21:58:07 +0000
+Message-ID: <182386.patch.ae6728021835@nixpkgs.nixlore.dev>
 In-Reply-To: <182386@nixpkgs.nixlore.dev>
 References: <182386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/8a49913f91ea19e9dbd931e9c8ef25d350e00ead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/ae6728021835fdc169b0bec2cce96bc10bedb7e0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/trimesh/default.nix | 4 ++--
+ pkgs/development/python-modules/trio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
-index c11517f04d8a..142ffa072997 100644
---- a/pkgs/development/python-modules/trimesh/default.nix
-+++ b/pkgs/development/python-modules/trimesh/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
+index f9b325ecc295..dde139103454 100644
+--- a/pkgs/development/python-modules/trio/default.nix
++++ b/pkgs/development/python-modules/trio/default.nix
+@@ -18,12 +18,12 @@
  
  buildPythonPackage rec {
-   pname = "trimesh";
--  version = "3.12.7";
-+  version = "3.12.8";
+   pname = "trio";
+-  version = "0.20.0";
++  version = "0.21.0";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-Sxuv0QNcRLVnnThFxvDQJ8pV2rhgdYCl7O12o/UJbUI=";
-+    sha256 = "sha256-5eRIBCPZtoQqfSNzp3qgKyosmnz+ytZ7+Y3dPIINiHQ=";
+-    sha256 = "sha256-ZwpS0xFdDoeeGsg4pOuZmvMvhYFj46cE/kg53ipnYHA=";
++    sha256 = "sha256-Uj85t7ae73NQHOv+Gq/UAKmq1bA1Q6Dt7VKVJIj/HBM=";
    };
  
-   propagatedBuildInputs = [ numpy ];
+   propagatedBuildInputs = [
