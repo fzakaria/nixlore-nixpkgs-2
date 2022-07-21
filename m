@@ -1,51 +1,40 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: add a notice to the citation notice
-Date: Thu, 21 Jul 2022 08:55:54 +0000
-Message-ID: <182188.c1191225699@nixpkgs.nixlore.dev>
-In-Reply-To: <182188@nixpkgs.nixlore.dev>
-References: <182188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python310Packages.angr: 9.2.10 -> 9.2.11
+Date: Thu, 21 Jul 2022 08:58:39 +0000
+Message-ID: <182317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182188#issuecomment-1191225699
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182317
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, fine, let's satisfy the author's wishes then by instead adding a warning that mentions parallel's nature before the user gets committed to using it instead of only mentioning `man parallel_alternatives` once you are in the rabbit hole (:
+###### Description of changes
+Update `angr` stack.
 
-> In other words: It is preferable having fewer users, who all know they
-> should cite, over having many users, who do not know they should cite.
+###### Things done
 
-```
-ckie@cookiemonster ~/git/nixpkgs -> ./result/bin/parallel
-Academic tradition requires you to cite works you base your article on.
-If you use programs that use GNU Parallel to process data for an article in a
-scientific publication, please cite:
- 
-  Tange, O. (2022, March 22). GNU Parallel 20220322 ('Маріуполь').
-  Zenodo. https://doi.org/10.5281/zenodo.6377950
- 
-This helps funding further development; AND IT WON'T COST YOU A CENT.
-If you pay 10000 EUR you should feel free to use GNU Parallel without citing.
- 
-More about funding GNU Parallel and the citation notice:
-https://www.gnu.org/software/parallel/parallel_design.html#Citation-notice
- 
-To silence this citation notice: run 'parallel --citation' once.
- 
-[nixpkgs] The above notice is NOT legally binding.
-[nixpkgs]
-[nixpkgs] If you would not like to manually agree to citing parallel you may
-[nixpkgs] find an alternative in 'man parallel_alternatives' or use parallel
-[nixpkgs] with 'parallel-full.override { willCite = true; }' instead.
- 
-Come on: You have run parallel 32 times. Isn't it about time
-you run 'parallel --citation' once to silence the citation notice?
- 
-parallel: Warning: Input is read from the terminal. You are either an expert
-parallel: Warning: (in which case: YOU ARE AWESOME!) or maybe you forgot
-parallel: Warning: ::: or :::: or -a or to pipe data into parallel. If so
-parallel: Warning: consider going through the tutorial: man parallel_tutorial
-parallel: Warning: Press CTRL-D to exit.
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182317
+base-commit: 1a44a2d35581bd80520b6c7706c9dff4d775df3f
