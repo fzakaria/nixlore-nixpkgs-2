@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2022-05-08T23-50-31Z -> 2022-07-17T15-43-14Z
-Date: Thu, 21 Jul 2022 22:37:42 +0000
-Message-ID: <182302.c1192000156@nixpkgs.nixlore.dev>
-In-Reply-To: <182302@nixpkgs.nixlore.dev>
-References: <182302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: Build mangoapp and mangohudctl for gamescope integration
+Date: Thu, 21 Jul 2022 22:38:06 +0000
+Message-ID: <182378.r1047204332@nixpkgs.nixlore.dev>
+In-Reply-To: <182378@nixpkgs.nixlore.dev>
+References: <182378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182302#issuecomment-1192000156
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182378#pullrequestreview-1047204332
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build minio
+:heart: Thanks @zhaofengli! I don't have a Steam Deck to try this on, but it looks like the [gamescope Nix package](https://github.com/NixOS/nixpkgs/pull/181788) might be good to go soon. I might try it out at some point, but I'd be good to merge this before then.
