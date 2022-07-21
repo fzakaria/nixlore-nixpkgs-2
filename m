@@ -1,32 +1,19 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/libraries/libdigidocpp/default.nix
-Date: Thu, 21 Jul 2022 13:10:10 +0000
-Message-ID: <182338.patch.3a3cfc0d66d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdigidocpp: 3.14.8 -> 3.14.10
+Date: Thu, 21 Jul 2022 13:20:11 +0000
+Message-ID: <182338.r1046518529@nixpkgs.nixlore.dev>
 In-Reply-To: <182338@nixpkgs.nixlore.dev>
 References: <182338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182338/commits/3a3cfc0d66d0fad7fe39cc59be4993a1f36a29b0
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182338#pullrequestreview-1046518529
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: QuantMint <quantmint@protonmail.com>
----
- pkgs/development/libraries/libdigidocpp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libdigidocpp/default.nix b/pkgs/development/libraries/libdigidocpp/default.nix
-index c6070209f3cb..7d34388aea39 100644
---- a/pkgs/development/libraries/libdigidocpp/default.nix
-+++ b/pkgs/development/libraries/libdigidocpp/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-      url = "https://github.com/open-eid/libdigidocpp/releases/download/v${version}/libdigidocpp-${version}.tar.gz";
--     sha256 = "sha256-n/+R4ho1Qcft3YSKE12oxZjbFHAsUDwoLFNuk5GXf5c=";
-+     hash = "sha256-n/+R4ho1Qcft3YSKE12oxZjbFHAsUDwoLFNuk5GXf5c=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config xxd ];
+For the record: despite a new release, the `postFixup` still needs to stay since its PR is not yet merged.
+
+Reviewed-by: klemensn <klemensn@users.noreply.github.com>
