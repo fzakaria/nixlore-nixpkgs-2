@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.qiskit-nature: 0.3.2 -> 0.4.3
-Date: Thu, 21 Jul 2022 13:48:37 +0000
-Message-ID: <182340.patch.3e5aedff3060@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.qnapstats: 0.4.0 -> 0.5.0
+Date: Thu, 21 Jul 2022 13:48:38 +0000
+Message-ID: <182340.patch.8d71ff065c14@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/3e5aedff30604efec076b567ba1ad248734fafa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/8d71ff065c143c5979148d3eaa2f2b8606985263
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qiskit-nature/default.nix | 6 +++---
+ pkgs/development/python-modules/qnapstats/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-nature/default.nix b/pkgs/development/python-modules/qiskit-nature/default.nix
-index ab794c9e9643..7c7510675f13 100644
---- a/pkgs/development/python-modules/qiskit-nature/default.nix
-+++ b/pkgs/development/python-modules/qiskit-nature/default.nix
-@@ -21,15 +21,15 @@
+diff --git a/pkgs/development/python-modules/qnapstats/default.nix b/pkgs/development/python-modules/qnapstats/default.nix
+index 2eeb4e81d28e..1803d2ffe72e 100644
+--- a/pkgs/development/python-modules/qnapstats/default.nix
++++ b/pkgs/development/python-modules/qnapstats/default.nix
+@@ -9,15 +9,15 @@
  
  buildPythonPackage rec {
-   pname = "qiskit-nature";
--  version = "0.3.2";
-+  version = "0.4.3";
+   pname = "qnapstats";
+-  version = "0.4.0";
++  version = "0.5.0";
  
-   disabled = pythonOlder "3.6";
+   format = "setuptools";
  
    src = fetchFromGitHub {
-     owner = "Qiskit";
-     repo = pname;
+     owner = "colinodell";
+     repo = "python-qnapstats";
 -    rev = version;
--    sha256 = "sha256-BXUVRZ8X3OJiRexNXZsnvp+Yh8ARNYohYH49/IYFYM0=";
+-    hash = "sha256-Tzi2QG1Xw12fLVfV49SPJKdz5VdJ4hQMuCHH8gxcOBE=";
 +    rev = "refs/tags/${version}";
-+    sha256 = "sha256-trThxcft6AOxalOglOKPwrJ23Bqt/FmMCAucKmNmB7c=";
++    hash = "sha256-dpxl6a61h8zB7eS/2lxG+2//bOTzV6s4T1W+DVj0fnI=";
    };
  
    propagatedBuildInputs = [
