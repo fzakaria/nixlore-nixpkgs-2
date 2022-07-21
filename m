@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qtstyleplugin-kvantum: add xdg dirs support
-Date: Thu, 21 Jul 2022 15:47:45 +0000
-Message-ID: <181635.c1191652794@nixpkgs.nixlore.dev>
-In-Reply-To: <181635@nixpkgs.nixlore.dev>
-References: <181635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colloid-gtk-theme: init at 2022-07-18
+Date: Thu, 21 Jul 2022 15:47:46 +0000
+Message-ID: <182002.c1191652808@nixpkgs.nixlore.dev>
+In-Reply-To: <182002@nixpkgs.nixlore.dev>
+References: <182002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181635#issuecomment-1191652794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182002#issuecomment-1191652808
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
