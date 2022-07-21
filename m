@@ -1,41 +1,66 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade Lovelace" <jadel@mercury.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.aeson-typescript: fix the testsuite and unbreak
-Date: Thu, 21 Jul 2022 22:02:30 +0000
-Message-ID: <182389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.aeson-typescript: fix the testsuite and unbreak
+Date: Thu, 21 Jul 2022 22:02:31 +0000
+Message-ID: <182389.patch.aa41b54e51af@nixpkgs.nixlore.dev>
+In-Reply-To: <182389@nixpkgs.nixlore.dev>
+References: <182389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182389/commits/aa41b54e51af9683b7f8e60563e6a0642ae2e6fa
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I fixed the testsuite of aeson-typescript, which was failing due to a lack of working tsc. I have manually marked it unbroken (not sure how to use the tools to do it for me; I tried `./maintainers/scripts/haskell/mark-broken.sh` and it failed due to #175875).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182389
-base-commit: 7d66e14b70c64dc3b842efbda4fdf5eee0c7dc95
+ .../configuration-hackage2nix/broken.yaml              |  1 -
+ pkgs/development/haskell-modules/configuration-nix.nix | 10 ++++++++++
+ pkgs/development/haskell-modules/hackage-packages.nix  |  2 --
+ 3 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index e1b480c5b026..499ae9bf956b 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -94,7 +94,6 @@ broken-packages:
+   - aeson-streams
+   - aeson-t
+   - aeson-toolkit
+-  - aeson-typescript
+   - aeson-utils
+   - aeson-via
+   - aeson-with
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index f16a2c439f1a..09336b009cf0 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -858,6 +858,16 @@ self: super: builtins.intersectAttrs super {
+     );
+   hercules-ci-cnix-store = super.hercules-ci-cnix-store.override { nix = pkgs.nixVersions.nix_2_9; };
+ 
++  # the testsuite fails because of not finding tsc without some help
++  aeson-typescript = overrideCabal (drv: {
++    testToolDepends = drv.testToolDepends or [] ++ [ pkgs.nodePackages.typescript ];
++    # the testsuite assumes that tsc is in the PATH if it thinks it's in
++    # CI, otherwise trying to install it.
++    #
++    # https://github.com/codedownio/aeson-typescript/blob/ee1a87fcab8a548c69e46685ce91465a7462be89/test/Util.hs#L27-L33
++    preCheck = "export CI=true";
++  }) super.aeson-typescript;
++
+   # Enable extra optimisations which increase build time, but also
+   # later compiler performance, so we should do this for user's benefit.
+   # Flag added in Agda 2.6.2
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 4a8d1e8711ce..d8b4362a7e21 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -26172,8 +26172,6 @@ self: {
+        ];
+        description = "Generate TypeScript definition files from your ADTs";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "aeson-typescript_0_4_0_0" = callPackage
