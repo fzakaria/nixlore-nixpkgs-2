@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "epk" <epk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kanata: init at 1.0.5
-Date: Thu, 21 Jul 2022 23:17:19 +0000
-Message-ID: <182358.c1192020748@nixpkgs.nixlore.dev>
-In-Reply-To: <182358@nixpkgs.nixlore.dev>
-References: <182358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.26.2 -> 1.28.0
+Date: Thu, 21 Jul 2022 23:20:16 +0000
+Message-ID: <182202.r1047231066@nixpkgs.nixlore.dev>
+In-Reply-To: <182202@nixpkgs.nixlore.dev>
+References: <182202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182358#issuecomment-1192020748
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182202#pullrequestreview-1047231066
+X-GitHub-Login: epk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Changes have been made.
+Approved.
+
+Reviewed-by: epk <epk@users.noreply.github.com>
