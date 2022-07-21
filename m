@@ -1,47 +1,15 @@
-From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
+From: "IzumiRaine" <IzumiRaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] boofuzz: fix build on darwin
-Date: Thu, 21 Jul 2022 16:29:56 +0000
-Message-ID: <182354.patch.a44ff9f0f7eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] Merge pull request #180553 from NixOS/backport-151005-to-release-22.05
+Date: Thu, 21 Jul 2022 16:29:57 +0000
+Message-ID: <182354.patch.3d35b3088251@nixpkgs.nixlore.dev>
 In-Reply-To: <182354@nixpkgs.nixlore.dev>
 References: <182354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/a44ff9f0f7ebe3da4f11aaa71e4d18bbd5943a5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/3d35b3088251045d550bbcc0dba85522a804f3d6
 X-GitHub-Login: IzumiRaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable tests that need network access.
-
-(cherry picked from commit ed2b3201768ff0050fb60b30b4887db05f48657b)
----
- pkgs/tools/security/boofuzz/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/tools/security/boofuzz/default.nix b/pkgs/tools/security/boofuzz/default.nix
-index 61ba2136d794..220a372b2e9e 100644
---- a/pkgs/tools/security/boofuzz/default.nix
-+++ b/pkgs/tools/security/boofuzz/default.nix
-@@ -37,9 +37,10 @@ python3.pkgs.buildPythonApplication rec {
-   ];
- 
-   disabledTests = [
--    # Tests require socket access
--    "test_raw_l2"
--    "test_raw_l3"
-+    "TestNetworkMonitor"
-+    "TestNoResponseFailure"
-+    "TestProcessMonitor"
-+    "TestSocketConnection"
-   ];
- 
-   pythonImportsCheck = [
-@@ -51,7 +52,5 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://github.com/jtpereyda/boofuzz";
-     license = with licenses; [ gpl2Plus ];
-     maintainers = with maintainers; [ fab ];
--    # FAILED unit_tests/test_monitors.py::TestProcessMonitor::test_set_options_persistent
--    broken = (stdenv.isDarwin && stdenv.isx86_64);
-   };
- }
+[nixlore: commit 3d35b3088251045d550bbcc0dba85522a804f3d6 is a merge and has no patch of its own.]
