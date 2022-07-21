@@ -1,27 +1,27 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zk: 0.9.0 -> 0.11.1
-Date: Thu, 21 Jul 2022 13:35:03 +0000
-Message-ID: <182295.rc926683608@nixpkgs.nixlore.dev>
-In-Reply-To: <182295.rc926584935@nixpkgs.nixlore.dev>
-References: <182295@nixpkgs.nixlore.dev> <182295.rc926584935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-vkcapture: 1.1.3 -> 1.1.4
+Date: Thu, 21 Jul 2022 13:39:24 +0000
+Message-ID: <182333.rc926688587@nixpkgs.nixlore.dev>
+In-Reply-To: <182333.rc926674878@nixpkgs.nixlore.dev>
+References: <182333@nixpkgs.nixlore.dev> <182333.rc926674878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182295#discussion_r926683608
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182333#discussion_r926688587
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/zk/default.nix b/pkgs/applications/office/zk/default.nix
-> @@ -2,16 +2,16 @@
+> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
+> @@ -13,13 +13,13 @@
 > [...]
-> -    sha256 = "sha256-AXKIi70evf581lMwfbfxm8hFCzsnhKRQgnIEZQFS75A=";
-> +    sha256 = "sha256-30Vw6RGREg/ULS+eNExulHNOsOssMjXE+/tuRBQ17kI=";
->    };
+> +  version = "1.1.4";
 >  
-> -  vendorSha256 = "sha256-m7QGv8Vx776TsN7QHXtO+yl3U1D573UMZVyg1B4UeIk=";
-> +  vendorSha256 = "sha256-11GzI3aEhKKTiULoWq9uIc66E3YCrW/HJQUYXRhCaek=";
->  
->    doCheck = false;
+>    src = fetchFromGitHub {
+>      owner = "nowrep";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-iIV9ke2yPEt2Lf4bwiEHFip4tLhMS4raWGyCWpao74w=";
+> +    sha256 = "sha256-jY78+sfAd62YnCssosLOLfxmdL6zkTEoeE58bQpswG4=";
 
-Oh, I did not notice that. I will revise it. Thank you, @jupblb !
+Hello, thanks for the review? Is there a reason to not use sha256 directly?
