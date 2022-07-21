@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Wanja Hentze" <wanja.hentze@bevuta.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] gnome.gnome-bluetooth: 42.1 -> 42.2
-Date: Thu, 21 Jul 2022 16:28:54 +0000
-Message-ID: <182354.patch.f0baa7ce769e@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] dpkg: 1.20.9ubuntu2 -> 1.20.9ubuntu2.2
+Date: Thu, 21 Jul 2022 16:28:55 +0000
+Message-ID: <182354.patch.a0dd21418ad8@nixpkgs.nixlore.dev>
 In-Reply-To: <182354@nixpkgs.nixlore.dev>
 References: <182354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/f0baa7ce769eb1607d21d295dfbb6eb63c7dc52e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/a0dd21418ad877c799fa246afd71b7341bb3a559
 X-GitHub-Login: IzumiRaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 09ee324674af3b89c72467894ad2e968ca292c63)
+Fixes https://nvd.nist.gov/vuln/detail/CVE-2022-1664
+See also https://ubuntu.com/security/notices/USN-5446-1
+
+Changelog: https://changelogs.ubuntu.com/changelogs/pool/main/d/dpkg/dpkg_1.20.9ubuntu2.2/changelog
 ---
- pkgs/desktops/gnome/core/gnome-bluetooth/default.nix | 4 ++--
+ pkgs/tools/package-management/dpkg/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix b/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
-index 678790217808..678895ffbb50 100644
---- a/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
-@@ -26,14 +26,14 @@
+diff --git a/pkgs/tools/package-management/dpkg/default.nix b/pkgs/tools/package-management/dpkg/default.nix
+index ad55c6b88b47..c319ccef6024 100644
+--- a/pkgs/tools/package-management/dpkg/default.nix
++++ b/pkgs/tools/package-management/dpkg/default.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-bluetooth";
--  version = "42.1";
-+  version = "42.2";
- 
-   # TODO: split out "lib"
-   outputs = [ "out" "dev" "devdoc" "man" ];
+   pname = "dpkg";
+-  version = "1.20.9ubuntu2";
++  version = "1.20.9ubuntu2.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "2f5dZz8npAqGqeI9k8uZNn57Bt9Rhy6KxezJk45Vtes=";
-+    sha256 = "jOjs+rKCctsYMKY/CPnMtTBHNNG+Lb/OeV/kAp5inww=";
+     url = "mirror://ubuntu/pool/main/d/dpkg/dpkg_${version}.tar.xz";
+-    sha256 = "sha256-BuCofGpi9R0cyhvkZqu9IxupqZvZhbE2J/B4wgUqMQw=";
++    sha256 = "sha256-9x24Chm1z7qflDwbnFNxNG3WqlzyZGZx1J20htEhi/M=";
    };
  
-   nativeBuildInputs = [
+   configureFlags = [
