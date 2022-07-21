@@ -1,27 +1,29 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-vkcapture: 1.1.3 -> 1.1.4
-Date: Thu, 21 Jul 2022 13:55:00 +0000
-Message-ID: <182333.rc926706466@nixpkgs.nixlore.dev>
-In-Reply-To: <182333.rc926674878@nixpkgs.nixlore.dev>
-References: <182333@nixpkgs.nixlore.dev> <182333.rc926674878@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mprime:_29.8b7_=E2=86=92_30.8b15?=
+Date: Thu, 21 Jul 2022 13:59:51 +0000
+Message-ID: <182316.rc926712287@nixpkgs.nixlore.dev>
+In-Reply-To: <182316.patch.2c9c33f1360a@nixpkgs.nixlore.dev>
+References: <182316@nixpkgs.nixlore.dev> <182316.patch.2c9c33f1360a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182333#discussion_r926706466
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182316#discussion_r926712287
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
-> @@ -13,13 +13,13 @@
+> diff --git a/pkgs/tools/misc/mprime/default.nix b/pkgs/tools/misc/mprime/default.nix
+> @@ -18,11 +18,11 @@ in
 > [...]
-> +  version = "1.1.4";
+>    pname = "mprime";
+> -  version = "29.8b7";
+> +  version = "30.8b15";
 >  
->    src = fetchFromGitHub {
->      owner = "nowrep";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "sha256-iIV9ke2yPEt2Lf4bwiEHFip4tLhMS4raWGyCWpao74w=";
-> +    sha256 = "sha256-jY78+sfAd62YnCssosLOLfxmdL6zkTEoeE58bQpswG4=";
+>    src = fetchurl {
+>      url = "https://www.mersenne.org/ftp_root/gimps/p95v${lib.replaceStrings ["."] [""] version}.source.zip";
+> -    sha256 = "0x5dk2dcppfnq17n79297lmn6p56rd66cbwrh1ds4l8r4hmwsjaj";
+> +    sha256 = "sha256-CNYorZStHV0aESGX9LfLZ4oD5PFR2UOFLN1MiLaKw58=";
 
-done
+```suggestion
+    hash = "sha256-CNYorZStHV0aESGX9LfLZ4oD5PFR2UOFLN1MiLaKw58=";
+```
