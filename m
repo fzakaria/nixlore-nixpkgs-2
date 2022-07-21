@@ -1,22 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix broken seafile
-Date: Wed, 20 Jul 2022 16:50:08 +0000
-Message-ID: <178873.c1190518324@nixpkgs.nixlore.dev>
-In-Reply-To: <178873@nixpkgs.nixlore.dev>
-References: <178873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] makePkgconfigItem: init new function to generate pc files
+Date: Thu, 21 Jul 2022 02:31:58 +0000
+Message-ID: <178567.merged.1658370718@nixpkgs.nixlore.dev>
+In-Reply-To: <178567@nixpkgs.nixlore.dev>
+References: <178567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178873#issuecomment-1190518324
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178567
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it works fine for ofborg but I get a different storepath:
-/nix/store/xr6hyiak1jgrc8bzriivk84nd02xk54q-vm-test-run-seafile.drv for ofborg
-/nix/store/sl7b3d4jyg6vvhd9jkyfp81h0gq0bxym-vm-test-run-seafile.drv for me
-
-If you also have a different drv from me, you can compare your drv to mine locally:
-* download and untar https://blitiri.xlumurb.eu/~/temp.tar.bz2
-* nix copy --derivation /nix/store/sl7b3d4jyg6vvhd9jkyfp81h0gq0bxym-vm-test-run-seafile.drv --from /tmp/temp
-* nix-diff /nix/store/sl7b3d4jyg6vvhd9jkyfp81h0gq0bxym-vm-test-run-seafile.drv $your_drv
+Merged into master as b73f704a2fec382a859a2c438a0721293c7d850f.
