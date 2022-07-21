@@ -1,15 +1,30 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VScode-fhs alters Terminal such that julia-bin segfaults
-Date: Thu, 21 Jul 2022 18:24:11 +0000
-Message-ID: <181950.c1191800903@nixpkgs.nixlore.dev>
-In-Reply-To: <181950@nixpkgs.nixlore.dev>
-References: <181950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: pass --with-build-sysroot=/
+Date: Thu, 21 Jul 2022 18:31:16 +0000
+Message-ID: <181943.rc926990895@nixpkgs.nixlore.dev>
+In-Reply-To: <181943.patch.34636efceda7@nixpkgs.nixlore.dev>
+References: <181943@nixpkgs.nixlore.dev> <181943.patch.34636efceda7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181950#issuecomment-1191800903
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181943#discussion_r926990895
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably https://github.com/NixOS/nixpkgs/issues/169464
+> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+> @@ -111,9 +111,30 @@ let
+> [...]
+> +      # cases. As a result libc headers don't get found for cross case
+> +      # and many modern features get disabled (libssp is used instead of
+> +      # target-specific implementations and similar). More details at:
+> +      #   https://github.com/NixOS/nixpkgs/pull/181802#issuecomment-1186822355
+> +      #
+> +      # We pick "/" path to effectively avoid sysroot offset and make it work
+> +      # as a native case.
+> +      "--with-build-sysroot=/"
+
+maybe should do the following but env vars can't be used here
+```suggestion
+      "--with-build-sysroot=$NIX_BUILD_TOP"
+```
