@@ -1,21 +1,15 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dolphin "Show Hidden Places" Option is greyed out
-Date: Thu, 21 Jul 2022 20:56:56 +0000
-Message-ID: <182350.c1191927157@nixpkgs.nixlore.dev>
-In-Reply-To: <182350@nixpkgs.nixlore.dev>
-References: <182350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.monai: init at 0.9.0
+Date: Thu, 21 Jul 2022 21:03:26 +0000
+Message-ID: <182263.c1191933051@nixpkgs.nixlore.dev>
+In-Reply-To: <182263@nixpkgs.nixlore.dev>
+References: <182263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182350#issuecomment-1191927157
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182263#issuecomment-1191933051
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you have all places shown, it is greyed out (because there is nothing more to show).
-
-Screenshot with all places shown
-![Screenshot from 2022-07-21 16-49-53](https://user-images.githubusercontent.com/53281855/180312797-121d1d8c-087b-42f2-96cf-a27e00e6643a.png)
-
-Screenshot with "Recent" and "Search For" hidden
-![Screenshot from 2022-07-21 16-51-21](https://user-images.githubusercontent.com/53281855/180312958-47d5c985-b776-4966-ae26-cde15906b697.png)
+You haven't included the `python-packages.nix` addition in the commit.
