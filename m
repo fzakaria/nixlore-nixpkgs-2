@@ -1,39 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.zstandard: 0.17.0 -> 0.18.0
-Date: Thu, 21 Jul 2022 21:58:48 +0000
-Message-ID: <182386.patch.6195bd4758a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.zstd: 1.5.1.0 -> 1.5.2.5
+Date: Thu, 21 Jul 2022 21:58:49 +0000
+Message-ID: <182386.patch.71fbe46f1fee@nixpkgs.nixlore.dev>
 In-Reply-To: <182386@nixpkgs.nixlore.dev>
 References: <182386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/6195bd4758a1317995dc26bc350d98345ccbcf59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/71fbe46f1feeab851543a448a5bea22112de16b9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zstandard/default.nix | 4 ++--
+ pkgs/development/python-modules/zstd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zstandard/default.nix b/pkgs/development/python-modules/zstandard/default.nix
-index 5c0536166aab..ea832cec6f1b 100755
---- a/pkgs/development/python-modules/zstandard/default.nix
-+++ b/pkgs/development/python-modules/zstandard/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/zstd/default.nix b/pkgs/development/python-modules/zstd/default.nix
+index 468b5b5315ab..8599c7495ad9 100644
+--- a/pkgs/development/python-modules/zstd/default.nix
++++ b/pkgs/development/python-modules/zstd/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "zstandard";
--  version = "0.17.0";
-+  version = "0.18.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
+   pname = "zstd";
+-  version = "1.5.1.0";
++  version = "1.5.2.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fa9194cb91441df7242aa3ddc4cb184be38876cb10dd973674887f334bafbfb6";
-+    sha256 = "sha256-CsA1eg2YW0/zGoVHRAQNe1dUOF0fmPcUXDDgLGhly28=";
+-    sha256 = "9519bb0cd91c4498cd8cf66ef88fb22e5d6a442317704e6afd00b12726d17d0a";
++    sha256 = "sha256-PEKbFmo7MksJg7/1OuCSi5dkxpOgF/Yv+2sg5hNeM48=";
    };
  
-   propagatedNativeBuildInputs = [
+   postPatch = ''
