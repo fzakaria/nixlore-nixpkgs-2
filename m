@@ -1,100 +1,52 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] cups-pdf: add vm test
-Date: Thu, 21 Jul 2022 17:26:45 +0000
-Message-ID: <182360.patch.85aeeac28dea@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cups-pdf: mention new package/module in 23.05 release notes
+Date: Thu, 21 Jul 2022 17:26:46 +0000
+Message-ID: <182360.patch.3f11bdb2e712@nixpkgs.nixlore.dev>
 In-Reply-To: <182360@nixpkgs.nixlore.dev>
 References: <182360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182360/commits/85aeeac28dea421c53cc4380e34750e8d23c2aaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182360/commits/3f11bdb2e7128e5dc0622b405f5095ba588d18de
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/cups-pdf.nix                      | 40 +++++++++++++++++++
- .../cups/drivers/cups-pdf-to-pdf/default.nix  |  3 ++
- 3 files changed, 44 insertions(+)
- create mode 100644 nixos/tests/cups-pdf.nix
+ .../doc/manual/from_md/release-notes/rl-2305.section.xml | 9 +++++++++
+ nixos/doc/manual/release-notes/rl-2305.section.md        | 2 ++
+ 2 files changed, 11 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 70cd995ececa..7604175bfdaf 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -151,6 +151,7 @@ in {
-   coturn = handleTest ./coturn.nix {};
-   couchdb = handleTest ./couchdb.nix {};
-   cri-o = handleTestOn ["aarch64-linux" "x86_64-linux"] ./cri-o.nix {};
-+  cups-pdf = handleTest ./cups-pdf.nix {};
-   custom-ca = handleTest ./custom-ca.nix {};
-   croc = handleTest ./croc.nix {};
-   deluge = handleTest ./deluge.nix {};
-diff --git a/nixos/tests/cups-pdf.nix b/nixos/tests/cups-pdf.nix
-new file mode 100644
-index 000000000000..70d14f29e2e5
---- /dev/null
-+++ b/nixos/tests/cups-pdf.nix
-@@ -0,0 +1,40 @@
-+import ./make-test-python.nix ({ lib, pkgs, ... }: {
-+  name = "cups-pdf";
-+
-+  nodes.machine = { pkgs, ... }: {
-+    imports = [ ./common/user-account.nix ];
-+    environment.systemPackages = [ pkgs.poppler_utils ];
-+    fonts.fonts = [ pkgs.dejavu_fonts ];  # yields more OCR-able pdf
-+    services.printing.cups-pdf.enable = true;
-+    services.printing.cups-pdf.instances = {
-+      opt = {};
-+      noopt.installPrinter = false;
-+    };
-+    hardware.printers.ensurePrinters = [{
-+      name = "noopt";
-+      model = "CUPS-PDF_noopt.ppd";
-+      deviceUri = "cups-pdf:/noopt";
-+    }];
-+  };
-+
-+  # we cannot check the files with pdftotext, due to
-+  # https://github.com/alexivkin/CUPS-PDF-to-PDF/issues/7
-+  # we need `imagemagickBig` as it has ghostscript support
-+
-+  testScript = ''
-+    from subprocess import run
-+    machine.wait_for_unit("cups.service")
-+    for name in ("opt", "noopt"):
-+        text = f"test text {name}".upper()
-+        machine.wait_until_succeeds(f"lpstat -v {name}")
-+        machine.succeed(f"su - alice -c 'echo -e \"\n  {text}\" | lp -d {name}'")
-+        # wait until the pdf files are completely produced and readable by alice
-+        machine.wait_until_succeeds(f"su - alice -c 'pdfinfo /var/spool/cups-pdf-{name}/users/alice/*.pdf'")
-+        machine.succeed(f"cp /var/spool/cups-pdf-{name}/users/alice/*.pdf /tmp/{name}.pdf")
-+        machine.copy_from_vm(f"/tmp/{name}.pdf", "")
-+        run(f"${pkgs.imagemagickBig}/bin/convert -density 300 $out/{name}.pdf $out/{name}.jpeg", shell=True, check=True)
-+        assert text.encode() in run(f"${lib.getExe pkgs.tesseract} $out/{name}.jpeg stdout", shell=True, check=True, capture_output=True).stdout
-+  '';
-+
-+  meta.maintainers = [ lib.maintainers.yarny ];
-+})
-diff --git a/pkgs/misc/cups/drivers/cups-pdf-to-pdf/default.nix b/pkgs/misc/cups/drivers/cups-pdf-to-pdf/default.nix
-index f85925ea956d..a26216cbc727 100644
---- a/pkgs/misc/cups/drivers/cups-pdf-to-pdf/default.nix
-+++ b/pkgs/misc/cups/drivers/cups-pdf-to-pdf/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , cups
- , coreutils
-+, nixosTests
- }:
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+index 61daeac86a64..12f19383e8e1 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+@@ -30,6 +30,15 @@
+           <link linkend="opt-programs.bash.blesh.enable">programs.bash.blesh</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://github.com/alexivkin/CUPS-PDF-to-PDF">cups-pdf-to-pdf</link>,
++          a pdf-generating cups backend based on
++          <link xlink:href="https://www.cups-pdf.de/">cups-pdf</link>.
++          Available as
++          <link linkend="opt-services.printing.cups-pdf.enable">services.printing.cups-pdf</link>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <link xlink:href="https://github.com/junegunn/fzf">fzf</link>,
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index f9c76b02f891..53d3f21c6ab1 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -16,6 +16,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
- stdenv.mkDerivation rec {
-@@ -40,6 +41,8 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
+ - [blesh](https://github.com/akinomyoga/ble.sh), a line editor written in pure bash. Available as [programs.bash.blesh](#opt-programs.bash.blesh.enable).
  
-+  passthru.tests.vmtest = nixosTests.cups-pdf;
++- [cups-pdf-to-pdf](https://github.com/alexivkin/CUPS-PDF-to-PDF), a pdf-generating cups backend based on [cups-pdf](https://www.cups-pdf.de/). Available as [services.printing.cups-pdf](#opt-services.printing.cups-pdf.enable).
 +
-   meta = with lib; {
-     description = "A CUPS backend that turns print jobs into searchable PDF files";
-     homepage = "https://github.com/alexivkin/CUPS-PDF-to-PDF";
+ - [fzf](https://github.com/junegunn/fzf), a command line fuzzyfinder. Available as [programs.fzf](#opt-programs.fzf.fuzzyCompletion).
+ 
+ ## Backward Incompatibilities {#sec-release-23.05-incompatibilities}
