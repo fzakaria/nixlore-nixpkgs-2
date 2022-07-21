@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] glibc: improve configure options
-Date: Thu, 21 Jul 2022 12:10:46 +0000
-Message-ID: <182281.c1191407340@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jul 2022 12:12:56 +0000
+Message-ID: <182281.c1191409559@nixpkgs.nixlore.dev>
 In-Reply-To: <182281@nixpkgs.nixlore.dev>
 References: <182281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182281#issuecomment-1191407340
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182281#issuecomment-1191409559
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So… 3.10, then? Or I can drop the commit and we can stick with 3.2.
+> "The higher the version number is, the less compatibility code is added, and the faster the code gets."
+
+Are there benchmark results on this? Code size is generally not an issue, but I'm interested in the performance benefits.
