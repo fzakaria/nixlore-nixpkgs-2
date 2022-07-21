@@ -1,17 +1,27 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: init at 3.11.33-jupiter-3.3-2
-Date: Thu, 21 Jul 2022 04:40:40 +0000
-Message-ID: <181788.c1191030733@nixpkgs.nixlore.dev>
-In-Reply-To: <181788@nixpkgs.nixlore.dev>
-References: <181788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ix: resholve so we do not have to wrap
+Date: Thu, 21 Jul 2022 04:52:58 +0000
+Message-ID: <181900.rc926250148@nixpkgs.nixlore.dev>
+In-Reply-To: <181900.rc926190096@nixpkgs.nixlore.dev>
+References: <181900@nixpkgs.nixlore.dev> <181900.rc926190096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181788#issuecomment-1191030733
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181900#discussion_r926250148
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally figured out how to launch from a VT, probably useful information for others. Opened an issue to request to make the behavior automatic: Plagman/gamescope#560
+> diff --git a/pkgs/tools/misc/ix/default.nix b/pkgs/tools/misc/ix/default.nix
+> @@ -15,15 +15,16 @@ resholve.mkDerivation {
+> [...]
+>  
+>      runHook postInstall
+>    '';
+>  
+>    solutions.default = {
+>      scripts = [ "bin/ix" ];
+> -    interpreter = runtimeShell;
+> +    interpreter = "${lib.getBin bash}/bin/bash";
 
-Rebased to resolve conflicts and removed the commit on stb since it looks like someone recently fixed that in a nicer way.
+I ididn't know getExe, thanks!
