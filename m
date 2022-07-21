@@ -1,15 +1,15 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: fix cross-compilation
-Date: Thu, 21 Jul 2022 23:43:12 +0000
-Message-ID: <182133.c1192032627@nixpkgs.nixlore.dev>
-In-Reply-To: <182133@nixpkgs.nixlore.dev>
-References: <182133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools-wrapper: symlink unsymlinked binaries from -unwrapped
+Date: Thu, 21 Jul 2022 23:45:04 +0000
+Message-ID: <182385.c1192033574@nixpkgs.nixlore.dev>
+In-Reply-To: <182385@nixpkgs.nixlore.dev>
+References: <182385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182133#issuecomment-1192032627
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182385#issuecomment-1192033574
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified the build works on x86_64 native and x86_64 -> aarch64 cross.
+Some rationale would be helpful
