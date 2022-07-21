@@ -1,93 +1,43 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mangohud: Build mangoapp and mangohudctl for gamescope integration
-Date: Thu, 21 Jul 2022 21:12:36 +0000
-Message-ID: <182378.patch.3705020d9706@nixpkgs.nixlore.dev>
-In-Reply-To: <182378@nixpkgs.nixlore.dev>
-References: <182378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/security/pam: fix u2f options leakage
+Date: Thu, 21 Jul 2022 21:15:49 +0000
+Message-ID: <182379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182378/commits/3705020d970627dbb3fc312cf834e2277973bfd6
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182379
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/mangohud/default.nix | 28 ++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
-index cdbe39ee38cf..e62cfa6b8a80 100644
---- a/pkgs/tools/graphics/mangohud/default.nix
-+++ b/pkgs/tools/graphics/mangohud/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , fetchurl
- , substituteAll
- , coreutils
-@@ -27,7 +28,12 @@
- , libXNVCtrl
- , wayland
- , spdlog
-+, glew
-+, glfw
-+, nlohmann_json
-+, xorg
- , addOpenGLRunpath
-+, gamescopeSupport ? true # build mangoapp and mangohudctl
- }:
- 
- let
-@@ -86,6 +92,12 @@ in stdenv.mkDerivation rec {
-       libdbus = dbus.lib;
-       inherit hwdata libX11;
-     })
-+
-+    (fetchpatch {
-+      name = "allow-system-nlohmann-json.patch";
-+      url = "https://github.com/flightlessmango/MangoHud/commit/e1ffa0f85820abea44639438fca2152290c87ee8.patch";
-+      sha256 = "sha256-CaJb0RpXmNGCBidMXM39VJVLIXb6NbN5HXWkH/5Sfvo=";
-+    })
-   ] ++ lib.optional (stdenv.hostPlatform.system == "x86_64-linux") [
-     # Support 32bit OpenGL applications by appending the mangohud32
-     # lib path to LD_LIBRARY_PATH.
-@@ -105,6 +117,10 @@ in stdenv.mkDerivation rec {
-     "-Dvulkan_datadir=${vulkan-headers}/share"
-     "-Dwith_wayland=enabled"
-     "-Duse_system_spdlog=enabled"
-+  ] ++ lib.optionals gamescopeSupport [
-+    "-Dmangoapp_layer=true"
-+    "-Dmangoapp=true"
-+    "-Dmangohudctl=true"
-   ];
- 
-   nativeBuildInputs = [
-@@ -125,6 +141,12 @@ in stdenv.mkDerivation rec {
-     libXNVCtrl
-     wayland
-     spdlog
-+  ] ++ lib.optionals gamescopeSupport [
-+    glew
-+    glfw
-+    nlohmann_json
-+    vulkan-headers
-+    xorg.libXrandr
-   ];
- 
-   # Support 32bit Vulkan applications by linking in 32bit Vulkan layer
-@@ -140,6 +162,12 @@ in stdenv.mkDerivation rec {
-     wrapProgram "$out/bin/mangohud" \
-       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ addOpenGLRunpath.driverLink ]} \
-       --prefix XDG_DATA_DIRS : "$out/share"
-+  '' + lib.optionalString (gamescopeSupport) ''
-+    if [[ -e "$out/bin/mangoapp" ]]; then
-+      wrapProgram "$out/bin/mangoapp" \
-+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ addOpenGLRunpath.driverLink ]} \
-+        --prefix XDG_DATA_DIRS : "$out/share"
-+    fi
-   '';
- 
-   meta = with lib; {
+Fix bug where pam_u2f options would be partially included in other pam.d files if the module was enable for specific services, resulting in broken configuration.
+
+- #167514
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182379
+base-commit: d6a0bb7262cfd242d67e8cff895ba80ed8da456b
