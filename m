@@ -1,19 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 15.1.0 -> 15.2.0
-Date: Thu, 21 Jul 2022 08:43:31 +0000
-Message-ID: <182256.c1191212737@nixpkgs.nixlore.dev>
-In-Reply-To: <182256@nixpkgs.nixlore.dev>
-References: <182256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pysigma: 0.6.5 -> 0.6.6
+Date: Thu, 21 Jul 2022 08:43:34 +0000
+Message-ID: <182280.merged.1658393014@nixpkgs.nixlore.dev>
+In-Reply-To: <182280@nixpkgs.nixlore.dev>
+References: <182280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182256#issuecomment-1191212737
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182280
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 182256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gitlab-runner
+Merged into master as 79777a0a0783025f62eea880717ff9c5085a9fa1.
