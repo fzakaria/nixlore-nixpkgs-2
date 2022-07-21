@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.repoze.sphinx.autointerface: 0.8 -> 1.0.0
-Date: Thu, 21 Jul 2022 13:48:48 +0000
-Message-ID: <182340.patch.06447f4baf4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.robotframework-requests: 0.9.2 -> 0.9.3
+Date: Thu, 21 Jul 2022 13:48:49 +0000
+Message-ID: <182340.patch.332a02e5a5f6@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/06447f4baf4f2cd4cffcabd77ab83ab0be5c9579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/332a02e5a5f6f7529d3797c2ba0dfe2aba6b9049
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/repoze_sphinx_autointerface/default.nix    | 4 ++--
+ .../python-modules/robotframework-requests/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/repoze_sphinx_autointerface/default.nix b/pkgs/development/python-modules/repoze_sphinx_autointerface/default.nix
-index 5d5e27a2e115..9efb54e35371 100644
---- a/pkgs/development/python-modules/repoze_sphinx_autointerface/default.nix
-+++ b/pkgs/development/python-modules/repoze_sphinx_autointerface/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/robotframework-requests/default.nix b/pkgs/development/python-modules/robotframework-requests/default.nix
+index b43227c8f539..a81c24db7a78 100644
+--- a/pkgs/development/python-modules/robotframework-requests/default.nix
++++ b/pkgs/development/python-modules/robotframework-requests/default.nix
+@@ -8,12 +8,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "repoze.sphinx.autointerface";
--  version = "0.8";
-+  version = "1.0.0";
+-  version = "0.9.2";
++  version = "0.9.3";
+   pname = "robotframework-requests";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8ef0383276ab722efb1e4a6523726262058dfd82615ccf7e5004aee3fe8ecc23";
-+    sha256 = "sha256-SGvxQjpGlrkVPkiM750ybElv/Bbd6xSwyYh7RsYOKKE=";
+-    sha256 = "b40f7869312b37975b6705057f73ee335dba8176bb784b607680c57d58c9ef62";
++    sha256 = "sha256-C754uOezq5vsSWilG/N5XiZxABp4Cyt+vyriFSmI2jU=";
    };
  
-   propagatedBuildInputs = [ zope_interface sphinx ];
+   buildInputs = [ unittest2 ];
