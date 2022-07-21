@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.pytorch-lightning: 1.6.4 -> 1.6.5
-Date: Thu, 21 Jul 2022 13:48:24 +0000
-Message-ID: <182340.patch.70ca70e1ff37@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.pytorch-metric-learning: 1.2.0 -> 1.5.0
+Date: Thu, 21 Jul 2022 13:48:25 +0000
+Message-ID: <182340.patch.6cefc7133ce7@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/70ca70e1ff3755846da8040d08511fd54bf00b6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/6cefc7133ce713da44eeef1ca090f30f82b5c1d7
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytorch-lightning/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pytorch-metric-learning/default.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytorch-lightning/default.nix b/pkgs/development/python-modules/pytorch-lightning/default.nix
-index 5dbf04ef4704..b775f13fdacd 100644
---- a/pkgs/development/python-modules/pytorch-lightning/default.nix
-+++ b/pkgs/development/python-modules/pytorch-lightning/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/pytorch-metric-learning/default.nix b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
+index 8dd2211e3e45..24be3f3eb4fb 100644
+--- a/pkgs/development/python-modules/pytorch-metric-learning/default.nix
++++ b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
+@@ -12,15 +12,15 @@
  
  buildPythonPackage rec {
-   pname = "pytorch-lightning";
--  version = "1.6.4";
-+  version = "1.6.5";
+   pname   = "pytorch-metric-learning";
+-  version = "1.2.0";
++  version = "1.5.0";
  
    disabled = isPy27;
  
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "PyTorchLightning";
+   src = fetchFromGitHub {
+     owner = "KevinMusgrave";
      repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-X1xPyE53uo/eWPjQdXiObAnjgWc/Y/K+077Ypi5ZzcE=";
-+    hash = "sha256-CgD5g5nhz2DI4gOQyPl8/Cq6wWHzL0ALgOB5SgUOgaI=";
+-    rev = "v${version}";
+-    sha256 = "sha256-M/iH+pIuamOmvxLtKMzWXiuMCnMXzpVFRb/HfYfCKdc=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-ge6y5n1N/+nymgD4La3ger7N4vvcoo1Bxa+etirNFNI=";
    };
  
    propagatedBuildInputs = [
