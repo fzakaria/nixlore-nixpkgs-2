@@ -1,39 +1,29 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/github-runner: fix capset syscall filtering
-Date: Thu, 21 Jul 2022 14:10:01 +0000
-Message-ID: <182342.patch.539b61ea378c@nixpkgs.nixlore.dev>
-In-Reply-To: <182342@nixpkgs.nixlore.dev>
-References: <182342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/minecraft-server: let server shutdown cleanly
+Date: Thu, 21 Jul 2022 14:12:17 +0000
+Message-ID: <182149.rc926728284@nixpkgs.nixlore.dev>
+In-Reply-To: <182149.rc925950339@nixpkgs.nixlore.dev>
+References: <182149@nixpkgs.nixlore.dev> <182149.rc925950339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182342/commits/539b61ea378cbdf0e99fc5467312714e4fd05cc3
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182149#discussion_r926728284
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-capset(2) is a single system call, not a set of multiple system calls.
----
- nixos/modules/services/continuous-integration/github-runner.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
+> @@ -172,16 +181,39 @@ in {
+> [...]
+> +        ExecStop = "${stopScript} $MAINPID";
+>          Restart = "always";
+>          User = "minecraft";
+>          WorkingDirectory = cfg.dataDir;
+> +
+> +        KillSignal = "SIGCONT";
+> +        TimeoutStopSec = "120s";
+> +        RestartSec = "15s";
 
-diff --git a/nixos/modules/services/continuous-integration/github-runner.nix b/nixos/modules/services/continuous-integration/github-runner.nix
-index a64d08c36cbb..19e73582a090 100644
---- a/nixos/modules/services/continuous-integration/github-runner.nix
-+++ b/nixos/modules/services/continuous-integration/github-runner.nix
-@@ -300,7 +300,6 @@ in
-         UMask = "0066";
-         ProtectProc = "invisible";
-         SystemCallFilter = [
--          "~@capset"
-           "~@clock"
-           "~@cpu-emulation"
-           "~@module"
-@@ -308,6 +307,7 @@ in
-           "~@obsolete"
-           "~@raw-io"
-           "~@reboot"
-+          "~capset"
-           "~setdomainname"
-           "~sethostname"
-         ];
+I dont fully know what forge mods do exactly, but some get really really mad if you start them up inside the same second that it just shut down on. So a `RestartSec = "2s"` may have worked just as well, but i have just pushed it up in `5s` increments each time i had issues with a Forge modpack complaining about starting up too soon from its last shutdown.
+
+For the exacts, i sadly cant say, it was 2 years ago i put these defaults into my systemd service file. But they are not needed, so thanks for spotting that.
