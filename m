@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gooberpatrol66" <Gooberpatrol66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cxx-rs: init at 1.0.72
-Date: Thu, 21 Jul 2022 20:54:58 +0000
-Message-ID: <181339.merged.1658436898@nixpkgs.nixlore.dev>
-In-Reply-To: <181339@nixpkgs.nixlore.dev>
-References: <181339@nixpkgs.nixlore.dev>
+Subject: Re: package does not uninstall completely on gentoo
+Date: Thu, 21 Jul 2022 22:33:38 +0000
+Message-ID: <181415.c1191997304@nixpkgs.nixlore.dev>
+In-Reply-To: <181415@nixpkgs.nixlore.dev>
+References: <181415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181339
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181415#issuecomment-1191997304
+X-GitHub-Login: Gooberpatrol66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f21fea08ae69f5c48777df5a8cdf61912036787.
+I figured out QT_PLUGIN_PATH is set when using nix's konsole. If konsole is installed from gentoo, the variable is unset and kdeconnect works.
