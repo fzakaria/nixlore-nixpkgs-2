@@ -1,42 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python3Packages.starlette: 0.20.1 -> 0.20.4
-Date: Thu, 21 Jul 2022 13:49:18 +0000
-Message-ID: <182340.patch.b8afe49ee6a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python3Packages.statmake: 0.4.1 -> 0.5.1
+Date: Thu, 21 Jul 2022 13:49:19 +0000
+Message-ID: <182340.patch.2a2b213f66b8@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/b8afe49ee6a24b71ca39b6e3f263df9884c6c803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/2a2b213f66b8a24f583c81382de6d533e9944868
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/starlette/default.nix | 6 +++---
+ pkgs/development/python-modules/statmake/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
-index 05c3cd829f9b..d1e8f789fc38 100644
---- a/pkgs/development/python-modules/starlette/default.nix
-+++ b/pkgs/development/python-modules/starlette/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/statmake/default.nix b/pkgs/development/python-modules/statmake/default.nix
+index 13187285db31..a35b0abd0a83 100644
+--- a/pkgs/development/python-modules/statmake/default.nix
++++ b/pkgs/development/python-modules/statmake/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "starlette";
--  version = "0.20.1";
-+  version = "0.20.4";
-   format = "setuptools";
+   pname = "statmake";
+-  version = "0.4.1";
++  version = "0.5.1";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.6";
-@@ -29,8 +29,8 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
+@@ -23,8 +23,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "encode";
+     owner = "daltonmaag";
      repo = pname;
--    rev = version;
--    hash = "sha256-PUZ9joOhXkL1K2yi0baiuY74PIi71V/epX8zdcUv1DA=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-vP2TJPn9lRGnLGkO8lUmnsoT6rSnhuWDD3WqNk76SM0=";
+-    rev = "v${version}";
+-    sha256 = "sha256-OXhoQAD4LEh80iRUZE2z8sCtWJDv/bSo0bwHbOOPVE0=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-BpxjAr65ZQEJ0PSUIPtS78UvJbMG91qkV8py2K/+W2E=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
