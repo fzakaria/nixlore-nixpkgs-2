@@ -1,17 +1,22 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.plantuml: init at 0.3.0
-Date: Thu, 21 Jul 2022 00:27:40 +0000
-Message-ID: <179334.r1045805462@nixpkgs.nixlore.dev>
-In-Reply-To: <179334@nixpkgs.nixlore.dev>
-References: <179334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 4.4.1 -> 4.4.2
+Date: Thu, 21 Jul 2022 02:12:17 +0000
+Message-ID: <179507.rc926191418@nixpkgs.nixlore.dev>
+In-Reply-To: <179507.rc920014281@nixpkgs.nixlore.dev>
+References: <179507@nixpkgs.nixlore.dev> <179507.rc920014281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179334#pullrequestreview-1045805462
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179507#discussion_r926191418
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -238,8 +238,7 @@ stdenv.mkDerivation rec {
+>        a corporation.
+>      '';
+>      license = licenses.gpl3;
+> -    platforms = platforms.all;
 
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/182294
