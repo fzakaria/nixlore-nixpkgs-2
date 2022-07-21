@@ -1,44 +1,30 @@
-From: "billewanick" <billewanick@users.noreply.github.com>
+From: "Bill Ewanick" <bill@ewanick.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lemmy: fix update.sh script
-Date: Thu, 21 Jul 2022 20:03:50 +0000
-Message-ID: <182371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add oil to packages before invoking shell, this allows the oil shell to actually run
+Date: Thu, 21 Jul 2022 20:03:51 +0000
+Message-ID: <182371.patch.cf49d77d2474@nixpkgs.nixlore.dev>
+In-Reply-To: <182371@nixpkgs.nixlore.dev>
+References: <182371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182371/commits/cf49d77d2474f20859d984310f02916f777ec4aa
 X-GitHub-Login: billewanick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add oil to packages before invoking shell, this allows the oil shell to actually run
-
-###### Description of changes
-
-Following the example in the [nix-shell documentation](https://nixos.org/manual/nix/unstable/command-ref/nix-shell.html#use-as-a--interpreter), where the python package is included in the python interpreter, I added the oil package to the #! interpreter to get rid of the error message `requires oil shell`
-Ran the update script, it now works on a fresh session.
-Built both server and ui, that still work.
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182371
-base-commit: bcd7e09db0b6b2676d0d66b4aa1dd680882cff5f
+ pkgs/servers/web-apps/lemmy/update.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/lemmy/update.sh b/pkgs/servers/web-apps/lemmy/update.sh
+index ebe46e97a294..2df3f9e88d06 100755
+--- a/pkgs/servers/web-apps/lemmy/update.sh
++++ b/pkgs/servers/web-apps/lemmy/update.sh
+@@ -1,5 +1,5 @@
+-#!/usr/bin/env nix-shell
+-#! nix-shell -i oil -p jq sd nix-prefetch-github ripgrep moreutils
++#! /usr/bin/env nix-shell
++#! nix-shell -i oil -p oil jq sd nix-prefetch-github ripgrep moreutils
+ 
+ # TODO set to `verbose` or `extdebug` once implemented in oil
+ shopt --set xtrace
