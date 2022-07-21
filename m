@@ -1,39 +1,51 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mprime:_29.8b7_=E2=86=92_30.8b15?=
-Date: Thu, 21 Jul 2022 08:53:28 +0000
-Message-ID: <182316@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mprime:_29.8b7_=E2=86=92_30.8b15?=
+Date: Thu, 21 Jul 2022 08:53:29 +0000
+Message-ID: <182316.patch.2c9c33f1360a@nixpkgs.nixlore.dev>
+In-Reply-To: <182316@nixpkgs.nixlore.dev>
+References: <182316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182316/commits/2c9c33f1360ad1c9fbafd5d2f0bf55e583d01d1f
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[Changelog](https://www.mersenne.org/download/whatsnew_308b15.txt)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182316
-base-commit: e3a3abe560a143dde4b77176575d02ff32ffebcb
+ pkgs/tools/misc/mprime/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/mprime/default.nix b/pkgs/tools/misc/mprime/default.nix
+index 3189e41de8d4..159159ce902a 100644
+--- a/pkgs/tools/misc/mprime/default.nix
++++ b/pkgs/tools/misc/mprime/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, unzip, curl, hwloc, gmp }:
++{ stdenv, lib, fetchurl, unzip, boost, curl, hwloc, gmp }:
+ 
+ let
+   throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
+@@ -18,11 +18,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "mprime";
+-  version = "29.8b7";
++  version = "30.8b15";
+ 
+   src = fetchurl {
+     url = "https://www.mersenne.org/ftp_root/gimps/p95v${lib.replaceStrings ["."] [""] version}.source.zip";
+-    sha256 = "0x5dk2dcppfnq17n79297lmn6p56rd66cbwrh1ds4l8r4hmwsjaj";
++    hash = "sha256-CNYorZStHV0aESGX9LfLZ4oD5PFR2UOFLN1MiLaKw58=";
+   };
+ 
+   postPatch = ''
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ unzip ];
+ 
+-  buildInputs = [ curl hwloc gmp ];
++  buildInputs = [ boost curl hwloc gmp ];
+ 
+   enableParallelBuilding = true;
+ 
