@@ -1,38 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.rpy2: 3.4.5 -> 3.5.2
-Date: Thu, 21 Jul 2022 13:48:52 +0000
-Message-ID: <182340.patch.4b121f39ad03@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.rtslib: 2.1.74 -> 2.1.75
+Date: Thu, 21 Jul 2022 13:48:53 +0000
+Message-ID: <182340.patch.24f5cb8c35f9@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/4b121f39ad0366a73777d38149afcad7fc7ee6d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/24f5cb8c35f97757c09cd38c530d78dd207cc69f
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rpy2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/rtslib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rpy2/default.nix b/pkgs/development/python-modules/rpy2/default.nix
-index 6e83db8a96c3..f75f3aee622d 100644
---- a/pkgs/development/python-modules/rpy2/default.nix
-+++ b/pkgs/development/python-modules/rpy2/default.nix
-@@ -24,13 +24,13 @@
- }:
+diff --git a/pkgs/development/python-modules/rtslib/default.nix b/pkgs/development/python-modules/rtslib/default.nix
+index e6289378c967..ac0c0fb692ba 100644
+--- a/pkgs/development/python-modules/rtslib/default.nix
++++ b/pkgs/development/python-modules/rtslib/default.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
--    version = "3.4.5";
-+    version = "3.5.2";
-     pname = "rpy2";
+   pname = "rtslib";
+-  version = "2.1.74";
++  version = "2.1.75";
  
-     disabled = isPyPy;
-     src = fetchPypi {
-       inherit version pname;
--      sha256 = "5d31a5ea43f5a59f6dec30faca87edb01fc9b8affa0beae96a99be923bd7dab3";
-+      sha256 = "sha256-Re4A/brQtIHDk2n7MVZR3fhUz0rVbSS33LPHThNb0Q4=";
-     };
+   src = fetchFromGitHub {
+     owner = "open-iscsi";
+     repo = "${pname}-fb";
+-    rev = "v${version}";
+-    sha256 = "1in10z6ckmkfhykar435k1fmswbfajysv4g9nsav893ij8g694fy";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-qBlr4K+LeJIC6Hwy6dN9n/VjHIUYCy8pLlRtPvooWyE=";
+   };
  
-     patches = [
+   propagatedBuildInputs = [ six pyudev pygobject3 ];
