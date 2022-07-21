@@ -1,50 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.setuptools-scm: 6.4.2 -> 7.0.5
-Date: Thu, 21 Jul 2022 13:49:03 +0000
-Message-ID: <182340.patch.c02c86d3e5c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.shap: 0.40.0 -> 0.41.0
+Date: Thu, 21 Jul 2022 13:49:04 +0000
+Message-ID: <182340.patch.2e458fbec175@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/c02c86d3e5c75eaef085623d0c20d923ce9298f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/2e458fbec175601e53339159f8a1871ccf0580ce
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/setuptools-scm/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/shap/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setuptools-scm/default.nix b/pkgs/development/python-modules/setuptools-scm/default.nix
-index 5fa082d82210..229460e55723 100644
---- a/pkgs/development/python-modules/setuptools-scm/default.nix
-+++ b/pkgs/development/python-modules/setuptools-scm/default.nix
-@@ -2,6 +2,7 @@
- , callPackage
- , fetchPypi
- , packaging
-+, typing-extensions
- , tomli
- , setuptools
- , lib
-@@ -9,16 +10,17 @@
+diff --git a/pkgs/development/python-modules/shap/default.nix b/pkgs/development/python-modules/shap/default.nix
+index fbd43953b592..3041a7d92a74 100644
+--- a/pkgs/development/python-modules/shap/default.nix
++++ b/pkgs/development/python-modules/shap/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "setuptools-scm";
--  version = "6.4.2";
-+  version = "7.0.5";
+   pname = "shap";
+-  version = "0.40.0";
++  version = "0.41.0";
+   disabled = isPy27;
  
-   src = fetchPypi {
-     pname = "setuptools_scm";
-     inherit version;
--    sha256 = "sha256-aDOsZcbtlxGk1dImb4Akz6B8UzoOVfTBL27/KApanjA=";
-+    sha256 = "sha256-Ax4Tr3cdb4krlBrbbqBFRbv5Hrxc5ox4qvP/9uH7SEQ=";
+   src = fetchFromGitHub {
+     owner = "slundberg";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0ra0dp319qj13wxaqh2vz4xhn59m9h3bfg1m6wf3cxsix737b1k4";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-rYVWQ3VRvIObSQPwDRsxhTOGOKNkYkLtiHzVwoB3iJ0=";
    };
  
    propagatedBuildInputs = [
-     packaging
-+    typing-extensions
-     tomli
-     setuptools
-   ];
