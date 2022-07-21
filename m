@@ -1,44 +1,59 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] zen-kernels: linux_lqx, linux_zen: 5.18.9 -> 5.18.10
-Date: Thu, 21 Jul 2022 16:29:34 +0000
-Message-ID: <182354.patch.e40f9c026040@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] logrotate: fix config check without sandbox
+Date: Thu, 21 Jul 2022 16:29:35 +0000
+Message-ID: <182354.patch.17147f553b0f@nixpkgs.nixlore.dev>
 In-Reply-To: <182354@nixpkgs.nixlore.dev>
 References: <182354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/e40f9c0260401f665e3b62c319384e743de94ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/17147f553b0fadff56cd4c326b88759d35533a19
 X-GitHub-Login: IzumiRaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 541dc6185823eba8208a4b2c2640cbb04e500f03)
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+make logrotate not try to write to /var/lib/logrotate.status by
+using an alternate path.
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index dbe93b778b89..10245a00a9b8 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -4,16 +4,16 @@ let
-   # comments with variant added for update script
-   # ./update-zen.py zen
-   zenVariant = {
--    version = "5.18.9"; #zen
-+    version = "5.18.10"; #zen
-     suffix = "zen1"; #zen
--    sha256 = "0smmy7axz874x22s8yram3k64n3w9npfh4irgan1if8k87pgx474"; #zen
-+    sha256 = "0kqzs3g9w1sfin61sapc403pc65acsy18qk8ldkhzhjzv90fw4im"; #zen
-     isLqx = false;
-   };
-   # ./update-zen.py lqx
-   lqxVariant = {
--    version = "5.18.9"; #lqx
-+    version = "5.18.10"; #lqx
-     suffix = "lqx1"; #lqx
--    sha256 = "1dvdav0d3fw9frp1l2k525yai071gvign2z81fna3j63ddy2bxp1"; #lqx
-+    sha256 = "0b666lwqhiydkikca2x55ljgpw9sba8r7jvcvp6nghm4yf3a11mp"; #lqx
-     isLqx = true;
-   };
-   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
+Also avoid /tmp and use build CWD
+
+Fixes #180734
+
+(cherry picked from commit fd701a9cd17b6064557bb866b7d7bc42d15f7b4a)
+---
+ nixos/modules/services/logging/logrotate.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
+index e6eb0552c9e9..1a6d391cfc8f 100644
+--- a/nixos/modules/services/logging/logrotate.nix
++++ b/nixos/modules/services/logging/logrotate.nix
+@@ -167,22 +167,23 @@ let
+       sed -e "s/\bsu\s.*/su $user $group/" \
+           -e "s/\b\(create\s\+[0-9]*\s*\|createolddir\s\+[0-9]*\s\+\).*/\1$user $group/" \
+           -e "1imissingok" -e "s/\bnomissingok\b//" \
+-          $out > /tmp/logrotate.conf
++          $out > logrotate.conf
+       # Since this makes for very verbose builds only show real error.
+       # There is no way to control log level, but logrotate hardcodes
+       # 'error:' at common log level, so we can use grep, taking care
+       # to keep error codes
+       set -o pipefail
+-      if ! ${pkgs.buildPackages.logrotate}/sbin/logrotate --debug /tmp/logrotate.conf 2>&1 \
+-          | ( ! grep "error:" ) > /tmp/logrotate-error; then
++      if ! ${pkgs.buildPackages.logrotate}/sbin/logrotate -s logrotate.status \
++                      --debug logrotate.conf 2>&1 \
++                  | ( ! grep "error:" ) > logrotate-error; then
+               echo "Logrotate configuration check failed."
+               echo "The failing configuration (after adjustments to pass tests in sandbox) was:"
+               printf "%s\n" "-------"
+-              cat /tmp/logrotate.conf
++              cat logrotate.conf
+               printf "%s\n" "-------"
+               echo "The error reported by logrotate was as follow:"
+               printf "%s\n" "-------"
+-              cat /tmp/logrotate-error
++              cat logrotate-error
+               printf "%s\n" "-------"
+               echo "You can disable this check with services.logrotate.checkConfig = false,"
+               echo "but if you think it should work please report this failure along with"
