@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] use vde switch in hubmode by default
-Date: Thu, 21 Jul 2022 11:59:30 +0000
-Message-ID: <182324.c1191396858@nixpkgs.nixlore.dev>
-In-Reply-To: <182324@nixpkgs.nixlore.dev>
-References: <182324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glibc: improve configure options
+Date: Thu, 21 Jul 2022 11:59:40 +0000
+Message-ID: <182281.c1191397008@nixpkgs.nixlore.dev>
+In-Reply-To: <182281@nixpkgs.nixlore.dev>
+References: <182281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182324#issuecomment-1191396858
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182281#issuecomment-1191397008
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nat.firewall-conntrack networking.scripted.sit networking.networkd.virtual networking.scripted.dhcpSimple firewall firefox networking.scripted.macvlan proxy networking.scripted.static networking.scripted.routes networking.networkd.vlan  networking.networkd.dhcpOneIf networking.networkd.macvlan networking.networkd.routes
+Relevant bug report: https://bugs.archlinux.org/task/69563, looks like my memory has drifted a bit, more a glibc bug than a packaging issue. But anyway there has to be some people out there using nixpkgs on centos 7 or what and stuck on a 3.x kernel.
