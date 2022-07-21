@@ -1,55 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.sigtools: 2.0.3 -> 4.0.0
-Date: Thu, 21 Jul 2022 13:49:06 +0000
-Message-ID: <182340.patch.59c1bb1039fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.sip: 6.5.1 -> 6.6.2
+Date: Thu, 21 Jul 2022 13:49:07 +0000
+Message-ID: <182340.patch.d4e476a1a769@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/59c1bb1039fbe670a0faa0cd0866dcbe1e371f76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/d4e476a1a769873a8721131da8429ad513352b92
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sigtools/default.nix           | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sip/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sigtools/default.nix b/pkgs/development/python-modules/sigtools/default.nix
-index 49ba916b481c..e1a0cc33821b 100644
---- a/pkgs/development/python-modules/sigtools/default.nix
-+++ b/pkgs/development/python-modules/sigtools/default.nix
-@@ -5,20 +5,29 @@
- , mock
- , coverage
- , unittest2
-+, attrs
- , funcsigs
- , six
-+, setuptools-scm
- }:
+diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
+index d6ee1e76f548..3566be620e28 100644
+--- a/pkgs/development/python-modules/sip/default.nix
++++ b/pkgs/development/python-modules/sip/default.nix
+@@ -1,13 +1,13 @@
+-{ lib, stdenv, fetchPypi, buildPythonPackage, packaging, toml }:
++{ lib, stdenv, fetchPypi, buildPythonPackage, packaging, ply, toml }:
  
  buildPythonPackage rec {
-   pname = "sigtools";
--  version = "2.0.3";
-+  version = "4.0.0";
-+  format = "pyproject";
+   pname = "sip";
+-  version = "6.5.1";
++  version = "6.6.2";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "e7789628ec0d02e421bca76532b0d5da149f96f09e7ed4a5cbf318624b75e949";
-+    sha256 = "sha256-fMhKC6VuNLfxXkM3RCaPEODEp21r/s6JzswaHKkROLY=";
+     pname = "sip";
+     inherit version;
+-    sha256 = "sha256-IE8CQNuJmadJ1jiph7NRhhhD5pI5uBHsPRiBQSw3BqY=";
++    sha256 = "sha256-Dj76wcXf2OUlrlcUCSffJpk+E/WLidFXfDFPQQW/2Q0=";
    };
  
--  propagatedBuildInputs = [ funcsigs six ];
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    attrs
-+  ];
+   patches = [
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     ./fix-manylinux-version.patch
+   ];
  
-   patchPhase = ''sed -i s/test_suite="'"sigtools.tests"'"/test_suite="'"unittest2.collector"'"/ setup.py'';
+-  propagatedBuildInputs = [ packaging toml ];
++  propagatedBuildInputs = [ packaging ply toml ];
  
+   # There aren't tests
+   doCheck = false;
