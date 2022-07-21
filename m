@@ -1,48 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Packages.sip: 6.5.1 -> 6.6.2
-Date: Thu, 21 Jul 2022 13:49:07 +0000
-Message-ID: <182340.patch.d4e476a1a769@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3Packages.solax: 0.2.9 -> 0.2.10
+Date: Thu, 21 Jul 2022 13:49:08 +0000
+Message-ID: <182340.patch.d0da4af36cb7@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/d4e476a1a769873a8721131da8429ad513352b92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/d0da4af36cb70e39a1b0162601beacaddaed141b
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sip/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/solax/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
-index d6ee1e76f548..3566be620e28 100644
---- a/pkgs/development/python-modules/sip/default.nix
-+++ b/pkgs/development/python-modules/sip/default.nix
-@@ -1,13 +1,13 @@
--{ lib, stdenv, fetchPypi, buildPythonPackage, packaging, toml }:
-+{ lib, stdenv, fetchPypi, buildPythonPackage, packaging, ply, toml }:
+diff --git a/pkgs/development/python-modules/solax/default.nix b/pkgs/development/python-modules/solax/default.nix
+index e76df373bf12..6a8c483ada84 100644
+--- a/pkgs/development/python-modules/solax/default.nix
++++ b/pkgs/development/python-modules/solax/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "sip";
--  version = "6.5.1";
-+  version = "6.6.2";
+   pname = "solax";
+-  version = "0.2.9";
++  version = "0.2.10";
  
    src = fetchPypi {
-     pname = "sip";
-     inherit version;
--    sha256 = "sha256-IE8CQNuJmadJ1jiph7NRhhhD5pI5uBHsPRiBQSw3BqY=";
-+    sha256 = "sha256-Dj76wcXf2OUlrlcUCSffJpk+E/WLidFXfDFPQQW/2Q0=";
+     inherit pname version;
+-    sha256 = "e66db0c5d4ec840b047e574f0325ea01862d1f5563a844510541b35faa55f392";
++    sha256 = "sha256-DUXaz9BF1NOG+RSeks9CxLGDz/wWwpZBxwWh4MQapio=";
    };
  
-   patches = [
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     ./fix-manylinux-version.patch
-   ];
- 
--  propagatedBuildInputs = [ packaging toml ];
-+  propagatedBuildInputs = [ packaging ply toml ];
- 
-   # There aren't tests
-   doCheck = false;
+   nativeBuildInputs = [ setuptools-scm ];
