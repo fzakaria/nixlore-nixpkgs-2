@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix: build wkhtmltopdf with patched Qt4
-Date: Thu, 14 Jul 2022 17:23:10 +0000
-Message-ID: <96379.c1184707894@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jul 2022 13:39:04 +0000
+Message-ID: <96379.c1191498259@nixpkgs.nixlore.dev>
 In-Reply-To: <96379@nixpkgs.nixlore.dev>
 References: <96379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96379#issuecomment-1184707894
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96379#issuecomment-1191498259
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW I tested your PR with the current master, it built fine.
+I'm going to pass this over to my colleague @dpausp as I'm out of the loop by now ... :)
