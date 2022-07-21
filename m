@@ -1,40 +1,38 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] linux: 4.19.250 -> 4.19.251
-Date: Thu, 21 Jul 2022 16:29:12 +0000
-Message-ID: <182354.patch.bfadccc950b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] linux: 4.9.321 -> 4.9.322
+Date: Thu, 21 Jul 2022 16:29:13 +0000
+Message-ID: <182354.patch.4b68980d097e@nixpkgs.nixlore.dev>
 In-Reply-To: <182354@nixpkgs.nixlore.dev>
 References: <182354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/bfadccc950b7e732dcab5819ea695fd57188af75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/4b68980d097e2a11c423d6636f172a91c6c498ef
 X-GitHub-Login: IzumiRaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 83b4ead7e10597afc12a60d8bc42299e9016028c)
+(cherry picked from commit eb59a193b9a42ee53bed78517c8bd857a7be3c44)
 ---
- pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-index dd97b186506b..a158767af436 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-@@ -3,7 +3,7 @@
- with lib;
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index d0c68d854d90..2bc24b6d1bae 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+@@ -1,12 +1,12 @@
+ { buildPackages, fetchurl, perl, buildLinux, nixosTests, stdenv, ... } @ args:
  
  buildLinux (args // rec {
--  version = "4.19.250";
-+  version = "4.19.251";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
+-  version = "4.9.321";
++  version = "4.9.322";
+   extraMeta.branch = "4.9";
+   extraMeta.broken = stdenv.isAarch64;
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0p3mnl49708inhnrh461s6cnyn20qsqb9dw541h7crgsyd30mqvf";
-+    sha256 = "1x6ag81wzcynfa4l819mamk9k11fxgq5m1gain93avparjnwi1rp";
+-    sha256 = "1kb976lgikv1qa2pd7spdhmf1l97ip5i1k1kw7j6r7y8f7bwnznl";
++    sha256 = "02g4lkiq6y5i6vrrk2i9h6dxka6mfjpk9dz3517adw5qf79ph6b2";
    };
  } // (args.argsOverride or {}))
