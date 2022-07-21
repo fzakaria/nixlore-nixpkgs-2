@@ -1,50 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.pgspecial: psycopg2 out, psycopg in
-Date: Thu, 21 Jul 2022 21:59:10 +0000
-Message-ID: <182386.patch.9bd9522a093e@nixpkgs.nixlore.dev>
-In-Reply-To: <182386@nixpkgs.nixlore.dev>
-References: <182386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ibus-engines.openbangla-keyboard: fix ibus integration
+Date: Thu, 21 Jul 2022 21:59:13 +0000
+Message-ID: <182388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/9bd9522a093e7b67b6fe75e57ba2f22fb3d828b2
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182388
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pgspecial/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pgspecial/default.nix b/pkgs/development/python-modules/pgspecial/default.nix
-index 7e629cc4978e..b2f28a189e12 100644
---- a/pkgs/development/python-modules/pgspecial/default.nix
-+++ b/pkgs/development/python-modules/pgspecial/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , pytestCheckHook
--, psycopg2
-+, psycopg
- , click
- , configobj
- , sqlparse
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     click
-     sqlparse
--    psycopg2
-+    psycopg
-   ];
- 
-   checkInputs = [
-@@ -35,7 +35,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Meta-commands handler for Postgres Database";
--    homepage = "https://pypi.python.org/pypi/pgspecial";
-+    homepage = "https://github.com/dbcli/pgspecial";
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
-   };
- }
+Previously, when I inited the package in https://github.com/NixOS/nixpkgs/pull/181871, I placed the package in the wrong location and did not allow it to integrate as an ibus engine.
+
+Tested on nixos-unstable with kde plasma x11
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182388
+base-commit: 3debd9a437b02061107b00d6bda3a5c606820c82
