@@ -1,36 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.pyte: 0.8.0 -> 0.8.1
-Date: Thu, 21 Jul 2022 13:48:07 +0000
-Message-ID: <182340.patch.1f0566e50346@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3Packages.pytest-asyncio: 0.18.3 -> 0.19.0
+Date: Thu, 21 Jul 2022 13:48:08 +0000
+Message-ID: <182340.patch.ec150b36d025@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/1f0566e5034617ea913ff88c68396d9467e31d9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/ec150b36d0251dfa9a772ac9dc4686dece57e330
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyte/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/pytest-asyncio/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyte/default.nix b/pkgs/development/python-modules/pyte/default.nix
-index b907db22386c..440a529cb4ff 100644
---- a/pkgs/development/python-modules/pyte/default.nix
-+++ b/pkgs/development/python-modules/pyte/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pytest-asyncio/default.nix b/pkgs/development/python-modules/pytest-asyncio/default.nix
+index 4ab6093947c4..6eac9bf333be 100644
+--- a/pkgs/development/python-modules/pytest-asyncio/default.nix
++++ b/pkgs/development/python-modules/pytest-asyncio/default.nix
+@@ -12,16 +12,16 @@
  
  buildPythonPackage rec {
-   pname = "pyte";
--  version = "0.8.0";
-+  version = "0.8.1";
+   pname = "pytest-asyncio";
+-  version = "0.18.3";
+-  format = "setuptools";
++  version = "0.19.0";
++  format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7e71d03e972d6f262cbe8704ff70039855f05ee6f7ad9d7129df9c977b5a88c5";
-+    sha256 = "sha256-ub/Rt4F1nnVypuVTwBDMk+71ihnY0VkERthMGbGwl7A=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "pytest-dev";
+     repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-eopKlDKiTvGmqcqw44MKlhvSKswKZd/VDYRpZbuyOqM=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-A8ngASbSRwY4RjanalnWBGgskZMDO50ffOf6wMNqOvA=";
    };
  
-   nativeBuildInputs = [ pytest-runner ];
+   outputs = [
