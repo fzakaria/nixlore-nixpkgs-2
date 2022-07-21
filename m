@@ -1,38 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.superqt: 0.3.2 -> 0.3.3
-Date: Thu, 21 Jul 2022 13:49:22 +0000
-Message-ID: <182340.patch.b4ce87e9b72d@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.tableaudocumentapi: 0.9 -> 0.10
+Date: Thu, 21 Jul 2022 13:49:23 +0000
+Message-ID: <182340.patch.69ea08b18c2b@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/b4ce87e9b72db1a7ac6fc601a44354fb3ad5aaa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/69ea08b18c2bae5aa8b43b910f8119b396c4911d
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/superqt/default.nix | 4 ++--
+ .../development/python-modules/tableaudocumentapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/superqt/default.nix b/pkgs/development/python-modules/superqt/default.nix
-index 1386706a3317..4b5995104884 100644
---- a/pkgs/development/python-modules/superqt/default.nix
-+++ b/pkgs/development/python-modules/superqt/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/tableaudocumentapi/default.nix b/pkgs/development/python-modules/tableaudocumentapi/default.nix
+index 06a445450e5c..cf9a55d7391c 100644
+--- a/pkgs/development/python-modules/tableaudocumentapi/default.nix
++++ b/pkgs/development/python-modules/tableaudocumentapi/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "superqt";
--  version = "0.3.2";
-+  version = "0.3.3";
+   pname = "tableaudocumentapi";
+-  version = "0.9";
++  version = "0.10";
  
-   src = fetchFromGitHub {
-     owner = "napari";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-P1uKQaYgXVTE7DK5w4Ct4aJyfdQ6jUPfaTOcYkpo9pc=";
-+    sha256 = "sha256-Ns3AFUL0BReIwTHfrlfXr/2GLtLvT7hfSjjh+r7btcY=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0c7d01f01758dd6e50ff2fc915c6087c0da17298635e6635581aaf25c934d6ce";
++    sha256 = "sha256-ahR+o4UgFLm/9aFsEqmlwXkcgTjqI0wU2Tl9EjVjLZs=";
    };
-   format = "pyproject";
-   nativeBuildInputs = [ setuptools-scm ];
+ 
+   # tests not inclued with release
