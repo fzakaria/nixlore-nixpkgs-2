@@ -1,42 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python3Packages.qiskit-ignis: 0.7.0 -> 0.7.1
-Date: Thu, 21 Jul 2022 13:48:36 +0000
-Message-ID: <182340.patch.abef16b85f8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python3Packages.qiskit-nature: 0.3.2 -> 0.4.3
+Date: Thu, 21 Jul 2022 13:48:37 +0000
+Message-ID: <182340.patch.3e5aedff3060@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/abef16b85f8c71b97a9135ecf79f9c6d0dea1c83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/3e5aedff30604efec076b567ba1ad248734fafa3
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qiskit-ignis/default.nix | 6 +++---
+ pkgs/development/python-modules/qiskit-nature/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-ignis/default.nix b/pkgs/development/python-modules/qiskit-ignis/default.nix
-index a8f45b73e490..0b40fc8fc7e6 100644
---- a/pkgs/development/python-modules/qiskit-ignis/default.nix
-+++ b/pkgs/development/python-modules/qiskit-ignis/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/qiskit-nature/default.nix b/pkgs/development/python-modules/qiskit-nature/default.nix
+index ab794c9e9643..7c7510675f13 100644
+--- a/pkgs/development/python-modules/qiskit-nature/default.nix
++++ b/pkgs/development/python-modules/qiskit-nature/default.nix
+@@ -21,15 +21,15 @@
  
  buildPythonPackage rec {
-   pname = "qiskit-ignis";
--  version = "0.7.0";
-+  version = "0.7.1";
+   pname = "qiskit-nature";
+-  version = "0.3.2";
++  version = "0.4.3";
  
    disabled = pythonOlder "3.6";
  
-@@ -31,8 +31,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "Qiskit";
-     repo = "qiskit-ignis";
+     repo = pname;
 -    rev = version;
--    hash = "sha256-5dsRKsz/nruWKuox/WJBghp2CWSDuYvax+G5ZxjZG4s=";
+-    sha256 = "sha256-BXUVRZ8X3OJiRexNXZsnvp+Yh8ARNYohYH49/IYFYM0=";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-WyLNtZhtuGzqCJdOBvtBjZZiGFQihpeSjJQtP7lI248=";
++    sha256 = "sha256-trThxcft6AOxalOglOKPwrJ23Bqt/FmMCAucKmNmB7c=";
    };
  
    propagatedBuildInputs = [
