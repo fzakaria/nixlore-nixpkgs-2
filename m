@@ -1,15 +1,15 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.asf-search: 5.0.1 -> 5.0.2
-Date: Thu, 21 Jul 2022 12:03:44 +0000
-Message-ID: <182322.r1046411653@nixpkgs.nixlore.dev>
-In-Reply-To: <182322@nixpkgs.nixlore.dev>
-References: <182322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glibc: improve configure options
+Date: Thu, 21 Jul 2022 12:10:46 +0000
+Message-ID: <182281.c1191407340@nixpkgs.nixlore.dev>
+In-Reply-To: <182281@nixpkgs.nixlore.dev>
+References: <182281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182322#pullrequestreview-1046411653
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182281#issuecomment-1191407340
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+So… 3.10, then? Or I can drop the commit and we can stick with 3.2.
