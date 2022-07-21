@@ -1,48 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.tensorboardx: 2.4 -> 2.5
-Date: Thu, 21 Jul 2022 13:49:29 +0000
-Message-ID: <182340.patch.b230dda3f145@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.tensorflow-datasets: 4.5.2 -> 4.6.0
+Date: Thu, 21 Jul 2022 13:49:30 +0000
+Message-ID: <182340.patch.edf20ea09cb8@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/b230dda3f1456176081f423231c87dc0fe4c65ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/edf20ea09cb8523552861e7599c3be00aa58515c
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tensorboardx/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ .../python-modules/tensorflow-datasets/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorboardx/default.nix b/pkgs/development/python-modules/tensorboardx/default.nix
-index 7aa29f34baa5..93d94d0c3826 100644
---- a/pkgs/development/python-modules/tensorboardx/default.nix
-+++ b/pkgs/development/python-modules/tensorboardx/default.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/development/python-modules/tensorflow-datasets/default.nix b/pkgs/development/python-modules/tensorflow-datasets/default.nix
+index 38d6458d4fd9..772e6da92edd 100644
+--- a/pkgs/development/python-modules/tensorflow-datasets/default.nix
++++ b/pkgs/development/python-modules/tensorflow-datasets/default.nix
+@@ -41,13 +41,13 @@
  
  buildPythonPackage rec {
-   pname = "tensorboardx";
--  version = "2.4";
-+  version = "2.5";
+   pname = "tensorflow-datasets";
+-  version = "4.5.2";
++  version = "4.6.0";
  
    src = fetchFromGitHub {
-     owner = "lanpa";
-     repo = "tensorboardX";
+     owner = "tensorflow";
+     repo = "datasets";
 -    rev = "v${version}";
--    sha256 = "sha256-1jWpC64Ubl07Bday4h5ue0wuDj4yPTWL2nhjtoQBnM0=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-g6x0yUpofeSNA4rKPidqOKC7/TrOICstcc98VnQcfDY=";
+-    sha256 = "sha256-OZpaY/6BMISq5IeDXyuyu5L/yG+DwlFliw4BsipPOLg=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-z52UZz9d1AaZklLOPbWuzByEl1hJ6ra4Hoz6eNGD+hg=";
    };
  
-   # apparently torch API changed a bit at 1.6
-@@ -70,8 +70,6 @@ buildPythonPackage rec {
-   disabledTestPaths = [
-     # we are not interested in linting errors
-     "tests/test_lint.py"
--    # missing caffe2 dependency
--    "tests/test_caffe2.py"
-   ];
- 
-   meta = with lib; {
+   patches = [
