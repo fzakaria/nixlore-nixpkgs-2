@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.10 -> 9.2.11
-Date: Thu, 21 Jul 2022 20:48:11 +0000
-Message-ID: <182317.merged.1658436491@nixpkgs.nixlore.dev>
-In-Reply-To: <182317@nixpkgs.nixlore.dev>
-References: <182317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-vkcapture: 1.1.3 -> 1.1.4
+Date: Thu, 21 Jul 2022 20:48:25 +0000
+Message-ID: <182333.merged.1658436505@nixpkgs.nixlore.dev>
+In-Reply-To: <182333@nixpkgs.nixlore.dev>
+References: <182333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182317
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182333
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 703583916707c1ffc00e9c854c9ffeefa13b0d90.
+Merged into master as 19f46ac104b0a9709582f15cb5280ec7c86e444b.
