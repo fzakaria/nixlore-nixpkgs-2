@@ -1,28 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kanata: init at 1.0.5
-Date: Thu, 21 Jul 2022 21:42:56 +0000
-Message-ID: <182358.rc927125694@nixpkgs.nixlore.dev>
-In-Reply-To: <182358.rc927122876@nixpkgs.nixlore.dev>
-References: <182358@nixpkgs.nixlore.dev> <182358.rc927122876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] xanmod-kernels: update and init tt
+Date: Thu, 21 Jul 2022 21:43:07 +0000
+Message-ID: <182372.rc927125790@nixpkgs.nixlore.dev>
+In-Reply-To: <182372.patch.b3d53dee19d3@nixpkgs.nixlore.dev>
+References: <182372@nixpkgs.nixlore.dev> <182372.patch.b3d53dee19d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182358#discussion_r927125694
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182372#discussion_r927125790
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/kanata/default.nix b/pkgs/tools/system/kanata/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+> @@ -218,22 +218,17 @@ in {
 > [...]
-> +    in
-> +    {
-> +      description = "A cross-platform advanced keyboard customization tool";
-> +      homepage = "https://github.com/jtroo/kanata";
-> +      license = licenses.lgpl3;
-> +      maintainers = with maintainers; [ linj ];
-> +      platforms = platforms.linux;
-> +    };
+>      }).lqx;
+>  
+> -    # This contains both the STABLE and EDGE variants of the XanMod kernel
+> -    xanmodKernels = callPackage ../os-specific/linux/kernel/xanmod-kernels.nix;
+> -
+> -    linux_xanmod = (xanmodKernels {
+> +    # This contains the variants of the XanMod kernel
+> +    xanmodKernels = callPackage ../os-specific/linux/kernel/xanmod-kernels.nix {i
 
-Thanks for your review.
-May I ask for the reason? I personally don't like `with`.
+trailing `i` here
