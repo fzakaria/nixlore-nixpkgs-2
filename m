@@ -1,121 +1,97 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] obs-studio-plugins.vkcapture: normalize name and folder
-Date: Thu, 21 Jul 2022 23:05:26 +0000
-Message-ID: <182401.patch.c09e02248eab@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] obs-studio-plugins.wlrobs: normalize folder
+Date: Thu, 21 Jul 2022 23:05:27 +0000
+Message-ID: <182401.patch.3e4970a75261@nixpkgs.nixlore.dev>
 In-Reply-To: <182401@nixpkgs.nixlore.dev>
 References: <182401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182401/commits/c09e02248eabd7468261aa23e5021999fd893373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182401/commits/3e4970a75261b661f9d02ab7965ac8c2b918ee73
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/obs-studio/plugins/default.nix      |  4 ++-
- .../obs-studio/plugins/obs-vkcapture.nix      | 35 -------------------
- .../obs-studio/plugins/vkcapture/default.nix  | 35 +++++++++++++++++++
- 3 files changed, 38 insertions(+), 36 deletions(-)
- delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
- create mode 100644 pkgs/applications/video/obs-studio/plugins/vkcapture/default.nix
+ .../video/obs-studio/plugins/default.nix      |  2 +-
+ .../video/obs-studio/plugins/wlrobs.nix       | 26 -------------------
+ .../obs-studio/plugins/wlrobs/default.nix     | 26 +++++++++++++++++++
+ 3 files changed, 27 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/wlrobs.nix
+ create mode 100644 pkgs/applications/video/obs-studio/plugins/wlrobs/default.nix
 
 diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
-index 440d58a46007..035ab79f58a0 100644
+index 035ab79f58a0..31606d0def7c 100644
 --- a/pkgs/applications/video/obs-studio/plugins/default.nix
 +++ b/pkgs/applications/video/obs-studio/plugins/default.nix
-@@ -24,9 +24,11 @@ rec {
-   pipewire-audio-capture = callPackage ./pipewire-audio-capture {};
-     obs-pipewire-audio-capture = pipewire-audio-capture; # Alias added 2022-07-21
- 
-+  vkcapture = callPackage ./vkcapture {};
-+    obs-vkcapture = vkcapture; # Alias added 2022-07-21
-+
+@@ -30,5 +30,5 @@ rec {
    websocket = libsForQt5.callPackage ./websocket {};
      obs-websocket = websocket; # Alias added 2022-07-21
  
-   wlrobs = callPackage ./wlrobs.nix {};
--  obs-vkcapture = callPackage ./obs-vkcapture.nix {};
+-  wlrobs = callPackage ./wlrobs.nix {};
++  wlrobs = callPackage ./wlrobs {};
  }
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/wlrobs.nix b/pkgs/applications/video/obs-studio/plugins/wlrobs.nix
 deleted file mode 100644
-index 411945a45f92..000000000000
---- a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
+index adae03036f81..000000000000
+--- a/pkgs/applications/video/obs-studio/plugins/wlrobs.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, cmake
--, ninja
--, wayland
--, obs-studio
--, libX11
--, vulkan-headers
--, vulkan-loader
--, libGL
+@@ -1,26 +0,0 @@
+-{ lib, stdenv, fetchhg
+-, meson, pkg-config, ninja
+-, wayland, obs-studio, libX11
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "obs-vkcapture";
--  version = "1.1.4";
+-stdenv.mkDerivation {
+-  pname = "wlrobs";
+-  version = "unstable-2021-05-13";
 -
--  src = fetchFromGitHub {
--    owner = "nowrep";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-jY78+sfAd62YnCssosLOLfxmdL6zkTEoeE58bQpswG4=";
+-  src = fetchhg {
+-    url = "https://hg.sr.ht/~scoopta/wlrobs";
+-    rev = "4184a4a8ea7dc054c993efa16007f3a75b2c6f51";
+-    sha256 = "146xirzd3nw1sd216y406v1riky9k08b6a0j4kwxrif5zyqa3adc";
 -  };
 -
--  nativeBuildInputs = [ cmake ninja ];
--  buildInputs = [ libGL libX11 obs-studio vulkan-headers vulkan-loader wayland ];
+-  nativeBuildInputs = [ meson pkg-config ninja ];
+-  buildInputs = [ wayland obs-studio libX11 ];
 -
 -  meta = with lib; {
--    description = "OBS Linux Vulkan/OpenGL game capture";
--    homepage = "https://github.com/nowrep/obs-vkcapture";
--    maintainers = with maintainers; [ atila ];
--    license = licenses.gpl2Only;
--    platforms = platforms.linux;
+-    description = "An obs-studio plugin that allows you to screen capture on wlroots based wayland compositors";
+-    homepage = "https://hg.sr.ht/~scoopta/wlrobs";
+-    maintainers = with maintainers; [ grahamc V ];
+-    license = licenses.gpl3Plus;
+-    platforms = [ "x86_64-linux" ];
 -  };
 -}
-diff --git a/pkgs/applications/video/obs-studio/plugins/vkcapture/default.nix b/pkgs/applications/video/obs-studio/plugins/vkcapture/default.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/wlrobs/default.nix b/pkgs/applications/video/obs-studio/plugins/wlrobs/default.nix
 new file mode 100644
-index 000000000000..411945a45f92
+index 000000000000..adae03036f81
 --- /dev/null
-+++ b/pkgs/applications/video/obs-studio/plugins/vkcapture/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, ninja
-+, wayland
-+, obs-studio
-+, libX11
-+, vulkan-headers
-+, vulkan-loader
-+, libGL
++++ b/pkgs/applications/video/obs-studio/plugins/wlrobs/default.nix
+@@ -0,0 +1,26 @@
++{ lib, stdenv, fetchhg
++, meson, pkg-config, ninja
++, wayland, obs-studio, libX11
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "obs-vkcapture";
-+  version = "1.1.4";
++stdenv.mkDerivation {
++  pname = "wlrobs";
++  version = "unstable-2021-05-13";
 +
-+  src = fetchFromGitHub {
-+    owner = "nowrep";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-jY78+sfAd62YnCssosLOLfxmdL6zkTEoeE58bQpswG4=";
++  src = fetchhg {
++    url = "https://hg.sr.ht/~scoopta/wlrobs";
++    rev = "4184a4a8ea7dc054c993efa16007f3a75b2c6f51";
++    sha256 = "146xirzd3nw1sd216y406v1riky9k08b6a0j4kwxrif5zyqa3adc";
 +  };
 +
-+  nativeBuildInputs = [ cmake ninja ];
-+  buildInputs = [ libGL libX11 obs-studio vulkan-headers vulkan-loader wayland ];
++  nativeBuildInputs = [ meson pkg-config ninja ];
++  buildInputs = [ wayland obs-studio libX11 ];
 +
 +  meta = with lib; {
-+    description = "OBS Linux Vulkan/OpenGL game capture";
-+    homepage = "https://github.com/nowrep/obs-vkcapture";
-+    maintainers = with maintainers; [ atila ];
-+    license = licenses.gpl2Only;
-+    platforms = platforms.linux;
++    description = "An obs-studio plugin that allows you to screen capture on wlroots based wayland compositors";
++    homepage = "https://hg.sr.ht/~scoopta/wlrobs";
++    maintainers = with maintainers; [ grahamc V ];
++    license = licenses.gpl3Plus;
++    platforms = [ "x86_64-linux" ];
 +  };
 +}
