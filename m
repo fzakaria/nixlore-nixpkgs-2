@@ -1,37 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.validators: 0.18.2 -> 0.20.0
-Date: Thu, 21 Jul 2022 21:58:25 +0000
-Message-ID: <182386.patch.c2bbedc7c523@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.vcrpy: 4.1.1 -> 4.2.0
+Date: Thu, 21 Jul 2022 21:58:26 +0000
+Message-ID: <182386.patch.6c8c70a1bf92@nixpkgs.nixlore.dev>
 In-Reply-To: <182386@nixpkgs.nixlore.dev>
 References: <182386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/c2bbedc7c523bba3beac87b1418d34563c4a9df0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/6c8c70a1bf92e9a56514a1b440f6af960b81253a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/validators/default.nix | 4 ++--
+ pkgs/development/python-modules/vcrpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/validators/default.nix b/pkgs/development/python-modules/validators/default.nix
-index f83fe801a2a2..8cb42064ba21 100644
---- a/pkgs/development/python-modules/validators/default.nix
-+++ b/pkgs/development/python-modules/validators/default.nix
-@@ -9,12 +9,12 @@
+diff --git a/pkgs/development/python-modules/vcrpy/default.nix b/pkgs/development/python-modules/vcrpy/default.nix
+index 7766e75ba05e..8dbc7b50546e 100644
+--- a/pkgs/development/python-modules/vcrpy/default.nix
++++ b/pkgs/development/python-modules/vcrpy/default.nix
+@@ -16,13 +16,13 @@
  
  buildPythonPackage rec {
-   pname = "validators";
--  version = "0.18.2";
-+  version = "0.20.0";
+   pname = "vcrpy";
+-  version = "4.1.1";
++  version = "4.2.0";
+ 
    disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "37cd9a9213278538ad09b5b9f9134266e7c226ab1fede1d500e29e0a8fbb9ea6";
-+    sha256 = "sha256-JBSM5OZBAKLV4mcjPiPnr+tVMWtH0w+q5+tucpK8Imo=";
+-    sha256 = "57095bf22fc0a2d99ee9674cdafebed0f3ba763018582450706f7d3a74fff599";
++    sha256 = "sha256-lFILhvt2WSWtyMd/+TToml4VbCjnSjFDICF+8bRUr+A=";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [
