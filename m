@@ -1,116 +1,112 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] obs-studio-plugins.gstreamer: normalized name and folder
-Date: Thu, 21 Jul 2022 23:05:18 +0000
-Message-ID: <182401.patch.a6ebda87e37d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] obs-studio-plugins.looking-glass: normalized name and folder
+Date: Thu, 21 Jul 2022 23:05:19 +0000
+Message-ID: <182401.patch.ef4940ba155f@nixpkgs.nixlore.dev>
 In-Reply-To: <182401@nixpkgs.nixlore.dev>
 References: <182401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182401/commits/a6ebda87e37dea20815a811a4570de4d0fd12aa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182401/commits/ef4940ba155f762faa9b3711764272f3208e89b8
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/obs-studio/plugins/default.nix      |  8 +++--
- .../obs-studio/plugins/gstreamer/default.nix  | 32 +++++++++++++++++++
- .../obs-studio/plugins/obs-gstreamer.nix      | 32 -------------------
- 3 files changed, 38 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/applications/video/obs-studio/plugins/gstreamer/default.nix
- delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-gstreamer.nix
+ .../video/obs-studio/plugins/default.nix      |  4 ++-
+ .../obs-studio/plugins/looking-glass-obs.nix  | 29 -------------------
+ .../plugins/looking-glass/default.nix         | 29 +++++++++++++++++++
+ 3 files changed, 32 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/looking-glass-obs.nix
+ create mode 100644 pkgs/applications/video/obs-studio/plugins/looking-glass/default.nix
 
 diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
-index 9b46ae4de357..01ab170d7dd2 100644
+index 01ab170d7dd2..8e04d857ac50 100644
 --- a/pkgs/applications/video/obs-studio/plugins/default.nix
 +++ b/pkgs/applications/video/obs-studio/plugins/default.nix
-@@ -1,7 +1,11 @@
- { callPackage, libsForQt5 }:
+@@ -6,12 +6,14 @@ rec {
+   gstreamer = callPackage ./gstreamer {};
+     obs-gstreamer = gstreamer; # Alias added 2022-07-21
  
--{
--  obs-gstreamer = callPackage ./obs-gstreamer.nix {};
-+# Normalization: Remove 'obs' from plugin name (since all are 'obs' plugins)
-+
-+rec {
-+  gstreamer = callPackage ./gstreamer {};
-+    obs-gstreamer = gstreamer; # Alias added 2022-07-21
++  looking-glass = callPackage ./looking-glass {};
++    looking-glass-obs = looking-glass; # Alias added 2022-07-21
 +
    obs-move-transition = callPackage ./obs-move-transition.nix {};
    obs-multi-rtmp = libsForQt5.callPackage ./obs-multi-rtmp.nix {};
    obs-ndi = libsForQt5.callPackage ./obs-ndi.nix {};
-diff --git a/pkgs/applications/video/obs-studio/plugins/gstreamer/default.nix b/pkgs/applications/video/obs-studio/plugins/gstreamer/default.nix
-new file mode 100644
-index 000000000000..20c49692b8d3
---- /dev/null
-+++ b/pkgs/applications/video/obs-studio/plugins/gstreamer/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, gst_all_1
-+, pkg-config
-+, meson
-+, ninja
-+, obs-studio
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "obs-gstreamer";
-+  version = "0.3.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "fzwoch";
-+    repo = "obs-gstreamer";
-+    rev = "v${version}";
-+    hash = "sha256-KhSBZcV2yILTf5+aNoYWDfNwPiJoyYPeIOQMDFvOusg=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config meson ninja ];
-+  buildInputs = with gst_all_1; [ gstreamer gst-plugins-base obs-studio ];
-+
-+  meta = with lib; {
-+    description = "An OBS Studio source, encoder and video filter plugin to use GStreamer elements/pipelines in OBS Studio";
-+    homepage = "https://github.com/fzwoch/obs-gstreamer";
-+    maintainers = with maintainers; [ ahuzik ];
-+    license = licenses.gpl2Plus;
-+    platforms = [ "x86_64-linux" "i686-linux" ];
-+  };
-+}
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-gstreamer.nix b/pkgs/applications/video/obs-studio/plugins/obs-gstreamer.nix
+   obs-websocket = libsForQt5.callPackage ./obs-websocket.nix {};
+   wlrobs = callPackage ./wlrobs.nix {};
+-  looking-glass-obs = callPackage ./looking-glass-obs.nix {};
+   obs-nvfbc = callPackage ./obs-nvfbc.nix {};
+   obs-pipewire-audio-capture = callPackage ./obs-pipewire-audio-capture.nix {};
+   obs-vkcapture = callPackage ./obs-vkcapture.nix {};
+diff --git a/pkgs/applications/video/obs-studio/plugins/looking-glass-obs.nix b/pkgs/applications/video/obs-studio/plugins/looking-glass-obs.nix
 deleted file mode 100644
-index 20c49692b8d3..000000000000
---- a/pkgs/applications/video/obs-studio/plugins/obs-gstreamer.nix
+index 1dbfef2a8649..000000000000
+--- a/pkgs/applications/video/obs-studio/plugins/looking-glass-obs.nix
 +++ /dev/null
-@@ -1,32 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, gst_all_1
--, pkg-config
--, meson
--, ninja
--, obs-studio
--}:
+@@ -1,29 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, libbfd, SDL2, obs-studio
+-, looking-glass-client }:
 -
--stdenv.mkDerivation rec {
--  pname = "obs-gstreamer";
--  version = "0.3.3";
+-stdenv.mkDerivation {
+-  pname = "looking-glass-obs";
+-  version = looking-glass-client.version;
 -
--  src = fetchFromGitHub {
--    owner = "fzwoch";
--    repo = "obs-gstreamer";
--    rev = "v${version}";
--    hash = "sha256-KhSBZcV2yILTf5+aNoYWDfNwPiJoyYPeIOQMDFvOusg=";
--  };
+-  src = looking-glass-client.src;
 -
--  nativeBuildInputs = [ pkg-config meson ninja ];
--  buildInputs = with gst_all_1; [ gstreamer gst-plugins-base obs-studio ];
+-  sourceRoot = "source/obs";
+-
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ obs-studio libbfd SDL2 ];
+-
+-  NIX_CFLAGS_COMPILE = "-mavx";
+-
+-  installPhase = ''
+-    mkdir -p $out/lib/obs-plugins/
+-    mv liblooking-glass-obs.so $out/lib/obs-plugins/
+-  '';
 -
 -  meta = with lib; {
--    description = "An OBS Studio source, encoder and video filter plugin to use GStreamer elements/pipelines in OBS Studio";
--    homepage = "https://github.com/fzwoch/obs-gstreamer";
--    maintainers = with maintainers; [ ahuzik ];
+-    description = "Plugin for OBS Studio for efficient capturing of looking-glass";
+-    homepage = "https://looking-glass.io/docs/stable/obs/";
 -    license = licenses.gpl2Plus;
--    platforms = [ "x86_64-linux" "i686-linux" ];
+-    maintainers = with maintainers; [ babbaj ];
+-    platforms = [ "x86_64-linux" ];
 -  };
 -}
+diff --git a/pkgs/applications/video/obs-studio/plugins/looking-glass/default.nix b/pkgs/applications/video/obs-studio/plugins/looking-glass/default.nix
+new file mode 100644
+index 000000000000..1dbfef2a8649
+--- /dev/null
++++ b/pkgs/applications/video/obs-studio/plugins/looking-glass/default.nix
+@@ -0,0 +1,29 @@
++{ lib, stdenv, fetchFromGitHub, cmake, libbfd, SDL2, obs-studio
++, looking-glass-client }:
++
++stdenv.mkDerivation {
++  pname = "looking-glass-obs";
++  version = looking-glass-client.version;
++
++  src = looking-glass-client.src;
++
++  sourceRoot = "source/obs";
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ obs-studio libbfd SDL2 ];
++
++  NIX_CFLAGS_COMPILE = "-mavx";
++
++  installPhase = ''
++    mkdir -p $out/lib/obs-plugins/
++    mv liblooking-glass-obs.so $out/lib/obs-plugins/
++  '';
++
++  meta = with lib; {
++    description = "Plugin for OBS Studio for efficient capturing of looking-glass";
++    homepage = "https://looking-glass.io/docs/stable/obs/";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ babbaj ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
