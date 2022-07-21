@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.safety: 2.0.0 -> 2.1.0
-Date: Thu, 21 Jul 2022 13:48:56 +0000
-Message-ID: <182340.patch.c676a646f7c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.schema-salad: 8.2.20220204150214 -> 8.3.20220626185350
+Date: Thu, 21 Jul 2022 13:48:57 +0000
+Message-ID: <182340.patch.d7ac8afa8e09@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/c676a646f7c2820f728e72797d8c977f001afe74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/d7ac8afa8e09a253e8e86a7ec48f63893307467f
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/safety/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/schema-salad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/safety/default.nix b/pkgs/development/python-modules/safety/default.nix
-index 10ee872576d7..5394a2af99a7 100644
---- a/pkgs/development/python-modules/safety/default.nix
-+++ b/pkgs/development/python-modules/safety/default.nix
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/schema-salad/default.nix b/pkgs/development/python-modules/schema-salad/default.nix
+index 1980b18dab84..e35c1bb69109 100644
+--- a/pkgs/development/python-modules/schema-salad/default.nix
++++ b/pkgs/development/python-modules/schema-salad/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "schema-salad";
+-  version = "8.2.20220204150214";
++  version = "8.3.20220626185350";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-28Xf+i5H2nbMQ9/oy7v8qZ0pEY0MbFTfz6EcK9NJ3/Y=";
-+    hash = "sha256-28Xf+i5H2nbMQ9/oy7v8qZ0pEY0MbFTfz6EcK9NJ3/Y=";
+-    hash = "sha256-PlPb/nE3eWueUTWSDpa7JxPe2ee+KFna5VTR3IsClwQ=";
++    hash = "sha256-g8h3dAdN+tbdLRO3ctmsW+ZLiyhU0zPd1XR+XvEBpwo=";
    };
  
-   postPatch = ''
-@@ -53,6 +53,9 @@ buildPythonPackage rec {
-     "test_announcements_if_is_not_tty"
-     "test_check_live"
-     "test_check_live_cached"
-+    "test_check_vulnerabilities"
-+    "test_license"
-+    "test_chained_review"
-   ];
- 
-   preCheck = ''
+   propagatedBuildInputs = [
