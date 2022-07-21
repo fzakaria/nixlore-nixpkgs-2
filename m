@@ -1,37 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Packages.widgetsnbextension: 3.6.0 -> 3.6.1
-Date: Thu, 21 Jul 2022 21:58:38 +0000
-Message-ID: <182386.patch.d68fc0c9464f@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3Packages.wled: 0.13.2 -> 0.14.1
+Date: Thu, 21 Jul 2022 21:58:39 +0000
+Message-ID: <182386.patch.a154dc0eb62b@nixpkgs.nixlore.dev>
 In-Reply-To: <182386@nixpkgs.nixlore.dev>
 References: <182386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/d68fc0c9464f60bab48a6add6230b71a06a4814d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/a154dc0eb62bfe64e854625b0786ccad9e7f986f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/widgetsnbextension/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/wled/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/widgetsnbextension/default.nix b/pkgs/development/python-modules/widgetsnbextension/default.nix
-index 563e792850d5..7609eb376f1c 100644
---- a/pkgs/development/python-modules/widgetsnbextension/default.nix
-+++ b/pkgs/development/python-modules/widgetsnbextension/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/wled/default.nix b/pkgs/development/python-modules/wled/default.nix
+index 362d4e4d2b29..9d42c48a606f 100644
+--- a/pkgs/development/python-modules/wled/default.nix
++++ b/pkgs/development/python-modules/wled/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "widgetsnbextension";
--  version = "3.6.0";
-+  version = "3.6.1";
-   format = "setuptools";
+   pname = "wled";
+-  version = "0.13.2";
++  version = "0.14.1";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-6Ep6n8ubrz1XEG4YSnOJqPjrk1v3QaXrnWCqGMwCmoA=";
-+    hash = "sha256-nISuZMKJPHy+Lqr8dQUiGnlcJ9aJOEVANKxIcxmnWxA=";
+   disabled = pythonOlder "3.8";
+@@ -23,8 +23,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "frenck";
+     repo = "python-wled";
+-    rev = "v${version}";
+-    sha256 = "sha256-Rv0jaKkN6jQ7oiv1cBYx4HAr7IqPm57jZFykXayp0T0=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-ytjCjxnJOMmFlGS+AuEAbIZcV2yoTgaXSLdqxPg6Hew=";
    };
  
-   # setup.py claims to require notebook, but the source doesn't have any imports
+   nativeBuildInputs = [
