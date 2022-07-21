@@ -1,35 +1,27 @@
 From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] playwright: init at 1.22.0
-Date: Wed, 20 Jul 2022 10:00:54 +0000
-Message-ID: <171577.c1190078102@nixpkgs.nixlore.dev>
-In-Reply-To: <171577@nixpkgs.nixlore.dev>
-References: <171577@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jul 2022 05:38:18 +0000
+Message-ID: <171577.rc926269969@nixpkgs.nixlore.dev>
+In-Reply-To: <171577.patch.cd562ab86264@nixpkgs.nixlore.dev>
+References: <171577@nixpkgs.nixlore.dev> <171577.patch.cd562ab86264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171577#issuecomment-1190078102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171577#discussion_r926269969
 X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [...] but the `playwright` CLI tried to download browser binaries and run them which doesn't work on NixOS
+> diff --git a/pkgs/development/python-modules/playwright/driver.nix b/pkgs/development/python-modules/playwright/driver.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    aarch64-darwin = "mac-arm64";
+> +  };
+> +  sha256 = selectSystem {
+> +    x86_64-linux = "sha256-RyTYrIBMIFuIfr/WRH+qXf3DcQvEDLBePD1PeKzY93c=";
+> +    aarch64-linux = "sha256-u5OtIVygcVQALqxWO/bEhf7jaGC6PtY/1sqrb5GH/kM=";
+> +    x86_64-darwin = "sha256-KTg4nt/MZL7PzBCsU0Y9Pq9j2QEbG3iOdhWdC66romQ=";
+> +    aarch64-darwin = "sha256-xdrWn+fZC0QbUe3uCqWErtTaSKWOIwp+0zLLSFXnA/A=";
+> +  };
 
-@ckiee This is how I'm currently doing it:
-
-```nix
-{
-  playwright-browsers = runCommand "playwright-browsers" {
-    outputHashMode = "recursive";
-    outputHashAlgo = "sha256";
-    outputHash = {
-      x86_64-linux = "sha256-N7kFqB0qvG1g08OP9EestNC6h1f7ICPAj8GK3pQs2FA=";
-      x86_64-darwin = "sha256-/4kPKyK5rrMywWwi8owDfK43wtp3FnfdurdRODmDGfA=";
-    }.${stdenv.hostPlatform.system} or (throw "Unsupported system");
-  } ''
-    export PLAYWRIGHT_BROWSERS_PATH=$out
-    ${python.pkgs.playwright}/bin/playwright install
-  '';
-}
-```
-
-Here, `python` is python310 with an override for the Playwright package from this PR. Use it by setting the `PLAYWRIGHT_BROWSERS_PATH` environment variable to the above derivation.
+Is there a reason that the driver is in its own file? I find it a bit weird to have a `playwrightVersion` option here but use hardcoded SHA256s anyway. What would you think about moving this (or the entire driver) into `default.nix`?
