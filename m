@@ -1,45 +1,40 @@
-From: "IzumiRaine" <IzumiRaine@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] anki-bin: 2.1.52 -> 2.1.54
-Date: Thu, 21 Jul 2022 16:28:21 +0000
-Message-ID: <182354@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] linux: 5.18.7 -> 5.18.8
+Date: Thu, 21 Jul 2022 16:28:22 +0000
+Message-ID: <182354.patch.fcce9cae1a10@nixpkgs.nixlore.dev>
+In-Reply-To: <182354@nixpkgs.nixlore.dev>
+References: <182354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/fcce9cae1a10fae1795038b672d086f0dd0037d2
 X-GitHub-Login: IzumiRaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade anki-bin to 2.1.54.
-
-Mostly bug fixes and a new CSV importer:
-- https://github.com/ankitects/anki/releases/tag/2.1.53
-- https://github.com/ankitects/anki/releases/tag/2.1.54
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 7c4567e0d4bb5a54c3827ca95d1222ac5b5b39df)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182354
-base-commit: e8c3d13d00acf35b6eb098fdc6f8b020d439f566
+ pkgs/os-specific/linux/kernel/linux-5.18.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.18.nix b/pkgs/os-specific/linux/kernel/linux-5.18.nix
+index ae2406b03723..43505e9d5d10 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.18.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.18.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.18.7";
++  version = "5.18.8";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "0nsj44p1wn7ysckhv4a99ncj0a9xxhvi54v63w1047sspxjd18m1";
++    sha256 = "0dhaj1zcsr5sfg62byzvvkhm9j419px6v9v04ngcy0d0vc2yn8q8";
+   };
+ } // (args.argsOverride or { }))
