@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: xcftools-1.0.7: 2 advisories [8.8]
-Date: Tue, 05 Jul 2022 12:59:36 +0000
-Message-ID: <91020.closed.1657025976@nixpkgs.nixlore.dev>
-In-Reply-To: <91020@nixpkgs.nixlore.dev>
-References: <91020@nixpkgs.nixlore.dev>
+Subject: Re: Hardened profile may be setting unsuitable kernel parameters?
+Date: Thu, 21 Jul 2022 19:26:53 +0000
+Message-ID: <90704.c1191853262@nixpkgs.nixlore.dev>
+In-Reply-To: <90704@nixpkgs.nixlore.dev>
+References: <90704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91020
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90704#issuecomment-1191853262
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+To elaborate on the above: the parameters (that were set by me, anyway) were based on KSPP recommendations *at that time* and assumed a vanilla kernel.
+
+If we are now using a hardened patchset it seems prudent to also rely on their config defaults.  I see no particular reason to override them (and if that is needed we should probably try to change the hardened patchset upstream first).
