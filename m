@@ -1,43 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python3Packages.pytest-asyncio: 0.18.3 -> 0.19.0
-Date: Thu, 21 Jul 2022 13:48:08 +0000
-Message-ID: <182340.patch.ec150b36d025@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python3Packages.pytest-metadata: 2.0.1 -> 2.0.2
+Date: Thu, 21 Jul 2022 13:48:09 +0000
+Message-ID: <182340.patch.36655e4e236c@nixpkgs.nixlore.dev>
 In-Reply-To: <182340@nixpkgs.nixlore.dev>
 References: <182340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/ec150b36d0251dfa9a772ac9dc4686dece57e330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182340/commits/36655e4e236c9c29e0b9e8d57c83a4d617ab791d
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pytest-asyncio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pytest-metadata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-asyncio/default.nix b/pkgs/development/python-modules/pytest-asyncio/default.nix
-index 4ab6093947c4..6eac9bf333be 100644
---- a/pkgs/development/python-modules/pytest-asyncio/default.nix
-+++ b/pkgs/development/python-modules/pytest-asyncio/default.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/development/python-modules/pytest-metadata/default.nix b/pkgs/development/python-modules/pytest-metadata/default.nix
+index 057eb06ab3e0..321aacb5c704 100644
+--- a/pkgs/development/python-modules/pytest-metadata/default.nix
++++ b/pkgs/development/python-modules/pytest-metadata/default.nix
+@@ -8,13 +8,13 @@
  
  buildPythonPackage rec {
-   pname = "pytest-asyncio";
--  version = "0.18.3";
--  format = "setuptools";
-+  version = "0.19.0";
-+  format = "pyproject";
+   pname = "pytest-metadata";
+-  version = "2.0.1";
++  version = "2.0.2";
  
    disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "pytest-dev";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-eopKlDKiTvGmqcqw44MKlhvSKswKZd/VDYRpZbuyOqM=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-A8ngASbSRwY4RjanalnWBGgskZMDO50ffOf6wMNqOvA=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-XNtq7qi6kQkYHPnxScijrhQw/35EUGqPhmr4qYykYwE=";
++    sha256 = "sha256-/NL0FvFb4pWUNSezyLoWpErlpxQZOckMPcXOnRZ88qU=";
    };
  
-   outputs = [
+   nativeBuildInputs = [ setuptools-scm ];
