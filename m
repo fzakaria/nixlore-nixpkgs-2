@@ -1,168 +1,55 @@
-From: =?utf-8?b?WXVyaSBBLiBNYXJ0aW5leiBGYWxjw6Nv?= <personal.obnouncing@simplelogin.co>
+From: "Berk D. Demir" <bdd@mindcast.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] zoom.us: 5.10.{4,6} -> 5.11.1
-Date: Thu, 21 Jul 2022 16:29:03 +0000
-Message-ID: <182354.patch.940cdbde1a97@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] starlark: Patch tests to unbreak on aarch64
+Date: Thu, 21 Jul 2022 16:29:04 +0000
+Message-ID: <182354.patch.cdc1441e7b24@nixpkgs.nixlore.dev>
 In-Reply-To: <182354@nixpkgs.nixlore.dev>
 References: <182354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/940cdbde1a97df6fdce6d7c679f1e6cba5c31de1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/cdc1441e7b246383cc3a5643a1919241a386ff78
 X-GitHub-Login: IzumiRaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added pipewire to dependencies for wayland support.
-Make update script suitable for multiple systems
+Pull in the patch from the submitted pull request to upstream to fix the
+unit test data that doesn't tolerate floating point approximation.
 
-(cherry picked from commit 21074029d391634904d2f47c6a33170d214005a6)
+- Unbreaks aarch64-linux
+- Fixes the build for aarch64-darwin
+
+(cherry picked from commit 699a374e8a24edbd3296240f6da5d454e7fb3c21)
 ---
- .../zoom-us/arm64-darwin-sha.nix              |  1 +
- .../zoom-us/arm64-darwin-version.nix          |  1 +
- .../instant-messengers/zoom-us/default.nix    | 16 +++++-----
- .../instant-messengers/zoom-us/update.sh      | 30 +++++++++++++++----
- .../zoom-us/x86_64-darwin-sha.nix             |  1 +
- .../zoom-us/x86_64-darwin-version.nix         |  1 +
- .../zoom-us/x86_64-linux-sha.nix              |  1 +
- .../zoom-us/x86_64-linux-version.nix          |  1 +
- 8 files changed, 40 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-sha.nix
- create mode 100644 pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-version.nix
- create mode 100644 pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-sha.nix
- create mode 100644 pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-version.nix
- create mode 100644 pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-sha.nix
- create mode 100644 pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-version.nix
+ pkgs/development/interpreters/starlark/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-sha.nix b/pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-sha.nix
-new file mode 100644
-index 000000000000..9b4a21cb7d28
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-sha.nix
-@@ -0,0 +1 @@
-+"0cwplzza8vv4nzxf35i2p4gfnna4dpgp0ddqbpdxl8cxrikq5rji"
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-version.nix b/pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-version.nix
-new file mode 100644
-index 000000000000..4fd4c471b3cf
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-version.nix
-@@ -0,0 +1 @@
-+"5.11.1.8356"
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 06f9a2d3e8ee..7f7df91582fb 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchurl
-+, pipewire
- , makeWrapper
- , xar
- , cpio
-@@ -44,23 +45,23 @@ let
+diff --git a/pkgs/development/interpreters/starlark/default.nix b/pkgs/development/interpreters/starlark/default.nix
+index 10059b34dc2e..c61e511102d7 100644
+--- a/pkgs/development/interpreters/starlark/default.nix
++++ b/pkgs/development/interpreters/starlark/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, buildGoModule }:
++{ stdenv, lib, fetchFromGitHub, buildGoModule, fetchpatch }:
+ buildGoModule rec {
+   pname = "starlark";
+   version = "unstable-2022-03-02";
+@@ -12,10 +12,18 @@ buildGoModule rec {
  
-   # Zoom versions are released at different times for each platform
-   version = {
--    aarch64-darwin = "5.10.4.6592";
--    x86_64-darwin = "5.10.4.6592";
--    x86_64-linux = "5.10.6.3192";
-+    aarch64-darwin =import ./arm64-darwin-version.nix;
-+    x86_64-darwin = import ./x86_64-darwin-version.nix;
-+    x86_64-linux = import ./x86_64-linux-version.nix;
-    }.${system} or throwSystem;
+   vendorSha256 = "sha256-lgL5o3MQfZekZ++BNESwV0LeoTxwEZfziQAe99zm4RY=";
  
-   srcs = {
-     aarch64-darwin = fetchurl {
--       url = "https://zoom.us/client/${version}/Zoom.pkg?archType=arm64";
--       sha256 = "0jg5f9hvb67hhfnifpx5fzz65fcijldy1znlia6pqflxwci3m5rq";
-+      url = "https://zoom.us/client/${version}/Zoom.pkg?archType=arm64";
-+      sha256 = import ./arm64-darwin-sha.nix;
-     };
-     x86_64-darwin = fetchurl {
-       url = "https://zoom.us/client/${version}/Zoom.pkg";
--      sha256 = "1p83691bid8kz5mw09x6l9zvjglfszi5vbhfmbbpiqhiqcxlfz83";
-+      sha256 = import ./x86_64-darwin-sha.nix;
-     };
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
--      sha256 = "8QIkF5+875VFoGK6T0CROsqML6bJDG934c1gkuz8Klk=";
-+      sha256 = import ./x86_64-linux-sha.nix;
-     };
-   };
- 
-@@ -76,6 +77,7 @@ let
-     expat
-     libdrm
-     libGL
-+    pipewire
-     fontconfig
-     freetype
-     gtk3
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/update.sh b/pkgs/applications/networking/instant-messengers/zoom-us/update.sh
-index 3ec1cccd0d64..6d9b50252d12 100755
---- a/pkgs/applications/networking/instant-messengers/zoom-us/update.sh
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/update.sh
-@@ -1,10 +1,30 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl pup common-updater-scripts
-+#!nix-shell -i bash -p curl pup
- 
- set -eu -o pipefail
- 
--version="$(curl -Ls https://zoom.us/download\?os\=linux | \
--  pup '.linux-ver-text text{}' | \
--  awk -F'[ ().]' '{printf $2"."$3"."$4"."$6"\n"}')"
-+dirname="$(dirname "$0")"
- 
--update-source-version zoom-us "$version"
-+uname="$(uname)"
++  patches = [
++    # Fix floating point imprecision issue in the test suite.
++    # https://github.com/google/starlark-go/pull/409
++    (fetchpatch {
++      url = "https://github.com/google/starlark-go/commit/be6ed3bfcc376e5bf6fe2257ae89ddfb00d14e2c.patch";
++      sha256 = "sha256-A0tHPso6SfFn73kICcA9/5n3JHd7hMdQMGty+4L6T4k=";
++    })
++  ];
 +
-+if [[ "$uname" == "Linux" ]]; then
-+    version="$(curl -Ls https://zoom.us/download\?os\=linux | \
-+      pup '.linux-ver-text text{}' | \
-+      awk -F'[ ().]' '{printf $2"."$3"."$4"."$6"\n"}')"
-+    printf '"%s"\n' ${version} > $dirname/x86_64-linux-version.nix
-+    printf '"%s"\n' \
-+        $(nix-prefetch-url https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz) > \
-+        $dirname/x86_64-linux-sha.nix
-+elif [[ $uname == "Darwin" ]]; then
-+    # The 1st line might be empty
-+    # 2nd line is the version of the conference room application
-+    version="$(curl -Ls https://zoom.us/download\?os\=mac | \
-+      pup '.ver text{}' | \
-+      sed '/^$/d' |\
-+      head -1 | \
-+      awk -F'[ ().]' '{printf $2"."$3"."$4"."$6"\n"}')"
-+    printf '"%s"\n' ${version} > "$dirname/$(uname -m)-darwin-version.nix"
-+    printf '"%s"\n' \
-+        $(nix-prefetch-url "https://zoom.us/client/${version}/Zoom.pkg?archType=$(uname -m)") > \
-+        "$dirname/$(uname -m)-darwin-sha.nix"
-+fi
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-sha.nix b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-sha.nix
-new file mode 100644
-index 000000000000..a5ef33d28b56
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-sha.nix
-@@ -0,0 +1 @@
-+"12s4z80n1qk1vcp5vppabj6fxanm4q7pjj7mggalmjbj6984fsza"
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-version.nix b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-version.nix
-new file mode 100644
-index 000000000000..4fd4c471b3cf
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-version.nix
-@@ -0,0 +1 @@
-+"5.11.1.8356"
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-sha.nix b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-sha.nix
-new file mode 100644
-index 000000000000..c50424c7a5b0
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-sha.nix
-@@ -0,0 +1 @@
-+"1ir5akl4vrzb0b5s37s2viqisvf4sylw8rfnfj434h1q0gqz79sc"
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-version.nix b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-version.nix
-new file mode 100644
-index 000000000000..e776017ccb04
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-version.nix
-@@ -0,0 +1 @@
-+"5.11.1.3595"
+   ldflags = [ "-s" "-w" ];
+ 
+   meta = with lib; {
+-    broken = (stdenv.isLinux && stdenv.isAarch64);
+     homepage = "https://github.com/google/starlark-go";
+     description = "An interpreter for Starlark, implemented in Go";
+     license = licenses.bsd3;
