@@ -1,43 +1,48 @@
-From: "kraem" <kraem@users.noreply.github.com>
+From: "kraem" <ebrin.ronnie@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gopass: switch to go_1_18_3
-Date: Thu, 21 Jul 2022 10:35:54 +0000
-Message-ID: <182327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go_1_18_3: init
+Date: Thu, 21 Jul 2022 10:35:55 +0000
+Message-ID: <182327.patch.98090538cd73@nixpkgs.nixlore.dev>
+In-Reply-To: <182327@nixpkgs.nixlore.dev>
+References: <182327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182327/commits/98090538cd73b1898c566e897efc564e5c1bd3c3
 X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Introducing `go_1_18_3` and pinning gopass to it due to gopass being broken on go 1.18.4 (https://github.com/gopasspw/gopass/issues/2280)
-
-cc @zowoq @Mic92 @rvolosatovs @sikmir
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182327
-base-commit: a174de16edfc6aa0893530b9a95d0bd0c2a952b7
+ pkgs/top-level/all-packages.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 49772490ff0f..a63fe721c285 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13462,6 +13462,14 @@ with pkgs;
+     inherit (darwin.apple_sdk_11_0.frameworks) Security Foundation;
+   };
+ 
++  go_1_18_3 = go_1_18.overrideAttrs (_: rec {
++    version = "1.18.3";
++    src = fetchurl {
++      url = "https://go.dev/dl/go${version}.src.tar.gz";
++      sha256 = "sha256-ABI4bdy7XzNQ5AfGeZI4EdvSg/zcQhckkxYUqELsvC0=";
++    };
++  });
++
+   go = go_1_18;
+ 
+   go-junit-report = callPackage ../development/tools/go-junit-report { };
+@@ -21849,6 +21857,10 @@ with pkgs;
+     go = buildPackages.go_1_18;
+   };
+ 
++  buildGo1183Module = darwin.apple_sdk_11_0.callPackage ../development/go-modules/generic {
++    go = buildPackages.go_1_18_3;
++  };
++
+   buildGoModule = buildGo118Module;
+ 
+   go2nix = callPackage ../development/tools/go2nix { };
