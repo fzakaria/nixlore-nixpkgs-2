@@ -1,43 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] awscli: 1.22.88 -> 1.25.31
-Date: Thu, 21 Jul 2022 21:58:52 +0000
-Message-ID: <182386.patch.b1c7aeb43b4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] libcamera: 2022-01-03 -> 2022-07-15
+Date: Thu, 21 Jul 2022 21:58:53 +0000
+Message-ID: <182386.patch.b4e278209f6d@nixpkgs.nixlore.dev>
 In-Reply-To: <182386@nixpkgs.nixlore.dev>
 References: <182386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/b1c7aeb43b4b2d4e066ccc238d05395dd35a6c5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386/commits/b4e278209f6d68e5a5f8d14b8b25e35843b37cdc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes the documentation build with sphinx 5.0
 ---
- pkgs/tools/admin/awscli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libcamera/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index 4fcd39a8c46f..c997acd60ef2 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -35,17 +35,17 @@ let
- in
- with py.pkgs; buildPythonApplication rec {
-   pname = "awscli";
--  version = "1.22.88"; # N.B: if you change this, change botocore and boto3 to a matching version too
-+  version = "1.25.31"; # N.B: if you change this, change botocore and boto3 to a matching version too
+diff --git a/pkgs/development/libraries/libcamera/default.nix b/pkgs/development/libraries/libcamera/default.nix
+index 37acf1fc8f03..3841c205b7b9 100644
+--- a/pkgs/development/libraries/libcamera/default.nix
++++ b/pkgs/development/libraries/libcamera/default.nix
+@@ -10,6 +10,7 @@
+ , openssl
+ , libdrm
+ , libevent
++, libyaml
+ , lttng-ust
+ , gst_all_1
+ , gtest
+@@ -22,12 +23,12 @@
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fwbejwcT4piC8Zr6+ubxMd+TuF9O4icOentI2GlhYrc=";
-+    hash = "sha256-z5FA8Xmv8Abqh/ckYB5Bcgwrnd0FlHJQJi562tLZ3hE=";
+ stdenv.mkDerivation {
+   pname = "libcamera";
+-  version = "unstable-2022-01-03";
++  version = "unstable-2022-07-15";
+ 
+   src = fetchgit {
+     url = "https://git.libcamera.org/libcamera/libcamera.git";
+-    rev = "1db1e31e664c1f613dc964d8519fe75d67b154b6";
+-    hash = "sha256-pXYPIU9xDWA870Gp1Jgizi5xnUHRvTqEq/ofFXdVZdg=";
++    rev = "e9b6b362820338d0546563444e7b1767f5c7044c";
++    hash = "sha256-geqFcMBHcVe7dPdVOal8V2pVItYUdoC+5isISqRG4Wc=";
    };
  
-   # https://github.com/aws/aws-cli/issues/4837
    postPatch = ''
-     substituteInPlace setup.py \
--      --replace "docutils>=0.10,<0.16" "docutils>=0.10" \
-+      --replace "docutils>=0.10,<0.17" "docutils>=0.10" \
-       --replace "rsa>=3.1.2,<4.8" "rsa<5,>=3.1.2"
-   '';
+@@ -55,6 +56,9 @@ stdenv.mkDerivation {
+     # lttng tracing
+     lttng-ust
+ 
++    # yamlparser
++    libyaml
++
+     gtest
+   ];
  
