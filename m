@@ -1,30 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ylh" <ylh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbfeeder: init at 1.0.8
-Date: Thu, 21 Jul 2022 03:29:55 +0000
-Message-ID: <180697.rc926220576@nixpkgs.nixlore.dev>
-In-Reply-To: <180697.rc922613912@nixpkgs.nixlore.dev>
-References: <180697@nixpkgs.nixlore.dev> <180697.rc922613912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] moltenvk: refactor, update, and fix breakage
+Date: Thu, 21 Jul 2022 04:53:31 +0000
+Message-ID: <180988.rc926250361@nixpkgs.nixlore.dev>
+In-Reply-To: <180988.rc917983382@nixpkgs.nixlore.dev>
+References: <180988@nixpkgs.nixlore.dev> <180988.rc917983382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180697#discussion_r926220576
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180988#discussion_r926250361
+X-GitHub-Login: ylh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/rbfeeder/default.nix b/pkgs/applications/radio/rbfeeder/default.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/os-specific/darwin/moltenvk/default.nix b/pkgs/os-specific/darwin/moltenvk/default.nix
+> @@ -96,100 +83,107 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "rbfeeder";
-> +  version = "1.0.8";
+> +      -lSPIRV-Tools-opt \
+> +      -lspirv-cross-msl \
+> +      -lspirv-cross-core \
+> +      -lspirv-cross-glsl"
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "airnavsystems";
-> +    repo = pname;
-> +    rev = "17a5f65da1b9ca1a01c636eb728ea6db9010b708";
+>      pushd MoltenVKShaderConverter
+> -      /usr/bin/xcodebuild build \
+> +      xcodebuild build \
 
-If the repo does not provide tagged snapshots, then it is impossible indeed.
-
-It evokes another question: how do you know or infer this `version =  1.0.8` for this software?
-Usually when using raw `rev`s, we put `version = unstable-YYYY-MM-DD` indicating the date the code was created.
+indenting between `pushd` and `popd` is a widely-accepted convention; it visually reinforces that those operations are going on elsewhere than the top level's working directory
