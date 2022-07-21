@@ -1,55 +1,35 @@
-From: "Berk D. Demir" <bdd@mindcast.org>
+From: "Wanja Hentze" <wanja.hentze@bevuta.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] starlark: Patch tests to unbreak on aarch64
-Date: Thu, 21 Jul 2022 16:29:04 +0000
-Message-ID: <182354.patch.cdc1441e7b24@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] php74: 7.4.29 -> 7.4.30
+Date: Thu, 21 Jul 2022 16:29:05 +0000
+Message-ID: <182354.patch.f8520376f3d7@nixpkgs.nixlore.dev>
 In-Reply-To: <182354@nixpkgs.nixlore.dev>
 References: <182354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/cdc1441e7b246383cc3a5643a1919241a386ff78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182354/commits/f8520376f3d76eadaee3248cc1ff9ca64e5cddc2
 X-GitHub-Login: IzumiRaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pull in the patch from the submitted pull request to upstream to fix the
-unit test data that doesn't tolerate floating point approximation.
-
-- Unbreaks aarch64-linux
-- Fixes the build for aarch64-darwin
-
-(cherry picked from commit 699a374e8a24edbd3296240f6da5d454e7fb3c21)
+Fixes https://nvd.nist.gov/vuln/detail/CVE-2022-31625 and https://nvd.nist.gov/vuln/detail/CVE-2022-31626.
+Changelog: https://www.php.net/ChangeLog-7.php#7.4.30
 ---
- pkgs/development/interpreters/starlark/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/php/7.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/starlark/default.nix b/pkgs/development/interpreters/starlark/default.nix
-index 10059b34dc2e..c61e511102d7 100644
---- a/pkgs/development/interpreters/starlark/default.nix
-+++ b/pkgs/development/interpreters/starlark/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, buildGoModule }:
-+{ stdenv, lib, fetchFromGitHub, buildGoModule, fetchpatch }:
- buildGoModule rec {
-   pname = "starlark";
-   version = "unstable-2022-03-02";
-@@ -12,10 +12,18 @@ buildGoModule rec {
+diff --git a/pkgs/development/interpreters/php/7.4.nix b/pkgs/development/interpreters/php/7.4.nix
+index 823002978785..18caae23e8da 100644
+--- a/pkgs/development/interpreters/php/7.4.nix
++++ b/pkgs/development/interpreters/php/7.4.nix
+@@ -2,8 +2,8 @@
  
-   vendorSha256 = "sha256-lgL5o3MQfZekZ++BNESwV0LeoTxwEZfziQAe99zm4RY=";
+ let
+   base = callPackage ./generic.nix (_args // {
+-    version = "7.4.29";
+-    sha256 = "sha256-fd5YoCsiXCUTDG4q4su6clS7A0D3/hcpFHgXbYZvlII=";
++    version = "7.4.30";
++    sha256 = "sha256-tgG7EuU3IEabYOqBZ3bKwcBpawmIihGtI3my7ug1OG4=";
+   });
  
-+  patches = [
-+    # Fix floating point imprecision issue in the test suite.
-+    # https://github.com/google/starlark-go/pull/409
-+    (fetchpatch {
-+      url = "https://github.com/google/starlark-go/commit/be6ed3bfcc376e5bf6fe2257ae89ddfb00d14e2c.patch";
-+      sha256 = "sha256-A0tHPso6SfFn73kICcA9/5n3JHd7hMdQMGty+4L6T4k=";
-+    })
-+  ];
-+
-   ldflags = [ "-s" "-w" ];
- 
-   meta = with lib; {
--    broken = (stdenv.isLinux && stdenv.isAarch64);
-     homepage = "https://github.com/google/starlark-go";
-     description = "An interpreter for Starlark, implemented in Go";
-     license = licenses.bsd3;
+ in
