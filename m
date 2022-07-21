@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kanata: init at 1.0.5
-Date: Thu, 21 Jul 2022 23:03:17 +0000
-Message-ID: <182358.rc927164607@nixpkgs.nixlore.dev>
-In-Reply-To: <182358.rc927122876@nixpkgs.nixlore.dev>
-References: <182358@nixpkgs.nixlore.dev> <182358.rc927122876@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] obs-studio-plugins: normalized names and folders
+Date: Thu, 21 Jul 2022 23:05:17 +0000
+Message-ID: <182401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182358#discussion_r927164607
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182401
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/kanata/default.nix b/pkgs/tools/system/kanata/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    in
-> +    {
-> +      description = "A cross-platform advanced keyboard customization tool";
-> +      homepage = "https://github.com/jtroo/kanata";
-> +      license = licenses.lgpl3;
-> +      maintainers = with maintainers; [ linj ];
-> +      platforms = platforms.linux;
-> +    };
+obs-studio-plugins: normalized names and folders
 
-with here is a total no brainer and the standard way to do things.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182401
+base-commit: 77085e9b2b81942660f5e0aea364efac9d681160
