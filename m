@@ -1,32 +1,24 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Cannot build any nodePackages_latest package: ENOTCACHED
-Date: Thu, 21 Jul 2022 20:01:06 +0000
-Message-ID: <132456.c1191880274@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jul 2022 20:28:11 +0000
+Message-ID: <132456.c1191902506@nixpkgs.nixlore.dev>
 In-Reply-To: <132456@nixpkgs.nixlore.dev>
 References: <132456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132456#issuecomment-1191880274
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132456#issuecomment-1191902506
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to use `pnpm.overrideAttrs (oldAttrs: { <...> })` to override `dontNpmInstall` in the derivation, which seemed to work on my machine:
+@lilyinstarlight Thanks for your help. Regardless of whether I use `pnpm.override` or `pnpm.overrideAttrs`, the `pnpm` executable doesn't appear in my Nix shell:
+
+```sh
+bash-5.1$ pnpm
+pnpm: command not found
+bash-5.1$ which pnpm
+bash-5.1$ 
 ```
-[I] lily@bina ~> nix repl
-Welcome to Nix 2.10.3. Type :? for help.
 
-nix-repl> :lf nixpkgs
-Added 12 variables.
-
-nix-repl> :b legacyPackages.x86_64-linux.nodePackages_latest.pnpm.overrideAttrs (oldAttrs: {
-            dontNpmInstall = true;
-          })
-
-This derivation produced the following outputs:
-  out -> /nix/store/2qhhwzi2m8jhz0x7jfszcx808wfldalm-pnpm-7.3.0
-[3 built, 2 copied (90.1 MiB), 47.4 MiB DL]
-nix-repl>
-```
-Does that help?
+To be clear, I believe that `pnpm` is being built correctly, and doesn't even require the `dontNpmInstall` in the first place, it's just that the binary isn't being installed in the derivation's `bin/` directory. My issue is perhaps more germane to https://github.com/NixOS/nixpkgs/issues/145432, though it's not clear to me whether these 2 issues have the same root cause.
