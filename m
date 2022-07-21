@@ -1,70 +1,41 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] deno: allow for the build of libtcc.a on darwin
-Date: Thu, 21 Jul 2022 08:18:27 +0000
-Message-ID: <182311.patch.817a35be0bfc@nixpkgs.nixlore.dev>
-In-Reply-To: <182311@nixpkgs.nixlore.dev>
-References: <182311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] werf: 1.2.128 -> 1.2.138
+Date: Thu, 21 Jul 2022 08:24:08 +0000
+Message-ID: <182313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182311/commits/817a35be0bfcb9d29146ef89a2d927a315c67f3e
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182313
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the rest of the build is broken libtcc.a actually builds fine on
-darwin systems and deno_ffi can link to it and work perfectly fine
----
- pkgs/development/web/deno/default.nix | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+Also, remove gitUpdater so that r-ryantm would work and add a version test.
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index eedf747c21ff..a28b0dba4b62 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -15,18 +15,6 @@
- , librusty_v8 ? callPackage ./librusty_v8.nix { }
- }:
- 
--let
--  libtcc = tinycc.overrideAttrs (oa: {
--    makeFlags = [ "libtcc.a" ];
--    # tests want tcc binary
--    doCheck = false;
--    outputs = [ "out" ];
--    installPhase = ''
--      mkdir -p $out/lib/
--      mv libtcc.a $out/lib/
--    '';
--  });
--in
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
-   version = "1.25.1";
-@@ -58,6 +46,19 @@ rustPlatform.buildRustPackage rec {
-   # The deno_ffi package currently needs libtcc.a on linux and macos and will try to compile it at build time
-   # To avoid this we point it to our copy (dir)
-   # In the future tinycc will be replaced with asm
-+  libtcc = tinycc.overrideAttrs (oa: {
-+    makeFlags = [ "libtcc.a" ];
-+    # tests want tcc binary
-+    doCheck = false;
-+    outputs = [ "out" ];
-+    installPhase = ''
-+      mkdir -p $out/lib/
-+      mv libtcc.a $out/lib/
-+    '';
-+    # building the whole of tcc on darwin is broken in nixpkgs
-+    # but just building libtcc.a works fine so mark this as unbroken
-+    meta.broken = false;
-+  });
-   TCC_PATH = "${libtcc}/lib";
- 
-   # Tests have some inconsistencies between runs with output integration tests
-@@ -101,6 +102,5 @@ rustPlatform.buildRustPackage rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ jk ];
-     platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
--    broken = stdenv.isDarwin; # currently fail to build tinycc on darwin in nixpkgs
-   };
- }
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182313
+base-commit: 8ad9860b50370b585a248c1b938cbd0d12afe1c2
