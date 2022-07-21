@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcc: pass --with-build-sysroot=/
-Date: Thu, 21 Jul 2022 00:14:01 +0000
-Message-ID: <181943.rc926147369@nixpkgs.nixlore.dev>
-In-Reply-To: <181943.patch.34636efceda7@nixpkgs.nixlore.dev>
-References: <181943@nixpkgs.nixlore.dev> <181943.patch.34636efceda7@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jul 2022 00:17:35 +0000
+Message-ID: <181943.rc926148635@nixpkgs.nixlore.dev>
+In-Reply-To: <181943.rc926147369@nixpkgs.nixlore.dev>
+References: <181943@nixpkgs.nixlore.dev> <181943.rc926147369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181943#discussion_r926147369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181943#discussion_r926148635
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      # as a native case.
 > +      "--with-build-sysroot=/"
 
-```suggestion
-    ] ++ lib.optionals (buildPlatform != hostPlatform) [
-      "--with-build-sysroot=/"
-```
+I don't think my formal approval matters here, but this is my only remaining concern with this PR -- other than this (which I think was a typo?) everything LGTM.
 
-Your original PR 4e7037168475458af2a4e30012f579adcda60ca9 had `lib.optionals (buildPlatform != hostPlatform ...`, but that conditional seems to be missing from dd1215865e1fccdedf099dd20cb0610a5c9cc8be.  Was that intentional?
+Sorry for dragging out the review for so long.  Thank you again for untangling this!
