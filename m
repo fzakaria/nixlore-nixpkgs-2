@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release: remove out-dated attributes
-Date: Mon, 18 Jul 2022 11:55:18 +0000
-Message-ID: <163053.closed.1658145318@nixpkgs.nixlore.dev>
-In-Reply-To: <163053@nixpkgs.nixlore.dev>
-References: <163053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/glusterfs: exclude hook "S10selinux-label-brick.sh"
+Date: Thu, 21 Jul 2022 20:15:00 +0000
+Message-ID: <162689.merged.1658434500@nixpkgs.nixlore.dev>
+In-Reply-To: <162689@nixpkgs.nixlore.dev>
+References: <162689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163053
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162689
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f7f8721b1ec0d8b57ccf61212193a87441b8508e.
