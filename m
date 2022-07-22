@@ -1,38 +1,46 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tut: 1.0.13 -> 1.0.14
-Date: Fri, 22 Jul 2022 08:36:10 +0000
-Message-ID: <182442.patch.709a19ad3802@nixpkgs.nixlore.dev>
-In-Reply-To: <182442@nixpkgs.nixlore.dev>
-References: <182442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightning-loop: 0.19.1-beta -> 0.20.0-beta
+Date: Fri, 22 Jul 2022 08:40:27 +0000
+Message-ID: <182443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182442/commits/709a19ad38028cf4c4a16752752e78a257424ccb
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182443
+X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/tut/default.nix b/pkgs/applications/misc/tut/default.nix
-index 8fa43da80989..9bc97edfe481 100644
---- a/pkgs/applications/misc/tut/default.nix
-+++ b/pkgs/applications/misc/tut/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tut";
--  version = "1.0.13";
-+  version = "1.0.14";
- 
-   src = fetchFromGitHub {
-     owner = "RasmusLindroth";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-EORvIqA2bsmNUY1euUBmEYNMU02nW0doRDmTQjt15Os=";
-+    sha256 = "sha256-2zlCO73UBT2E94+AvDdqACotWFna6G1P+Q9VrOKxK+c=";
-   };
- 
-   vendorSha256 = "sha256-ilq1sfFY6WuNACryDGjkpF5eUTan8Y6Yt26vot9XR54=";
+No breaking changes.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+You can GPG verify the hash with [this script](https://gist.github.com/nixbitcoin/d51a554330d0ca93e3e0ed15eb21cae7). Just execute `./script 0.20.0-beta`
+Tested with the [nix-bitcoin VM test](https://gist.github.com/nixbitcoin/d53bfe64d8f3387f4e60192e1ffa7a32).
+
+@prusnak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182443
+base-commit: 3d65b5793381ee2e74dd80aba58069d9b5bb5402
