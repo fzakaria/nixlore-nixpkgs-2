@@ -1,39 +1,58 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gobject-introspection: fix .override when the wrapper is in use
-Date: Fri, 22 Jul 2022 03:22:56 +0000
-Message-ID: <182417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gobject-introspection: fix .override when the wrapper is in use
+Date: Fri, 22 Jul 2022 03:22:57 +0000
+Message-ID: <182417.patch.d2e484dba21e@nixpkgs.nixlore.dev>
+In-Reply-To: <182417@nixpkgs.nixlore.dev>
+References: <182417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182417/commits/d2e484dba21e930c97bc6ae5ad2bb0be4cf28021
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182417
-base-commit: 9a56cdb0c9519dee20f0c9e7572efd45df7c631e
+ .../gobject-introspection/wrapper.nix         | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/gobject-introspection/wrapper.nix b/pkgs/development/libraries/gobject-introspection/wrapper.nix
+index 44d31540e645..711b8aab8354 100644
+--- a/pkgs/development/libraries/gobject-introspection/wrapper.nix
++++ b/pkgs/development/libraries/gobject-introspection/wrapper.nix
+@@ -1,13 +1,22 @@
+ { lib
+ , stdenv
+ , buildPackages
+-, gobject-introspection-unwrapped
+ , targetPackages
+-}:
++, gobject-introspection-unwrapped
++, ...
++}@_args:
+ 
+ # to build, run
+-# `nix build ".#pkgsCross.aarch64-multiplatform.buildPackages.gobject-introspection"`
+-gobject-introspection-unwrapped.overrideAttrs (_previousAttrs: {
++# 'nix build ".#pkgsCross.aarch64-multiplatform.buildPackages.gobject-introspection"'
++
++let
++  # ensure that `.override` works when gobject-introspection == gobject-introspection-wrapped
++  args = builtins.removeAttrs _args [ "buildPackages" "targetPackages" "gobject-introspection-unwrapped" ];
++  # passing this stdenv to `targetPackages...` breaks due to splicing not working in `.override``
++  argsForTarget = builtins.removeAttrs args [ "stdenv" ];
++in
++
++(gobject-introspection-unwrapped.override args).overrideAttrs (_previousAttrs: {
+   pname = "gobject-introspection-wrapped";
+   postFixup = ''
+     mv $dev/bin/g-ir-compiler $dev/bin/.g-ir-compiler-wrapped
+@@ -18,7 +27,7 @@ gobject-introspection-unwrapped.overrideAttrs (_previousAttrs: {
+       export emulator=${lib.escapeShellArg (stdenv.targetPlatform.emulator buildPackages)}
+       export buildprelink="${buildPackages.prelink}/bin/prelink-rtld"
+ 
+-      export targetgir="${lib.getDev targetPackages.gobject-introspection-unwrapped}"
++      export targetgir="${lib.getDev (targetPackages.gobject-introspection-unwrapped.override argsForTarget)}"
+ 
+       substituteAll "${./wrappers/g-ir-compiler.sh}" "$dev/bin/g-ir-compiler"
+       substituteAll "${./wrappers/g-ir-scanner.sh}" "$dev/bin/g-ir-scanner"
