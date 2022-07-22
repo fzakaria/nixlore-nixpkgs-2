@@ -1,24 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "schlichtanders" <schlichtanders@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: gostatic
-Date: Fri, 22 Jul 2022 14:42:28 +0000
-Message-ID: <182477@nixpkgs.nixlore.dev>
+Subject: Re: Dolphin "Show Hidden Places" Option is greyed out
+Date: Fri, 22 Jul 2022 14:43:49 +0000
+Message-ID: <182350.c1192647243@nixpkgs.nixlore.dev>
+In-Reply-To: <182350@nixpkgs.nixlore.dev>
+References: <182350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182477
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182350#issuecomment-1192647243
+X-GitHub-Login: schlichtanders
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Gostatic is a static site generator.
-
-**Metadata**
-
-* homepage URL: https://github.com/piranha/gostatic
-* source URL: https://github.com/piranha/gostatic
-* license: ISC
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/182477
+@hqurve can you assess whether this is an upstream issue?
