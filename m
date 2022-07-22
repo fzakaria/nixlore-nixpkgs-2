@@ -1,121 +1,35 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] onefetch: minor improvements, add figsoda as a maintainer
-Date: Fri, 22 Jul 2022 22:54:51 +0000
-Message-ID: <182516.patch.b887e11ca7bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] mautrix-telegram: fix build
+Date: Fri, 22 Jul 2022 22:54:52 +0000
+Message-ID: <182516.patch.3f1bb98d9447@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/b887e11ca7bcf73f41550296a0164fa8aef20515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/3f1bb98d94475971cf6f510b2556e41a5d51f290
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* add back the zstd-pkg-config patch
-* move cmake to nativeBuildInputs
-* fix test instead of skipping it
+ZHF: #199919
 ---
- pkgs/tools/misc/onefetch/default.nix          | 33 ++++++++++++-------
- .../tools/misc/onefetch/zstd-pkg-config.patch | 26 +++++++++++++++
- 2 files changed, 47 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/tools/misc/onefetch/zstd-pkg-config.patch
+ pkgs/servers/mautrix-telegram/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/misc/onefetch/default.nix b/pkgs/tools/misc/onefetch/default.nix
-index e1d005d66431..1792dd588f0e 100644
---- a/pkgs/tools/misc/onefetch/default.nix
-+++ b/pkgs/tools/misc/onefetch/default.nix
-@@ -1,14 +1,14 @@
--{ fetchFromGitHub
-+{ lib
- , rustPlatform
--, lib
--, stdenv
-+, fetchFromGitHub
- , cmake
- , pkg-config
- , zstd
-+, stdenv
- , CoreFoundation
--, libiconv
- , libresolv
- , Security
-+, git
- }:
+diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
+index 1458a20f12f3..d52eade028b7 100644
+--- a/pkgs/servers/mautrix-telegram/default.nix
++++ b/pkgs/servers/mautrix-telegram/default.nix
+@@ -33,6 +33,11 @@ in python.pkgs.buildPythonPackage rec {
  
- rustPlatform.buildRustPackage rec {
-@@ -22,25 +22,34 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "sha256-ydRdnzOI9syfF2ox9vHA9Q0j8C7ZNb0b7CJfqUprPA0=";
-   };
+   patches = [ ./0001-Re-add-entrypoint.patch ];
  
--  cargoSha256 = "sha256-rZC1CAEWx8l1EQNRs1KAfVgGgBut1hxg6Ug4780O3dw=";
-+  cargoSha256 = "sha256-IprUSNxoojagXUO/I7WDGJMG0U541ioe4qgLT4hqmbY=";
- 
--  nativeBuildInputs = [ pkg-config ];
-+  cargoPatches = [
-+    # enable pkg-config feature of zstd
-+    ./zstd-pkg-config.patch
-+  ];
-+
-+  nativeBuildInputs = [ cmake pkg-config ];
- 
-   buildInputs = [ zstd ]
--    ++ lib.optionals stdenv.isDarwin [ CoreFoundation libiconv libresolv Security ];
-+    ++ lib.optionals stdenv.isDarwin [ CoreFoundation libresolv Security ];
- 
-   checkInputs = [
--    cmake
-+    git
-   ];
- 
--  checkFlags = [
--    "--skip=info::tests::test_style_subtitle"
--  ];
-+  preCheck = ''
-+    git init
-+    git config user.email nixbld@example.com
-+    git add .
-+    git commit -m test
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace "asyncpg>=0.20,<0.27" "asyncpg>=0.20"
 +  '';
- 
-   meta = with lib; {
-     description = "Git repository summary on your terminal";
-     homepage = "https://github.com/o2sh/onefetch";
-+    changelog = "https://github.com/o2sh/onefetch/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
--    maintainers = with maintainers; [ Br1ght0ne kloenk SuperSandro2000 ];
-+    maintainers = with maintainers; [ Br1ght0ne figsoda kloenk SuperSandro2000 ];
-   };
- }
-diff --git a/pkgs/tools/misc/onefetch/zstd-pkg-config.patch b/pkgs/tools/misc/onefetch/zstd-pkg-config.patch
-new file mode 100644
-index 000000000000..efe2482f9552
---- /dev/null
-+++ b/pkgs/tools/misc/onefetch/zstd-pkg-config.patch
-@@ -0,0 +1,26 @@
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -2039,6 +2039,7 @@ dependencies = [
-+  "tokei",
-+  "toml",
-+  "yaml-rust",
-++ "zstd",
-+ ]
-+ 
-+ [[package]]
-+@@ -3286,4 +3287,5 @@ checksum = "9fd07cbbc53846d9145dbffdf6dd09a7a0aa52be46741825f5c97bdd4f73f12b"
-+ dependencies = [
-+  "cc",
-+  "libc",
-++ "pkg-config",
-+ ]
-+--- a/Cargo.toml
-++++ b/Cargo.toml
-+@@ -58,6 +58,7 @@ time-humanize = { version = "0.1.3", features = ["time"] }
-+ tokei = "12.1.2"
-+ toml = "0.5.9"
-+ yaml-rust = "0.4.5"
-++zstd = { version = "*", features = ["pkg-config"] }
-+ 
-+ [target.'cfg(windows)'.dependencies]
-+ enable-ansi-support = "0.1.2"
++
+   propagatedBuildInputs = with python.pkgs; ([
+     ruamel-yaml
+     python-magic
