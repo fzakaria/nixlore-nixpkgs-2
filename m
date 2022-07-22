@@ -1,51 +1,42 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.LWP: 6.49 -> 6.67
-Date: Fri, 22 Jul 2022 11:25:10 +0000
-Message-ID: <182457.patch.a98d434e5ecd@nixpkgs.nixlore.dev>
-In-Reply-To: <182457@nixpkgs.nixlore.dev>
-References: <182457@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Linux kernel updates 2022-07-22
+Date: Fri, 22 Jul 2022 11:27:23 +0000
+Message-ID: <182458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182457/commits/a98d434e5ecd25e6d5fefdf90434fe59ce35aa2d
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182458
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moves test dependencies to `checkInputs` to avoid pulling in
-HTTP::Daemon, which is now a test requirement, if we're cross compiling
-as HTTP::Daemon doesn't build with perl-cross miniperl.
----
- pkgs/top-level/perl-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ec824da91468..50564d4b90f8 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -13030,12 +13030,12 @@ let
- 
-   LWP = buildPerlPackage {
-     pname = "libwww-perl";
--    version = "6.49";
-+    version = "6.67";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/O/OA/OALDERS/libwww-perl-6.49.tar.gz";
--      sha256 = "19k0cg4j4qz005a4ngy48z4r8dc99dxlpq8kvj7qnk15mvgd1r63";
-+      url = "mirror://cpan/authors/id/O/OA/OALDERS/libwww-perl-6.67.tar.gz";
-+      sha256 = "sha256-lu7ECj/QqhvYNBF75eshxDj3MJTYYaGn5XdPCxImtyM=";
-     };
--    propagatedBuildInputs = [ FileListing HTMLParser HTTPCookies HTTPDaemon HTTPNegotiate NetHTTP TryTiny WWWRobotRules ];
-+    propagatedBuildInputs = [ FileListing HTMLParser HTTPCookies HTTPNegotiate NetHTTP TryTiny WWWRobotRules ];
-     # support cross-compilation by avoiding using `has_module` which does not work in miniperl (it requires B native module)
-     postPatch = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-       substituteInPlace Makefile.PL --replace 'if has_module' 'if 0; #'
-@@ -13045,7 +13045,7 @@ let
-       description = "The World-Wide Web library for Perl";
-       license = with licenses; [ artistic1 gpl1Plus ];
-     };
--    buildInputs = [ TestFatal TestNeeds TestRequiresInternet ];
-+    checkInputs = [ HTTPDaemon TestFatal TestNeeds TestRequiresInternet ];
-   };
- 
-   LWPAuthenOAuth = buildPerlPackage {
+Updated all versions to the latest ones available.
+A draft on purpose until I have sufficiently tested the changes.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182458
+base-commit: 75feaefc59ead1d5ecf5f993050c0d52c08cb9ce
