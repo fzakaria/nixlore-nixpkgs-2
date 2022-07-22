@@ -1,12 +1,12 @@
 From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] vscode-extensions.pkief.material-icon-theme: 4.16.0 -> 4.19.0
-Date: Fri, 22 Jul 2022 17:53:39 +0000
-Message-ID: <182493.patch.920fa3031d62@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] vscode-extensions.streetsidesoftware.code-spell-checker: 2.2.5 -> 2.3.1
+Date: Fri, 22 Jul 2022 17:53:40 +0000
+Message-ID: <182493.patch.9027613f4ae4@nixpkgs.nixlore.dev>
 In-Reply-To: <182493@nixpkgs.nixlore.dev>
 References: <182493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182493/commits/920fa3031d62d1fde3970efbc8f8d039ec1bc1ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182493/commits/9027613f4ae4d20a189336543df886965a67a398
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c22e92870504..57cc9b89a7ad 100644
+index 57cc9b89a7ad..ae78faf900d4 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1915,8 +1915,8 @@ let
+@@ -2248,8 +2248,8 @@ let
          mktplcRef = {
-           name = "material-icon-theme";
-           publisher = "PKief";
--          version = "4.16.0";
--          sha256 = "sha256-AOHvWoVB26caNgEEnKBhw5Z/tRtaTSeVLkO6Rlc/kqo=";
-+          version = "4.19.0";
-+          sha256 = "1azkkp4bnd7n8v0m4325hfrr6p6ikid88xbxaanypji25pnyq5a4";
+           name = "code-spell-checker";
+           publisher = "streetsidesoftware";
+-          version = "2.2.5";
+-          sha256 = "0ayhlzh3b2mcdx6mdj00y4qxvv6mirfpnp8q5zvidm6sv3vwlcj0";
++          version = "2.3.1";
++          sha256 = "0pm9i3zw4aa4qrcqnzb9bz166rl7p6nwb81m9rqzisdc85mx4s3x";
          };
-         meta = {
-           license = lib.licenses.mit;
+         meta = with lib; {
+           changelog = "https://marketplace.visualstudio.com/items/streetsidesoftware.code-spell-checker/changelog";
