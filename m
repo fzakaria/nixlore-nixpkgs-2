@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.twisted: skip failing tests on aarch64-darwin
-Date: Fri, 22 Jul 2022 15:18:53 +0000
-Message-ID: <182482.merged.1658503133@nixpkgs.nixlore.dev>
-In-Reply-To: <182482@nixpkgs.nixlore.dev>
-References: <182482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.marks-nvim: update owner's name
+Date: Fri, 22 Jul 2022 15:29:10 +0000
+Message-ID: <182473.c1192690026@nixpkgs.nixlore.dev>
+In-Reply-To: <182473@nixpkgs.nixlore.dev>
+References: <182473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182482
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182473#issuecomment-1192690026
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as d6d2d6c6d7fcd5b71e97b9ee5f25c72f30eb9127.
+arf this is an old change I thought I had merged already. Thanks !
