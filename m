@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colloid-gtk-theme: init at 2022-07-18
-Date: Fri, 22 Jul 2022 13:50:04 +0000
-Message-ID: <182002.merged.1658497804@nixpkgs.nixlore.dev>
-In-Reply-To: <182002@nixpkgs.nixlore.dev>
-References: <182002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] criterion: 2.3.3 -> 2.4.1
+Date: Fri, 22 Jul 2022 14:04:01 +0000
+Message-ID: <181821.rc927685959@nixpkgs.nixlore.dev>
+In-Reply-To: <181821.rc922875405@nixpkgs.nixlore.dev>
+References: <181821@nixpkgs.nixlore.dev> <181821.rc922875405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181821#discussion_r927685959
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15ee3ad7670321e88ffe64b3c23cd9bd28190ced.
+> diff --git a/pkgs/development/libraries/nanopb/default.nix b/pkgs/development/libraries/nanopb/default.nix
+> @@ -27,7 +28,7 @@ stdenv.mkDerivation rec {
+>      "-DBUILD_SHARED_LIBS=ON" # generate $out/lib/libprotobuf-nanopb.so{.0,}
+>      "-DBUILD_STATIC_LIBS=ON" # generate $out/lib/libprotobuf-nanopb.a
+>      "-Dnanopb_PROTOC_PATH=${buildPackages.protobuf}/bin/protoc"
+> -  ];
+> +  ] ++ (if mallocBuild then [ "-DCMAKE_C_FLAGS=-DPB_ENABLE_MALLOC 1" ] else []);
+
+I meant lib.optionals.
