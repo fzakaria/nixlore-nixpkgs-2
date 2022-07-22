@@ -1,75 +1,48 @@
-From: "Dmitry Ivankov" <divanorama@gmail.com>
+From: "yurket" <yurket2006@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] jemalloc: fix aarch64-darwin build
-Date: Fri, 22 Jul 2022 22:55:20 +0000
-Message-ID: <182516.patch.2fa53f1a3c4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] d-seams: fix failing builds
+Date: Fri, 22 Jul 2022 22:55:21 +0000
+Message-ID: <182516.patch.28e65d6ea52b@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/2fa53f1a3c4c5e28b1e8fcd11fee3161cf757f87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/28e65d6ea52bc9164e98999c78bd025c30977a61
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch to default clang11 and apply a patch to fix tests.
+cxxopts failing to build with clang11:
 
-The issue is compiler optimizations for unused `malloc` calls
-being applied to jemalloc tests with empty `--with-jemalloc-prefix=`.
-Tests want to test bad arguments to malloc and optimization broke
-such assertions in some of tests, so patch is applied to disable
-builtin functions optimizations (only for tests code).
+  /build/source/src/include/external/cxxopts.hpp:488:42: error: no member named 'numeric_limits' in namespace 'std'
+            if (u > static_cast<U>(-std::numeric_limits<T>::min()))
 
-Fixes https://github.com/NixOS/nixpkgs/issues/152056
-
-Patch submission upstream
-https://github.com/jemalloc/jemalloc/pull/2340
+Use the patch from upstream, which updates cxxopts 2.2.0 -> 3.0.0
 ---
- pkgs/development/libraries/jemalloc/default.nix | 9 +++++++++
- pkgs/top-level/all-packages.nix                 | 6 +-----
- 2 files changed, 10 insertions(+), 5 deletions(-)
+ pkgs/applications/science/chemistry/d-seams/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
-index cb734508b340..c505dc6db55a 100644
---- a/pkgs/development/libraries/jemalloc/default.nix
-+++ b/pkgs/development/libraries/jemalloc/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, fetchpatch
- # By default, jemalloc puts a je_ prefix onto all its symbols on OSX, which
- # then stops downstream builds (mariadb in particular) from detecting it. This
- # option should remove the prefix and give us a working jemalloc.
-@@ -19,6 +20,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-LbgtHnEZ3z5xt2QCGbbf6EeJvAU3mDw7esT3GJrs/qo=";
+diff --git a/pkgs/applications/science/chemistry/d-seams/default.nix b/pkgs/applications/science/chemistry/d-seams/default.nix
+index 74260bacabcc..dc41019d364b 100644
+--- a/pkgs/applications/science/chemistry/d-seams/default.nix
++++ b/pkgs/applications/science/chemistry/d-seams/default.nix
+@@ -1,4 +1,4 @@
+-{ clangStdenv, fetchFromGitHub, catch2, rang, fmt, libyamlcpp, cmake
++{ clangStdenv, fetchFromGitHub, fetchpatch, catch2, rang, fmt, libyamlcpp, cmake
+ , eigen, lua, luaPackages, liblapack, blas, lib, boost, gsl }:
+ 
+ clangStdenv.mkDerivation rec {
+@@ -12,6 +12,13 @@ clangStdenv.mkDerivation rec {
+     sha256 = "03zhhl9vhi3rhc3qz1g3zb89jksgpdlrk15fcr8xcz8pkj6r5b1i";
    };
  
 +  patches = [
-+    # fix tests under --with-jemalloc-prefix=, see https://github.com/jemalloc/jemalloc/pull/2340
 +    (fetchpatch {
-+      url = "https://github.com/jemalloc/jemalloc/commit/d00ecee6a8dfa90afcb1bbc0858985c17bef6559.patch";
-+      hash = "sha256-N5i4IxGJ4SSAgFiq5oGRnrNeegdk2flw9Sh2mP0yl4c=";
++      name = "use_newer_cxxopts_which_builds_with_clang11.patch";
++      url = "https://github.com/d-SEAMS/seams-core/commit/f6156057e43d0aa1a0df9de67d8859da9c30302d.patch";
++      hash = "sha256-PLbT1lqdw+69lIHH96MPcGRjfIeZyb88vc875QLYyqw=";
 +    })
 +  ];
-+
-   # see the comment on stripPrefix
-   configureFlags = []
-     ++ lib.optional stripPrefix "--with-jemalloc-prefix="
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e0de8828f596..501816e95cf3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19733,11 +19733,7 @@ with pkgs;
- 
-   jbigkit = callPackage ../development/libraries/jbigkit { };
- 
--  jemalloc = callPackage ../development/libraries/jemalloc {
--    # tests fail with LLVM 11+
--    # https://github.com/jemalloc/jemalloc/issues/2091
--    stdenv = if stdenv.cc.isClang then llvmPackages_10.stdenv else stdenv;
--  };
-+  jemalloc = callPackage ../development/libraries/jemalloc { };
- 
-   jose = callPackage ../development/libraries/jose { };
+   nativeBuildInputs = [ cmake lua luaPackages.luafilesystem ];
+   buildInputs = [ fmt rang libyamlcpp eigen catch2 boost gsl liblapack blas ];
  
