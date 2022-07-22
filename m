@@ -1,23 +1,19 @@
-From: "tanshihaj" <tanshihaj@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtbase: Fix build for aarch64-darwin
-Date: Wed, 20 Jul 2022 19:36:43 +0000
-Message-ID: <180327.rc925987394@nixpkgs.nixlore.dev>
-In-Reply-To: <180327.rc924987970@nixpkgs.nixlore.dev>
-References: <180327@nixpkgs.nixlore.dev> <180327.rc924987970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalp: init at unstable-2022-03-15
+Date: Fri, 22 Jul 2022 02:21:33 +0000
+Message-ID: <180507.c1192111804@nixpkgs.nixlore.dev>
+In-Reply-To: <180507@nixpkgs.nixlore.dev>
+References: <180507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180327#discussion_r925987394
-X-GitHub-Login: tanshihaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180507#issuecomment-1192111804
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-> @@ -43,6 +43,12 @@ let
->        # Patch framework detection to support X.framework/X.tbd,
->        # extending the current support for X.framework/X.
->        ./qtbase.patch.d/0012-qtbase-tbd-frameworks.patch
-> +
-> +      (fetchurl {
+Result of `nixpkgs-review pr 180507` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-okay.jpeg
+  1 package built:
+
+- scalp
