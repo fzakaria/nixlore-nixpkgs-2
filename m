@@ -1,19 +1,15 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treemix: init at 1.13
-Date: Fri, 22 Jul 2022 03:10:48 +0000
-Message-ID: <181954.c1192134248@nixpkgs.nixlore.dev>
-In-Reply-To: <181954@nixpkgs.nixlore.dev>
-References: <181954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spdlog: enable static build through arguments
+Date: Fri, 22 Jul 2022 03:20:17 +0000
+Message-ID: <181779.c1192138880@nixpkgs.nixlore.dev>
+In-Reply-To: <181779@nixpkgs.nixlore.dev>
+References: <181779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181954#issuecomment-1192134248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181779#issuecomment-1192138880
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 181954` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- treemix
+LGTM
