@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/minidlna: convert to structural settings
-Date: Fri, 15 Jul 2022 19:28:40 +0000
-Message-ID: <131261.c1185842876@nixpkgs.nixlore.dev>
-In-Reply-To: <131261@nixpkgs.nixlore.dev>
-References: <131261@nixpkgs.nixlore.dev>
+Subject: Re: $language.withoutPackages
+Date: Fri, 22 Jul 2022 13:30:20 +0000
+Message-ID: <131334.c1192577160@nixpkgs.nixlore.dev>
+In-Reply-To: <131334@nixpkgs.nixlore.dev>
+References: <131334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131261#issuecomment-1185842876
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131334#issuecomment-1192577160
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @bb2020 :sparkles:
+the package that are bundled into python itself are expected by many packages to just exist and are almost never checked if they don't exist.
