@@ -1,28 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jupyterlab: 3.4.3 -> 3.4.4
-Date: Fri, 22 Jul 2022 07:39:46 +0000
-Message-ID: <182435.c1192279874@nixpkgs.nixlore.dev>
-In-Reply-To: <182435@nixpkgs.nixlore.dev>
-References: <182435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kanata: init at 1.0.5
+Date: Fri, 22 Jul 2022 07:44:23 +0000
+Message-ID: <182358.rc927382357@nixpkgs.nixlore.dev>
+In-Reply-To: <182358.patch.018dadc99212@nixpkgs.nixlore.dev>
+References: <182358@nixpkgs.nixlore.dev> <182358.patch.018dadc99212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182435#issuecomment-1192279874
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182358#discussion_r927382357
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 182435` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/system/kanata/default.nix b/pkgs/tools/system/kanata/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  buildInputs = [ libevdev ];
+> +
+> +  meta = with lib; {
+> +    description = "A cross-platform advanced keyboard customization tool";
+> +    homepage = "https://github.com/jtroo/kanata";
+> +    license = licenses.lgpl3;
 
-  1 package marked as broken and skipped:
-
-- manim
-
-  6 packages built:
-
-- python310Packages.jupyterlab
-- python310Packages.jupyterlab-lsp
-- python310Packages.jupytext
-- python39Packages.jupyterlab
-- python39Packages.jupyterlab-lsp
-- python39Packages.jupytext
+You need to also change that according to [this](https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206).
