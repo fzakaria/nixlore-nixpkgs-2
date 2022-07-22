@@ -1,45 +1,89 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "B4rc1" <0b4rc1@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] Revert "unifi-poller: 2.1.3 -> 2.1.7"
-Date: Fri, 22 Jul 2022 22:55:44 +0000
-Message-ID: <182516.patch.943aca528852@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] ulauncher: 5.12.1 -> 5.15.0
+Date: Fri, 22 Jul 2022 22:55:45 +0000
+Message-ID: <182516.patch.ee186964f503@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/943aca528852533f23c6c49ed52c25e98d7fe1f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/ee186964f503916e1c3eab8581fb1d7f80df2974
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 2efa9c8133d221b96e46fb17e7ff668068968500.
-
-Fixes #201388.
 ---
- pkgs/servers/monitoring/unifi-poller/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/ulauncher/default.nix    |  9 +++++----
+ pkgs/applications/misc/ulauncher/fix-path.patch | 11 +++++------
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/unifi-poller/default.nix b/pkgs/servers/monitoring/unifi-poller/default.nix
-index e2e55308d996..83140c81f637 100644
---- a/pkgs/servers/monitoring/unifi-poller/default.nix
-+++ b/pkgs/servers/monitoring/unifi-poller/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
+index 5890ec59acfc..c4b838beed99 100644
+--- a/pkgs/applications/misc/ulauncher/default.nix
++++ b/pkgs/applications/misc/ulauncher/default.nix
+@@ -16,15 +16,16 @@
+ , wmctrl
+ , xvfb-run
+ , librsvg
++, libX11
+ }:
  
- buildGoModule rec {
-   pname = "unifi-poller";
--  version = "2.1.7";
-+  version = "2.1.3";
+ python3Packages.buildPythonApplication rec {
+   pname = "ulauncher";
+-  version = "5.12.1";
++  version = "5.15.0";
  
-   src = fetchFromGitHub {
-     owner = "unifi-poller";
-     repo = "unifi-poller";
-     rev = "v${version}";
--    sha256 = "sha256-79aBqYS8B+gIqmhu/UIA7g+FvTS/68qsK7qi5MGH10k=";
-+    sha256 = "sha256-xh9s1xAhIeEmeDprl7iPdE6pxmxZjzgMvilobiIoJp0=";
+   src = fetchurl {
+     url = "https://github.com/Ulauncher/Ulauncher/releases/download/${version}/ulauncher_${version}.tar.gz";
+-    sha256 = "sha256-Fd3IOCEeXGV8zGd/8SzrWRsSsZRVePnsDaX8WrBrCOQ=";
++    sha256 = "sha256-1Qo6ffMtVRtZDPCHvHEl7T0dPdDUxP4TP2hkSVSdQpo";
    };
  
--  vendorSha256 = "sha256-WVYQ3cZOO+EyJRTFcMjziDHwqqinm1IvxvSLuHTaqT8=";
-+  vendorSha256 = "sha256-HoYgBKTl9HIMVzzzNYtRrfmqb7HCpPHVPeR4gUXneWk=";
+   nativeBuildInputs = with python3Packages; [
+@@ -36,7 +37,6 @@ python3Packages.buildPythonApplication rec {
+   ];
  
-   ldflags = [
-     "-w" "-s"
+   buildInputs = [
+-    gdk-pixbuf
+     glib
+     gnome.adwaita-icon-theme
+     gtk3
+@@ -71,7 +71,6 @@ python3Packages.buildPythonApplication rec {
+ 
+   patches = [
+     ./fix-path.patch
+-    ./0001-Adjust-get_data_path-for-NixOS.patch
+     ./fix-extensions.patch
+   ];
+ 
+@@ -108,6 +107,8 @@ python3Packages.buildPythonApplication rec {
+     makeWrapperArgs+=(
+      "''${gappsWrapperArgs[@]}"
+      --prefix PATH : "${lib.makeBinPath [ wmctrl ]}"
++     --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libX11 ]}"
++     --prefix WEBKIT_DISABLE_COMPOSITING_MODE : "1"
+     )
+   '';
+ 
+diff --git a/pkgs/applications/misc/ulauncher/fix-path.patch b/pkgs/applications/misc/ulauncher/fix-path.patch
+index 2936df65194e..bb5b8e38d331 100644
+--- a/pkgs/applications/misc/ulauncher/fix-path.patch
++++ b/pkgs/applications/misc/ulauncher/fix-path.patch
+@@ -2,12 +2,11 @@ diff --git a/setup.py b/setup.py
+ index 3616104..e9bbfda 100755
+ --- a/setup.py
+ +++ b/setup.py
+-@@ -112,7 +112,7 @@ class InstallAndUpdateDataDirectory(DistUtilsExtra.auto.install_auto):
+-         DistUtilsExtra.auto.install_auto.run(self)
+- 
+-         target_data = '/' + os.path.relpath(self.install_data, self.root) + '/'
++@@ -94,7 +94,7 @@
++         # Root is undefined if not installing into an alternate root
++         root = self.root or "/"
++         target_data = '/' + os.path.relpath(self.install_data, root) + '/'
+ -        target_pkgdata = target_data + 'share/ulauncher/'
+ +        target_pkgdata = '@out@/share/ulauncher/'
+          target_scripts = '/' + os.path.relpath(self.install_scripts,
+-                                                self.root) + '/'
+- 
++                                                root) + '/'
