@@ -1,70 +1,47 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.pipenv-poetry-migrate: 0.2.0 -> 0.2.1
-Date: Fri, 22 Jul 2022 22:55:24 +0000
-Message-ID: <182516.patch.92db6de76fcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3Packages.reorder-python-imports: 3.8.1 -> 3.8.5
+Date: Fri, 22 Jul 2022 22:55:25 +0000
+Message-ID: <182516.patch.24a9b1154e78@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/92db6de76fcce76ce5703b24e18ac89b7b48da4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/24a9b1154e78fc2854c6959584a54ddcd08cd520
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/yhino/pipenv-poetry-migrate/releases/tag/v0.2.1
-
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- .../pipenv-poetry-migrate/default.nix         | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ .../python-modules/reorder-python-imports/default.nix       | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-index 6f359d3bc9a7..7cbbb859e0ae 100644
---- a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-+++ b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-@@ -2,31 +2,36 @@
+diff --git a/pkgs/development/python-modules/reorder-python-imports/default.nix b/pkgs/development/python-modules/reorder-python-imports/default.nix
+index 795a3168c82f..d238ea39947f 100644
+--- a/pkgs/development/python-modules/reorder-python-imports/default.nix
++++ b/pkgs/development/python-modules/reorder-python-imports/default.nix
+@@ -2,21 +2,19 @@
  , buildPythonPackage
  , fetchFromGitHub
  , pytestCheckHook
-+, pythonOlder
- , poetry
--, rich
-+, typer
- , setuptools
+-, pythonOlder
+ , aspy-refactor-imports
+ , classify-imports
  }:
  
  buildPythonPackage rec {
--  version = "0.2.0";
-+  version = "0.2.1";
-   pname = "pipenv-poetry-migrate";
-   format = "pyproject";
-+  disabled = pythonOlder "3.7";
+   pname = "reorder-python-imports";
+-  version = "3.8.1";
+-  disabled = pythonOlder "3.7";
++  version = "3.8.5";
  
    src = fetchFromGitHub {
-     owner = "yhino";
-     repo = "pipenv-poetry-migrate";
--    rev = "v${version}";
--    hash = "sha256-2/e6uGwpUvzxXlz+51gUriE054bgNeJNyLDCIyiGflM=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-aP8bzWFUzAZrEsz8pYL2y5c7GaUjWG5GA+cc4/tGPZk=";
+     owner = "asottile";
+     repo = "reorder_python_imports";
+     rev = "v${version}";
+-    hash = "sha256-CLC9dfNSYqEBZB2fP34jpA/4cxm0HZzjo/e7Yn8XPFc=";
++    hash = "sha256-p/yhvPd2U5QSGBJFUjdy1Nmt83p8JGm2f0qKiXSjN30=";
    };
  
-+    nativeBuildInputs = [
-+    setuptools
-+  ];
-+
    propagatedBuildInputs = [
-     poetry
--    rich
--    setuptools
-+    typer
-   ];
- 
-   postPatch = ''
--  substituteInPlace pyproject.toml --replace 'rich = "^9.6.1"' 'rich = ">9"'
-+  substituteInPlace pyproject.toml --replace 'typer = "^0.4.0"' 'typer = ">=0.4"'
-   '';
- 
-   checkInputs = [
