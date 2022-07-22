@@ -1,50 +1,38 @@
-From: =?utf-8?q?Sebastian_Reu=C3=9Fe?= <seb@schattenkopie.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] nixos/shells: support defining aliases beginning with a dash or plus
-Date: Fri, 22 Jul 2022 22:55:18 +0000
-Message-ID: <182516.patch.5d3a0bf1e9f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] yq-go: 4.30.1 -> 4.30.4
+Date: Fri, 22 Jul 2022 22:55:19 +0000
+Message-ID: <182516.patch.3fdfaa302040@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/5d3a0bf1e9f9ed3dacc3b48b83e315bdd0049361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/3fdfaa30204053ec9c597d8d5c8ff8c9810cfd1d
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both Zsh and Bash support aliases that begin with characters also used to
-indicate options to the “alias” built-in command, as long as the alias
-definition is preceeded by a double dash.
-
-This allows, e.g, for “alias -- +x=chmod +x”.
 ---
- nixos/modules/programs/bash/bash.nix | 2 +-
- nixos/modules/programs/zsh/zsh.nix   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/yq-go/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
-index 249e99ddc472..286faeadc489 100644
---- a/nixos/modules/programs/bash/bash.nix
-+++ b/nixos/modules/programs/bash/bash.nix
-@@ -12,7 +12,7 @@ let
-   cfg = config.programs.bash;
+diff --git a/pkgs/development/tools/yq-go/default.nix b/pkgs/development/tools/yq-go/default.nix
+index 7493c5233a27..6b38664b4b81 100644
+--- a/pkgs/development/tools/yq-go/default.nix
++++ b/pkgs/development/tools/yq-go/default.nix
+@@ -2,13 +2,13 @@
  
-   bashAliases = concatStringsSep "\n" (
--    mapAttrsFlatten (k: v: "alias ${k}=${escapeShellArg v}")
-+    mapAttrsFlatten (k: v: "alias -- ${k}=${escapeShellArg v}")
-       (filterAttrs (k: v: v != null) cfg.shellAliases)
-   );
+ buildGoModule rec {
+   pname = "yq-go";
+-  version = "4.30.1";
++  version = "4.30.4";
  
-diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-index 29790e0dd759..cb55717b588a 100644
---- a/nixos/modules/programs/zsh/zsh.nix
-+++ b/nixos/modules/programs/zsh/zsh.nix
-@@ -12,7 +12,7 @@ let
-   opt = options.programs.zsh;
+   src = fetchFromGitHub {
+     owner = "mikefarah";
+     repo = "yq";
+     rev = "v${version}";
+-    sha256 = "sha256-S4O/5iqX7P6oCONLHu/PucATVVJf2lgae1YtZmJCuns=";
++    sha256 = "sha256-8tCxmcg2FW8OyYQmsoEkhtLJn0V/1u5uw+Er7kWlqcM=";
+   };
  
-   zshAliases = concatStringsSep "\n" (
--    mapAttrsFlatten (k: v: "alias ${k}=${escapeShellArg v}")
-+    mapAttrsFlatten (k: v: "alias -- ${k}=${escapeShellArg v}")
-       (filterAttrs (k: v: v != null) cfg.shellAliases)
-   );
- 
+   vendorSha256 = "sha256-L3l6wH4bR1/R6MtQTHYsyRE5E/EPnpNwa310zUONo+s=";
