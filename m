@@ -1,50 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs-16_x: 16.15.0 -> 16.16.0
-Date: Fri, 22 Jul 2022 05:46:05 +0000
-Message-ID: <182431.patch.37580d618705@nixpkgs.nixlore.dev>
-In-Reply-To: <182431@nixpkgs.nixlore.dev>
-References: <182431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psipred: init at 4.0
+Date: Fri, 22 Jul 2022 05:54:48 +0000
+Message-ID: <182336.rc927313608@nixpkgs.nixlore.dev>
+In-Reply-To: <182336.rc927131507@nixpkgs.nixlore.dev>
+References: <182336@nixpkgs.nixlore.dev> <182336.rc927131507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182431/commits/37580d6187057ee9a8fbce185f4b6e6e708a2316
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182336#discussion_r927313608
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v16.15.1
-https://github.com/nodejs/node/releases/tag/v16.16.0
----
- pkgs/development/web/nodejs/v16.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/science/biology/psipred/default.nix b/pkgs/applications/science/biology/psipred/default.nix
+> @@ -0,0 +1,41 @@
+> +{ lib, stdenv, fetchFromGitHub, blast, tcsh, dbPath ? "uniref90.fasta", }:
 
-diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
-index 2f044b44f213..89b6c3e43631 100644
---- a/pkgs/development/web/nodejs/v16.nix
-+++ b/pkgs/development/web/nodejs/v16.nix
-@@ -1,4 +1,4 @@
--{ callPackage, openssl, python3, enableNpm ? true }:
-+{ callPackage, openssl, python3, fetchpatch, enableNpm ? true }:
- 
- let
-   buildNodejs = callPackage ./nodejs.nix {
-@@ -8,9 +8,17 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "16.15.0"; # Do not upgrade until #176127 is solved
--    sha256 = "sha256-oPgS78Q/eDIeygiVeWCkj15r+XAE1QWMjdOwPGRupPc=";
-+    version = "16.16.0";
-+    sha256 = "sha256-FFFR7/Oyql6+czhACcUicag3QK5oepPJjGKM19UnNus=";
-     patches = [
-       ./disable-darwin-v8-system-instrumentation.patch
-+      # Fix npm silently fail without a HOME directory https://github.com/npm/cli/issues/4996
-+      (fetchpatch {
-+        url = "https://github.com/npm/cli/commit/9905d0e24c162c3f6cc006fa86b4c9d0205a4c6f.patch";
-+        sha256 = "sha256-RlabXWtjzTZ5OgrGf4pFkolonvTDIPlzPY1QcYDd28E=";
-+        includes = [ "deps/npm/lib/npm.js" "deps/npm/lib/utils/log-file.js" ];
-+        stripLen = 1;
-+        extraPrefix = "deps/npm/";
-+      })
-     ];
-   }
+The default value is not important.
+> The default is to assume that the program is installed in the current directory - this is probably NOT what you want!
+https://github.com/psipred/psipred/blob/5f68ee34f4b23daae6d1fea0b7a450ba40871e8b/README#L43
+
+Is it appropriate to remove `dbPath` from the input and replace the variable ${dbPath} with the environment variable $dbpath as follows?
+
+```diff
+- { lib, stdenv, fetchFromGitHub, blast, tcsh, dbPath ? "uniref90.fasta", }:
++ { lib, stdenv, fetchFromGitHub, blast, tcsh, }:
+```
+
+```diff
+- postPatch = ''
+-     substituteInPlace ./BLAST+/runpsipredplus \
+-       --replace "uniref90filt" "${dbPath}" \
++ postPatch = ''
++     substituteInPlace ./BLAST+/runpsipredplus \
++       --replace "uniref90filt" '"$dbpath"'  \
+```
