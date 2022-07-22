@@ -1,15 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kotatogram-desktop fails to start while loading shared libraries
-Date: Fri, 22 Jul 2022 07:08:31 +0000
-Message-ID: <182426.c1192256455@nixpkgs.nixlore.dev>
-In-Reply-To: <182426@nixpkgs.nixlore.dev>
-References: <182426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdigidocpp: 3.14.8 -> 3.14.10
+Date: Fri, 22 Jul 2022 07:10:15 +0000
+Message-ID: <182338.merged.1658473815@nixpkgs.nixlore.dev>
+In-Reply-To: <182338@nixpkgs.nixlore.dev>
+References: <182338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182426#issuecomment-1192256455
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182338
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The right fix would be moving all tg_owt buildInputs to propagatedBuildInputs I guess as it's a static library
+Merged into master as 500728e3c064a846dd003c01d5bb67a107cc8efe.
