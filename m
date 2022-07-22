@@ -1,26 +1,26 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Fri, 22 Jul 2022 09:59:13 +0000
-Message-ID: <169116.rc927497092@nixpkgs.nixlore.dev>
-In-Reply-To: <169116.rc927472306@nixpkgs.nixlore.dev>
-References: <169116@nixpkgs.nixlore.dev> <169116.rc927472306@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jul 2022 10:00:02 +0000
+Message-ID: <169116.rc927497803@nixpkgs.nixlore.dev>
+In-Reply-To: <169116.rc927474347@nixpkgs.nixlore.dev>
+References: <169116@nixpkgs.nixlore.dev> <169116.rc927474347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r927497092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r927497803
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/initrd-ssh.nix b/nixos/modules/system/boot/initrd-ssh.nix
-> @@ -33,8 +35,9 @@ in
->      };
+> diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+> @@ -135,6 +127,13 @@ let
+>    };
 >  
->      shell = mkOption {
-> -      type = types.str;
-> -      default = "/bin/ash";
-> +      type = types.nullOr types.str;
-> +      default = null;
-> +      defaultText = ''"/bin/ash"'';
+>  in {
+> +  options.boot.initrd.environment.etc = mkOption {
+> +    description = "Set of files that have to be linked in /etc";
+> +    visible = false;
+> +    default = {};
+> +    type = options.environment.etc.type;
 
-Yes we do. The default text is supposed to be a valid expression for the option.
+This is going to need some tweaking anyway. The `type = options.environment.etc.type` trick is dirty and for some reason it doesn't work when evaluating the manual.
