@@ -1,99 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] mpv-unwrapped: 0.34.1 -> 0.35.0
-Date: Fri, 22 Jul 2022 22:54:54 +0000
-Message-ID: <182516.patch.21e6336b4247@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] ruff: 0.0.119 -> 0.0.120
+Date: Fri, 22 Jul 2022 22:54:55 +0000
+Message-ID: <182516.patch.94e0eeca83dc@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/21e6336b4247b21e9e9d92643b702d5d6b23917b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/94e0eeca83dcdda5ea166cd6cb1810c1e4caca03
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/development/tools/ruff/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 01a2d973bf3d..05ec95d006bd 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -40,7 +40,7 @@
+diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
+index 93f499bc6734..d08f1e63e5d1 100644
+--- a/pkgs/development/tools/ruff/default.nix
++++ b/pkgs/development/tools/ruff/default.nix
+@@ -8,16 +8,16 @@
  
- , vulkanSupport ? stdenv.isLinux
-   , libplacebo
--  , shaderc
-+  , shaderc # instead of spirv-cross
-   , vulkan-headers
-   , vulkan-loader
+ rustPlatform.buildRustPackage rec {
+   pname = "ruff";
+-  version = "0.0.119";
++  version = "0.0.120";
  
-@@ -55,11 +55,13 @@
- , cacaSupport        ? true,           libcaca
- , cmsSupport         ? true,           lcms2
- , dvdnavSupport      ? stdenv.isLinux, libdvdnav
-+, dvbinSupport       ? stdenv.isLinux
- , jackaudioSupport   ? false,          libjack2
- , javascriptSupport  ? true,           mujs
- , libpngSupport      ? true,           libpng
- , openalSupport      ? true,           openalSoft
- , pulseSupport       ? config.pulseaudio or stdenv.isLinux, libpulseaudio
-+, pipewireSupport    ? stdenv.isLinux, pipewire
- , rubberbandSupport  ? true,           rubberband
- , screenSaverSupport ? true,           libXScrnSaver
- , sdl2Support        ? true,           SDL2
-@@ -75,14 +77,12 @@
- , zimgSupport        ? true,           zimg
- }:
- 
--with lib;
--
- let
-   luaEnv = lua.withPackages (ps: with ps; [ luasocket ]);
- 
- in stdenv.mkDerivation rec {
-   pname = "mpv";
--  version = "0.34.1";
-+  version = "0.35.0";
- 
-   outputs = [ "out" "dev" "man" ];
- 
-@@ -90,11 +90,11 @@ in stdenv.mkDerivation rec {
-     owner = "mpv-player";
-     repo = "mpv";
+   src = fetchFromGitHub {
+     owner = "charliermarsh";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "12qxwm1ww5vhjddl8yvj1xa0n1fi9z3lmzwhaiday2v59ca0qgsk";
-+    sha256 = "sha256-U3NDSxlX4/WkoHFkOvpcwPMwfwTnSpCw0QI5yLMK08o=";
+-    sha256 = "sha256-aFyaDp7lghg1AlPB2WD4oJ85Qcj9Wwj07PMF0lbCkI8=";
++    sha256 = "sha256-7rh0xYwoWRY6D2Us6EB+AI5/PAqWqbWmTYnLk1UjYp8=";
    };
  
-   postPatch = ''
--    patchShebangs ./TOOLS/
-+    patchShebangs version.* ./TOOLS/
-   '';
+-  cargoSha256 = "sha256-LkNNKuhmRPZHQWTjfUoJSjgTVXLW6Tgg/yfhfjrEwSg=";
++  cargoSha256 = "sha256-6P1c4U70V/dP8U2K0FBf7P4BkQXf9U5AQ0IT+XEWTkw=";
  
-   NIX_LDFLAGS = lib.optionalString x11Support "-lX11 -lXext "
-@@ -119,13 +119,13 @@ in stdenv.mkDerivation rec {
-     (lib.enableFeature sixelSupport    "sixel")
-     (lib.enableFeature vaapiSupport    "vaapi")
-     (lib.enableFeature waylandSupport  "wayland")
--    (lib.enableFeature stdenv.isLinux  "dvbin")
-+    (lib.enableFeature dvbinSupport  "dvbin")
-   ] # Disable whilst Swift isn't supported
-     ++ lib.optional (!swiftSupport) "--disable-macos-cocoa-cb";
- 
-   nativeBuildInputs = [
-     addOpenGLRunpath
--    docutils
-+    docutils # for rst2man
-     perl
-     pkg-config
-     python3
-@@ -154,6 +154,7 @@ in stdenv.mkDerivation rec {
-     ++ lib.optionals javascriptSupport  [ mujs ]
-     ++ lib.optionals libpngSupport      [ libpng ]
-     ++ lib.optionals openalSupport      [ openalSoft ]
-+    ++ lib.optionals pipewireSupport    [ pipewire ]
-     ++ lib.optionals pulseSupport       [ libpulseaudio ]
-     ++ lib.optionals rubberbandSupport  [ rubberband ]
-     ++ lib.optionals screenSaverSupport [ libXScrnSaver ]
+   buildInputs = lib.optionals stdenv.isDarwin [
+     CoreServices
