@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.snowflake-sqlalchemy: 1.3.4 -> 1.4.0
-Date: Fri, 22 Jul 2022 12:57:36 +0000
-Message-ID: <182422.merged.1658494656@nixpkgs.nixlore.dev>
-In-Reply-To: <182422@nixpkgs.nixlore.dev>
-References: <182422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] siglo: init at 0.9.9
+Date: Fri, 22 Jul 2022 12:57:48 +0000
+Message-ID: <182337.r1047866995@nixpkgs.nixlore.dev>
+In-Reply-To: <182337@nixpkgs.nixlore.dev>
+References: <182337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182422
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182337#pullrequestreview-1047866995
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as feb8af0aa9032d272786460f32c9bbc065fa5d6d.
+Approved.
+
+LGTM!
+
+Reviewed-by: azahi <azahi@users.noreply.github.com>
