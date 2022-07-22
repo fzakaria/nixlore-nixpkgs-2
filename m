@@ -1,17 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss-mdns: 0.10.0 -> 0.15.1
-Date: Fri, 22 Jul 2022 02:31:35 +0000
-Message-ID: <182236.c1192116370@nixpkgs.nixlore.dev>
-In-Reply-To: <182236@nixpkgs.nixlore.dev>
-References: <182236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psipred: init at 4.0
+Date: Fri, 22 Jul 2022 02:33:28 +0000
+Message-ID: <182336.rc927239056@nixpkgs.nixlore.dev>
+In-Reply-To: <182336.rc927234105@nixpkgs.nixlore.dev>
+References: <182336@nixpkgs.nixlore.dev> <182336.rc927234105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182236#issuecomment-1192116370
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182336#discussion_r927239056
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use rebase to squash the original first commit, as explained by the docs:
+> diff --git a/pkgs/applications/science/biology/psipred/default.nix b/pkgs/applications/science/biology/psipred/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1frxpnrxkhj968k0w6r4npsn5g0jjd0bx6wmb68yqbqkns1qfrgf";
+> +  };
+> +
+> +  buildInputs = [ blast tcsh ];
+> +
+> +  prePatch = ''
 
-https://nixos.org/manual/nixpkgs/stable/#submitting-changes-hotfixing-pull-requests
+I fixed it. Thanks!
