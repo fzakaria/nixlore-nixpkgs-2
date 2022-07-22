@@ -1,17 +1,20 @@
-From: "jtroo" <jtroo@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kanata: init at 1.0.5
-Date: Fri, 22 Jul 2022 16:04:57 +0000
-Message-ID: <182358.c1192724620@nixpkgs.nixlore.dev>
-In-Reply-To: <182358@nixpkgs.nixlore.dev>
-References: <182358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd: fix 0.23.8 on darwin
+Date: Fri, 22 Jul 2022 16:14:16 +0000
+Message-ID: <182299.c1192732595@nixpkgs.nixlore.dev>
+In-Reply-To: <182299@nixpkgs.nixlore.dev>
+References: <182299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182358#issuecomment-1192724620
-X-GitHub-Login: jtroo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182299#issuecomment-1192732595
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think `cmd` should be disabled by default and enabled if desired to ensure safe defaults for users. 
+Result of `nixpkgs-review pr 182299` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Here's a hypothetical scenario. A less technical user of kanata may ask for help somewhere random or download a kanata configuration from somewhere random. This untrusted config file could have cmd enabled and have a key do a curl command to do a download and then execute malware. The less technical user probably has no need for the cmd feature and may not know that they should have compiled kanata without the cmd feature.
+  2 packages built:
+
+- mpd
+- mpd-small
