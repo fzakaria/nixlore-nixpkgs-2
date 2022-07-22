@@ -1,17 +1,15 @@
-From: "schlichtanders" <schlichtanders@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dolphin "Show Hidden Places" Option is greyed out
-Date: Fri, 22 Jul 2022 08:04:00 +0000
-Message-ID: <182350.c1192298891@nixpkgs.nixlore.dev>
-In-Reply-To: <182350@nixpkgs.nixlore.dev>
-References: <182350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: make sure all the device nodes are created in stage1
+Date: Fri, 22 Jul 2022 08:06:59 +0000
+Message-ID: <182436.merged.1658477219@nixpkgs.nixlore.dev>
+In-Reply-To: <182436@nixpkgs.nixlore.dev>
+References: <182436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182350#issuecomment-1192298891
-X-GitHub-Login: schlichtanders
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182436
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000  Please reopen,
-
-@hqurve  on my system, I don't have `Recent` and `Search for`, and it is still greyed out
+Merged into staging as ad29dc19c1fe5310e00d607f4c379010251ce034.
