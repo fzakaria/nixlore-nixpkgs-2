@@ -1,27 +1,15 @@
-From: "MatthieuBarthel" <MatthieuBarthel@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clipqr: init at 1.0.0
-Date: Fri, 22 Jul 2022 08:07:56 +0000
-Message-ID: <182222.rc927401323@nixpkgs.nixlore.dev>
-In-Reply-To: <182222.rc927140389@nixpkgs.nixlore.dev>
-References: <182222@nixpkgs.nixlore.dev> <182222.rc927140389@nixpkgs.nixlore.dev>
+Subject: Re: wasienv and wasi-sdk to build webassembly packages (wasi)
+Date: Fri, 22 Jul 2022 08:16:56 +0000
+Message-ID: <182356.c1192309539@nixpkgs.nixlore.dev>
+In-Reply-To: <182356@nixpkgs.nixlore.dev>
+References: <182356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182222#discussion_r927401323
-X-GitHub-Login: MatthieuBarthel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182356#issuecomment-1192309539
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -14720,4 +14720,13 @@
-> [...]
-> +    email = "matthieu@imatt.ch";
-> +    name = "Matthieu Barthel";
-> +    github = "MatthieuBarthel";
-> +    githubId = 435534;
-> +    keys = [{
-> +      fingerprint = "80EB 0F2B 484A BB80 7BEF  4145 BA23 F10E AADC 2E26";
-> +    }];
-> +  };
-
-oups :) thanks for the review
+It's been 1.5 years since last update to that repo, what's the maintenance status of it?
