@@ -1,20 +1,21 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: fix 0.23.8 on darwin
-Date: Fri, 22 Jul 2022 16:14:16 +0000
-Message-ID: <182299.c1192732595@nixpkgs.nixlore.dev>
-In-Reply-To: <182299@nixpkgs.nixlore.dev>
-References: <182299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kanata: init at 1.0.5
+Date: Fri, 22 Jul 2022 16:20:23 +0000
+Message-ID: <182358.c1192737625@nixpkgs.nixlore.dev>
+In-Reply-To: <182358@nixpkgs.nixlore.dev>
+References: <182358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182299#issuecomment-1192732595
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182358#issuecomment-1192737625
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 182299` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> A less technical user may ... download a kanata configuration from somewhere random
 
-  2 packages built:
+IMHO, nixpkgs users are not that less technical in general. But more security is also good.
 
-- mpd
-- mpd-small
+I'm fine with both decisions.
+
+Another question: if we gate `cmd` behind an option like `enableCmd`, is it worth providing another package in `all-packages.nix` like `kanata-with-cmd = callPackage ../tools/system/kanata { enableCmd = true; }`?
