@@ -1,29 +1,16 @@
-From: "robx" <robx@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: split runtime dependencies of static builds into a separate output
-Date: Fri, 22 Jul 2022 19:51:49 +0000
-Message-ID: <182444.rc927948529@nixpkgs.nixlore.dev>
-In-Reply-To: <182444.rc927766598@nixpkgs.nixlore.dev>
-References: <182444@nixpkgs.nixlore.dev> <182444.rc927766598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kanata: init at 1.0.5
+Date: Fri, 22 Jul 2022 19:52:00 +0000
+Message-ID: <182358.c1192889280@nixpkgs.nixlore.dev>
+In-Reply-To: <182358@nixpkgs.nixlore.dev>
+References: <182358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182444#discussion_r927948529
-X-GitHub-Login: robx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182358#issuecomment-1192889280
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -102,7 +114,17 @@ let
-> [...]
-> +         "--openssldir=etc/ssl"
-> +       else
-> +         # Separate the OPENSSLDIR into its own output, as its path will be
-> +         # compiled into 'libcrypto.a'. This makes it a runtime dependency of
-> +         # any package that statically links openssl, so we want to keep that
-> +         # output minimal. We need to prepend '/.' to the path in order to make
-> +         # it appear absolute before variable expansion, the 'prefix' would be
-> +         # prepended to it otherwise.
-
-I've tried to address this, does this make sense?
-
-(It's a bit tricky because I don't really understand what's going on here.)
+- license is updated.
+- `cmd` feature is gated by `withCmd` and is disabled by default
