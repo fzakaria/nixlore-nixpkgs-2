@@ -1,17 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clipqr: init at 1.0.0
-Date: Fri, 22 Jul 2022 09:23:02 +0000
-Message-ID: <182222.r1047634308@nixpkgs.nixlore.dev>
-In-Reply-To: <182222@nixpkgs.nixlore.dev>
-References: <182222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duktape: force link shared library against libm
+Date: Fri, 22 Jul 2022 09:23:13 +0000
+Message-ID: <182430.c1192368483@nixpkgs.nixlore.dev>
+In-Reply-To: <182430@nixpkgs.nixlore.dev>
+References: <182430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182222#pullrequestreview-1047634308
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182430#issuecomment-1192368483
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+We could also fetch the patch and filter out the other files. `fetchpatch` supports that, but I always forget how exactly to do that.
 
-You need to have only two commit messages: one for adding yourself as a maintainer, and one for initializing the package. Please squash everything else.
+Either way, sorry for breaking this and thanks for fixing it.
