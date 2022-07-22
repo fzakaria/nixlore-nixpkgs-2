@@ -1,27 +1,19 @@
-From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] furtherhance: init at 1.6.0
-Date: Fri, 22 Jul 2022 22:57:24 +0000
-Message-ID: <182405.rc928034520@nixpkgs.nixlore.dev>
-In-Reply-To: <182405.rc928023378@nixpkgs.nixlore.dev>
-References: <182405@nixpkgs.nixlore.dev> <182405.rc928023378@nixpkgs.nixlore.dev>
+Subject: Re: kmymoney fails to build
+Date: Fri, 22 Jul 2022 23:26:47 +0000
+Message-ID: <182499.c1193002412@nixpkgs.nixlore.dev>
+In-Reply-To: <182499@nixpkgs.nixlore.dev>
+References: <182499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182405#discussion_r928034520
-X-GitHub-Login: CaptainJawZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182499#issuecomment-1193002412
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/furtherance/default.nix b/pkgs/applications/misc/furtherance/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    rustPlatform.rust.cargo
-> +    rustPlatform.rust.rustc
-> +    wrapGAppsHook4
-> +  ];
-> +
-> +  buildInputs = [ dbus glib gtk4 libadwaita sqlite ];
-> +
-> +  # doCheck = true;
+Seems to be a Qt related build failure.
 
-Do you mean the # doCheck comment? or the buildInputs? the doCheck can be removed, I was just toying around with that setting.
+I don't use or maintain this package; my commit was a trivial treewide technicality.
+
+@alyssais wrote the last fix. Maybe she's interested?
