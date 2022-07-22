@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dart: 2.17.0 -> 2.17.3
-Date: Fri, 22 Jul 2022 04:13:55 +0000
-Message-ID: <177104.c1192161491@nixpkgs.nixlore.dev>
-In-Reply-To: <177104@nixpkgs.nixlore.dev>
-References: <177104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.reportlab: 3.6.9 -> 3.6.10
+Date: Fri, 22 Jul 2022 04:17:44 +0000
+Message-ID: <177425.c1192163654@nixpkgs.nixlore.dev>
+In-Reply-To: <177425@nixpkgs.nixlore.dev>
+References: <177425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177104#issuecomment-1192161491
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177425#issuecomment-1192163654
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+The current version is 3.6.11.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/560
+And please use the SRI hash format (for 3.6.11 is `sha256-BPxEIPBUiBXQYj4DHIah9/PzAD5pnZr3FIdC4tcrAko=`)
