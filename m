@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pop-launcher: init at 1.2.1
-Date: Fri, 22 Jul 2022 14:09:22 +0000
-Message-ID: <176303.rc927690921@nixpkgs.nixlore.dev>
-In-Reply-To: <176303.rc922758341@nixpkgs.nixlore.dev>
-References: <176303@nixpkgs.nixlore.dev> <176303.rc922758341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] perl: 5.34.1 -> 5.36.0, perldevel: 5.35.9 -> 5.37.0, perl-cross: 31dac3e2 -> c8760457
+Date: Fri, 22 Jul 2022 19:44:26 +0000
+Message-ID: <176320.c1192884888@nixpkgs.nixlore.dev>
+In-Reply-To: <176320@nixpkgs.nixlore.dev>
+References: <176320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176303#discussion_r927690921
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176320#issuecomment-1192884888
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pop-launcher/default.nix b/pkgs/applications/misc/pop-launcher/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  '';
-> +
-> +  cargoSha256 = "sha256-cTvrq0fH057UIx/O9u8zHMsg+psMGg1q9klV5OMxtok=";
-> +
-> +  nativeBuildInputs = [ just ];
-> +
-> +  buildPhase = ''
-> +    just
-
-looks better now
+@GrahamcOfBorg build perlPackages.DBDmysql perlPackages.IOSocketSSL
+@GrahamcOfBorg build hydra-unstable
+@GrahamcOfBorg test switchTest
