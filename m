@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcash: 5.0.0 -> 5.1.0
-Date: Fri, 22 Jul 2022 18:06:02 +0000
-Message-ID: <182392.rc927884693@nixpkgs.nixlore.dev>
-In-Reply-To: <182392.patch.5f564536bb64@nixpkgs.nixlore.dev>
-References: <182392@nixpkgs.nixlore.dev> <182392.patch.5f564536bb64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visidata: 2.8 -> 2.9.1
+Date: Fri, 22 Jul 2022 18:19:58 +0000
+Message-ID: <182415.merged.1658513998@nixpkgs.nixlore.dev>
+In-Reply-To: <182415@nixpkgs.nixlore.dev>
+References: <182415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182392#discussion_r927884693
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182415
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/zcash/default.nix b/pkgs/applications/blockchains/zcash/default.nix
-> @@ -1,19 +1,18 @@
-> [...]
-> -, makeWrapper, cargo, pkg-config, curl, coreutils, boost179, db62, hexdump
-> -, libsodium, libevent, testers, utf8cpp, util-linux, withDaemon ? true
-> -, withMining ? true, withUtils ? true, withWallet ? true, withZmq ? true, zcash
-> -, zeromq
-> +{ autoreconfHook, boost179, cargo, coreutils, curl, cxx-rs, db62, fetchFromGitHub
-> +, hexdump, lib, libevent, libsodium, makeWrapper, rust, rustPlatform, pkg-config
-> +, stdenv, testers, utf8cpp, util-linux, withDaemon ? true, withMining ? true
-> +, withUtils ? true, withWallet ? true, withZmq ? true, zcash, zeromq
-
-Do we really need all of these options? They are not really tested and likely don't fully work out of the box.
+Merged into master as 8db8ada3d0999b1549a2177d2013894e22fd733f.
