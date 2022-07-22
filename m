@@ -1,41 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pylink-square: 0.13.0 -> 0.14.1
-Date: Fri, 22 Jul 2022 17:29:37 +0000
-Message-ID: <182492.patch.95bf014f8803@nixpkgs.nixlore.dev>
-In-Reply-To: <182492@nixpkgs.nixlore.dev>
-References: <182492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: Fix build for aarch64-darwin
+Date: Fri, 22 Jul 2022 17:35:41 +0000
+Message-ID: <182367.rc927864845@nixpkgs.nixlore.dev>
+In-Reply-To: <182367.rc927068586@nixpkgs.nixlore.dev>
+References: <182367@nixpkgs.nixlore.dev> <182367.rc927068586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182492/commits/95bf014f8803e3fd3cb738ad0553bbea109914c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182367#discussion_r927864845
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylink-square/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
+> @@ -36,6 +36,13 @@ stdenv.mkDerivation rec {
+>        url = "https://github.com/oneapi-src/oneTBB/pull/833/commits/c18342ba667d1f33f5e9a773aa86b091a9694b97.patch";
+>        sha256 = "ZUExE3nsW80Z5GPWZnDNuDiHHaD1EF7qNl/G5M+Wcxg=";
+>      })
+> +
+> +    # Fixes build for aarch64-darwin
+> +    (fetchurl {
+> +      name = "aarch64-darwin.patch";
+> +      url = "https://github.com/oneapi-src/oneTBB/commit/86f6dcdc17a8f5ef2382faaef860cfa5243984fe.patch";
 
-diff --git a/pkgs/development/python-modules/pylink-square/default.nix b/pkgs/development/python-modules/pylink-square/default.nix
-index 7da521ef48fe..9de892352760 100644
---- a/pkgs/development/python-modules/pylink-square/default.nix
-+++ b/pkgs/development/python-modules/pylink-square/default.nix
-@@ -11,15 +11,15 @@
- 
- buildPythonPackage rec {
-   pname = "pylink-square";
--  version = "0.13.0";
-+  version = "0.14.1";
- 
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "square";
-     repo = "pylink";
--    rev = "v${version}";
--    hash = "sha256-SH2oxOlsX5dE8wMXpWPA/rEVrJwxJzizsOiYbwaGjLw=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-eCVNDPXtZAuzGb4ZOnjEmE1pKPOl52xRfZy+ppfxS3g=";
-   };
- 
-   propagatedBuildInputs = [ psutil six future ];
+I would suggest setting it to `https://github.com/oneapi-src/oneTBB/pull/258/commits/86f6dcdc17a8f5ef2382faaef860cfa5243984fe.patch`, this way it's bound to the exact commit, but still conveys what its original source was.
