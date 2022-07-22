@@ -1,43 +1,44 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "rambip" <rambip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clipqr: init at 1.0.0
-Date: Fri, 22 Jul 2022 09:26:30 +0000
-Message-ID: <182222.rc927469436@nixpkgs.nixlore.dev>
-In-Reply-To: <182222.rc927142331@nixpkgs.nixlore.dev>
-References: <182222@nixpkgs.nixlore.dev> <182222.rc927142331@nixpkgs.nixlore.dev>
+Subject: Re: wasienv and wasi-sdk to build webassembly packages (wasi)
+Date: Fri, 22 Jul 2022 09:34:02 +0000
+Message-ID: <182356.c1192378085@nixpkgs.nixlore.dev>
+In-Reply-To: <182356@nixpkgs.nixlore.dev>
+References: <182356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182222#discussion_r927469436
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182356#issuecomment-1192378085
+X-GitHub-Login: rambip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/clipqr/default.nix b/pkgs/applications/misc/clipqr/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    libGL
-> +    mesa
-> +    xorg.libX11.dev
-> +    xorg.libXcursor
-> +    xorg.libXext.dev
-> +    xorg.libXi
-> +    xorg.libXinerama
-> +    xorg.libXrandr
+Right, I didn't realize it was basically a wrapper around [wasi-sdk](https://github.com/WebAssembly/wasi-sdk)
 
-Something like this:
+This one is maintained, the last change was 2 months ago.
+
+I have a nix-expression for it, but I don't have the computing ressources necessary to compile it from source:
+
 ```nix
-{ lib
-, fetchFromGitHub
-, ....... etc
-, libX11
-, libXcursor
-, ..... etc
-}: ...... etc
-
-stdenv.mkDerivation rec {
-..... etc
-  buildInputs = [
-    libX11
-    libXcursor
-  ]; 
+wasi_sdk_src = pkgs.stdenv.mkDerivation {
+    name = "wasi-sdk";
+    version = "16.0";
+    dontConfigure = true;
+    buildInputs = [pkgs.clang pkgs.cmake pkgs.ninja pkgs.python3];
+    src = pkgs.fetchFromGitHub {
+        owner = "WebAssembly";
+        repo = "wasi-sdk";
+        rev = "wasi-sdk-16";
+        hash = "sha256-inHa5pps15dHT2BPD/WEoXIJ7njDlGXObx7tfZOi1/I";
+        fetchSubmodules = true;
+    };
+    buildPhase = ''
+    NINJA_FLAGS=-v make package
+    '';
+    installPhase = ''
+    mkdir -p $out
+    cp -r dist $out/bin
+    '';
+};
 ```
+
+Should I edit the issue's title ?
