@@ -1,24 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
-Date: Fri, 22 Jul 2022 12:16:31 +0000
-Message-ID: <181963.rc927593793@nixpkgs.nixlore.dev>
-In-Reply-To: <181963.patch.f117985a0fa9@nixpkgs.nixlore.dev>
-References: <181963@nixpkgs.nixlore.dev> <181963.patch.f117985a0fa9@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jul 2022 12:18:35 +0000
+Message-ID: <181963.rc927595306@nixpkgs.nixlore.dev>
+In-Reply-To: <181963.rc923959178@nixpkgs.nixlore.dev>
+References: <181963@nixpkgs.nixlore.dev> <181963.rc923959178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#discussion_r927593793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#discussion_r927595306
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12378,6 +12378,8 @@ with pkgs;
->  
->    yarn-bash-completion = callPackage ../shells/bash/yarn-completion { };
->  
-> +  ble-sh = callPackage ../shells/bash/ble.sh { };
+> diff --git a/pkgs/shells/bash/ble.sh/default.nix b/pkgs/shells/bash/ble.sh/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, stdenv, git, fetchgit }:
+> +
+> +stdenv.mkDerivation {
+> +  name = "ble.sh";
+> +  version = "0.3.3";
+> +
+> +  nativeBuildInputs = [ git ];
 
-```suggestion
-  ble-sh = callPackage ../shells/bash/ble-sh { };
-```
+> git submodule update
+
+If ble.sh works inside the store or the sandbox this will not work. If we fetch the submodules anyway we don't need git and should rather remove that line of code.
