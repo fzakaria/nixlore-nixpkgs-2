@@ -1,51 +1,38 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nheko: 0.9.3 -> 0.10.0
-Date: Fri, 22 Jul 2022 21:24:04 +0000
-Message-ID: <182507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mtxclient: 0.7.0 -> 0.8.0
+Date: Fri, 22 Jul 2022 21:24:05 +0000
+Message-ID: <182507.patch.cb608633e866@nixpkgs.nixlore.dev>
+In-Reply-To: <182507@nixpkgs.nixlore.dev>
+References: <182507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182507/commits/cb608633e866c6cefaedd02eb36d0708938cf50a
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Bump nheko to latest release, also bump up mtxclient to corresponding version.
-
-Tested working with my account including voice calls
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/182507
-
-2 packages built:
-mtxclient nheko
-```
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-//cc @rnhmjoj
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182507
-base-commit: 9bff95887026009128e29007902b4d8a51767eb3
+ pkgs/development/libraries/mtxclient/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
+index 619ed721dff2..81b84e1a11fe 100644
+--- a/pkgs/development/libraries/mtxclient/default.nix
++++ b/pkgs/development/libraries/mtxclient/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mtxclient";
+-  version = "0.7.0";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Nheko-Reborn";
+     repo = "mtxclient";
+     rev = "v${version}";
+-    sha256 = "sha256-iGw+qdw7heL5q7G0dwtl4PX2UA0Kka0FUmH610dM/00=";
++    sha256 = "sha256-SQoPeUdDNQU4qYDd8udQnIJ6PrZFtEOmf9uqnw1+fz4=";
+   };
+ 
+   postPatch = ''
