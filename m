@@ -1,42 +1,43 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] biodiff: 1.0.1 -> 1.0.3
-Date: Fri, 22 Jul 2022 23:35:22 +0000
-Message-ID: <182517.patch.0b696d8ad792@nixpkgs.nixlore.dev>
-In-Reply-To: <182517@nixpkgs.nixlore.dev>
-References: <182517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] man-db: add gzip to the executable PATH wrapper
+Date: Fri, 22 Jul 2022 23:36:39 +0000
+Message-ID: <182518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182517/commits/0b696d8ad792ee8de955f2c4e94f2ba14e3a66c4
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182518
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/biodiff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/biodiff/default.nix b/pkgs/development/tools/biodiff/default.nix
-index 340c3b736caf..839f7b1b6ccc 100644
---- a/pkgs/development/tools/biodiff/default.nix
-+++ b/pkgs/development/tools/biodiff/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "biodiff";
--  version = "1.0.1";
-+  version = "1.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "8051Enthusiast";
-     repo = "biodiff";
-     rev = "v${version}";
--    sha256 = "sha256-M1hwuIe5+quxcvFAacBkxQMiQyN6lhtWA6hEi5Buoho=";
-+    sha256 = "sha256-ZIZ6XpRuqhacpvi1kf7zvMszzbF8IvWrMlxAZnJJSxE=";
-   };
- 
--  cargoSha256 = "sha256-NIt4D2/T7Zl7rgksbQeVo6cNBt6cZkUGTJGztnp6SB0=";
-+  cargoSha256 = "sha256-/LrrHK9j6xg3J56ubM9RdkJeMn4nvpddUGMtHu2s6OE=";
- 
-   meta = with lib; {
-     description = "Hex diff viewer using alignment algorithms from biology";
+Add `gzip` to the packages to be append to `PATH` by `wrapProgram`.
+
+`gzip` is so common that we often assume everyono has it in their environmont. This is not the case in a very bare-bone environment setup. Considering many program relies on `man` to display their `--help` message, it should be able to work without dependency to the environment executable such as `gzip`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182518
+base-commit: bc01a2be500c10f1507dcc8e98c9f5bd72c02aa3
