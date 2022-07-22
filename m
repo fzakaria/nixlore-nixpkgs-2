@@ -1,24 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/doc: document fakeNss, binSh
-Date: Fri, 22 Jul 2022 07:37:10 +0000
-Message-ID: <174093.c1192277875@nixpkgs.nixlore.dev>
-In-Reply-To: <174093@nixpkgs.nixlore.dev>
-References: <174093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] selectdefaultapplication: init at unstable-2021-08-12
+Date: Fri, 22 Jul 2022 13:52:41 +0000
+Message-ID: <174354.rc927675013@nixpkgs.nixlore.dev>
+In-Reply-To: <174354.patch.a3c07319800c@nixpkgs.nixlore.dev>
+References: <174354@nixpkgs.nixlore.dev> <174354.patch.a3c07319800c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174093#issuecomment-1192277875
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174354#discussion_r927675013
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14720,4 +14720,10 @@
+> [...]
+>      githubId = 8409320;
+>    };
+> +  nsnelson = {
+> +    email = "noah.snelson@protonmail.com";
+> +    name = "Noah Snelson";
+> +    github = "peeley";
+> +    githubId = 30942198;
+> +  };
 
-> I'm not sure I agree - when it comes to evaluation times, the current approach here might be faster.
-
-The module system is fast. What's slowing down NixOS is the vast number of service modules, which we won't be using in docker images. Those will only use a handful of key modules.
-
-> @roberth what do we do with this?
-
-Sorry for taking this long. It dropped off my radar.
-
-See comment to resolve my main issue. Can merge after that.
+Please sort this alphabetical
