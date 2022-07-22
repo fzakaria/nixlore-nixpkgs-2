@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 1.11.0 -> 1.11.1
-Date: Fri, 22 Jul 2022 01:28:49 +0000
-Message-ID: <182375.merged.1658453329@nixpkgs.nixlore.dev>
-In-Reply-To: <182375@nixpkgs.nixlore.dev>
-References: <182375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] omnisharp-roslyn: 1.38.2 -> 1.39.1
+Date: Fri, 22 Jul 2022 01:29:26 +0000
+Message-ID: <182409.c1192088083@nixpkgs.nixlore.dev>
+In-Reply-To: <182409@nixpkgs.nixlore.dev>
+References: <182409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182375
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182409#issuecomment-1192088083
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a56cdb0c9519dee20f0c9e7572efd45df7c631e.
+Marked as draft because for some reason the binary isn't being patched.
