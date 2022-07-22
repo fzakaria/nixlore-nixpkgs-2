@@ -1,89 +1,85 @@
-From: "B4rc1" <0b4rc1@mailbox.org>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] ulauncher: 5.12.1 -> 5.15.0
-Date: Fri, 22 Jul 2022 22:55:45 +0000
-Message-ID: <182516.patch.ee186964f503@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] linuxPackages.rtl8723ds: init at unstable-2022-10-20
+Date: Fri, 22 Jul 2022 22:55:46 +0000
+Message-ID: <182516.patch.c6cebdeff27a@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/ee186964f503916e1c3eab8581fb1d7f80df2974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/c6cebdeff27a75ef5f09d09a606f17a973bf2658
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/ulauncher/default.nix    |  9 +++++----
- pkgs/applications/misc/ulauncher/fix-path.patch | 11 +++++------
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ pkgs/os-specific/linux/rtl8723ds/default.nix | 46 ++++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix             |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/rtl8723ds/default.nix
 
-diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
-index 5890ec59acfc..c4b838beed99 100644
---- a/pkgs/applications/misc/ulauncher/default.nix
-+++ b/pkgs/applications/misc/ulauncher/default.nix
-@@ -16,15 +16,16 @@
- , wmctrl
- , xvfb-run
- , librsvg
-+, libX11
- }:
+diff --git a/pkgs/os-specific/linux/rtl8723ds/default.nix b/pkgs/os-specific/linux/rtl8723ds/default.nix
+new file mode 100644
+index 000000000000..a732d1c5d8e5
+--- /dev/null
++++ b/pkgs/os-specific/linux/rtl8723ds/default.nix
+@@ -0,0 +1,46 @@
++{ lib, stdenv, fetchFromGitHub, kernel, bc }:
++
++stdenv.mkDerivation {
++  pname = "rtl8723ds";
++  version = "${kernel.version}-unstable-2022-10-20";
++
++  src = fetchFromGitHub {
++    owner = "lwfinger";
++    repo = "rtl8723ds";
++    rev = "912fdb30531bc8c071267a047e7df16feae7a865";
++    sha256 = "sha256-HhoCKrrRg1Q995sekQvzhaiqANeTP8pANItj2vLV+Cw=";
++  };
++
++  hardeningDisable = [ "pic" ];
++
++  nativeBuildInputs = [ bc ];
++  buildInputs = kernel.moduleBuildDependencies;
++
++  makeFlags = [
++    "ARCH=${stdenv.hostPlatform.linuxArch}"
++  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
++  ];
++
++  postPatch = ''
++    substituteInPlace ./Makefile \
++      --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
++      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
++      --replace "/sbin/depmod" "#" \
++      --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
++  '';
++
++  preInstall = ''
++    mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = {
++    description = "Linux driver for RTL8723DS.";
++    homepage = "https://github.com/lwfinger/rtl8723ds";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ chuangzhu ];
++  };
++}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index ddf69ea75ad4..9bcbe6cc586c 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -374,6 +374,8 @@ in {
  
- python3Packages.buildPythonApplication rec {
-   pname = "ulauncher";
--  version = "5.12.1";
-+  version = "5.15.0";
+     rtl8723bs = callPackage ../os-specific/linux/rtl8723bs { };
  
-   src = fetchurl {
-     url = "https://github.com/Ulauncher/Ulauncher/releases/download/${version}/ulauncher_${version}.tar.gz";
--    sha256 = "sha256-Fd3IOCEeXGV8zGd/8SzrWRsSsZRVePnsDaX8WrBrCOQ=";
-+    sha256 = "sha256-1Qo6ffMtVRtZDPCHvHEl7T0dPdDUxP4TP2hkSVSdQpo";
-   };
++    rtl8723ds = callPackage ../os-specific/linux/rtl8723ds { };
++
+     rtl8812au = callPackage ../os-specific/linux/rtl8812au { };
  
-   nativeBuildInputs = with python3Packages; [
-@@ -36,7 +37,6 @@ python3Packages.buildPythonApplication rec {
-   ];
- 
-   buildInputs = [
--    gdk-pixbuf
-     glib
-     gnome.adwaita-icon-theme
-     gtk3
-@@ -71,7 +71,6 @@ python3Packages.buildPythonApplication rec {
- 
-   patches = [
-     ./fix-path.patch
--    ./0001-Adjust-get_data_path-for-NixOS.patch
-     ./fix-extensions.patch
-   ];
- 
-@@ -108,6 +107,8 @@ python3Packages.buildPythonApplication rec {
-     makeWrapperArgs+=(
-      "''${gappsWrapperArgs[@]}"
-      --prefix PATH : "${lib.makeBinPath [ wmctrl ]}"
-+     --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libX11 ]}"
-+     --prefix WEBKIT_DISABLE_COMPOSITING_MODE : "1"
-     )
-   '';
- 
-diff --git a/pkgs/applications/misc/ulauncher/fix-path.patch b/pkgs/applications/misc/ulauncher/fix-path.patch
-index 2936df65194e..bb5b8e38d331 100644
---- a/pkgs/applications/misc/ulauncher/fix-path.patch
-+++ b/pkgs/applications/misc/ulauncher/fix-path.patch
-@@ -2,12 +2,11 @@ diff --git a/setup.py b/setup.py
- index 3616104..e9bbfda 100755
- --- a/setup.py
- +++ b/setup.py
--@@ -112,7 +112,7 @@ class InstallAndUpdateDataDirectory(DistUtilsExtra.auto.install_auto):
--         DistUtilsExtra.auto.install_auto.run(self)
-- 
--         target_data = '/' + os.path.relpath(self.install_data, self.root) + '/'
-+@@ -94,7 +94,7 @@
-+         # Root is undefined if not installing into an alternate root
-+         root = self.root or "/"
-+         target_data = '/' + os.path.relpath(self.install_data, root) + '/'
- -        target_pkgdata = target_data + 'share/ulauncher/'
- +        target_pkgdata = '@out@/share/ulauncher/'
-          target_scripts = '/' + os.path.relpath(self.install_scripts,
--                                                self.root) + '/'
-- 
-+                                                root) + '/'
+     rtl8814au = callPackage ../os-specific/linux/rtl8814au { };
