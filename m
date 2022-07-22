@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] move passwdEntry type
-Date: Fri, 22 Jul 2022 07:16:57 +0000
-Message-ID: <179002.merged.1658474217@nixpkgs.nixlore.dev>
-In-Reply-To: <179002@nixpkgs.nixlore.dev>
-References: <179002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wine64Packages: fix mainProgram
+Date: Fri, 22 Jul 2022 11:29:06 +0000
+Message-ID: <178832.c1192475936@nixpkgs.nixlore.dev>
+In-Reply-To: <178832@nixpkgs.nixlore.dev>
+References: <178832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179002
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178832#issuecomment-1192475936
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c119675a3d6e8f073aab4c52be98096bc41c0a6.
+LGTM, please resolve the conflict though.
