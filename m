@@ -1,37 +1,99 @@
-From: "Wanja Hentze" <muvlon@hentzes.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] terraria-server: 1.4.4.2 -> 1.4.4.8.1
-Date: Fri, 22 Jul 2022 22:54:53 +0000
-Message-ID: <182516.patch.b2aa376791eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] mpv-unwrapped: 0.34.1 -> 0.35.0
+Date: Fri, 22 Jul 2022 22:54:54 +0000
+Message-ID: <182516.patch.21e6336b4247@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/b2aa376791eb44cba50ebe8f83ed13129dcb767c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/21e6336b4247b21e9e9d92643b702d5d6b23917b
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/terraria-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/mpv/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/games/terraria-server/default.nix b/pkgs/games/terraria-server/default.nix
-index 0c7beaf5e0db..9a216cefdbce 100644
---- a/pkgs/games/terraria-server/default.nix
-+++ b/pkgs/games/terraria-server/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 01a2d973bf3d..05ec95d006bd 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -40,7 +40,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "terraria-server";
--  version = "1.4.4.2";
-+  version = "1.4.4.8.1";
-   urlVersion = lib.replaceChars [ "." ] [ "" ] version;
+ , vulkanSupport ? stdenv.isLinux
+   , libplacebo
+-  , shaderc
++  , shaderc # instead of spirv-cross
+   , vulkan-headers
+   , vulkan-loader
  
-   src = fetchurl {
-     url = "https://terraria.org/api/download/pc-dedicated-server/terraria-server-${urlVersion}.zip";
--    sha256 = "sha256-kRqLnrLuv9hgaGcOaTQmS7auozZcEZmXmE/qcD+wRWA=";
-+    sha256 = "sha256-4mM9+iE2HJnzoW4mvet3sy0mngQ62dxhxa1eDJxBGBo=";
+@@ -55,11 +55,13 @@
+ , cacaSupport        ? true,           libcaca
+ , cmsSupport         ? true,           lcms2
+ , dvdnavSupport      ? stdenv.isLinux, libdvdnav
++, dvbinSupport       ? stdenv.isLinux
+ , jackaudioSupport   ? false,          libjack2
+ , javascriptSupport  ? true,           mujs
+ , libpngSupport      ? true,           libpng
+ , openalSupport      ? true,           openalSoft
+ , pulseSupport       ? config.pulseaudio or stdenv.isLinux, libpulseaudio
++, pipewireSupport    ? stdenv.isLinux, pipewire
+ , rubberbandSupport  ? true,           rubberband
+ , screenSaverSupport ? true,           libXScrnSaver
+ , sdl2Support        ? true,           SDL2
+@@ -75,14 +77,12 @@
+ , zimgSupport        ? true,           zimg
+ }:
+ 
+-with lib;
+-
+ let
+   luaEnv = lua.withPackages (ps: with ps; [ luasocket ]);
+ 
+ in stdenv.mkDerivation rec {
+   pname = "mpv";
+-  version = "0.34.1";
++  version = "0.35.0";
+ 
+   outputs = [ "out" "dev" "man" ];
+ 
+@@ -90,11 +90,11 @@ in stdenv.mkDerivation rec {
+     owner = "mpv-player";
+     repo = "mpv";
+     rev = "v${version}";
+-    sha256 = "12qxwm1ww5vhjddl8yvj1xa0n1fi9z3lmzwhaiday2v59ca0qgsk";
++    sha256 = "sha256-U3NDSxlX4/WkoHFkOvpcwPMwfwTnSpCw0QI5yLMK08o=";
    };
  
-   buildInputs = [ file ];
+   postPatch = ''
+-    patchShebangs ./TOOLS/
++    patchShebangs version.* ./TOOLS/
+   '';
+ 
+   NIX_LDFLAGS = lib.optionalString x11Support "-lX11 -lXext "
+@@ -119,13 +119,13 @@ in stdenv.mkDerivation rec {
+     (lib.enableFeature sixelSupport    "sixel")
+     (lib.enableFeature vaapiSupport    "vaapi")
+     (lib.enableFeature waylandSupport  "wayland")
+-    (lib.enableFeature stdenv.isLinux  "dvbin")
++    (lib.enableFeature dvbinSupport  "dvbin")
+   ] # Disable whilst Swift isn't supported
+     ++ lib.optional (!swiftSupport) "--disable-macos-cocoa-cb";
+ 
+   nativeBuildInputs = [
+     addOpenGLRunpath
+-    docutils
++    docutils # for rst2man
+     perl
+     pkg-config
+     python3
+@@ -154,6 +154,7 @@ in stdenv.mkDerivation rec {
+     ++ lib.optionals javascriptSupport  [ mujs ]
+     ++ lib.optionals libpngSupport      [ libpng ]
+     ++ lib.optionals openalSupport      [ openalSoft ]
++    ++ lib.optionals pipewireSupport    [ pipewire ]
+     ++ lib.optionals pulseSupport       [ libpulseaudio ]
+     ++ lib.optionals rubberbandSupport  [ rubberband ]
+     ++ lib.optionals screenSaverSupport [ libXScrnSaver ]
