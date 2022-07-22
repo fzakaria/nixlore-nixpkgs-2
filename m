@@ -1,41 +1,39 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sta: unstable-2020-05-10 -> unstable-2021-11-30
-Date: Fri, 22 Jul 2022 10:24:24 +0000
-Message-ID: <182452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sta: unstable-2020-05-10 -> unstable-2021-11-30
+Date: Fri, 22 Jul 2022 10:24:25 +0000
+Message-ID: <182452.patch.42c017bcbf2e@nixpkgs.nixlore.dev>
+In-Reply-To: <182452@nixpkgs.nixlore.dev>
+References: <182452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182452/commits/42c017bcbf2ee499e0173755a7c59fcaab6a1c55
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-fix build ( https://hydra.nixos.org/build/184401680/nixlog/1 ) and update package
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182452
-base-commit: f2e43c14dfd711ea627c6d39f432542a8e991d5a
+ pkgs/tools/misc/sta/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/sta/default.nix b/pkgs/tools/misc/sta/default.nix
+index 6056fcfa49c3..696b79447a75 100644
+--- a/pkgs/tools/misc/sta/default.nix
++++ b/pkgs/tools/misc/sta/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "sta";
+-  version = "unstable-2020-05-10";
++  version = "unstable-2021-11-30";
+ 
+   src = fetchFromGitHub {
+     owner = "simonccarter";
+     repo = "sta";
+-    rev = "566e3a77b103aa27a5f77ada8e068edf700f26ef";
+-    sha256 = "1v20di90ckl405rj5pn6lxlpxh2m2b3y9h2snjvk0k9sihk7w7d5";
++    rev = "94559e3dfa97d415e3f37b1180b57c17c7222b4f";
++    sha256 = "sha256-AiygCfBze7J1Emy6mc27Dim34eLR7VId9wodUZapIL4=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
