@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: honor search domains in `.network` configs
-Date: Fri, 22 Jul 2022 09:50:10 +0000
-Message-ID: <177448.c1192392572@nixpkgs.nixlore.dev>
-In-Reply-To: <177448@nixpkgs.nixlore.dev>
-References: <177448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.reportlab: 3.6.9 -> 3.6.10
+Date: Fri, 22 Jul 2022 12:51:17 +0000
+Message-ID: <177425.c1192541159@nixpkgs.nixlore.dev>
+In-Reply-To: <177425@nixpkgs.nixlore.dev>
+References: <177425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177448#issuecomment-1192392572
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177425#issuecomment-1192541159
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perfectly valid to ask :) I agree that the setting in resolved.conf _should_ result in the behaviour you want. I think we should work out why that isn't the case before working around it, maybe by asking upstream.
+During python-updates we updated this package to 3.6.11 already. Can you rebase your remaining changes?
