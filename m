@@ -1,39 +1,16 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] linux/hardened/patches/5.4: 5.4.205-hardened1 -> 5.4.206-hardened1
-Date: Fri, 22 Jul 2022 11:27:34 +0000
-Message-ID: <182458.patch.7a3f99fa7018@nixpkgs.nixlore.dev>
-In-Reply-To: <182458@nixpkgs.nixlore.dev>
-References: <182458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.LWP: 6.49 -> 6.67
+Date: Fri, 22 Jul 2022 11:32:24 +0000
+Message-ID: <182457.c1192478432@nixpkgs.nixlore.dev>
+In-Reply-To: <182457@nixpkgs.nixlore.dev>
+References: <182457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182458/commits/7a3f99fa70188fd53823a4063cb6692d1271d66d
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182457#issuecomment-1192478432
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index a3819a4a043c..e8721c9eed06 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.205-hardened1.patch",
--            "sha256": "074jyvxmk8fhskndxhc80ibprnh1h2f5z16i7b2pp3723dlm5p5l",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.205-hardened1/linux-hardened-5.4.205-hardened1.patch"
-+            "name": "linux-hardened-5.4.206-hardened1.patch",
-+            "sha256": "0m4jcyvjqfki0asxapn4q9qgyfxw8k6yqcyw899zss8584zqa6i2",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.206-hardened1/linux-hardened-5.4.206-hardened1.patch"
-         },
--        "sha256": "1m8ms5nizw3iimhw61kr11a09b6h8cfi8az3wwg4mcpb0k58lqrp",
--        "version": "5.4.205"
-+        "sha256": "1asvc7y1f938icspxx39n6y6r0w9mp0k9vik84rsx1hzzv0db41c",
-+        "version": "5.4.206"
-     }
- }
+@GrahamcOfBorg build perlPackages.LWP
+@GrahamcOfBorg build pkgsCross.aarch64-multiplatform.perlPackages.LWP
