@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager-qt: fix application icons
-Date: Fri, 22 Jul 2022 13:27:31 +0000
-Message-ID: <179424.merged.1658496451@nixpkgs.nixlore.dev>
-In-Reply-To: <179424@nixpkgs.nixlore.dev>
-References: <179424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.plantuml: init at 0.3.0
+Date: Fri, 22 Jul 2022 14:12:01 +0000
+Message-ID: <179334.merged.1658499121@nixpkgs.nixlore.dev>
+In-Reply-To: <179334@nixpkgs.nixlore.dev>
+References: <179334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179424
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179334
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e515afa0feae26ff569202119f9c54782760af50.
+Merged into master as a9ec898d38028bf1cb3d90c163f6baef1e18d783.
