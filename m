@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: load client config from /etc, not the nix store
-Date: Fri, 22 Jul 2022 01:19:54 +0000
-Message-ID: <182080.c1192083554@nixpkgs.nixlore.dev>
-In-Reply-To: <182080@nixpkgs.nixlore.dev>
-References: <182080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zk: 0.9.0 -> 0.11.1
+Date: Fri, 22 Jul 2022 01:24:16 +0000
+Message-ID: <182295.rc927214863@nixpkgs.nixlore.dev>
+In-Reply-To: <182295.rc926584935@nixpkgs.nixlore.dev>
+References: <182295@nixpkgs.nixlore.dev> <182295.rc926584935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182080#issuecomment-1192083554
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182295#discussion_r927214863
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-b30534eb02796423cec9fbda8f7aea535c932e3e
+> diff --git a/pkgs/applications/office/zk/default.nix b/pkgs/applications/office/zk/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+> -    sha256 = "sha256-AXKIi70evf581lMwfbfxm8hFCzsnhKRQgnIEZQFS75A=";
+> +    sha256 = "sha256-30Vw6RGREg/ULS+eNExulHNOsOssMjXE+/tuRBQ17kI=";
+>    };
+>  
+> -  vendorSha256 = "sha256-m7QGv8Vx776TsN7QHXtO+yl3U1D573UMZVyg1B4UeIk=";
+> +  vendorSha256 = "sha256-11GzI3aEhKKTiULoWq9uIc66E3YCrW/HJQUYXRhCaek=";
+>  
+>    doCheck = false;
+
+Done.
