@@ -1,42 +1,42 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] cargo-edit: 0.11.5 -> 0.11.6
-Date: Fri, 22 Jul 2022 22:54:56 +0000
-Message-ID: <182516.patch.656e885ff8c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] cargo-auditable: 0.5.3 -> 0.5.4
+Date: Fri, 22 Jul 2022 22:54:57 +0000
+Message-ID: <182516.patch.d0803179f088@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/656e885ff8c94550b4ed7346b63d6dc0d7276bc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/d0803179f088d2bc18eb314ae5be1b2003b2a181
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-edit/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-auditable/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-edit/default.nix b/pkgs/development/tools/rust/cargo-edit/default.nix
-index c4b4c121153a..11886b06d257 100644
---- a/pkgs/development/tools/rust/cargo-edit/default.nix
-+++ b/pkgs/development/tools/rust/cargo-edit/default.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-auditable/default.nix b/pkgs/development/tools/rust/cargo-auditable/default.nix
+index 82213d6a93bc..6eec582e212b 100644
+--- a/pkgs/development/tools/rust/cargo-auditable/default.nix
++++ b/pkgs/development/tools/rust/cargo-auditable/default.nix
+@@ -2,16 +2,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-edit";
--  version = "0.11.5";
-+  version = "0.11.6";
+   pname = "cargo-auditable";
+-  version = "0.5.3";
++  version = "0.5.4";
  
    src = fetchFromGitHub {
-     owner = "killercup";
+     owner = "rust-secure-code";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-6hiRxVxm9GGss4rLctYiA5ukkyd6V9N47RJ0c/VhqTY=";
-+    hash = "sha256-EGClr2HQ11bX6WTvu9ZxPo4hA0Q5Sl9t0Gw8/SltxDI=";
+-    sha256 = "sha256-bRx+a6vzjiS2dglVkTyUm8OASM2Qq05S7LuVkHaIYMU=";
++    sha256 = "sha256-udn/Z+raf/fkJ5M/FSH9Au+J9ASu0rz6ZJSl8P+jLT4=";
    };
  
--  cargoSha256 = "sha256-+JKBmqtDxi30T5Lw5YOn47gSW7p5fecOxZ8i9smDz/s=";
-+  cargoSha256 = "sha256-Ph6W2RyNjVfnkon4YyAi4VvQWt/McKelUzlRD15Yysk=";
+-  cargoSha256 = "sha256-QZi45U+MV8h4AMcN3QLIfAn/gHzoBWuOsC7gDSBY2jI=";
++  cargoSha256 = "sha256-k3wWdlLYGZZ44IHatXWq8TK2xCia3YES2jX286QkNH0=";
  
-   nativeBuildInputs = [ pkg-config ];
- 
+   meta = with lib; {
+     description = "A tool to make production Rust binaries auditable";
