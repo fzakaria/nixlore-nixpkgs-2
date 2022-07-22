@@ -1,38 +1,70 @@
-From: "Stan. S. Krupoderov" <pashelper@gmail.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] micronaut: 1.3.7 -> 3.7.2 (#197945)
-Date: Fri, 22 Jul 2022 22:55:23 +0000
-Message-ID: <182516.patch.6f08781debbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python3Packages.pipenv-poetry-migrate: 0.2.0 -> 0.2.1
+Date: Fri, 22 Jul 2022 22:55:24 +0000
+Message-ID: <182516.patch.92db6de76fcc@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/6f08781debbb6a12712be9ad5d87ee6bc87d9b98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/92db6de76fcce76ce5703b24e18ac89b7b48da4c
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resolve https://github.com/NixOS/nixpkgs/issues/160676
----
- pkgs/development/tools/micronaut/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog:
+https://github.com/yhino/pipenv-poetry-migrate/releases/tag/v0.2.1
 
-diff --git a/pkgs/development/tools/micronaut/default.nix b/pkgs/development/tools/micronaut/default.nix
-index 1139215fbf85..b69eb0f69bc0 100644
---- a/pkgs/development/tools/micronaut/default.nix
-+++ b/pkgs/development/tools/micronaut/default.nix
-@@ -2,11 +2,11 @@
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+---
+ .../pipenv-poetry-migrate/default.nix         | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
+index 6f359d3bc9a7..7cbbb859e0ae 100644
+--- a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
++++ b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
+@@ -2,31 +2,36 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytestCheckHook
++, pythonOlder
+ , poetry
+-, rich
++, typer
+ , setuptools
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "micronaut";
--  version = "1.3.7";
-+  version = "3.7.2";
+ buildPythonPackage rec {
+-  version = "0.2.0";
++  version = "0.2.1";
+   pname = "pipenv-poetry-migrate";
+   format = "pyproject";
++  disabled = pythonOlder "3.7";
  
-   src = fetchzip {
--    url = "https://github.com/micronaut-projects/micronaut-core/releases/download/v${version}/${pname}-${version}.zip";
--    sha256 = "1f9fhp10fdm18g33kxl70l6l3x1k8p81h2c3zahjmhlg0sam78zw";
-+    url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v${version}/micronaut-cli-${version}.zip";
-+    sha256 = "sha256-CzfS/6MugXhBeoFhRBsrupW8z/K+bl9k3Mm3Po63xhQ=";
+   src = fetchFromGitHub {
+     owner = "yhino";
+     repo = "pipenv-poetry-migrate";
+-    rev = "v${version}";
+-    hash = "sha256-2/e6uGwpUvzxXlz+51gUriE054bgNeJNyLDCIyiGflM=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-aP8bzWFUzAZrEsz8pYL2y5c7GaUjWG5GA+cc4/tGPZk=";
    };
  
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
++    nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     poetry
+-    rich
+-    setuptools
++    typer
+   ];
+ 
+   postPatch = ''
+-  substituteInPlace pyproject.toml --replace 'rich = "^9.6.1"' 'rich = ">9"'
++  substituteInPlace pyproject.toml --replace 'typer = "^0.4.0"' 'typer = ">=0.4"'
+   '';
+ 
+   checkInputs = [
