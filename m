@@ -1,29 +1,20 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gcc: enable stripping for cross-compilers
+Subject: [PATCH 0/1] [Backport release-22.05] fzf: 0.30.0 -> 0.31.0
 Date: Fri, 22 Jul 2022 22:28:01 +0000
-Message-ID: <182513.rc928025337@nixpkgs.nixlore.dev>
-In-Reply-To: <182513.patch.0f45ce6e777e@nixpkgs.nixlore.dev>
-References: <182513@nixpkgs.nixlore.dev> <182513.patch.0f45ce6e777e@nixpkgs.nixlore.dev>
+Message-ID: <182514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182513#discussion_r928025337
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182514
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -731,6 +731,14 @@ If set, files in `$out/sbin` are not moved to `$out/bin`. By default, they are.
-> [...]
->  
-> +##### `stripAllListHost` {#var-stdenv-stripAllListHost}
-> +
-> +Like `stripAllLis`, but only applies to packages’ host platform. Useful when supporting cross compilation, but otherwise feel free to ignore.
-> +
-> +##### `stripAllListTarget` {#var-stdenv-stripAllListTarget}
-> +
-> +Like `stripAllListTarget`, but only applies to packages’ target platform. Useful when supporting cross compilation, but otherwise feel free to ignore.
+Bot-based backport to `release-22.05`, triggered by a label in #182343.
 
-```suggestion
-Like `stripAllList`, but only applies to packages’ target platform. Useful when supporting cross compilation, but otherwise feel free to ignore.
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182514
+base-commit: 4c92479d4dc7db38bd4e3941d1485cfdb76c8629
