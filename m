@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pysigma: 0.6.6 -> 0.6.8
-Date: Fri, 22 Jul 2022 04:09:02 +0000
-Message-ID: <182421.patch.106a7250f83e@nixpkgs.nixlore.dev>
-In-Reply-To: <182421@nixpkgs.nixlore.dev>
-References: <182421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: Build mangoapp and mangohudctl for gamescope integration
+Date: Fri, 22 Jul 2022 04:20:57 +0000
+Message-ID: <182378.rc927276022@nixpkgs.nixlore.dev>
+In-Reply-To: <182378.rc927150432@nixpkgs.nixlore.dev>
+References: <182378@nixpkgs.nixlore.dev> <182378.rc927150432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182421/commits/106a7250f83e6d3741c6ff8144b9126b8e652a47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182378#discussion_r927276022
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysigma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
+> @@ -140,6 +162,10 @@ in stdenv.mkDerivation rec {
+>      wrapProgram "$out/bin/mangohud" \
+>        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ addOpenGLRunpath.driverLink ]} \
+>        --prefix XDG_DATA_DIRS : "$out/share"
+> +  '' + lib.optionalString (gamescopeSupport && stdenv.hostPlatform.system == "x86_64-linux") ''
 
-diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
-index d7deac2bc257..a125c68dbf98 100644
---- a/pkgs/development/python-modules/pysigma/default.nix
-+++ b/pkgs/development/python-modules/pysigma/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pysigma";
--  version = "0.6.6";
-+  version = "0.6.8";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "SigmaHQ";
-     repo = "pySigma";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9t582CuDq7JeCcaPqWZGMUVLx8e78PygfNPp/s7rMA8=";
-+    hash = "sha256-Jq37/9w1GHr+GZ8Fvftmfz2XkL3zUpTjbDlokrUoLtw=";
-   };
- 
-   nativeBuildInputs = [
+The `mangoapp` executable is only built on 64-bit platforms, and it doesn't exist otherwise. Let's check for its existence in the script instead so it's less likely to break.
