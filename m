@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.qdldl: 0.1.5.post0 -> 0.1.5.post2
-Date: Tue, 12 Jul 2022 21:11:35 +0000
-Message-ID: <166837.c1182504728@nixpkgs.nixlore.dev>
-In-Reply-To: <166837@nixpkgs.nixlore.dev>
-References: <166837@nixpkgs.nixlore.dev>
+Subject: Re: Allow setting `gnome-keyring` components
+Date: Fri, 22 Jul 2022 06:20:42 +0000
+Message-ID: <166887.c1192225741@nixpkgs.nixlore.dev>
+In-Reply-To: <166887@nixpkgs.nixlore.dev>
+References: <166887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166837#issuecomment-1182504728
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166887#issuecomment-1192225741
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @drewrisinger
+In the meantime is there a recommended way to disable `gnome-keyring-daemon` setting `SSH_AUTH_SOCK`?
