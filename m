@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod_tt: init at 5.15.43
-Date: Fri, 22 Jul 2022 08:32:14 +0000
-Message-ID: <179057.closed.1658478734@nixpkgs.nixlore.dev>
-In-Reply-To: <179057@nixpkgs.nixlore.dev>
-References: <179057@nixpkgs.nixlore.dev>
+Subject: Re: paperless is not able to access redis
+Date: Fri, 22 Jul 2022 09:26:23 +0000
+Message-ID: <179432.c1192371288@nixpkgs.nixlore.dev>
+In-Reply-To: <179432@nixpkgs.nixlore.dev>
+References: <179432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179057
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179432#issuecomment-1192371288
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/someone-successfully-running-paperless-ngx/20511/1
