@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux/kernel/manual-config: apply randstruct patch only if < 5.19
-Date: Fri, 22 Jul 2022 14:31:51 +0000
-Message-ID: <180750.c1192636034@nixpkgs.nixlore.dev>
-In-Reply-To: <180750@nixpkgs.nixlore.dev>
-References: <180750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sonic-pi: 3.3.1 -> 4.0.3
+Date: Fri, 22 Jul 2022 14:51:18 +0000
+Message-ID: <180732.c1192654014@nixpkgs.nixlore.dev>
+In-Reply-To: <180732@nixpkgs.nixlore.dev>
+References: <180732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180750#issuecomment-1192636034
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180732#issuecomment-1192654014
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build linux_testing
+I went ahead and added `strictDeps = true` to make sure `buildInputs` and `nativeBuildInputs` don't get mixed up, even though cross-compilation for Sonic Pi won't work until cross-compilation for Erlang/Elixir is fixed in nixpkgs (but theoretically it should work once that is fixed)
