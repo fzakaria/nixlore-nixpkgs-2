@@ -1,27 +1,21 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slop: add missing libSM dependency
-Date: Fri, 22 Jul 2022 23:48:00 +0000
-Message-ID: <182506.rc928046761@nixpkgs.nixlore.dev>
-In-Reply-To: <182506.patch.5b069fb4bc62@nixpkgs.nixlore.dev>
-References: <182506@nixpkgs.nixlore.dev> <182506.patch.5b069fb4bc62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biodiff: 1.0.1 -> 1.0.3
+Date: Fri, 22 Jul 2022 23:52:25 +0000
+Message-ID: <182517.c1193010269@nixpkgs.nixlore.dev>
+In-Reply-To: <182517@nixpkgs.nixlore.dev>
+References: <182517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182506#discussion_r928046761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182517#issuecomment-1193010269
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/slop/default.nix b/pkgs/tools/misc/slop/default.nix
-> @@ -14,17 +25,28 @@ stdenv.mkDerivation rec {
-> [...]
-> +    libGLU
-> +    libGL
-> +    libX11
-> +    libXext
-> +    libXrender
-> +    icu
-> +    libSM
-> +  ];
+Result of `nixpkgs-review pr 182517` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-`cppcheck` was removed from the inputs, it should be explained in the commit message why.
+  1 package built:
+
+- biodiff
+
+Builds and runs on Darwin.
