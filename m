@@ -1,82 +1,38 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "Stan. S. Krupoderov" <pashelper@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] cargo-raze: 0.12.0 -> 0.16.0
-Date: Fri, 22 Jul 2022 22:55:22 +0000
-Message-ID: <182516.patch.1812f4c05bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] micronaut: 1.3.7 -> 3.7.2 (#197945)
+Date: Fri, 22 Jul 2022 22:55:23 +0000
+Message-ID: <182516.patch.6f08781debbb@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/1812f4c05bbac3a93c40a461f71a7caf602c430b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/6f08781debbb6a12712be9ad5d87ee6bc87d9b98
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+resolve https://github.com/NixOS/nixpkgs/issues/160676
 ---
- .../tools/rust/cargo-raze/default.nix         | 24 +++++++++++--------
- pkgs/top-level/all-packages.nix               |  1 -
- 2 files changed, 14 insertions(+), 11 deletions(-)
+ pkgs/development/tools/micronaut/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-raze/default.nix b/pkgs/development/tools/rust/cargo-raze/default.nix
-index 3a5b44a20d5b..7b33d810f3c1 100644
---- a/pkgs/development/tools/rust/cargo-raze/default.nix
-+++ b/pkgs/development/tools/rust/cargo-raze/default.nix
-@@ -1,32 +1,36 @@
--{ lib, stdenv, fetchFromGitHub, rustPlatform
--, pkg-config, curl, libgit2, openssl, Security }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, pkg-config
-+, curl
-+, libgit2
-+, openssl
-+, Security
-+}:
+diff --git a/pkgs/development/tools/micronaut/default.nix b/pkgs/development/tools/micronaut/default.nix
+index 1139215fbf85..b69eb0f69bc0 100644
+--- a/pkgs/development/tools/micronaut/default.nix
++++ b/pkgs/development/tools/micronaut/default.nix
+@@ -2,11 +2,11 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-raze";
--  version = "0.12.0";
-+  version = "0.16.0";
+ stdenv.mkDerivation rec {
+   pname = "micronaut";
+-  version = "1.3.7";
++  version = "3.7.2";
  
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "161m4y6i4sgqi9mg3f3348f5cr0m45vhix4a4bcw54wnmhiklnnl";
-+    hash = "sha256-ip0WuBn1b7uN/pAhOl5tfmToK73ZSHK7rucdtufsbCQ=";
+   src = fetchzip {
+-    url = "https://github.com/micronaut-projects/micronaut-core/releases/download/v${version}/${pname}-${version}.zip";
+-    sha256 = "1f9fhp10fdm18g33kxl70l6l3x1k8p81h2c3zahjmhlg0sam78zw";
++    url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v${version}/micronaut-cli-${version}.zip";
++    sha256 = "sha256-CzfS/6MugXhBeoFhRBsrupW8z/K+bl9k3Mm3Po63xhQ=";
    };
-   sourceRoot = "source/impl";
  
--  cargoSha256 = "1vlywdq0bx6b1k3w1grisca0hvv2s4s88yxq7bil8nhm5ghjgxdr";
-+  cargoHash = "sha256-hNZgQwhm4UPqmANplZGxG0DYHa31tu06nmqYaCA7Vdg=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-     libgit2
-     openssl
--    (curl.override { inherit openssl; })
-+    curl
-   ]
-   ++ lib.optional stdenv.isDarwin Security;
- 
--  # thread 'main' panicked at 'Cannot ping mock server.: "cannot send request to mock server: cannot send request to mock server: failed to resolve host name"'
--  # __darwinAllowLocalNetworking does not fix the panic
--  doCheck = !stdenv.isDarwin;
--
-   meta = with lib; {
-     description = "Generate Bazel BUILD files from Cargo dependencies";
-     homepage = "https://github.com/google/cargo-raze";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 501816e95cf3..46d83b70e905 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15142,7 +15142,6 @@ with pkgs;
-   cargo-profiler = callPackage ../development/tools/rust/cargo-profiler {};
-   cargo-raze = callPackage ../development/tools/rust/cargo-raze {
-     inherit (darwin.apple_sdk.frameworks) Security;
--    openssl = openssl_1_1;
-   };
-   cargo-readme = callPackage ../development/tools/rust/cargo-readme {};
-   cargo-semver-checks = callPackage ../development/tools/rust/cargo-semver-checks {
+   nativeBuildInputs = [ makeWrapper installShellFiles ];
