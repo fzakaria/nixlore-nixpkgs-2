@@ -1,19 +1,27 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobject-introspection: fix .override when the wrapper is in use
-Date: Fri, 22 Jul 2022 03:33:27 +0000
-Message-ID: <182417.r1047343573@nixpkgs.nixlore.dev>
-In-Reply-To: <182417@nixpkgs.nixlore.dev>
-References: <182417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] herwig: 7.2.2 -> 7.2.3
+Date: Fri, 22 Jul 2022 03:35:24 +0000
+Message-ID: <182412.rc927259990@nixpkgs.nixlore.dev>
+In-Reply-To: <182412.rc927248833@nixpkgs.nixlore.dev>
+References: <182412@nixpkgs.nixlore.dev> <182412.rc927248833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182417#pullrequestreview-1047343573
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182412#discussion_r927259990
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/physics/herwig/default.nix b/pkgs/development/libraries/physics/herwig/default.nix
+> @@ -15,6 +15,12 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  # Fix failing "make install" being unable to find HwEvtGenInterface.so
+> +  prePatch = ''
+> +    substituteInPlace src/defaults/decayers.in.in \
+> +      --replace "read EvtGenDecayer.in" ""
+> +  '';
+> +
+>    postPatch = ''
 
-This fixes an issue I had with my nixos-m1 project installer. Thank you for the quick fix!
-
-Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
+Good catch!
