@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.motionblinds: 0.6.10 -> 0.6.11
-Date: Fri, 22 Jul 2022 04:51:18 +0000
-Message-ID: <182424.patch.163e97cf9b3d@nixpkgs.nixlore.dev>
-In-Reply-To: <182424@nixpkgs.nixlore.dev>
-References: <182424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] dart: 2.17.0 -> 2.17.3
+Date: Fri, 22 Jul 2022 04:52:29 +0000
+Message-ID: <182425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182424/commits/163e97cf9b3d86061c00221b8292fb407c9ed020
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182425
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/motionblinds/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #177104.
 
-diff --git a/pkgs/development/python-modules/motionblinds/default.nix b/pkgs/development/python-modules/motionblinds/default.nix
-index 9ff4bc02e74e..e818b1d1e612 100644
---- a/pkgs/development/python-modules/motionblinds/default.nix
-+++ b/pkgs/development/python-modules/motionblinds/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "motionblinds";
--  version = "0.6.10";
-+  version = "0.6.11";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "starkillerOG";
-     repo = "motion-blinds";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-WCwj/2iUXOhmww4hiI5KPA7VyoVEYDeEMmnZM+DGHmc=";
-+    sha256 = "sha256-LHZp5IXZqPYNwPlOQySwxon3uZX15caZvMeMY6QQIqk=";
-   };
- 
-   propagatedBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182425
+base-commit: 84fc544332332956e8dcc7b3276088237ef6efe4
