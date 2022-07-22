@@ -1,23 +1,39 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kanata: init at 1.0.5
-Date: Fri, 22 Jul 2022 12:47:47 +0000
-Message-ID: <182358.c1192538183@nixpkgs.nixlore.dev>
-In-Reply-To: <182358@nixpkgs.nixlore.dev>
-References: <182358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fly: 7.8.1 -> 7.8.2
+Date: Fri, 22 Jul 2022 12:47:56 +0000
+Message-ID: <182463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182358#issuecomment-1192538183
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182463
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another question: `kanata` can run command if `cmd` feature is enabled, which is not by default. Should we enable it at compile time?
+###### Description of changes
 
-Quoting the author from release notes:
-> (The `cmd` feature) is restricted behind conditional compilation because I consider the action to be a security risk that should be explicitly opted into and completely forbidden by default
+###### Things done
 
-However, even if `cmd` feature is enabled at compile time, to actually use this feature, a flag needs to be enabled in the config file.
-IMO, for simplicity, we can enable the `cmd` feature at compile time(, which I have not done in this pr).
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-What do you think?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182463
+base-commit: 568dc5747f880f0ce220d9fe1208896c5d055464
