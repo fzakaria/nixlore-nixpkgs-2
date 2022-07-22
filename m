@@ -1,38 +1,38 @@
-From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] visidata: 2.8 -> 2.9.1
-Date: Fri, 22 Jul 2022 02:52:04 +0000
-Message-ID: <182415.patch.5fd3be651158@nixpkgs.nixlore.dev>
-In-Reply-To: <182415@nixpkgs.nixlore.dev>
-References: <182415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.frozendict: 2.3.1 -> 2.3.3
+Date: Fri, 22 Jul 2022 02:57:58 +0000
+Message-ID: <182361.c1192128350@nixpkgs.nixlore.dev>
+In-Reply-To: <182361@nixpkgs.nixlore.dev>
+References: <182361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182415/commits/5fd3be651158fa10c1bd9f8108cf3a32516dfd17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182361#issuecomment-1192128350
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/visidata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 182361` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/visidata/default.nix b/pkgs/applications/misc/visidata/default.nix
-index e73c6e7b5dc3..2b688b8425bb 100644
---- a/pkgs/applications/misc/visidata/default.nix
-+++ b/pkgs/applications/misc/visidata/default.nix
-@@ -25,13 +25,13 @@
- }:
- buildPythonApplication rec {
-   pname = "visidata";
--  version = "2.8";
-+  version = "2.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "saulpw";
-     repo = "visidata";
-     rev = "v${version}";
--    sha256 = "1lcx444yrzmcvix977cgaf18lfrf9yrn2r14ln7knx8ghc15vkqb";
-+    hash = "sha256-PKj+imTSAGMpF1tkN0WmE3l/4FmWkm/ktIDzF2ku48s=";
-   };
- 
-   propagatedBuildInputs = [
+  4 packages marked as broken and skipped:
+
+- python310Packages.bsuite
+- python310Packages.rlax
+- python39Packages.bsuite
+- python39Packages.rlax
+
+  13 packages built:
+
+- markdown-anki-decks
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- octoprint
+- python310Packages.canonicaljson
+- python310Packages.frozendict
+- python310Packages.genanki
+- python310Packages.signedjson
+- python39Packages.canonicaljson
+- python39Packages.frozendict
+- python39Packages.genanki
+- python39Packages.signedjson
