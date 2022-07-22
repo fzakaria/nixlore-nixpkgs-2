@@ -1,41 +1,52 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] terraform-providers.baiducloud: 1.18.0 -> 1.18.2
-Date: Fri, 22 Jul 2022 22:56:03 +0000
-Message-ID: <182516.patch.94a60c3c9916@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] pantheon.elementary-calendar: 6.1.1 -> 6.1.2
+Date: Fri, 22 Jul 2022 22:56:04 +0000
+Message-ID: <182516.patch.93340d70e1d8@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/94a60c3c9916b64002b7f71889cadc20765f8b55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/93340d70e1d85f16e71a8c07f7ce1666ab114142
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cluster/terraform-providers/providers.json           | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../pantheon/apps/elementary-calendar/default.nix     | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d1fe6d3c1c4d..1740f366f2e4 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -148,13 +148,14 @@
-     "version": "1.0.0"
-   },
-   "baiducloud": {
--    "hash": "sha256-O2DU47kabPleWr+HodOx+Canp1bFypAZ3UMJnC2mzqQ=",
-+    "deleteVendor": true,
-+    "hash": "sha256-0L/T12jeSkdZDJknVu5JffyaniZ1RVWgMpPu3qKNmWU=",
-     "owner": "baidubce",
-     "provider-source-address": "registry.terraform.io/baidubce/baiducloud",
-     "repo": "terraform-provider-baiducloud",
--    "rev": "v1.18.0",
--    "vendorHash": null,
--    "version": "1.18.0"
-+    "rev": "v1.18.2",
-+    "vendorHash": "sha256-ya2FpsLQMIu8zWYObpyPgBHVkHoNKzHgdMxukbtsje4=",
-+    "version": "1.18.2"
-   },
-   "bigip": {
-     "hash": "sha256-erJeg7KF3QUi85ueOQTrab2woIC1nkMXRIj/pFm0DGY=",
+diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+index d90a56af2bb6..404935756ddb 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+@@ -24,13 +24,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-calendar";
+-  version = "6.1.1";
++  version = "6.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "calendar";
+     rev = version;
+-    sha256 = "sha256-c2c8QNifBDzb0CelB72AIL4G694l6KCSXBjWIHrzZJo=";
++    sha256 = "sha256-psUVgl/7pmmf+8dP8ghBx5C1u4UT9ncXuVYvDJOYeOI=";
+   };
+ 
+   patches = [
+@@ -40,13 +40,6 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/elementary/calendar/commit/62c20e5786accd68b96c423b04e32c043e726cac.patch";
+       sha256 = "sha256-xatxoSwAIHiUA03vvBdM8HSW27vhPLvAxEuGK0gLiio=";
+     })
+-
+-    # GridDay: Fix day in month in grid with GLib 2.73.1+
+-    # https://github.com/elementary/calendar/pull/763
+-    (fetchpatch {
+-      url = "https://github.com/elementary/calendar/commit/20b0983c85935bedef065b786ec8bbca55ba7d9e.patch";
+-      sha256 = "sha256-Tw9uNqqRAC+vOp7EWzZVeDmZxt3hTGl9UIP21FcunqA=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
