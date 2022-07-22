@@ -1,17 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitMinimal: set perlSupport=false
-Date: Fri, 22 Jul 2022 11:47:34 +0000
-Message-ID: <182459.c1192490262@nixpkgs.nixlore.dev>
-In-Reply-To: <182459@nixpkgs.nixlore.dev>
-References: <182459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: refactor pam_mount unmounting fix
+Date: Fri, 22 Jul 2022 12:05:37 +0000
+Message-ID: <182413.r1047809026@nixpkgs.nixlore.dev>
+In-Reply-To: <182413@nixpkgs.nixlore.dev>
+References: <182413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182459#issuecomment-1192490262
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182413#pullrequestreview-1047809026
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we know if there was any reason this wasn't done in the first place?
+Approved.
 
-e.g. what functionality does git lose by not having perl support? Do we use any of that in any place we use gitMinimal?
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
