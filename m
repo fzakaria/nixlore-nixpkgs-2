@@ -1,40 +1,40 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "rtimush" <rtimush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_081/100]_ocamlPackages.qcheck:_0.19.1_=E2=86=92_0.20?=
-Date: Fri, 22 Jul 2022 22:55:58 +0000
-Message-ID: <182516.patch.4c24587613fb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_082/100]_terraform-providers.cloudflare:_3.27.0_?= =?utf-8?q?=E2=86=92_3.28.0?=
+Date: Fri, 22 Jul 2022 22:55:59 +0000
+Message-ID: <182516.patch.1ebc98e166c6@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/4c24587613fbf1f86376d4a2567595c7c4526d5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/1ebc98e166c6a571d48785b50374441aecfe6e3f
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/qcheck/core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/qcheck/core.nix b/pkgs/development/ocaml-modules/qcheck/core.nix
-index 6a2bba1acd2c..f61cba0639ec 100644
---- a/pkgs/development/ocaml-modules/qcheck/core.nix
-+++ b/pkgs/development/ocaml-modules/qcheck/core.nix
-@@ -2,7 +2,7 @@
- 
- buildDunePackage rec {
-   pname = "qcheck-core";
--  version = "0.19.1";
-+  version = "0.20";
- 
-   minimalOCamlVersion = "4.08";
- 
-@@ -10,7 +10,7 @@ buildDunePackage rec {
-     owner = "c-cube";
-     repo = "qcheck";
-     rev = "v${version}";
--    sha256 = "sha256-AZ1Ww6CWt3X1bXXcofMe14rTlMTC9hmohcKdZLUKEvE=";
-+    sha256 = "sha256-d3gleiaPEDJTbHtieL4oAq1NlA/0NtzdW9SA1sItFeQ=";
-   };
- 
-   meta = {
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index bac5d06d3e31..c899c2d7cfeb 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -221,13 +221,13 @@
+     "version": "1.20.0"
+   },
+   "cloudflare": {
+-    "hash": "sha256-DqGHPD1CnkIkABB0sB90zE/mVxo0aXQwu4Et7apuM1A=",
++    "hash": "sha256-a0zJ1n4nKHEyjqJeey5MxPhqJU8Bq9a+hqLOCEdTfEE=",
+     "owner": "cloudflare",
+     "provider-source-address": "registry.terraform.io/cloudflare/cloudflare",
+     "repo": "terraform-provider-cloudflare",
+-    "rev": "v3.27.0",
+-    "vendorHash": "sha256-tpOyqFpO1jMEfXkXgodGEnFVGMqeAqsU5oou60lqcUE=",
+-    "version": "3.27.0"
++    "rev": "v3.28.0",
++    "vendorHash": "sha256-Jvaud6rkaNMZZ/L/pb8JKGaAYw1MieGq7aU4Abe2VJA=",
++    "version": "3.28.0"
+   },
+   "cloudfoundry": {
+     "hash": "sha256-VfGB0NkT36oYT5F1fh1N/2rlZdfhk+K76AXNh0NkO50=",
