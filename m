@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] kexec-tools: fix build with elfv2 abi on ppc64be
-Date: Wed, 20 Jul 2022 19:08:37 +0000
-Message-ID: <180057.c1190651142@nixpkgs.nixlore.dev>
-In-Reply-To: <180057@nixpkgs.nixlore.dev>
-References: <180057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httm: 0.12.2 -> 0.13.4
+Date: Fri, 22 Jul 2022 04:01:46 +0000
+Message-ID: <180151.c1192155212@nixpkgs.nixlore.dev>
+In-Reply-To: <180151@nixpkgs.nixlore.dev>
+References: <180151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180057#issuecomment-1190651142
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180151#issuecomment-1192155212
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #182244 for `staging-22.05`.
+Result of `nixpkgs-review pr 180151` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- httm
