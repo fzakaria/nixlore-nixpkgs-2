@@ -1,32 +1,51 @@
-From: "Winter" <winter@winter.cafe>
+From: "kotatsuyaki" <kotatsuyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/interpreters/dart/default.nix
-Date: Fri, 22 Jul 2022 04:52:31 +0000
-Message-ID: <182425.patch.d75a0d04a8a5@nixpkgs.nixlore.dev>
-In-Reply-To: <182425@nixpkgs.nixlore.dev>
-References: <182425@nixpkgs.nixlore.dev>
+Subject: kotatogram-desktop fails to start while loading shared libraries
+Date: Fri, 22 Jul 2022 05:06:05 +0000
+Message-ID: <182426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182425/commits/d75a0d04a8a531475ec98a87a92797ce7d248636
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182426
+X-GitHub-Login: kotatsuyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0214dbd026e71f49d3e8b888039d751aa5e5ebe5)
----
- pkgs/development/interpreters/dart/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Description
 
-diff --git a/pkgs/development/interpreters/dart/default.nix b/pkgs/development/interpreters/dart/default.nix
-index 4c3af11ec390..8570bb3d72d3 100644
---- a/pkgs/development/interpreters/dart/default.nix
-+++ b/pkgs/development/interpreters/dart/default.nix
-@@ -51,7 +51,7 @@ stdenv.mkDerivation {
-     mkdir -p $out
-     cp -R * $out/
-     echo $libPath
--  '' + lib.optionalString (stdenv.isLinux) ''
-+  '' + lib.optionalString(stdenv.isLinux) ''
-     find $out/bin -executable -type f -exec patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) {} \;
-   '';
- 
+After updating my system flake from nixpkgs commit `0906692` to `a174de1`, `kotatogram-desktop` started to fail with the following error.
+
+```console
+$ kotatogram-desktop
+/run/current-system/sw/bin/kotatogram-desktop: error while loading shared libraries: libpipewire-0.3.so.0: cannot open shared object file: No such file or directory
+```
+
+### Additional context
+
+- This happens on both Plasma Wayland and Gnome X11.
+- I was able to start `kotatogram-desktop` after adding the following missing library paths to `LD_LIBRARY_PATH`:
+  - `pipewire.lib`
+  - `xorg.libXdamage`
+  - `xorg.libXrandr`
+  - `xorg.libXtst`
+
+### Notify maintainers
+
+@ilya-fedin
+
+### Metadata
+
+The channel shown below is no longer relevant, since I'm using flake and don't have any channels configured on the system.
+
+```console
+ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.55, NixOS, 22.11 (Raccoon)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - channels(root): `"nixos-21.11.334797.6979c0e49bb"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/182426
