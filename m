@@ -1,43 +1,29 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "robx" <robx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kmymoney fails to build
-Date: Fri, 22 Jul 2022 19:51:16 +0000
-Message-ID: <182499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: split runtime dependencies of static builds into a separate output
+Date: Fri, 22 Jul 2022 19:51:49 +0000
+Message-ID: <182444.rc927948529@nixpkgs.nixlore.dev>
+In-Reply-To: <182444.rc927766598@nixpkgs.nixlore.dev>
+References: <182444@nixpkgs.nixlore.dev> <182444.rc927766598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182499
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182444#discussion_r927948529
+X-GitHub-Login: robx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `$ nix-build '<nixpkgs>' -A kmymoney`
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -102,7 +114,17 @@ let
+> [...]
+> +         "--openssldir=etc/ssl"
+> +       else
+> +         # Separate the OPENSSLDIR into its own output, as its path will be
+> +         # compiled into 'libcrypto.a'. This makes it a runtime dependency of
+> +         # any package that statically links openssl, so we want to keep that
+> +         # output minimal. We need to prepend '/.' to the path in order to make
+> +         # it appear absolute before variable expansion, the 'prefix' would be
+> +         # prepended to it otherwise.
 
-### Build log
-https://gist.github.com/aidalgol/f19c931b1f46e9f957c39a7a555f953b
-(Errors on lines [6327](https://gist.github.com/aidalgol/f19c931b1f46e9f957c39a7a555f953b#file-gistfile1-txt-L6327=) and [6331](https://gist.github.com/aidalgol/f19c931b1f46e9f957c39a7a555f953b#file-gistfile1-txt-L6327=))
+I've tried to address this, does this make sense?
 
-### Notify maintainers
-
-No maintainers listed.  @roberth last modified this package a year ago.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.06 MiB download, 0.30 MiB unpacked):
-  /nix/store/qx63l5swii7wll35xfgj7jqhycf9iy19-bash-interactive-5.1-p16-dev
-copying path '/nix/store/qx63l5swii7wll35xfgj7jqhycf9iy19-bash-interactive-5.1-p16-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.53, NixOS, 22.05 (Quokka), 22.05.20220714.c06d5fa`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(aidan): `"nixpkgs"`
- - channels(root): `"nixos"`
- - nixpkgs: `/home/aidan/.nix-defexpr/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/182499
+(It's a bit tricky because I don't really understand what's going on here.)
