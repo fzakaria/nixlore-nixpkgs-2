@@ -1,48 +1,82 @@
-From: "yurket" <yurket2006@yandex.ru>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] d-seams: fix failing builds
-Date: Fri, 22 Jul 2022 22:55:21 +0000
-Message-ID: <182516.patch.28e65d6ea52b@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] cargo-raze: 0.12.0 -> 0.16.0
+Date: Fri, 22 Jul 2022 22:55:22 +0000
+Message-ID: <182516.patch.1812f4c05bba@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/28e65d6ea52bc9164e98999c78bd025c30977a61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/1812f4c05bbac3a93c40a461f71a7caf602c430b
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cxxopts failing to build with clang11:
-
-  /build/source/src/include/external/cxxopts.hpp:488:42: error: no member named 'numeric_limits' in namespace 'std'
-            if (u > static_cast<U>(-std::numeric_limits<T>::min()))
-
-Use the patch from upstream, which updates cxxopts 2.2.0 -> 3.0.0
 ---
- pkgs/applications/science/chemistry/d-seams/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../tools/rust/cargo-raze/default.nix         | 24 +++++++++++--------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 2 files changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/science/chemistry/d-seams/default.nix b/pkgs/applications/science/chemistry/d-seams/default.nix
-index 74260bacabcc..dc41019d364b 100644
---- a/pkgs/applications/science/chemistry/d-seams/default.nix
-+++ b/pkgs/applications/science/chemistry/d-seams/default.nix
-@@ -1,4 +1,4 @@
--{ clangStdenv, fetchFromGitHub, catch2, rang, fmt, libyamlcpp, cmake
-+{ clangStdenv, fetchFromGitHub, fetchpatch, catch2, rang, fmt, libyamlcpp, cmake
- , eigen, lua, luaPackages, liblapack, blas, lib, boost, gsl }:
+diff --git a/pkgs/development/tools/rust/cargo-raze/default.nix b/pkgs/development/tools/rust/cargo-raze/default.nix
+index 3a5b44a20d5b..7b33d810f3c1 100644
+--- a/pkgs/development/tools/rust/cargo-raze/default.nix
++++ b/pkgs/development/tools/rust/cargo-raze/default.nix
+@@ -1,32 +1,36 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform
+-, pkg-config, curl, libgit2, openssl, Security }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, pkg-config
++, curl
++, libgit2
++, openssl
++, Security
++}:
  
- clangStdenv.mkDerivation rec {
-@@ -12,6 +12,13 @@ clangStdenv.mkDerivation rec {
-     sha256 = "03zhhl9vhi3rhc3qz1g3zb89jksgpdlrk15fcr8xcz8pkj6r5b1i";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-raze";
+-  version = "0.12.0";
++  version = "0.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "161m4y6i4sgqi9mg3f3348f5cr0m45vhix4a4bcw54wnmhiklnnl";
++    hash = "sha256-ip0WuBn1b7uN/pAhOl5tfmToK73ZSHK7rucdtufsbCQ=";
    };
+   sourceRoot = "source/impl";
  
-+  patches = [
-+    (fetchpatch {
-+      name = "use_newer_cxxopts_which_builds_with_clang11.patch";
-+      url = "https://github.com/d-SEAMS/seams-core/commit/f6156057e43d0aa1a0df9de67d8859da9c30302d.patch";
-+      hash = "sha256-PLbT1lqdw+69lIHH96MPcGRjfIeZyb88vc875QLYyqw=";
-+    })
-+  ];
-   nativeBuildInputs = [ cmake lua luaPackages.luafilesystem ];
-   buildInputs = [ fmt rang libyamlcpp eigen catch2 boost gsl liblapack blas ];
+-  cargoSha256 = "1vlywdq0bx6b1k3w1grisca0hvv2s4s88yxq7bil8nhm5ghjgxdr";
++  cargoHash = "sha256-hNZgQwhm4UPqmANplZGxG0DYHa31tu06nmqYaCA7Vdg=";
  
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     libgit2
+     openssl
+-    (curl.override { inherit openssl; })
++    curl
+   ]
+   ++ lib.optional stdenv.isDarwin Security;
+ 
+-  # thread 'main' panicked at 'Cannot ping mock server.: "cannot send request to mock server: cannot send request to mock server: failed to resolve host name"'
+-  # __darwinAllowLocalNetworking does not fix the panic
+-  doCheck = !stdenv.isDarwin;
+-
+   meta = with lib; {
+     description = "Generate Bazel BUILD files from Cargo dependencies";
+     homepage = "https://github.com/google/cargo-raze";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 501816e95cf3..46d83b70e905 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15142,7 +15142,6 @@ with pkgs;
+   cargo-profiler = callPackage ../development/tools/rust/cargo-profiler {};
+   cargo-raze = callPackage ../development/tools/rust/cargo-raze {
+     inherit (darwin.apple_sdk.frameworks) Security;
+-    openssl = openssl_1_1;
+   };
+   cargo-readme = callPackage ../development/tools/rust/cargo-readme {};
+   cargo-semver-checks = callPackage ../development/tools/rust/cargo-semver-checks {
