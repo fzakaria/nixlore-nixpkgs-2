@@ -1,20 +1,63 @@
-From: "aiotter" <aiotter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
-Date: Fri, 22 Jul 2022 14:25:17 +0000
-Message-ID: <181963.c1192629747@nixpkgs.nixlore.dev>
-In-Reply-To: <181963@nixpkgs.nixlore.dev>
-References: <181963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: init at 3.11.33-jupiter-3.3-2
+Date: Fri, 22 Jul 2022 14:25:35 +0000
+Message-ID: <181788.rc927706386@nixpkgs.nixlore.dev>
+In-Reply-To: <181788.patch.a3f954f99146@nixpkgs.nixlore.dev>
+References: <181788@nixpkgs.nixlore.dev> <181788.patch.a3f954f99146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#issuecomment-1192629747
-X-GitHub-Login: aiotter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181788#discussion_r927706386
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It does not. It also works with spaces.
+> diff --git a/pkgs/applications/window-managers/gamescope/default.nix b/pkgs/applications/window-managers/gamescope/default.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +
+> +    nativeBuildInputs = [
+> +      cmake
+> +      meson
+> +      pkg-config
+> +      ninja
+> +      makeBinaryWrapper
+> +    ];
 
-Are you sure? I made a quick test for this, and the spaces does not work as intended (EOS at the end caused the error).
-`man bash` does not say that `<<-` (here-document starting mark variant) works with spaces, it only says it works with tabs.
+```suggestion
+    nativeBuildInputs = [
+      cmake
+      meson
+      pkg-config
+      ninja
+      makeBinaryWrapper
+    ];
 
-You can just throw away the readability of the bash script by deleting the indent and use `<<` mark. It seems the only solution for me as long as we use here-document.
+    buildInputs = [
+      xorg.libXdamage
+      xorg.libXcomposite
+      xorg.libXrender
+      xorg.libXext
+      xorg.libXxf86vm
+      xorg.libXtst
+      xorg.libXres
+      xorg.libXi
+      libdrm
+      libliftoff
+      vulkan-loader
+      glslang
+      SDL2
+      wayland
+      wayland-protocols
+      wlroots
+      xwayland
+      libseat
+      libinput
+      libxkbcommon
+      udev
+      pixman
+      pipewire
+      libcap
+      stb
+    ];
+```
