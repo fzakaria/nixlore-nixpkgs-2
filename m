@@ -1,15 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "aiotter" <aiotter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] iosevka-comfy: cleanup, 0.2.1 -> 0.3.1
-Date: Fri, 22 Jul 2022 14:30:05 +0000
-Message-ID: <181633.c1192634364@nixpkgs.nixlore.dev>
-In-Reply-To: <181633@nixpkgs.nixlore.dev>
-References: <181633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
+Date: Fri, 22 Jul 2022 14:51:53 +0000
+Message-ID: <181963.c1192654556@nixpkgs.nixlore.dev>
+In-Reply-To: <181963@nixpkgs.nixlore.dev>
+References: <181963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181633#issuecomment-1192634364
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#issuecomment-1192654556
+X-GitHub-Login: aiotter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the status of this PR?
+I don't think latest `master` should be packaged. ble.sh is a frequently updated project. I don't think it's a good idea that I keep deciding which commit is valuable enough to update the nix package as a package maintainer.
+
+Do you think it's a good idea to distribute the "nightly" version, @akinomyoga? Do you have a plan to update the nightly tag?
