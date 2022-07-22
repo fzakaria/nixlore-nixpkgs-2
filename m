@@ -1,17 +1,15 @@
-From: "klemensn" <klemensn@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cleanup kernel options
-Date: Mon, 20 Jun 2022 19:56:07 +0000
-Message-ID: <141505.r1012702067@nixpkgs.nixlore.dev>
-In-Reply-To: <141505@nixpkgs.nixlore.dev>
-References: <141505@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: feather-wallet
+Date: Fri, 22 Jul 2022 20:29:41 +0000
+Message-ID: <141410.c1192912995@nixpkgs.nixlore.dev>
+In-Reply-To: <141410@nixpkgs.nixlore.dev>
+References: <141410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141505#pullrequestreview-1012702067
-X-GitHub-Login: klemensn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141410#issuecomment-1192912995
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: klemensn <klemensn@users.noreply.github.com>
+It's not completed.
