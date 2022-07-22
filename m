@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] services/web-apps/lemmy.nix: Remove space that causes a type error
-Date: Fri, 22 Jul 2022 13:48:50 +0000
-Message-ID: <182461.merged.1658497730@nixpkgs.nixlore.dev>
-In-Reply-To: <182461@nixpkgs.nixlore.dev>
-References: <182461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qogir-icon-theme: 2022-01-12 -> 2022-07-20
+Date: Fri, 22 Jul 2022 13:50:41 +0000
+Message-ID: <182121.merged.1658497841@nixpkgs.nixlore.dev>
+In-Reply-To: <182121@nixpkgs.nixlore.dev>
+References: <182121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182461
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182121
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 80dc2f6e7511cd59cd1419aabd067de763b4d340.
+Merged into master as e0e2c0cbc5569273ed539fa239f3a2e6254202d8.
