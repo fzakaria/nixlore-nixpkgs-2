@@ -1,15 +1,15 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sshs: 3.2.0 -> 3.3.0
-Date: Fri, 22 Jul 2022 03:53:10 +0000
-Message-ID: <182402.merged.1658461990@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jul 2022 03:53:22 +0000
+Message-ID: <182402.c1192151793@nixpkgs.nixlore.dev>
 In-Reply-To: <182402@nixpkgs.nixlore.dev>
 References: <182402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182402#issuecomment-1192151793
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09da2863e0b983b2cb19fdd5bb46dfed75310090.
+@not-my-segfault Can you please make a PR updating your maintainer information to reflect your new GitHub username? (You don't have to change the key from `ihatethefrench` if you don't want to, but please update any other inaccurate information.)
