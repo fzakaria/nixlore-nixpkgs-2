@@ -1,55 +1,56 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] kubecolor: 0.0.20 -> 0.0.21
-Date: Fri, 22 Jul 2022 22:54:43 +0000
-Message-ID: <182516.patch.4481d51eb765@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] jwasm: add changelog page
+Date: Fri, 22 Jul 2022 22:54:44 +0000
+Message-ID: <182516.patch.cfb85da9d2cb@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/4481d51eb765b75ba3df376947f818d5c90d8a52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/cfb85da9d2cbb913ddfa464cf7965356d649a92b
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this also changes the upstream
-from hidetatz/kubecolor
-to kubecolor/kubecolor
+Also, use the new overlay-style overridable attributes.
 ---
- .../networking/cluster/kubecolor/default.nix         | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/jwasm/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kubecolor/default.nix b/pkgs/applications/networking/cluster/kubecolor/default.nix
-index a295a48a1920..625f53515a30 100644
---- a/pkgs/applications/networking/cluster/kubecolor/default.nix
-+++ b/pkgs/applications/networking/cluster/kubecolor/default.nix
-@@ -2,23 +2,23 @@
+diff --git a/pkgs/development/compilers/jwasm/default.nix b/pkgs/development/compilers/jwasm/default.nix
+index ebc5cad5f933..5a3f60ac1a1c 100644
+--- a/pkgs/development/compilers/jwasm/default.nix
++++ b/pkgs/development/compilers/jwasm/default.nix
+@@ -3,14 +3,14 @@
+ , fetchFromGitHub
+ }:
  
- buildGoModule rec {
-   pname = "kubecolor";
--  version = "0.0.20";
-+  version = "0.0.21";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "jwasm";
+   version = "2.15";
  
    src = fetchFromGitHub {
--    owner = "hidetatz";
-+    owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-bKHEp9AxH1CcObhNzD3BkNOdyWZu7JrEdsXpo49wEcI=";
-+    sha256 = "sha256-d1gtbpeK9vp8bwhsMOPVKmohfyEZtQuvRB36VZCB3sY=";
+     owner = "Baron-von-Riedesel";
+     repo  = "JWasm";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-ef4uEtEpnqYGhFmxuefJ40zyOuHsiPOLpH/52i7a7KI=";
    };
  
--  vendorSha256 = "sha256-C1K7iEugA4HBLthcOI7EZ6H4YHW6el8X6FjVN1BeJR0=";
-+  vendorSha256 = "sha256-g5bLi0HQ7LQM+DKn5x8enXn8/9j3LFhgDjQ+YN0M7dM=";
- 
-   ldflags = [ "-s" "-w" "-X main.Version=${version}" ];
+@@ -32,12 +32,13 @@ stdenv.mkDerivation rec {
+   '';
  
    meta = with lib; {
-     description = "Colorizes kubectl output";
--    homepage = "https://github.com/hidetatz/kubecolor";
--    changelog = "https://github.com/hidetatz/kubecolor/releases/tag/v${version}";
-+    homepage = "https://github.com/kubecolor/kubecolor";
-+    changelog = "https://github.com/kubecolor/kubecolor/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ivankovnatsky SuperSandro2000 ];
+-    broken = stdenv.isDarwin;
+     homepage = "https://github.com/Baron-von-Riedesel/JWasm/";
+     description = "A MASM-compatible x86 assembler";
++    changelog = "https://github.com/Baron-von-Riedesel/JWasm/releases/tag/v${finalAttrs.version}";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
++    broken = stdenv.isDarwin;
    };
+-}
++})
+ # TODO: generalize for Windows builds
