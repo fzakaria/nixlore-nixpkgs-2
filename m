@@ -1,46 +1,41 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python310Packages.dill: add passthru tests
-Date: Fri, 22 Jul 2022 22:55:40 +0000
-Message-ID: <182516.patch.a5e9ae4f7d08@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python310Packages.miniaudio: 1.54 -> 1.55
+Date: Fri, 22 Jul 2022 22:55:41 +0000
+Message-ID: <182516.patch.3268988fcf4b@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/a5e9ae4f7d089bdf9362ebcf23b30dfb2202aa24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/3268988fcf4b47cfbb73e60b144df8887be74500
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds apache-beam and datasets to be tested when dill is updated. These
-two packages broke when updating dill from 0.3.5.1 to 0.3.6.
+https://github.com/irmen/pyminiaudio/releases/tag/v1.55
 ---
- pkgs/development/python-modules/dill/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/python-modules/miniaudio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dill/default.nix b/pkgs/development/python-modules/dill/default.nix
-index ee54e80f3a6b..3caf068a1270 100644
---- a/pkgs/development/python-modules/dill/default.nix
-+++ b/pkgs/development/python-modules/dill/default.nix
-@@ -3,6 +3,10 @@
- , fetchFromGitHub
- , python
- , setuptools
-+
-+# passthru tests
-+, apache-beam
-+, datasets
- }:
+diff --git a/pkgs/development/python-modules/miniaudio/default.nix b/pkgs/development/python-modules/miniaudio/default.nix
+index 38f93cb32f51..92c94b574b88 100644
+--- a/pkgs/development/python-modules/miniaudio/default.nix
++++ b/pkgs/development/python-modules/miniaudio/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-@@ -27,6 +31,10 @@ buildPythonPackage rec {
-     runHook postCheck
-   '';
+   pname = "miniaudio";
+-  version = "1.54";
++  version = "1.55";
  
-+  passthru.tests = {
-+    inherit apache-beam datasets;
-+  };
-+
-   pythonImportsCheck = [ "dill" ];
+   disabled = pythonOlder "3.6";
  
-   meta = with lib; {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "irmen";
+     repo = "pyminiaudio";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Xy1O9/oeEM0fjuipCFxL2nknH6/bEVGIraByOlQ/CHs=";
++    hash = "sha256-na8pnYIoawICbsVquzlmfYZtIagsVBudFOKJ62jSTGM=";
+   };
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
