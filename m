@@ -1,40 +1,72 @@
-From: "figsoda" <figsoda@pm.me>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] rust-audit-info: 0.5.1 -> 0.5.2
-Date: Fri, 22 Jul 2022 22:54:58 +0000
-Message-ID: <182516.patch.82a4026b8eaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] libgeotiff: 1.5.1 -> 1.7.1
+Date: Fri, 22 Jul 2022 22:54:59 +0000
+Message-ID: <182516.patch.7a798ea5b647@nixpkgs.nixlore.dev>
 In-Reply-To: <182516@nixpkgs.nixlore.dev>
 References: <182516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/82a4026b8eaf2868f4311dff0e8bec6803842e66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182516/commits/7a798ea5b6478ff8bbecd0342b64549a2ad6ab62
 X-GitHub-Login: rtimush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/OSGeo/libgeotiff/blob/1.7.1/libgeotiff/NEWS
 ---
- pkgs/development/tools/rust/rust-audit-info/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../libraries/libgeotiff/default.nix          | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/rust-audit-info/default.nix b/pkgs/development/tools/rust/rust-audit-info/default.nix
-index b46bc7447e48..fbfae0042d59 100644
---- a/pkgs/development/tools/rust/rust-audit-info/default.nix
-+++ b/pkgs/development/tools/rust/rust-audit-info/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/libraries/libgeotiff/default.nix b/pkgs/development/libraries/libgeotiff/default.nix
+index eb35d5316c0e..628f4dca8c56 100644
+--- a/pkgs/development/libraries/libgeotiff/default.nix
++++ b/pkgs/development/libraries/libgeotiff/default.nix
+@@ -1,14 +1,23 @@
+-{ lib, stdenv, fetchFromGitHub, libtiff, libjpeg, proj, zlib, autoreconfHook }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkg-config
++, libjpeg
++, libtiff
++, proj
++, zlib
++}:
  
- rustPlatform.buildRustPackage rec {
-   pname = "rust-audit-info";
--  version = "0.5.1";
-+  version = "0.5.2";
+ stdenv.mkDerivation rec {
+-  version = "1.5.1";
++  version = "1.7.1";
+   pname = "libgeotiff";
  
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-oxlbtFDQj6nyBXzNczG6ZhSOHvVQjK1FimWm/pSZHtY=";
-+    sha256 = "sha256-g7ElNehBAVSRRlqsxkNm20C0KOMkf310bXNs3EN+/NQ=";
+   src = fetchFromGitHub {
+     owner = "OSGeo";
+     repo = "libgeotiff";
+     rev = version;
+-    sha256 = "081ag23pn2n5y4fkb2rnh4hmcnq92siqiqv0s20jmx0j3s2nvfxy";
++    hash = "sha256-bE6UAUKiorriTgYrqhxbMAN2NEtmV/8IIfF02RUghSI=";
    };
  
--  cargoSha256 = "sha256-Y+5OUfsmUhDP9Fn8s9nso0W25eTFodDIVEVusn6HRmk=";
-+  cargoSha256 = "sha256-bKrdgz6dyv/PF5JXMq7uvsh7SsK/qEd2W7tm6+YYlxg=";
+   outputs = [ "out" "dev" ];
+@@ -20,15 +29,19 @@ stdenv.mkDerivation rec {
+     "--with-zlib=${zlib.dev}"
+   ];
  
-   meta = with lib; {
-     description = "A command-line tool to extract the dependency trees embedded in binaries by cargo-auditable";
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
+ 
+   buildInputs = [ libtiff proj ];
+ 
+-  hardeningDisable = [ "format" ];
++  #hardeningDisable = [ "format" ];
+ 
+   meta = {
+     description = "Library implementing attempt to create a tiff based interchange format for georeferenced raster imagery";
+     homepage = "https://github.com/OSGeo/libgeotiff";
++    changelog = "https://github.com/OSGeo/libgeotiff/blob/${src.rev}/libgeotiff/NEWS";
+     license = lib.licenses.mit;
+     maintainers = [lib.maintainers.marcweber];
+     platforms = with lib.platforms; linux ++ darwin;
