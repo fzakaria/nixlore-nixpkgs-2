@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "MatthieuBarthel" <MatthieuBarthel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: make sure all the device nodes are created in stage1
-Date: Fri, 22 Jul 2022 08:06:59 +0000
-Message-ID: <182436.merged.1658477219@nixpkgs.nixlore.dev>
-In-Reply-To: <182436@nixpkgs.nixlore.dev>
-References: <182436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clipqr: init at 1.0.0
+Date: Fri, 22 Jul 2022 08:07:56 +0000
+Message-ID: <182222.rc927401323@nixpkgs.nixlore.dev>
+In-Reply-To: <182222.rc927140389@nixpkgs.nixlore.dev>
+References: <182222@nixpkgs.nixlore.dev> <182222.rc927140389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182436
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182222#discussion_r927401323
+X-GitHub-Login: MatthieuBarthel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ad29dc19c1fe5310e00d607f4c379010251ce034.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14720,4 +14720,13 @@
+> [...]
+> +    email = "matthieu@imatt.ch";
+> +    name = "Matthieu Barthel";
+> +    github = "MatthieuBarthel";
+> +    githubId = 435534;
+> +    keys = [{
+> +      fingerprint = "80EB 0F2B 484A BB80 7BEF  4145 BA23 F10E AADC 2E26";
+> +    }];
+> +  };
+
+oups :) thanks for the review
