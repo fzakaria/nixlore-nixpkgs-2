@@ -1,27 +1,35 @@
-From: "robx" <robx@users.noreply.github.com>
+From: "NanezX" <NanezX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: split runtime dependencies of static builds into a separate output
-Date: Fri, 22 Jul 2022 19:52:32 +0000
-Message-ID: <182444.rc927948923@nixpkgs.nixlore.dev>
-In-Reply-To: <182444.rc927766598@nixpkgs.nixlore.dev>
-References: <182444@nixpkgs.nixlore.dev> <182444.rc927766598@nixpkgs.nixlore.dev>
+Subject: Update echidna from 1.7.3 to 2.0.2
+Date: Fri, 22 Jul 2022 19:57:51 +0000
+Message-ID: <182500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182444#discussion_r927948923
-X-GitHub-Login: robx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182500
+X-GitHub-Login: NanezX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -102,7 +114,17 @@ let
-> [...]
-> +         "--openssldir=etc/ssl"
-> +       else
-> +         # Separate the OPENSSLDIR into its own output, as its path will be
-> +         # compiled into 'libcrypto.a'. This makes it a runtime dependency of
-> +         # any package that statically links openssl, so we want to keep that
-> +         # output minimal. We need to prepend '/.' to the path in order to make
-> +         # it appear absolute before variable expansion, the 'prefix' would be
-> +         # prepended to it otherwise.
+###### Checklist
 
-Happy to cut the comments down further, until they don't say anything misleading :D.
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name:
+
+current version: 1.7.3
+desired version: 2.0.2
+
+###### Notify maintainers
+
+maintainers:
+- @arcz
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/182500
