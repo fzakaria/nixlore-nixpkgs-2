@@ -1,15 +1,15 @@
-From: "seghers" <seghers@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.incapsula-cracker-py3: init at 0.1.8.1
-Date: Thu, 23 Jun 2022 21:28:02 +0000
-Message-ID: <117412.closed.1656019682@nixpkgs.nixlore.dev>
-In-Reply-To: <117412@nixpkgs.nixlore.dev>
-References: <117412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Re-enable database encryption, fixes SQLCipher
+Date: Fri, 22 Jul 2022 06:54:26 +0000
+Message-ID: <117555.c1192246704@nixpkgs.nixlore.dev>
+In-Reply-To: <117555@nixpkgs.nixlore.dev>
+References: <117555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117412
-X-GitHub-Login: seghers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117555#issuecomment-1192246704
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@primeos according to https://github.com/NixOS/nixpkgs/issues/181463, this regressed again. Can you take a look?
