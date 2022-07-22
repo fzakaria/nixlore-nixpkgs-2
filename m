@@ -1,27 +1,17 @@
-From: "MatthieuBarthel" <MatthieuBarthel@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clipqr: init at 1.0.0
-Date: Fri, 22 Jul 2022 16:30:35 +0000
-Message-ID: <182222.rc927818994@nixpkgs.nixlore.dev>
-In-Reply-To: <182222.rc927142331@nixpkgs.nixlore.dev>
-References: <182222@nixpkgs.nixlore.dev> <182222.rc927142331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plexapi: 4.11.2 -> 4.12.0
+Date: Fri, 22 Jul 2022 16:32:20 +0000
+Message-ID: <182404.c1192747576@nixpkgs.nixlore.dev>
+In-Reply-To: <182404@nixpkgs.nixlore.dev>
+References: <182404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182222#discussion_r927818994
-X-GitHub-Login: MatthieuBarthel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182404#issuecomment-1192747576
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/clipqr/default.nix b/pkgs/applications/misc/clipqr/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    libGL
-> +    mesa
-> +    xorg.libX11.dev
-> +    xorg.libXcursor
-> +    xorg.libXext.dev
-> +    xorg.libXi
-> +    xorg.libXinerama
-> +    xorg.libXrandr
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Ahah ok I got it, sorry I'm pretty new to Nix. Thanks again, you are awesome :)
+https://discourse.nixos.org/t/why-is-the-r-ryantm-bot-using-refs-tags-in-the-version/20519/1
