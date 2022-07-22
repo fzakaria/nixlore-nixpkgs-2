@@ -1,31 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aiotter" <aiotter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-decoder: init at 0.3.1
-Date: Fri, 22 Jul 2022 14:07:39 +0000
-Message-ID: <181560.rc927689308@nixpkgs.nixlore.dev>
-In-Reply-To: <181560.patch.a9580517c3f3@nixpkgs.nixlore.dev>
-References: <181560@nixpkgs.nixlore.dev> <181560.patch.a9580517c3f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
+Date: Fri, 22 Jul 2022 14:12:25 +0000
+Message-ID: <181963.rc927693846@nixpkgs.nixlore.dev>
+In-Reply-To: <181963.rc927587676@nixpkgs.nixlore.dev>
+References: <181963@nixpkgs.nixlore.dev> <181963.rc927587676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181560#discussion_r927689308
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#discussion_r927693846
+X-GitHub-Login: aiotter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gnome-decoder/default.nix b/pkgs/applications/graphics/gnome-decoder/default.nix
-> @@ -0,0 +1,89 @@
+> diff --git a/pkgs/shells/bash/ble.sh/default.nix b/pkgs/shells/bash/ble.sh/default.nix
+> @@ -0,0 +1,66 @@
 > [...]
-> +, pkg-config
-> +, glib
-> +, gtk4
-> +, libadwaita
-> +, zbar
-> +, sqlite
-> +, pipewire
-> +, gst_all_1
+> +  postInstall = ''
+> +    mkdir -p "$out/bin"
+> +    cat <<SCRIPT >"$out/bin/ble.sh-share"
+> +    #!${runtimeShell}
+> +    # Run this script to find the ble.sh shared folder
+> +    # where all the shell scripts are living.
+> +    echo "$out/share/ble.sh"
+> +    SCRIPT
 
-```suggestion
-, gstreamer
-, gst-plugins-base
-, gst-plugins-bad
-```
+~~It's not an End Of File. It's just an end mark for here-document, so I didn't use EOF on purpose.~~ There are two here-documents in the file, so I wanted to differentiate that two by making them more specific.
+
+FYR this part is copied from fzf package, which is mentioned on nixpkgs' docs about shell helpers named "PACKAGE-share".
