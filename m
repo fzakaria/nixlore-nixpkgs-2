@@ -1,17 +1,17 @@
-From: "notmysegv" <notmysegv@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshs: 3.2.0 -> 3.3.0
-Date: Fri, 22 Jul 2022 09:02:27 +0000
-Message-ID: <182402.c1192349061@nixpkgs.nixlore.dev>
-In-Reply-To: <182402@nixpkgs.nixlore.dev>
-References: <182402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/github-runner: add support for ephemeral and PAT registrations
+Date: Fri, 22 Jul 2022 09:11:04 +0000
+Message-ID: <182189.c1192357256@nixpkgs.nixlore.dev>
+In-Reply-To: <182189@nixpkgs.nixlore.dev>
+References: <182189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182402#issuecomment-1192349061
-X-GitHub-Login: notmysegv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182189#issuecomment-1192357256
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @not-my-segfault Can you please make a PR updating your maintainer information to reflect your new GitHub username? (You don't have to change the key from `ihatethefrench` if you don't want to, but please update any other inaccurate information.)
+> `services.github-runner.replace = true;` is set, so this _should_ continue to work.
 
-Hi, I've already done so, see PR [182393](https://github.com/NixOS/nixpkgs/pull/182393)
+Thanks for testing! Yes, this should continue to work. Did you just set `services.github-runner.ephemeral = true`?
