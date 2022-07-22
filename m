@@ -1,15 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 23.0.6 -> 23.0.7
-Date: Fri, 22 Jul 2022 21:53:30 +0000
-Message-ID: <182067.c1192958868@nixpkgs.nixlore.dev>
-In-Reply-To: <182067@nixpkgs.nixlore.dev>
-References: <182067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slop: add missing libSM dependency
+Date: Fri, 22 Jul 2022 21:54:46 +0000
+Message-ID: <182506.c1192959438@nixpkgs.nixlore.dev>
+In-Reply-To: <182506@nixpkgs.nixlore.dev>
+References: <182506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182067#issuecomment-1192958868
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182506#issuecomment-1192959438
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yayayayaka considering that @lovesegfault already merged their PR, would you mind removing the nextcloud24 change?:)
+Result of `nixpkgs-review pr 182506` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- capture
+- giph
+- maim
+- pb_cli
+- recapp
+- slop
+- yaxg
