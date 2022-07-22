@@ -1,19 +1,19 @@
-From: "isker" <isker@users.noreply.github.com>
+From: "takeda" <takeda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsMacport 27.2-8.3 -> 28.1-9.0
-Date: Thu, 21 Jul 2022 20:43:13 +0000
-Message-ID: <173317.c1191914515@nixpkgs.nixlore.dev>
-In-Reply-To: <173317@nixpkgs.nixlore.dev>
-References: <173317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maturin: 0.12.9 -> 0.12.16
+Date: Fri, 22 Jul 2022 06:29:23 +0000
+Message-ID: <173323.c1192231276@nixpkgs.nixlore.dev>
+In-Reply-To: <173323@nixpkgs.nixlore.dev>
+References: <173323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173317#issuecomment-1191914515
-X-GitHub-Login: isker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173323#issuecomment-1192231276
+X-GitHub-Login: takeda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis 
-@jwiegley 
-@matthewbauer 
+@mweinelt is there a PR that one could subscribe to to get notified when this gets merged?
 
-I'm sorry to ping you once again, but I believe you're the only ones allowed to review and merge this and other long-outstanding emacs pull requests here in nixpkgs.  Please take a look!
+Thanks.
+
+I was struggling with PR to update it when 0.12.12 was the latest version. I had no idea the fix for breaking packages was actually this simple.
