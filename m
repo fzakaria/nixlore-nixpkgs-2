@@ -1,15 +1,17 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnisharp-roslyn: 1.38.2 -> 1.39.1
-Date: Fri, 22 Jul 2022 01:29:26 +0000
-Message-ID: <182409.c1192088083@nixpkgs.nixlore.dev>
-In-Reply-To: <182409@nixpkgs.nixlore.dev>
-References: <182409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipxe: fix cross-compilation
+Date: Fri, 22 Jul 2022 01:37:59 +0000
+Message-ID: <182133.c1192092400@nixpkgs.nixlore.dev>
+In-Reply-To: <182133@nixpkgs.nixlore.dev>
+References: <182133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182409#issuecomment-1192088083
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182133#issuecomment-1192092400
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked as draft because for some reason the binary isn't being patched.
+> I recommend adding `strictDeps = true` as this will make sure the native build fails in the current state.
+
+Added the option. Thanks for the suggestion!
