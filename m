@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocp-index: 1.3.1 -> 1.3.3
-Date: Mon, 18 Jul 2022 19:29:18 +0000
-Message-ID: <163427.merged.1658172558@nixpkgs.nixlore.dev>
-In-Reply-To: <163427@nixpkgs.nixlore.dev>
-References: <163427@nixpkgs.nixlore.dev>
+Subject: Re: please add package for gnu/stubs-32.h
+Date: Fri, 22 Jul 2022 13:23:50 +0000
+Message-ID: <163376.closed.1658496230@nixpkgs.nixlore.dev>
+In-Reply-To: <163376@nixpkgs.nixlore.dev>
+References: <163376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163427
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163376
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02da3a122947e0ae1c024d276b03cb487f2266bd.
+Closed.
