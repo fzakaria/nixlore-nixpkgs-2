@@ -1,44 +1,39 @@
-From: "rambip" <rambip@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wasienv and wasi-sdk to build webassembly packages (wasi)
-Date: Fri, 22 Jul 2022 09:34:02 +0000
-Message-ID: <182356.c1192378085@nixpkgs.nixlore.dev>
-In-Reply-To: <182356@nixpkgs.nixlore.dev>
-References: <182356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] okteto: 2.4.0 -> 2.5.0
+Date: Fri, 22 Jul 2022 09:35:42 +0000
+Message-ID: <182446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182356#issuecomment-1192378085
-X-GitHub-Login: rambip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182446
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, I didn't realize it was basically a wrapper around [wasi-sdk](https://github.com/WebAssembly/wasi-sdk)
+###### Description of changes
 
-This one is maintained, the last change was 2 months ago.
+###### Things done
 
-I have a nix-expression for it, but I don't have the computing ressources necessary to compile it from source:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```nix
-wasi_sdk_src = pkgs.stdenv.mkDerivation {
-    name = "wasi-sdk";
-    version = "16.0";
-    dontConfigure = true;
-    buildInputs = [pkgs.clang pkgs.cmake pkgs.ninja pkgs.python3];
-    src = pkgs.fetchFromGitHub {
-        owner = "WebAssembly";
-        repo = "wasi-sdk";
-        rev = "wasi-sdk-16";
-        hash = "sha256-inHa5pps15dHT2BPD/WEoXIJ7njDlGXObx7tfZOi1/I";
-        fetchSubmodules = true;
-    };
-    buildPhase = ''
-    NINJA_FLAGS=-v make package
-    '';
-    installPhase = ''
-    mkdir -p $out
-    cp -r dist $out/bin
-    '';
-};
-```
-
-Should I edit the issue's title ?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182446
+base-commit: f2e43c14dfd711ea627c6d39f432542a8e991d5a
