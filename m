@@ -1,29 +1,57 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] obs-studio-plugins: normalized names and folders
-Date: Fri, 22 Jul 2022 12:59:27 +0000
-Message-ID: <182401.c1192548185@nixpkgs.nixlore.dev>
-In-Reply-To: <182401@nixpkgs.nixlore.dev>
-References: <182401@nixpkgs.nixlore.dev>
+Subject: Iosevka: missing webfonts
+Date: Fri, 22 Jul 2022 13:00:50 +0000
+Message-ID: <182465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182401#issuecomment-1192548185
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182465
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As long as these still show up in `nix search` and search.nixos.org when searching these names as you typically would then thats fine
+### Describe the bug
+Not strictly a bug, but other types of issue didn't fit.
+The iosevka package is missing the webfont and has no option to include it
 
-Through top-level `obs-studio-plugins`, `obs` is already part of name. It lists:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build the `iosevka` package
+2. Look at the files inside
 
-![image](https://user-images.githubusercontent.com/5861043/180443746-a7dbffe8-17c1-4731-9f18-64ff014c2d8c.png)
+### Expected behavior
+Either have the webfont files included per default or include them optionally
 
-> We might need to put the original name in the description
+### Additional context
 
-I've avoided making changes to keep it as a `git move`.
+The font is build [here](https://github.com/NixOS/nixpkgs/blob/c93e5ab157b45adbb6165bd85a9d8f67e49ff31d/pkgs/data/fonts/iosevka/default.nix#L103) using this command
+```
+npm run build --no-update-notifier -- --jCmd=$NIX_BUILD_CORES ttf::$pname >/dev/null
+```
+To include the other formats like the webfont variant, the command would have to be:
+```
+npm run build --no-update-notifier -- --jCmd=$NIX_BUILD_CORES contents::$pname >/dev/null
+```
+There are even more variants documented [here](https://github.com/be5invis/Iosevka/blob/master/doc/custom-build.md#customized-build) but I think the option to include all of them with `contents::..` would be useful. 
+My usecase is using the webfont as part of building a static blog.
 
-Still, if the change is really necessary, how should the name be added, for example:
 
-> obs-ndi.meta.description = "Network A/V plugin for OBS Studio";
+### Notify maintainers
+@cstrahan @jfrankenau @ttuegel @babariviere @rileyinman @AluisioASG 
 
-What should it be instead?
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.53, NixOS, 22.11 (Raccoon), 22.11.20220714.8591f14`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(root): `""`
+ - channels(pinpox): `"home-manager"`
+ - nixpkgs: `/nix/store/xd5ma751ipnmx4vfli808rl1gsc6gp0y-source````
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/182465
