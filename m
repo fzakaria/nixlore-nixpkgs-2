@@ -1,26 +1,60 @@
-From: "tanshihaj" <tanshihaj@users.noreply.github.com>
+From: "schlichtanders" <schlichtanders@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: Fix build for aarch64-darwin
-Date: Fri, 22 Jul 2022 07:54:17 +0000
-Message-ID: <182367.rc927390167@nixpkgs.nixlore.dev>
-In-Reply-To: <182367.rc927068586@nixpkgs.nixlore.dev>
-References: <182367@nixpkgs.nixlore.dev> <182367.rc927068586@nixpkgs.nixlore.dev>
+Subject: Hyper terminal cannot install extensions from commandline
+Date: Fri, 22 Jul 2022 07:59:28 +0000
+Message-ID: <182439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182367#discussion_r927390167
-X-GitHub-Login: tanshihaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182439
+X-GitHub-Login: schlichtanders
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
-> @@ -36,6 +36,13 @@ stdenv.mkDerivation rec {
->        url = "https://github.com/oneapi-src/oneTBB/pull/833/commits/c18342ba667d1f33f5e9a773aa86b091a9694b97.patch";
->        sha256 = "ZUExE3nsW80Z5GPWZnDNuDiHHaD1EF7qNl/G5M+Wcxg=";
->      })
-> +
-> +    # Fixes build for aarch64-darwin
-> +    (fetchurl {
-> +      name = "aarch64-darwin.patch";
-> +      url = "https://github.com/oneapi-src/oneTBB/commit/86f6dcdc17a8f5ef2382faaef860cfa5243984fe.patch";
+### Describe the bug
+I would expect that hyper from nixpkgs is configured to install extensions under home and hence should experience write problems.
 
-I've found it in forked repo: https://github.com/betajippity/oneTBB/commit/86f6dcdc17a8f5ef2382faaef860cfa5243984fe and in rejected PR to upstream: https://github.com/oneapi-src/oneTBB/pull/258. PR rejected since in new version of `tbb` it uses CMake instead of Make and CMake build doesn't have this issue. I can change patch URL either to forked  https://github.com/betajippity/oneTBB repo or to PR, I'm okay with both variants.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install hyper on nixos 22.05
+2. open hyper
+3. run `hyper i hypercwd`
+
+the output is
+```
+Disabling Chromium GPU blacklist
+running in prod mode
+electron will open file:///nix/store/qck6vxdz7akk39lzdyq9hjibkazvr04w-hyper-3.2.1/opt/Hyper/resources/app.asar/index.html
+Setting Hyper as default client for ssh:// protocol
+[50138:0722/095746.855938:ERROR:sandbox_linux.cc(377)] InitializeSandbox() called with multiple threads in process gpu-process.
+Linking HyperCLI
+Hyper CLI installation failed Symlink creation failed: undefined undefined
+Checking for notification messages
+No matching notification messages
+```
+and a new hyper terminal window is launched
+
+
+### Expected behavior
+just install and work
+
+### Notify maintainers
+@puffnfresh @fabiangd
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+- host os: `Linux 5.18.12, NixOS, 22.05 (Quokka), 22.05.1859.c93e5ab157b`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.8.1`
+- channels(root): `"nixos-22.05, nixos-unstable"`
+- channels(user): `"nixos-21.05.1226.f77036342e2"`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/182439
