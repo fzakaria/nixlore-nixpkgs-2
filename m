@@ -1,26 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Fri, 22 Jul 2022 09:33:20 +0000
-Message-ID: <169116.rc927475253@nixpkgs.nixlore.dev>
-In-Reply-To: <169116.patch.762b69f2ff4a@nixpkgs.nixlore.dev>
-References: <169116@nixpkgs.nixlore.dev> <169116.patch.762b69f2ff4a@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jul 2022 09:51:29 +0000
+Message-ID: <169116.rc927490411@nixpkgs.nixlore.dev>
+In-Reply-To: <169116.rc927473201@nixpkgs.nixlore.dev>
+References: <169116@nixpkgs.nixlore.dev> <169116.rc927473201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r927475253
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r927490411
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/kernel/make-initrd-ng.nix b/pkgs/build-support/kernel/make-initrd-ng.nix
-> @@ -77,11 +77,12 @@ in
->    mkdir ./root
->    make-initrd-ng "$contentsPath" ./root
->    mkdir "$out"
-> +  mkdir -p ./root/var/empty
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -1911,12 +1907,13 @@ in
+>  
+>    };
+>  
+> -  config = mkMerge [
+> +  commonConfig = config: let cfg = config.systemd.network; in mkMerge [
 
-```suggestion
-  mkdir -p ./root/var/empty
-  make-initrd-ng "$contentsPath" ./root
-  mkdir "$out"
-```
+@SuperSandro2000 `commonConfig` is an abstraction over the same options in both stage 1 and stage 2. They need different configs, so it has to be a function argument.
