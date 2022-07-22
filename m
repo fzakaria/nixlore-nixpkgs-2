@@ -1,44 +1,50 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs-16_x: 16.15.0 -> 16.16.0
-Date: Fri, 22 Jul 2022 05:46:04 +0000
-Message-ID: <182431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs-16_x: 16.15.0 -> 16.16.0
+Date: Fri, 22 Jul 2022 05:46:05 +0000
+Message-ID: <182431.patch.37580d618705@nixpkgs.nixlore.dev>
+In-Reply-To: <182431@nixpkgs.nixlore.dev>
+References: <182431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182431/commits/37580d6187057ee9a8fbce185f4b6e6e708a2316
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 https://github.com/nodejs/node/releases/tag/v16.15.1
 https://github.com/nodejs/node/releases/tag/v16.16.0
-
-Fixes #176127
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182431
-base-commit: 2d372784634e224c5a629d80a19705af655fbc7d
+ pkgs/development/web/nodejs/v16.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
+index 2f044b44f213..89b6c3e43631 100644
+--- a/pkgs/development/web/nodejs/v16.nix
++++ b/pkgs/development/web/nodejs/v16.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, openssl, python3, enableNpm ? true }:
++{ callPackage, openssl, python3, fetchpatch, enableNpm ? true }:
+ 
+ let
+   buildNodejs = callPackage ./nodejs.nix {
+@@ -8,9 +8,17 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "16.15.0"; # Do not upgrade until #176127 is solved
+-    sha256 = "sha256-oPgS78Q/eDIeygiVeWCkj15r+XAE1QWMjdOwPGRupPc=";
++    version = "16.16.0";
++    sha256 = "sha256-FFFR7/Oyql6+czhACcUicag3QK5oepPJjGKM19UnNus=";
+     patches = [
+       ./disable-darwin-v8-system-instrumentation.patch
++      # Fix npm silently fail without a HOME directory https://github.com/npm/cli/issues/4996
++      (fetchpatch {
++        url = "https://github.com/npm/cli/commit/9905d0e24c162c3f6cc006fa86b4c9d0205a4c6f.patch";
++        sha256 = "sha256-RlabXWtjzTZ5OgrGf4pFkolonvTDIPlzPY1QcYDd28E=";
++        includes = [ "deps/npm/lib/npm.js" "deps/npm/lib/utils/log-file.js" ];
++        stripLen = 1;
++        extraPrefix = "deps/npm/";
++      })
+     ];
+   }
