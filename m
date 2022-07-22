@@ -1,19 +1,28 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] furtherhance: init at 1.6.0
-Date: Fri, 22 Jul 2022 03:08:05 +0000
-Message-ID: <182405.c1192133122@nixpkgs.nixlore.dev>
-In-Reply-To: <182405@nixpkgs.nixlore.dev>
-References: <182405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.aeson-typescript: fix the testsuite and unbreak
+Date: Fri, 22 Jul 2022 03:08:47 +0000
+Message-ID: <182389.rc927251515@nixpkgs.nixlore.dev>
+In-Reply-To: <182389.patch.aa41b54e51af@nixpkgs.nixlore.dev>
+References: <182389@nixpkgs.nixlore.dev> <182389.patch.aa41b54e51af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182405#issuecomment-1192133122
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182389#discussion_r927251515
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You managed to add e30273467ebc97415ed248b63d1284ab8bc23e4c somehow. Was this an artifact of the rebase or something?
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -858,6 +858,16 @@ self: super: builtins.intersectAttrs super {
+>      );
+>    hercules-ci-cnix-store = super.hercules-ci-cnix-store.override { nix = pkgs.nixVersions.nix_2_9; };
+>  
+> +  # the testsuite fails because of not finding tsc without some help
+> +  aeson-typescript = overrideCabal (drv: {
+> +    buildTools = drv.buildTools or [] ++ [ pkgs.nodePackages.typescript ];
 
-I'm not sure if trying to salvage this branch is really worthwhile... at some point I'll suggest that you [add an upstream remote](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/configuring-a-remote-for-a-fork) and `git reset --hard upstream/master`, then add your changes, commit, and force push.
+One nitpick: I think this should be `testToolDepends` instead of `buildTools`.
 
-I have write permissions to your fork, if you'd like me to try and fix this without having to screw around with git yourself. Feel free to try to fix this yourself, though, your work is still here, so you won't lose anything if things don't work out.
+If you look through `pkgs/development/haskell-modules/generic-builder.nix` you can see that `testToolDepends` is used almost the same as `buildTools`, except that it gets ignored if you set `dontCheck` (which I believe is what we want in this case).
+
+Other than that, this LGTM, thanks!
