@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] carla: 2.4.3 -> 2.5.0
-Date: Sat, 23 Jul 2022 15:59:43 +0000
-Message-ID: <182597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] carla: 2.4.3 -> 2.5.0
+Date: Sat, 23 Jul 2022 15:59:44 +0000
+Message-ID: <182597.patch.406170dc0785@nixpkgs.nixlore.dev>
+In-Reply-To: <182597@nixpkgs.nixlore.dev>
+References: <182597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182597/commits/406170dc078546210dd99e72c9880d47391c4061
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #182579.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 69036df904c92bdd73bf3e689956dcbcdd02045c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182597
-base-commit: 8b7ef76dad927335bbc7ef3df4e23cb3162689b7
+ pkgs/applications/audio/carla/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
+index 9e4e6a2880d0..291c3875cea8 100644
+--- a/pkgs/applications/audio/carla/default.nix
++++ b/pkgs/applications/audio/carla/default.nix
+@@ -15,13 +15,13 @@ assert withGtk3 -> gtk3 != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "carla";
+-  version = "2.4.3";
++  version = "2.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "falkTX";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-FAQTIM5NpcOhLNMf62qiKaxg6QtK5uIJF/XT6KJVnUc=";
++    sha256 = "sha256-KcwEuiy58wjTr+RWPmpMaPgM0olzxiWp9MMYiKwmIcI=";
+   };
+ 
+   nativeBuildInputs = [
