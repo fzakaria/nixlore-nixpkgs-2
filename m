@@ -1,15 +1,17 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] realmd: init
-Date: Sat, 23 Jul 2022 04:09:51 +0000
-Message-ID: <181145.c1193054769@nixpkgs.nixlore.dev>
-In-Reply-To: <181145@nixpkgs.nixlore.dev>
-References: <181145@nixpkgs.nixlore.dev>
+Subject: Re: Emacs wrapper loads autoloads redundantly
+Date: Sat, 23 Jul 2022 06:26:00 +0000
+Message-ID: <181175.c1193070848@nixpkgs.nixlore.dev>
+In-Reply-To: <181175@nixpkgs.nixlore.dev>
+References: <181175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181145#issuecomment-1193054769
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181175#issuecomment-1193070848
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres Hey, please can you review https://github.com/NixOS/nixpkgs/pull/181366 ? This is actually a dependency for this PR. Once this is merged, this PR should be ready with minimal effort
+Somehow, removing this broke `tramp` from emacs-overlay. I have to manually run `M-x load-library tramp-autoloads` or anything depending on autoloaded tramp functions errors out with "no such function".
+
+I do disable `package.el` as my site-lisp directory is managed by Nix. Is this configuration no longer recommended/supported? Is there a way to just engage package.el's autoload mechanism without allowing it to access the network or install packages?
