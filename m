@@ -1,15 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pomodoro: init at 0.1.0
-Date: Wed, 20 Jul 2022 14:52:27 +0000
-Message-ID: <167569.c1190387713@nixpkgs.nixlore.dev>
-In-Reply-To: <167569@nixpkgs.nixlore.dev>
-References: <167569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pypdf2: 1.26.0 -> 1.27.1
+Date: Sat, 23 Jul 2022 03:06:03 +0000
+Message-ID: <167904.c1193046559@nixpkgs.nixlore.dev>
+In-Reply-To: <167904@nixpkgs.nixlore.dev>
+References: <167904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167569#issuecomment-1190387713
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167904#issuecomment-1193046559
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wamserma I made a new PR: https://github.com/NixOS/nixpkgs/pull/182212
+Done by a1b860e67a25f4609b2ab17dbb297cb74a323a73.
