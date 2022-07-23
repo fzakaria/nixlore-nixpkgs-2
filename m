@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pip-api: 0.0.29 -> 0.0.30
-Date: Sat, 23 Jul 2022 14:21:23 +0000
-Message-ID: <182323.merged.1658586083@nixpkgs.nixlore.dev>
-In-Reply-To: <182323@nixpkgs.nixlore.dev>
-References: <182323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {waifu2x,realcugan}-ncnn-vulkan: init at 20220419 and 20220318
+Date: Sat, 23 Jul 2022 14:21:54 +0000
+Message-ID: <182551.c1193133389@nixpkgs.nixlore.dev>
+In-Reply-To: <182551@nixpkgs.nixlore.dev>
+References: <182551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182323
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182551#issuecomment-1193133389
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fbbcd2a08ecfba16a1fc8caffb5182b1250fa31.
+I was able to reproduce the crash on Darwin by building upstream against the release of ncnn in nixpkgs instead of its vendored version. Updating ncnn in nixpkgs to 20220721 eliminates the crash on Darwin.
