@@ -1,39 +1,38 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "jslight90" <jslight90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_086/100]_gsettings-desktop-schemas:_43.alpha_=E2=86=92_4?= =?utf-8?q?3.rc.1?=
+Subject: NixOS guest on VMware ESXi loosing network connection
 Date: Sat, 23 Jul 2022 17:39:23 +0000
-Message-ID: <182618.patch.4bc540dff3b0@nixpkgs.nixlore.dev>
-In-Reply-To: <182618@nixpkgs.nixlore.dev>
-References: <182618@nixpkgs.nixlore.dev>
+Message-ID: <182619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/4bc540dff3b03f0029867c68cdfea81c9479e788
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182619
+X-GitHub-Login: jslight90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/compare/43.alpha...43.rc.1
+### Describe the bug
 
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+If there is no network traffic for a period of time, the network adapter on the NixOS VM will drop out.  Logging into the console and pinging anything will bring it back up.
+
+Keeping a continuous ping running from the VM, or to the VM, keeps the adapter from dropping out.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Boot VM
+2. Leave it alone for a while with no network traffic in or out (maybe 10 minutes)
+
+### Expected behavior
+Network adapter should stay online.
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/10299109/180616441-3e52528f-f15a-4227-b1d0-4e5d39e90c26.png)
+
+### Additional context
+This is on NixOS 22.05 with open-vm-tools installed.  Uninstalling open-vm-tools doesn't change anything.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+![image](https://user-images.githubusercontent.com/10299109/180616549-43180e72-b7a6-4328-8b0a-d82f5a1593a1.png)
+
 ---
- .../libraries/gsettings-desktop-schemas/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-index 45d7ffd6ed31..104f7c7015e3 100644
---- a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-+++ b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gsettings-desktop-schemas";
--  version = "43.alpha";
-+  version = "43.rc.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "JrGCkfh7bPrF7APRrKrCwCNQMr7gNOZgaOcEfe8CICg=";
-+    sha256 = "5mf1XALmovyRtYamDAJ/ws64NR0XpBRo5ENncVB9tws=";
-   };
- 
-   strictDeps = true;
+GitHub: https://github.com/NixOS/nixpkgs/issues/182619
