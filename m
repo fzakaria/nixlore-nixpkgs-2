@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "jtremesay" <jtremesay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] bambootracker: 0.5.0 -> 0.5.1
-Date: Sat, 23 Jul 2022 21:06:49 +0000
-Message-ID: <182624.merged.1658610409@nixpkgs.nixlore.dev>
-In-Reply-To: <182624@nixpkgs.nixlore.dev>
-References: <182624@nixpkgs.nixlore.dev>
+Subject: Re: error when setting console keymap to fr-bepo
+Date: Sat, 23 Jul 2022 21:07:31 +0000
+Message-ID: <182631.c1193188691@nixpkgs.nixlore.dev>
+In-Reply-To: <182631@nixpkgs.nixlore.dev>
+References: <182631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182624
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182631#issuecomment-1193188691
+X-GitHub-Login: jtremesay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 322f8c512db4bcef624b3829f75a01781fa7bda8.
+`fr-bepo-latin9` is `fr-bepo` minus the characters not available with the latin9 (iso-8859-15) encoding. Since I don't need them in tty, it's a better workaround.
