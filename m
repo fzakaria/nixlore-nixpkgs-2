@@ -1,15 +1,23 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "aiotter" <aiotter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.apache-beam: Add missing test dependency
-Date: Sat, 23 Jul 2022 01:30:07 +0000
-Message-ID: <181820.c1193032508@nixpkgs.nixlore.dev>
-In-Reply-To: <181820@nixpkgs.nixlore.dev>
-References: <181820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
+Date: Sat, 23 Jul 2022 01:38:36 +0000
+Message-ID: <181963.rc928062619@nixpkgs.nixlore.dev>
+In-Reply-To: <181963.rc927593793@nixpkgs.nixlore.dev>
+References: <181963@nixpkgs.nixlore.dev> <181963.rc927593793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181820#issuecomment-1193032508
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#discussion_r928062619
+X-GitHub-Login: aiotter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird, many tests fail for me on Darwin, but it works with ofborg so I guess it is ok.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12378,6 +12378,8 @@ with pkgs;
+>  
+>    yarn-bash-completion = callPackage ../shells/bash/yarn-completion { };
+>  
+> +  ble-sh = callPackage ../shells/bash/ble.sh { };
+
+Btw it seems blesh is a better abbreviation when we cannot use dots. Let's go with this.
+https://github.com/akinomyoga/blesh-contrib
