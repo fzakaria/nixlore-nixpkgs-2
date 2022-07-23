@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pysigma-backend-splunk: 0.3.4 -> 0.3.5
-Date: Sat, 23 Jul 2022 14:00:11 +0000
-Message-ID: <182429.merged.1658584811@nixpkgs.nixlore.dev>
-In-Reply-To: <182429@nixpkgs.nixlore.dev>
-References: <182429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.motionblinds: 0.6.10 -> 0.6.11
+Date: Sat, 23 Jul 2022 14:00:23 +0000
+Message-ID: <182424.r1048539863@nixpkgs.nixlore.dev>
+In-Reply-To: <182424@nixpkgs.nixlore.dev>
+References: <182424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182424#pullrequestreview-1048539863
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c8bcf59338580c5db91070f6c5a8143893b9805.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
