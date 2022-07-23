@@ -1,27 +1,31 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vsmtp: init at 1.3.3
-Date: Sat, 23 Jul 2022 13:18:35 +0000
-Message-ID: <182552.rc928122884@nixpkgs.nixlore.dev>
-In-Reply-To: <182552.rc928122584@nixpkgs.nixlore.dev>
-References: <182552@nixpkgs.nixlore.dev> <182552.rc928122584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lottieconverter: 0.1.1 -> 0.2
+Date: Sat, 23 Jul 2022 13:22:51 +0000
+Message-ID: <182555.rc928123258@nixpkgs.nixlore.dev>
+In-Reply-To: <182555.patch.2e1845a7458f@nixpkgs.nixlore.dev>
+References: <182555@nixpkgs.nixlore.dev> <182555.patch.2e1845a7458f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182552#discussion_r928122884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182555#discussion_r928123258
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/vsmtp/default.nix b/pkgs/servers/mail/vsmtp/default.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/tools/misc/lottieconverter/default.nix b/pkgs/tools/misc/lottieconverter/default.nix
+> @@ -1,34 +1,42 @@
 > [...]
-> +  buildInputs = [ openssl gsasl ];
-> +
-> +  passthru = {
-> +    tests.version = testers.testVersion { package = vsmtp; };
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "A next-gen mail transfer agent (MTA) written in Rust. Faster and Greener.";
+> +, cmake
+> +, libpng
+> +, rlottie
+> +, giflib
+> +}:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (attrs: {
 
-What about merging them into one sentence?
+a small nit.
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
