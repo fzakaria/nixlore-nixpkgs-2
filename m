@@ -1,39 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_008/100]_gnome.gnome-calendar:_43.alpha_=E2=86=92_43.bet?= =?utf-8?q?a?=
-Date: Sat, 23 Jul 2022 17:38:05 +0000
-Message-ID: <182618.patch.ae10ce90293c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_009/100]_gnome.gnome-control-center:_43.alpha_=E2=86=92_?= =?utf-8?q?43.beta?=
+Date: Sat, 23 Jul 2022 17:38:06 +0000
+Message-ID: <182618.patch.032574c06462@nixpkgs.nixlore.dev>
 In-Reply-To: <182618@nixpkgs.nixlore.dev>
 References: <182618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/ae10ce90293c04f4acf0d8dcb805bd5c985e03da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/032574c064622e6e1574e7b90b16eda3d15d23f4
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-calendar/-/compare/43.alpha...43.beta
+https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/43.alpha...43.beta
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/apps/gnome-calendar/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/gnome-control-center/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-calendar/default.nix b/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-index 0e63e106ac35..fb577344b1d4 100644
---- a/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-@@ -22,11 +22,11 @@
+diff --git a/pkgs/desktops/gnome/core/gnome-control-center/default.nix b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
+index f41e2481fe76..363600a37525 100644
+--- a/pkgs/desktops/gnome/core/gnome-control-center/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
+@@ -63,11 +63,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-calendar";
+   pname = "gnome-control-center";
 -  version = "43.alpha";
 +  version = "43.beta";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "VJOLEzJq0L4xYp/RL9/tJgp0A8AIehU0TaNYxgxGyuc=";
-+    sha256 = "s5WvmLCWCFt3qTo/fcoXIROW/04gkWdhX84bIWbUb+Q=";
+-    sha256 = "sha256-Tcdvb4qrgY3ybL5bAlZ134HkkjEAORco9my2y0xFjz4=";
++    sha256 = "sha256-cfmrzgWDyCKTLWvyxP9KPDxA3RjUMgUAPoMf7s62dQs=";
    };
  
-   nativeBuildInputs = [
+   patches = [
