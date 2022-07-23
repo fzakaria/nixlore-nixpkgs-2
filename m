@@ -1,41 +1,34 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_python3.pkgs.pygobject3:_3.42.1_=E2=86=92_3.42.2?=
-Date: Sat, 23 Jul 2022 15:21:00 +0000
-Message-ID: <182588.patch.58aa5efc72c4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_vala:_0.56.1_=E2=86=92_0.56.2?=
+Date: Sat, 23 Jul 2022 15:21:01 +0000
+Message-ID: <182588.patch.c8cbb6ff4ea5@nixpkgs.nixlore.dev>
 In-Reply-To: <182588@nixpkgs.nixlore.dev>
 References: <182588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182588/commits/58aa5efc72c4472893a0a0be06021c111b7b751f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182588/commits/c8cbb6ff4ea51b19844828b9611e62e3059b88ea
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/pygobject/-/compare/3.42.1...3.42.2
+https://gitlab.gnome.org/GNOME/vala/-/compare/0.56.1...0.56.2
 ---
- pkgs/development/python-modules/pygobject/3.nix | 4 ++--
+ pkgs/development/compilers/vala/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
-index 447d49a9442e..9c765e163808 100644
---- a/pkgs/development/python-modules/pygobject/3.nix
-+++ b/pkgs/development/python-modules/pygobject/3.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "pygobject";
--  version = "3.42.1";
-+  version = "3.42.2";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "HzS192JN415E61p+tCg1MoW9AwBNVRMaX39/qbkPPMk=";
-+    sha256 = "rehpXipwc4Sd0DFtMdhyjhXh4Lxx2f9tHAnoa+UryVc=";
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index 0a468023616e..43ff938598d5 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -103,8 +103,8 @@ in rec {
    };
  
-   nativeBuildInputs = [
+   vala_0_56 = generic {
+-    version = "0.56.1";
+-    sha256 = "xRi4Hf3agtHN9Yaz+bIyMWLLlr08taLANlDOoCXZH7k=";
++    version = "0.56.2";
++    sha256 = "Zslhm7F4Wf0aw6ugpXlwYT44/Soe4wVBF0JgyfuQEkw=";
+   };
+ 
+   vala = vala_0_56;
