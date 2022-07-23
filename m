@@ -1,17 +1,43 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "kevingriffin" <kevingriffin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cups-pdf(-to-pdf): init
-Date: Sat, 23 Jul 2022 07:05:59 +0000
-Message-ID: <182360.c1193075427@nixpkgs.nixlore.dev>
-In-Reply-To: <182360@nixpkgs.nixlore.dev>
-References: <182360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password: 2.5.1 -> 2.6.0
+Date: Sat, 23 Jul 2022 07:09:02 +0000
+Message-ID: <182545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182360#issuecomment-1193075427
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182545
+X-GitHub-Login: kevingriffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dear @nrdsp ,
+Also addresses hash mismatch on Darwin.
 
-adding a `package` option should be easy.  Would you prefer we offer such an option?  Just tell me and I'll push an updated branch.  Do you think we should also package the original `cups-pdf` package?  I remember building this package also before I discovered the improved fork, and I faintly remember it was quite easy and no difference to the forked package.  So if you like `cups-pdf` packaged as well, just tell me and I'll add it to the branch, together with another vm test.
+###### Description of changes
+
+Updates _1Password. 2.5.1 seems to have had a bad hash for Darwin (perhaps it was changed after the fact?), so this addresses that too.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182545
+base-commit: 42ca9bef09e780eabe84328dd1b730cef978f098
