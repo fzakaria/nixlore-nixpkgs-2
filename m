@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cdo: 1.9.10 -> 2.0.5 and add eccodes dependency for GRIB files
-Date: Sat, 23 Jul 2022 07:41:27 +0000
-Message-ID: <167743.c1193080537@nixpkgs.nixlore.dev>
-In-Reply-To: <167743@nixpkgs.nixlore.dev>
-References: <167743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getoptions: init at 3.3.0
+Date: Sat, 23 Jul 2022 07:41:28 +0000
+Message-ID: <167734.c1193080541@nixpkgs.nixlore.dev>
+In-Reply-To: <167734@nixpkgs.nixlore.dev>
+References: <167734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167743#issuecomment-1193080537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167734#issuecomment-1193080541
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
