@@ -1,39 +1,65 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] watchexec: 1.19.0 -> 1.20.4
-Date: Sat, 23 Jul 2022 17:09:16 +0000
-Message-ID: <182611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] watchexec: 1.19.0 -> 1.20.4
+Date: Sat, 23 Jul 2022 17:09:17 +0000
+Message-ID: <182611.patch.8aebac5ecad3@nixpkgs.nixlore.dev>
+In-Reply-To: <182611@nixpkgs.nixlore.dev>
+References: <182611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182611/commits/8aebac5ecad3f1a68b9f1968345ca7eaf2c0122d
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182611
-base-commit: ca9f919a8429ab0799f10e6fd7c273020fddeb6b
+ pkgs/tools/misc/watchexec/default.nix | 12 +++++++-----
+ pkgs/top-level/all-packages.nix       |  2 +-
+ 2 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
+index d54e906f347e..6fa707b521f3 100644
+--- a/pkgs/tools/misc/watchexec/default.nix
++++ b/pkgs/tools/misc/watchexec/default.nix
+@@ -1,21 +1,23 @@
+-{ lib, stdenv, rustPlatform, fetchFromGitHub, CoreServices, Foundation, installShellFiles, libiconv }:
++{ lib, stdenv, rustPlatform, fetchFromGitHub, Cocoa, AppKit, installShellFiles }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "watchexec";
+-  version = "1.19.0";
++  version = "1.20.4";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "cli-v${version}";
+-    sha256 = "sha256-Zqu6Qor7kHSeOFyHjcrl6RhB8gL9pljHt7hEd6/0Kss=";
++    sha256 = "sha256-se3iqz+qjwf71wvHQhCWYryEdUc+kY0Q0ZTg4i1ayNI=";
+   };
+ 
+-  cargoSha256 = "sha256-XwgoYaqgDkNggzi2TL/JPfh8LSFSzSWOVMbkmhXX73I=";
++  cargoSha256 = "sha256-YM+Zm3wFp3Lsx5LmyjGwZywV/SZjriL6JMDO1l0tNf4=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ CoreServices Foundation libiconv ];
++  buildInputs = lib.optionals stdenv.isDarwin [ Cocoa AppKit ];
++
++  NIX_LDFLAGS = lib.optionalString stdenv.isDarwin "-framework AppKit";
+ 
+   checkFlags = [ "--skip=help" "--skip=help_short" ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4f08816c0ba8..01e779306d1c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11672,7 +11672,7 @@ with pkgs;
+   wander = callPackage ../tools/admin/wander { };
+ 
+   watchexec = callPackage ../tools/misc/watchexec {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices Foundation;
++    inherit (darwin.apple_sdk.frameworks) Cocoa AppKit;
+   };
+ 
+   watchlog = callPackage ../tools/misc/watchlog { };
