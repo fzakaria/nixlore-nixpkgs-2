@@ -1,30 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: init at unstable-2022-07-20
-Date: Sat, 23 Jul 2022 21:13:36 +0000
-Message-ID: <182432.rc928165624@nixpkgs.nixlore.dev>
-In-Reply-To: <182432.patch.7c302eb4e5fb@nixpkgs.nixlore.dev>
-References: <182432@nixpkgs.nixlore.dev> <182432.patch.7c302eb4e5fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] man-db: add gzip to the executable PATH wrapper
+Date: Sat, 23 Jul 2022 21:17:05 +0000
+Message-ID: <182518.c1193189716@nixpkgs.nixlore.dev>
+In-Reply-To: <182518@nixpkgs.nixlore.dev>
+References: <182518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182432#discussion_r928165624
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182518#issuecomment-1193189716
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +  dontStrip = true;
-> +
-> +  meta = with lib; {
-> +    description = "A browser using the SerenityOS LibWeb engine with a Qt GUI";
-> +    homepage = "https://github.com/awesomekling/ladybird";
-> +    license = licenses.bsd2;
-> +    maintainers = with maintainers; [ fgaz ];
-> +    platforms = platforms.x86_64 ++ platforms.i686;
+> > This PR rebuilds so many packages that it should target branch "staging" instead of "master".
+> 
+> Thanks you for telling me that!
 
-```suggestion
-    platforms = platforms.linux;
-```
-it is definitely not darwin compatible when .so's are references in preFixup.
+I think you can re-target a different branch in an existing PR. Look for it next time. (I haven't done so myself yet.)
