@@ -1,45 +1,42 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steam: Add extraArgs to prepend arguments to Steam
-Date: Sat, 23 Jul 2022 23:44:02 +0000
-Message-ID: <182641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam: Add extraArgs to prepend arguments to Steam
+Date: Sat, 23 Jul 2022 23:44:03 +0000
+Message-ID: <182641.patch.39ead096544f@nixpkgs.nixlore.dev>
+In-Reply-To: <182641@nixpkgs.nixlore.dev>
+References: <182641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182641/commits/39ead096544fe7faa202a66b5a6041a872e8f505
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The Steam launcher script in SteamOS 3 always prepends `-steamdeck` to ensure the correct client version is used [1]. It also matters in Desktop Mode because the Steam Deck branch of the client enables the new on-screen keyboard that is summoned when `STEAM + X` is pressed.
-
-This PR adds the `extraArgs` argument that enables us to replicate the setup in NixOS.
-
-[1] https://steamdeck-packages.steamos.cloud/archlinux-mirror/jupiter/os/x86_64/steam-jupiter-stable-1.0.0.74-2.17-x86_64.pkg.tar.zst
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The steam launcher script in SteamOS 3 always prepends `-steamdeck`
+to ensure the correct client version is used. This argument enables
+us to replicate the setup in NixOS.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182641
-base-commit: 98a24a173e62e4e715c6ca50f21127259b026f46
+ pkgs/games/steam/fhsenv.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index 86c04b5757a2..6cc6a7e3283b 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -3,6 +3,7 @@
+ , extraPkgs ? pkgs: [ ] # extra packages to add to targetPkgs
+ , extraLibraries ? pkgs: [ ] # extra packages to add to multiPkgs
+ , extraProfile ? "" # string to append to profile
++, extraArgs ? "" # arguments to always pass to steam
+ , runtimeOnly ? false
+ , runtimeShell
+ , stdenv
+@@ -245,7 +246,7 @@ in buildFHSUserEnv rec {
+ 
+     ${exportLDPath}
+     ${fixBootstrap}
+-    exec steam "$@"
++    exec steam ${extraArgs} "$@"
+   '';
+ 
+   inherit (steam) meta;
