@@ -1,20 +1,20 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] grails: 5.1.6 -> 5.1.7
-Date: Sat, 23 Jul 2022 18:44:18 +0000
-Message-ID: <182626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] rainloop-{community,standard}: patch CVE-2022-29360
+Date: Sat, 23 Jul 2022 18:44:19 +0000
+Message-ID: <182564.c1193170999@nixpkgs.nixlore.dev>
+In-Reply-To: <182564@nixpkgs.nixlore.dev>
+References: <182564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182626
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182564#issuecomment-1193170999
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #170246.
+Result of `nixpkgs-review pr 182564` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+  2 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/182626
-base-commit: 16fc9ce3f960b3edb327a95d9a6d9d71ccc6d7d8
+- rainloop-community
+- rainloop-standard
