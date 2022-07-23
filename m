@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbox: 3.2.6 -> 3.2.7
-Date: Sat, 23 Jul 2022 06:26:58 +0000
-Message-ID: <182543.patch.9ec2d025d86d@nixpkgs.nixlore.dev>
-In-Reply-To: <182543@nixpkgs.nixlore.dev>
-References: <182543@nixpkgs.nixlore.dev>
+Subject: xonsh is outdated
+Date: Sat, 23 Jul 2022 06:41:15 +0000
+Message-ID: <182544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182543/commits/9ec2d025d86d37e03342936be77036d1ddd7e44d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182544
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/netbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Checklist
 
-diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
-index 788e4c4b0b2a..c0bff844a246 100644
---- a/pkgs/servers/web-apps/netbox/default.nix
-+++ b/pkgs/servers/web-apps/netbox/default.nix
-@@ -17,13 +17,13 @@ let
- in
- py.pkgs.buildPythonApplication rec {
-     pname = "netbox";
--    version = "3.2.6";
-+    version = "3.2.7";
- 
-     src = fetchFromGitHub {
-       owner = "netbox-community";
-       repo = pname;
-       rev = "refs/tags/v${version}";
--      sha256 = "sha256-VJicqA/zH0VN3uoYpH1DPNvPTF2ABZeIcrLGCPlmtPQ=";
-+      sha256 = "sha256-NIyAZZrq/Io8VyEG0TE5C3ugq+MPraJ45hi0Vx/b1OQ=";
-     };
- 
-     format = "other";
+- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: xonsh
+
+current version: 0.11.0
+desired version: 0.13.0
+
+###### Notify maintainers
+
+maintainers:
+@spwhitt @vrthra
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/182544
