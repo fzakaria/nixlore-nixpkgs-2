@@ -1,29 +1,27 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xp-pen-deco-01-v2-driver: init at 3.2.3.220323-1
-Date: Sat, 23 Jul 2022 13:26:23 +0000
-Message-ID: <182218.rc928123584@nixpkgs.nixlore.dev>
-In-Reply-To: <182218.patch.7761d8aa5600@nixpkgs.nixlore.dev>
-References: <182218@nixpkgs.nixlore.dev> <182218.patch.7761d8aa5600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lottieconverter: 0.1.1 -> 0.2
+Date: Sat, 23 Jul 2022 13:31:06 +0000
+Message-ID: <182555.rc928124011@nixpkgs.nixlore.dev>
+In-Reply-To: <182555.patch.2e1845a7458f@nixpkgs.nixlore.dev>
+References: <182555@nixpkgs.nixlore.dev> <182555.patch.2e1845a7458f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182218#discussion_r928123584
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182555#discussion_r928124011
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix b/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix
-> @@ -0,0 +1,64 @@
-> +{ lib, stdenv, fetchzip, libusb, glibc, libGL, xorg, qtx11extras, wrapQtAppsHook, autoPatchelfHook,
-> +libX11, libXtst, libXi, libXrandr, libXinerama, ... }:
+> diff --git a/pkgs/tools/misc/lottieconverter/default.nix b/pkgs/tools/misc/lottieconverter/default.nix
+> @@ -1,34 +1,42 @@
+> [...]
+> +, libpng
+> +, rlottie
+> +, giflib
+> +}:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
+>    pname = "LottieConverter";
 
-The `...` at the end isn't required, packages should never need that.
-
-This is just a style comment, but I personally prefer to have it formatted as follows:
-```nix
-{ lib
-, stdenv
-, morePackages
-}:
-```
-This makes the diff way easier to read if dependencies ever change. Also just looks a bit cleaner IMO.
+The pname attribute [must not](https://nixos.org/manual/nixpkgs/unstable/#chap-conventions) contain uppercase letters. Not sure if it is a breaking change.
