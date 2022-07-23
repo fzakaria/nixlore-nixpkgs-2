@@ -1,19 +1,15 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davinci-resolve.beta: init at 17.4.6
-Date: Mon, 11 Jul 2022 22:39:45 +0000
-Message-ID: <167113.c1180967453@nixpkgs.nixlore.dev>
-In-Reply-To: <167113@nixpkgs.nixlore.dev>
-References: <167113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.translatepy: 2.2 -> 2.3
+Date: Sat, 23 Jul 2022 03:16:38 +0000
+Message-ID: <167158.c1193048003@nixpkgs.nixlore.dev>
+In-Reply-To: <167158@nixpkgs.nixlore.dev>
+References: <167158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167113#issuecomment-1180967453
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167158#issuecomment-1193048003
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Adding beta and **studio versions**.
-> 
-> Any news with this?
-
-Been very busy with personal items for the past couple of months. Hoping to continue working on it soon. Anyone is welcome to contribute too if there are willing 😄
+Merged into staging by b3c5c9cdcdfc467eefc392bb5b8ca1cb9f2f61b7.
