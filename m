@@ -1,38 +1,15 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] carla: 2.4.3 -> 2.5.0
-Date: Sat, 23 Jul 2022 13:30:53 +0000
-Message-ID: <182579.patch.69036df904c9@nixpkgs.nixlore.dev>
-In-Reply-To: <182579@nixpkgs.nixlore.dev>
-References: <182579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: don't leak the secret API key in process listings
+Date: Sat, 23 Jul 2022 13:35:11 +0000
+Message-ID: <182570.merged.1658583311@nixpkgs.nixlore.dev>
+In-Reply-To: <182570@nixpkgs.nixlore.dev>
+References: <182570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182579/commits/69036df904c92bdd73bf3e689956dcbcdd02045c
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182570
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/carla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
-index 9e4e6a2880d0..291c3875cea8 100644
---- a/pkgs/applications/audio/carla/default.nix
-+++ b/pkgs/applications/audio/carla/default.nix
-@@ -15,13 +15,13 @@ assert withGtk3 -> gtk3 != null;
- 
- stdenv.mkDerivation rec {
-   pname = "carla";
--  version = "2.4.3";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "falkTX";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-FAQTIM5NpcOhLNMf62qiKaxg6QtK5uIJF/XT6KJVnUc=";
-+    sha256 = "sha256-KcwEuiy58wjTr+RWPmpMaPgM0olzxiWp9MMYiKwmIcI=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as e03ca510d4bfdfb5ce29c0f188428c90da8aa7a3.
