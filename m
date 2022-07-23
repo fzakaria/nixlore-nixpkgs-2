@@ -1,40 +1,51 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "zibertszn" <zibertszn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hedgedoc: fix installation procedure
-Date: Sat, 23 Jul 2022 16:58:05 +0000
-Message-ID: <182607.patch.ba2fe3dc3412@nixpkgs.nixlore.dev>
-In-Reply-To: <182607@nixpkgs.nixlore.dev>
-References: <182607@nixpkgs.nixlore.dev>
+Subject: fish doesn't setting as default shell
+Date: Sat, 23 Jul 2022 16:58:36 +0000
+Message-ID: <182608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182607/commits/ba2fe3dc341218cae3de90b383c92ea89526f0fd
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182608
+X-GitHub-Login: zibertszn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/hedgedoc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
-index 92f1713372ff..395b81fece59 100644
---- a/pkgs/servers/web-apps/hedgedoc/default.nix
-+++ b/pkgs/servers/web-apps/hedgedoc/default.nix
-@@ -73,7 +73,7 @@ mkYarnPackage rec {
- 
-     pushd node_modules/sqlite3
-     export CPPFLAGS="-I${nodejs}/include/node"
--    npm run install --build-from-source --nodedir=${nodejs}/include/node
-+    yarn install --frozen-lockfile
-     popd
- 
-     pushd node_modules/esbuild
-@@ -81,7 +81,7 @@ mkYarnPackage rec {
-     ln -s ${lib.getBin esbuild-hedgedoc}/bin/esbuild bin/
-     popd
- 
--    npm run build
-+    yarn build
- 
-     patchShebangs bin/*
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+insert this in configuration.nix
+```nix
+programs.fish.enable = true;
+  
+  users = {
+    # ...
+    defaultUserShell = "/run/current-system/sw/bin/fish";
+    # ...
+  };
+```
+### Expected behavior
+when i open terminal there is a bash shell
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.15.55, NixOS, 22.05 (Quokka), 22.05.1806.e732e1fdbf7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/182608
