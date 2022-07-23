@@ -1,33 +1,34 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] bolt: disable tests
-Date: Sat, 23 Jul 2022 17:38:13 +0000
-Message-ID: <182618.patch.4255bb62ddbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] gtksourceview4: disable tests
+Date: Sat, 23 Jul 2022 17:38:14 +0000
+Message-ID: <182618.patch.cb77c5d569ca@nixpkgs.nixlore.dev>
 In-Reply-To: <182618@nixpkgs.nixlore.dev>
 References: <182618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/4255bb62ddbd1c8950874f2c92138349047cdb9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/cb77c5d569caa2c5a6cba7a396cfa20b69ab34a8
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are failing with GLib 2.73: https://gitlab.freedesktop.org/bolt/bolt/-/issues/181
+They are broken by GLib’s PCRE 2 switch.
 ---
- pkgs/os-specific/linux/bolt/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/gtksourceview/4.x.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/bolt/default.nix b/pkgs/os-specific/linux/bolt/default.nix
-index 2545c73ac588..07214f482763 100644
---- a/pkgs/os-specific/linux/bolt/default.nix
-+++ b/pkgs/os-specific/linux/bolt/default.nix
-@@ -65,7 +65,8 @@ stdenv.mkDerivation rec {
-     systemd
+diff --git a/pkgs/development/libraries/gtksourceview/4.x.nix b/pkgs/development/libraries/gtksourceview/4.x.nix
+index 74acd6f743d6..b7828de45585 100644
+--- a/pkgs/development/libraries/gtksourceview/4.x.nix
++++ b/pkgs/development/libraries/gtksourceview/4.x.nix
+@@ -70,7 +70,9 @@ stdenv.mkDerivation rec {
+     dbus
    ];
  
--  doCheck = true;
-+  # https://gitlab.freedesktop.org/bolt/bolt/-/issues/181
+-  doCheck = stdenv.isLinux;
++  # Broken by PCRE 2 bump in GLib.
++  # https://gitlab.gnome.org/GNOME/gtksourceview/-/issues/283
 +  doCheck = false;
  
-   preCheck = ''
-     export LD_LIBRARY_PATH=${umockdev.out}/lib/
+   checkPhase = ''
+     runHook preCheck
