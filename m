@@ -1,27 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lottieconverter: 0.1.1 -> 0.2
-Date: Sat, 23 Jul 2022 13:33:39 +0000
-Message-ID: <182555.rc928124316@nixpkgs.nixlore.dev>
-In-Reply-To: <182555.rc928124011@nixpkgs.nixlore.dev>
-References: <182555@nixpkgs.nixlore.dev> <182555.rc928124011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xp-pen-deco-01-v2-driver: init at 3.2.3.220323-1
+Date: Sat, 23 Jul 2022 13:34:06 +0000
+Message-ID: <182218.r1048537144@nixpkgs.nixlore.dev>
+In-Reply-To: <182218@nixpkgs.nixlore.dev>
+References: <182218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182555#discussion_r928124316
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182218#pullrequestreview-1048537144
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lottieconverter/default.nix b/pkgs/tools/misc/lottieconverter/default.nix
-> @@ -1,34 +1,42 @@
-> [...]
-> +, libpng
-> +, rlottie
-> +, giflib
-> +}:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: {
->    pname = "LottieConverter";
-
-Anyway l'd like to fix it.
+Just a few last style related comments :)
