@@ -1,12 +1,12 @@
 From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] midi-trigger: init at 0.0.4
-Date: Sat, 23 Jul 2022 20:58:54 +0000
-Message-ID: <182015.rc928164587@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jul 2022 20:59:34 +0000
+Message-ID: <182015.rc928164623@nixpkgs.nixlore.dev>
 In-Reply-To: <182015.rc928162090@nixpkgs.nixlore.dev>
 References: <182015@nixpkgs.nixlore.dev> <182015.rc928162090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182015#discussion_r928164587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182015#discussion_r928164623
 X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 > +{ lib, stdenv, fetchFromGitHub, pkg-config, lv2 }:
 > +stdenv.mkDerivation rec {
 
-@SuperSandro2000 does this mean it will always be built using GCC? Currently it depends on the platform and on Darwin it’s built using Clang.
+I mean when you change `stdenv` to `gccStdenv` I just assume by the name it’s always using GCC.
