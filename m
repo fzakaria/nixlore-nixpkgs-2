@@ -1,19 +1,17 @@
-From: "reinismu" <reinismu@users.noreply.github.com>
+From: "sjfloat" <sjfloat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] blackmagic decklink: init pkg and module at 12.2
-Date: Wed, 20 Jul 2022 10:59:25 +0000
-Message-ID: <102512.c1190132715@nixpkgs.nixlore.dev>
-In-Reply-To: <102512@nixpkgs.nixlore.dev>
-References: <102512@nixpkgs.nixlore.dev>
+Subject: Re: PipeWire status tracking issue
+Date: Sat, 23 Jul 2022 16:18:00 +0000
+Message-ID: <102547.c1193149912@nixpkgs.nixlore.dev>
+In-Reply-To: <102547@nixpkgs.nixlore.dev>
+References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102512#issuecomment-1190132715
-X-GitHub-Login: reinismu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-1193149912
+X-GitHub-Login: sjfloat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome work! 
-I am currently looking at NixOS to help me organize my Linux images.
-Having Decklink card support is an essential feature for me.
+> Should we convert this issue into documentation and close it?
 
-As I understand, the last issue is that Decklink doesn't support the newest Linux kernel?
+Does this exist yet?
