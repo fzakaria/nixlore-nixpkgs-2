@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.monai: init at 0.8.0
-Date: Wed, 20 Jul 2022 20:35:30 +0000
-Message-ID: <147538.closed.1658349330@nixpkgs.nixlore.dev>
-In-Reply-To: <147538@nixpkgs.nixlore.dev>
-References: <147538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvswitch: 2.15.1 -> 2.16.1
+Date: Sat, 23 Jul 2022 04:06:37 +0000
+Message-ID: <147325.c1193054382@nixpkgs.nixlore.dev>
+In-Reply-To: <147325@nixpkgs.nixlore.dev>
+References: <147325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147538
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147325#issuecomment-1193054382
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done by dbc9b87b804f22b5e14d006045149cb046a006ff.
