@@ -1,68 +1,50 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_027/100]_grilo-plugins:_0.3.14_=E2=86=92_0.3.15?=
-Date: Sat, 23 Jul 2022 17:38:24 +0000
-Message-ID: <182618.patch.ce1b1e119da8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_028/100]_libsoup=5F3:_3.1.1_=E2=86=92_3.1.3?=
+Date: Sat, 23 Jul 2022 17:38:25 +0000
+Message-ID: <182618.patch.811fe828dd71@nixpkgs.nixlore.dev>
 In-Reply-To: <182618@nixpkgs.nixlore.dev>
 References: <182618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/ce1b1e119da8e41eec9b68c98d691fa6021fd466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/811fe828dd71f3f78b1ce8e3507013d02f367c89
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/grilo-plugins/-/compare/grilo-plugins-0.3.14...grilo-plugins-0.3.15
+https://gitlab.gnome.org/GNOME/libsoup/-/compare/3.1.1...3.1.3
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/grilo-plugins/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/libsoup/3.x.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/grilo-plugins/default.nix b/pkgs/development/libraries/grilo-plugins/default.nix
-index db968f4730f8..624dbd70a617 100644
---- a/pkgs/development/libraries/grilo-plugins/default.nix
-+++ b/pkgs/development/libraries/grilo-plugins/default.nix
-@@ -7,9 +7,8 @@
- , gettext
- , gperf
- , sqlite
--, librest
- , libarchive
--, libsoup
-+, libsoup_3
- , gnome
- , libxml2
- , lua5_3
-@@ -31,11 +30,11 @@
+diff --git a/pkgs/development/libraries/libsoup/3.x.nix b/pkgs/development/libraries/libsoup/3.x.nix
+index a25224599c8e..f6d27ba8a765 100644
+--- a/pkgs/development/libraries/libsoup/3.x.nix
++++ b/pkgs/development/libraries/libsoup/3.x.nix
+@@ -22,13 +22,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "grilo-plugins";
--  version = "0.3.14";
-+  version = "0.3.15";
+   pname = "libsoup";
+-  version = "3.1.1";
++  version = "3.1.3";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "aGhEs07HOySTH/bMT2Az8AcpR6bbYKzcf7Pq8Velgcg=";
-+    sha256 = "hRjD2VT5MJXZVWJKBEzhanNFUy+BHSmdv6HhFM/rqzM=";
+-    sha256 = "sha256-RAO/PnpMeoXLPEpSgcm5nSVuKGOfVXMKUq3UMqr84Fw=";
++    sha256 = "sha256-2KqVN6Fk6m+72ohY8ozGPYgPxEGMm+7T3mJe2XHrWac=";
    };
  
-   patches = [
-@@ -65,15 +64,14 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     grilo
-     libxml2
--    libgdata
-+    # libgdata
-     lua5_3
-     liboauth
-     sqlite
-     gnome-online-accounts
-     totem-pl-parser
--    librest
-     libarchive
--    libsoup
-+    libsoup_3
-     gmime
-     gom
-     json-glib
+   nativeBuildInputs = [
+@@ -66,8 +66,6 @@ stdenv.mkDerivation rec {
+     "-Dntlm=disabled"
+     # Requires wstest from autobahn-testsuite.
+     "-Dautobahn=disabled"
+-    # Requires quart Python module.
+-    "-Dhttp2_tests=disabled"
+     # Requires gnutls, not added for closure size.
+     "-Dpkcs11_tests=disabled"
+   ] ++ lib.optionals (!stdenv.isLinux) [
