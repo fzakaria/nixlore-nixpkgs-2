@@ -1,15 +1,30 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aesara: 2.7.7 -> 2.7.8
-Date: Sat, 23 Jul 2022 14:22:34 +0000
-Message-ID: <182326.c1193133472@nixpkgs.nixlore.dev>
-In-Reply-To: <182326@nixpkgs.nixlore.dev>
-References: <182326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {waifu2x,realcugan}-ncnn-vulkan: init at 20220419 and 20220318
+Date: Sat, 23 Jul 2022 14:23:20 +0000
+Message-ID: <182551.rc928129214@nixpkgs.nixlore.dev>
+In-Reply-To: <182551.patch.e0828f4f9d2a@nixpkgs.nixlore.dev>
+References: <182551@nixpkgs.nixlore.dev> <182551.patch.e0828f4f9d2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182326#issuecomment-1193133472
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182551#discussion_r928129214
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+> diff --git a/pkgs/tools/graphics/waifu2x-ncnn-vulkan/default.nix b/pkgs/tools/graphics/waifu2x-ncnn-vulkan/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    "-DGLSLANG_TARGET_DIR=${glslang}/lib/cmake"
+> +  ];
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +  buildInputs = [ vulkan-headers vulkan-loader glslang libwebp ncnn ]
+> +    ++ lib.optional (!stdenv.isDarwin) libgcc;
+> +
+> +  installPhase = ''
+
+```suggestion
+  installPhase = ''
+    runHook preInstall
+```
