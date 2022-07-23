@@ -1,25 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xp-pen-deco-01-v2-driver: init at 3.2.3.220323-1
-Date: Sat, 23 Jul 2022 08:13:10 +0000
-Message-ID: <182218.rc928095279@nixpkgs.nixlore.dev>
-In-Reply-To: <182218.r1048514105@nixpkgs.nixlore.dev>
-References: <182218@nixpkgs.nixlore.dev> <182218.r1048514105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.34-210 -> 2.35-163
+Date: Sat, 23 Jul 2022 08:14:00 +0000
+Message-ID: <182538.c1193084841@nixpkgs.nixlore.dev>
+In-Reply-To: <182538@nixpkgs.nixlore.dev>
+References: <182538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182218#discussion_r928095279
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182538#issuecomment-1193084841
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/xp-pen-deco-01-v2-driver/default.nix b/pkgs/misc/drivers/xp-pen-deco-01-v2-driver/default.nix
-> @@ -0,0 +1,57 @@
-> +{ lib, stdenv, fetchzip, libusb, glibc, libGL, xorg, qtx11extras, wrapQtAppsHook, autoPatchelfHook, ... }:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "xp-pen-deco-01-v2-driver";
-
-This shouldn't include versioning. 
-
-
-In addition, when `pname` doesn't match the executables name in `$out/bin` you should set `meta.mainProgram` to avoid breaking `nix run`. That doesn't really apply now, but maybe it will if this is renamed.
+Built up to firefox without issues: /nix/store/zln8r9iyxpann0gv9wv8l65s3nchar6m-firefox-102.0.1/
