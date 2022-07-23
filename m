@@ -1,40 +1,56 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/syncthing: don't leak the secret API key in process listings
-Date: Sat, 23 Jul 2022 12:00:29 +0000
-Message-ID: <182570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/syncthing: don't leak the secret API key in process listings
+Date: Sat, 23 Jul 2022 12:00:30 +0000
+Message-ID: <182570.patch.65399c47424c@nixpkgs.nixlore.dev>
+In-Reply-To: <182570@nixpkgs.nixlore.dev>
+References: <182570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182570/commits/65399c47424c7b33d90c6a3b581b38ed2f66b859
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-(Subject says it all.)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182570
-base-commit: 16108ff74a5949ab43851be17860a177766feab0
+ nixos/modules/services/networking/syncthing.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index 0f697c0cc255..66b85cd9d8a9 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -30,15 +30,22 @@ let
+   updateConfig = pkgs.writers.writeDash "merge-syncthing-config" ''
+     set -efu
+ 
++    # be careful not to leak secrets in the filesystem or in process listings
++
++    umask 0077
++
+     # get the api key by parsing the config.xml
+     while
+-        ! api_key=$(${pkgs.libxml2}/bin/xmllint \
++        ! ${pkgs.libxml2}/bin/xmllint \
+             --xpath 'string(configuration/gui/apikey)' \
+-            ${cfg.configDir}/config.xml)
++            ${cfg.configDir}/config.xml \
++            >"$RUNTIME_DIRECTORY/api_key"
+     do sleep 1; done
+ 
++    (printf "X-API-Key: "; cat "$RUNTIME_DIRECTORY/api_key") >"$RUNTIME_DIRECTORY/headers"
++
+     curl() {
+-        ${pkgs.curl}/bin/curl -sSLk -H "X-API-Key: $api_key" \
++        ${pkgs.curl}/bin/curl -sSLk -H "@$RUNTIME_DIRECTORY/headers" \
+             --retry 1000 --retry-delay 1 --retry-all-errors \
+             "$@"
+     }
+@@ -576,6 +583,7 @@ in {
+         serviceConfig = {
+           User = cfg.user;
+           RemainAfterExit = true;
++          RuntimeDirectory = "syncthing-init";
+           Type = "oneshot";
+           ExecStart = updateConfig;
+         };
