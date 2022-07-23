@@ -1,12 +1,12 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tasktimer: init at 1.9.4
-Date: Sat, 23 Jul 2022 07:21:41 +0000
-Message-ID: <157912.rc928090630@nixpkgs.nixlore.dev>
-In-Reply-To: <157912.patch.a4c8d1308d80@nixpkgs.nixlore.dev>
-References: <157912@nixpkgs.nixlore.dev> <157912.patch.a4c8d1308d80@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jul 2022 07:23:35 +0000
+Message-ID: <157912.rc928090782@nixpkgs.nixlore.dev>
+In-Reply-To: <157912.rc928090630@nixpkgs.nixlore.dev>
+References: <157912@nixpkgs.nixlore.dev> <157912.rc928090630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157912#discussion_r928090630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157912#discussion_r928090782
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    mv $out/bin/tasktimer $out/bin/tt
 
-I don't think it's recommended to change the name of the binary.
+Ah, I just opened the GitHub repo, it should be `tt`, you are right.
