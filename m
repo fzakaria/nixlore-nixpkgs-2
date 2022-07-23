@@ -1,19 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: 2.34-210 -> 2.35-163
-Date: Sat, 23 Jul 2022 10:07:35 +0000
-Message-ID: <182538.r1048523434@nixpkgs.nixlore.dev>
-In-Reply-To: <182538@nixpkgs.nixlore.dev>
-References: <182538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: 5.0.0 -> 5.1.0
+Date: Sat, 23 Jul 2022 10:07:43 +0000
+Message-ID: <182392.rc928105510@nixpkgs.nixlore.dev>
+In-Reply-To: <182392.rc927884693@nixpkgs.nixlore.dev>
+References: <182392@nixpkgs.nixlore.dev> <182392.rc927884693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182538#pullrequestreview-1048523434
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182392#discussion_r928105510
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/blockchains/zcash/default.nix b/pkgs/applications/blockchains/zcash/default.nix
+> @@ -1,19 +1,18 @@
+> [...]
+> -, makeWrapper, cargo, pkg-config, curl, coreutils, boost179, db62, hexdump
+> -, libsodium, libevent, testers, utf8cpp, util-linux, withDaemon ? true
+> -, withMining ? true, withUtils ? true, withWallet ? true, withZmq ? true, zcash
+> -, zeromq
+> +{ autoreconfHook, boost179, cargo, coreutils, curl, cxx-rs, db62, fetchFromGitHub
+> +, hexdump, lib, libevent, libsodium, makeWrapper, rust, rustPlatform, pkg-config
+> +, stdenv, testers, utf8cpp, util-linux, withDaemon ? true, withMining ? true
+> +, withUtils ? true, withWallet ? true, withZmq ? true, zcash, zeromq
 
-LGTM! In past few months I built my desktop system with `glibc-2.35` a few times and did not notice major API breakages. Should be an easy hydra run (famous last words).
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+They have been removed.
