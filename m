@@ -1,43 +1,67 @@
-From: "danc86" <danc86@users.noreply.github.com>
+From: "Dan Callaghan" <djc@djc.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sssd: add an option to enable KCM support
-Date: Sat, 23 Jul 2022 00:19:17 +0000
-Message-ID: <182520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sssd: add an option to enable KCM support
+Date: Sat, 23 Jul 2022 00:19:18 +0000
+Message-ID: <182520.patch.133ebbe46a43@nixpkgs.nixlore.dev>
+In-Reply-To: <182520@nixpkgs.nixlore.dev>
+References: <182520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182520/commits/133ebbe46a431374b7d2025444cfd0643ec28c5b
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds an option to enable Kerberos Cache Manager (KCM) support in SSS. See the [sssd design doc about KCM](https://docs.pagure.org/sssd.sssd/design_pages/kcm.html) for background info. The short version is that this lets other Kerberos client programs (`kinit` / `klist`) share a credentials cache with sssd, and take advantage of its renewals etc.
-
-KCM is enabled by default in Fedora's sssd package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182520
-base-commit: bc01a2be500c10f1507dcc8e98c9f5bd72c02aa3
+ nixos/modules/services/misc/sssd.nix | 31 ++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
+index 386281e2b7cc..873c3b735193 100644
+--- a/nixos/modules/services/misc/sssd.nix
++++ b/nixos/modules/services/misc/sssd.nix
+@@ -38,6 +38,15 @@ in {
+           For this to work, the <literal>ssh</literal> SSS service must be enabled in the sssd configuration.
+         '';
+       };
++
++      kcm = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to use SSS as a Kerberos Cache Manager (KCM).
++          Kerberos will be configured to cache credentials in SSS.
++        '';
++      };
+     };
+   };
+   config = mkMerge [
+@@ -79,6 +88,28 @@ in {
+       services.dbus.packages = [ pkgs.sssd ];
+     })
+ 
++    (mkIf cfg.kcm {
++      systemd.services.sssd-kcm = {
++        description = "SSSD Kerberos Cache Manager";
++        requires = [ "sssd-kcm.socket" ];
++        serviceConfig = {
++          ExecStartPre = "-${pkgs.sssd}/bin/sssd --genconf-section=kcm";
++          ExecStart = "${pkgs.sssd}/libexec/sssd/sssd_kcm --uid 0 --gid 0";
++        };
++        restartTriggers = [
++          config.environment.etc."sssd/sssd.conf".source
++        ];
++      };
++      systemd.sockets.sssd-kcm = {
++        description = "SSSD Kerberos Cache Manager responder socket";
++        wantedBy = [ "sockets.target" ];
++        # Matches the default in MIT krb5 and Heimdal:
++        # https://github.com/krb5/krb5/blob/krb5-1.19.3-final/src/include/kcm.h#L43
++        listenStreams = [ "/var/run/.heim_org.h5l.kcm-socket" ];
++      };
++      krb5.libdefaults.default_ccache_name = "KCM:";
++    })
++
+     (mkIf cfg.sshAuthorizedKeysIntegration {
+     # Ugly: sshd refuses to start if a store path is given because /nix/store is group-writable.
+     # So indirect by a symlink.
