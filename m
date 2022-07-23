@@ -1,41 +1,43 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: =?utf-8?q?Yannik_R=C3=B6del?= <hey@yannik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] winbox: 3.35 -> 3.37
-Date: Sat, 23 Jul 2022 07:11:32 +0000
-Message-ID: <182546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] winbox: 3.35 -> 3.37
+Date: Sat, 23 Jul 2022 07:11:33 +0000
+Message-ID: <182546.patch.7d9ba084b9ea@nixpkgs.nixlore.dev>
+In-Reply-To: <182546@nixpkgs.nixlore.dev>
+References: <182546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182546/commits/7d9ba084b9ea7910bdeb64ba282e5e138171f1e0
 X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-See here: [3.36](https://forum.mikrotik.com/viewtopic.php?t=186479) and [3.37](https://forum.mikrotik.com/viewtopic.php?t=187734)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182546
-base-commit: 42ca9bef09e780eabe84328dd1b730cef978f098
+ pkgs/tools/admin/winbox/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/admin/winbox/default.nix b/pkgs/tools/admin/winbox/default.nix
+index 24f28dbd2714..27e41c030245 100644
+--- a/pkgs/tools/admin/winbox/default.nix
++++ b/pkgs/tools/admin/winbox/default.nix
+@@ -14,15 +14,15 @@ let
+   inherit (lib) last splitString;
+ 
+   pname = "winbox";
+-  version = "3.35";
++  version = "3.37";
+   name = "${pname}-${version}";
+ 
+   executable = fetchurl (if use64 then {
+-    url = "https://download.mikrotik.com/winbox/${version}/${pname}64.exe";
+-    sha256 = "0jigjs4paci6h897hl1046ks5f812jfb2ihnp78lbah0294shjnj";
++    url = "https://download.mikrotik.com/winbox/${version}/winbox64.exe";
++    sha256 = "0fbl0i5ga9afg8mklm9xqidcr388sca00slj401npwh9b3j9drmb";
+   } else {
+-    url = "https://download.mikrotik.com/winbox/${version}/${pname}.exe";
+-    sha256 = "1a3cjhvh2z4n767aqqkv3a7wlda34ssgx9acigdcszgvbksbav1f";
++    url = "https://download.mikrotik.com/winbox/${version}/winbox.exe";
++    sha256 = "1zla30bc755x5gfv9ff1bgjvpsjmg2d7jsjxnwwy679fry4n4cwl";
+   });
+   # This is from the winbox AUR package:
+   # https://aur.archlinux.org/cgit/aur.git/tree/winbox64?h=winbox64&id=8edd93792af84e87592e8645ca09e9795931e60e
