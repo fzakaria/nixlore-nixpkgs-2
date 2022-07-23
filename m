@@ -1,16 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs: 2022-05 -> 2022-09
-Date: Sat, 23 Jul 2022 12:34:06 +0000
-Message-ID: <179396.c1193118311@nixpkgs.nixlore.dev>
-In-Reply-To: <179396@nixpkgs.nixlore.dev>
-References: <179396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] libfido2: 1.10.0 -> 1.11.0 and refactor to enable NFC support via pcsc
+Date: Sat, 23 Jul 2022 19:04:20 +0000
+Message-ID: <179472.c1193173748@nixpkgs.nixlore.dev>
+In-Reply-To: <179472@nixpkgs.nixlore.dev>
+References: <179472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179396#issuecomment-1193118311
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179472#issuecomment-1193173748
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At this point, we may want to consider getting rid of the linux bcachefs testing package and waiting for it to go into mainline.
-AFAIK all the other bcachefs stuff (bcachefs-tools, tests, tasks) is fine, but it seems to be near-impossible to continue supporting this.
+Please drop all the merge commits from this PR and rebase instead.
