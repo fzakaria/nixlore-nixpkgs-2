@@ -1,16 +1,22 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "aiotter" <aiotter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 4.5.0 -> 4.10.1
-Date: Sat, 23 Jul 2022 11:55:02 +0000
-Message-ID: <181793.c1193113340@nixpkgs.nixlore.dev>
-In-Reply-To: <181793@nixpkgs.nixlore.dev>
-References: <181793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
+Date: Sat, 23 Jul 2022 12:00:48 +0000
+Message-ID: <181963.rc928115555@nixpkgs.nixlore.dev>
+In-Reply-To: <181963.rc927593793@nixpkgs.nixlore.dev>
+References: <181963@nixpkgs.nixlore.dev> <181963.rc927593793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181793#issuecomment-1193113340
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#discussion_r928115555
+X-GitHub-Login: aiotter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i forgot i even made the PR >.>
-![matomo version](https://mostlyabsurd.com/files/2022-07-23-065121_765x648_scrot.png)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12378,6 +12378,8 @@ with pkgs;
+>  
+>    yarn-bash-completion = callPackage ../shells/bash/yarn-completion { };
+>  
+> +  ble-sh = callPackage ../shells/bash/ble.sh { };
+
+Fixed.
