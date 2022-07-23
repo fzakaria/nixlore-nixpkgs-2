@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maturin: 0.12.9 -> 0.12.16
-Date: Fri, 22 Jul 2022 08:52:05 +0000
-Message-ID: <173323.c1192339912@nixpkgs.nixlore.dev>
-In-Reply-To: <173323@nixpkgs.nixlore.dev>
-References: <173323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Flutter: 2.10.1->3.0.4
+Date: Sat, 23 Jul 2022 14:42:07 +0000
+Message-ID: <173200.c1193136373@nixpkgs.nixlore.dev>
+In-Reply-To: <173200@nixpkgs.nixlore.dev>
+References: <173200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173323#issuecomment-1192339912
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173200#issuecomment-1193136373
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/182386
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/anyone-managed-to-install-flutter-3-0-0-on-nixos/20542/2
