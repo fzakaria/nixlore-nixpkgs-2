@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bintools-wrapper: symlink unsymlinked binaries from -unwrapped
-Date: Sat, 23 Jul 2022 05:07:44 +0000
-Message-ID: <182385.merged.1658552864@nixpkgs.nixlore.dev>
-In-Reply-To: <182385@nixpkgs.nixlore.dev>
-References: <182385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autotiling-rs: init at 0.1.3
+Date: Sat, 23 Jul 2022 05:09:24 +0000
+Message-ID: <182537.c1193061821@nixpkgs.nixlore.dev>
+In-Reply-To: <182537@nixpkgs.nixlore.dev>
+References: <182537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182385
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182537#issuecomment-1193061821
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 981d9c09262a474fb172c0518f37a693d3935e5f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1010
