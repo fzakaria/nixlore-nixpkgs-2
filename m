@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] man-db: add gzip to the executable PATH wrapper
-Date: Sat, 23 Jul 2022 19:08:37 +0000
-Message-ID: <182518.c1193174305@nixpkgs.nixlore.dev>
-In-Reply-To: <182518@nixpkgs.nixlore.dev>
-References: <182518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exodus: 22.6.17 -> 22.7.15
+Date: Sat, 23 Jul 2022 19:09:55 +0000
+Message-ID: <182501.merged.1658603395@nixpkgs.nixlore.dev>
+In-Reply-To: <182501@nixpkgs.nixlore.dev>
+References: <182501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182518#issuecomment-1193174305
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182501
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This PR rebuilds so many packages that it should target branch "staging" instead of "master".
-
-Thanks you for telling me that!
+Merged into master as de26444fe453dad1fc5748e047e288e1c36622b4.
