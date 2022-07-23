@@ -1,35 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests/k3s: add multi-node test, test basic flannel networking
-Date: Sat, 23 Jul 2022 15:59:17 +0000
-Message-ID: <182445.c1193146955@nixpkgs.nixlore.dev>
-In-Reply-To: <182445@nixpkgs.nixlore.dev>
-References: <182445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: 23.0.6 -> 23.0.7
+Date: Sat, 23 Jul 2022 16:03:06 +0000
+Message-ID: <182067.c1193147647@nixpkgs.nixlore.dev>
+In-Reply-To: <182067@nixpkgs.nixlore.dev>
+References: <182067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182445#issuecomment-1193146955
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182067#issuecomment-1193147647
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've named the passthrough tests as just "single-node" and "multi-node", i.e.
-> 
-> ```
-> $ nix-build -A k3s.passthru.tests.single-node
-> $ nix-build -A k3s.passthru.tests.multi-node
-> ```
-> I think calling it like that should work!
-
-I did try...
-
-![image](https://user-images.githubusercontent.com/5861043/180612838-dcc7a77f-3aee-4ac4-a2ac-01d4eb3ec6eb.png)
- 
-But does not seem to work. I'm using flakes.
-
-> Including `k3s` in the name again seems redundant for the passthrough tests, so it seems fine to me to leave it out in this little bit of restructuring.
-
-Yes, it is fine leaving k3s out.
-
-Btw, `nb` is an alias such as `nix build .#`. Result does not change using `nix build .#` in the full form. (tested it)
-
-@bryanasdev000 How did you test the tests here?
+sure!
