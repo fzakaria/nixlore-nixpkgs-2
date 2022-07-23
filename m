@@ -1,36 +1,75 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The protonvpn-cli reconnect service fails on start
-Date: Sat, 23 Jul 2022 16:30:38 +0000
-Message-ID: <182071.c1193151598@nixpkgs.nixlore.dev>
-In-Reply-To: <182071@nixpkgs.nixlore.dev>
-References: <182071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {waifu2x,realcugan}-ncnn-vulkan: init at 20220419 and 20220318
+Date: Sat, 23 Jul 2022 16:43:24 +0000
+Message-ID: <182551.rc928142313@nixpkgs.nixlore.dev>
+In-Reply-To: <182551.rc928134334@nixpkgs.nixlore.dev>
+References: <182551@nixpkgs.nixlore.dev> <182551.rc928134334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182071#issuecomment-1193151598
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182551#discussion_r928142313
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Until now I could take a closer look at this issue. Checking the content of the service file (currently from 3.11.0, but the functionality is similar on any version being built):
+> diff --git a/pkgs/tools/graphics/realcugan-ncnn-vulkan/default.nix b/pkgs/tools/graphics/realcugan-ncnn-vulkan/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    sha256 = "sha256-pmh73rBRLRpHy0uNgiAM9Y04GGEhEbR5M13oTf1kOYI=";
+> +  };
+> +  sourceRoot = "source/src";
+> +
+> +  patches = [
+> +    # Fixes missing target SPIRV-Tools-opt
+> +    ./cmakelists.patch
+> +    # Load models from $out/share/models instead of $out/bin
 
+Using `$out/opt` feels a little hacky. I couldn’t find anything else in nixpkgs that did that.
+
+The following approach is a bit more work. It updates the patches to define and use `WAIFU2X_MODELDIR` and then sets it in `cmake` based on `CMAKE_INSTALL_DATAROOTDIR`. I then include `"-DCMAKE_INSTALL_DATAROOTDIR=${placeholder "out"}/share"` in the `cmakeFlags` in the derivation.
+
+I looked at this approach because it might be something upstream would accept as a patch. If it could be upstreamed, that would eliminate the maintenance burden of maintaining a separate patch.
+```patch
+diff --git a/main.cpp b/main.cpp
+index fa10e6f..77f5d8f 100644
+--- a/main.cpp
++++ b/main.cpp
+@@ -470,7 +470,11 @@ int main(int argc, char** argv)
+     int noise = 0;
+     int scale = 2;
+     std::vector<int> tilesize;
++#ifdef WAIFU2X_MODELDIR
++    path_t model = PATHSTR(WAIFU2X_MODELDIR);
++#else
+     path_t model = PATHSTR("models-cunet");
++#endif
+     std::vector<int> gpuid;
+     int jobs_load = 1;
+     std::vector<int> jobs_proc;
 ```
-> cat /home/hamadare/.config/systemd/user/protonvpn_reconnect.service
+```patch
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 6b73e42..95a7efd 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -68,6 +68,8 @@ if(USE_SYSTEM_NCNN)
+             include("${GLSLANG_TARGET_DIR}/HLSLTargets.cmake")
+         endif()
+         include("${GLSLANG_TARGET_DIR}/glslangTargets.cmake")
++        include("${GLSLANG_TARGET_DIR}/SPIRV-Tools/SPIRV-ToolsTarget.cmake")
++        include("${GLSLANG_TARGET_DIR}/SPIRV-Tools-opt/SPIRV-Tools-optTargets.cmake")
+         include("${GLSLANG_TARGET_DIR}/SPIRVTargets.cmake")
+ 
+         if (NOT TARGET glslang OR NOT TARGET SPIRV)
+@@ -242,6 +244,10 @@
+ waifu2x_add_shader(waifu2x_preproc_tta.comp)
+ waifu2x_add_shader(waifu2x_postproc_tta.comp)
 
-# v3.11.0
++if(DEFINED CMAKE_INSTALL_DATAROOTDIR)
++  add_compile_definitions(WAIFU2X_MODELDIR="${CMAKE_INSTALL_DATAROOTDIR}/models/models-cunet")
++endif()
++
+ add_custom_target(generate-spirv DEPENDS ${SHADER_SPV_HEX_FILES})
 
-[Unit]
-Description=Proton VPN Reconnector
-
-[Service]
-ExecStart=/nix/store/553d7c4xcwp9j1a1gb9cb1s9ry3x1pi9-python3-3.9.13/bin/python3.9 /nix/store/s81il9wdkl30iji64hvhk8b1mfxm40zm-python3.9-protonvpn-nm-lib-3.11.0/lib/python3.9/site-packages/protonvpn_nm_lib/daemon/dbus_daemon_reconnector.py
+ add_executable(waifu2x-ncnn-vulkan main.cpp waifu2x.cpp)
 ```
-
-My guess is that as this is using the Python separately, it is not picking the propagated build inputs from the protonvpn-nm-lib package somehow, because as you can see below, it is there (first one):
-
-```
-cat /nix/store/36ycpnh736p0czixqri2gshhg27dvxpk-python3.10-protonvpn-nm-lib-3.10.0/nix-support/propagated-build-inputs
-/nix/store/3v4ffcb0jszfhl54ayw4rkfbri3hq3g1-python3.10-dbus-python-1.2.18-dev /nix/store/kmwrl75mfcq6mnv6gffz1dm40f6xf431-python3.10-distro-1.7.0 /nix/store/25zqdhcncrz4p38z6ih4gdc111mch6sk-python3.10-Jinja2-3.1.2 /nix/store/60yaizc6ggb89bh0bvc58ihmbwpr4xzm-python3.10-keyring-23.6.0 /nix/store/47mlqa858ljjai3qpl9iw6yzc6jvkxri-python3.10-proton-client-0.7.1 /nix/store/f37zi0mnmmdx9r6lifwqw3sgbd77g1as-python3.10-pygobject-3.42.1-dev /nix/store/v0x19hrdfpnfsv7z5sljds9j9c3z1ifm-python3.10-pyxdg-0.27 /nix/store/90n0lxbnflljjvkryr423x12czz2iddb-python3.10-systemd-234 /nix/store/43g531pxivh5afgbs9ikdh5bkf5sp835-ncurses-6.3-p20220507-dev /nix/store/n8rp1sdc4303g38vsbrwhcl1gqij0kzz-networkmanager-1.38.2-dev /nix/store/8ld33g4b3v7nqxp0gznd155xc7zp2n6d-systemd-250.4-dev /nix/store/xz432xs7qjpkzl1nfanmqlnslclqx76w-xdg-utils-unstable-2020-10-21 /nix/store/ddhcwc8k9ma093n5vlpa9l617p4q2cax-python3-3.10.5
-```
-
-I will check if there are any examples where the service is rewritten to handle this.
