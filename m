@@ -1,41 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buku: 4.6 -> 4.7
-Date: Sat, 23 Jul 2022 04:42:16 +0000
-Message-ID: <182536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buku: 4.6 -> 4.7
+Date: Sat, 23 Jul 2022 04:42:17 +0000
+Message-ID: <182536.patch.41558f0227b6@nixpkgs.nixlore.dev>
+In-Reply-To: <182536@nixpkgs.nixlore.dev>
+References: <182536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182536/commits/41558f0227b6642d6041840e1a4868a911c9aaa9
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 ChangeLog: https://github.com/jarun/buku/releases/tag/v4.7
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182536
-base-commit: 52dd719bbd13d9f0974e5c3c29c74aa249e5b091
+ pkgs/applications/misc/buku/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
+index cd332b391056..6ae97e680e38 100644
+--- a/pkgs/applications/misc/buku/default.nix
++++ b/pkgs/applications/misc/buku/default.nix
+@@ -37,14 +37,14 @@ let
+   ];
+ in
+ with python3'.pkgs; buildPythonApplication rec {
+-  version = "4.6";
++  version = "4.7";
+   pname = "buku";
+ 
+   src = fetchFromGitHub {
+     owner = "jarun";
+     repo = "buku";
+     rev = "v${version}";
+-    sha256 = "sha256-hr9qiP7SbloigDcs+6KVWu0SOlggMaBr7CCfY8zoJG0=";
++    sha256 = "sha256-7piJK1hz9h6EWiU/q5MAS1PSvHFxnW7rZBKxq+wda1c=";
+   };
+ 
+   checkInputs = [
