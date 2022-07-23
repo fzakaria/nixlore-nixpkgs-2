@@ -1,18 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: 2.34-210 -> 2.35-163
-Date: Sat, 23 Jul 2022 10:44:17 +0000
-Message-ID: <182538.c1193104359@nixpkgs.nixlore.dev>
-In-Reply-To: <182538@nixpkgs.nixlore.dev>
-References: <182538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xp-pen-deco-01-v2-driver: init at 3.2.3.220323-1
+Date: Sat, 23 Jul 2022 10:44:19 +0000
+Message-ID: <182218.rc928108740@nixpkgs.nixlore.dev>
+In-Reply-To: <182218.patch.66327cf6873a@nixpkgs.nixlore.dev>
+References: <182218@nixpkgs.nixlore.dev> <182218.patch.66327cf6873a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182538#issuecomment-1193104359
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182218#discussion_r928108740
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the releases from February are IIRC the less impactful ones :) 
-Anyways, I'm going to close #165979 now since this is more up-to-date and seems to be working fine.
+> diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+> @@ -235,5 +235,7 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
+>  
+>    soundkonverter = callPackage ../applications/audio/soundkonverter {};
+>  
+> +  xp-pen-deco-01-v2-driver = callPackage ../os-specific/linux/pentablet-drivers/xp-pen-deco-01-v2-driver {};
 
-@lovesegfault just one thing: it would be cool if we could coordinate who takes care of glibc updates in the future to make sure we don't duplicate work :)
+In retrospect i feel a better name for the folder would be `xp-pen-drivers`, that way we can remove the `xp-pen` part from the individual packages folders. Also, `{}` -> `{ }`.
