@@ -1,33 +1,26 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] furtherhance: init at 1.6.0
-Date: Sat, 23 Jul 2022 04:09:17 +0000
-Message-ID: <182405.rc928074599@nixpkgs.nixlore.dev>
-In-Reply-To: <182405.rc928072740@nixpkgs.nixlore.dev>
-References: <182405@nixpkgs.nixlore.dev> <182405.rc928072740@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jul 2022 04:10:23 +0000
+Message-ID: <182405.rc928074683@nixpkgs.nixlore.dev>
+In-Reply-To: <182405.patch.ff81b059498d@nixpkgs.nixlore.dev>
+References: <182405@nixpkgs.nixlore.dev> <182405.patch.ff81b059498d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182405#discussion_r928074599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182405#discussion_r928074683
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/furtherance/default.nix b/pkgs/applications/misc/furtherance/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "oIzwFPJUY+OwT2B6n7NPg8bMxEd4D0MKPe3GQxrXmEU=";
-> +  };
-> +
-> +  cargoDeps = rustPlatform.fetchCargoTarball {
-> +    inherit src;
-> +    name = "${pname}-${version}";
-> +    sha256 = "VlV6EkMKMGoUELUMgEp/OXdTJTifBqsoqrf/eZTyl1k=";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26669,6 +26669,8 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) Cocoa;
+>    };
+>  
+> +  furtherance = callPackage ../applications/misc/furtherance {  };
 
-> other than changing the capitalization of pname
+Use one space between attrset braces.
 
-I tested this, and that was the issue.
-
-> I did the rebase again after the fixup, did i do it correctly?
-
-Yup!
+```suggestion
+  furtherance = callPackage ../applications/misc/furtherance { };
+```
