@@ -1,13 +1,13 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_5_18.nvidia_x11_legacy390: fix build
-Date: Sat, 23 Jul 2022 15:00:03 +0000
-Message-ID: <182524.c1193138819@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jul 2022 15:00:26 +0000
+Message-ID: <182524.c1193138875@nixpkgs.nixlore.dev>
 In-Reply-To: <182524@nixpkgs.nixlore.dev>
 References: <182524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182524#issuecomment-1193138819
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182524#issuecomment-1193138875
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
