@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] man-db: add gzip to the executable PATH wrapper (cont'd)
-Date: Sat, 23 Jul 2022 21:18:13 +0000
-Message-ID: <182630.r1048570086@nixpkgs.nixlore.dev>
-In-Reply-To: <182630@nixpkgs.nixlore.dev>
-References: <182630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] railway: init at 1.8.3
+Date: Sat, 23 Jul 2022 21:19:31 +0000
+Message-ID: <182603.c1193189992@nixpkgs.nixlore.dev>
+In-Reply-To: <182603@nixpkgs.nixlore.dev>
+References: <182603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182630#pullrequestreview-1048570086
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182603#issuecomment-1193189992
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1019
