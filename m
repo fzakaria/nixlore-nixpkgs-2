@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fmt_8: 8.0.1 -> 8.1.1
-Date: Fri, 22 Jul 2022 18:24:12 +0000
-Message-ID: <179584.merged.1658514252@nixpkgs.nixlore.dev>
-In-Reply-To: <179584@nixpkgs.nixlore.dev>
-References: <179584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.61.0 -> 1.62.0
+Date: Sat, 23 Jul 2022 10:31:26 +0000
+Message-ID: <179782.c1193102853@nixpkgs.nixlore.dev>
+In-Reply-To: <179782@nixpkgs.nixlore.dev>
+References: <179782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179584
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179782#issuecomment-1193102853
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aeed5a4f931232d7ef4c05ab8b3c1c81b9af26b5.
+`rbspy` fix by patch backport in https://github.com/NixOS/nixpkgs/pull/182560
