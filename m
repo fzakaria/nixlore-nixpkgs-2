@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] getoptions: init at 3.3.0
-Date: Sat, 23 Jul 2022 07:41:28 +0000
-Message-ID: <167734.c1193080541@nixpkgs.nixlore.dev>
-In-Reply-To: <167734@nixpkgs.nixlore.dev>
-References: <167734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cdo: 1.9.10 -> 2.0.5 and add eccodes dependency for GRIB files
+Date: Sat, 23 Jul 2022 19:12:44 +0000
+Message-ID: <167743.rc928155780@nixpkgs.nixlore.dev>
+In-Reply-To: <167743.patch.c5c8436ed7c7@nixpkgs.nixlore.dev>
+References: <167743@nixpkgs.nixlore.dev> <167743.patch.c5c8436ed7c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167734#issuecomment-1193080541
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167743#discussion_r928155780
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/cdo/default.nix b/pkgs/development/libraries/cdo/default.nix
+> @@ -9,19 +9,19 @@
+> [...]
+>    src = fetchurl {
+> -    url = "https://code.mpimet.mpg.de/attachments/download/24638/${pname}-${version}.tar.gz";
+> -    sha256 = "sha256-zDnIm7tIHXs5RaBsVqhJIEcjX0asNjxPDZgPzN3mZ34=";
+> +    url = "https://code.mpimet.mpg.de/attachments/download/26823/${pname}-${version}.tar.gz";
+> +    sha256 = "sha256-7e678cOxofDGQtrmvIx2JODFS6vkYQZNxcfaykpbDc4=";
+>    };
+>  
+>   # Configure phase
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1014
+```suggestion
+```
