@@ -1,15 +1,23 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "itihas" <itihas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
-Date: Wed, 20 Jul 2022 00:37:32 +0000
-Message-ID: <172009.c1189679374@nixpkgs.nixlore.dev>
-In-Reply-To: <172009@nixpkgs.nixlore.dev>
-References: <172009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/hadoop: init HBase submodule
+Date: Sat, 23 Jul 2022 06:20:18 +0000
+Message-ID: <171949.rc928085376@nixpkgs.nixlore.dev>
+In-Reply-To: <171949.patch.52eaeb0aca04@nixpkgs.nixlore.dev>
+References: <171949@nixpkgs.nixlore.dev> <171949.patch.52eaeb0aca04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#issuecomment-1189679374
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171949#discussion_r928085376
+X-GitHub-Login: itihas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I did a round on linux and finally merged the 2 PR (since their is a overlap). See my PR for darwin and it should work for darwin and linux. (I am currently rebuilding after a rebase to be sure nothing got broken in the 2k commits)
+> diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
+> @@ -26,13 +26,13 @@ with lib;
+>  assert elem stdenv.system [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
+>  
+>  let
+> -  common = { pname, versions, untarDir ? "${pname}-${version}", hash, jdk, openssl ? null, nativeLibs ? [ ], libPatches ? "", tests }:
+> +  common = { pname, platformAttrs, untarDir ? "${pname}-${version}", jdk, openssl ? null, nativeLibs ? [ ], libPatches ? "", tests }:
+
+plumbing changes being lumped with the hbase addition: mention in description
