@@ -1,20 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsStatic.stdenv.cc.cc: put static libs in $lib
-Date: Fri, 17 Jun 2022 12:39:15 +0000
-Message-ID: <163489.c1158831217@nixpkgs.nixlore.dev>
-In-Reply-To: <163489@nixpkgs.nixlore.dev>
-References: <163489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.jupyter_console: 6.4.0 -> 6.4.3
+Date: Sat, 23 Jul 2022 04:38:35 +0000
+Message-ID: <163528.c1193058408@nixpkgs.nixlore.dev>
+In-Reply-To: <163528@nixpkgs.nixlore.dev>
+References: <163528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163489#issuecomment-1158831217
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163528#issuecomment-1193058408
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Thu, Jun 16, 2022 at 02:26:07PM -0700, tobim wrote:
-> I blame python's build scaffold for that, it fails recognize that it should to link against `libgcc_s` and `libgcc_eh` if they exist. They don't in `pkgsStatic` land, so we don't have to add the override there.
-
-This can't be the whole story, because if I comment out the Musl line,
-pkgsMusl.python3Minimal still builds despite the presence of libgcc_eh
-in that case.
+Done by e062d2ae6a6ad116e292d0ad729c3a2938b45514.
