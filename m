@@ -1,23 +1,29 @@
-From: "schlichtanders" <schlichtanders@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Apps launched by xdg-open can misbehave when called from FHS envs or wrapped programs
-Date: Fri, 22 Jul 2022 18:45:46 +0000
-Message-ID: <160923.c1192845968@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jul 2022 18:07:37 +0000
+Message-ID: <160923.c1193165698@nixpkgs.nixlore.dev>
 In-Reply-To: <160923@nixpkgs.nixlore.dev>
 References: <160923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-1192845968
-X-GitHub-Login: schlichtanders
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-1193165698
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've implemented a workaround for this as a nixos module which is exposed at `nixosModules.xdg-open-workaround` in `github:LunNova/nixos-configs/dev`.
-> 
-> Implementation at https://github.com/LunNova/nixos-configs/blob/dev/modules/exported/xdg-open-workaround.nix and https://github.com/LunNova/nixos-configs/blob/dev/packages/xdg-open-with-portal/default.nix
-> 
-> Is this approach worth upstreaming?
+Add `github:LunNova/nixos-configs/main` as a flake input:
 
-I would be glad if this problem can be solved generically, as it effects many applications (for me for example zettlr and marktext). I haven't tried your workaround, but it looks good when looking at the files.
+```
+inputs = {
+  ...
+  lunnova-nixos-configs.url = "github:LunNova/nixos-configs/main";
+  ...
+}
+```
 
-@LunNova How can I install your nixos module?
+Add it as an argument to outputs, then add `lunnova-nixos-configs.nixosModules.xdg-open-workaround` into the modules list you're passing to lib.nixosSystem.
+
+Not sure how best to do it if you don't use flakes.
+
+I'll try to get a PR to include this in nixpkgs shortly.
