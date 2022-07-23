@@ -1,15 +1,22 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osl: 1.10.9 -> 1.11.17.0
-Date: Sat, 23 Jul 2022 12:12:14 +0000
-Message-ID: <182559.c1193115628@nixpkgs.nixlore.dev>
-In-Reply-To: <182559@nixpkgs.nixlore.dev>
-References: <182559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgedoc-cli: init at v1.0
+Date: Sat, 23 Jul 2022 12:16:31 +0000
+Message-ID: <182571.rc928117007@nixpkgs.nixlore.dev>
+In-Reply-To: <182571.patch.778a5c2499b4@nixpkgs.nixlore.dev>
+References: <182571@nixpkgs.nixlore.dev> <182571.patch.778a5c2499b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182559#issuecomment-1193115628
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182571#discussion_r928117007
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to fix appleseed in a different PR. As far as I can tell it was broken before anyway
+> diff --git a/pkgs/tools/admin/hedgedoc-cli/default.nix b/pkgs/tools/admin/hedgedoc-cli/default.nix
+> @@ -0,0 +1,29 @@
+> +{ lib, pkgs, stdenv, fetchFromGitHub }:
+> +let
+> +  pname = "hedgedoc-cli";
+> +  version = "1.0";
+
+You don't need the let block. You can put those inside `mkDerivation` and use `stdenv.mkDerivation rec {` to make them available in src.
