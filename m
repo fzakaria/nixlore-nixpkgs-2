@@ -1,27 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "virchau13" <virchau13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] furtherhance: init at 1.6.0
-Date: Sat, 23 Jul 2022 12:53:34 +0000
-Message-ID: <182405.rc928120454@nixpkgs.nixlore.dev>
-In-Reply-To: <182405.patch.ff81b059498d@nixpkgs.nixlore.dev>
-References: <182405@nixpkgs.nixlore.dev> <182405.patch.ff81b059498d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xp-pen-deco-01-v2-driver: init at 3.2.3.220323-1
+Date: Sat, 23 Jul 2022 12:56:12 +0000
+Message-ID: <182218.rc928120749@nixpkgs.nixlore.dev>
+In-Reply-To: <182218.rc928109390@nixpkgs.nixlore.dev>
+References: <182218@nixpkgs.nixlore.dev> <182218.rc928109390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182405#discussion_r928120454
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182218#discussion_r928120749
+X-GitHub-Login: virchau13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/furtherance/default.nix b/pkgs/applications/misc/furtherance/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    substituteInPlace ../build-aux/meson/postinstall.py \
-> +      --replace "gtk-update-icon-cache" "gtk4-update-icon-cache"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Track your time without being tracked";
-> +    homepage = "https://github.com/lakoliu/Furtherance";
-> +    license = licenses.gpl3;
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1021,6 +1021,7 @@ mapAliases ({
+>    pdf2htmlEx = throw "pdf2htmlEx has been removed from nixpkgs, as it was unmaintained"; # Added 2020-11-03
+>    pdfmod = throw "pdfmod has been removed"; # Added 2022-01-15
+>    pdfread = throw "pdfread has been remove because it is unmaintained for years and the sources are no longer available"; # Added 2021-07-22
+> +  pentablet-driver = throw "pentablet-driver has been renamed to xp-pen-g430-driver"; # Added 2022-06-23
 
-`gpl3` is unclear, use `gpl3Plus` or `gpl3Only`. See https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206 for more details.
+Wait, so should I make this and `xp-pen-g430` both throw, or this and `xp-pen-g430` both be aliases?
+
+(I personally believe it should be preferred to make it a throw, since it's a simple search-and-replace in the configuration, and there doesn't appear to be any 'warn' option)
