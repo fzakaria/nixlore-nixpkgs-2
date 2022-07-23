@@ -1,27 +1,31 @@
-From: "centromere" <centromere@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcash: 5.0.0 -> 5.1.0
-Date: Sat, 23 Jul 2022 10:07:43 +0000
-Message-ID: <182392.rc928105510@nixpkgs.nixlore.dev>
-In-Reply-To: <182392.rc927884693@nixpkgs.nixlore.dev>
-References: <182392@nixpkgs.nixlore.dev> <182392.rc927884693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xp-pen-deco-01-v2-driver: init at 3.2.3.220323-1
+Date: Sat, 23 Jul 2022 10:38:26 +0000
+Message-ID: <182218.rc928108182@nixpkgs.nixlore.dev>
+In-Reply-To: <182218@nixpkgs.nixlore.dev>
+References: <182218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182392#discussion_r928105510
-X-GitHub-Login: centromere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182218#discussion_r928108182
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/zcash/default.nix b/pkgs/applications/blockchains/zcash/default.nix
-> @@ -1,19 +1,18 @@
+> diff --git a/pkgs/os-specific/linux/pentablet-drivers/xp-pen-deco-01-v2-driver/default.nix b/pkgs/os-specific/linux/pentablet-drivers/xp-pen-deco-01-v2-driver/default.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> -, makeWrapper, cargo, pkg-config, curl, coreutils, boost179, db62, hexdump
-> -, libsodium, libevent, testers, utf8cpp, util-linux, withDaemon ? true
-> -, withMining ? true, withUtils ? true, withWallet ? true, withZmq ? true, zcash
-> -, zeromq
-> +{ autoreconfHook, boost179, cargo, coreutils, curl, cxx-rs, db62, fetchFromGitHub
-> +, hexdump, lib, libevent, libsodium, makeWrapper, rust, rustPlatform, pkg-config
-> +, stdenv, testers, utf8cpp, util-linux, withDaemon ? true, withMining ? true
-> +, withUtils ? true, withWallet ? true, withZmq ? true, zcash, zeromq
+> +let
+> +  dataDir = "var/lib/xppend1v2";
+> +in
+> +stdenv.mkDerivation {
+> +  pname = "xp-pen-deco-01-v2-driver";
+> +  version = "3.2.3.220323-1";
+> +  src = fetchzip {
+> +    url = "https://www.xp-pen.com/download/file/id/1936/pid/440/ext/gz.html#.tar.gz";
 
-They have been removed.
+You could add `name` here as well, so that logs show you're downloading that instead of `gz.html#.tar.gz`. 
+```suggestion
+    name = "xp-pen-deco-01-v2-driver-${version}.tar.gz";
+    url = "https://www.xp-pen.com/download/file/id/1936/pid/440/ext/gz.html#.tar.gz":
+```
