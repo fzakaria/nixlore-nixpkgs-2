@@ -1,17 +1,26 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs wrapper loads autoloads redundantly
-Date: Sat, 23 Jul 2022 06:26:00 +0000
-Message-ID: <181175.c1193070848@nixpkgs.nixlore.dev>
-In-Reply-To: <181175@nixpkgs.nixlore.dev>
-References: <181175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] create_ap: fix path
+Date: Sat, 23 Jul 2022 08:46:43 +0000
+Message-ID: <181257.c1193089064@nixpkgs.nixlore.dev>
+In-Reply-To: <181257@nixpkgs.nixlore.dev>
+References: <181257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181175#issuecomment-1193070848
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181257#issuecomment-1193089064
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somehow, removing this broke `tramp` from emacs-overlay. I have to manually run `M-x load-library tramp-autoloads` or anything depending on autoloaded tramp functions errors out with "no such function".
+Hey @SCOTT-HAMILTON thanks for working on this module and package :)
 
-I do disable `package.el` as my site-lisp directory is managed by Nix. Is this configuration no longer recommended/supported? Is there a way to just engage package.el's autoload mechanism without allowing it to access the network or install packages?
+If the script `create_ap` is missing some dependencies we should definitely add them. Because `create_ap` could also be run from the command line outside of the module, I added the dependencies to the `wrapProgram` path here `pkgs/os-specific/linux/linux-wifi-hotspot/default.nix`:
+```
+  postInstall = ''
+    wrapProgram $out/bin/create_ap \
+      --prefix PATH : ${lib.makeBinPath [
+          hostapd getopt iw which dnsmasq iproute2 flock iptables gawk
+        ]}
+```
+
+Maybe we should the missing dependencies here instead?
