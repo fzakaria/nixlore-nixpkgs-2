@@ -1,27 +1,27 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {waifu2x,realcugan}-ncnn-vulkan: init at 20220419 and 20220318
-Date: Sat, 23 Jul 2022 15:36:59 +0000
-Message-ID: <182551.rc928136044@nixpkgs.nixlore.dev>
-In-Reply-To: <182551.rc928134334@nixpkgs.nixlore.dev>
-References: <182551@nixpkgs.nixlore.dev> <182551.rc928134334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamemode: 1.6.1 -> 1.7
+Date: Sat, 23 Jul 2022 15:44:31 +0000
+Message-ID: <182511.rc928136739@nixpkgs.nixlore.dev>
+In-Reply-To: <182511.rc928068500@nixpkgs.nixlore.dev>
+References: <182511@nixpkgs.nixlore.dev> <182511.rc928068500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182551#discussion_r928136044
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182511#discussion_r928136739
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/realcugan-ncnn-vulkan/default.nix b/pkgs/tools/graphics/realcugan-ncnn-vulkan/default.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/tools/games/gamemode/default.nix b/pkgs/tools/games/gamemode/default.nix
+> @@ -14,34 +14,22 @@
 > [...]
-> +    sha256 = "sha256-pmh73rBRLRpHy0uNgiAM9Y04GGEhEbR5M13oTf1kOYI=";
-> +  };
-> +  sourceRoot = "source/src";
-> +
-> +  patches = [
-> +    # Fixes missing target SPIRV-Tools-opt
-> +    ./cmakelists.patch
-> +    # Load models from $out/share/models instead of $out/bin
+> -      url = "https://github.com/FeralInteractive/gamemode/commit/b29aa903ce5acc9141cfd3960c98ccb047eca872.patch";
+> -      sha256 = "LwBzBJQ7dfm2mFVSOSPjJP+skgV5N6h77i66L1Sq+ZM=";
+> -    })
+> -
+>      # Add @libraryPath@ template variable to fix loading the PRELOAD library
+>      ./preload-nix-workaround.patch
+> +    # Do not install systemd sysusers configuration
+> +    ./no-install-systemd-sysusers.patch
 
-`$out/opt` or `$out/opt/models`?
+I'm not exactly sure how to approach the process of adding a group, giving it appropriate permissions and then somehow prompt the user to add themselves to it, so I'll leave this part as-is.
