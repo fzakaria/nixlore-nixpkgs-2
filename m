@@ -1,15 +1,17 @@
 From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_restool:_20.12_=E2=86=92_2.4?=
-Date: Sat, 23 Jul 2022 00:04:26 +0000
-Message-ID: <182203.c1193013862@nixpkgs.nixlore.dev>
-In-Reply-To: <182203@nixpkgs.nixlore.dev>
-References: <182203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: load client config from /etc, not the nix store
+Date: Sat, 23 Jul 2022 00:07:12 +0000
+Message-ID: <182080.c1193014661@nixpkgs.nixlore.dev>
+In-Reply-To: <182080@nixpkgs.nixlore.dev>
+References: <182080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182203#issuecomment-1193013862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182080#issuecomment-1193014661
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amended the PR to use the same commit as Fedora and call it version 2.4.
+> Sorry, merged then reverted, this should've gone into staging, not master, given that it causes alot of rebuilds.
+
+Oops, sorry about that. I'm new to Nixos and didn't know about the staging branch.
