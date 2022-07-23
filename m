@@ -1,94 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] gnome.gpaste: Upgrade for GNOME 43
-Date: Sat, 23 Jul 2022 17:39:28 +0000
-Message-ID: <182618.patch.a05b4f2b746c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_092/100]_libnma:_1.10.0_=E2=86=92_1.10.2?=
+Date: Sat, 23 Jul 2022 17:39:29 +0000
+Message-ID: <182618.patch.8ea60018e341@nixpkgs.nixlore.dev>
 In-Reply-To: <182618@nixpkgs.nixlore.dev>
 References: <182618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/a05b4f2b746ca1e406fb33b7fd59bd2c61eb3e62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/8ea60018e341decd7d2dc67172a87c351fc1dd40
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/misc/gpaste/default.nix | 30 ++++++++++++++++++---
- 1 file changed, 26 insertions(+), 4 deletions(-)
+https://gitlab.gnome.org/GNOME/libnma/-/compare/1.10.0...1.10.2
 
-diff --git a/pkgs/desktops/gnome/misc/gpaste/default.nix b/pkgs/desktops/gnome/misc/gpaste/default.nix
-index ba42a8028369..058499bf8245 100644
---- a/pkgs/desktops/gnome/misc/gpaste/default.nix
-+++ b/pkgs/desktops/gnome/misc/gpaste/default.nix
-@@ -9,6 +9,7 @@
- , gobject-introspection
- , gtk3
- , gtk4
-+, gcr_4
- , libadwaita
- , meson
- , mutter
-@@ -16,6 +17,7 @@
- , pango
- , pkg-config
- , vala
-+, desktop-file-utils
- , wrapGAppsHook
- }:
+Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+---
+ pkgs/tools/networking/networkmanager/libnma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/networkmanager/libnma/default.nix b/pkgs/tools/networking/networkmanager/libnma/default.nix
+index 9af95a12ad41..5db28c427d1e 100644
+--- a/pkgs/tools/networking/networkmanager/libnma/default.nix
++++ b/pkgs/tools/networking/networkmanager/libnma/default.nix
+@@ -27,13 +27,13 @@
  
-@@ -32,6 +34,28 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "libnma";
+-  version = "1.10.0";
++  version = "1.10.2";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "dqFyxVJpcJvxZtGKOry2Fac3GN48KwD0KPi9bkk27p8=";
++    sha256 = "T8PZxAS3sTMD2TlPlpYcUpjXGvqfH6evXk8PboQqCUA=";
+   };
  
    patches = [
-     ./fix-paths.patch
-+
-+    # Fix GNOME 43 compatibility.
-+    (fetchpatch {
-+      url = "https://github.com/Keruspe/GPaste/commit/eece9c374a823234bc20e58bf95bb10ace9590f4.patch";
-+      sha256 = "+GoiNsge+ki2X3OIoFA+r3K8WLN00nExYj8gDuCSNiA=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/Keruspe/GPaste/commit/614bbe65e7d8f2ddca447daaada86156334bb71a.patch";
-+      sha256 = "q6fjBTVRx6/5xf5ZhQJpvnwvroLiNxF73P7vTFTmNqI=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/Keruspe/GPaste/commit/971e690a74b4de6b78bdaf1300507a6190ffb474.patch";
-+      sha256 = "bCLnuLqLgq7BlZN49NFrQjbCJBneVHl1t+WnAAIofkY=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/Keruspe/GPaste/commit/0378cb4a657042ce5321f1d9728cff31e55bede6.patch";
-+      sha256 = "0Ngr+/fS5/wICR84GEiE0pXEXQ/f/3G59lDivH167m8=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/Keruspe/GPaste/commit/6d29385f8c935b1def28340bc165ca6a7756f29b.patch";
-+      sha256 = "crkkIrLwogRzr1JfJEt5TPK65Y4zY1H5Gt+s0z3A8Dg=";
-+    })
-   ];
- 
-   # TODO: switch to substituteAll with placeholder
-@@ -52,6 +76,7 @@ stdenv.mkDerivation rec {
-     ninja
-     pkg-config
-     vala
-+    desktop-file-utils
-     wrapGAppsHook
-   ];
- 
-@@ -61,6 +86,7 @@ stdenv.mkDerivation rec {
-     glib
-     gtk3
-     gtk4
-+    gcr_4
-     libadwaita
-     mutter
-     pango
-@@ -72,10 +98,6 @@ stdenv.mkDerivation rec {
-     "-Dsystemd-user-unit-dir=${placeholder "out"}/etc/systemd/user"
-   ];
- 
--  postInstall = ''
--    ${glib.dev}/bin/glib-compile-schemas "$out/share/glib-2.0/schemas"
--  '';
--
-   meta = with lib; {
-     homepage = "https://github.com/Keruspe/GPaste";
-     description = "Clipboard management system with GNOME 3 integration";
