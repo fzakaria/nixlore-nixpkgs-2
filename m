@@ -1,43 +1,65 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_072/100]_gobject-introspection:_1.73.0_=E2=86=92_1.73.1?=
-Date: Sat, 23 Jul 2022 17:39:09 +0000
-Message-ID: <182618.patch.554584ccaed4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_073/100]_gupnp=5F1=5F6:_1.5.3_=E2=86=92_1.5.4?=
+Date: Sat, 23 Jul 2022 17:39:10 +0000
+Message-ID: <182618.patch.cf3aa1daa1a8@nixpkgs.nixlore.dev>
 In-Reply-To: <182618@nixpkgs.nixlore.dev>
 References: <182618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/554584ccaed4cca8253b33841d8871c12c0f0cdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/cf3aa1daa1a83802f740b72bc85593e41572767c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gobject-introspection/-/compare/1.73.0...1.73.1
+https://gitlab.gnome.org/GNOME/gupnp/-/compare/gupnp-1.5.3...gupnp-1.5.4
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/gobject-introspection/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gupnp/1.6.nix | 19 ++-----------------
+ 1 file changed, 2 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-index e301c49050b4..9634dd3db23c 100644
---- a/pkgs/development/libraries/gobject-introspection/default.nix
-+++ b/pkgs/development/libraries/gobject-introspection/default.nix
-@@ -35,7 +35,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gobject-introspection";
--  version = "1.73.0";
-+  version = "1.73.1";
+diff --git a/pkgs/development/libraries/gupnp/1.6.nix b/pkgs/development/libraries/gupnp/1.6.nix
+index 8aeae4310cf5..35a2d7fdb71d 100644
+--- a/pkgs/development/libraries/gupnp/1.6.nix
++++ b/pkgs/development/libraries/gupnp/1.6.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+@@ -17,29 +16,15 @@
  
-   # outputs TODO: share/gobject-introspection-1.0/tests is needed during build
-   # by pygobject3 (and maybe others), but it's only searched in $out
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation rec {
+   pname = "gupnp";
+-  version = "1.5.3";
++  version = "1.5.4";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gobject-introspection/${lib.versions.majorMinor finalAttrs.version}/gobject-introspection-${finalAttrs.version}.tar.xz";
--    sha256 = "1kUhjOFFEoW4tPCTXjXbweQZ9QzrZDt9ZvWeOPzAh3Y=";
-+    sha256 = "ZNTWuauqb/VFDQglkvMysk/IHRFyzMMNEmIPrcToa74=";
+     url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-dF4/qzOzqhbbNCYxmK/c/9XjWCKjKA277O9210HEhoc=";
++    sha256 = "sha256-mIMpFXw1ElKuB7qtiq6/EKfLVaZCwi1hOqhbp0wFG3g=";
    };
  
-   patches = [
+-  patches = [
+-    # Do not use deprecated symbols after libsoup update.
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/1296d10eda308792d2924f141d72b8b6818878bd.patch";
+-      sha256 = "mboJQ9I7oV+HXt0atUSLt6FDTCCT22lbuI7OUb0tDLM=";
+-    })
+-
+-    # Fix test after libsoup update.
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/fba0ca75445189f6554bd66fb3aa4f022b8f69e9.patch";
+-      sha256 = "6dkpnDqHVvesrzEIYLbHdoB0dfePr0ll8jQxijuu24E=";
+-    })
+-  ];
+-
+   depsBuildBuild = [
+     pkg-config
+   ];
