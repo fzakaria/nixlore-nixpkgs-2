@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] railway: init at 1.8.3
-Date: Sat, 23 Jul 2022 21:19:31 +0000
-Message-ID: <182603.c1193189992@nixpkgs.nixlore.dev>
-In-Reply-To: <182603@nixpkgs.nixlore.dev>
-References: <182603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grails: 5.1.7 -> 5.1.9
+Date: Sat, 23 Jul 2022 21:19:44 +0000
+Message-ID: <182617.c1193190017@nixpkgs.nixlore.dev>
+In-Reply-To: <182617@nixpkgs.nixlore.dev>
+References: <182617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182603#issuecomment-1193189992
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182617#issuecomment-1193190017
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1019
+Manually created backport PR: https://github.com/NixOS/nixpkgs/pull/182637.
