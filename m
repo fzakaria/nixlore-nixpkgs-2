@@ -1,31 +1,54 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glibc: 2.34-210 -> 2.35-163
-Date: Sat, 23 Jul 2022 05:42:38 +0000
-Message-ID: <182538.patch.272fc53af162@nixpkgs.nixlore.dev>
-In-Reply-To: <182538@nixpkgs.nixlore.dev>
-References: <182538@nixpkgs.nixlore.dev>
+Subject: Bottles: vulkan/dxvk doesnt work on runners
+Date: Sat, 23 Jul 2022 05:54:18 +0000
+Message-ID: <182539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182538/commits/272fc53af162d1e4619d03987bc0701ec12d5df7
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182539
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+Vulkan/dxvk doesnt work on bottles. Vulkan is working correctly on my laptop as vkcube, vulkaninfo and the game im trying to run on bottles (that i ran thru wineWowPackages.staging + dxvk install from the official archive file) run perfectly.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open bottles
+2. Create a bottle for gaming
+3. Install a game.
+4. Watch the "directx error" pop up.
+
+Also, the dxvk log files say that the "VK_KHR_surface" extension failed to load.
+
+### Expected behavior
+DXVK/Vulkan should work on bottles.
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/78878262/180592453-a12d5059-871a-46b9-8e4f-70209b9bda07.png)
+
+
+### Additional context
+
+
+### Notify maintainers
+@psydvl @SCOTT-HAMILTON
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+this path will be fetched (0.06 MiB download, 0.30 MiB unpacked):
+  /nix/store/qx63l5swii7wll35xfgj7jqhycf9iy19-bash-interactive-5.1-p16-dev
+copying path '/nix/store/qx63l5swii7wll35xfgj7jqhycf9iy19-bash-interactive-5.1-p16-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.12-zen1, NixOS, 22.11 (Raccoon), 22.11pre393241.a65b5b3f550`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- ...l-usage-of-BASH-or-BASH-in-installed.patch |  50 +++++++++---------
- .../libraries/glibc/2.34-master.patch.gz      | Bin 331458 -> 0 bytes
- .../libraries/glibc/2.35-master.patch.gz      | Bin 0 -> 230755 bytes
- pkgs/development/libraries/glibc/common.nix   |  37 +++----------
- 4 files changed, 34 insertions(+), 53 deletions(-)
- delete mode 100644 pkgs/development/libraries/glibc/2.34-master.patch.gz
- create mode 100644 pkgs/development/libraries/glibc/2.35-master.patch.gz
-
-[nixlore: this patch is 771332 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/libraries/glibc/0001-Revert-Remove-all-usage-of-BASH-or-BASH-in-installed.patch b/pkgs/development/libraries/glibc/0001-Revert-Remove-all-usage-of-BASH-or-BASH-in-installed.patch
-diff --git a/pkgs/development/libraries/glibc/2.34-master.patch.gz b/pkgs/development/libraries/glibc/2.34-master.patch.gz
-diff --git a/pkgs/development/libraries/glibc/2.35-master.patch.gz b/pkgs/development/libraries/glibc/2.35-master.patch.gz
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/272fc53af162d1e4619d03987bc0701ec12d5df7.patch
+GitHub: https://github.com/NixOS/nixpkgs/issues/182539
