@@ -1,27 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {waifu2x,realcugan}-ncnn-vulkan: init at 20220419 and 20220318
-Date: Sat, 23 Jul 2022 14:22:33 +0000
-Message-ID: <182551.rc928129168@nixpkgs.nixlore.dev>
-In-Reply-To: <182551.patch.e0828f4f9d2a@nixpkgs.nixlore.dev>
-References: <182551@nixpkgs.nixlore.dev> <182551.patch.e0828f4f9d2a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aesara: 2.7.7 -> 2.7.8
+Date: Sat, 23 Jul 2022 14:22:34 +0000
+Message-ID: <182326.c1193133472@nixpkgs.nixlore.dev>
+In-Reply-To: <182326@nixpkgs.nixlore.dev>
+References: <182326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182551#discussion_r928129168
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182326#issuecomment-1193133472
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/waifu2x-ncnn-vulkan/default.nix b/pkgs/tools/graphics/waifu2x-ncnn-vulkan/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "sha256-cyPqbVEbASZdbUTHnlC8zDmDMiziwbEL9WDcCdN4GFo=";
-> +  };
-> +  sourceRoot = "source/src";
-> +
-> +  patches = [
-> +    ./cmakelists.patch
-> +    ./models_path.patch
-
-I think a quick comment explaining what these do would be nice.
+@GrahamcOfBorg eval
