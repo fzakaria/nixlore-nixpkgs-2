@@ -1,19 +1,27 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnisharp-roslyn: 1.38.2 -> 1.39.1
-Date: Sat, 23 Jul 2022 21:41:06 +0000
-Message-ID: <182409.c1193192359@nixpkgs.nixlore.dev>
-In-Reply-To: <182409@nixpkgs.nixlore.dev>
-References: <182409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] furtherhance: init at 1.6.0
+Date: Sat, 23 Jul 2022 21:44:04 +0000
+Message-ID: <182405.rc928167794@nixpkgs.nixlore.dev>
+In-Reply-To: <182405.rc928167292@nixpkgs.nixlore.dev>
+References: <182405@nixpkgs.nixlore.dev> <182405.rc928167292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182409#issuecomment-1193192359
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182405#discussion_r928167794
+X-GitHub-Login: CaptainJawZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Managed to fix the issues.
+> diff --git a/pkgs/applications/misc/furtherance/default.nix b/pkgs/applications/misc/furtherance/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    owner = "lakoliu";
+> +    repo = "Furtherance";
+> +    rev = "v${version}";
+> +    sha256 = "oIzwFPJUY+OwT2B6n7NPg8bMxEd4D0MKPe3GQxrXmEU=";
+> +  };
+> +
+> +  patches = [
+> +    ./patches/furtherance-gnome-post-install.patch
 
-We need **both** .NET 7.0 *and* 6.0 to restore the dependencies for this project so that'll become a blocker soon (that's also the reason I didn't add `passthru.updateScript`).
-
-Another issue was that it was generating a self-contained build by default which meant it was an actual binary instead of a .NET one.
+done!
