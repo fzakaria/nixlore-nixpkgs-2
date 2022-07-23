@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slowhttptest: 1.8.2 -> 1.9.0
-Date: Sat, 23 Jul 2022 13:54:43 +0000
-Message-ID: <182321.merged.1658584483@nixpkgs.nixlore.dev>
-In-Reply-To: <182321@nixpkgs.nixlore.dev>
-References: <182321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vsmtp: init at 1.3.3
+Date: Sat, 23 Jul 2022 13:55:57 +0000
+Message-ID: <182552.r1048539489@nixpkgs.nixlore.dev>
+In-Reply-To: <182552@nixpkgs.nixlore.dev>
+References: <182552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182321
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182552#pullrequestreview-1048539489
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e303156bf03c722040e1936e78a7ee84fb8ccb68.
+Approved.
+
+diff LGTM
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
