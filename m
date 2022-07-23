@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: 2.34-210 -> 2.35-163
-Date: Sat, 23 Jul 2022 09:10:30 +0000
-Message-ID: <182538.c1193092398@nixpkgs.nixlore.dev>
-In-Reply-To: <182538@nixpkgs.nixlore.dev>
-References: <182538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gcc: enable stripping for cross-compilers
+Date: Sat, 23 Jul 2022 09:24:44 +0000
+Message-ID: <182513.r1048444612@nixpkgs.nixlore.dev>
+In-Reply-To: <182513@nixpkgs.nixlore.dev>
+References: <182513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182538#issuecomment-1193092398
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182513#pullrequestreview-1048444612
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built up to Chromium: /nix/store/6cmscp0wlssv6mr5zql6lnv5yx4ad6h5-chromium-103.0.5060.134/
+Some textual comments at least
