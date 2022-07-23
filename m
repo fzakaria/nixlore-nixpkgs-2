@@ -1,38 +1,39 @@
-From: "jslight90" <jslight90@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS guest on VMware ESXi loosing network connection
-Date: Sat, 23 Jul 2022 17:39:23 +0000
-Message-ID: <182619@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_087/100]_libnma:_1.8.40_=E2=86=92_1.10.0?=
+Date: Sat, 23 Jul 2022 17:39:24 +0000
+Message-ID: <182618.patch.9a91313fdb17@nixpkgs.nixlore.dev>
+In-Reply-To: <182618@nixpkgs.nixlore.dev>
+References: <182618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182619
-X-GitHub-Login: jslight90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/9a91313fdb1739f6923584c90039c511fe073323
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-If there is no network traffic for a period of time, the network adapter on the NixOS VM will drop out.  Logging into the console and pinging anything will bring it back up.
-
-Keeping a continuous ping running from the VM, or to the VM, keeps the adapter from dropping out.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Boot VM
-2. Leave it alone for a while with no network traffic in or out (maybe 10 minutes)
-
-### Expected behavior
-Network adapter should stay online.
-
-### Screenshots
-![image](https://user-images.githubusercontent.com/10299109/180616441-3e52528f-f15a-4227-b1d0-4e5d39e90c26.png)
-
-### Additional context
-This is on NixOS 22.05 with open-vm-tools installed.  Uninstalling open-vm-tools doesn't change anything.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-![image](https://user-images.githubusercontent.com/10299109/180616549-43180e72-b7a6-4328-8b0a-d82f5a1593a1.png)
-
+https://gitlab.gnome.org/GNOME/libnma/-/compare/1.8.40...1.10.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/182619
+ pkgs/tools/networking/networkmanager/libnma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/networkmanager/libnma/default.nix b/pkgs/tools/networking/networkmanager/libnma/default.nix
+index 00e68176c107..9af95a12ad41 100644
+--- a/pkgs/tools/networking/networkmanager/libnma/default.nix
++++ b/pkgs/tools/networking/networkmanager/libnma/default.nix
+@@ -27,13 +27,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libnma";
+-  version = "1.8.40";
++  version = "1.10.0";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "hwp1+NRkHtDZD4Nq6m/1ESJL3pf/1W1git4um1rLKyI=";
++    sha256 = "dqFyxVJpcJvxZtGKOry2Fac3GN48KwD0KPi9bkk27p8=";
+   };
+ 
+   patches = [
