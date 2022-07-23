@@ -1,27 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {waifu2x,realcugan}-ncnn-vulkan: init at 20220419 and 20220318
-Date: Sat, 23 Jul 2022 14:20:21 +0000
-Message-ID: <182551.rc928128970@nixpkgs.nixlore.dev>
-In-Reply-To: <182551.patch.e0828f4f9d2a@nixpkgs.nixlore.dev>
-References: <182551@nixpkgs.nixlore.dev> <182551.patch.e0828f4f9d2a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.asf-search: 5.0.1 -> 5.0.2
+Date: Sat, 23 Jul 2022 14:21:09 +0000
+Message-ID: <182322.merged.1658586069@nixpkgs.nixlore.dev>
+In-Reply-To: <182322@nixpkgs.nixlore.dev>
+References: <182322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182551#discussion_r928128970
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182322
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/waifu2x-ncnn-vulkan/default.nix b/pkgs/tools/graphics/waifu2x-ncnn-vulkan/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin $out/share
-> +    install -Dm555 waifu2x-ncnn-vulkan $out/bin/
-> +    cp -r ${src}/models $out/share
-> +  '';
-> +
-> +  meta = with lib; {
-
-Could you add `meta.platforms`?
+Merged into master as fc18b8c3cce9eba510a9ab4cfd6fc9e0630fa663.
