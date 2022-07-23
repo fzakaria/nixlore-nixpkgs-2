@@ -1,26 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackagesExtensions: override all Python package sets at once
-Date: Sat, 23 Jul 2022 10:25:32 +0000
-Message-ID: <91850.rc928107093@nixpkgs.nixlore.dev>
-In-Reply-To: <91850.rc925532315@nixpkgs.nixlore.dev>
-References: <91850@nixpkgs.nixlore.dev> <91850.rc925532315@nixpkgs.nixlore.dev>
+Subject: Re: slack does not work with kernelPackages set to linuxPackages_latest_hardened
+Date: Sat, 23 Jul 2022 16:11:15 +0000
+Message-ID: <91973.c1193148900@nixpkgs.nixlore.dev>
+In-Reply-To: <91973@nixpkgs.nixlore.dev>
+References: <91973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91850#discussion_r928107093
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91973#issuecomment-1193148900
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
-> @@ -133,6 +134,19 @@ let
->      # test-overrideScope = let
->      #  myPackages = python.pkgs.overrideScope extension;
->      # in assert myPackages.foobar == myPackages.numpy; myPackages.python.withPackages(ps: with ps; [ foobar ]);
-> +  } // lib.optionalAttrs (python ? pythonAttr) {
-> +    # Test applying overrides using pythonPackagesOverlays.
-> +    # Test is commented out because we should not use pkgs.extend in Nixpkgs
+Closing this for now.
 
-Ah yes, I uncommented this to test whether it was still functioning.
+Nix strips setuid bits from any binary installed to the Store, so you need to patch the software to use a suid stub installed *outside* the Store (setuid wrappers in NixOS, for example).
 
-In the past usages of `pkgs.extend` were removed.
+I believe chromium will make use of unprivileged user namespaces instead of setuid stubs, if possible.  It may be that your host disables unprivileged user namespaces and that the software falls back to suid stub, which then fails because it is located in the Store (and hence lacks the requisite bits).
