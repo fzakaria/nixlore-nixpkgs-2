@@ -1,39 +1,20 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_100/100]_evolution-ews:_3.45.3_=E2=86=92_3.46.0?=
-Date: Sat, 23 Jul 2022 17:39:37 +0000
-Message-ID: <182618.patch.92faab64a39e@nixpkgs.nixlore.dev>
-In-Reply-To: <182618@nixpkgs.nixlore.dev>
-References: <182618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] innernet: package systemd units
+Date: Sat, 23 Jul 2022 17:50:23 +0000
+Message-ID: <182620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/92faab64a39eb7f4049a1ca583a702d8a37beb7e
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182620
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution-ews/-/compare/3.45.3...3.46.0
+Bot-based backport to `release-22.05`, triggered by a label in #174135.
 
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- .../mailreaders/evolution/evolution-ews/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-index 502b77b971f9..f97bbea0023c 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "evolution-ews";
--  version = "3.45.3";
-+  version = "3.46.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "YAykQOupPvfqKID4mFhzxZgKSE7VKgVuNr09mEU+QBc=";
-+    sha256 = "vZe6IFzEW60SmXvuE0ii+R2LAtcUWD159PrheU2sG4A=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/182620
+base-commit: 16fc9ce3f960b3edb327a95d9a6d9d71ccc6d7d8
