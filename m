@@ -1,70 +1,55 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] vte: Build developer docs
-Date: Sat, 23 Jul 2022 17:38:15 +0000
-Message-ID: <182618.patch.a33463bc5c12@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_019/100]_gnome.gnome-flashback:_3.44.0_=E2=86=92_3.45.1?=
+Date: Sat, 23 Jul 2022 17:38:16 +0000
+Message-ID: <182618.patch.c02afe7d1a97@nixpkgs.nixlore.dev>
 In-Reply-To: <182618@nixpkgs.nixlore.dev>
 References: <182618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/a33463bc5c1287f175c99e5533bdc8271a181187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/c02afe7d1a9728880f9ae95a79d3b8dffa4a5686
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vte/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+https://gitlab.gnome.org/GNOME/gnome-flashback/-/compare/3.44.0...3.45.1
 
-diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
-index 81b148a9756c..d3b16a08a698 100644
---- a/pkgs/development/libraries/vte/default.nix
-+++ b/pkgs/development/libraries/vte/default.nix
-@@ -14,6 +14,7 @@
- , gobject-introspection
- , vala
- , python3
-+, gi-docgen
- , libxml2
- , gnutls
- , gperf
-@@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
-   pname = "vte";
-   version = "0.69.92";
+Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+---
+ pkgs/desktops/gnome/misc/gnome-flashback/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
+index 4401915d40ba..292418b5e7fd 100644
+--- a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
++++ b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
+@@ -31,7 +31,7 @@
+ }:
+ let
+   pname = "gnome-flashback";
+-  version = "3.44.0";
++  version = "3.45.1";
  
--  outputs = [ "out" "dev" ];
-+  outputs = [ "out" "dev" "devdoc" ];
+   # From data/sessions/Makefile.am
+   requiredComponentsCommon = enableGnomePanel:
+@@ -62,7 +62,7 @@ let
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-@@ -59,6 +60,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-     vala
-     python3
-+    gi-docgen
-   ];
+     src = fetchurl {
+       url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${name}.tar.xz";
+-      sha256 = "sha256-HfCDgSfGJG7s2J0cUP+I/IKr9t47MGjlLd5JWkK9VQo=";
++      sha256 = "sha256-flUlRhAtuqH9f2t/JEYx53N+MSX1OkcBnRog+Jh0++U=";
+     };
  
-   buildInputs = [
-@@ -78,7 +80,9 @@ stdenv.mkDerivation rec {
-     pango
-   ];
- 
--  mesonFlags = lib.optionals (!systemdSupport) [
-+  mesonFlags = [
-+    "-Ddocs=true"
-+  ] ++ lib.optionals (!systemdSupport) [
-     "-D_systemd=false"
-   ] ++ lib.optionals (gtkVersion == "4") [
-     "-Dgtk3=false"
-@@ -98,6 +102,11 @@ stdenv.mkDerivation rec {
-     patchShebangs src/modes.py
-   '';
- 
-+  postFixup = ''
-+    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-+    moveToOutput "share/doc" "$devdoc"
-+  '';
+     # make .desktop Execs absolute
+@@ -73,6 +73,11 @@ let
+       -Exec=gnome-flashback
+       +Exec=$out/bin/gnome-flashback
+       END_PATCH
 +
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = pname;
++      # The stable release has version 43, which compares lower than 43.alpha.
++      # https://gitlab.gnome.org/GNOME/gnome-flashback/-/issues/83
++      substituteInPlace configure configure.ac \
++        --replace "gnome-desktop-3.0 >= 43.alpha" "gnome-desktop-3.0 >= 43"
+     '';
+ 
+     postInstall = ''
