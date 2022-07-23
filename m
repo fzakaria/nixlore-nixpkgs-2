@@ -1,17 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: Fix build for aarch64-darwin
-Date: Sat, 23 Jul 2022 14:16:41 +0000
-Message-ID: <182367.r1048541226@nixpkgs.nixlore.dev>
-In-Reply-To: <182367@nixpkgs.nixlore.dev>
-References: <182367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {waifu2x,realcugan}-ncnn-vulkan: init at 20220419 and 20220318
+Date: Sat, 23 Jul 2022 14:20:21 +0000
+Message-ID: <182551.rc928128970@nixpkgs.nixlore.dev>
+In-Reply-To: <182551.patch.e0828f4f9d2a@nixpkgs.nixlore.dev>
+References: <182551@nixpkgs.nixlore.dev> <182551.patch.e0828f4f9d2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182367#pullrequestreview-1048541226
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182551#discussion_r928128970
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/graphics/waifu2x-ncnn-vulkan/default.nix b/pkgs/tools/graphics/waifu2x-ncnn-vulkan/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin $out/share
+> +    install -Dm555 waifu2x-ncnn-vulkan $out/bin/
+> +    cp -r ${src}/models $out/share
+> +  '';
+> +
+> +  meta = with lib; {
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Could you add `meta.platforms`?
