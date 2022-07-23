@@ -1,124 +1,45 @@
-From: "Winter" <winter@winter.cafe>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fish-irssi: unstable-2013-04-13 -> unstable-2021-04-16
-Date: Sat, 23 Jul 2022 19:19:52 +0000
-Message-ID: <182629.patch.dd2709275ce5@nixpkgs.nixlore.dev>
-In-Reply-To: <182629@nixpkgs.nixlore.dev>
-References: <182629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] man-db: add gzip to the executable PATH wrapper (cont'd)
+Date: Sat, 23 Jul 2022 19:21:07 +0000
+Message-ID: <182630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182629/commits/dd2709275ce5175db2a278ee53f5e360c6850b50
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182630
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/irc/irssi/fish/default.nix     | 30 +++++++----------
- .../irc/irssi/fish/irssi-include-dir.patch    | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 46 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/applications/networking/irc/irssi/fish/irssi-include-dir.patch
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/irc/irssi/fish/default.nix b/pkgs/applications/networking/irc/irssi/fish/default.nix
-index c275f904660b..b26b2cb1daf4 100644
---- a/pkgs/applications/networking/irc/irssi/fish/default.nix
-+++ b/pkgs/applications/networking/irc/irssi/fish/default.nix
-@@ -1,34 +1,28 @@
--{ lib, stdenv, fetchFromGitHub, irssi, gmp, automake, autoconf, libtool, openssl, glib, pkg-config }:
-+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, glib, openssl, irssi }:
- 
- stdenv.mkDerivation rec {
-   pname = "fish-irssi";
--  version = "unstable-2013-04-13";
-+  version = "unstable-2021-04-16";
- 
-   src = fetchFromGitHub {
-     owner = "falsovsky";
-     repo = "FiSH-irssi";
--    rev = "e98156bebd8c150bf100b3a0356e7103bb5c20e6";
--    sha256 = "0mqq7q3rnkzx4j352g1l8sv3g687d76ikjl9c7g6xw96y91kqvdp";
-+    rev = "fcc484f09ce6941ba2e499605270593ddd13b81a";
-+    hash = "sha256-KIPnz17a0CFfoPO2dZz90j+wG/dR4pv5d0iZMRf7Vkc=";
-   };
- 
--  preConfigure = ''
--    cp -a "${irssi.src}" "./${irssi.name}"
--    configureFlags="$configureFlags --with-irssi-source=`pwd`/${irssi.name}"
-+  patches = [ ./irssi-include-dir.patch ];
- 
--    ./regen.sh
--  '';
-+  nativeBuildInputs = [ cmake pkg-config ];
- 
--  installPhase = ''
--    mkdir -p $out/lib/irssi/modules
--    cp src/.libs/libfish.so $out/lib/irssi/modules
--  '';
-+  buildInputs = [ glib openssl ];
- 
--  nativeBuildInputs = [ pkg-config autoconf automake ];
--  buildInputs = [ gmp libtool openssl glib ];
-+  cmakeFlags = [ "-DIRSSI_INCLUDE_PATH:PATH=${irssi}/include" ];
- 
--  meta = {
-+  meta = with lib; {
-     homepage = "https://github.com/falsovsky/FiSH-irssi";
--    license = lib.licenses.unfree; # I can't find any mention of license
--    maintainers = with lib.maintainers; [viric];
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ viric ];
-+    platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/applications/networking/irc/irssi/fish/irssi-include-dir.patch b/pkgs/applications/networking/irc/irssi/fish/irssi-include-dir.patch
-new file mode 100644
-index 000000000000..0a51ec327bdc
---- /dev/null
-+++ b/pkgs/applications/networking/irc/irssi/fish/irssi-include-dir.patch
-@@ -0,0 +1,33 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 601b92b..b440f83 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -36,27 +36,10 @@ if(OPENSSL_FOUND)
-+     MESSAGE(STATUS "Using OpenSSL ${OPENSSL_VERSION}")
-+ ENDIF()
-+ 
-+-# Sets a variable that the user can set with 
-+-# cmake -DIRSSI_INCLUDE_DIR:PATH=/path/to/irssi/includes .
-+-SET(IRSSI_INCLUDE_DIR "" CACHE PATH "Path to irssi include files")
-+-
-+-# Tries to find the irssi include files in the most common places,
-+-# and in the user defined directory
-+-FIND_PATH(IRSSI_INCLUDE_PATH
-+-    NAMES irssi-config.h src/common.h
-+-    PATHS /usr/include/irssi /usr/local/include/irssi ${IRSSI_INCLUDE_DIR}
-+-)
-+-
-+-# Bail out if the required irssi files werent found
-+-IF(NOT IRSSI_INCLUDE_PATH)
-+-    MESSAGE(SEND_ERROR "Could not detect the irssi include files. Please run:\n# cmake -DIRSSI_INCLUDE_DIR:PATH=/path/to/irssi/includes .")
-+-    RETURN()
-+-ENDIF()
-+-
-+ MESSAGE(STATUS "irssi includes were found on ${IRSSI_INCLUDE_PATH}")
-+ 
-+ # Add the weirdo irssi includes directories
-+-INCLUDE_DIRECTORIES(${IRSSI_INCLUDE_PATH} ${IRSSI_INCLUDE_PATH}/src ${IRSSI_INCLUDE_PATH}/src/fe-common/core ${IRSSI_INCLUDE_PATH}/src/core)
-++INCLUDE_DIRECTORIES(${IRSSI_INCLUDE_PATH} ${IRSSI_INCLUDE_PATH}/irssi ${IRSSI_INCLUDE_PATH}/irssi/src ${IRSSI_INCLUDE_PATH}/irssi/src/fe-common/core ${IRSSI_INCLUDE_PATH}/irssi/src/core)
-+ 
-+ MESSAGE(STATUS "The module will be installed by default to ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}/irssi/modules")
-+ MESSAGE(STATUS "You can change it with 'cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr .'")
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4f08816c0ba8..46942ec7aa32 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28032,7 +28032,7 @@ with pkgs;
- 
-   irssi = callPackage ../applications/networking/irc/irssi { };
- 
--  irssi_fish = callPackage ../applications/networking/irc/irssi/fish { };
-+  fish-irssi = callPackage ../applications/networking/irc/irssi/fish { };
- 
-   kirc = callPackage ../applications/networking/irc/kirc { };
- 
+Add `gzip` to the packages to be append to `PATH` by `wrapProgram`.
+
+`gzip` is so common that we often assume everyono has it in their environmont. This is not the case in a very bare-bone environment setup. Considering many program relies on `man` to display their `--help` message, it should be able to work without dependency to the environment executable such as `gzip`.
+
+Continuation of #182518 after rebasing onto `staging` from `master`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182630
+base-commit: b38a1818bcfab24ae6f9f815f28959ffd11a4371
