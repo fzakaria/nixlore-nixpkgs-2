@@ -1,15 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.anyascii: 0.3.0 -> 0.3.1
-Date: Sat, 23 Jul 2022 03:11:28 +0000
-Message-ID: <167635.closed.1658545888@nixpkgs.nixlore.dev>
-In-Reply-To: <167635@nixpkgs.nixlore.dev>
-References: <167635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cdo: 1.9.10 -> 2.0.5 and add eccodes dependency for GRIB files
+Date: Sat, 23 Jul 2022 07:41:27 +0000
+Message-ID: <167743.c1193080537@nixpkgs.nixlore.dev>
+In-Reply-To: <167743@nixpkgs.nixlore.dev>
+References: <167743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167635
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167743#issuecomment-1193080537
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1014
