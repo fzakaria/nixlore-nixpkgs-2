@@ -1,17 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grails: 5.1.7 -> 5.1.9
-Date: Sat, 23 Jul 2022 18:43:08 +0000
-Message-ID: <182617.r1048560724@nixpkgs.nixlore.dev>
-In-Reply-To: <182617@nixpkgs.nixlore.dev>
-References: <182617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] grails: 5.1.6 -> 5.1.7
+Date: Sat, 23 Jul 2022 18:44:18 +0000
+Message-ID: <182626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182617#pullrequestreview-1048560724
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182626
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #170246.
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182626
+base-commit: 16fc9ce3f960b3edb327a95d9a6d9d71ccc6d7d8
