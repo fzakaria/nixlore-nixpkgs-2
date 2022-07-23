@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-setuptools: 63.2.0 -> 63.2.1
-Date: Sat, 23 Jul 2022 13:56:54 +0000
-Message-ID: <182491.merged.1658584614@nixpkgs.nixlore.dev>
-In-Reply-To: <182491@nixpkgs.nixlore.dev>
-References: <182491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mailchecker: 4.1.17 -> 4.1.18
+Date: Sat, 23 Jul 2022 13:57:08 +0000
+Message-ID: <182490.r1048539588@nixpkgs.nixlore.dev>
+In-Reply-To: <182490@nixpkgs.nixlore.dev>
+References: <182490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182490#pullrequestreview-1048539588
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aad83b6aac3f0b3ff0d988e59e7d39ceaad6f8ce.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
