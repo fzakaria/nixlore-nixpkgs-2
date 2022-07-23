@@ -1,19 +1,33 @@
-From: "nrdsp" <nrdsp@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cups-pdf(-to-pdf): init
-Date: Sat, 23 Jul 2022 16:15:59 +0000
-Message-ID: <182360.c1193149627@nixpkgs.nixlore.dev>
-In-Reply-To: <182360@nixpkgs.nixlore.dev>
-References: <182360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {waifu2x,realcugan}-ncnn-vulkan: init at 20220419 and 20220318
+Date: Sat, 23 Jul 2022 16:16:46 +0000
+Message-ID: <182551.rc928139897@nixpkgs.nixlore.dev>
+In-Reply-To: <182551.patch.e0828f4f9d2a@nixpkgs.nixlore.dev>
+References: <182551@nixpkgs.nixlore.dev> <182551.patch.e0828f4f9d2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182360#issuecomment-1193149627
-X-GitHub-Login: nrdsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182551#discussion_r928139897
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Dear @nrdsp ,
-> 
-> adding a `package` option should be easy. Would you prefer we offer such an option? Just tell me and I'll push an updated branch. Do you think we should also package the original `cups-pdf` package? I remember building this package also before I discovered the improved fork, and I faintly remember it was quite easy and no difference to the forked package. So if you like `cups-pdf` packaged as well, just tell me and I'll add it to the branch, together with another vm test.
+> diff --git a/pkgs/tools/graphics/realcugan-ncnn-vulkan/default.nix b/pkgs/tools/graphics/realcugan-ncnn-vulkan/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/bin $out/opt
+> +    install -Dm555 realcugan-ncnn-vulkan $out/bin/
+> +    cp -r ${src}/models/models-se $out/opt
+> +    cp -r ${src}/models/models-nose $out/opt
+> +    ln -s $out/opt/models-se $out/bin
+> +    ln -s $out/opt/models-nose $out/bin
 
-I would rather use the `cups-pdf-to-pdf` package than the original now that I'm aware of its existence. The option to choose from both packages should be easy to implement in the future if the need arises.
+```suggestion
+    # The models are expected to be next to the executable, so symlink the binary as to not pollute `$out/bin`.
+    install -Dm755 realcugan-ncnn-vulkan $out/opt
+    ln -s $out/opt/realcugan-ncnn-vulkan $out/bin
+    cp -r ./models $out/share
+    ln -s $out/share/models/* $out/opt
+```
