@@ -1,19 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xp-pen-deco-01-v2-driver: init at 3.2.3.220323-1
-Date: Sat, 23 Jul 2022 14:05:44 +0000
-Message-ID: <182218.r1048540280@nixpkgs.nixlore.dev>
-In-Reply-To: <182218@nixpkgs.nixlore.dev>
-References: <182218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: Fix build for aarch64-darwin
+Date: Sat, 23 Jul 2022 14:16:41 +0000
+Message-ID: <182367.r1048541226@nixpkgs.nixlore.dev>
+In-Reply-To: <182367@nixpkgs.nixlore.dev>
+References: <182367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182218#pullrequestreview-1048540280
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182367#pullrequestreview-1048541226
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me, thanks!
-
-Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
+Reviewed-by: trofi <trofi@users.noreply.github.com>
