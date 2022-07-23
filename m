@@ -1,27 +1,30 @@
-From: "ethindp" <ethindp@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] alire: init at 1.3-dev
-Date: Sat, 23 Jul 2022 21:37:19 +0000
-Message-ID: <182418.rc928167284@nixpkgs.nixlore.dev>
-In-Reply-To: <182418.rc928081001@nixpkgs.nixlore.dev>
-References: <182418@nixpkgs.nixlore.dev> <182418.rc928081001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] furtherhance: init at 1.6.0
+Date: Sat, 23 Jul 2022 21:37:33 +0000
+Message-ID: <182405.rc928167292@nixpkgs.nixlore.dev>
+In-Reply-To: <182405.patch.ff81b059498d@nixpkgs.nixlore.dev>
+References: <182405@nixpkgs.nixlore.dev> <182405.patch.ff81b059498d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182418#discussion_r928167284
-X-GitHub-Login: ethindp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182405#discussion_r928167292
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/alire/default.nix b/pkgs/development/tools/alire/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/applications/misc/furtherance/default.nix b/pkgs/applications/misc/furtherance/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +    runHook postInstall
-> +  '';
+> +    owner = "lakoliu";
+> +    repo = "Furtherance";
+> +    rev = "v${version}";
+> +    sha256 = "oIzwFPJUY+OwT2B6n7NPg8bMxEd4D0MKPe3GQxrXmEU=";
+> +  };
 > +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/alire-project/alire";
-> +    description = "Ada LIbrary REpository";
-> +    license = licenses.gpl3;
-> +    maintainers = with maintainers; [ ethindp ];
+> +  patches = [
+> +    ./patches/furtherance-gnome-post-install.patch
 
-To clarify: `gnatboot` is the bootstrapping compiler, while `gnat`, which this package depends on, is the normal Ada compiler. It can target any platform GCC can target, so this is not actually a problem. We just need to configure cross-compiled builds of gnat on targets such as x86_64-darwin, and all will be fine. Linux can do the bulk of that, and if Linux is unable to build Mach-O executable images I can add in the native bootstrapping compiler for x86_64-darwin.
+Please move/rename the patch:
+```suggestion
+    ./gnome-post-install.patch
+```
