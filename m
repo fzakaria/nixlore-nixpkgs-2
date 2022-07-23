@@ -1,46 +1,41 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `maim` broken since f7414e2b3ac69f220e19b1ef9ddfe8d64650c5ca (potentially more)
-Date: Sat, 23 Jul 2022 11:56:34 +0000
-Message-ID: <182568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ft2-clone: 1.55 -> 1.56
+Date: Sat, 23 Jul 2022 11:58:48 +0000
+Message-ID: <182569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182568
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182569
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-`maim` errors with "/nix/store/y6w2r99psf1cznq179kyq2mzk1zyh6xn-maim-5.7.4/bin/maim: error while loading shared libraries: libSM.so.6: cannot open shared object file: No such file or directory" (or equivalent) since f7414e2b3ac69f220e19b1ef9ddfe8d64650c5ca which was a cmake/rpath related change.
+https://github.com/8bitbubsy/ft2-clone/releases/tag/v1.56
 
-As the commit was a treewide operation, there might actually be much more packages affected, though `maim` happened to be the first one reported in the inofficial discord.
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix run github:nixos/nixpkgs/f7414e2b3ac69f220e19b1ef9ddfe8d64650c5ca#maim -- --version`
-
-### Expected behavior
-
-Maim reports its version, and is generally usable
-
-### Notify maintainers
-
-@knedlsepp for being the author of the offending commit, sadly maim has no maintainers listed on its own.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix run nixpkgs#nix-info -- -m
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.9, NixOS, 22.11 (Raccoon), 22.11.20220714.4a01ca3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.0pre20220715_59764eb`
- - channels(nmelzer): `""`
- - channels(root): `"nixos-21.05.4044.e74894146a4"`
- - nixpkgs: `/etc/nixpkgs/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/182568
+GitHub: https://github.com/NixOS/nixpkgs/pull/182569
+base-commit: 16108ff74a5949ab43851be17860a177766feab0
