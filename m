@@ -1,21 +1,29 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: fix hook-tmpl patch
-Date: Sat, 23 Jul 2022 19:39:05 +0000
-Message-ID: <181299.c1193178277@nixpkgs.nixlore.dev>
-In-Reply-To: <181299@nixpkgs.nixlore.dev>
-References: <181299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ithc: init at unstable-2022-06-07
+Date: Sat, 23 Jul 2022 21:07:21 +0000
+Message-ID: <181330.rc928165151@nixpkgs.nixlore.dev>
+In-Reply-To: <181330.patch.7cfe5b129a8d@nixpkgs.nixlore.dev>
+References: <181330@nixpkgs.nixlore.dev> <181330.patch.7cfe5b129a8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181299#issuecomment-1193178277
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181330#discussion_r928165151
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since each project pins all of its dependencies, their nix-shells may use different versions of pre-commit. For consistency, committing to a project should run the version of pre-commit specified by that project; i.e. the version used to install the hooks via nix-shell.
+> diff --git a/pkgs/os-specific/linux/ithc/default.nix b/pkgs/os-specific/linux/ithc/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    repo = "ithc-linux";
+> +    rev = "5af2a2213d2f3d944b19ec7ccdb96f16d56adddb";
+> +    hash = "sha256-p4TooWUOWPfNdePE18ESmRJezPDAl9nLb55LQtkJiSg=";
+> +  };
+> +
+> +  setSourceRoot = ''
+> +    export sourceRoot=$(pwd)/source/src
+> +  '';
 
-Agreed, but my concern is what happens when one doesn't use something that automatically installs the hooks, and ends up GCing their only copy of `pre-commit` since they don't have it in their PATH. Maybe that's a very uncommon case, or maybe I'm confusing myself, not sure.
-
-I think we should just prepend, you're right, but I'm not really sure.
-
-cc @roberth -- what do you think about all of this?
+```suggestion
+  sourceRoot = "source/src";
+```
