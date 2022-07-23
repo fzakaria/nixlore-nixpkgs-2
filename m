@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainloop-{community,standard}: patch CVE-2022-29360
-Date: Sat, 23 Jul 2022 11:12:39 +0000
-Message-ID: <182534.c1193107890@nixpkgs.nixlore.dev>
-In-Reply-To: <182534@nixpkgs.nixlore.dev>
-References: <182534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vsmtp: init at 1.3.3
+Date: Sat, 23 Jul 2022 11:15:44 +0000
+Message-ID: <182552.r1048527991@nixpkgs.nixlore.dev>
+In-Reply-To: <182552@nixpkgs.nixlore.dev>
+References: <182552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182534#issuecomment-1193107890
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182552#pullrequestreview-1048527991
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you have a working nixos+nginx config to test rainloop with i could take maintainership. I've yet to figure out the php process pool thingy. I've packaged the fork snappymail as well, just don't know how to test it.
+Approved.
 
-I have IMAP and SMTP
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
