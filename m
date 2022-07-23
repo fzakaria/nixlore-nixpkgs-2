@@ -1,15 +1,19 @@
-From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] benthos: init at 4.3.0
-Date: Sat, 23 Jul 2022 16:48:56 +0000
-Message-ID: <182573.c1193154052@nixpkgs.nixlore.dev>
-In-Reply-To: <182573@nixpkgs.nixlore.dev>
-References: <182573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naabu: 2.0.7 -> 2.0.8
+Date: Sat, 23 Jul 2022 16:49:44 +0000
+Message-ID: <182604.c1193154171@nixpkgs.nixlore.dev>
+In-Reply-To: <182604@nixpkgs.nixlore.dev>
+References: <182604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182573#issuecomment-1193154052
-X-GitHub-Login: sagikazarmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182604#issuecomment-1193154171
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@IvarWithoutBones done
+Result of `nixpkgs-review pr 182604` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- naabu
