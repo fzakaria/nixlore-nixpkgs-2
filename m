@@ -1,29 +1,18 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xp-pen-deco-01-v2-driver: init at 3.2.3.220323-1
-Date: Sat, 23 Jul 2022 10:39:45 +0000
-Message-ID: <182218.rc928108283@nixpkgs.nixlore.dev>
-In-Reply-To: <182218@nixpkgs.nixlore.dev>
-References: <182218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.34-210 -> 2.35-163
+Date: Sat, 23 Jul 2022 10:44:17 +0000
+Message-ID: <182538.c1193104359@nixpkgs.nixlore.dev>
+In-Reply-To: <182538@nixpkgs.nixlore.dev>
+References: <182538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182218#discussion_r928108283
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182538#issuecomment-1193104359
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/pentablet-drivers/xp-pen-deco-01-v2-driver/default.nix b/pkgs/os-specific/linux/pentablet-drivers/xp-pen-deco-01-v2-driver/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    homepage = "https://www.xp-pen.com/product/461.html";
-> +    description = "Drivers for the XP-PEN Deco 01 v2 drawing tablet";
-> +    platforms = [ "x86_64-linux" ];
-> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> +    maintainers = with maintainers; [ virchau13 ];
-> +    mainProgram = "xp-pen-deco-01-v2-driver";
+Yeah, the releases from February are IIRC the less impactful ones :) 
+Anyways, I'm going to close #165979 now since this is more up-to-date and seems to be working fine.
 
-Since this is the same as `pname` which is the default, it isn't required.
-```suggestion
-```
+@lovesegfault just one thing: it would be cool if we could coordinate who takes care of glibc updates in the future to make sure we don't duplicate work :)
