@@ -1,48 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_084/100]_gnome.gnome-settings-daemon:_43.beta_=E2=86=92_?= =?utf-8?q?43.rc?=
-Date: Sat, 23 Jul 2022 17:39:21 +0000
-Message-ID: <182618.patch.c1798b9f83ac@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_085/100]_gnome-desktop:_43.alpha_=E2=86=92_43.rc?=
+Date: Sat, 23 Jul 2022 17:39:22 +0000
+Message-ID: <182618.patch.e5a1f3f13e95@nixpkgs.nixlore.dev>
 In-Reply-To: <182618@nixpkgs.nixlore.dev>
 References: <182618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/c1798b9f83ac570e9577eb8929cf790fc67ac2eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618/commits/e5a1f3f13e95f60b8d6ad6def39350d95bba09ee
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/compare/43.beta...43.rc
+https://gitlab.gnome.org/GNOME/gnome-desktop/-/compare/43.alpha...43.rc
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gnome-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix
-index 2f1cb91e80bf..abef044258dc 100644
---- a/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix
-@@ -42,11 +42,11 @@
+diff --git a/pkgs/development/libraries/gnome-desktop/default.nix b/pkgs/development/libraries/gnome-desktop/default.nix
+index 7cf1ca9d326d..ec1caeda98df 100644
+--- a/pkgs/development/libraries/gnome-desktop/default.nix
++++ b/pkgs/development/libraries/gnome-desktop/default.nix
+@@ -27,13 +27,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-settings-daemon";
--  version = "43.beta";
+   pname = "gnome-desktop";
+-  version = "43.alpha";
 +  version = "43.rc";
  
+   outputs = [ "out" "dev" "devdoc" ];
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-settings-daemon/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "PDPeNaxpZgo/JQKkv7YS1bR05MIuWw8zoNCB+UbdMcs=";
-+    sha256 = "VQpWZsOf7rvvYO8k6IqH6yJpV/qkMM6cQJBSH8vC9Fc=";
+     url = "mirror://gnome/sources/gnome-desktop/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-3yLHsaINGFC5fP8ayrGofw32CYefS33ZTjUKxqC4gls=";
++    sha256 = "sha256-KiA9duBPDruj3Re/M0dKwZ/EdotuhPyRdxMu1M7KbO0=";
    };
  
-   patches = [
-@@ -112,7 +112,7 @@ stdenv.mkDerivation rec {
- 
- 
-   postPatch = ''
--    for f in gnome-settings-daemon/codegen.py plugins/power/gsd-power-constants-update.pl meson_post_install.py; do
-+    for f in gnome-settings-daemon/codegen.py plugins/power/gsd-power-constants-update.pl; do
-       chmod +x $f
-       patchShebangs $f
-     done
+   patches = lib.optionals stdenv.isLinux [
