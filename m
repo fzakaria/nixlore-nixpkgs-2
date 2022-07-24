@@ -1,42 +1,41 @@
-From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjdk17: 17.0.3+7 -> 17.0.4+8
-Date: Sun, 24 Jul 2022 11:21:56 +0000
-Message-ID: <182686.patch.0c4d481dbc2c@nixpkgs.nixlore.dev>
-In-Reply-To: <182686@nixpkgs.nixlore.dev>
-References: <182686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] upower, power-profiles-daemon: Fix GI_TYPELIB_PATH for tests
+Date: Sun, 24 Jul 2022 11:29:52 +0000
+Message-ID: <182687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182686/commits/0c4d481dbc2c5f631656b128d5d5261c1c02e5eb
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182687
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/17.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/openjdk/17.nix b/pkgs/development/compilers/openjdk/17.nix
-index 45acc7f1ce98..2f94abab2804 100644
---- a/pkgs/development/compilers/openjdk/17.nix
-+++ b/pkgs/development/compilers/openjdk/17.nix
-@@ -11,8 +11,8 @@
- let
-   version = {
-     feature = "17";
--    interim = ".0.3";
--    build = "7";
-+    interim = ".0.4";
-+    build = "8";
-   };
- 
-   openjdk = stdenv.mkDerivation {
-@@ -23,7 +23,7 @@ let
-       owner = "openjdk";
-       repo = "jdk${version.feature}u";
-       rev = "jdk-${version.feature}${version.interim}+${version.build}";
--      sha256 = "qxiKz8HCNZXFdfgfiA16q5z0S65cZE/u7e+QxLlplWo=";
-+      sha256 = "drbljLz82ZyK29lIDLPqCkwqpBdgU/7zCTZ0ceeb1SI=";
-     };
- 
-     nativeBuildInputs = [ pkg-config autoconf unzip ];
+gobject-introspection doesn't handle checkInputs since https://github.com/NixOS/nixpkgs/pull/177538, so tests couldn't find UMockdev namespace. Added umockdev to buildInputs.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182687
+base-commit: f4d202194fb3cb10dd738d96006e8371fd195132
