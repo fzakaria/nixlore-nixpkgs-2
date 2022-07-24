@@ -1,35 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: systemd-coredump: improve disabled state
-Date: Sun, 24 Jul 2022 06:18:03 +0000
-Message-ID: <182577.rc928202348@nixpkgs.nixlore.dev>
-In-Reply-To: <182577@nixpkgs.nixlore.dev>
-References: <182577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hedgedoc: fix editor crashing
+Date: Sun, 24 Jul 2022 06:18:38 +0000
+Message-ID: <182643.c1193255801@nixpkgs.nixlore.dev>
+In-Reply-To: <182643@nixpkgs.nixlore.dev>
+References: <182643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182577#discussion_r928202348
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182643#issuecomment-1193255801
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-coredump-disabled.nix b/nixos/tests/systemd-coredump-disabled.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +
-> +  nodes.machine = { pkgs, lib, ... }: {
-> +    systemd.coredump.enable = false;
-> +    nixpkgs.config.packageOverrides = pkgs: {
-> +      systemd = pkgs.systemd.override {
-> +        withCoredump = false;
-> +      };
-> +    };
+Thanks for taking care of that @SuperSandro2000 !
 
-This makes the test cheaper:
+I tried your branch locally and it works. I also tried to replace `npm run build` with `yarn build` and works as well.
 
-```suggestion
-    systemd.package = pkgs.systemd.override {
-      withCoredump = false;
-    };
-```
+Don't you think we should take the opportunity to update the build script and use yarn for building?
 
-systemd still triggers quite a few rebuilds.
+Check the [official installation procedure](https://docs.hedgedoc.org/setup/manual-setup/), I think we should follow those steps.
+
+And I also think that we should do that in another PR. Let's scope this PR correctly and update the installation steps in another one. WDYT ?
