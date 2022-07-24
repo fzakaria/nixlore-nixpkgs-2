@@ -1,35 +1,27 @@
-From: "aiotter" <aiotter@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `zig build run` fails on auto-generated starter code
-Date: Sun, 24 Jul 2022 09:36:11 +0000
-Message-ID: <182416.c1193281716@nixpkgs.nixlore.dev>
-In-Reply-To: <182416@nixpkgs.nixlore.dev>
-References: <182416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulsion-palette: init at 3.3.9
+Date: Sun, 24 Jul 2022 09:45:48 +0000
+Message-ID: <182215.rc928229042@nixpkgs.nixlore.dev>
+In-Reply-To: <182215.rc928135766@nixpkgs.nixlore.dev>
+References: <182215@nixpkgs.nixlore.dev> <182215.rc928135766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182416#issuecomment-1193281716
-X-GitHub-Login: aiotter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182215#discussion_r928229042
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It won't reproduce on x86-64 darwin. Does anyone have the same problem on NixOS?
+> diff --git a/pkgs/applications/graphics/emulsion-palette/default.nix b/pkgs/applications/graphics/emulsion-palette/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    gtk3 # We're only using it for the gtk-update-icon-cache utility.
+> +    json-glib
+> +    libadwaita
+> +    libgee
+> +  ];
+> +
+> +  meta = with lib; {
+> +    mainProgram = "io.github.lainsce.Emulsion";
 
-```bash
-$ nix-shell -p zig -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/f4a4245e55660d0a590c17bab40ed08a1d010787.tar.gz
-$ zig init-exe
-$ zig build run
-info: All your codebase are belong to us.
-```
-
-My environment:
-```bash
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.5.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.10.3`
- - channels(aiotter): `"darwin, home-manager, nixpkgs-unstable"`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+Done, seeing this is also how some applications like [Foliate](https://github.com/NixOS/nixpkgs/blob/c8ee69fb01f979e8980e1517c06eac8236776e85/pkgs/applications/office/foliate/default.nix) are packaged due to lengthy executable names. Though, I named the symlink `emulsion-palette` since there is [another package](https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/pkgs/applications/graphics/emulsion/default.nix) with the same binary.
