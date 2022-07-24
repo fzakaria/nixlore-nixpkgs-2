@@ -1,19 +1,29 @@
-From: "ProducerMatt" <ProducerMatt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tere: init at 1.1.0
-Date: Sun, 24 Jul 2022 06:33:32 +0000
-Message-ID: <182654.c1193257420@nixpkgs.nixlore.dev>
-In-Reply-To: <182654@nixpkgs.nixlore.dev>
-References: <182654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hedgedoc: fix editor crashing
+Date: Sun, 24 Jul 2022 06:36:52 +0000
+Message-ID: <182643.rc928204373@nixpkgs.nixlore.dev>
+In-Reply-To: <182643.patch.1653d2e3e20e@nixpkgs.nixlore.dev>
+References: <182643@nixpkgs.nixlore.dev> <182643.patch.1653d2e3e20e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182654#issuecomment-1193257420
-X-GitHub-Login: ProducerMatt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182643#discussion_r928204373
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok let me know if this is all correct. Looks like the participating counter is back to normal.
+> diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
+> @@ -76,10 +61,8 @@ mkYarnPackage rec {
+> [...]
+> -    pushd node_modules/esbuild
+> -    rm bin/esbuild
+> -    ln -s ${lib.getBin esbuild-hedgedoc}/bin/esbuild bin/
+> -    popd
+> +    # TODO: debug why this file is not included in the upstream webpack bundle.
+> +    rm node_modules/js-yaml/dist/js-yaml.mjs
+>  
+>      npm run build
 
-> How are you rebasing (what command are you running)? Are you pointing it at a remote that points upstream?
-
-When I started making suggested changes, I made a branch `tere3`. I made my changes, I did git rebase -i to squash them together, then I went to `tere2` and did `git reset --hard tere3` to make `tere2` identical. But I'm not sure I did anything like that last time it happened. Maybe it's because I didn't `git pull` before pushing?
+```suggestion
+    yarn build
+```
