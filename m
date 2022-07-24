@@ -1,26 +1,41 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: fix darwin build, version numbering, and tests
-Date: Sun, 24 Jul 2022 06:22:19 +0000
-Message-ID: <182647.rc928202769@nixpkgs.nixlore.dev>
-In-Reply-To: <182647.rc928199698@nixpkgs.nixlore.dev>
-References: <182647@nixpkgs.nixlore.dev> <182647.rc928199698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsolv: replace lzma alias with actual xz attribute
+Date: Sun, 24 Jul 2022 06:24:24 +0000
+Message-ID: <182664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182647#discussion_r928202769
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182664
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-> @@ -52,7 +58,9 @@ buildGoModule {
->        --prefix PATH : ${lib.makeBinPath [ ffmpeg ]}
->    '';
->  
-> -  doCheck = false;
-> +  preCheck = ''
-> +    export GOFLAGS=''${GOFLAGS//-trimpath/}
+###### Description of changes
 
-When using `-trimpath`, the unit tests can't find any of their needed files, so they fail. Removing it fixes them.
+In nixpkgs we are not using aliases and nixpkgs-review disable them explicitly.
 
-I've hit this same test issue when packaging other Go projects, so perhaps there's something wider that can be done.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182664
+base-commit: 010aca905cf1e45798a2f5710cb3eabaf4614b9a
