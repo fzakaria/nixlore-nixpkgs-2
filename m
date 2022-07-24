@@ -1,42 +1,30 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] joshuto: 0.9.3 -> 0.9.4
-Date: Sun, 24 Jul 2022 20:16:10 +0000
-Message-ID: <182736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] joshuto: add totoroot as maintainer
+Date: Sun, 24 Jul 2022 20:16:11 +0000
+Message-ID: <182736.patch.a65d1a3b892b@nixpkgs.nixlore.dev>
+In-Reply-To: <182736@nixpkgs.nixlore.dev>
+References: <182736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182736/commits/a65d1a3b892b7e80df0f0e3deccc89d9d8a45fc5
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update joshuto from version 0.9.3 to 0.9.4
-Add myself (@totoroot) as a maintainer
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182736
-base-commit: 558862570628975b5909a07ca6a198785a53022a
+ pkgs/applications/file-managers/joshuto/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/file-managers/joshuto/default.nix b/pkgs/applications/file-managers/joshuto/default.nix
+index 024334aca506..ad4baecb7ef4 100644
+--- a/pkgs/applications/file-managers/joshuto/default.nix
++++ b/pkgs/applications/file-managers/joshuto/default.nix
+@@ -19,6 +19,6 @@ rustPlatform.buildRustPackage rec {
+     description = "Ranger-like terminal file manager written in Rust";
+     homepage = "https://github.com/kamiyaa/joshuto";
+     license = licenses.lgpl3Only;
+-    maintainers = with maintainers; [ figsoda ];
++    maintainers = with maintainers; [ figsoda totoroot ];
+   };
+ }
