@@ -1,27 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs-cluster: 1.0.1 -> 1.0.2
-Date: Sun, 24 Jul 2022 17:29:05 +0000
-Message-ID: <181382.rc928289255@nixpkgs.nixlore.dev>
-In-Reply-To: <181382.rc927716911@nixpkgs.nixlore.dev>
-References: <181382@nixpkgs.nixlore.dev> <181382.rc927716911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mandelbulber: 2.27 -> 2.28
+Date: Sun, 24 Jul 2022 20:51:37 +0000
+Message-ID: <181495.merged.1658695897@nixpkgs.nixlore.dev>
+In-Reply-To: <181495@nixpkgs.nixlore.dev>
+References: <181495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181382#discussion_r928289255
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181495
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ipfs-cluster/default.nix b/pkgs/applications/networking/ipfs-cluster/default.nix
-> @@ -2,15 +2,15 @@
-> [...]
-> -  version = "1.0.1";
-> +  version = "1.0.2";
->  
-> -  vendorSha256 = "sha256-V+fqyrol+hXjjaCBlAs6f7FeqBqa2jTmMO2bvb6HfgY=";
-> +  vendorSha256 = "sha256-4pCJnQ/X5bvlgyHcRVZ8LyOexaKmz+1xAntMpZCpvd0=";
->  
->    src = fetchFromGitHub {
->      owner = "ipfs";
-
-This wasn't yet the case, when I created the PR, so thank you for catching that.
+Merged into master as 857d5ebe57bf5475cf00f527c5b78c19cf89965e.
