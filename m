@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: always enable inhibit_libc=true for --without-headers builds
-Date: Sun, 24 Jul 2022 07:38:37 +0000
-Message-ID: <182666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: always enable inhibit_libc=true for --without-headers builds
+Date: Sun, 24 Jul 2022 07:38:38 +0000
+Message-ID: <182666.patch.ea8e1240009e@nixpkgs.nixlore.dev>
+In-Reply-To: <182666@nixpkgs.nixlore.dev>
+References: <182666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182666/commits/ea8e1240009ed947066387fd8fd17e481c7ec480
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -52,31 +54,161 @@ The change explicitly passes inhibit_libc=true to configure to disable
 include fixing on such cases.
 
 Fixed `nix build --no-link -f. pkgsLLVM.hello` toolchain bootstrap.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182666
-base-commit: 21966e13d2d72b91ce73a2f3f03faf62d8a9e59f
+ pkgs/development/compilers/gcc/10/default.nix       |  2 +-
+ pkgs/development/compilers/gcc/11/default.nix       |  2 +-
+ pkgs/development/compilers/gcc/12/default.nix       |  2 +-
+ pkgs/development/compilers/gcc/4.8/default.nix      |  2 +-
+ pkgs/development/compilers/gcc/4.9/default.nix      |  2 +-
+ pkgs/development/compilers/gcc/6/default.nix        |  2 +-
+ pkgs/development/compilers/gcc/7/default.nix        |  2 +-
+ pkgs/development/compilers/gcc/8/default.nix        |  2 +-
+ pkgs/development/compilers/gcc/9/default.nix        |  2 +-
+ .../compilers/gcc/common/pre-configure.nix          | 13 ++++++++++++-
+ 10 files changed, 21 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
+index 1b9f542894e0..aead3fa21fff 100644
+--- a/pkgs/development/compilers/gcc/10/default.nix
++++ b/pkgs/development/compilers/gcc/10/default.nix
+@@ -191,7 +191,7 @@ stdenv.mkDerivation ({
+ 
+   preConfigure = import ../common/pre-configure.nix {
+     inherit lib;
+-    inherit version targetPlatform hostPlatform gnatboot langAda langGo langJit;
++    inherit version targetPlatform hostPlatform gnatboot langAda langGo langJit crossStageStatic;
+   };
+ 
+   dontDisableStatic = true;
+diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
+index 1dc9ed0a2679..1522569cccce 100644
+--- a/pkgs/development/compilers/gcc/11/default.nix
++++ b/pkgs/development/compilers/gcc/11/default.nix
+@@ -199,7 +199,7 @@ stdenv.mkDerivation ({
+ 
+   preConfigure = import ../common/pre-configure.nix {
+     inherit lib;
+-    inherit version targetPlatform hostPlatform gnatboot langAda langGo langJit;
++    inherit version targetPlatform hostPlatform gnatboot langAda langGo langJit crossStageStatic;
+   };
+ 
+   dontDisableStatic = true;
+diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
+index 20bc9dcf44bb..2279a8b5cccc 100644
+--- a/pkgs/development/compilers/gcc/12/default.nix
++++ b/pkgs/development/compilers/gcc/12/default.nix
+@@ -194,7 +194,7 @@ stdenv.mkDerivation ({
+ 
+   preConfigure = import ../common/pre-configure.nix {
+     inherit lib;
+-    inherit version targetPlatform hostPlatform gnatboot langAda langGo langJit;
++    inherit version targetPlatform hostPlatform gnatboot langAda langGo langJit crossStageStatic;
+   };
+ 
+   dontDisableStatic = true;
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index 8cd0d3c9ce80..473bd39e406f 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -198,7 +198,7 @@ stdenv.mkDerivation ({
+ 
+   preConfigure = import ../common/pre-configure.nix {
+     inherit lib;
+-    inherit version targetPlatform hostPlatform langJava langGo;
++    inherit version targetPlatform hostPlatform langJava langGo crossStageStatic;
+   };
+ 
+   dontDisableStatic = true;
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+index 571d0b023124..9d9dae41c453 100644
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
++++ b/pkgs/development/compilers/gcc/4.9/default.nix
+@@ -218,7 +218,7 @@ stdenv.mkDerivation ({
+ 
+   preConfigure = import ../common/pre-configure.nix {
+     inherit lib;
+-    inherit version targetPlatform hostPlatform langJava langGo;
++    inherit version targetPlatform hostPlatform langJava langGo crossStageStatic;
+   };
+ 
+   dontDisableStatic = true;
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index 62b46df1ab00..a5be86ca0522 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
+@@ -230,7 +230,7 @@ stdenv.mkDerivation ({
+ 
+   preConfigure = import ../common/pre-configure.nix {
+     inherit lib;
+-    inherit version targetPlatform hostPlatform gnatboot langJava langAda langGo;
++    inherit version targetPlatform hostPlatform gnatboot langJava langAda langGo crossStageStatic;
+   };
+ 
+   dontDisableStatic = true;
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index 1abf14c8a8c7..7a9a6938fe76 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -197,7 +197,7 @@ stdenv.mkDerivation ({
+ 
+   preConfigure = import ../common/pre-configure.nix {
+     inherit lib;
+-    inherit version targetPlatform hostPlatform langGo;
++    inherit version targetPlatform hostPlatform langGo crossStageStatic;
+   };
+ 
+   dontDisableStatic = true;
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index 2dd265b648ce..427244016ae1 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -180,7 +180,7 @@ stdenv.mkDerivation ({
+ 
+   preConfigure = import ../common/pre-configure.nix {
+     inherit lib;
+-    inherit version targetPlatform hostPlatform langGo;
++    inherit version targetPlatform hostPlatform langGo crossStageStatic;
+   };
+ 
+   dontDisableStatic = true;
+diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+index 30ae18e49173..602560364452 100644
+--- a/pkgs/development/compilers/gcc/9/default.nix
++++ b/pkgs/development/compilers/gcc/9/default.nix
+@@ -193,7 +193,7 @@ stdenv.mkDerivation ({
+ 
+   preConfigure = import ../common/pre-configure.nix {
+     inherit lib;
+-    inherit version targetPlatform hostPlatform gnatboot langAda langGo langJit;
++    inherit version targetPlatform hostPlatform gnatboot langAda langGo langJit crossStageStatic;
+   };
+ 
+   dontDisableStatic = true;
+diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
+index 310e7f8b574b..180d5f16e91f 100644
+--- a/pkgs/development/compilers/gcc/common/pre-configure.nix
++++ b/pkgs/development/compilers/gcc/common/pre-configure.nix
+@@ -3,7 +3,9 @@
+ , langAda ? false
+ , langJava ? false
+ , langJit ? false
+-, langGo }:
++, langGo
++, crossStageStatic
++}:
+ 
+ assert langJava -> lib.versionOlder version "7";
+ assert langAda -> gnatboot != null; let
+@@ -67,3 +69,12 @@ in lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
+ + lib.optionalString (targetPlatform.config == hostPlatform.config && targetPlatform != hostPlatform) ''
+   substituteInPlace configure --replace is_cross_compiler=no is_cross_compiler=yes
+ ''
++
++# Normally (for host != target case) --without-headers automatically
++# enables 'inhibit_libc=true' in gcc's gcc/configure.ac. But case of
++# gcc->clang "cross"-compilation manages to evade it: there
++# hostPlatform != targetPlatform, hostPlatform.config == targetPlatform.config.
++# We explicitly inhibit libc headers use in this case as well.
+++ lib.optionalString (targetPlatform != hostPlatform && crossStageStatic) ''
++  export inhibit_libc=true
++''
