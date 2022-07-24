@@ -1,17 +1,21 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmod: drop darwin support
-Date: Sun, 24 Jul 2022 16:53:41 +0000
-Message-ID: <182714.c1193355775@nixpkgs.nixlore.dev>
-In-Reply-To: <182714@nixpkgs.nixlore.dev>
-References: <182714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] lua5_4: add patch for CVE-2022-33099
+Date: Sun, 24 Jul 2022 16:57:44 +0000
+Message-ID: <182675.r1048666156@nixpkgs.nixlore.dev>
+In-Reply-To: <182675@nixpkgs.nixlore.dev>
+References: <182675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182714#issuecomment-1193355775
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182675#pullrequestreview-1048666156
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing `kmod` from darwin depends took very little: https://github.com/NixOS/nixpkgs/pull/182720
+Approved.
 
-@matthewbauer as an author of https://github.com/NixOS/nixpkgs/commit/7a2c07d29bf9bb7582e5df2dfcb879278d65a8e8 WDYT of dropping `darwin` support for `kmod` in `nixpkgs`?
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
+
+Builds, nixos aarch64. `pkgsMusl` and `pkgsCross.aarch64-multiplatform` variants build.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
