@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: topgrade fails to build on darwin x86_64
-Date: Fri, 22 Jul 2022 13:33:34 +0000
-Message-ID: <170640.closed.1658496814@nixpkgs.nixlore.dev>
-In-Reply-To: <170640@nixpkgs.nixlore.dev>
-References: <170640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coccinelle: 1.1.0 -> 1.1.1
+Date: Sun, 24 Jul 2022 04:15:44 +0000
+Message-ID: <171019.merged.1658636144@nixpkgs.nixlore.dev>
+In-Reply-To: <171019@nixpkgs.nixlore.dev>
+References: <171019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170640
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171019
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as c1b2540bb5d47dccdfb0e7a532179989f9768d2e.
