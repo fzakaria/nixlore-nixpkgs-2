@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osl: 1.10.9 -> 1.11.17.0
-Date: Sun, 24 Jul 2022 16:10:54 +0000
-Message-ID: <182559.rc928280341@nixpkgs.nixlore.dev>
-In-Reply-To: <182559.patch.064c07db9a9e@nixpkgs.nixlore.dev>
-References: <182559@nixpkgs.nixlore.dev> <182559.patch.064c07db9a9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: systemd-coredump: improve disabled state
+Date: Sun, 24 Jul 2022 16:14:17 +0000
+Message-ID: <182577.rc928280750@nixpkgs.nixlore.dev>
+In-Reply-To: <182577.rc928279891@nixpkgs.nixlore.dev>
+References: <182577@nixpkgs.nixlore.dev> <182577.rc928279891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182559#discussion_r928280341
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182577#discussion_r928280750
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/osl/default.nix b/pkgs/development/compilers/osl/default.nix
-> @@ -1,46 +1,76 @@
+> diff --git a/nixos/tests/systemd-coredump.nix b/nixos/tests/systemd-coredump.nix
+> @@ -0,0 +1,16 @@
 > [...]
-> +    zlib
-> +    openexr
-> +    openimageio2
-> +    llvm
-> +    partio
-> +    pugixml
-> +    util-linux # needed just for hexdump
-> +    python3
+> +  };
+> +
+> +  nodes.machine = { pkgs, lib, ... }: { };
+> +
+> +  testScript = ''
+> +    machine.wait_for_unit("multi-user.target")
+> +
+> +    machine.wait_for_unit("systemd-coredump.socket")
 
-```suggestion
-```
-Isn't that already included with pybind11?
+Sure. I'll give that a shot.
