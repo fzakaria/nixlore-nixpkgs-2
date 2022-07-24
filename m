@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rofi-top: init at unstable-2017-10-16
-Date: Sat, 23 Jul 2022 21:09:23 +0000
-Message-ID: <180887.rc928165306@nixpkgs.nixlore.dev>
-In-Reply-To: <180887.patch.9ac130850aed@nixpkgs.nixlore.dev>
-References: <180887@nixpkgs.nixlore.dev> <180887.patch.9ac130850aed@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jul 2022 07:46:33 +0000
+Message-ID: <180887.rc928212571@nixpkgs.nixlore.dev>
+In-Reply-To: <180887.rc928165306@nixpkgs.nixlore.dev>
+References: <180887@nixpkgs.nixlore.dev> <180887.rc928165306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180887#discussion_r928165306
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180887#discussion_r928212571
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-```suggestion
-
-  patches = [
-    ./0001-Patch-plugindir-to-output.patch
-    ./0002-Patch-add-cairo.patch
-  ];
-
-```
-
-can we upstream this?
+Sure, I'll try for the cairo patch.
