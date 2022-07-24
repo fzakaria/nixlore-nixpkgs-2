@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brave: 1.41.99 -> 1.41.100
-Date: Sun, 24 Jul 2022 19:37:00 +0000
-Message-ID: <182523.c1193381267@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jul 2022 19:37:32 +0000
+Message-ID: <182523.c1193381347@nixpkgs.nixlore.dev>
 In-Reply-To: <182523@nixpkgs.nixlore.dev>
 References: <182523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182523#issuecomment-1193381267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182523#issuecomment-1193381347
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
