@@ -1,41 +1,45 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-modules: don't set trimpath for tests
-Date: Sun, 24 Jul 2022 06:46:28 +0000
-Message-ID: <182665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-(modules|packages): don't set trimpath for tests
+Date: Sun, 24 Jul 2022 06:46:29 +0000
+Message-ID: <182665.patch.64e6cc1a1d5f@nixpkgs.nixlore.dev>
+In-Reply-To: <182665@nixpkgs.nixlore.dev>
+References: <182665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182665/commits/64e6cc1a1d5fc565f2f503b7b6347f6641ff2610
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Not yet widely tested but inspired by https://github.com/NixOS/nixpkgs/pull/182647/files#r928199698
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182665
-base-commit: 21966e13d2d72b91ce73a2f3f03faf62d8a9e59f
+ pkgs/development/go-modules/generic/default.nix  | 2 ++
+ pkgs/development/go-packages/generic/default.nix | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index 7e9a76dbde6d..007850720ba0 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -249,6 +249,8 @@ let
+     doCheck = args.doCheck or true;
+     checkPhase = args.checkPhase or ''
+       runHook preCheck
++      # We do not set trimpath for tests, in case they reference test assets
++      export GOFLAGS=''${GOFLAGS//-trimpath/}
+ 
+       for pkg in $(getGoDirs test); do
+         buildGoDir test "$pkg"
+diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
+index 643c1955d2b0..56c8ceeca15f 100644
+--- a/pkgs/development/go-packages/generic/default.nix
++++ b/pkgs/development/go-packages/generic/default.nix
+@@ -233,6 +233,8 @@ let
+     doCheck = args.doCheck or false;
+     checkPhase = args.checkPhase or ''
+       runHook preCheck
++      # We do not set trimpath for tests, in case they reference test assets
++      export GOFLAGS=''${GOFLAGS//-trimpath/}
+ 
+       for pkg in $(getGoDirs test); do
+         buildGoDir test "$pkg"
