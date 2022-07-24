@@ -1,13 +1,13 @@
-From: "bootstrap-prime" <bootstrap-prime@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] libfido2: 1.10.0 -> 1.11.0 and refactor to enable NFC support via pcsc
-Date: Sun, 24 Jul 2022 00:46:31 +0000
-Message-ID: <179472.rc928179893@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jul 2022 00:55:39 +0000
+Message-ID: <179472.rc928180432@nixpkgs.nixlore.dev>
 In-Reply-To: <179472.rc928155159@nixpkgs.nixlore.dev>
 References: <179472@nixpkgs.nixlore.dev> <179472.rc928155159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179472#discussion_r928179893
-X-GitHub-Login: bootstrap-prime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179472#discussion_r928180432
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ln -s "${bluez.test}/test/pbap-client" "$out/bin/pbap-client"
 > +  '';
 
-Wait, now I remember why we can't do that. String substitution like that is constructed whether or not checkPhase is actually used. that unconditional inclusion introduces a dependency cycle when trying to add pcsclite as a dependency of libfido2.
-
-if we're talking about something like 
-```
-    export PATH="$PATH:${bluez.test}/test";
-```
+Forgot about that too, maybe we should add a comment about that so that we do not try it again in the future. Something like “Cannot just add it to path in `preCheck` since that attribute will be passed to `mkDerivation` even with `doCheck = false`, causing a dependency cycle.”
