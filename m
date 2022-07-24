@@ -1,29 +1,25 @@
-From: "akinomyoga" <akinomyoga@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
-Date: Sun, 24 Jul 2022 00:45:31 +0000
-Message-ID: <181963.rc928179796@nixpkgs.nixlore.dev>
-In-Reply-To: <181963.rc927588228@nixpkgs.nixlore.dev>
-References: <181963@nixpkgs.nixlore.dev> <181963.rc927588228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/74] Fix broken CMake-generated pkg-config files
+Date: Sun, 24 Jul 2022 01:54:55 +0000
+Message-ID: <181875.rc928183869@nixpkgs.nixlore.dev>
+In-Reply-To: <181875.rc928079674@nixpkgs.nixlore.dev>
+References: <181875@nixpkgs.nixlore.dev> <181875.rc928079674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#discussion_r928179796
-X-GitHub-Login: akinomyoga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875#discussion_r928183869
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/bash/ble.sh/default.nix b/pkgs/shells/bash/ble.sh/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    	      leaveDotGit = true;
-> +    	    };
-> +    	    doCheck = false;
-> +    	  });
-> +    	EOS
-> +      return 1
-> +    }
-> +    SCRIPT
+> diff --git a/pkgs/applications/radio/soapysdr/default.nix b/pkgs/applications/radio/soapysdr/default.nix
+> @@ -35,6 +35,13 @@ in stdenv.mkDerivation {
+>      "-DCMAKE_BUILD_TYPE=Release"
+>    ] ++ lib.optional usePython "-DUSE_PYTHON_CONFIG=ON";
+>  
+> +  # https://github.com/pothosware/SoapySDR/issues/352
+> +  postPatch = ''
+> +    substituteInPlace lib/SoapySDR.in.pc \
+> +      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
 
-> I inserted version-recognition script so that it should return 6 if no update is needed. That's why the users won't see the message when they are using the latest.
-
-Ah, OK! I see. You are right!
+Alright, do you think this is ready to merge?
