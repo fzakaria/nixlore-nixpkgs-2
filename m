@@ -1,56 +1,75 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] prometheus-dmarc-exporter: 0.6.0 -> 0.6.1
-Date: Sun, 24 Jul 2022 12:21:17 +0000
-Message-ID: <182692.patch.6d0715f340a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.jupyterlab_server: fix build
+Date: Sun, 24 Jul 2022 12:21:18 +0000
+Message-ID: <182692.patch.dde3e1ae3b5a@nixpkgs.nixlore.dev>
 In-Reply-To: <182692@nixpkgs.nixlore.dev>
 References: <182692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182692/commits/6d0715f340a3d7430a6454e445719bb26582a0bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182692/commits/dde3e1ae3b5abf6d3aea91852fa664de4dc63f6d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
- .../prometheus/dmarc-metrics-exporter/default.nix         | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/jupyterlab_server/default.nix    | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/servers/monitoring/prometheus/dmarc-metrics-exporter/default.nix b/pkgs/servers/monitoring/prometheus/dmarc-metrics-exporter/default.nix
-index 2ec89972a65a..46e81508b4d2 100644
---- a/pkgs/servers/monitoring/prometheus/dmarc-metrics-exporter/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/dmarc-metrics-exporter/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/development/python-modules/jupyterlab_server/default.nix b/pkgs/development/python-modules/jupyterlab_server/default.nix
+index 3c9636ed7524..62730df149ea 100644
+--- a/pkgs/development/python-modules/jupyterlab_server/default.nix
++++ b/pkgs/development/python-modules/jupyterlab_server/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , buildPythonPackage
+ , fetchPypi
++, hatchling
+ , jsonschema
+ , pythonOlder
+ , requests
+@@ -10,6 +11,7 @@
+ , babel
+ , jupyter_server
+ , openapi-core
++, pytest-timeout
+ , pytest-tornasync
+ , ruamel-yaml
+ , strict-rfc3339
+@@ -18,6 +20,7 @@
+ buildPythonPackage rec {
+   pname = "jupyterlab_server";
+   version = "2.15.0";
++  format = "pyproject";
+   disabled = pythonOlder "3.6";
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "dmarc-metrics-exporter";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   disabled = python3.pythonOlder "3.7";
- 
-@@ -12,11 +12,12 @@ python3.pkgs.buildPythonApplication rec {
- 
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "70f39b373ead42acb8caf56040f7ebf13ab67aea505511025c09ecf4560f8b1b";
-+    hash = "sha256-VYmSHDde3zLq7NcsX7xp1JYe6x6RKFEravpakIzW390=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-+      --replace 'uvicorn = {extras = ["standard"], version = "^0.15.0"}' 'uvicorn = {version = "^0.15.0"}' \
-       --replace '"^' '">='
+   src = fetchPypi {
+@@ -33,11 +36,16 @@ buildPythonPackage rec {
+     rm -r tests/translations/
    '';
  
-@@ -31,7 +32,8 @@ python3.pkgs.buildPythonApplication rec {
-     typing-extensions
-     uvicorn
-     xsdata
--  ];
-+  ]
-+  ++ uvicorn.optional-dependencies.standard;
++  nativeBuildInputs = [
++    hatchling
++  ];
++
+   propagatedBuildInputs = [ requests jsonschema pyjson5 babel jupyter_server ];
  
-   checkInputs = with python3.pkgs; [
-     aiohttp
+   checkInputs = [
+     openapi-core
+     pytestCheckHook
++    pytest-timeout
+     pytest-tornasync
+     ruamel-yaml
+   ];
+@@ -46,6 +54,11 @@ buildPythonPackage rec {
+     export HOME=$(mktemp -d)
+   '';
+ 
++  pytestFlagsArray = [
++    # DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
++    "-W ignore::DeprecationWarning"
++  ];
++
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = with lib; {
