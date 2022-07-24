@@ -1,15 +1,27 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniscript: unstable-2020-12-01 -> unstable-2022-07-19
-Date: Sun, 24 Jul 2022 12:05:35 +0000
-Message-ID: <182683.merged.1658664335@nixpkgs.nixlore.dev>
-In-Reply-To: <182683@nixpkgs.nixlore.dev>
-References: <182683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] benthos: init at 4.3.0
+Date: Sun, 24 Jul 2022 12:07:06 +0000
+Message-ID: <182573.rc928247451@nixpkgs.nixlore.dev>
+In-Reply-To: <182573.rc928199291@nixpkgs.nixlore.dev>
+References: <182573@nixpkgs.nixlore.dev> <182573.rc928199291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182683
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182573#discussion_r928247451
+X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02f91e2d44e8f93705b948ac02d77108d713ce11.
+> diff --git a/pkgs/development/tools/benthos/default.nix b/pkgs/development/tools/benthos/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    repo = "benthos";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-tRB9eTeyEyPkiR/sph76CMbPjJUNoDzfYuHmtFAzY7E=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-nnaBQ7ADdAdo/+RQzXJHBBpXgTmxny0O/ij+eWsS5YM=";
+> +
+> +  proxyModule = true;
+
+Good catch, thanks! It does work without proxyVendor.
