@@ -1,44 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-folders: fix missing dependency
-Date: Sun, 24 Jul 2022 00:46:00 +0000
-Message-ID: <182628.c1193219124@nixpkgs.nixlore.dev>
-In-Reply-To: <182628@nixpkgs.nixlore.dev>
-References: <182628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgroonga: 2.3.6 -> 2.3.7
+Date: Sun, 24 Jul 2022 00:47:03 +0000
+Message-ID: <182592.merged.1658623623@nixpkgs.nixlore.dev>
+In-Reply-To: <182592@nixpkgs.nixlore.dev>
+References: <182592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182628#issuecomment-1193219124
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182592
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @romildo By any chance would you have some time to review this please ? It is linked to the color argument in `papirus-icon-theme` and I don't know why the bug didn't show up when I tested it. I added a `propagatedBuildInputs` for `getent` hoping it will be available when installing `papirus-icon-theme`
-
-When I have first tested building `papirus-icon-theme` with a different color it worked for me. I have used the command line:
-```console
-$ nix-build --option sandbox true -K -E 'with import ./. {}; papirus-icon-theme.override { color="red"; }'
-```
-But now it is failing too.
-
-On my NixOS system `getent` is already found in `$PATH`. It is provided by `glibc.bin`:
-```console
-$ readlink -f $(which getent)
-/nix/store/slkw2qamzs6w441jgan1nj64xzwcgwmw-glibc-2.34-210-bin/bin/getent
-```
-I do not know why it is not found when building `papirus-icon-theme` anymore. 
-
-Adding `getent` as a (propagated or not) dependence will not add `${getent}/bin` into `$PATH` when `papirus-folders` is installed. It would be available in `$PATH` only at build time.
-
-There are two solutions for the problem here:
-1. wrapp the `papirus-folders` script in order to add `${getent}/bin` to the `PATH` environment variable before calling the original script
-2. patch the original script `papirus-folders` to explicitly include the full path to `getent`
-
-I prefer the second solution.
-
-You can just add something like the following (untested):
-
-```nix
-  postPatch = ''
-    substituteInPlace papirus-folder --replace getent ${getent}/bin/getent
-  ''
-```
+Merged into master as c13b76ef6e7e0f039a6714939f1451adcbcb3985.
