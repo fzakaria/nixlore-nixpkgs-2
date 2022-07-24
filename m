@@ -1,26 +1,22 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ProducerMatt" <ProducerMatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pciutils, ntfs3g: don't pull in `kmod` on darwin
-Date: Sun, 24 Jul 2022 17:18:48 +0000
-Message-ID: <182720.rc928288119@nixpkgs.nixlore.dev>
-In-Reply-To: <182720.patch.ab4d64dd741d@nixpkgs.nixlore.dev>
-References: <182720@nixpkgs.nixlore.dev> <182720.patch.ab4d64dd741d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tere: init at 1.1.0
+Date: Sun, 24 Jul 2022 17:22:32 +0000
+Message-ID: <182654.rc928288482@nixpkgs.nixlore.dev>
+In-Reply-To: <182654.rc928287510@nixpkgs.nixlore.dev>
+References: <182654@nixpkgs.nixlore.dev> <182654.rc928287510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182720#discussion_r928288119
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182654#discussion_r928288482
+X-GitHub-Login: ProducerMatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
-> @@ -14,8 +14,10 @@ stdenv.mkDerivation rec {
->    };
->  
->    nativeBuildInputs = [ pkg-config ];
-> -  buildInputs = [ zlib kmod which ] ++
-> -    lib.optional stdenv.hostPlatform.isDarwin IOKit;
-> +  buildInputs = [ zlib ]
-> +    ++ lib.optional stdenv.hostPlatform.isLinux kmod
-> +    ++ [ which ]
+> diff --git a/pkgs/tools/misc/tere/default.nix b/pkgs/tools/misc/tere/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, fetchFromGitHub, rustPlatform }:
+> +
+> +rustPlatform.buildRustPackage rec
+> +  {
 
-why is this not in the same list as zlib
+Pushed, is this right?
