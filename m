@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-driver: 22.4.3 -> 22.5.0
-Date: Sun, 24 Jul 2022 10:29:55 +0000
-Message-ID: <182468.merged.1658658595@nixpkgs.nixlore.dev>
-In-Reply-To: <182468@nixpkgs.nixlore.dev>
-References: <182468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fly: 7.8.1 -> 7.8.2
+Date: Sun, 24 Jul 2022 10:30:05 +0000
+Message-ID: <182463.merged.1658658605@nixpkgs.nixlore.dev>
+In-Reply-To: <182463@nixpkgs.nixlore.dev>
+References: <182463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182463
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbe57e6313f781536c6cb122aa46be90db952e93.
+Merged into master as 7f2ed34c3c96b1dda3170c11ed58fce65e7ca7b1.
