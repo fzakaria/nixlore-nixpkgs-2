@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fakeredis: 1.8.1 -> 1.8.2
-Date: Sun, 24 Jul 2022 15:53:15 +0000
-Message-ID: <182700.merged.1658677995@nixpkgs.nixlore.dev>
-In-Reply-To: <182700@nixpkgs.nixlore.dev>
-References: <182700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldpd: 1.0.13 -> 1.0.14
+Date: Sun, 24 Jul 2022 15:54:31 +0000
+Message-ID: <182677.merged.1658678071@nixpkgs.nixlore.dev>
+In-Reply-To: <182677@nixpkgs.nixlore.dev>
+References: <182677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182677
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7bb3029bc6fbf8ce9e5bb3599cf8b52cac2ad82.
+Merged into master as 947f06d7be1311e8b122802a5345c981b90c82ce.
