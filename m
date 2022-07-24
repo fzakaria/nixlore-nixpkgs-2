@@ -1,19 +1,21 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wf-recorder: Remove myself and CrazedProgrammer as maintainers
-Date: Sun, 24 Jul 2022 13:35:22 +0000
-Message-ID: <181846.c1193319851@nixpkgs.nixlore.dev>
-In-Reply-To: <181846@nixpkgs.nixlore.dev>
-References: <181846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: don't `doInstallCheck` on darwin by default
+Date: Sun, 24 Jul 2022 13:44:51 +0000
+Message-ID: <181744.c1193321534@nixpkgs.nixlore.dev>
+In-Reply-To: <181744@nixpkgs.nixlore.dev>
+References: <181744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181846#issuecomment-1193319851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181744#issuecomment-1193321534
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @yu-re-ka, sorry for the delay and thanks for that offer.
+I don't have any Darwin systems but this SGTM so I'll give it a +1.
+The tests can already be annoying on Linux (some are / used to be a bit flaky, quite a few fail due to the build sandbox, even on Linux they take a bit long, and I don't think we're gaining much by running them - IIRC they never catched a regression since I started maintaining Git and there were a few packaging issues in the past that they didn't catch either (IIRC)).
+So disabling them shouldn't be a biggie, I think.
 
-No, I'm not using some other software, I currently just don't need screen recording anymore (which makes regular updates and testing a bit too annoying as I already lack time/priority to maintain my other packages). wf-recorder is AFAIK still the best option for wlroots-based compositors (depending on the use case).
+> And when I'm talking slow, I mean, I can lose a workday to them. And this is something that makes me want to stop reviewing staging on darwin.
 
-Should I add you as new maintainer then?
+I'd say this is a good enough reason to disable them :) Manual reviews/testing/etc. is much more important IMO (the tests are more relevant for upstream - we'd need integration/packaging tests).
