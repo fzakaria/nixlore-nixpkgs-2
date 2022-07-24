@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grails: 5.1.6 -> 5.1.7
-Date: Sat, 23 Jul 2022 18:44:19 +0000
-Message-ID: <170246.c1193171000@nixpkgs.nixlore.dev>
-In-Reply-To: <170246@nixpkgs.nixlore.dev>
-References: <170246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] powerpc64*: use --with-long-double-format=ieee
+Date: Sun, 24 Jul 2022 21:35:57 +0000
+Message-ID: <170215.reopened.1658698557@nixpkgs.nixlore.dev>
+In-Reply-To: <170215@nixpkgs.nixlore.dev>
+References: <170215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170246#issuecomment-1193171000
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170215
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #182626 for `release-22.05`.
+Reopened.
