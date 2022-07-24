@@ -1,17 +1,18 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hclfmt: init at 2.12.0
-Date: Sun, 24 Jul 2022 06:15:19 +0000
-Message-ID: <182472.r1048594090@nixpkgs.nixlore.dev>
-In-Reply-To: <182472@nixpkgs.nixlore.dev>
-References: <182472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] obs-studio-plugins: normalized names and folders
+Date: Sun, 24 Jul 2022 07:03:50 +0000
+Message-ID: <182401.c1193260671@nixpkgs.nixlore.dev>
+In-Reply-To: <182401@nixpkgs.nixlore.dev>
+References: <182401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182472#pullrequestreview-1048594090
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182401#issuecomment-1193260671
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+well one option would be to leave the names as they are :shrug:
+then every package has the name that they actually have for that project and it's just easier
 
-Just some minor formatting changes. Looks good otherwise, though!
+If you *really* want normalized names then maybe leave the packages as-is but add normalized aliases
