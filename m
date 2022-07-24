@@ -1,27 +1,27 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ithc: init at unstable-2022-06-07
-Date: Sun, 24 Jul 2022 16:27:48 +0000
-Message-ID: <181330.rc928282275@nixpkgs.nixlore.dev>
-In-Reply-To: <181330.rc928272370@nixpkgs.nixlore.dev>
-References: <181330@nixpkgs.nixlore.dev> <181330.rc928272370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs-cluster: 1.0.1 -> 1.0.2
+Date: Sun, 24 Jul 2022 17:29:05 +0000
+Message-ID: <181382.rc928289255@nixpkgs.nixlore.dev>
+In-Reply-To: <181382.rc927716911@nixpkgs.nixlore.dev>
+References: <181382@nixpkgs.nixlore.dev> <181382.rc927716911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181330#discussion_r928282275
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181382#discussion_r928289255
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ithc/default.nix b/pkgs/os-specific/linux/ithc/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/applications/networking/ipfs-cluster/default.nix b/pkgs/applications/networking/ipfs-cluster/default.nix
+> @@ -2,15 +2,15 @@
 > [...]
-> +
-> +  makeFlags = kernel.makeFlags ++ [
-> +    "VERSION=${version}"
-> +    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-> +  ];
-> +
-> +  postPatch = ''
-> +    patchShebangs .
+> -  version = "1.0.1";
+> +  version = "1.0.2";
+>  
+> -  vendorSha256 = "sha256-V+fqyrol+hXjjaCBlAs6f7FeqBqa2jTmMO2bvb6HfgY=";
+> +  vendorSha256 = "sha256-4pCJnQ/X5bvlgyHcRVZ8LyOexaKmz+1xAntMpZCpvd0=";
+>  
+>    src = fetchFromGitHub {
+>      owner = "ipfs";
 
-ok I removed the `patchSheBangs`
+This wasn't yet the case, when I created the PR, so thank you for catching that.
