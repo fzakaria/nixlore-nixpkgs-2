@@ -1,107 +1,27 @@
-From: "Producer Matt" <58014742+ProducerMatt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tere: init at 1.1.0
-Date: Sun, 24 Jul 2022 03:16:08 +0000
-Message-ID: <182654.patch.bf182e4decd7@nixpkgs.nixlore.dev>
-In-Reply-To: <182654@nixpkgs.nixlore.dev>
-References: <182654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] JabRef: 5.5 -> 5.6
+Date: Sun, 24 Jul 2022 03:16:29 +0000
+Message-ID: <182633.rc928189252@nixpkgs.nixlore.dev>
+In-Reply-To: <182633.patch.f1251371e804@nixpkgs.nixlore.dev>
+References: <182633@nixpkgs.nixlore.dev> <182633.patch.f1251371e804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182654/commits/bf182e4decd7214ea735f06ad86d60f465d75b8c
-X-GitHub-Login: ProducerMatt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182633#discussion_r928189252
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A failing test was keeping it from building. I [confirmed with the
-dev](https://github.com/mgunyho/tere/issues/44) it's known and ignored
-so I commented it out with a patch.
+> diff --git a/pkgs/applications/office/jabref/default.nix b/pkgs/applications/office/jabref/default.nix
+> @@ -1,73 +1,144 @@
+> [...]
+> -    broken = (stdenv.isLinux && stdenv.isAarch64);
+>      description = "Open source bibliography reference manager";
+>      homepage = "https://www.jabref.org";
+> +    sourceProvenance = with sourceTypes; [
+> +      fromSource
+> +      binaryBytecode  # source bundles dependencies as jars
+> +      binaryNativeCode  # source bundles dependencies as jars
+> +    ];
 
-This app isn't that useful until some [shell hooks have been
-added.](https://github.com/mgunyho/tere#setup) So I hope to add a config
-option to home-manager such as:
-
-```nix
-programs.tere = {
-  enabled = true;
-  useBashIntegration = true;
-  useFishIntegration = true;
-};
-```
----
- pkgs/tools/misc/tere/brokentest.patch | 19 +++++++++++++++++++
- pkgs/tools/misc/tere/default.nix      | 26 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 3 files changed, 47 insertions(+)
- create mode 100644 pkgs/tools/misc/tere/brokentest.patch
- create mode 100644 pkgs/tools/misc/tere/default.nix
-
-diff --git a/pkgs/tools/misc/tere/brokentest.patch b/pkgs/tools/misc/tere/brokentest.patch
-new file mode 100644
-index 000000000000..f5b9eb741ea0
---- /dev/null
-+++ b/pkgs/tools/misc/tere/brokentest.patch
-@@ -0,0 +1,19 @@
-+diff --git a/src/app_state.rs b/src/app_state.rs
-+index e44acb6..713642a 100644
-+--- a/src/app_state.rs
-++++ b/src/app_state.rs
-+@@ -1272,7 +1272,7 @@ mod tests {
-+         assert_eq!(s.cursor_pos, 1);
-+         assert_eq!(s.scroll_pos, 2);
-+     }
-+-
-++    /*
-+     #[test]
-+     fn test_advance_search_with_filter_search_and_scrolling2() {
-+         let mut s = create_test_state_with_buf(
-+@@ -1302,4 +1302,5 @@ mod tests {
-+         assert_eq!(s.cursor_pos, 1);
-+         assert_eq!(s.scroll_pos, 0);
-+     }
-++    */
-+ }
-diff --git a/pkgs/tools/misc/tere/default.nix b/pkgs/tools/misc/tere/default.nix
-new file mode 100644
-index 000000000000..e1dac5a6bf2a
---- /dev/null
-+++ b/pkgs/tools/misc/tere/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, fetchFromGitHub, rustPlatform }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "tere";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "mgunyho";
-+    repo = "tere";
-+    rev = "v${version}";
-+    sha256 = "BD7onBkFyo/JAw/neqL9N9nBYSxoMrmaG6egeznV9Xs=";
-+  };
-+
-+  cargoSha256 = "gAq9ULQ2YFPmn4IsHaYrC0L7NqbPUWqXSb45ZjlMXEs=";
-+
-+  # This test confirmed not working.
-+  # https://github.com/mgunyho/tere/issues/44
-+  cargoPatches = [ ./brokentest.patch ];
-+
-+  meta = with lib; {
-+    description = "A faster alternative to cd + ls";
-+    homepage = "https://github.com/mgunyho/tere";
-+    license = licenses.eupl12;
-+    maintainers = with maintainers; [ ProducerMatt ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df78a2be376e..4b46e3945855 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1275,6 +1275,8 @@ with pkgs;
- 
-   tauon = callPackage ../applications/audio/tauon { };
- 
-+  tere = callPackage ../tools/misc/tere { };
-+
-   termusic = callPackage ../applications/audio/termusic { };
- 
-   tfk8s = callPackage ../tools/misc/tfk8s { };
+You can try remove these lines, we don't have https://github.com/NixOS/nixpkgs/pull/161098 in 22.05
