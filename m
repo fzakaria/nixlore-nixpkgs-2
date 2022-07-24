@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.msal-extensions: 0.3.1 -> 1.0.0
-Date: Sat, 23 Jul 2022 03:49:14 +0000
-Message-ID: <160151.closed.1658548154@nixpkgs.nixlore.dev>
-In-Reply-To: <160151@nixpkgs.nixlore.dev>
-References: <160151@nixpkgs.nixlore.dev>
+Subject: Re: mariadb fails to start with kernel 5.16.8 and btrfs
+Date: Sun, 24 Jul 2022 21:22:35 +0000
+Message-ID: <160516.c1193396630@nixpkgs.nixlore.dev>
+In-Reply-To: <160516@nixpkgs.nixlore.dev>
+References: <160516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160151
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160516#issuecomment-1193396630
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+As this is fixed on NixOS 22.05 with Kernel 5.18.12 and mariadb 10.6.8, I consider this Issue as closed.
