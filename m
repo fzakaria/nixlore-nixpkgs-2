@@ -1,48 +1,123 @@
-From: "afreakk" <afreakk@users.noreply.github.com>
+From: "afreakk" <laderud@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libagent: 0.14.4 -> 0.14.5
-Date: Sun, 24 Jul 2022 10:29:24 +0000
-Message-ID: <182682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libagent: 0.14.4 -> 0.14.5
+Date: Sun, 24 Jul 2022 10:29:25 +0000
+Message-ID: <182682.patch.89e778238540@nixpkgs.nixlore.dev>
+In-Reply-To: <182682@nixpkgs.nixlore.dev>
+References: <182682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182682/commits/89e77823854026acf7b24fa38b7ad8087ac579c3
 X-GitHub-Login: afreakk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated libagent from 0.14.4 to 0.14.5.
-https://github.com/romanz/trezor-agent/compare/v0.14.4...v0.14.5
-
-It has better support for newest openssh servers.
-
-Needed to add bech32 as a package, because its now needed by libagent.
-
-I've only tested trezor-agent, I don't know much about onlykey-agent.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182682
-base-commit: a4c8c468312c6bca959436200fea24b96a5d8b92
+ .../python-modules/bech32/default.nix         | 22 ++++++++++
+ .../python-modules/libagent/default.nix       | 41 +++++++++++++++----
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 58 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/python-modules/bech32/default.nix
+
+diff --git a/pkgs/development/python-modules/bech32/default.nix b/pkgs/development/python-modules/bech32/default.nix
+new file mode 100644
+index 000000000000..33b9044d758f
+--- /dev/null
++++ b/pkgs/development/python-modules/bech32/default.nix
+@@ -0,0 +1,22 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, pythonOlder
++}:
++buildPythonPackage rec {
++  pname = "bech32";
++  version = "1.2.0";
++
++  disabled = pythonOlder "3.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-fW24IUYDvXhx/PpsCCbvaLhbCr2Q+iHChanF4h0r2Jk=";
++  };
++
++  meta = with lib; {
++    homepage = "https://pypi.org/project/bech32/";
++    license = with licenses; [ mit ];
++  };
++}
+diff --git a/pkgs/development/python-modules/libagent/default.nix b/pkgs/development/python-modules/libagent/default.nix
+index 2deb4f18d123..1aa0346795ee 100644
+--- a/pkgs/development/python-modules/libagent/default.nix
++++ b/pkgs/development/python-modules/libagent/default.nix
+@@ -1,22 +1,49 @@
+-{ lib, fetchFromGitHub, buildPythonPackage, ed25519, ecdsa , semver, mnemonic
+-, unidecode, mock, pytest , backports-shutil-which, configargparse
+-, python-daemon, pymsgbox, pynacl }:
++{ lib
++, fetchFromGitHub
++, bech32
++, buildPythonPackage
++, cryptography
++, ed25519
++, ecdsa
++, semver
++, mnemonic
++, unidecode
++, mock
++, pytest
++, backports-shutil-which
++, configargparse
++, python-daemon
++, pymsgbox
++, pynacl
++}:
+ 
+ # XXX: when changing this package, please test the package onlykey-agent.
+ 
+ buildPythonPackage rec {
+   pname = "libagent";
+-  version = "0.14.4";
++  version = "0.14.5";
+ 
+   src = fetchFromGitHub {
+     owner = "romanz";
+     repo = "trezor-agent";
+     rev = "v${version}";
+-    sha256 = "1ksv494xpga27ifrjyn1bkqaya5h769lqb9rx1ng0n4kvmnrqr3l";
++    sha256 = "sha256-RISAy0efdatr9u4CWNRGnlffkC8ksw1NyRpJWKwqz+s=";
+   };
+ 
+-  propagatedBuildInputs = [ unidecode backports-shutil-which configargparse
+-    python-daemon pymsgbox ecdsa ed25519 mnemonic semver pynacl ];
++  propagatedBuildInputs = [
++    unidecode
++    backports-shutil-which
++    configargparse
++    python-daemon
++    pymsgbox
++    ecdsa
++    ed25519
++    mnemonic
++    semver
++    pynacl
++    bech32
++    cryptography
++  ];
+ 
+   checkInputs = [ mock pytest ];
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7e36f7283157..907026a64109 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1227,6 +1227,8 @@ in {
+ 
+   beautifultable = callPackage ../development/python-modules/beautifultable { };
+ 
++  bech32 = callPackage ../development/python-modules/bech32 { };
++
+   bedup = callPackage ../development/python-modules/bedup { };
+ 
+   behave = callPackage ../development/python-modules/behave { };
