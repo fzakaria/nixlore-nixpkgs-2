@@ -1,58 +1,71 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] nixos/i18n: invariant option docs MD conversions
-Date: Sun, 24 Jul 2022 11:14:30 +0000
-Message-ID: <182685.patch.77d56dfc22e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] nixos/installer: invariant option docs MD conversions
+Date: Sun, 24 Jul 2022 11:14:31 +0000
+Message-ID: <182685.patch.4ba72f861569@nixpkgs.nixlore.dev>
 In-Reply-To: <182685@nixpkgs.nixlore.dev>
 References: <182685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182685/commits/77d56dfc22e454a8598d9a354f816b6393ef410f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182685/commits/4ba72f8615691ba85266a9a961b93189549c02a1
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/i18n/input-method/fcitx.nix | 4 ++--
- nixos/modules/i18n/input-method/ibus.nix  | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/installer/tools/tools.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/i18n/input-method/fcitx.nix b/nixos/modules/i18n/input-method/fcitx.nix
-index 7738581b893a..043ec3d55c1f 100644
---- a/nixos/modules/i18n/input-method/fcitx.nix
-+++ b/nixos/modules/i18n/input-method/fcitx.nix
-@@ -22,9 +22,9 @@ in
-           let
-             enginesDrv = filterAttrs (const isDerivation) pkgs.fcitx-engines;
-             engines = concatStringsSep ", "
--              (map (name: "<literal>${name}</literal>") (attrNames enginesDrv));
-+              (map (name: "`${name}`") (attrNames enginesDrv));
-           in
--            "Enabled Fcitx engines. Available engines are: ${engines}.";
-+            lib.mdDoc "Enabled Fcitx engines. Available engines are: ${engines}.";
-       };
-     };
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index 04be272742ce..481ccc4444f5 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -74,15 +74,15 @@ in
+     configuration = mkOption {
+       internal = true;
+       type = types.str;
+-      description = ''
+-        The NixOS module that <literal>nixos-generate-config</literal>
+-        saves to <literal>/etc/nixos/configuration.nix</literal>.
++      description = lib.mdDoc ''
++        The NixOS module that `nixos-generate-config`
++        saves to `/etc/nixos/configuration.nix`.
  
-diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
-index 907f6451fce1..520db128acd9 100644
---- a/nixos/modules/i18n/input-method/ibus.nix
-+++ b/nixos/modules/i18n/input-method/ibus.nix
-@@ -43,15 +43,15 @@ in
-           let
-             enginesDrv = filterAttrs (const isDerivation) pkgs.ibus-engines;
-             engines = concatStringsSep ", "
--              (map (name: "<literal>${name}</literal>") (attrNames enginesDrv));
-+              (map (name: "`${name}`") (attrNames enginesDrv));
-           in
--            "Enabled IBus engines. Available engines are: ${engines}.";
-+            lib.mdDoc "Enabled IBus engines. Available engines are: ${engines}.";
-       };
-       panel = mkOption {
-         type = with types; nullOr path;
-         default = null;
-         example = literalExpression ''"''${pkgs.plasma5Packages.plasma-desktop}/lib/libexec/kimpanel-ibus-panel"'';
--        description = "Replace the IBus panel with another panel.";
-+        description = lib.mdDoc "Replace the IBus panel with another panel.";
-       };
+         This is an internal option. No backward compatibility is guaranteed.
+         Use at your own risk!
+ 
+         Note that this string gets spliced into a Perl script. The perl
+-        variable <literal>$bootLoaderConfig</literal> can be used to
++        variable `$bootLoaderConfig` can be used to
+         splice in the boot loader configuration.
+       '';
      };
-   };
+@@ -91,15 +91,15 @@ in
+       internal = true;
+       type = types.listOf types.lines;
+       default = [];
+-      description = ''
+-        Text to preseed the desktop configuration that <literal>nixos-generate-config</literal>
+-        saves to <literal>/etc/nixos/configuration.nix</literal>.
++      description = lib.mdDoc ''
++        Text to preseed the desktop configuration that `nixos-generate-config`
++        saves to `/etc/nixos/configuration.nix`.
+ 
+         This is an internal option. No backward compatibility is guaranteed.
+         Use at your own risk!
+ 
+         Note that this string gets spliced into a Perl script. The perl
+-        variable <literal>$bootLoaderConfig</literal> can be used to
++        variable `$bootLoaderConfig` can be used to
+         splice in the boot loader configuration.
+       '';
+     };
+@@ -109,7 +109,7 @@ in
+     internal = true;
+     type = types.bool;
+     default = false;
+-    description = ''
++    description = lib.mdDoc ''
+       Disable nixos-rebuild, nixos-generate-config, nixos-installer
+       and other NixOS tools. This is useful to shrink embedded,
+       read-only systems which are not expected to be rebuild or
