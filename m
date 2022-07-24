@@ -1,25 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.41.99 -> 1.41.100
-Date: Sun, 24 Jul 2022 19:37:32 +0000
-Message-ID: <182523.c1193381347@nixpkgs.nixlore.dev>
-In-Reply-To: <182523@nixpkgs.nixlore.dev>
-References: <182523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: init at unstable-2022-07-20
+Date: Sun, 24 Jul 2022 20:01:36 +0000
+Message-ID: <182432.rc928305747@nixpkgs.nixlore.dev>
+In-Reply-To: <182432.rc928272226@nixpkgs.nixlore.dev>
+References: <182432@nixpkgs.nixlore.dev> <182432.rc928272226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182523#issuecomment-1193381347
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182432#discussion_r928305747
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    description = "A browser using the SerenityOS LibWeb engine with a Qt GUI";
+> +    homepage = "https://github.com/awesomekling/ladybird";
+> +    license = licenses.bsd2;
+> +    maintainers = with maintainers; [ fgaz ];
+> +    # SerenityOS only works on x86, and can only be built on unix systems
+> +    platforms = intersectLists platforms.unix (platforms.x86_64 ++ platforms.i686);
+> +    # We use patchelf in preFixup
+> +    broken = !gcc11Stdenv.isLinux;
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-182523-to-release-22.05 origin/release-22.05
-cd .worktree/backport-182523-to-release-22.05
-git checkout -b backport-182523-to-release-22.05
-ancref=$(git merge-base bc01a2be500c10f1507dcc8e98c9f5bd72c02aa3 418eded8c3149571142578880dffaaa1e4f7186d)
-git cherry-pick -x $ancref..418eded8c3149571142578880dffaaa1e4f7186d
-```
+cygwin, freebsd, solaris, netbsd, openbsd, redox is normally ignored when choosing meta.platforms.
+
+
+
+> edit: even if we coalesce `platform` and `broken`:
+
+oh yeah, then it would be ``platforms = platforms.linux``. Just saying we should keep things simple and not set broken if it never worked before.
