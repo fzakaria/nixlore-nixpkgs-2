@@ -1,19 +1,22 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.scrap-engine: 1.2.0 -> 1.3.0
-Date: Sun, 24 Jul 2022 13:26:51 +0000
-Message-ID: <182681.r1048643205@nixpkgs.nixlore.dev>
-In-Reply-To: <182681@nixpkgs.nixlore.dev>
-References: <182681@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME_42_=E2=86=92_43?=
+Date: Sun, 24 Jul 2022 13:29:10 +0000
+Message-ID: <182618.rc928258330@nixpkgs.nixlore.dev>
+In-Reply-To: <182618.rc928256276@nixpkgs.nixlore.dev>
+References: <182618@nixpkgs.nixlore.dev> <182618.rc928256276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182681#pullrequestreview-1048643205
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618#discussion_r928258330
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix b/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix
+> @@ -77,11 +78,12 @@ stdenv.mkDerivation rec {
+>      libnma
+>      libpwquality
+>      librest
+> +    librest_1_0
 
-`pokete` (the only package using this library) works
-
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+Have not looked into it yet. Most likely it is in `Requires` of some other dependency, I just added it temporarily to make it build and forgot to add a TODO comment.
