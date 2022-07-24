@@ -1,17 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tere: init at 1.1.0
-Date: Sun, 24 Jul 2022 17:13:31 +0000
-Message-ID: <182654.r1048667531@nixpkgs.nixlore.dev>
-In-Reply-To: <182654@nixpkgs.nixlore.dev>
-References: <182654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pciutils, ntfs3g: don't pull in `kmod` on darwin
+Date: Sun, 24 Jul 2022 17:18:33 +0000
+Message-ID: <182720.rc928288096@nixpkgs.nixlore.dev>
+In-Reply-To: <182720.patch.ab4d64dd741d@nixpkgs.nixlore.dev>
+References: <182720@nixpkgs.nixlore.dev> <182720.patch.ab4d64dd741d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182654#pullrequestreview-1048667531
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182720#discussion_r928288096
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
+> @@ -14,8 +14,10 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    nativeBuildInputs = [ pkg-config ];
+> -  buildInputs = [ zlib kmod which ] ++
+> -    lib.optional stdenv.hostPlatform.isDarwin IOKit;
+> +  buildInputs = [ zlib ]
+> +    ++ lib.optional stdenv.hostPlatform.isLinux kmod
 
-Please swap the order of the two commits -- the maintainer addition commit should come first.
+```suggestion
+    ++ lib.optionals stdenv.hostPlatform.isLinux [ kmod ]
+```
