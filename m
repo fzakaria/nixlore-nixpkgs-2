@@ -1,31 +1,29 @@
-From: "Winter" <winter@winter.cafe>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mktorrent: add winter as maintainer
-Date: Sun, 24 Jul 2022 03:53:22 +0000
-Message-ID: <182657.patch.93e4d695fedf@nixpkgs.nixlore.dev>
-In-Reply-To: <182657@nixpkgs.nixlore.dev>
-References: <182657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tere: init at 1.1.0
+Date: Sun, 24 Jul 2022 03:53:43 +0000
+Message-ID: <182654.rc928191656@nixpkgs.nixlore.dev>
+In-Reply-To: <182654.patch.bf182e4decd7@nixpkgs.nixlore.dev>
+References: <182654@nixpkgs.nixlore.dev> <182654.patch.bf182e4decd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182657/commits/93e4d695fedf9ad4950fb55781aa88c1f40b9ad9
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182654#discussion_r928191656
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mktorrent/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/tere/default.nix b/pkgs/tools/misc/tere/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  };
+> +  tereSrc = fetchFromGitHub {
+> +    owner = "mgunyho";
+> +    repo = commonMeta.name;
+> +    rev = "v${commonMeta.version}";
+> +    sha256 = "BD7onBkFyo/JAw/neqL9N9nBYSxoMrmaG6egeznV9Xs=";
+> +  };
+> +in
 
-diff --git a/pkgs/tools/misc/mktorrent/default.nix b/pkgs/tools/misc/mktorrent/default.nix
-index 5efb3c5b307f..36aee2034c87 100644
---- a/pkgs/tools/misc/mktorrent/default.nix
-+++ b/pkgs/tools/misc/mktorrent/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     description = "Command line utility to create BitTorrent metainfo files";
-     homepage = "https://github.com/pobrn/mktorrent/wiki";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ Profpatsch ];
-+    maintainers = with maintainers; [ Profpatsch winter ];
-     platforms = platforms.all;
-   };
- }
+These are basically useless since you only use them once in the `in` block anyways ?
+
+It's definitely cleaner to just remove these and inline
