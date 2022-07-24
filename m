@@ -1,15 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmod: drop darwin support
-Date: Sun, 24 Jul 2022 16:30:58 +0000
-Message-ID: <182714.c1193352353@nixpkgs.nixlore.dev>
-In-Reply-To: <182714@nixpkgs.nixlore.dev>
-References: <182714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] palemoon: 31.1.0 -> 31.1.1
+Date: Sun, 24 Jul 2022 16:31:45 +0000
+Message-ID: <182715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182714#issuecomment-1193352353
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182715
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch applies and builds on linux, but it's not enough to make it build on darwin :(: `clock_nanosleep()` is not a thing there. Switching to a draft.
+Bot-based backport to `release-22.05`, triggered by a label in #180581.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182715
+base-commit: d4f600ec45d9a14d41a4d5a61c034fa1bd819f88
