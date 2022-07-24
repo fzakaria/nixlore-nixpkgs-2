@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terracognita: 0.7.4 -> 0.7.6
-Date: Sun, 24 Jul 2022 00:55:48 +0000
-Message-ID: <182642.merged.1658624148@nixpkgs.nixlore.dev>
-In-Reply-To: <182642@nixpkgs.nixlore.dev>
-References: <182642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] vscode, vscodium: 1.68.1 -> 1.69.1
+Date: Sun, 24 Jul 2022 00:57:46 +0000
+Message-ID: <182639.merged.1658624266@nixpkgs.nixlore.dev>
+In-Reply-To: <182639@nixpkgs.nixlore.dev>
+References: <182639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182639
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe5f232c53bb10bb83a04c5b58ab78bfaac1908c.
+Merged into release-22.05 as 30b3752ea4a0b922e708a86f32eea45fc5cbe7a3.
