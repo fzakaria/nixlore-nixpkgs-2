@@ -1,23 +1,24 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Cloudef" <Cloudef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samtools: Fix cross-compilation
-Date: Sun, 24 Jul 2022 18:06:02 +0000
-Message-ID: <182705.rc928293553@nixpkgs.nixlore.dev>
-In-Reply-To: <182705.rc928293162@nixpkgs.nixlore.dev>
-References: <182705@nixpkgs.nixlore.dev> <182705.rc928293162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidenv: fix android ndk
+Date: Sun, 24 Jul 2022 18:13:49 +0000
+Message-ID: <182697.rc928294486@nixpkgs.nixlore.dev>
+In-Reply-To: <182697.patch.e8dfc2d72a70@nixpkgs.nixlore.dev>
+References: <182697@nixpkgs.nixlore.dev> <182697.patch.e8dfc2d72a70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182705#discussion_r928293553
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182697#discussion_r928294486
+X-GitHub-Login: Cloudef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/samtools/default.nix b/pkgs/applications/science/biology/samtools/default.nix
-> @@ -38,7 +38,8 @@ stdenv.mkDerivation rec {
->  
->    enableParallelBuilding = true;
->  
-> -  doCheck = true;
-> +  # tests require `bgzip` from the htslib package
+> diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
+> @@ -23,9 +23,6 @@ deployAndroidPackage {
+>      # to still support the old standalone toolchains builds.
+>      if [ -d $out/libexec/android-sdk/ndk ] && [ ! -d $out/libexec/android-sdk/ndk-bundle ]; then
+>          ln -sf $out/libexec/android-sdk/ndk/${package.revision} $out/libexec/android-sdk/ndk-bundle
+> -    else
+> -        echo "The ndk-bundle layout has changed. The nix expressions have to be updated!"
+> -        exit 1
 
-I was going to suggest that as well but it seems like `htslib` is needed both for that binary and as an actual library. If it was added to both, would things still function as expected?
+Something is wrong if this doesn't pass. The new ndk's have ndk folder in them, but no ndk-bundle
