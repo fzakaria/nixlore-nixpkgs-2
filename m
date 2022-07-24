@@ -1,19 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hedgedoc: fix editor crashing
-Date: Sun, 24 Jul 2022 07:48:13 +0000
-Message-ID: <182643.c1193266251@nixpkgs.nixlore.dev>
-In-Reply-To: <182643@nixpkgs.nixlore.dev>
-References: <182643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: fix darwin build, version numbering, and tests
+Date: Sun, 24 Jul 2022 07:52:40 +0000
+Message-ID: <182647.rc928214639@nixpkgs.nixlore.dev>
+In-Reply-To: <182647.rc928208496@nixpkgs.nixlore.dev>
+References: <182647@nixpkgs.nixlore.dev> <182647.rc928208496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182643#issuecomment-1193266251
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182647#discussion_r928214639
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated my hedgedoc server with the changes from here, and it works. However, when going to the features page, there is an message on the top now.
+> diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
+> @@ -41,7 +41,13 @@ buildGoModule {
+>  
+>    buildInputs = [ taglib zlib ];
+>  
+> -  CGO_CFLAGS = [ "-Wno-return-local-addr" ];
+> +  ldflags = [
+> +    "-s" "-w"
 
-![Screenshot_20220724-094603_Firefox~2.png](https://user-images.githubusercontent.com/252042/180637564-fe36facc-0be5-4ed4-8cd0-018694126948.png)
-
-I guess this is related to the file we removed.
+A smaller binary is a better binary? I'll just remove them.
