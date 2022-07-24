@@ -1,24 +1,15 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: fix darwin build, version numbering, and tests
-Date: Sun, 24 Jul 2022 07:11:42 +0000
-Message-ID: <182647.rc928208496@nixpkgs.nixlore.dev>
-In-Reply-To: <182647.patch.0889899f0476@nixpkgs.nixlore.dev>
-References: <182647@nixpkgs.nixlore.dev> <182647.patch.0889899f0476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] railway: init at 1.8.3
+Date: Sun, 24 Jul 2022 07:21:04 +0000
+Message-ID: <182653.merged.1658647264@nixpkgs.nixlore.dev>
+In-Reply-To: <182653@nixpkgs.nixlore.dev>
+References: <182653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182647#discussion_r928208496
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182653
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-> @@ -41,7 +41,13 @@ buildGoModule {
->  
->    buildInputs = [ taglib zlib ];
->  
-> -  CGO_CFLAGS = [ "-Wno-return-local-addr" ];
-> +  ldflags = [
-> +    "-s" "-w"
-
-Why is `-s -w` desired here? My understanding is that this strips some stuff out of the binary. It looks like some things do this in nixpkgs, but most go builds do not.
+Merged into release-22.05 as d4f600ec45d9a14d41a4d5a61c034fa1bd819f88.
