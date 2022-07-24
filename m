@@ -1,39 +1,39 @@
-From: "wozeparrot" <wozeparrot@users.noreply.github.com>
+From: "Woze Parrot" <wozeparrot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprpaper: unstable-2022-07-04 -> unstable-2022-07-24
-Date: Sun, 24 Jul 2022 16:34:37 +0000
-Message-ID: <182717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprpaper: unstable-2022-07-04 -> unstable-2022-07-24
+Date: Sun, 24 Jul 2022 16:34:38 +0000
+Message-ID: <182717.patch.3bf6fc58622e@nixpkgs.nixlore.dev>
+In-Reply-To: <182717@nixpkgs.nixlore.dev>
+References: <182717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182717/commits/3bf6fc58622edd66769944f971d53cbb56b908a1
 X-GitHub-Login: wozeparrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182717
-base-commit: f768f101891cf5c40601ffeb66342f6478ed1d06
+ pkgs/tools/wayland/hyprpaper/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/wayland/hyprpaper/default.nix b/pkgs/tools/wayland/hyprpaper/default.nix
+index 188bf40fead1..20c329f1512c 100644
+--- a/pkgs/tools/wayland/hyprpaper/default.nix
++++ b/pkgs/tools/wayland/hyprpaper/default.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "hyprpaper";
+-  version = "unstable-2022-07-04";
++  version = "unstable-2022-07-24";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = pname;
+-    rev = "e15912e9817d79bb988085c88e313fac5ab60940";
+-    sha256 = "sha256-UZSRcj+CckUDllBtmlIcwA+xXUonpJZl3zC151IV3f0=";
++    rev = "f75fcf01d1f652d55f79032a40d821d2ff78520e";
++    sha256 = "sha256-M2g4NeDoYt32j02cimCR4vWzAzauIzQVQaWgBWXDAtk=";
+   };
+ 
+   nativeBuildInputs = [
