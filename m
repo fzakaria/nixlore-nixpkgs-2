@@ -1,38 +1,48 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_smplayer:_22.2.0_=E2=86=92_22.7.0?=
-Date: Sun, 24 Jul 2022 09:23:41 +0000
-Message-ID: <182676.patch.fadb0b83412e@nixpkgs.nixlore.dev>
-In-Reply-To: <182676@nixpkgs.nixlore.dev>
-References: <182676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lldpd: 1.0.13 -> 1.0.14
+Date: Sun, 24 Jul 2022 09:28:31 +0000
+Message-ID: <182677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182676/commits/fadb0b83412e3a5c886160a67987527b1437fb0e
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182677
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/smplayer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/video/smplayer/default.nix b/pkgs/applications/video/smplayer/default.nix
-index eecb3a6b9749..9ed563a69038 100644
---- a/pkgs/applications/video/smplayer/default.nix
-+++ b/pkgs/applications/video/smplayer/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "smplayer";
--  version = "22.2.0";
-+  version = "22.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "smplayer-dev";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-7DMvIqW3vzjVzJPyjbXuHHcf1T6EFcf/a/mVYqa3XS8=";
-+    hash = "sha256-vU+M5aCCGSA+IwJXTLMYvno/Qei+5Hwck3Q/Ah7N09s=";
-   };
- 
-   nativeBuildInputs = [
+Update version.
+
+ * Changes
+   + Add configure commands to alter inventory TLVs (lldpd/lldpd#508)
+ * Fix:
+   + Update seccomp rules for newer kernel/libc (lldpd/lldpd#488)
+   + Correctly handle an interface whose index has changed (lldpd/lldpd#490)
+   + Don't send VLANs when there are too many (lldpd/lldpd#501)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182677
+base-commit: 650cb466795614c4c07f58aaeca278fbe8bb3fa3
