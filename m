@@ -1,40 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyswitchbot: 0.14.1 -> 0.15.0
-Date: Sun, 24 Jul 2022 00:45:00 +0000
-Message-ID: <182644.patch.1acad56b03fe@nixpkgs.nixlore.dev>
-In-Reply-To: <182644@nixpkgs.nixlore.dev>
-References: <182644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-folders: fix missing dependency
+Date: Sun, 24 Jul 2022 00:46:00 +0000
+Message-ID: <182628.c1193219124@nixpkgs.nixlore.dev>
+In-Reply-To: <182628@nixpkgs.nixlore.dev>
+References: <182628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182644/commits/1acad56b03fe76bbfe328eb0edf16a3308a90f19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182628#issuecomment-1193219124
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyswitchbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @romildo By any chance would you have some time to review this please ? It is linked to the color argument in `papirus-icon-theme` and I don't know why the bug didn't show up when I tested it. I added a `propagatedBuildInputs` for `getent` hoping it will be available when installing `papirus-icon-theme`
 
-diff --git a/pkgs/development/python-modules/pyswitchbot/default.nix b/pkgs/development/python-modules/pyswitchbot/default.nix
-index 961ef5f246a8..e66489bbc2e9 100644
---- a/pkgs/development/python-modules/pyswitchbot/default.nix
-+++ b/pkgs/development/python-modules/pyswitchbot/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyswitchbot";
--  version = "0.14.1";
-+  version = "0.15.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "Danielhiversen";
-     repo = "pySwitchbot";
-     rev = "refs/tags/${version}";
--    hash = "sha256-/p5rmoxSl4Y3X1N3E3BSwPUGV8MCxI0sxv1i9w3fJiY=";
-+    hash = "sha256-x1uRUr9mU510X2rSGBYBheB9rqsGBFr3SLnWcXiIBfk=";
-   };
- 
-   propagatedBuildInputs = [
+When I have first tested building `papirus-icon-theme` with a different color it worked for me. I have used the command line:
+```console
+$ nix-build --option sandbox true -K -E 'with import ./. {}; papirus-icon-theme.override { color="red"; }'
+```
+But now it is failing too.
+
+On my NixOS system `getent` is already found in `$PATH`. It is provided by `glibc.bin`:
+```console
+$ readlink -f $(which getent)
+/nix/store/slkw2qamzs6w441jgan1nj64xzwcgwmw-glibc-2.34-210-bin/bin/getent
+```
+I do not know why it is not found when building `papirus-icon-theme` anymore. 
+
+Adding `getent` as a (propagated or not) dependence will not add `${getent}/bin` into `$PATH` when `papirus-folders` is installed. It would be available in `$PATH` only at build time.
+
+There are two solutions for the problem here:
+1. wrapp the `papirus-folders` script in order to add `${getent}/bin` to the `PATH` environment variable before calling the original script
+2. patch the original script `papirus-folders` to explicitly include the full path to `getent`
+
+I prefer the second solution.
+
+You can just add something like the following (untested):
+
+```nix
+  postPatch = ''
+    substituteInPlace papirus-folder --replace getent ${getent}/bin/getent
+  ''
+```
