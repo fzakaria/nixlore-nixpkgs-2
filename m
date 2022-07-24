@@ -1,17 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrootd: fixes following PR 181010
-Date: Sun, 24 Jul 2022 15:30:18 +0000
-Message-ID: <181971.r1048657833@nixpkgs.nixlore.dev>
-In-Reply-To: <181971@nixpkgs.nixlore.dev>
-References: <181971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] midi-trigger: init at 0.0.4
+Date: Sun, 24 Jul 2022 15:32:07 +0000
+Message-ID: <182015.rc928275476@nixpkgs.nixlore.dev>
+In-Reply-To: <182015.rc928162090@nixpkgs.nixlore.dev>
+References: <182015@nixpkgs.nixlore.dev> <182015.rc928162090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181971#pullrequestreview-1048657833
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182015#discussion_r928275476
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/midi-trigger/default.nix b/pkgs/applications/audio/midi-trigger/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, stdenv, fetchFromGitHub, pkg-config, lv2 }:
+> +stdenv.mkDerivation rec {
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Yeah, then gcc would be used in darwin, too.
