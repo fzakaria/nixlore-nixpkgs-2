@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytcc: 2.5.5 -> 2.6.0
-Date: Sun, 24 Jul 2022 20:49:22 +0000
-Message-ID: <182737.merged.1658695762@nixpkgs.nixlore.dev>
-In-Reply-To: <182737@nixpkgs.nixlore.dev>
-References: <182737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] Add `bash` to netdata service path
+Date: Sun, 24 Jul 2022 21:17:24 +0000
+Message-ID: <182740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182737
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182740
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15d6eb37d24c354c3209716364c4b02ce85f8ed1.
+Bot-based backport to `release-22.05`, triggered by a label in #181021.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182740
+base-commit: d1ca40ea766da1b639937084d18d3e54e4e5da1b
