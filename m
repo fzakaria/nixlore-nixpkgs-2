@@ -1,19 +1,248 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitesur-icon-theme: 2022-03-18 -> 2022-05-11
-Date: Sun, 24 Jul 2022 18:33:26 +0000
-Message-ID: <182725.r1048674555@nixpkgs.nixlore.dev>
-In-Reply-To: <182725@nixpkgs.nixlore.dev>
-References: <182725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgphoto2: 2.5.29 -> 2.5.30
+Date: Sun, 24 Jul 2022 18:35:42 +0000
+Message-ID: <182680.c1193371467@nixpkgs.nixlore.dev>
+In-Reply-To: <182680@nixpkgs.nixlore.dev>
+References: <182680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182725#pullrequestreview-1048674555
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182680#issuecomment-1193371467
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 182680` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Apparently my RSS feed stopped pinging me about releases since March.. Besides that, great work!
+  10 packages marked as broken and skipped:
 
-Reviewed-by: Icy-Thought <Icy-Thought@users.noreply.github.com>
+- gnome.gnome-documents
+- libsForQt512.discover
+- libsForQt512.libksane
+- libsForQt512.skanlite
+- libsForQt512.skanpage
+- libsForQt514.discover
+- libsForQt514.libksane
+- libsForQt514.skanlite
+- libsForQt514.skanpage
+- xmonad_log_applet
+
+  4 packages failed to build:
+
+- paperwork
+- python310Packages.paperwork-backend
+- python310Packages.paperwork-shell
+- wineWowPackages.wayland
+
+  210 packages built:
+
+- adapta-gtk-theme
+- almanah
+- bubblemail
+- calls
+- chatty
+- chrome-gnome-shell
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-control-center
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.cinnamon-session
+- cinnamon.cinnamon-settings-daemon
+- cinnamon.nemo
+- clementine
+- colord
+- colord-gtk
+- colord-gtk4
+- darktable
+- diffoscope
+- digikam
+- dropbox-cli
+- eiciel
+- elementary-planner
+- empathy (gnome.empathy)
+- entangle
+- eolie
+- epkowa
+- evolution
+- evolution-data-server (gnome.evolution-data-server)
+- evolution-ews
+- evolutionWithPlugins
+- fbida
+- fgallery
+- folks
+- fwupd
+- gImageReader
+- geeqie
+- gfbgraph
+- gnome-console
+- gnome-firmware
+- gnome-online-accounts
+- gnome-photos
+- gnome-recipes
+- gnome.cheese
+- gnome.file-roller (pantheon.file-roller)
+- gnome.geary
+- gnome.gnome-applets
+- gnome.gnome-books
+- gnome.gnome-boxes
+- gnome.gnome-calendar
+- gnome.gnome-color-manager
+- gnome.gnome-contacts
+- gnome.gnome-control-center
+- gnome.gnome-disk-utility
+- gnome.gnome-flashback
+- gnome.gnome-initial-setup
+- gnome.gnome-maps
+- gnome.gnome-music
+- gnome.gnome-notes
+- gnome.gnome-online-miners
+- gnome.gnome-panel
+- gnome.gnome-session
+- gnome.gnome-settings-daemon
+- gnome.gnome-settings-daemon338 (pantheon.gnome-settings-daemon)
+- gnome.gnome-shell
+- gnome.gnome-software
+- gnome.gnome-terminal
+- gnome.gnome-todo
+- gnome.gnome-tweaks
+- gnome.gnome-user-share
+- gnome.gpaste
+- gnome.gvfs
+- gnome.mutter
+- gnome.mutter338 (pantheon.mutter)
+- gnome.nautilus
+- gnome.nautilus-python
+- simple-scan (gnome.simple-scan)
+- gnome.totem
+- gvfs (gnome2.gvfs)
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.system-monitor
+- gphoto2
+- gphoto2fs
+- grapejuice
+- grilo-plugins
+- gscan2pdf
+- haskellPackages.bindings-sane
+- hplip
+- hplipWithPlugin
+- indi-full
+- jpsxdec
+- kstars
+- libgdata
+- libgphoto2
+- libinsane
+- libreoffice (libreoffice-still)
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt
+- libreoffice-unwrapped (libreoffice-still-unwrapped)
+- libsForQt5.discover (libsForQt515.discover ,plasma5Packages.discover)
+- libsForQt5.libksane (libsForQt515.libksane ,plasma5Packages.libksane)
+- libsForQt5.skanlite (libsForQt515.skanlite ,plasma5Packages.skanlite)
+- libsForQt5.skanpage (libsForQt515.skanpage ,plasma5Packages.skanpage)
+- libzapojit
+- lutris
+- lutris-free
+- lutris-unwrapped
+- mailnagWithPlugins
+- masterpdfeditor
+- masterpdfeditor4
+- mojave-gtk-theme
+- monitor
+- nautilus-open-any-terminal
+- ocrfeeder
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-mail
+- pantheon.elementary-photos
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.file-roller-contract
+- pantheon.gala
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-with-indicators
+- pdfstudio
+- pdfstudioviewer
+- perl532Packages.ImageSane
+- perl534Packages.ImageSane
+- phd2
+- phoc
+- phosh
+- pipelight
+- playonlinux
+- python310Packages.gphoto2
+- python310Packages.sane
+- python39Packages.gphoto2
+- python39Packages.paperwork-backend
+- python39Packages.paperwork-shell
+- python39Packages.sane
+- q4wine
+- qstopmotion
+- rabbitvcs
+- rapid-photo-downloader
+- sane-airscan
+- sane-backends
+- sane-frontends
+- scanbd
+- shotwell
+- tellico
+- tracker-miners
+- unoconv
+- utsushi
+- vimix-gtk-themes
+- weston
+- westonLite
+- whitesur-gtk-theme
+- winbox
+- wine (winePackages.full ,winePackages.stableFull)
+- wine-staging (winePackages.stagingFull)
+- wine-wayland (winePackages.waylandFull)
+- wine64 (wine64Packages.full ,wine64Packages.stableFull)
+- wine64Packages.base (wine64Packages.stable)
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- wine64Packages.unstable
+- wine64Packages.unstableFull
+- wine64Packages.wayland
+- wine64Packages.waylandFull
+- winePackages.base (winePackages.stable)
+- winePackages.staging
+- winePackages.unstable
+- winePackages.unstableFull
+- winePackages.wayland
+- wineWowPackages.base (wineWowPackages.stable)
+- wineWowPackages.full (wineWowPackages.stableFull)
+- wineWowPackages.staging
+- wineWowPackages.stagingFull
+- wineWowPackages.unstable
+- wineWowPackages.unstableFull
+- wineWowPackages.waylandFull
+- wingpanel-indicator-ayatana
+- xdg-desktop-portal-gtk
+- xiccd
+- xsane
+- yabridge
+- yabridgectl
