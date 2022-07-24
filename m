@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hedgedoc: 1.9.0 -> 1.9.4
-Date: Sun, 24 Jul 2022 00:42:53 +0000
-Message-ID: <178129.c1193218580@nixpkgs.nixlore.dev>
-In-Reply-To: <178129@nixpkgs.nixlore.dev>
-References: <178129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lexend: init at 0.pre+date=2022-01-27
+Date: Sun, 24 Jul 2022 15:34:59 +0000
+Message-ID: <178231.merged.1658676899@nixpkgs.nixlore.dev>
+In-Reply-To: <178231@nixpkgs.nixlore.dev>
+References: <178231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178129#issuecomment-1193218580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178231
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed in #182643
+Merged into master as bb3c76f27366fd2621efacf1daab12e9e2505fcb.
