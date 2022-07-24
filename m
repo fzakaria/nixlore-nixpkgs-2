@@ -1,15 +1,20 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tere: init at 1.1.0
-Date: Sun, 24 Jul 2022 18:18:40 +0000
-Message-ID: <182654.merged.1658686720@nixpkgs.nixlore.dev>
-In-Reply-To: <182654@nixpkgs.nixlore.dev>
-References: <182654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] tere: init at 1.1.0
+Date: Sun, 24 Jul 2022 18:24:22 +0000
+Message-ID: <182729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182654
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182729
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92dd57f4afe6476b847b9e3b5b2b15a496d8da64.
+Bot-based backport to `release-22.05`, triggered by a label in #182654.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182729
+base-commit: d1ca40ea766da1b639937084d18d3e54e4e5da1b
