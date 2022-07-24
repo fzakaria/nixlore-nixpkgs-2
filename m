@@ -1,42 +1,34 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lighttpd: link nixosTests.lighttpd to passthru.tests
-Date: Sun, 24 Jul 2022 15:07:12 +0000
-Message-ID: <182704.patch.c699f1a1d087@nixpkgs.nixlore.dev>
-In-Reply-To: <182704@nixpkgs.nixlore.dev>
-References: <182704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samtools: Fix cross-compilation
+Date: Sun, 24 Jul 2022 15:23:47 +0000
+Message-ID: <182705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182704/commits/c699f1a1d087a7e56a30152df9ea5b6baacac817
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182705
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ref. https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking
----
- pkgs/servers/http/lighttpd/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Tests require bgzip which comes from the htslib package (and is not
+available when cross-compiling).
 
-diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
-index d0b11d9b7c16..6773c0457809 100644
---- a/pkgs/servers/http/lighttpd/default.nix
-+++ b/pkgs/servers/http/lighttpd/default.nix
-@@ -10,6 +10,7 @@
- , enableWebDAV ? false, sqlite, libuuid
- , enableExtendedAttrs ? false, attr
- , perl
-+, nixosTests
- }:
- 
- stdenv.mkDerivation rec {
-@@ -80,6 +81,10 @@ stdenv.mkDerivation rec {
-     rm "$out/share/lighttpd/doc/config/vhosts.d/Makefile"*
-   '';
- 
-+  passthru.tests = {
-+    inherit (nixosTests) lighttpd;
-+  };
-+
-   meta = with lib; {
-     description = "Lightweight high-performance web server";
-     homepage = "http://www.lighttpd.net/";
+This did not cause problems prior to
+41485e7337baca768dc542c553a9d66030df7b33 as tests were not run in
+cross-compilation.
+
+`nix build -f . pkgsCross.musl64.pkgsStatic.samtools` fails on `master` and works with this PR
+
+The standard package is unchanged (same hash)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182705
+base-commit: f73b6e98b1e89810700c610c4c76c4715e1e63bc
