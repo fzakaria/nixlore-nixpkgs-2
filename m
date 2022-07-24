@@ -1,21 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "akinomyoga" <akinomyoga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: don't `doInstallCheck` on darwin by default
-Date: Sun, 24 Jul 2022 13:44:51 +0000
-Message-ID: <181744.c1193321534@nixpkgs.nixlore.dev>
-In-Reply-To: <181744@nixpkgs.nixlore.dev>
-References: <181744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
+Date: Sun, 24 Jul 2022 13:59:44 +0000
+Message-ID: <181963.c1193324114@nixpkgs.nixlore.dev>
+In-Reply-To: <181963@nixpkgs.nixlore.dev>
+References: <181963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181744#issuecomment-1193321534
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#issuecomment-1193324114
+X-GitHub-Login: akinomyoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have any Darwin systems but this SGTM so I'll give it a +1.
-The tests can already be annoying on Linux (some are / used to be a bit flaky, quite a few fail due to the build sandbox, even on Linux they take a bit long, and I don't think we're gaining much by running them - IIRC they never catched a regression since I started maintaining Git and there were a few packaging issues in the past that they didn't catch either (IIRC)).
-So disabling them shouldn't be a biggie, I think.
+@aiotter Thanks for the log of `make check`! I have fixed some of the problems found in the log (https://github.com/akinomyoga/ble.sh/commit/fa955c1ac21dab48ea8104819dea0d5d35434a28).
 
-> And when I'm talking slow, I mean, I can lose a workday to them. And this is something that makes me want to stop reviewing staging on darwin.
-
-I'd say this is a good enough reason to disable them :) Manual reviews/testing/etc. is much more important IMO (the tests are more relevant for upstream - we'd need integration/packaging tests).
+But some of the problems found in building the derivation is not yet solved. They seem to be related to the available locales in the building environment of nix. In particular, A UTF-8 locale needs to be set for `make check`, but even `en_US.utf8` doesn't seem to be available in the building environment as far as I see the log. Could you tell which locales are available in the building environment of nix, or can you add UTF-8 locales as build-time dependencies?
