@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pciutils, ntfs3g: don't pull in `kmod` on darwin
-Date: Sun, 24 Jul 2022 17:18:33 +0000
-Message-ID: <182720.rc928288096@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jul 2022 17:18:48 +0000
+Message-ID: <182720.rc928288119@nixpkgs.nixlore.dev>
 In-Reply-To: <182720.patch.ab4d64dd741d@nixpkgs.nixlore.dev>
 References: <182720@nixpkgs.nixlore.dev> <182720.patch.ab4d64dd741d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182720#discussion_r928288096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182720#discussion_r928288119
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,6 @@ Content-Transfer-Encoding: 8bit
 > -    lib.optional stdenv.hostPlatform.isDarwin IOKit;
 > +  buildInputs = [ zlib ]
 > +    ++ lib.optional stdenv.hostPlatform.isLinux kmod
+> +    ++ [ which ]
 
-```suggestion
-    ++ lib.optionals stdenv.hostPlatform.isLinux [ kmod ]
-```
+why is this not in the same list as zlib
