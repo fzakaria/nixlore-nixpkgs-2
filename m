@@ -1,15 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyaudio: 0.2.11 -> 0.2.12
-Date: Sun, 24 Jul 2022 19:35:36 +0000
-Message-ID: <182270.merged.1658691336@nixpkgs.nixlore.dev>
-In-Reply-To: <182270@nixpkgs.nixlore.dev>
-References: <182270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.41.99 -> 1.41.100
+Date: Sun, 24 Jul 2022 19:37:00 +0000
+Message-ID: <182523.c1193381267@nixpkgs.nixlore.dev>
+In-Reply-To: <182523@nixpkgs.nixlore.dev>
+References: <182523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182270
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182523#issuecomment-1193381267
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39de7f8bc873b6c991a1f22717f240d8f343c5c0.
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-182523-to-release-22.05 origin/release-22.05
+cd .worktree/backport-182523-to-release-22.05
+git checkout -b backport-182523-to-release-22.05
+ancref=$(git merge-base bc01a2be500c10f1507dcc8e98c9f5bd72c02aa3 418eded8c3149571142578880dffaaa1e4f7186d)
+git cherry-pick -x $ancref..418eded8c3149571142578880dffaaa1e4f7186d
+```
