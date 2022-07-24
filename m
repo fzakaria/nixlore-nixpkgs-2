@@ -1,25 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
-Date: Sun, 24 Jul 2022 14:56:45 +0000
-Message-ID: <181963.c1193334231@nixpkgs.nixlore.dev>
-In-Reply-To: <181963@nixpkgs.nixlore.dev>
-References: <181963@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jul 2022 14:58:25 +0000
+Message-ID: <181963.rc928270960@nixpkgs.nixlore.dev>
+In-Reply-To: <181963.patch.f3e0e5b9930e@nixpkgs.nixlore.dev>
+References: <181963@nixpkgs.nixlore.dev> <181963.patch.f3e0e5b9930e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#issuecomment-1193334231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#discussion_r928270960
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ble.sh is a frequently updated project. 
+> diff --git a/pkgs/shells/bash/blesh/default.nix b/pkgs/shells/bash/blesh/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    function ble/base/package:nix/update {
+> +      if ! nix-env --query ble.sh >/dev/null 2>&1; then
+> +        echo "Upgrade nix and rebuild the system to update ble.sh" >/dev/stderr
+> +        return 1
+> +      fi
+> +      nix-env --upgrade --attr nixpkgs.blesh
+> +    }
+> +    SCRIPT
 
-Not that frequently to be honest. Sometimes it does not receive a commit for 3 weeks which is totally fine.
-
-> I don't think it's a good idea that I keep deciding which commit is valuable enough to update the nix package as a package maintainer.
-
-We don't need to decide that. Whenever something more than a documentation change happens we just update it or when we feel like it. Packaging a two year old version and then requiring everyone to maintain their own overlay is just much more work for everyone.
-
-> It's weird that the shell invoked by `nix develop` has `en_US.utf8`
-
-Not really. ``nix develop`` build on top of your current shell which of course has a locales available. If you want to use them in the checkphase add ``glibcLocales`` to checkInputs and then add ``export LC_ALL=en_US.UTF-8`` to preCheck.
+We shouldn't do this. Normal packages should not be aware of how they are installed and have a self updater. There are tools like nixos-rebuild, home-manager, etc to handle this.
