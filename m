@@ -1,15 +1,24 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hid-ite8291r3: init at unstable-2022-06-01
-Date: Sun, 24 Jul 2022 19:53:38 +0000
-Message-ID: <182719.c1193383738@nixpkgs.nixlore.dev>
-In-Reply-To: <182719@nixpkgs.nixlore.dev>
-References: <182719@nixpkgs.nixlore.dev>
+Subject: vimPlugins: telescope-media-files-nvim
+Date: Sun, 24 Jul 2022 20:01:49 +0000
+Message-ID: <182734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182719#issuecomment-1193383738
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182734
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-corrected the conflicts
+**Project description**
+Telescope extension to preview media files using Ueberzug.
+
+**Metadata**
+
+* homepage URL: https://github.com/nvim-telescope/telescope-media-files.nvim
+* source URL: https://github.com/nvim-telescope/telescope-media-files.nvim
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/182734
