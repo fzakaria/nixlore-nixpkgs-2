@@ -1,23 +1,15 @@
-From: "seasonedfish" <seasonedfish@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: hatch
-Date: Sun, 24 Jul 2022 17:36:50 +0000
-Message-ID: <182726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qownnotes: 22.7.1 -> 22.7.6
+Date: Sun, 24 Jul 2022 17:50:13 +0000
+Message-ID: <182698.merged.1658685013@nixpkgs.nixlore.dev>
+In-Reply-To: <182698@nixpkgs.nixlore.dev>
+References: <182698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182726
-X-GitHub-Login: seasonedfish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182698
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Hatch is a modern, extensible Python project manager.
-
-**Metadata**
-* homepage URL: https://hatch.pypa.io/latest/
-* source URL: https://github.com/pypa/hatch
-* license: MIT
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/182726
+Merged into master as b866f6b7f99b3ac61ef71641ec954cd507b781b4.
