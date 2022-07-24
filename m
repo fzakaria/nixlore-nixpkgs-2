@@ -1,34 +1,41 @@
-From: "Yuriy Taraday" <yorik.sar@gmail.com>
+From: "dukecat0" <dukecat0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] power-profiles-daemon: Fix GI_TYPELIB_PATH for tests
-Date: Sun, 24 Jul 2022 11:29:54 +0000
-Message-ID: <182687.patch.ae5ee4259707@nixpkgs.nixlore.dev>
-In-Reply-To: <182687@nixpkgs.nixlore.dev>
-References: <182687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.pipx: 1.0.0 -> 1.1.0
+Date: Sun, 24 Jul 2022 11:30:32 +0000
+Message-ID: <182688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182687/commits/ae5ee425970705e3fe06886f294eeed897f791f3
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182688
+X-GitHub-Login: dukecat0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gobject-introspection doesn't handle checkInputs since
-https://github.com/NixOS/nixpkgs/pull/177538.
-Added umockdev to buildInputs.
----
- pkgs/os-specific/linux/power-profiles-daemon/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/power-profiles-daemon/default.nix b/pkgs/os-specific/linux/power-profiles-daemon/default.nix
-index b51a5fed0c24..402b2536163c 100644
---- a/pkgs/os-specific/linux/power-profiles-daemon/default.nix
-+++ b/pkgs/os-specific/linux/power-profiles-daemon/default.nix
-@@ -67,6 +67,8 @@ stdenv.mkDerivation rec {
-     glib
-     polkit
-     python3 # for cli tool
-+    # Duplicate from checkInputs until https://github.com/NixOS/nixpkgs/issues/161570 is solved
-+    umockdev
-   ];
- 
-   strictDeps = true;
+https://github.com/pypa/pipx/releases/tag/1.1.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182688
+base-commit: ff56c775c82c3820ad375a1487d785fd03f12e8d
