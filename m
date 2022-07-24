@@ -1,18 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] obs-studio-plugins: normalized names and folders
-Date: Sun, 24 Jul 2022 07:03:50 +0000
-Message-ID: <182401.c1193260671@nixpkgs.nixlore.dev>
-In-Reply-To: <182401@nixpkgs.nixlore.dev>
-References: <182401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: init at unstable-2022-07-20
+Date: Sun, 24 Jul 2022 07:04:00 +0000
+Message-ID: <182432.rc928207531@nixpkgs.nixlore.dev>
+In-Reply-To: <182432.rc928165624@nixpkgs.nixlore.dev>
+References: <182432@nixpkgs.nixlore.dev> <182432.rc928165624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182401#issuecomment-1193260671
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182432#discussion_r928207531
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well one option would be to leave the names as they are :shrug:
-then every package has the name that they actually have for that project and it's just easier
+> diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  dontStrip = true;
+> +
+> +  meta = with lib; {
+> +    description = "A browser using the SerenityOS LibWeb engine with a Qt GUI";
+> +    homepage = "https://github.com/awesomekling/ladybird";
+> +    license = licenses.bsd2;
+> +    maintainers = with maintainers; [ fgaz ];
+> +    platforms = platforms.x86_64 ++ platforms.i686;
 
-If you *really* want normalized names then maybe leave the packages as-is but add normalized aliases
+Looks like SerenityOS [_can_ be built on darwin](https://github.com/SerenityOS/serenity/blob/master/Documentation/BuildInstructionsMacOS.md), so I put that in `broken` instead. I also updated `platforms` to unix only
