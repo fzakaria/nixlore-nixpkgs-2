@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [staging-next] More python fixes
-Date: Mon, 25 Jul 2022 08:19:33 +0000
-Message-ID: <182692.merged.1658737173@nixpkgs.nixlore.dev>
-In-Reply-To: <182692@nixpkgs.nixlore.dev>
-References: <182692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] lighttpd: 1.4.64 -> 1.4.65
+Date: Mon, 25 Jul 2022 08:21:07 +0000
+Message-ID: <182791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182692
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182791
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as bbe75628ca71378a02891bb5f5ecb769832da3bf.
+Bot-based backport to `release-22.05`, triggered by a label in #182701.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182791
+base-commit: 1d63a2242d9755003159bbe64cf62ee68d6561f8
