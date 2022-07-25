@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-wide: skip manpage/completion installs depending on host binaries
-Date: Mon, 25 Jul 2022 07:51:56 +0000
-Message-ID: <182788.c1193708672@nixpkgs.nixlore.dev>
-In-Reply-To: <182788@nixpkgs.nixlore.dev>
-References: <182788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshd: Don't remove symlinks to host key files
+Date: Mon, 25 Jul 2022 07:53:20 +0000
+Message-ID: <182789.r1049010556@nixpkgs.nixlore.dev>
+In-Reply-To: <182789@nixpkgs.nixlore.dev>
+References: <182789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182788#issuecomment-1193708672
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182789#pullrequestreview-1049010556
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pr triggers no rebuilds for native builds.
+Approved.
+
+Reviewed-by: danielfullmer <danielfullmer@users.noreply.github.com>
