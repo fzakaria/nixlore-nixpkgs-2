@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] staging-next 2022-07-21
-Date: Mon, 25 Jul 2022 16:15:02 +0000
-Message-ID: <182386.rc929065721@nixpkgs.nixlore.dev>
-In-Reply-To: <182386@nixpkgs.nixlore.dev>
-References: <182386@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jul 2022 16:16:10 +0000
+Message-ID: <182386.rc929066842@nixpkgs.nixlore.dev>
+In-Reply-To: <182386.rc929065721@nixpkgs.nixlore.dev>
+References: <182386@nixpkgs.nixlore.dev> <182386.rc929065721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386#discussion_r929065721
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386#discussion_r929066842
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  });
 
-We don't override packages inside python-modules, because it is easily results in conflicts when multiple packages depend on different versions while only one can claim the name inside the python environment.
-
-If you want to fix matrix-synapse OTOH, an override there would be acceptable.
+This is only used in tests (and in checkInputs), so I think it's fine here?
