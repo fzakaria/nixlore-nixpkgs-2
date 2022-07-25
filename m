@@ -1,32 +1,15 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL2: restore udev support by default on linux
-Date: Mon, 25 Jul 2022 18:04:44 +0000
-Message-ID: <182851.patch.47c3a3e4407c@nixpkgs.nixlore.dev>
-In-Reply-To: <182851@nixpkgs.nixlore.dev>
-References: <182851@nixpkgs.nixlore.dev>
+Subject: Re: Enable udevSupport in SDL
+Date: Mon, 25 Jul 2022 18:05:48 +0000
+Message-ID: <182558.c1194427078@nixpkgs.nixlore.dev>
+In-Reply-To: <182558@nixpkgs.nixlore.dev>
+References: <182558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182851/commits/47c3a3e4407c765abcf891ef760a28b6661429f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182558#issuecomment-1194427078
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it was disabled seemingly by accident in 8abc1cccfbf5b72f90f71627f8a13ddccf4c3670
----
- pkgs/development/libraries/SDL2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index 15289570d477..f73c5746cb71 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -29,7 +29,7 @@
- , libxkbcommon
- , dbusSupport ? stdenv.isLinux && !stdenv.hostPlatform.isAndroid
- , dbus
--, udevSupport ? false
-+, udevSupport ? stdenv.isLinux && !stdenv.hostPlatform.isAndroid
- , udev
- , ibusSupport ? false
- , ibus
+https://github.com/NixOS/nixpkgs/pull/182851
