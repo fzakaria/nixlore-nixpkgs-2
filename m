@@ -1,65 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers: update 2022-07-25
-Date: Mon, 25 Jul 2022 14:42:42 +0000
-Message-ID: <182828.patch.3090c1b77ea9@nixpkgs.nixlore.dev>
-In-Reply-To: <182828@nixpkgs.nixlore.dev>
-References: <182828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rephrase nixos installation doc
+Date: Mon, 25 Jul 2022 14:44:01 +0000
+Message-ID: <182829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182828/commits/3090c1b77ea968192fe51596c7e6f567ab4cce5c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182829
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../terraform-providers/providers.json        | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+systemd-boot is not the only option, even though it "just works" better.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index e714ad4afd73..8d45cda6257c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1011,10 +1011,10 @@
-     "owner": "scaleway",
-     "provider-source-address": "registry.terraform.io/scaleway/scaleway",
-     "repo": "terraform-provider-scaleway",
--    "rev": "v2.2.3",
--    "sha256": "sha256-XiGc6MU0TrpaZL0SRKez2IUFM7MZIu8tGMFIUQJzbv4=",
-+    "rev": "v2.2.4",
-+    "sha256": "sha256-tFU1OzixWipQvMHdwViOk8svlhqhPjOTPPkCpWam4DQ=",
-     "vendorSha256": "sha256-pDDk4cGCZEotOfL1OLEVJVQ35lI/fdNh2NNjAkIHTZ0=",
--    "version": "2.2.3"
-+    "version": "2.2.4"
-   },
-   "secret": {
-     "owner": "numtide",
-@@ -1092,10 +1092,10 @@
-     "owner": "spotinst",
-     "provider-source-address": "registry.terraform.io/spotinst/spotinst",
-     "repo": "terraform-provider-spotinst",
--    "rev": "v1.79.0",
--    "sha256": "sha256-UOqXUUqbZ7qVlqFI1YABahfW4+ghyMS7n2Yc9Lfd6cc=",
--    "vendorSha256": "sha256-AJfQhIsh7a1WVQ//oT6P12H/sqmGtKD7jwW3JthvVNQ=",
--    "version": "1.79.0"
-+    "rev": "v1.80.0",
-+    "sha256": "sha256-3Wq3jKpSVm3sIUoumd7v26JsSWMdmzdhtUKq/ztrt9M=",
-+    "vendorSha256": "sha256-NeXkvdO6ODAhNdVfP4laTht6oIrx2QYbhTILFXwPCbU=",
-+    "version": "1.80.0"
-   },
-   "stackpath": {
-     "owner": "stackpath",
-@@ -1128,10 +1128,10 @@
-     "owner": "tencentcloudstack",
-     "provider-source-address": "registry.terraform.io/tencentcloudstack/tencentcloud",
-     "repo": "terraform-provider-tencentcloud",
--    "rev": "v1.76.2",
--    "sha256": "sha256-dtymdUggjQk3v8FWWBktMe2kPoeEn3FBsXSZ12JneRw=",
-+    "rev": "v1.76.3",
-+    "sha256": "sha256-Tc6GfFWksxrr61rNFVZrHMHTeo4JsU8Gc1S7roMnj4Y=",
-     "vendorSha256": null,
--    "version": "1.76.2"
-+    "version": "1.76.3"
-   },
-   "tfe": {
-     "owner": "hashicorp",
+![image](https://user-images.githubusercontent.com/12595971/180804723-0c5ecda3-f90d-4e07-8861-4d9fd043bf93.png)
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182829
+base-commit: b78d6e281350c84ea5184afa6bc0338855e1aadb
