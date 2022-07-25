@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] firefox-esr-102-unwrapped: 102.0.1esr -> 102.1.0esr
-Date: Mon, 25 Jul 2022 17:21:27 +0000
-Message-ID: <182849.patch.a2c4eb714d64@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] firefox-esr-91-unwrapped: 91.11.0esr -> 91.12.0esr
+Date: Mon, 25 Jul 2022 17:21:28 +0000
+Message-ID: <182849.patch.aafd5020faec@nixpkgs.nixlore.dev>
 In-Reply-To: <182849@nixpkgs.nixlore.dev>
 References: <182849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182849/commits/a2c4eb714d64f62fabe0a86e8f123f112d368f97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182849/commits/aafd5020faecb53c9de97dfbe277d1efe8040217
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/102.1.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2022-30/
+https://www.mozilla.org/en-US/firefox/91.12.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2022-29/
 
-Fixes: CVE-2022-36319, CVE-2022-36318, CVE-2022-36314, CVE-2022-2505
+Fixes: CVE-2022-36319, CVE-2022-36318
 ---
  pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 1b71791b833c..e591324c2cc8 100644
+index e591324c2cc8..34fe4a6fddfd 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -28,11 +28,11 @@ rec {
+@@ -55,11 +55,11 @@ rec {
  
-   firefox-esr-102 = buildMozillaMach rec {
+   firefox-esr-91 = buildMozillaMach rec {
      pname = "firefox-esr";
--    version = "102.0.1esr";
-+    version = "102.1.0esr";
+-    version = "91.11.0esr";
++    version = "91.12.0esr";
      applicationName = "Mozilla Firefox ESR";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "ce804fa4e5dda3b8c4c7937f18994a184b0eb7d8fb9484dc924d04d3213ee3daf018141f91703daed6d060a99bfc5d915186db10a4ddcf220c2ea43e369e58df";
-+      sha512 = "2505b87ce4115445568eb6b7d8af41678bd787fd07f3f79e9f0a22d90cdf752ae5d4371856cf9c56e2d9da7d5b7c3939dc2aab5753fcc017398e7d65260f6f03";
+-      sha512 = "bff3a399c03bd1cdaaec0b6963b1558aa35b6338b6c02042ffd65fec0aedd344d01718692e881332f5f352c32da15ba09a20a09ee072200b47ae840bc0585a96";
++      sha512 = "323fb752488b45872b40f0b0ee1d8c1dffa16874dbff2afde19a54286c824ef48177233e029faeafa5946184e71c31c6bc5ba7ec17a571e21af64fc5f7334042";
      };
  
      meta = {
