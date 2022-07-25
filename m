@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hydra: fix runuser in init
-Date: Mon, 25 Jul 2022 12:49:50 +0000
-Message-ID: <182713.c1194006948@nixpkgs.nixlore.dev>
-In-Reply-To: <182713@nixpkgs.nixlore.dev>
-References: <182713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-wide: skip manpage/completion installs depending on host binaries
+Date: Mon, 25 Jul 2022 12:50:48 +0000
+Message-ID: <182788.c1194007887@nixpkgs.nixlore.dev>
+In-Reply-To: <182788@nixpkgs.nixlore.dev>
+References: <182788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182713#issuecomment-1194006948
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182788#issuecomment-1194007887
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/180536#issuecomment-1193433280
+Nope, it returns something like `"/nix/store/qm2lv1gpbyn0rsfai40cbvj3h4gz69yc-bash-5.1-p16/bin/bash -c '\"$@\"' --"`.
