@@ -1,17 +1,162 @@
-From: "tanshihaj" <tanshihaj@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtiff: get rid of aarch64-darwin.nix
-Date: Mon, 25 Jul 2022 08:32:43 +0000
-Message-ID: <182254.c1193748945@nixpkgs.nixlore.dev>
-In-Reply-To: <182254@nixpkgs.nixlore.dev>
-References: <182254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] perlPackages: update Mojolicious, Minion and related perlPackages
+Date: Mon, 25 Jul 2022 08:47:17 +0000
+Message-ID: <182093.c1193764010@nixpkgs.nixlore.dev>
+In-Reply-To: <182093@nixpkgs.nixlore.dev>
+References: <182093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182254#issuecomment-1193748945
-X-GitHub-Login: tanshihaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182093#issuecomment-1193764010
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I have one and I checked that it builds. Maybe we will also ask someone to check build on aarch-darwin?
+Result of `nixpkgs-review pr 182093` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I know only @risicle, he checked this pr: https://github.com/NixOS/nixpkgs/pull/182367#issuecomment-1192020011, maybe he will agree to check also this pr.
+  12 packages marked as broken and skipped:
+
+- dkimproxy
+- ledger2beancount
+- perl532Packages.Catmandu
+- perl532Packages.MailDKIM
+- perl532Packages.MojoSAML
+- perl532Packages.Swim
+- perl534Packages.Catmandu
+- perl534Packages.MailDKIM
+- perl534Packages.MojoSAML
+- perl534Packages.Swim
+- spamassassin
+- sympa
+
+  129 packages built:
+
+- convos
+- findimagedupes
+- freecell-solver
+- perl532Packages.CPAN
+- perl532Packages.CatalystAuthenticationStoreDBIxClass
+- perl532Packages.CatalystControllerHTMLFormFu
+- perl532Packages.CatalystModelDBICSchema
+- perl532Packages.CatalystViewCSV
+- perl532Packages.DBDMariaDB
+- perl532Packages.DBICxTestDatabase
+- perl532Packages.DBIxClass
+- perl532Packages.DBIxClassCandy
+- perl532Packages.DBIxClassCursorCached
+- perl532Packages.DBIxClassDynamicDefault
+- perl532Packages.DBIxClassHTMLWidget
+- perl532Packages.DBIxClassHelpers
+- perl532Packages.DBIxClassInflateColumnSerializer
+- perl532Packages.DBIxClassIntrospectableM2M
+- perl532Packages.DBIxClassSchemaLoader
+- perl532Packages.GraphicsColor
+- perl532Packages.HTMLFormFu
+- perl532Packages.HTMLFormFuMultiForm
+- perl532Packages.InlineC
+- perl532Packages.JSONValidator
+- perl532Packages.LinkEmbedder
+- perl532Packages.Minion
+- perl532Packages.MinionBackendSQLite
+- perl532Packages.MinionBackendmysql
+- perl532Packages.MojoIOLoopDelay
+- perl532Packages.MojoIOLoopForkCall
+- perl532Packages.MojoJWT
+- perl532Packages.MojoPg
+- perl532Packages.MojoRedis
+- perl532Packages.MojoSQLite
+- perl532Packages.MojoUserAgentCached
+- perl532Packages.Mojolicious
+- perl532Packages.MojoliciousPluginAssetPack
+- perl532Packages.MojoliciousPluginGravatar
+- perl532Packages.MojoliciousPluginMail
+- perl532Packages.MojoliciousPluginOpenAPI
+- perl532Packages.MojoliciousPluginStatus
+- perl532Packages.MojoliciousPluginSyslog
+- perl532Packages.MojoliciousPluginTextExceptions
+- perl532Packages.MojoliciousPluginWebpack
+- perl532Packages.Mojomysql
+- perl532Packages.MooseXStorage
+- perl532Packages.MooseXStorageFormatJSONpm
+- perl532Packages.MusicBrainz
+- perl532Packages.MustacheSimple
+- perl532Packages.OpenAPIClient
+- perl532Packages.SQLAbstract
+- perl532Packages.SQLAbstractClassic
+- perl532Packages.SQLAbstractLimit
+- perl532Packages.SQLAbstractPg
+- perl532Packages.TaskCatalystTutorial
+- perl532Packages.TaskFreecellSolverTesting
+- perl532Packages.TaskTestRunAllPlugins
+- perl532Packages.TestRunCmdLine
+- perl532Packages.TestRunPluginAlternateInterpreters
+- perl532Packages.TestRunPluginBreakOnFailure
+- perl532Packages.TestRunPluginColorFileVerdicts
+- perl532Packages.TestRunPluginColorSummary
+- perl532Packages.TestRunPluginTrimDisplayedFilenames
+- perl532Packages.X11IdleTime
+- perl532Packages.YAMLLibYAML
+- perl534Packages.CPAN
+- perl534Packages.CatalystAuthenticationStoreDBIxClass
+- perl534Packages.CatalystControllerHTMLFormFu
+- perl534Packages.CatalystModelDBICSchema
+- perl534Packages.CatalystViewCSV
+- perl534Packages.DBDMariaDB
+- perl534Packages.DBICxTestDatabase
+- perl534Packages.DBIxClass
+- perl534Packages.DBIxClassCandy
+- perl534Packages.DBIxClassCursorCached
+- perl534Packages.DBIxClassDynamicDefault
+- perl534Packages.DBIxClassHTMLWidget
+- perl534Packages.DBIxClassHelpers
+- perl534Packages.DBIxClassInflateColumnSerializer
+- perl534Packages.DBIxClassIntrospectableM2M
+- perl534Packages.DBIxClassSchemaLoader
+- perl534Packages.GraphicsColor
+- perl534Packages.HTMLFormFu
+- perl534Packages.HTMLFormFuMultiForm
+- perl534Packages.InlineC
+- perl534Packages.JSONValidator
+- perl534Packages.LinkEmbedder
+- perl534Packages.Minion
+- perl534Packages.MinionBackendSQLite
+- perl534Packages.MinionBackendmysql
+- perl534Packages.MojoIOLoopDelay
+- perl534Packages.MojoIOLoopForkCall
+- perl534Packages.MojoJWT
+- perl534Packages.MojoPg
+- perl534Packages.MojoRedis
+- perl534Packages.MojoSQLite
+- perl534Packages.MojoUserAgentCached
+- perl534Packages.Mojolicious
+- perl534Packages.MojoliciousPluginAssetPack
+- perl534Packages.MojoliciousPluginGravatar
+- perl534Packages.MojoliciousPluginMail
+- perl534Packages.MojoliciousPluginOpenAPI
+- perl534Packages.MojoliciousPluginStatus
+- perl534Packages.MojoliciousPluginSyslog
+- perl534Packages.MojoliciousPluginTextExceptions
+- perl534Packages.MojoliciousPluginWebpack
+- perl534Packages.Mojomysql
+- perl534Packages.MooseXStorage
+- perl534Packages.MooseXStorageFormatJSONpm
+- perl534Packages.MusicBrainz
+- perl534Packages.MustacheSimple
+- perl534Packages.OpenAPIClient
+- perl534Packages.SQLAbstract
+- perl534Packages.SQLAbstractClassic
+- perl534Packages.SQLAbstractLimit
+- perl534Packages.SQLAbstractPg
+- perl534Packages.TaskCatalystTutorial
+- perl534Packages.TaskFreecellSolverTesting
+- perl534Packages.TaskTestRunAllPlugins
+- perl534Packages.TestRunCmdLine
+- perl534Packages.TestRunPluginAlternateInterpreters
+- perl534Packages.TestRunPluginBreakOnFailure
+- perl534Packages.TestRunPluginColorFileVerdicts
+- perl534Packages.TestRunPluginColorSummary
+- perl534Packages.TestRunPluginTrimDisplayedFilenames
+- perl534Packages.X11IdleTime
+- perl534Packages.YAMLLibYAML
+- public-inbox
+- pysolfc
