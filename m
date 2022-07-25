@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.fastcore: 1.5.6 -> 1.5.8
-Date: Mon, 25 Jul 2022 14:29:01 +0000
-Message-ID: <182826.patch.ff1710e15fa9@nixpkgs.nixlore.dev>
-In-Reply-To: <182826@nixpkgs.nixlore.dev>
-References: <182826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add programs.smartctl.enable option
+Date: Mon, 25 Jul 2022 14:36:16 +0000
+Message-ID: <182824.c1194134467@nixpkgs.nixlore.dev>
+In-Reply-To: <182824@nixpkgs.nixlore.dev>
+References: <182824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182826/commits/ff1710e15fa99cce9617b2ff06cd7fbe279cc4da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182824#issuecomment-1194134467
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Are there any security implications? I had never get a full grasp of what smartctl is capable of.
 
-diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
-index f3377a5cd7be..3bad61c69aad 100644
---- a/pkgs/development/python-modules/fastcore/default.nix
-+++ b/pkgs/development/python-modules/fastcore/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "fastcore";
--  version = "1.5.6";
-+  version = "1.5.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "fastai";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-j0jxyvx4KIqlrUJDqtUwKlahB8jq18FrgQhti15BaTA=";
-+    sha256 = "sha256-AW/pbNC2UqRn9QUMEdHGpZPXnKoILHym2cROmTgZlSw=";
-   };
- 
-   propagatedBuildInputs = [
+I'm not sure either, but I definitely wouldn't add non-admin users to the `smartctl` group. Note that by default this module shouldn't allow anyone extra permissions -- that's the idea at least -- you have to specify which users are members of  the `smartctl` group.
+
+I've used this module simply because it is easier to configure than sudoers. (And I think originally I needed it to allow munin monitoring to work -- I don't think it was possible to tell munin to use sudo.)
