@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] firefox{,-bin}: 102.0.1 -> 103.0; firefox-esr-102: 102.0.1esr -> 102.1.0esr; firefox-esr-91: 91.11.0esr -> 91.12.0esr; spidermonkey_91: 91.11.0 -> 91.12.0
-Date: Mon, 25 Jul 2022 17:21:24 +0000
-Message-ID: <182849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] firefox-unwrapped: 102.0.1 -> 103.0
+Date: Mon, 25 Jul 2022 17:21:25 +0000
+Message-ID: <182849.patch.a168249ddcf1@nixpkgs.nixlore.dev>
+In-Reply-To: <182849@nixpkgs.nixlore.dev>
+References: <182849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182849/commits/a168249ddcf1dfe53c323358d8a7de771349a378
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,36 +15,40 @@ Content-Transfer-Encoding: 8bit
 https://www.mozilla.org/en-US/firefox/103.0/releasenotes/
 https://www.mozilla.org/en-US/security/advisories/mfsa2022-28/
 
-https://www.mozilla.org/en-US/firefox/102.1.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2022-30/
-
-https://www.mozilla.org/en-US/firefox/91.12.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2022-29/
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: CVE-2022-36319, CVE-2022-36317, CVE-2022-36318, CVE-2022-36314,
+       CVE-2022-36315, CVE-2022-36316, CVE-2022-36320, CVE-2022-2505
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182849
-base-commit: 2d082d7f035bb47623f72cd5d8c08cf5b5435850
+ pkgs/applications/networking/browsers/firefox/common.nix   | 2 +-
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 9e3a08cb6668..f7c4990fe2ee 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -219,7 +219,7 @@ buildStdenv.mkDerivation ({
+     "profilingPhase"
+   ];
+ 
+-  patches = [
++  patches = lib.optionals (lib.versionOlder version "103") [
+     (fetchpatch {
+       # https://bugzilla.mozilla.org/show_bug.cgi?id=1773259
+       name = "rust-cbindgen-0.24.2-compat.patch";
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 31a65f235a43..1b71791b833c 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ rec {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "102.0.1";
++    version = "103.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "a930d359fb81e473b963a93f6db5110871e9fd57f6d0f352513047d363d930dd4811e8dd786c2f6f3541c3871eb1c0169b718652d9ee076fd13a20f52af30417";
++      sha512 = "016c2f276fb94e5174626f7d8b1a821b2de0f5a07f8a10f00a7ea4d4285591b0c23dd3ef45306579de79b3dfa99ccc527224c33f3319f61cf088b1f4bd097f9e";
+     };
+ 
+     meta = {
