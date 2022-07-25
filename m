@@ -1,34 +1,67 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "collinarnett" <collinarnett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] qemu: fix CVE-2022-35414
-Date: Mon, 25 Jul 2022 15:17:13 +0000
-Message-ID: <182834.patch.b2d221795b35@nixpkgs.nixlore.dev>
-In-Reply-To: <182834@nixpkgs.nixlore.dev>
-References: <182834@nixpkgs.nixlore.dev>
+Subject: libvirtd: "Cannot find 'parted' in path" when creating volume
+Date: Mon, 25 Jul 2022 15:19:33 +0000
+Message-ID: <182835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182834/commits/b2d221795b355b6646c046077f3a58aedb1efa82
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182835
+X-GitHub-Login: collinarnett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+### Describe the bug
+When attempting to create a volume on a physical node pool parted is not found.
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index fb41e303f537..c3aa3c49553e 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -121,6 +121,11 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.com/qemu/qemu/-/commit/f5643914a9e8f79c606a76e6a9d7ea82a3fc3e65.patch";
-       sha256 = "sha256-8i13wU135h+YxoXFtkXweBN3hMslpWoNoeQ7Ydmn3V4=";
-     })
-+    (fetchpatch {
-+      name = "CVE-2022-35414.patch";
-+      url = "https://gitlab.com/qemu-project/qemu/-/commit/418ade7849ce7641c0f7333718caf5091a02fd4c.patch";
-+      sha256 = "sha256-zQHDXedIXZBnabv4+3TA4z5mY1+KZiPmqUbhaSkGLgA=";
-+    })
-   ]
-   ++ lib.optional nixosTestRunner ./force-uid0-on-9p.patch;
- 
+```console
+$ sudo virsh vol-create-as nvme0n1 nixos-unstable 1863GB
+error: Failed to create vol nixos-unstable
+error: Cannot find 'parted' in path: No such file or directory
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+Create a physical disk node pool.
+Attempt to create a volume using that node pool.
+```
+sudo virsh vol-create-as nvme0n1 nixos-unstable 1863GB
+```
+In this case I have created a node pool called `nvme0n1` and I am attempting to create a volume called `nixos-unstable`
+
+### Expected behavior
+Volume is created normally.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+I have tried to add parted manually using and overriding the package in the libvirtd module:
+```nix
+  libvirt = pkgs.libvirt.overrideAttrs (old: {
+    buildInputs = old.buildInputs ++ [ pkgs.parted ];
+  });
+```
+but this did not fix the issue.
+
+
+### Notify maintainers
+@fpletz 
+@globin
+@lovesegfault
+
+### Metadata
+```console
+$ nix-shell -p nix-info --run "nix-info -m
+∙ "
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.53, NixOS, 22.11 (Raccoon)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - channels(collin): `""`
+ - channels(root): `"nixos-21.11.335130.386234e2a61"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/182835
