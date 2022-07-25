@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "chxp82q" <chxp82q@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosvm: add support for virgl_renderer{,_next}
-Date: Sat, 23 Jul 2022 08:42:31 +0000
-Message-ID: <165128.merged.1658565751@nixpkgs.nixlore.dev>
-In-Reply-To: <165128@nixpkgs.nixlore.dev>
-References: <165128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia: Add Reverse Prime Sync
+Date: Mon, 25 Jul 2022 02:35:21 +0000
+Message-ID: <165188.c1193490438@nixpkgs.nixlore.dev>
+In-Reply-To: <165188@nixpkgs.nixlore.dev>
+References: <165188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165128
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165188#issuecomment-1193490438
+X-GitHub-Login: chxp82q
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5df33d021668f7422425e1286c5f6c552314c956.
+Any updates?
