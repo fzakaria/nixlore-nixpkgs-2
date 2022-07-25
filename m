@@ -1,38 +1,15 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: fix broken listenAddresses example
-Date: Mon, 25 Jul 2022 21:52:13 +0000
-Message-ID: <182874.patch.483ce2b4e89e@nixpkgs.nixlore.dev>
-In-Reply-To: <182874@nixpkgs.nixlore.dev>
-References: <182874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: 1.8.6 -> 1.8.7
+Date: Mon, 25 Jul 2022 21:52:18 +0000
+Message-ID: <182843.merged.1658785938@nixpkgs.nixlore.dev>
+In-Reply-To: <182843@nixpkgs.nixlore.dev>
+References: <182843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182874/commits/483ce2b4e89effef37968721f9fad01c811f6aed
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182843
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using the example without the square brackets, nginx fails to start:
-```
-nginx-pre-start: nginx: [emerg] invalid port in "::1:80" of the "listen" directive in /nix/store/xyz-nginx.conf:29
-nginx-pre-start: nginx: configuration file /nix/store/xyz-nginx.conf test failed
-```
-
-(cherry picked from commit 320e4dbcc3e8b9f951ed56ae12da0cff2c17fa61)
----
- nixos/modules/services/web-servers/nginx/vhost-options.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-index 2c77d6ee8162..be97718be52e 100644
---- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-@@ -60,7 +60,7 @@ with lib;
-         Note: This option overrides <literal>enableIPv6</literal>
-       '';
-       default = [];
--      example = [ "127.0.0.1" "::1" ];
-+      example = [ "127.0.0.1" "[::1]" ];
-     };
- 
-     enableACME = mkOption {
+Merged into master as 3088e53a22935768678b60bdb244560c4bdea2e0.
