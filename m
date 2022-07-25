@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-cli: 1.74.3 -> 2.5.0
+Subject: Re: [PATCH 0/2] cloudflared: 2022.5.2 -> 2022.7.1
 Date: Mon, 25 Jul 2022 02:51:39 +0000
-Message-ID: <182765.c1193497658@nixpkgs.nixlore.dev>
-In-Reply-To: <182765@nixpkgs.nixlore.dev>
-References: <182765@nixpkgs.nixlore.dev>
+Message-ID: <182768.c1193497651@nixpkgs.nixlore.dev>
+In-Reply-To: <182768@nixpkgs.nixlore.dev>
+References: <182768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182765#issuecomment-1193497658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182768#issuecomment-1193497651
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
