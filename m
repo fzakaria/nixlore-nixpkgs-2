@@ -1,15 +1,22 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ssl: 0.5.10 -> 0.5.11
-Date: Mon, 25 Jul 2022 14:42:16 +0000
-Message-ID: <182758.c1194141729@nixpkgs.nixlore.dev>
-In-Reply-To: <182758@nixpkgs.nixlore.dev>
-References: <182758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers: update 2022-07-25
+Date: Mon, 25 Jul 2022 14:42:41 +0000
+Message-ID: <182828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182758#issuecomment-1194141729
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182828
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you add `cacert` as `checkInput`?
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
+
+Check that all providers build with:
+```
+@ofborg build terraform-full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182828
+base-commit: b78d6e281350c84ea5184afa6bc0338855e1aadb
