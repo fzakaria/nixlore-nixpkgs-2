@@ -1,17 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.vty fails with pkgsStatic due to terminfo dependency
-Date: Mon, 25 Jul 2022 17:05:09 +0000
-Message-ID: <182785.c1194360940@nixpkgs.nixlore.dev>
-In-Reply-To: <182785@nixpkgs.nixlore.dev>
-References: <182785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kics: init at 1.5.12
+Date: Mon, 25 Jul 2022 17:09:20 +0000
+Message-ID: <182841.rc929114071@nixpkgs.nixlore.dev>
+In-Reply-To: <182841.patch.aa4613dc6c06@nixpkgs.nixlore.dev>
+References: <182841@nixpkgs.nixlore.dev> <182841.patch.aa4613dc6c06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182785#issuecomment-1194360940
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182841#discussion_r929114071
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report! This is a genuine issue with the cross package sets. They erroneously believe `terminfo` is a core library (which it usually is), but it is [disabled for GHC cross compilers](https://gitlab.haskell.org/ghc/ghc/-/blob/ghc-9.0/mk/flavours/perf-cross.mk#L10).
+> diff --git a/pkgs/tools/admin/kics/default.nix b/pkgs/tools/admin/kics/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    repo = "kics";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-jHspStyjq5T9jzYDRYaf2gOI4F/X+h4nDn0PFUOHoBY=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-q5NuuP04kOoLVj210s17fIW2cxrsC/tAyET8YYGai0M=";
+> +
+> +  doCheck = false;
 
-Should be an easy fix though.
+Please provide a comment on why is this disabled.
