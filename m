@@ -1,19 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass*: build with Go with CL417615
-Date: Mon, 25 Jul 2022 07:02:26 +0000
-Message-ID: <182784.c1193659652@nixpkgs.nixlore.dev>
-In-Reply-To: <182784@nixpkgs.nixlore.dev>
-References: <182784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upterm: 0.8.2 -> 0.9.0
+Date: Mon, 25 Jul 2022 07:13:07 +0000
+Message-ID: <182782.c1193669305@nixpkgs.nixlore.dev>
+In-Reply-To: <182782@nixpkgs.nixlore.dev>
+References: <182782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182784#issuecomment-1193659652
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182782#issuecomment-1193669305
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you do this:
-
-- apply the backport here for `gopass`
-- apply the backport on `staging` for `go`
-- revert the `gopass` backport from this PR on `staging`
+Looks like the nixos test fails now. I have a look
