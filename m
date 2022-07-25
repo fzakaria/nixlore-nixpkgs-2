@@ -1,16 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Security fixes
-Date: Mon, 25 Jul 2022 18:21:34 +0000
-Message-ID: <182834.c1194445234@nixpkgs.nixlore.dev>
-In-Reply-To: <182834@nixpkgs.nixlore.dev>
-References: <182834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywayland: 0.14.13 -> 0.14.14
+Date: Mon, 25 Jul 2022 18:22:10 +0000
+Message-ID: <182845.c1194445862@nixpkgs.nixlore.dev>
+In-Reply-To: <182845@nixpkgs.nixlore.dev>
+References: <182845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182834#issuecomment-1194445234
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182845#issuecomment-1194445862
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* >1000 rebuilds IMHO warrants a retarget to staging-next, will take care of that later tonight.
-* the qemu patch should be easy to backport to 22.05 (Mayflower already uses this patch on 22.05), not sure what to do about vim considering that we're on vim8 on 22.05 (cc @NixOS/security )
+Result of `nixpkgs-review pr 182845` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- python310Packages.pywayland
+- python310Packages.pywlroots
+- python39Packages.pywayland
+- python39Packages.pywlroots
+- qtile
