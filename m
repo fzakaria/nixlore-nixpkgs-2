@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mu: 1.8.6 -> 1.8.7
-Date: Mon, 25 Jul 2022 21:52:18 +0000
-Message-ID: <182843.merged.1658785938@nixpkgs.nixlore.dev>
-In-Reply-To: <182843@nixpkgs.nixlore.dev>
-References: <182843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micropython: 1.18 -> 1.19
+Date: Mon, 25 Jul 2022 21:52:41 +0000
+Message-ID: <182846.merged.1658785961@nixpkgs.nixlore.dev>
+In-Reply-To: <182846@nixpkgs.nixlore.dev>
+References: <182846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182843
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182846
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3088e53a22935768678b60bdb244560c4bdea2e0.
+Merged into master as 1472f3ab7984d0d1b537c82b1089766d04a2af40.
