@@ -2,14 +2,14 @@ From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hclfmt: 2.12.0 -> 2.13.0
 Date: Mon, 25 Jul 2022 22:43:38 +0000
-Message-ID: <182880.c1194729816@nixpkgs.nixlore.dev>
+Message-ID: <182880.closed.1658789018@nixpkgs.nixlore.dev>
 In-Reply-To: <182880@nixpkgs.nixlore.dev>
 References: <182880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182880#issuecomment-1194729816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182880
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #182884.
+Closed without merging.
