@@ -1,17 +1,15 @@
-From: "patryk4815" <patryk4815@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kics: init at 1.5.12
-Date: Mon, 25 Jul 2022 16:02:30 +0000
-Message-ID: <182841.c1194287343@nixpkgs.nixlore.dev>
-In-Reply-To: <182841@nixpkgs.nixlore.dev>
-References: <182841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nettle: 3.7.3 -> 3.8
+Date: Mon, 25 Jul 2022 16:09:12 +0000
+Message-ID: <182810.c1194296742@nixpkgs.nixlore.dev>
+In-Reply-To: <182810@nixpkgs.nixlore.dev>
+References: <182810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182841#issuecomment-1194287343
-X-GitHub-Login: patryk4815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182810#issuecomment-1194296742
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~It need `go_1_18 +` for building.
-Locally im doing: `overlays = [ (self: super: { go_1_17 = super.go_1_18; }) ];`
-Don't how to specify this in `buildGoModule` :(~~
+Well, it's a question if the overall support of PPC in 22.05 is worth the effort.  I don't know if there's something bigger missing that's important for the whole, e.g. the glibc update or something.
