@@ -1,19 +1,25 @@
-From: "chriswarbo" <chriswarbo@users.noreply.github.com>
+From: "WhyNotHugo" <WhyNotHugo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: fix hook-tmpl patch
-Date: Mon, 25 Jul 2022 09:38:04 +0000
-Message-ID: <181299.c1193817184@nixpkgs.nixlore.dev>
-In-Reply-To: <181299@nixpkgs.nixlore.dev>
-References: <181299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.hare-vim: init at 2022-07-02
+Date: Mon, 25 Jul 2022 10:38:52 +0000
+Message-ID: <181246.rc928727849@nixpkgs.nixlore.dev>
+In-Reply-To: <181246.rc928658997@nixpkgs.nixlore.dev>
+References: <181246@nixpkgs.nixlore.dev> <181246.rc928658997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181299#issuecomment-1193817184
-X-GitHub-Login: chriswarbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181246#discussion_r928727849
+X-GitHub-Login: WhyNotHugo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> my concern is what happens when one doesn't use something that automatically installs the hooks, and ends up GCing their only copy of pre-commit since they don't have it in their PATH
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -3346,6 +3346,18 @@ final: prev:
+>      meta.homepage = "https://github.com/junegunn/gv.vim/";
+>    };
+>  
+> +  hare-vim = buildVimPluginFrom2Nix {
+> +    pname = "hare.vim";
+> +    version = "2022-07-02";
+> +    src = fetchFromSourceHut {
 
-Yes that's a problem, but it exists regardless of whether we prepend to PATH, append to PATH, or `exec` a single version (like this patch currently does). Altering PATH allows a system-wide copy to be used instead (either as an "override" if we append, or as a "fallback" if we prepend); whilst `exec` will simply fail.
-
-The only alternative I can think of would be making invasive changes to pre-commit's `install` command, to create a Nix GC root. That doesn't seem justified, IMHO.
+Ah, no wonder I found no example usages!
