@@ -1,13 +1,13 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/kanata: init
-Date: Mon, 25 Jul 2022 14:13:21 +0000
-Message-ID: <182756.rc928934454@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jul 2022 14:19:41 +0000
+Message-ID: <182756.rc928941678@nixpkgs.nixlore.dev>
 In-Reply-To: <182756.rc928772624@nixpkgs.nixlore.dev>
 References: <182756@nixpkgs.nixlore.dev> <182756.rc928772624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182756#discussion_r928934454
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182756#discussion_r928941678
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        then pkgs.kanata-with-cmd
 > +        else pkgs.kanata;
 
-In general I agree.
+yeah, if that's the only option available here it makes sense to keep `enableCmd`. if there are more things one may want to pass to `defcfg` a different option (`extraConfig`?) might be better.
 
-One question: if we remove `enableCmd`, it will be hard to generate the config file.
-
-``` lisp
-(defcfg
-      ${lib.strings.optionalString keyboard.enableCmd "danger-enable-cmd yes"}
-      linux-dev ${keyboard.device})
-```
+not sure. either way is fine, but keeping the module complexity low does have its benefits.
