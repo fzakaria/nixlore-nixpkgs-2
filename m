@@ -1,13 +1,13 @@
-From: "MacDue" <MacDue@users.noreply.github.com>
+From: "ADKaster" <ADKaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ladybird: init at unstable-2022-07-20
-Date: Mon, 25 Jul 2022 16:32:36 +0000
-Message-ID: <182432.rc929082290@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jul 2022 16:35:26 +0000
+Message-ID: <182432.rc929084692@nixpkgs.nixlore.dev>
 In-Reply-To: <182432.rc928272226@nixpkgs.nixlore.dev>
 References: <182432@nixpkgs.nixlore.dev> <182432.rc928272226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182432#discussion_r929082290
-X-GitHub-Login: MacDue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182432#discussion_r929084692
+X-GitHub-Login: ADKaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # We use patchelf in preFixup
 > +    broken = !gcc11Stdenv.isLinux;
 
-Just an FYI ladybird has been built on aarch64 and Android too without _much_ fuss, so it's not specially i686 and x86_64 (though SerenityOS itself is for the time being, though there's work on an aarch64 port)
+Cross compiling take some ... CMake massaging though considering the host tools are in the same project().  Given the unstable tag, I'm guessing fgaz is intending to revisit this periodically if we improve the build.
