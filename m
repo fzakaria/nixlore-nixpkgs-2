@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gopass*: build with Go with CL417615
-Date: Mon, 25 Jul 2022 07:26:48 +0000
-Message-ID: <182784.rc928549725@nixpkgs.nixlore.dev>
-In-Reply-To: <182784.patch.88415923b578@nixpkgs.nixlore.dev>
-References: <182784@nixpkgs.nixlore.dev> <182784.patch.88415923b578@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jul 2022 07:28:42 +0000
+Message-ID: <182784.rc928551374@nixpkgs.nixlore.dev>
+In-Reply-To: <182784.rc928549725@nixpkgs.nixlore.dev>
+References: <182784@nixpkgs.nixlore.dev> <182784.rc928549725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182784#discussion_r928549725
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182784#discussion_r928551374
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    go = buildPackages.go_1_18.overrideAttrs (_: rec {
 > +      version = "1.18.3";
 
-Would it not be easier to just build with go 1.17 rather than building a complete go compiler for one program?
+I think gopass needs go 1.18, due to the use of generics.
 
-**Update** Just read about @zowoq suggestion to fix go instead, which sounds better. So I would do:
-
-1. Build gopass with go 1.17
-2. Fix go in staging
-3. Cherry pick and revert the go 1.17 patch on staging
+With the strategy from https://github.com/NixOS/nixpkgs/pull/182784#issuecomment-1193659652, we'll end up shipping the fix in go 1.18 in general, before 1.18.5 is released.
