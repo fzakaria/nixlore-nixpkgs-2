@@ -1,18 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable udevSupport in SDL
-Date: Mon, 25 Jul 2022 17:51:42 +0000
-Message-ID: <182558.c1194412451@nixpkgs.nixlore.dev>
-In-Reply-To: <182558@nixpkgs.nixlore.dev>
-References: <182558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wails: 2.0.0-beta.38 => 2.0.0-beta.40
+Date: Mon, 25 Jul 2022 17:54:35 +0000
+Message-ID: <182722.c1194415444@nixpkgs.nixlore.dev>
+In-Reply-To: <182722@nixpkgs.nixlore.dev>
+References: <182722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182558#issuecomment-1194412451
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182722#issuecomment-1194415444
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After applying the override, the controller works fully while connected via cable (including motion control as shown in the picture), but it does not with Bluetooth.
-
-
-![image](https://user-images.githubusercontent.com/2947276/180841762-c85a6eb6-30eb-4997-801d-0bece27304b9.png)
+There's a new release of Wails out that fixes an import bug found in this release, so closing this PR, and will raise a new one for the new release when I get a chance.
