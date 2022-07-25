@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postgres fails to start if locale is not set explicitely
-Date: Mon, 25 Jul 2022 13:17:42 +0000
-Message-ID: <182798.c1194037126@nixpkgs.nixlore.dev>
-In-Reply-To: <182798@nixpkgs.nixlore.dev>
-References: <182798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundlerApp: set meta.mainProgram
+Date: Mon, 25 Jul 2022 13:22:24 +0000
+Message-ID: <182816.c1194042864@nixpkgs.nixlore.dev>
+In-Reply-To: <182816@nixpkgs.nixlore.dev>
+References: <182816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182798#issuecomment-1194037126
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182816#issuecomment-1194042864
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I am not sure how to programmatically fix this but we could append that information to the changelog.
+Would be good if it could also set version if possible, then it wouldn't be necessary to pass version in `testers.testVersion`:
+
+```
+    tests.version = testers.testVersion {
+      package = ...;
+      version = (import ./gemset.nix).bolt.version;
+    };
+```
