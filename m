@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Craftzman7" <Craftzman7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hclfmt: 2.12.0 -> 2.13.0
-Date: Mon, 25 Jul 2022 23:41:26 +0000
-Message-ID: <182880.merged.1658792486@nixpkgs.nixlore.dev>
-In-Reply-To: <182880@nixpkgs.nixlore.dev>
-References: <182880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cypress: 10.2.0 -> 10.3.1
+Date: Mon, 25 Jul 2022 23:50:49 +0000
+Message-ID: <182869.c1194783108@nixpkgs.nixlore.dev>
+In-Reply-To: <182869@nixpkgs.nixlore.dev>
+References: <182869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182880
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182869#issuecomment-1194783108
+X-GitHub-Login: Craftzman7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 898b80521ff312746c319c28c1928c8aa70adfc2.
+Should be fixed now. Awaiting a result from ofborg.
