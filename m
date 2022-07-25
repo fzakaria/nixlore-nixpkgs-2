@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] staging-next 2022-07-21
-Date: Mon, 25 Jul 2022 16:16:10 +0000
-Message-ID: <182386.rc929066842@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jul 2022 16:16:49 +0000
+Message-ID: <182386.rc929067453@nixpkgs.nixlore.dev>
 In-Reply-To: <182386.rc929065721@nixpkgs.nixlore.dev>
 References: <182386@nixpkgs.nixlore.dev> <182386.rc929065721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386#discussion_r929066842
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386#discussion_r929067453
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  });
 
-This is only used in tests (and in checkInputs), so I think it's fine here?
+Ah well, if it's not propagated that should be fine.
