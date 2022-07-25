@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-cli: 1.74.3 -> 2.5.0
-Date: Mon, 25 Jul 2022 02:34:53 +0000
-Message-ID: <182765.c1193490248@nixpkgs.nixlore.dev>
-In-Reply-To: <182765@nixpkgs.nixlore.dev>
-References: <182765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] soapyrtlsdr: 0.3.0 -> 0.3.3
+Date: Mon, 25 Jul 2022 02:34:54 +0000
+Message-ID: <182762.r1048753381@nixpkgs.nixlore.dev>
+In-Reply-To: <182762@nixpkgs.nixlore.dev>
+References: <182762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182765#issuecomment-1193490248
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182762#pullrequestreview-1048753381
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/17
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
