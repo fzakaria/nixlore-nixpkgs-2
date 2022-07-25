@@ -1,15 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlopm: init at 0.1.0
-Date: Mon, 25 Jul 2022 18:39:05 +0000
-Message-ID: <175473.c1194464770@nixpkgs.nixlore.dev>
-In-Reply-To: <175473@nixpkgs.nixlore.dev>
-References: <175473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2022.5.2 -> 2022.7.0
+Date: Mon, 25 Jul 2022 18:54:50 +0000
+Message-ID: <175487.c1194482256@nixpkgs.nixlore.dev>
+In-Reply-To: <175487@nixpkgs.nixlore.dev>
+References: <175487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175473#issuecomment-1194464770
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175487#issuecomment-1194482256
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ckiee Another tester has commented. Do you think it's ready to merge now?
+Closing as a newer PR includes these changes, and more
