@@ -1,19 +1,17 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.ocaml=5Fintrinsics:_0.15.0_?= =?utf-8?q?=E2=86=92_0.15.2_and_related_fixes?=
-Date: Mon, 25 Jul 2022 00:15:26 +0000
-Message-ID: <182694.r1048706790@nixpkgs.nixlore.dev>
-In-Reply-To: <182694@nixpkgs.nixlore.dev>
-References: <182694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] anime-downloader: fix bug with qt build
+Date: Mon, 25 Jul 2022 00:16:59 +0000
+Message-ID: <182747.r1048707074@nixpkgs.nixlore.dev>
+In-Reply-To: <182747@nixpkgs.nixlore.dev>
+References: <182747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182694#pullrequestreview-1048706790
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182747#pullrequestreview-1048707074
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, thanks.
-
-Reviewed-by: bcc32 <bcc32@users.noreply.github.com>
+Reviewed-by: ghost <ghost@users.noreply.github.com>
