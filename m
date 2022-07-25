@@ -1,39 +1,63 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go_1_18: backport cl417615
-Date: Mon, 25 Jul 2022 15:37:29 +0000
-Message-ID: <182839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go_1_18: backport CL417615
+Date: Mon, 25 Jul 2022 15:37:30 +0000
+Message-ID: <182839.patch.c0219c64a327@nixpkgs.nixlore.dev>
+In-Reply-To: <182839@nixpkgs.nixlore.dev>
+References: <182839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182839/commits/c0219c64a32762a76e7ac1a85eb644cc98548196
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This backports the the revert from upstream CL411617, CL417615 to the `go_1_18` expression itself (to fix it for all go builds potentially also affected by this), and reverts the `gopass`-specific workaround from https://github.com/NixOS/nixpkgs/pull/182784.
+Upstream reverted cmd/compile: revert "fix missing dict pass for type
+assertions", as it's causing compilation errors in programs like gopass
+- see https://github.com/gopasspw/gopass/issues/2280 and
+https://github.com/NixOS/nixpkgs/issues/182440.
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The revert has already been cherry-picked to HEAD, but there's no
+backport release yet. This can be reverted once there's a new release
+with that commit.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182839
-base-commit: f32750977920805b42641a04b7380f3e3513be13
+ pkgs/development/compilers/go/1.18.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/go/1.18.nix b/pkgs/development/compilers/go/1.18.nix
+index 05c40b689370..f21ee87ad4c4 100644
+--- a/pkgs/development/compilers/go/1.18.nix
++++ b/pkgs/development/compilers/go/1.18.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, fetchpatch
+ , fetchurl
+ , tzdata
+ , iana-etc
+@@ -172,7 +173,11 @@ stdenv.mkDerivation rec {
+     touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
+   '';
+ 
+-  patches = [
++  patches = let
++    fetchBase64Patch = args: (fetchpatch args).overrideAttrs (o: {
++      postFetch = "mv $out p; base64 -d p > $out; " + o.postFetch;
++    });
++  in [
+     ./remove-tools-1.11.patch
+     ./ssl-cert-file-1.16.patch
+     ./remove-test-pie-1.15.patch
+@@ -182,6 +187,12 @@ stdenv.mkDerivation rec {
+     ./skip-nohup-tests.patch
+     ./skip-cgo-tests-1.15.patch
+     ./go_no_vendor_checks-1.16.patch
++
++    # https://go-review.googlesource.com/c/go/+/417615/
++    (fetchBase64Patch {
++      url = "https://go-review.googlesource.com/changes/go~417615/revisions/3/patch";
++      sha256 = "sha256-Gu5eZUwGGch7et75A/BNynbs4VlQUBClVUxjxPkdjOs=";
++    })
+   ];
+ 
+   postPatch = ''
