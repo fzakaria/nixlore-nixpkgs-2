@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/types: add `number`
-Date: Mon, 25 Jul 2022 09:21:33 +0000
-Message-ID: <181834.c1193799598@nixpkgs.nixlore.dev>
-In-Reply-To: <181834@nixpkgs.nixlore.dev>
-References: <181834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: Use proper absolute path in haskell builds
+Date: Mon, 25 Jul 2022 09:36:10 +0000
+Message-ID: <182023.c1193815309@nixpkgs.nixlore.dev>
+In-Reply-To: <182023@nixpkgs.nixlore.dev>
+References: <182023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181834#issuecomment-1193799598
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182023#issuecomment-1193815309
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. I also reorganised things a bit to remove the "Value types" category which is not really a concept.
+@cdepillabout thank you very much, your example showed me how to override cabal properly without fixes to the builder. This PR can thus be closed.
