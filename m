@@ -1,28 +1,15 @@
-From: "Ethin Probst" <harlydavidsen@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libhwy: remove fetchpatch
-Date: Mon, 25 Jul 2022 22:35:15 +0000
-Message-ID: <182883.patch.23c31602a919@nixpkgs.nixlore.dev>
-In-Reply-To: <182883@nixpkgs.nixlore.dev>
-References: <182883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers: update 2022-07-25
+Date: Mon, 25 Jul 2022 22:37:55 +0000
+Message-ID: <182828.merged.1658788675@nixpkgs.nixlore.dev>
+In-Reply-To: <182828@nixpkgs.nixlore.dev>
+References: <182828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182883/commits/23c31602a919a13b37bba7897cb152b91de3ad3b
-X-GitHub-Login: ethindp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182828
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libhwy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/libhwy/default.nix b/pkgs/development/libraries/libhwy/default.nix
-index c21ce5c2edc3..4c303d7b4509 100644
---- a/pkgs/development/libraries/libhwy/default.nix
-+++ b/pkgs/development/libraries/libhwy/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, cmake, ninja, gtest, fetchpatch, fetchFromGitHub }:
-+{ lib, stdenv, cmake, ninja, gtest, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
-   pname = "libhwy";
+Merged into master as 63eb0b66b74b99e79dafd8ee4fa87d439f05fdf1.
