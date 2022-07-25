@@ -1,27 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pciutils, ntfs3g: don't pull in `kmod` on darwin
-Date: Mon, 25 Jul 2022 06:41:56 +0000
-Message-ID: <182720.rc928518984@nixpkgs.nixlore.dev>
-In-Reply-To: <182720.rc928300767@nixpkgs.nixlore.dev>
-References: <182720@nixpkgs.nixlore.dev> <182720.rc928300767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] joshuto: 0.9.3 -> 0.9.4
+Date: Mon, 25 Jul 2022 06:45:42 +0000
+Message-ID: <182736.c1193647561@nixpkgs.nixlore.dev>
+In-Reply-To: <182736@nixpkgs.nixlore.dev>
+References: <182736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182720#discussion_r928518984
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182736#issuecomment-1193647561
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
-> @@ -14,8 +14,10 @@ stdenv.mkDerivation rec {
-> [...]
-> -  buildInputs = [ zlib kmod which ] ++
-> -    lib.optional stdenv.hostPlatform.isDarwin IOKit;
-> +  buildInputs = [ zlib ]
-> +    ++ lib.optionals stdenv.hostPlatform.isLinux [ kmod ]
-> +    ++ [ which ]
-> +    ++ lib.optional stdenv.hostPlatform.isDarwin IOKit;
->  
->    preConfigure = if stdenv.cc.isGNU then null else ''
-
-Ah, got it now. Added use of `lib.optionalString`.
+@figsoda Thanks! I accepted the suggestions and rebased the commits
