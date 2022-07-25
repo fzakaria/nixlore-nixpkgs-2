@@ -1,33 +1,27 @@
-From: "doyougnu" <doyougnu@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: 2022-01-07 -> 2022-25-07, add README
-Date: Mon, 25 Jul 2022 15:58:55 +0000
-Message-ID: <182840.c1194278468@nixpkgs.nixlore.dev>
-In-Reply-To: <182840@nixpkgs.nixlore.dev>
-References: <182840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanata: init
+Date: Mon, 25 Jul 2022 15:59:35 +0000
+Message-ID: <182756.rc929050326@nixpkgs.nixlore.dev>
+In-Reply-To: <182756.rc928995982@nixpkgs.nixlore.dev>
+References: <182756@nixpkgs.nixlore.dev> <182756.rc928995982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182840#issuecomment-1194278468
-X-GitHub-Login: doyougnu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182756#discussion_r929050326
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-clang fails with:
-```
-error: builder for '/nix/store/0zs2ywxp0sx135skdq85pa5cyysnpy27-clang-unstable-2022-25-07.drv' failed with exit code 1;
-       last 10 log lines:
-       > -- Performing Test CXX_SUPPORTS_NO_NESTED_ANON_TYPES_FLAG - Failed
-       > CMake Error at /nix/store/injxx5x98lwqxjy06s2a36xc6kgklrmr-llvm-unstable-2022-25-07-dev/lib/cmake/llvm/TableGen.cmake:10 (message):
-       >   LLVM_TABLEGEN_EXE not set
-       > Call Stack (most recent call first):
-       >   include/clang/Driver/CMakeLists.txt:2 (tablegen)
-       >
-       > 
-       > -- Configuring incomplete, errors occurred!
-       > See also "/build/clang-src-unstable-2022-25-07/clang/build/CMakeFiles/CMakeOutput.log".
-       > See also "/build/clang-src-unstable-2022-25-07/clang/build/CMakeFiles/CMakeError.log".
-       For full logs, run 'nix log /nix/store/0zs2ywxp0sx135skdq85pa5cyysnpy27-clang-unstable-2022-25-07.drv'.
-error: 1 dependencies of derivation '/nix/store/xv921slzis4k53mq3ng99hg6x98w6vjp-clang-tools-unstable-2022-25-07.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/r7wxw81ghq0rbcggrbv854p3q3jvrnpn-mesa-22.1.3.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/8p1ps842isbaapkklsqdj2a81fxhhb87-ghc-shell-for-ghc-buildenv-9.3-0-env.drv' failed to build
-```
+> diff --git a/nixos/modules/services/hardware/kanata.nix b/nixos/modules/services/hardware/kanata.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +  mkName = name: "kanata-${name}";
+> +
+> +  mkConfig = name: keyboard: pkgs.writeText "${mkName name}-config.kdb" ''
+> +    (defcfg
+> +      ${keyboard.extraConfig}
+> +      linux-dev ${keyboard.device})
+> +
+> +    ${keyboard.config}
+
+another option would be `extraDefcfg`. that or your third suggestion sound like the best options
