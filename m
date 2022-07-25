@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtlottie: init at 5.15.2
-Date: Wed, 20 Jul 2022 15:54:39 +0000
-Message-ID: <142631.merged.1658332479@nixpkgs.nixlore.dev>
-In-Reply-To: <142631@nixpkgs.nixlore.dev>
-References: <142631@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 107: envoy-1.17.3: 3 advisories [8.6]
+Date: Mon, 25 Jul 2022 10:19:39 +0000
+Message-ID: <142963.c1193857389@nixpkgs.nixlore.dev>
+In-Reply-To: <142963@nixpkgs.nixlore.dev>
+References: <142963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142631
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142963#issuecomment-1193857389
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9efdfac8a106a10d813fb78e5b9509b2f59477b6.
+envoy already at 1.21.1 so I guess we could close this 👍
