@@ -1,30 +1,27 @@
-From: "marzipankaiser" <marzipankaiser@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caffeine-ng: 3.5.1 -> 4.0.2
-Date: Mon, 25 Jul 2022 12:07:17 +0000
-Message-ID: <181628.rc928808765@nixpkgs.nixlore.dev>
-In-Reply-To: <181628.rc922469944@nixpkgs.nixlore.dev>
-References: <181628@nixpkgs.nixlore.dev> <181628.rc922469944@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_puppet-bolt:_3.19.0_=E2=86=92_3.24.0?=
+Date: Mon, 25 Jul 2022 12:12:14 +0000
+Message-ID: <181926.rc928812976@nixpkgs.nixlore.dev>
+In-Reply-To: <181926.rc928280595@nixpkgs.nixlore.dev>
+References: <181926@nixpkgs.nixlore.dev> <181926.rc928280595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181628#discussion_r928808765
-X-GitHub-Login: marzipankaiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181926#discussion_r928812976
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/caffeine-ng/default.nix b/pkgs/tools/X11/caffeine-ng/default.nix
-> @@ -1,53 +1,90 @@
+> diff --git a/pkgs/tools/admin/puppet/puppet-bolt/default.nix b/pkgs/tools/admin/puppet/puppet-bolt/default.nix
+> @@ -1,13 +1,36 @@
 > [...]
-> -    cp -r caffeine/assets/icons $out/share/icons
-> +    cp -r caffeine/assets/icons $out/share/
+> +  passthru.updateScript = bundlerUpdateScript "puppet-bolt";
 > +
->      # autostart file
-> -    cp -r $out/lib/python*/site-packages/etc $out/etc/
-> +    ln -s $out/${python3.sitePackages}/etc $out/etc
-> +
->      glib-compile-schemas --strict $out/share/glib-2.0/schemas
+> +  meta = with lib; {
+> +    description = "Execute commands remotely over SSH and WinRM";
+> +    homepage = "https://github.com/puppetlabs/bolt";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ uvnikita ];
+> +    mainProgram = "bolt";
 
-Just tested it and this is still the case, without this line, I get the following error (and the program crashes):
-```
-(.caffeine-wrapped:105816): GLib-GIO-ERROR **: 14:06:20.475: Settings schema 'net.launchpad.caffeine' is not installed
-```
+Seems like without `mainProgram = "bolt";` `testVersion` tries to call `bolt-3.24.0 --version` and fails.
