@@ -1,15 +1,25 @@
-From: "luizribeiro" <luizribeiro@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] soapyrtlsdr: Fix build on Darwin
-Date: Mon, 25 Jul 2022 02:20:08 +0000
-Message-ID: <182763.c1193482809@nixpkgs.nixlore.dev>
-In-Reply-To: <182763@nixpkgs.nixlore.dev>
-References: <182763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] popeye: 0.10.0 -> 0.10.1
+Date: Mon, 25 Jul 2022 02:22:10 +0000
+Message-ID: <182753.r1048748219@nixpkgs.nixlore.dev>
+In-Reply-To: <182753@nixpkgs.nixlore.dev>
+References: <182753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182763#issuecomment-1193482809
-X-GitHub-Login: luizribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182753#pullrequestreview-1048748219
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI I should rebase this against some of the changes on #182762 before we merge. Once that PR gets merged I'll rebase this PR and give a heads up here.
+Approved.
+
+Result of `nixpkgs-review pr 182753` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- popeye
+
+Basic command works, but haven't tried connecting to a live cluster.
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
