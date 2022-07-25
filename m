@@ -1,53 +1,33 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.vty fails with pkgsStatic due to terminfo dependency
-Date: Mon, 25 Jul 2022 07:21:53 +0000
-Message-ID: <182785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass*: build with Go with CL417615
+Date: Mon, 25 Jul 2022 07:26:48 +0000
+Message-ID: <182784.rc928549725@nixpkgs.nixlore.dev>
+In-Reply-To: <182784.patch.88415923b578@nixpkgs.nixlore.dev>
+References: <182784@nixpkgs.nixlore.dev> <182784.patch.88415923b578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182785
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182784#discussion_r928549725
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I'm trying to build my application with `pkgsStatic`. This fails because I am depending on `vty`, which gives me an error about the `terminfo` dependency:
-```
-Configuring vty-5.33...
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2601,15 +2601,47 @@ with pkgs;
+> [...]
+> +    buildGoModule = __buildGo1183Module;
+> +  };
+>  
+> -  gopass-summon-provider = callPackage ../tools/security/gopass/summon.nix { };
+> +  # go 1.18 requires a newer Apple SDK to be build. See commit message for more details.
+> +  __buildGo1183Module = darwin.apple_sdk_11_0.callPackage ../development/go-modules/generic {
+> +    go = buildPackages.go_1_18.overrideAttrs (_: rec {
+> +      version = "1.18.3";
 
-Setup: Encountered missing or private dependencies:
-terminfo >=0.3 && <0.5
-```
-I can fix this via:
-```
-    hp = nixpkgs.pkgsStatic.haskellPackages.override {
-      overrides = self: super: {
-        vty = (super.vty.override {
-          terminfo = super.terminfo_0_4_1_5;
-        });
-      };
-    };
-```
-Thanks @cdepillabout for figuring this out!
+Would it not be easier to just build with go 1.17 rather than building a complete go compiler for one program?
 
-I'm using the latest master from yesterday: https://github.com/NixOS/nixpkgs/archive/28e2fa05340c0c20f16edddc51c5e953adf659b3.tar.gz
+**Update** Just read about @zowoq suggestion to fix go instead, which sounds better. So I would do:
 
-I'd assume to reproduce this, you can just create a derivation that depends on `vty`.
-
-### Notify maintainers
-
-@NixOS/haskell
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-39-generic, Ubuntu, 22.04 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.8`
- - channels(pmidden): `"home-manager, nixgl, nixpkgs-22.11pre393322.e2b34f0f11e"`
- - nixpkgs: `/home/pmidden/.nix-defexpr/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/182785
+1. Build gopass with go 1.17
+2. Fix go in staging
+3. Cherry pick and revert the go 1.17 patch on staging
