@@ -1,15 +1,26 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nettle: 3.7.3 -> 3.8
-Date: Mon, 25 Jul 2022 15:59:53 +0000
-Message-ID: <182810.c1194280972@nixpkgs.nixlore.dev>
-In-Reply-To: <182810@nixpkgs.nixlore.dev>
-References: <182810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 2022-01-07 -> 2022-25-07, add README
+Date: Mon, 25 Jul 2022 16:01:52 +0000
+Message-ID: <182840.rc929052625@nixpkgs.nixlore.dev>
+In-Reply-To: <182840@nixpkgs.nixlore.dev>
+References: <182840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182810#issuecomment-1194280972
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182840#discussion_r929052625
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat: the NEWS file is a bit misleading. The fix I needed is not listed in NEWS, but it is listed in the [ChangeLog (L264-271)](https://git.lysator.liu.se/nettle/nettle/-/blob/master/ChangeLog#L264-271)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13873,7 +13873,13 @@ with pkgs;
+>      stdenv = gcc7Stdenv;
+>    }));
+>  
+> -  llvmPackages_latest = llvmPackages_13;
+> +  llvmPackages_latest = recurseIntoAttrs (callPackage ../development/compilers/llvm/git ({
+
+I think llvmPackages_latest should be the latest *stable* version, which is tested more than the latest git version.
+For example mesa uses llvmPackages_latest as the shader compiler on amd gpus (so this could even break mesa when the llvm C api gets backwards-incompatible changes).
+
+Adding a new llvmPackages_git for the experimental version sounds better to me.
