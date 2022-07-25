@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gopass fails to build on current master
-Date: Mon, 25 Jul 2022 15:34:07 +0000
-Message-ID: <182440.closed.1658763247@nixpkgs.nixlore.dev>
-In-Reply-To: <182440@nixpkgs.nixlore.dev>
-References: <182440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_5_18.nvidia_x11_legacy390: fix build
+Date: Mon, 25 Jul 2022 15:36:36 +0000
+Message-ID: <182524.c1194223471@nixpkgs.nixlore.dev>
+In-Reply-To: <182524@nixpkgs.nixlore.dev>
+References: <182524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182440
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182524#issuecomment-1194223471
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR #182838 for `release-22.05`.
