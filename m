@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] upower, power-profiles-daemon: Fix GI_TYPELIB_PATH for tests
-Date: Mon, 25 Jul 2022 19:44:23 +0000
-Message-ID: <182687.c1194541196@nixpkgs.nixlore.dev>
-In-Reply-To: <182687@nixpkgs.nixlore.dev>
-References: <182687@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_harfbuzz:_3.3.2_=E2=86=92_5.0.1?=
+Date: Mon, 25 Jul 2022 19:45:45 +0000
+Message-ID: <182616.c1194542710@nixpkgs.nixlore.dev>
+In-Reply-To: <182616@nixpkgs.nixlore.dev>
+References: <182616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182687#issuecomment-1194541196
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182616#issuecomment-1194542710
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'll send the fix to staging-next because I changed the logic of mesonEmulatorHook throw and if I add mesonEmulatorHook to it on master then when staging-next is merged there will be a throw
+Still testing this on macos.
