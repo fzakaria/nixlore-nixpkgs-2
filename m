@@ -1,85 +1,41 @@
-From: "Mel Bourgeois" <mason.bourgeois@gmail.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Fix patch typo
-Date: Mon, 25 Jul 2022 00:20:36 +0000
-Message-ID: <182750.patch.975a2313538b@nixpkgs.nixlore.dev>
-In-Reply-To: <182750@nixpkgs.nixlore.dev>
-References: <182750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mongodb-tools: 100.5.3 -> 100.5.4
+Date: Mon, 25 Jul 2022 00:23:50 +0000
+Message-ID: <182751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182750/commits/975a2313538b2f5df0d3b29c330559e32d9b476c
-X-GitHub-Login: Smona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182751
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/aws-sam-cli/default.nix |  2 +-
- .../use_forward_comatible_log_silencing.patch | 19 -------------------
- ...use_forward_compatible_log_silencing.patch | 19 +++++++++++++++++++
- 3 files changed, 20 insertions(+), 20 deletions(-)
- delete mode 100644 pkgs/development/tools/aws-sam-cli/use_forward_comatible_log_silencing.patch
- create mode 100644 pkgs/development/tools/aws-sam-cli/use_forward_compatible_log_silencing.patch
+###### Description of changes
 
-diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
-index 92e427e55386..f82279a627b6 100644
---- a/pkgs/development/tools/aws-sam-cli/default.nix
-+++ b/pkgs/development/tools/aws-sam-cli/default.nix
-@@ -44,7 +44,7 @@ python3.pkgs.buildPythonApplication rec {
-     # Werkzeug >= 2.1.0 breaks the `sam local start-lambda` command because
-     # aws-sam-cli uses a "WERKZEUG_RUN_MAIN" hack to suppress flask output.
-     # (https://github.com/cs01/gdbgui/issues/425)
--    ./use_forward_comatible_log_silencing.patch
-+    ./use_forward_compatible_log_silencing.patch
-   ];
- 
-   # fix over-restrictive version bounds
-diff --git a/pkgs/development/tools/aws-sam-cli/use_forward_comatible_log_silencing.patch b/pkgs/development/tools/aws-sam-cli/use_forward_comatible_log_silencing.patch
-deleted file mode 100644
-index 76297875f36a..000000000000
---- a/pkgs/development/tools/aws-sam-cli/use_forward_comatible_log_silencing.patch
-+++ /dev/null
-@@ -1,19 +0,0 @@
--diff --git a/samcli/local/services/base_local_service.py b/samcli/local/services/base_local_service.py
--index 7b1ab95895d1..76812f02e00a 100644
----- a/samcli/local/services/base_local_service.py
--+++ b/samcli/local/services/base_local_service.py
--@@ -56,9 +56,11 @@ class BaseLocalService:
-- 
--         LOG.debug("Localhost server is starting up. Multi-threading = %s", multi_threaded)
-- 
---        # This environ signifies we are running a main function for Flask. This is true, since we are using it within
---        # our cli and not on a production server.
---        os.environ["WERKZEUG_RUN_MAIN"] = "true"
--+        # Suppress flask dev server output in a forward-compatible way
--+        # Source: https://github.com/cs01/gdbgui/issues/425#issuecomment-1119836533
--+        import flask.cli
--+
--+        flask.cli.show_server_banner = lambda *args: None
-- 
--         self._app.run(threaded=multi_threaded, host=self.host, port=self.port)
-- 
-diff --git a/pkgs/development/tools/aws-sam-cli/use_forward_compatible_log_silencing.patch b/pkgs/development/tools/aws-sam-cli/use_forward_compatible_log_silencing.patch
-new file mode 100644
-index 000000000000..76297875f36a
---- /dev/null
-+++ b/pkgs/development/tools/aws-sam-cli/use_forward_compatible_log_silencing.patch
-@@ -0,0 +1,19 @@
-+diff --git a/samcli/local/services/base_local_service.py b/samcli/local/services/base_local_service.py
-+index 7b1ab95895d1..76812f02e00a 100644
-+--- a/samcli/local/services/base_local_service.py
-++++ b/samcli/local/services/base_local_service.py
-+@@ -56,9 +56,11 @@ class BaseLocalService:
-+ 
-+         LOG.debug("Localhost server is starting up. Multi-threading = %s", multi_threaded)
-+ 
-+-        # This environ signifies we are running a main function for Flask. This is true, since we are using it within
-+-        # our cli and not on a production server.
-+-        os.environ["WERKZEUG_RUN_MAIN"] = "true"
-++        # Suppress flask dev server output in a forward-compatible way
-++        # Source: https://github.com/cs01/gdbgui/issues/425#issuecomment-1119836533
-++        import flask.cli
-++
-++        flask.cli.show_server_banner = lambda *args: None
-+ 
-+         self._app.run(threaded=multi_threaded, host=self.host, port=self.port)
-+ 
+Bump version.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182751
+base-commit: 6cce09ce7f12e039318168ccfb0344426e17eec8
