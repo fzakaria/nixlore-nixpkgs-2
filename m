@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass*: build with Go with CL417615
-Date: Mon, 25 Jul 2022 06:21:40 +0000
-Message-ID: <182784.c1193630736@nixpkgs.nixlore.dev>
-In-Reply-To: <182784@nixpkgs.nixlore.dev>
-References: <182784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pciutils, ntfs3g: don't pull in `kmod` on darwin
+Date: Mon, 25 Jul 2022 06:41:56 +0000
+Message-ID: <182720.rc928518984@nixpkgs.nixlore.dev>
+In-Reply-To: <182720.rc928300767@nixpkgs.nixlore.dev>
+References: <182720@nixpkgs.nixlore.dev> <182720.rc928300767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182784#issuecomment-1193630736
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182720#discussion_r928518984
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't agree with merging this but I assume you will merge it anyway.
+> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
+> @@ -14,8 +14,10 @@ stdenv.mkDerivation rec {
+> [...]
+> -  buildInputs = [ zlib kmod which ] ++
+> -    lib.optional stdenv.hostPlatform.isDarwin IOKit;
+> +  buildInputs = [ zlib ]
+> +    ++ lib.optionals stdenv.hostPlatform.isLinux [ kmod ]
+> +    ++ [ which ]
+> +    ++ lib.optional stdenv.hostPlatform.isDarwin IOKit;
+>  
+>    preConfigure = if stdenv.cc.isGNU then null else ''
+
+Ah, got it now. Added use of `lib.optionalString`.
