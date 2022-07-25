@@ -1,45 +1,15 @@
-From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kmein@posteo.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anki: build with python 3.9
-Date: Mon, 25 Jul 2022 19:19:22 +0000
-Message-ID: <182858.patch.20b2f59523a5@nixpkgs.nixlore.dev>
-In-Reply-To: <182858@nixpkgs.nixlore.dev>
-References: <182858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Security fixes
+Date: Mon, 25 Jul 2022 19:19:33 +0000
+Message-ID: <182834.merged.1658776773@nixpkgs.nixlore.dev>
+In-Reply-To: <182834@nixpkgs.nixlore.dev>
+References: <182834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182858/commits/20b2f59523a5afaf8f8bc011e945adc754874739
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182834
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current version is broken with Python 3.10 [0].
-
-[0]: https://forums.ankiweb.net/t/error-closing-with-python-3-10-py-ssize-t-clean/14380/5
----
- pkgs/top-level/all-packages.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0a864aa575a5..da418c3a5d77 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -224,7 +224,9 @@ with pkgs;
- 
-   anders = callPackage ../applications/science/logic/anders { };
- 
--  ankisyncd = callPackage ../servers/ankisyncd { };
-+  ankisyncd = callPackage ../servers/ankisyncd {
-+    python3 = python39;
-+  };
- 
-   ani-cli = callPackage ../applications/video/ani-cli { };
- 
-@@ -32056,7 +32058,7 @@ with pkgs;
- 
-   angband = callPackage ../games/angband { };
- 
--  anki = python3Packages.callPackage ../games/anki {
-+  anki = python39Packages.callPackage ../games/anki {
-     inherit (darwin.apple_sdk.frameworks) CoreAudio;
-   };
-   anki-bin = callPackage ../games/anki/bin.nix { buildFHSUserEnv = buildFHSUserEnvBubblewrap; };
+Merged into staging-next as 7be3a05eb8f1e4aadb6fa11d886bbfa5c352d1e6.
