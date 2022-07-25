@@ -1,27 +1,27 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_puppet-bolt:_3.19.0_=E2=86=92_3.24.0?=
-Date: Mon, 25 Jul 2022 13:26:18 +0000
-Message-ID: <181926.rc928882646@nixpkgs.nixlore.dev>
-In-Reply-To: <181926.rc928280595@nixpkgs.nixlore.dev>
-References: <181926@nixpkgs.nixlore.dev> <181926.rc928280595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Mopidy-Bandcamp
+Date: Mon, 25 Jul 2022 13:28:41 +0000
+Message-ID: <182010.rc928885270@nixpkgs.nixlore.dev>
+In-Reply-To: <182010.rc923885892@nixpkgs.nixlore.dev>
+References: <182010@nixpkgs.nixlore.dev> <182010.rc923885892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181926#discussion_r928882646
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182010#discussion_r928885270
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/puppet/puppet-bolt/default.nix b/pkgs/tools/admin/puppet/puppet-bolt/default.nix
-> @@ -1,13 +1,36 @@
+> diff --git a/pkgs/applications/audio/mopidy/bandcamp.nix b/pkgs/applications/audio/mopidy/bandcamp.nix
+> @@ -0,0 +1,21 @@
 > [...]
-> +  passthru.updateScript = bundlerUpdateScript "puppet-bolt";
+> +  src = python3Packages.fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-wg9zcOKfZQRhpyA1Cu5wvdwKpmrlcr2m9mrqBHgUXAQ=";
+> +  };
 > +
-> +  meta = with lib; {
-> +    description = "Execute commands remotely over SSH and WinRM";
-> +    homepage = "https://github.com/puppetlabs/bolt";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ uvnikita ];
-> +    mainProgram = "bolt";
+> +  propagatedBuildInputs = with python3Packages; [ mopidy pykka ];
+> +
+> +  doCheck = false;
 
-Done
+If it does not have tests we should set ``doCheck = false`` and add a pythonImportsCheck.
