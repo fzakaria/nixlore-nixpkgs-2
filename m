@@ -1,30 +1,31 @@
 From: "Craftman7" <zezetta@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cypress: add Crafter as maintainer
-Date: Mon, 25 Jul 2022 21:25:41 +0000
-Message-ID: <182869.patch.582855a0cf89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cypress: 10.2.0 -> 10.3.1
+Date: Mon, 25 Jul 2022 21:25:42 +0000
+Message-ID: <182869.patch.ecba5562d0b4@nixpkgs.nixlore.dev>
 In-Reply-To: <182869@nixpkgs.nixlore.dev>
 References: <182869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182869/commits/582855a0cf895e39f407f634aa03995f66060072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182869/commits/ecba5562d0b4063d54dffcf72b396a06eeb47d37
 X-GitHub-Login: Craftzman7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/cypress/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../cypress-example-kitchensink.nix           |    6 +-
+ .../cypress-example-kitchensink/node-env.nix  |  117 +-
+ .../node-packages.nix                         | 4343 +++++++++--------
+ .../cypress-example-kitchensink/src.nix       |    4 +-
+ pkgs/development/web/cypress/default.nix      |    4 +-
+ 5 files changed, 2269 insertions(+), 2205 deletions(-)
 
+[nixlore: this patch is 381357 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/web/cypress/cypress-example-kitchensink/cypress-example-kitchensink.nix b/pkgs/development/web/cypress/cypress-example-kitchensink/cypress-example-kitchensink.nix
+diff --git a/pkgs/development/web/cypress/cypress-example-kitchensink/node-env.nix b/pkgs/development/web/cypress/cypress-example-kitchensink/node-env.nix
+diff --git a/pkgs/development/web/cypress/cypress-example-kitchensink/node-packages.nix b/pkgs/development/web/cypress/cypress-example-kitchensink/node-packages.nix
+diff --git a/pkgs/development/web/cypress/cypress-example-kitchensink/src.nix b/pkgs/development/web/cypress/cypress-example-kitchensink/src.nix
 diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
-index 97d47c922311..c6cd157b9b25 100644
---- a/pkgs/development/web/cypress/default.nix
-+++ b/pkgs/development/web/cypress/default.nix
-@@ -73,6 +73,6 @@ stdenv.mkDerivation rec {
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.mit;
-     platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ tweber mmahut ];
-+    maintainers = with maintainers; [ tweber mmahut Crafter ];
-   };
- }
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/ecba5562d0b4063d54dffcf72b396a06eeb47d37.patch
