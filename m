@@ -1,27 +1,24 @@
-From: "Craftzman7" <Craftzman7@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 0.1.2 -> 0.1.5
-Date: Mon, 25 Jul 2022 19:09:18 +0000
-Message-ID: <182854.rc929211329@nixpkgs.nixlore.dev>
-In-Reply-To: <182854.rc929209900@nixpkgs.nixlore.dev>
-References: <182854@nixpkgs.nixlore.dev> <182854.rc929209900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefox{,-bin}: 102.0.1 -> 103.0; firefox-esr-102: 102.0.1esr -> 102.1.0esr; firefox-esr-91: 91.11.0esr -> 91.12.0esr; spidermonkey_91: 91.11.0 -> 91.12.0
+Date: Mon, 25 Jul 2022 19:09:42 +0000
+Message-ID: <182849.c1194501449@nixpkgs.nixlore.dev>
+In-Reply-To: <182849@nixpkgs.nixlore.dev>
+References: <182849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182854#discussion_r929211329
-X-GitHub-Login: Craftzman7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182849#issuecomment-1194501449
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-> @@ -4,25 +4,31 @@ let
-> [...]
->      x86_64-linux = {
->        arch = "x64";
->        shortName = "linux";
-> -      sha256 = "sha256-Xjm+1wkAsC5Mn6Fm4MRdGyL4gpw2L++N0nKo7ofXLXs=";
-> +      sha256 = "sha256-UkotflHd2keGeZVSrhwYq45hc7sw8VjybK6Jmn508i8=";
->      };
->    };
-> -  dist = dists.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
+Test protocol
+- YouTube
+- WebGL
+- Webcam, Microphone, Screensharing
 
-Well, bun supports aarch64-Linux now so it's kind of pointless.
+On x86_64-linux with sway & pipewire
+- [x] Firefox 103.0
+- [x] Firefox 102.1.0esr
+- [x] Firefox 91.12.0esr
+  - Screensharing didn't work for me, might be temporary
