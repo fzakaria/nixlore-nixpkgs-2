@@ -1,57 +1,38 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pysaml2: run tests with older pymongo to fix build
-Date: Mon, 25 Jul 2022 15:34:48 +0000
-Message-ID: <182837.patch.31430665d0e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] zeroc-ice: skip failing test
+Date: Mon, 25 Jul 2022 15:34:49 +0000
+Message-ID: <182837.patch.f77fd456c335@nixpkgs.nixlore.dev>
 In-Reply-To: <182837@nixpkgs.nixlore.dev>
 References: <182837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182837/commits/31430665d0e68602588dc317b161a475ef3bb17c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182837/commits/f77fd456c335e0792314dbb5853fdd8a051bf134
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pysaml2/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/zeroc-ice/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pysaml2/default.nix b/pkgs/development/python-modules/pysaml2/default.nix
-index ac46cdf0ec47..fcac04101e4c 100644
---- a/pkgs/development/python-modules/pysaml2/default.nix
-+++ b/pkgs/development/python-modules/pysaml2/default.nix
-@@ -3,6 +3,7 @@
- , cryptography
- , defusedxml
- , fetchFromGitHub
-+, fetchPypi
- , importlib-resources
- , mock
- , pyasn1
-@@ -21,7 +22,16 @@
- , xmlsec
- }:
- 
--buildPythonPackage rec {
-+let
-+  pymongo3 = pymongo.overridePythonAttrs(old: rec {
-+    version = "3.12.3";
-+    src = fetchPypi {
-+      pname = "pymongo";
-+      inherit version;
-+      sha256 = "sha256-ConK3ABipeU2ZN3gQ/bAlxcrjBxfAJRJAJUoL/mZWl8=";
-+    };
-+  });
-+in buildPythonPackage rec {
-   pname = "pysaml2";
-   version = "7.1.2";
-   format = "setuptools";
-@@ -52,7 +62,7 @@ buildPythonPackage rec {
-   checkInputs = [
-     mock
-     pyasn1
--    pymongo
-+    pymongo3
-     pytestCheckHook
-     responses
-   ];
+diff --git a/pkgs/development/libraries/zeroc-ice/default.nix b/pkgs/development/libraries/zeroc-ice/default.nix
+index b60168a6f5cb..9f67131b5312 100644
+--- a/pkgs/development/libraries/zeroc-ice/default.nix
++++ b/pkgs/development/libraries/zeroc-ice/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub
++{ stdenv, lib, fetchFromGitHub, fetchpatch
+ , bzip2, expat, libedit, lmdb, openssl
+ , python3 # for tests only
+ , cpp11 ? false
+@@ -54,6 +54,9 @@ in stdenv.mkDerivation rec {
+     # these tests require network access so we need to skip them.
+     brokenTests = map escapeRegex [
+       "Ice/udp" "Glacier2" "IceGrid/simple" "IceStorm" "IceDiscovery/simple"
++
++      # FIXME: certificate expired, remove for next release?
++      "IceSSL/configuration"
+     ];
+     # matches CONFIGS flag in makeFlagsArray
+     configFlag = optionalString cpp11 "--config=cpp11-shared";
