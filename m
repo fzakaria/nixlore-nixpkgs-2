@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-07-21
-Date: Mon, 25 Jul 2022 10:04:06 +0000
-Message-ID: <182386.c1193842071@nixpkgs.nixlore.dev>
-In-Reply-To: <182386@nixpkgs.nixlore.dev>
-References: <182386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gcc: enable stripping for cross-compilers
+Date: Mon, 25 Jul 2022 10:08:26 +0000
+Message-ID: <182513.rc928696403@nixpkgs.nixlore.dev>
+In-Reply-To: <182513.rc928676165@nixpkgs.nixlore.dev>
+References: <182513@nixpkgs.nixlore.dev> <182513.rc928676165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386#issuecomment-1193842071
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182513#discussion_r928696403
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are many regressions in python packages, at a quick glance: https://hydra.nixos.org/eval/1772892?compare=trunk
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12955,9 +12955,9 @@ with pkgs;
+>    clangMultiStdenv = overrideCC stdenv buildPackages.clang_multi;
+>    multiStdenv = if stdenv.cc.isClang then clangMultiStdenv else gccMultiStdenv;
+>  
+> -  gcc_debug = lowPrio (wrapCC (gcc.cc.override {
+> -    stripped = false;
+> -  }));
+> +  gcc_debug = lowPrio (wrapCC (gcc.cc.overrideAttrs (oa: {
+
+Applied and squashed manually. (Failed to apply from github UI).
