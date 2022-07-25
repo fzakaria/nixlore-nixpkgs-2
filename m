@@ -1,25 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] popeye: 0.10.0 -> 0.10.1
-Date: Mon, 25 Jul 2022 02:22:10 +0000
-Message-ID: <182753.r1048748219@nixpkgs.nixlore.dev>
-In-Reply-To: <182753@nixpkgs.nixlore.dev>
-References: <182753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soapyrtlsdr: Fix build on Darwin
+Date: Mon, 25 Jul 2022 02:26:34 +0000
+Message-ID: <182763.c1193486013@nixpkgs.nixlore.dev>
+In-Reply-To: <182763@nixpkgs.nixlore.dev>
+References: <182763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182753#pullrequestreview-1048748219
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182763#issuecomment-1193486013
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Is there a reason you didn't want to fix Darwin in #182762, by the way? Could always add it as a separate commit over there and knock out two birds with one stone ;)
 
-Result of `nixpkgs-review pr 182753` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- popeye
-
-Basic command works, but haven't tried connecting to a live cluster.
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+Perfectly fine either way, just curious since the PRs are so close to each other.
