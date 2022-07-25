@@ -1,43 +1,77 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sageWithDoc: update docbuilding-related patches
-Date: Mon, 25 Jul 2022 11:58:55 +0000
-Message-ID: <182809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sageWithDoc: remove deprecation patch, add sphinx 5 update patch
+Date: Mon, 25 Jul 2022 11:58:56 +0000
+Message-ID: <182809.patch.6105375c1e07@nixpkgs.nixlore.dev>
+In-Reply-To: <182809@nixpkgs.nixlore.dev>
+References: <182809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182809/commits/6105375c1e076f2e9ce57b88892247581a860126
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is needed because Sphinx was updated to version 5, which fixed some docutils-related deprecation warnings but introduced  other minor incompatibilities. The newly-added patch is https://git.sagemath.org/sage.git/patch?id2=9.7.beta6&id=6f9ceb7883376a1cacda51d84ec7870121860482
-
-Fixes Hydra failure: https://hydra.nixos.org/build/185572585
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182809
-base-commit: 0be2a1c2ba4bcb5c9de2a42b743967ac6584faa4
+ .../patches/docutils-0.18.1-deprecation.patch   | 13 -------------
+ .../applications/science/math/sage/sage-src.nix | 17 +++++++++++------
+ 2 files changed, 11 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/applications/science/math/sage/patches/docutils-0.18.1-deprecation.patch
+
+diff --git a/pkgs/applications/science/math/sage/patches/docutils-0.18.1-deprecation.patch b/pkgs/applications/science/math/sage/patches/docutils-0.18.1-deprecation.patch
+deleted file mode 100644
+index 0a19e7af1048..000000000000
+--- a/pkgs/applications/science/math/sage/patches/docutils-0.18.1-deprecation.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/sage/misc/sagedoc.py b/src/sage/misc/sagedoc.py
+-index 08c4225b87..3a9bbe4ed0 100644
+---- a/src/sage/misc/sagedoc.py
+-+++ b/src/sage/misc/sagedoc.py
+-@@ -1402,6 +1402,8 @@ class _sage_doc:
+-             sage: identity_matrix.__doc__ in browse_sage_doc(identity_matrix, 'rst')
+-             True
+-             sage: browse_sage_doc(identity_matrix, 'html', False)             # optional - sphinx sagemath_doc_html
+-+            ...
+-+            FutureWarning: The configuration setting "embed_images" will be removed in Docutils 1.2. Use "image_loading: link".
+-             '...div...File:...Type:...Definition:...identity_matrix...'
+- 
+-         In the 'text' version, double colons have been replaced with
+diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
+index a0375a5184a8..514cbb66ea7d 100644
+--- a/pkgs/applications/science/math/sage/sage-src.nix
++++ b/pkgs/applications/science/math/sage/sage-src.nix
+@@ -112,22 +112,27 @@ stdenv.mkDerivation rec {
+     # adapted from https://trac.sagemath.org/ticket/23712#comment:22
+     ./patches/tachyon-renamed-focallength.patch
+ 
+-    # docutils 0.18.1 now triggers Sphinx warnings. tolerate them for
+-    # now, because patching Sphinx is not feasible. remove when Sphinx
+-    # 5.0 hits nixpkgs.
+-    # https://github.com/sphinx-doc/sphinx/pull/10372
+-    ./patches/docutils-0.18.1-deprecation.patch
+-
+     (fetchSageDiff {
+       name = "eclib-20220621-update.patch";
+       base = "9.7.beta4";
+       rev = "9b65d73399b33043777ba628a4d318638aec6e0e";
+       sha256 = "sha256-pcb9Q9a0ROCZTyfT7TRMtgEqCom8SgrtAaZ8ATgeqVI=";
+     })
++
++    # https://trac.sagemath.org/ticket/34149
++    (fetchSageDiff {
++      name = "sphinx-5-update.patch";
++      base = "9.7.beta6";
++      rev = "6f9ceb7883376a1cacda51d84ec7870121860482";
++      sha256 = "sha256-prTCwBfl/wNXIkdjKLiMSe/B64wCXOjOTr4AVNiFruw=";
++    })
+   ];
+ 
+   patches = nixPatches ++ bugfixPatches ++ packageUpgradePatches;
+ 
++  # do not create .orig backup files if patch applies with fuzz
++  patchFlags = [ "--no-backup-if-mismatch" "-p1" ];
++
+   postPatch = ''
+     # Make sure sage can at least be imported without setting any environment
+     # variables. It won't be close to feature complete though.
