@@ -1,17 +1,27 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "marzipankaiser" <marzipankaiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: Use proper absolute path in haskell builds
-Date: Mon, 25 Jul 2022 09:56:38 +0000
-Message-ID: <182023.c1193834997@nixpkgs.nixlore.dev>
-In-Reply-To: <182023@nixpkgs.nixlore.dev>
-References: <182023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caffeine-ng: 3.5.1 -> 4.0.2
+Date: Mon, 25 Jul 2022 12:05:19 +0000
+Message-ID: <181628.rc928806784@nixpkgs.nixlore.dev>
+In-Reply-To: <181628.rc922469944@nixpkgs.nixlore.dev>
+References: <181628@nixpkgs.nixlore.dev> <181628.rc922469944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182023#issuecomment-1193834997
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181628#discussion_r928806784
+X-GitHub-Login: marzipankaiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout It's still not building because the hsthrift library is incredibly outdated and badly structured and has a lot of side-dependencies and non-cabal in-working-tree modifications during the build that make cabal2nix/callCabal2nix really unhappy.
-I'm still trying to piece everything together to make it compile and got a fair bit in the right direction but it's a huge mess with a lot of additional patches to the project itself to make it build.
-I don't think the current state would help anyone any further since [your comment+example](https://gist.github.com/cdepillabout/3be567c1ac4a70452cb59e0b928d64bc) already provided all that was necessary to make that particular quirk work.
+> diff --git a/pkgs/tools/X11/caffeine-ng/default.nix b/pkgs/tools/X11/caffeine-ng/default.nix
+> @@ -1,53 +1,90 @@
+> [...]
+> -    cp -r caffeine/assets/icons $out/share/icons
+> +    cp -r caffeine/assets/icons $out/share/
+> +
+>      # autostart file
+> -    cp -r $out/lib/python*/site-packages/etc $out/etc/
+> +    ln -s $out/${python3.sitePackages}/etc $out/etc
+> +
+>      glib-compile-schemas --strict $out/share/glib-2.0/schemas
+
+Me neither, but I think that it didn't work (complaining about not finding some schemas) without this when I originally packaged it.
