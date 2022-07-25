@@ -1,29 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_puppet-bolt:_3.19.0_=E2=86=92_3.24.0?=
-Date: Mon, 25 Jul 2022 13:15:15 +0000
-Message-ID: <181926.rc928871114@nixpkgs.nixlore.dev>
-In-Reply-To: <181926.rc928280595@nixpkgs.nixlore.dev>
-References: <181926@nixpkgs.nixlore.dev> <181926.rc928280595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.chenglou92.rescript-vscode: 1.3.0 -> 1.6.0
+Date: Mon, 25 Jul 2022 13:18:58 +0000
+Message-ID: <181996.rc928874932@nixpkgs.nixlore.dev>
+In-Reply-To: <181996.patch.cc5159e589d1@nixpkgs.nixlore.dev>
+References: <181996@nixpkgs.nixlore.dev> <181996.patch.cc5159e589d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181926#discussion_r928871114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181996#discussion_r928874932
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/puppet/puppet-bolt/default.nix b/pkgs/tools/admin/puppet/puppet-bolt/default.nix
-> @@ -1,13 +1,36 @@
-> [...]
-> +  passthru.updateScript = bundlerUpdateScript "puppet-bolt";
-> +
-> +  meta = with lib; {
-> +    description = "Execute commands remotely over SSH and WinRM";
-> +    homepage = "https://github.com/puppetlabs/bolt";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ uvnikita ];
-> +    mainProgram = "bolt";
+> diff --git a/pkgs/applications/editors/vscode/extensions/rescript/default.nix b/pkgs/applications/editors/vscode/extensions/rescript/default.nix
+> @@ -1,6 +1,7 @@
+>  { lib, stdenv, vscode-utils, callPackage }:
+>  let
+> -  rescript-editor-analysis = (callPackage ./rescript-editor-analysis.nix { });
+> +  version = "1.4.0";
+> +  rescript-editor-analysis = (callPackage ./rescript-editor-analysis.nix { inherit version; });
 
-bundlerApp is not a real package thats why it is not working. Will be fixed universally with #182816
-
-In the meantime you can squash all the commits.
+```suggestion
+  rescript-editor-analysis = callPackage ./rescript-editor-analysis.nix { inherit version; };
+```
