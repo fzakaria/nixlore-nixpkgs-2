@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: build with Python 3.9
-Date: Mon, 25 Jul 2022 20:45:25 +0000
-Message-ID: <182858.c1194607517@nixpkgs.nixlore.dev>
-In-Reply-To: <182858@nixpkgs.nixlore.dev>
-References: <182858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal-next: init at unstable-2022-07-10
+Date: Mon, 25 Jul 2022 20:45:29 +0000
+Message-ID: <182862.c1194607582@nixpkgs.nixlore.dev>
+In-Reply-To: <182862@nixpkgs.nixlore.dev>
+References: <182862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182858#issuecomment-1194607517
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#issuecomment-1194607582
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like the python maintainers sometimes use `disabled = pythonNewer "3.10" ` or sometimes like that. Consider consulting the manual about that.
+It’s also a convenient template for packaging Fractal once 5.0.0 releases in the far future.
