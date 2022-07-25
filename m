@@ -1,22 +1,27 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundlerApp: set meta.mainProgram
-Date: Mon, 25 Jul 2022 13:22:24 +0000
-Message-ID: <182816.c1194042864@nixpkgs.nixlore.dev>
-In-Reply-To: <182816@nixpkgs.nixlore.dev>
-References: <182816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanata: init
+Date: Mon, 25 Jul 2022 13:23:34 +0000
+Message-ID: <182756.rc928879800@nixpkgs.nixlore.dev>
+In-Reply-To: <182756.rc928772536@nixpkgs.nixlore.dev>
+References: <182756@nixpkgs.nixlore.dev> <182756.rc928772536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182816#issuecomment-1194042864
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182756#discussion_r928879800
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be good if it could also set version if possible, then it wouldn't be necessary to pass version in `testers.testVersion`:
+> diff --git a/nixos/modules/services/hardware/kanata.nix b/nixos/modules/services/hardware/kanata.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +        SupplementaryGroups = with config.users.groups; [
+> +          input.name
+> +          uinput.name
+> +        ];
+> +      };
+> +      script = ''
+> +        ${cfg.package}/bin/kanata \
+> +          --cfg ${mkConfig keyboard}
 
-```
-    tests.version = testers.testVersion {
-      package = ...;
-      version = (import ./gemset.nix).bolt.version;
-    };
-```
+It will become more complicated in the next version of kanata. I prefer to keep it unchanged.
