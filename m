@@ -1,19 +1,24 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Security fixes
-Date: Mon, 25 Jul 2022 17:33:58 +0000
-Message-ID: <182834.r1049825159@nixpkgs.nixlore.dev>
-In-Reply-To: <182834@nixpkgs.nixlore.dev>
-References: <182834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jc: 1.20.3 -> 1.20.4
+Date: Mon, 25 Jul 2022 17:38:12 +0000
+Message-ID: <182800.r1049830057@nixpkgs.nixlore.dev>
+In-Reply-To: <182800@nixpkgs.nixlore.dev>
+References: <182800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182834#pullrequestreview-1049825159
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182800#pullrequestreview-1049830057
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-For the tiny grub change.
+Result of `nixpkgs-review pr 182800` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+  2 packages built:
+
+- jc (python310Packages.jc)
+- python39Packages.jc
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
