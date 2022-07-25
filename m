@@ -1,8 +1,8 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kmod: drop darwin support
-Date: Mon, 25 Jul 2022 17:57:46 +0000
-Message-ID: <182714.closed.1658771866@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jul 2022 17:59:05 +0000
+Message-ID: <182714.reopened.1658771945@nixpkgs.nixlore.dev>
 In-Reply-To: <182714@nixpkgs.nixlore.dev>
 References: <182714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
