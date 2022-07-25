@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.approvaltests: 5.3.1 -> 5.3.3
-Date: Mon, 25 Jul 2022 08:54:31 +0000
-Message-ID: <182796.patch.8e1af69fa45d@nixpkgs.nixlore.dev>
-In-Reply-To: <182796@nixpkgs.nixlore.dev>
-References: <182796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.32.2 -> 1.32.4
+Date: Mon, 25 Jul 2022 08:55:48 +0000
+Message-ID: <182745.c1193772600@nixpkgs.nixlore.dev>
+In-Reply-To: <182745@nixpkgs.nixlore.dev>
+References: <182745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182796/commits/8e1af69fa45d8588b1a7f3bb22c3e4b9f7b4e3f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182745#issuecomment-1193772600
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/approvaltests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/approvaltests/default.nix b/pkgs/development/python-modules/approvaltests/default.nix
-index 449655c8b75e..55b3cb1cca78 100644
---- a/pkgs/development/python-modules/approvaltests/default.nix
-+++ b/pkgs/development/python-modules/approvaltests/default.nix
-@@ -16,7 +16,7 @@
- }:
- 
- buildPythonPackage rec {
--  version = "5.3.1";
-+  version = "5.3.3";
-   pname = "approvaltests";
-   format = "setuptools";
- 
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "approvals";
-     repo = "ApprovalTests.Python";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-9euZpfCxtGJOfkOB+okXUhp9Ow8AOz3cPfC963BO/h4=";
-+    sha256 = "sha256-lFGwwe8L9hXlzaxcd9pxXin5/NPhCpvM4vFRbeQxZ9U=";
-   };
- 
-   propagatedBuildInputs = [
+@ofborg eval
