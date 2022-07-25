@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] trackma: fix bug with qt build
-Date: Mon, 25 Jul 2022 03:20:46 +0000
-Message-ID: <182746.merged.1658719246@nixpkgs.nixlore.dev>
-In-Reply-To: <182746@nixpkgs.nixlore.dev>
-References: <182746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "backport-action: 0.0.5 -> 0.0.8"
+Date: Mon, 25 Jul 2022 03:30:59 +0000
+Message-ID: <182771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182746
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182771
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 9940968e2d17211eb2bbea76a04b0f9d12c53faa.
+Reverts NixOS/nixpkgs#182724, while regressions related to backport speed are worked out.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182771
+base-commit: 6e6663423988d780011288e26a1ad9ec54db5c63
