@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torpy: init at 1.1.6
-Date: Mon, 25 Jul 2022 13:30:03 +0000
-Message-ID: <180229.rc928886752@nixpkgs.nixlore.dev>
-In-Reply-To: <180229.patch.d8c1d56cd474@nixpkgs.nixlore.dev>
-References: <180229@nixpkgs.nixlore.dev> <180229.patch.d8c1d56cd474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: fix broken listenAddresses example
+Date: Mon, 25 Jul 2022 21:11:57 +0000
+Message-ID: <180148.c1194635624@nixpkgs.nixlore.dev>
+In-Reply-To: <180148@nixpkgs.nixlore.dev>
+References: <180148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180229#discussion_r928886752
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180148#issuecomment-1194635624
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torpy/default.nix b/pkgs/development/python-modules/torpy/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [
-> +    cryptography
-> +    requests
-> +   ];
-> +
-> +  checkInputs = [
-> +    pytest
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    pytestCheckHook
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1026
