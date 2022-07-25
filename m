@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexend: init at 0.pre+date=2022-01-27
-Date: Sun, 24 Jul 2022 15:34:59 +0000
-Message-ID: <178231.merged.1658676899@nixpkgs.nixlore.dev>
-In-Reply-To: <178231@nixpkgs.nixlore.dev>
-References: <178231@nixpkgs.nixlore.dev>
+Subject: Re: Can't change screen resolutions in Plasma
+Date: Mon, 25 Jul 2022 02:03:01 +0000
+Message-ID: <178393.c1193473650@nixpkgs.nixlore.dev>
+In-Reply-To: <178393@nixpkgs.nixlore.dev>
+References: <178393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178231
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178393#issuecomment-1193473650
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb3c76f27366fd2621efacf1daab12e9e2505fcb.
+This is fixed on unstable now.
