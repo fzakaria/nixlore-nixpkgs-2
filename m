@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2022.06.29-19.32.13 -> 2022.07.24-18.25.43
-Date: Mon, 25 Jul 2022 15:02:34 +0000
-Message-ID: <182761.merged.1658761354@nixpkgs.nixlore.dev>
-In-Reply-To: <182761@nixpkgs.nixlore.dev>
-References: <182761@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_harfbuzz:_3.3.2_=E2=86=92_5.0.1?=
+Date: Mon, 25 Jul 2022 15:02:35 +0000
+Message-ID: <182616.c1194168566@nixpkgs.nixlore.dev>
+In-Reply-To: <182616@nixpkgs.nixlore.dev>
+References: <182616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182761
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182616#issuecomment-1194168566
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41a2795b767d0155ac2f3590dce66ffc9637390a.
+Tests build.
