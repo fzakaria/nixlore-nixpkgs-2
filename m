@@ -1,15 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "luizribeiro" <luizribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jd-diff-patch: 1.5.2 -> 1.6.0
-Date: Mon, 25 Jul 2022 01:44:52 +0000
-Message-ID: <182748.merged.1658713492@nixpkgs.nixlore.dev>
-In-Reply-To: <182748@nixpkgs.nixlore.dev>
-References: <182748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soapyrtlsdr: Fix build on Darwin
+Date: Mon, 25 Jul 2022 01:44:58 +0000
+Message-ID: <182763.rc928352459@nixpkgs.nixlore.dev>
+In-Reply-To: <182763.rc928352231@nixpkgs.nixlore.dev>
+References: <182763@nixpkgs.nixlore.dev> <182763.rc928352231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182748
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182763#discussion_r928352459
+X-GitHub-Login: luizribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bebbf089e57dee4ea7dac40364a1505b8ce24c63.
+> diff --git a/pkgs/applications/radio/soapyrtlsdr/default.nix b/pkgs/applications/radio/soapyrtlsdr/default.nix
+> @@ -1,9 +1,9 @@
+>  { lib, stdenv, fetchFromGitHub, cmake, pkg-config
+> -, rtl-sdr, soapysdr
+> +, rtl-sdr, soapysdr, darwin
+
+Cool, will have that fixed. Thanks for the quick review!
