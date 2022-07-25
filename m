@@ -1,27 +1,32 @@
-From: "ADKaster" <ADKaster@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: init at unstable-2022-07-20
-Date: Mon, 25 Jul 2022 16:36:39 +0000
-Message-ID: <182432.rc929085626@nixpkgs.nixlore.dev>
-In-Reply-To: <182432.patch.7c302eb4e5fb@nixpkgs.nixlore.dev>
-References: <182432@nixpkgs.nixlore.dev> <182432.patch.7c302eb4e5fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-07-21
+Date: Mon, 25 Jul 2022 17:03:38 +0000
+Message-ID: <182386.c1194359242@nixpkgs.nixlore.dev>
+In-Reply-To: <182386@nixpkgs.nixlore.dev>
+References: <182386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182432#discussion_r929085626
-X-GitHub-Login: ADKaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386#issuecomment-1194359242
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +    mkdir -p $out/lib/ladybird
-> +    cp -d _deps/lagom-build/*.so* $out/lib/ladybird/
-> +    runHook postInstall
-> +  '';
-> +
-> +  # Patch rpaths
-> +  preFixup = ''
-> +    for f in $out/bin/ladybird $out/lib/ladybird/*.so; do
+> * [ ]  `evolution-data-server`; maintainers: @NixOS/gnome (hmm, seems not synced with our `lib.teams.gnome`, but perhaps Jan will be OK anyway)
+>       [hydra.nixos.org/build/185044078](https://hydra.nixos.org/build/185044078)  (later build hasn't finished yet on Hydra but still fails locally)
 
-This rpath hack and manual install phase should be easy to fix in the upstream repo, is there an accepted Nix process for opening an issue and referencing it in the package file?
+on it... look's like libical isn't building its gir and vapi files
+
+on master
+```
+$ tree ./result1-dev/share
+./result1-dev/share
+├── gir-1.0
+│   ├── ICal-3.0.gir
+│   └── ICalGLib-3.0.gir
+└── vala
+    └── vapi
+        └── libical-glib.vapi
+```
+
+EDIT its because libical needs to be explicitly told to build them
