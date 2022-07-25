@@ -1,36 +1,33 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "doyougnu" <doyougnu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add programs.smartctl.enable option
-Date: Mon, 25 Jul 2022 15:51:46 +0000
-Message-ID: <182824.c1194260918@nixpkgs.nixlore.dev>
-In-Reply-To: <182824@nixpkgs.nixlore.dev>
-References: <182824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 2022-01-07 -> 2022-25-07, add README
+Date: Mon, 25 Jul 2022 15:58:55 +0000
+Message-ID: <182840.c1194278468@nixpkgs.nixlore.dev>
+In-Reply-To: <182840@nixpkgs.nixlore.dev>
+References: <182840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182824#issuecomment-1194260918
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182840#issuecomment-1194278468
+X-GitHub-Login: doyougnu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Can you provide examples of distributions where this is implemented?
-> 
-> Not right now. From prior experience, this type of thing is out of scope from most FHS distributions. (AFAIR, they just tell users to manually tweak permission bits on existing package files.)
-
-I'm pretty sure that no legacy distro encourages manual permission tweaking on files covered by package manager. Doesn't mean that you can't, of course.
-
-> > It seems of quite niche use.
-> 
-> Perhaps. But it seems to be needed for https://gallery.munin-monitoring.org/plugins/munin-2.0/hddtemp_smartctl/ and https://github.com/prometheus-community/node-exporter-textfile-collector-scripts/blob/master/smartmon.py. (Those two I've had first hand experience with.)
-
-A more idiomatic approach would be to add wrapping as a dependency of such derivations, rather that enabling it globally via a module.
-
-> > Also the SUID approach is inherently less secure than adding a rule to security.sudo.extraRules.
-> 
-> Why? (I'm here to learn.)
-
-SUID is a blanket permission granting. The only "authorizing" thing is group membership, having that you basically have root. Sudo allows for more fine-grained and explicit approach: you can tweak users, groups, hosts etc. `capabilities` allow not having full root in the first place, only the needed bits. `smartctl` is not only a monitoring tool, it can change the device (in a potentially destructive way).
-
-> > Is it really needed in nixpkgs?
-> That's what I'm asking the community. I don't have strong opinion.
-
-I'm certainly not convinced, at least in this form.
+clang fails with:
+```
+error: builder for '/nix/store/0zs2ywxp0sx135skdq85pa5cyysnpy27-clang-unstable-2022-25-07.drv' failed with exit code 1;
+       last 10 log lines:
+       > -- Performing Test CXX_SUPPORTS_NO_NESTED_ANON_TYPES_FLAG - Failed
+       > CMake Error at /nix/store/injxx5x98lwqxjy06s2a36xc6kgklrmr-llvm-unstable-2022-25-07-dev/lib/cmake/llvm/TableGen.cmake:10 (message):
+       >   LLVM_TABLEGEN_EXE not set
+       > Call Stack (most recent call first):
+       >   include/clang/Driver/CMakeLists.txt:2 (tablegen)
+       >
+       > 
+       > -- Configuring incomplete, errors occurred!
+       > See also "/build/clang-src-unstable-2022-25-07/clang/build/CMakeFiles/CMakeOutput.log".
+       > See also "/build/clang-src-unstable-2022-25-07/clang/build/CMakeFiles/CMakeError.log".
+       For full logs, run 'nix log /nix/store/0zs2ywxp0sx135skdq85pa5cyysnpy27-clang-unstable-2022-25-07.drv'.
+error: 1 dependencies of derivation '/nix/store/xv921slzis4k53mq3ng99hg6x98w6vjp-clang-tools-unstable-2022-25-07.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/r7wxw81ghq0rbcggrbv854p3q3jvrnpn-mesa-22.1.3.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/8p1ps842isbaapkklsqdj2a81fxhhb87-ghc-shell-for-ghc-buildenv-9.3-0-env.drv' failed to build
+```
