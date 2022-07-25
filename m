@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: 16.15.0 -> 16.15.1
-Date: Sun, 24 Jul 2022 20:11:54 +0000
-Message-ID: <177137.closed.1658693514@nixpkgs.nixlore.dev>
-In-Reply-To: <177137@nixpkgs.nixlore.dev>
-References: <177137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pyqt6: init at 6.3.1
+Date: Mon, 25 Jul 2022 15:15:55 +0000
+Message-ID: <177530.c1194185992@nixpkgs.nixlore.dev>
+In-Reply-To: <177530@nixpkgs.nixlore.dev>
+References: <177530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177137
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177530#issuecomment-1194185992
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+abandoned. sorry guys, i have no more time for this
