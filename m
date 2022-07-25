@@ -1,12 +1,12 @@
 From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuget-to-nix: fallback to default URL for directories
-Date: Mon, 25 Jul 2022 10:32:15 +0000
-Message-ID: <182101.r1049220206@nixpkgs.nixlore.dev>
-In-Reply-To: <182101@nixpkgs.nixlore.dev>
-References: <182101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] omnisharp-roslyn: 1.38.2 -> 1.39.1
+Date: Mon, 25 Jul 2022 10:33:34 +0000
+Message-ID: <182409.r1049223110@nixpkgs.nixlore.dev>
+In-Reply-To: <182409@nixpkgs.nixlore.dev>
+References: <182409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182101#pullrequestreview-1049220206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182409#pullrequestreview-1049223110
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
