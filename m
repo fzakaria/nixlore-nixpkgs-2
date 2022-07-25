@@ -1,43 +1,39 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] os-prober: 1.79 -> 1.81
-Date: Mon, 25 Jul 2022 21:02:23 +0000
-Message-ID: <182865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] os-prober: 1.79 -> 1.81
+Date: Mon, 25 Jul 2022 21:02:24 +0000
+Message-ID: <182865.patch.1068fd4241b7@nixpkgs.nixlore.dev>
+In-Reply-To: <182865@nixpkgs.nixlore.dev>
+References: <182865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182865/commits/1068fd4241b74db7af81edaff891b2012a9e4ae3
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-changes: https://salsa.debian.org/installer-team/os-prober/-/blob/master/debian/changelog
-
-tested with the test
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182865
-base-commit: 063996d2914c0a6b90096354ba16127c09caa300
+ pkgs/tools/misc/os-prober/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/os-prober/default.nix b/pkgs/tools/misc/os-prober/default.nix
+index 7fdbbc1fae65..b38cb81748a6 100644
+--- a/pkgs/tools/misc/os-prober/default.nix
++++ b/pkgs/tools/misc/os-prober/default.nix
+@@ -11,14 +11,14 @@ lvm2        # lvs
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.79";
++  version = "1.81";
+   pname = "os-prober";
+   src = fetchFromGitLab {
+     domain = "salsa.debian.org";
+     owner = "installer-team";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-ntwH5TIA18IOgYPkHMLU0EVykkHs6Z0wseYEPsU0KvQ=";
++    sha256 = "sha256-3FXfGadIcmKp4qn6ZDcOSQHYsUNP2ObL1cJesNle+8A=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
