@@ -1,13 +1,13 @@
-From: "ADKaster" <ADKaster@users.noreply.github.com>
+From: "BertalanD" <BertalanD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ladybird: init at unstable-2022-07-20
-Date: Mon, 25 Jul 2022 18:40:50 +0000
-Message-ID: <182432.rc929187736@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jul 2022 18:41:47 +0000
+Message-ID: <182432.rc929188483@nixpkgs.nixlore.dev>
 In-Reply-To: <182432.rc928272226@nixpkgs.nixlore.dev>
 References: <182432@nixpkgs.nixlore.dev> <182432.rc928272226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182432#discussion_r929187736
-X-GitHub-Login: ADKaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182432#discussion_r929188483
+X-GitHub-Login: BertalanD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # We use patchelf in preFixup
 > +    broken = !gcc11Stdenv.isLinux;
 
-Interesting. It might need -latomic or so.
+It needs to be explicitly linked to libatomic. AArch64 doesn't have all the atomic instructions that x86-64 has, so some operations have to be libcalls.
 
-Hah, someone posted the PR in a serenity discord channel, I'm not sure how they came across it.
+This should be done in upstream Serenity, adding the necessary `target_link_libraries` to `Meta/Lagom/CMakeLists.txt`. If you have a local fix, wanna submit a PR?
