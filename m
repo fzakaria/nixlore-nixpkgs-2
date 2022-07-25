@@ -1,46 +1,42 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pass: add openssh dependency to path
-Date: Mon, 25 Jul 2022 16:54:26 +0000
-Message-ID: <182848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pass: add openssh dependency to path
+Date: Mon, 25 Jul 2022 16:54:27 +0000
+Message-ID: <182848.patch.3fdefecb1075@nixpkgs.nixlore.dev>
+In-Reply-To: <182848@nixpkgs.nixlore.dev>
+References: <182848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182848/commits/3fdefecb10752db6f260cf5721390b35ded49ed8
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 pass git needs openssh when pushing to a remote ssh host.
-
-For me, this fixes the issue where home-manager's `password-store-sync` service crashes with the following message:
-```
-error: cannot run ssh: No such file or directory
-fatal: unable to fork
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182848
-base-commit: f5da53c188aeafb0f092f329350b1099d3d2f62a
+ pkgs/tools/security/pass/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
+index 7468b5dcc8d3..7d214f1649a3 100644
+--- a/pkgs/tools/security/pass/default.nix
++++ b/pkgs/tools/security/pass/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, pkgs, fetchurl, buildEnv
+ , coreutils, findutils, gnugrep, gnused, getopt, git, tree, gnupg, openssl
+-, which, procps , qrencode , makeWrapper, pass, symlinkJoin
++, which, openssh, procps, qrencode, makeWrapper, pass, symlinkJoin
+ 
+ , xclip ? null, xdotool ? null, dmenu ? null
+ , x11Support ? !stdenv.isDarwin , dmenuSupport ? (x11Support || waylandSupport)
+@@ -91,8 +91,9 @@ stdenv.mkDerivation rec {
+     gnused
+     tree
+     which
+-    qrencode
++    openssh
+     procps
++    qrencode
+   ] ++ optional stdenv.isDarwin openssl
+     ++ optional x11Support xclip
+     ++ optional waylandSupport wl-clipboard
