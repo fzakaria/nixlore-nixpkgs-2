@@ -1,27 +1,30 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caffeine-ng: 3.5.1 -> 4.0.2
-Date: Mon, 25 Jul 2022 12:45:57 +0000
-Message-ID: <181628.rc928842886@nixpkgs.nixlore.dev>
-In-Reply-To: <181628.rc928827045@nixpkgs.nixlore.dev>
-References: <181628@nixpkgs.nixlore.dev> <181628.rc928827045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] midi-trigger: init at 0.0.4
+Date: Mon, 25 Jul 2022 13:06:32 +0000
+Message-ID: <182015.rc928862455@nixpkgs.nixlore.dev>
+In-Reply-To: <182015.patch.1afba370b9e3@nixpkgs.nixlore.dev>
+References: <182015@nixpkgs.nixlore.dev> <182015.patch.1afba370b9e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181628#discussion_r928842886
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182015#discussion_r928862455
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/caffeine-ng/default.nix b/pkgs/tools/X11/caffeine-ng/default.nix
-> @@ -1,53 +1,90 @@
+> diff --git a/pkgs/applications/audio/midi-trigger/default.nix b/pkgs/applications/audio/midi-trigger/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
->  
-> -  postPatch = ''
-> -    substituteInPlace caffeine/inhibitors.py \
-> -      --replace 'os.system("xset' 'os.system("${xset}/bin/xset' \
-> -      --replace 'os.system("xautolock' 'os.system("${xautolock}/bin/xautolock' \
-> -      --replace 'os.system("pgrep' 'os.system("${procps}/bin/pgrep' \
-> -      --replace 'os.system("xscreensaver-command' 'os.system("${xscreensaver}/bin/xscreensaver-command'
-> -  '';
+> +  makeFlags = [
+> +    "CXX=cc"
+> +    "BUILD_DIR=."
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p -- "$out/lib/lv2"
+> +    mv -- "$pname".lv2 "$out/lib/lv2"
 
-I did add them in `$PATH` in `gappsWrapperArgs`.
+```suggestion
+    mkdir -p "$out/lib/lv2"
+    mv midi-trigger.lv2 "$out/lib/lv2"
+```
