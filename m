@@ -1,47 +1,42 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "Ian M. Jones" <ian@ianmjones.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wails: 2.0.0-beta.38 -> 2.0.0-beta.42
-Date: Mon, 25 Jul 2022 20:00:09 +0000
-Message-ID: <182860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wails: 2.0.0-beta.38 -> 2.0.0-beta.42
+Date: Mon, 25 Jul 2022 20:00:10 +0000
+Message-ID: <182860.patch.72971389b899@nixpkgs.nixlore.dev>
+In-Reply-To: <182860@nixpkgs.nixlore.dev>
+References: <182860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182860/commits/72971389b899bea45dde198f254faf07438dde16
 X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update Wails app builder to latest version.
-
-Changelogs:
-
-https://github.com/wailsapp/wails/releases/tag/v2.0.0-beta.42
-https://github.com/wailsapp/wails/releases/tag/v2.0.0-beta.39.2
-https://github.com/wailsapp/wails/releases/tag/v2.0.0-beta.39
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182860
-base-commit: a14424e2fe541fd08a95b639b772f08c88080416
+ pkgs/development/tools/wails/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/wails/default.nix b/pkgs/development/tools/wails/default.nix
+index 131bd38d6425..a779c571bf2a 100644
+--- a/pkgs/development/tools/wails/default.nix
++++ b/pkgs/development/tools/wails/default.nix
+@@ -15,16 +15,16 @@
+ 
+ buildGoModule rec {
+   pname = "wails";
+-  version = "2.0.0-beta.38";
++  version = "2.0.0-beta.42";
+ 
+   src = fetchFromGitHub {
+     owner = "wailsapp";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-yZgqdJMc48IKd3fimCWPLNkCdUEeIiQs4Xi4D9f5sHA=";
++    sha256 = "sha256-ZfzaDUUM3W2ZvmLJufeVZ3eK/grvSxbKbsReV7BmcGA=";
+   } + "/v2";
+ 
+-  vendorSha256 = "sha256-tUNOMNQ2NoYvNt2AdKzkMa+oiPNszBjuhs9EgbDVcTU=";
++  vendorSha256 = "sha256-qmj7pZV9VaxWcC7EgbKZOjlDj6/66Qf5d222aj4TViw=";
+ 
+   proxyVendor = true;
+ 
