@@ -1,42 +1,30 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chia: mark as insecure
-Date: Mon, 25 Jul 2022 19:07:27 +0000
-Message-ID: <182855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chia: mark as insecure
+Date: Mon, 25 Jul 2022 19:07:28 +0000
+Message-ID: <182855.patch.6808d5e09dce@nixpkgs.nixlore.dev>
+In-Reply-To: <182855@nixpkgs.nixlore.dev>
+References: <182855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182855/commits/6808d5e09dcee4027ae836965e25dd9660c9f8dc
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A security vulnerability was found internally. The patch will be published tomorrow. until I manage to package it, we should mark the derivation as dangerous.
-https://www.chia.net/2022/07/25/upgrading-the-cat-standard.en.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182855
-base-commit: 9d866de207c748450134f00db8b5f1412f3d2ad5
+ pkgs/applications/blockchains/chia/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
+index e8527559c3af..29bb129d7f6a 100644
+--- a/pkgs/applications/blockchains/chia/default.nix
++++ b/pkgs/applications/blockchains/chia/default.nix
+@@ -87,6 +87,7 @@ let chia = python3Packages.buildPythonApplication rec {
+   meta = with lib; {
+     homepage = "https://www.chia.net/";
+     description = "Chia is a modern cryptocurrency built from scratch, designed to be efficient, decentralized, and secure.";
++    knownVulnerabilities = [ "CVE-2022-36447" ];
+     license = with licenses; [ asl20 ];
+     maintainers = teams.chia.members;
+     platforms = platforms.all;
