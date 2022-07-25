@@ -1,12 +1,12 @@
 From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ladybird: init at unstable-2022-07-20
-Date: Mon, 25 Jul 2022 18:21:45 +0000
-Message-ID: <182432.rc929172941@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jul 2022 18:24:31 +0000
+Message-ID: <182432.rc929175019@nixpkgs.nixlore.dev>
 In-Reply-To: <182432.rc928272226@nixpkgs.nixlore.dev>
 References: <182432@nixpkgs.nixlore.dev> <182432.rc928272226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182432#discussion_r929172941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182432#discussion_r929175019
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # We use patchelf in preFixup
 > +    broken = !gcc11Stdenv.isLinux;
 
-@MacDue good to know! I already tried to build on aarch64 and it failed (can't remember the error). I'll retry periodically and update `platforms` when it builds
+By the way, out of curiosity, how did you and @ADKaster find this pr? I didn't advertise it on any serenityos channel yet
