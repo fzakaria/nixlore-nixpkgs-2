@@ -1,24 +1,15 @@
-From: "gekoke" <gekoke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: md-to-pdf
-Date: Mon, 25 Jul 2022 13:00:55 +0000
-Message-ID: <182815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidenv: fix android ndk
+Date: Mon, 25 Jul 2022 13:09:29 +0000
+Message-ID: <182697.merged.1658754569@nixpkgs.nixlore.dev>
+In-Reply-To: <182697@nixpkgs.nixlore.dev>
+References: <182697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182815
-X-GitHub-Login: gekoke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182697
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A simple and hackable CLI tool for converting markdown to pdf.
-
-**Metadata**
-
-* homepage URL: https://github.com/simonhaenisch/md-to-pdf
-* source URL: https://github.com/simonhaenisch/md-to-pdf
-* license: MIT
-* platforms: unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/182815
+Merged into master as cd56fc47c63c08507d27ac4fdf2acde6337747ee.
