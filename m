@@ -1,67 +1,39 @@
-From: "collinarnett" <collinarnett@users.noreply.github.com>
+From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libvirtd: "Cannot find 'parted' in path" when creating volume
-Date: Mon, 25 Jul 2022 15:19:33 +0000
-Message-ID: <182835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] navi: 2.19.0 -> 2.20.1
+Date: Mon, 25 Jul 2022 15:22:46 +0000
+Message-ID: <182836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182835
-X-GitHub-Login: collinarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182836
+X-GitHub-Login: jakobneufeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When attempting to create a volume on a physical node pool parted is not found.
+###### Description of changes
 
-```console
-$ sudo virsh vol-create-as nvme0n1 nixos-unstable 1863GB
-error: Failed to create vol nixos-unstable
-error: Cannot find 'parted' in path: No such file or directory
-```
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-Create a physical disk node pool.
-Attempt to create a volume using that node pool.
-```
-sudo virsh vol-create-as nvme0n1 nixos-unstable 1863GB
-```
-In this case I have created a node pool called `nvme0n1` and I am attempting to create a volume called `nixos-unstable`
-
-### Expected behavior
-Volume is created normally.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-I have tried to add parted manually using and overriding the package in the libvirtd module:
-```nix
-  libvirt = pkgs.libvirt.overrideAttrs (old: {
-    buildInputs = old.buildInputs ++ [ pkgs.parted ];
-  });
-```
-but this did not fix the issue.
-
-
-### Notify maintainers
-@fpletz 
-@globin
-@lovesegfault
-
-### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m
-∙ "
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.53, NixOS, 22.11 (Raccoon)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(collin): `""`
- - channels(root): `"nixos-21.11.335130.386234e2a61"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/182835
+GitHub: https://github.com/NixOS/nixpkgs/pull/182836
+base-commit: 41a2795b767d0155ac2f3590dce66ffc9637390a
