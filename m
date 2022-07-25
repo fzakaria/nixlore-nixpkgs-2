@@ -1,29 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using `cargo build` returns linker cc not found
-Date: Mon, 25 Jul 2022 14:39:03 +0000
-Message-ID: <182812.c1194137923@nixpkgs.nixlore.dev>
-In-Reply-To: <182812@nixpkgs.nixlore.dev>
-References: <182812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add programs.smartctl.enable option
+Date: Mon, 25 Jul 2022 14:39:53 +0000
+Message-ID: <182824.c1194138863@nixpkgs.nixlore.dev>
+In-Reply-To: <182824@nixpkgs.nixlore.dev>
+References: <182824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182812#issuecomment-1194137923
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182824#issuecomment-1194138863
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would always use `nix-shell` over installing gcc in in `environment.systemPackages`, because you won't be able to find added libraries/header files otherwise. You don't need to pass `gcc` to nix-shell, it is included in stdenv:
-
-```
-nix-shell -p rustc cargo
-```
-
-will give you compiler + linker.
-
-```
-nix-shell -p cargo rustc --run 'cargo build'
-```
-
-will also run the build command in this environment in just one line.
-
-This article explains how the c infrastructure in nix differs from other systems: https://nixos.wiki/wiki/C
+Can you provide examples of distributions where this is implemented? It seems of quite niche use. Also the SUID approach is inherently less secure than adding a rule to `security.sudo.extraRules`. Is it really needed in nixpkgs?
