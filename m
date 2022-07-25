@@ -1,23 +1,27 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: 0.15.0 -> 0.16.0
-Date: Mon, 25 Jul 2022 11:23:26 +0000
-Message-ID: <182804.r1049300348@nixpkgs.nixlore.dev>
-In-Reply-To: <182804@nixpkgs.nixlore.dev>
-References: <182804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanata: init
+Date: Mon, 25 Jul 2022 11:25:04 +0000
+Message-ID: <182756.rc928772536@nixpkgs.nixlore.dev>
+In-Reply-To: <182756.patch.b6617bb59438@nixpkgs.nixlore.dev>
+References: <182756@nixpkgs.nixlore.dev> <182756.patch.b6617bb59438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182804#pullrequestreview-1049300348
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182756#discussion_r928772536
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/hardware/kanata.nix b/nixos/modules/services/hardware/kanata.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +        SupplementaryGroups = with config.users.groups; [
+> +          input.name
+> +          uinput.name
+> +        ];
+> +      };
+> +      script = ''
+> +        ${cfg.package}/bin/kanata \
+> +          --cfg ${mkConfig keyboard}
 
-Result of `nixpkgs-review pr 182804` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- headscale
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+this is simple enough to be done in `ExecStart`, without having to fork a shell for each service
