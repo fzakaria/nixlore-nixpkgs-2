@@ -1,17 +1,15 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gopass: switch to go_1_18_3
-Date: Mon, 25 Jul 2022 14:50:28 +0000
-Message-ID: <182327.c1194151798@nixpkgs.nixlore.dev>
-In-Reply-To: <182327@nixpkgs.nixlore.dev>
-References: <182327@nixpkgs.nixlore.dev>
+Subject: Re: gopass fails to build on current master
+Date: Mon, 25 Jul 2022 14:53:30 +0000
+Message-ID: <182440.c1194155664@nixpkgs.nixlore.dev>
+In-Reply-To: <182440@nixpkgs.nixlore.dev>
+References: <182440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182327#issuecomment-1194151798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182440#issuecomment-1194155664
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If waiting for the next staging cycle isn't acceptable
-
-I think waiting for go 1.18.5 is OK, I've just added `nixos-22.05` input to my flake configuration and got gopass working, while having all other packages from `nixos-unstable`.
+As a workaround, I suggest to use gopass from `nixos-22.05` while Go 1.18.5 is not released.
