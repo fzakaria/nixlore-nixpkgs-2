@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.vallox-websocket-api: 2.11.0 -> 2.12.0
-Date: Mon, 25 Jul 2022 15:51:33 +0000
-Message-ID: <182842.patch.b5c72110b652@nixpkgs.nixlore.dev>
-In-Reply-To: <182842@nixpkgs.nixlore.dev>
-References: <182842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add programs.smartctl.enable option
+Date: Mon, 25 Jul 2022 15:51:46 +0000
+Message-ID: <182824.c1194260918@nixpkgs.nixlore.dev>
+In-Reply-To: <182824@nixpkgs.nixlore.dev>
+References: <182824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182842/commits/b5c72110b652e6123b4eae5c95a6df682101e47b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182824#issuecomment-1194260918
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vallox-websocket-api/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > Can you provide examples of distributions where this is implemented?
+> 
+> Not right now. From prior experience, this type of thing is out of scope from most FHS distributions. (AFAIR, they just tell users to manually tweak permission bits on existing package files.)
 
-diff --git a/pkgs/development/python-modules/vallox-websocket-api/default.nix b/pkgs/development/python-modules/vallox-websocket-api/default.nix
-index 53af2f0dd9fc..821dbb19e635 100644
---- a/pkgs/development/python-modules/vallox-websocket-api/default.nix
-+++ b/pkgs/development/python-modules/vallox-websocket-api/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "vallox-websocket-api";
--  version = "2.11.0";
-+  version = "2.12.0";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -19,8 +19,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "yozik04";
-     repo = "vallox_websocket_api";
--    rev = version;
--    hash = "sha256-wZiPrPl9ESp43PFdRPvqB2nOg+ogfaArunZOR3Q9cvs=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-Ibp+oAd6q8Vu9V+TaLzlPbWIDheFUjCyW83Hg4Ztw20=";
-   };
- 
-   propagatedBuildInputs = [
+I'm pretty sure that no legacy distro encourages manual permission tweaking on files covered by package manager. Doesn't mean that you can't, of course.
+
+> > It seems of quite niche use.
+> 
+> Perhaps. But it seems to be needed for https://gallery.munin-monitoring.org/plugins/munin-2.0/hddtemp_smartctl/ and https://github.com/prometheus-community/node-exporter-textfile-collector-scripts/blob/master/smartmon.py. (Those two I've had first hand experience with.)
+
+A more idiomatic approach would be to add wrapping as a dependency of such derivations, rather that enabling it globally via a module.
+
+> > Also the SUID approach is inherently less secure than adding a rule to security.sudo.extraRules.
+> 
+> Why? (I'm here to learn.)
+
+SUID is a blanket permission granting. The only "authorizing" thing is group membership, having that you basically have root. Sudo allows for more fine-grained and explicit approach: you can tweak users, groups, hosts etc. `capabilities` allow not having full root in the first place, only the needed bits. `smartctl` is not only a monitoring tool, it can change the device (in a potentially destructive way).
+
+> > Is it really needed in nixpkgs?
+> That's what I'm asking the community. I don't have strong opinion.
+
+I'm certainly not convinced, at least in this form.
