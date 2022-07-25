@@ -1,43 +1,131 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svdtools: 0.1.23 -> 0.2.5
-Date: Mon, 25 Jul 2022 14:57:42 +0000
-Message-ID: <182833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svdtools: 0.1.23 -> 0.2.5
+Date: Mon, 25 Jul 2022 14:57:43 +0000
+Message-ID: <182833.patch.59ee57505a44@nixpkgs.nixlore.dev>
+In-Reply-To: <182833@nixpkgs.nixlore.dev>
+References: <182833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182833/commits/59ee57505a44d179b85fbd9f2e8b77a04f038afb
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-svdtools was rewritten in rust for v0.2
-
-[svdtools](https://github.com/stm32-rs/svdtools) is a set of tools to handle vendor-supplied, often buggy [SVD files](https://www.keil.com/pack/doc/CMSIS/SVD/html/index.html).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182833
-base-commit: 39a53986576f5b0482206b21f6c84e2dae4857de
+ .../development/embedded/svdtools/default.nix | 24 ++++++++++
+ .../python-modules/svdtools/default.nix       | 46 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ pkgs/top-level/python-packages.nix            |  2 -
+ 4 files changed, 25 insertions(+), 49 deletions(-)
+ create mode 100644 pkgs/development/embedded/svdtools/default.nix
+ delete mode 100644 pkgs/development/python-modules/svdtools/default.nix
+
+diff --git a/pkgs/development/embedded/svdtools/default.nix b/pkgs/development/embedded/svdtools/default.nix
+new file mode 100644
+index 000000000000..7d5f62c55aa2
+--- /dev/null
++++ b/pkgs/development/embedded/svdtools/default.nix
+@@ -0,0 +1,24 @@
++{ lib
++, rustPlatform
++, fetchCrate
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "svdtools";
++  version = "0.2.5";
++
++  src = fetchCrate {
++    inherit version pname;
++    sha256 = "sha256-tN1GC4tQXyaA8bgq7wB/NZEdO14p/0f8BXtgTk6aOzg=";
++  };
++
++  cargoSha256 = "sha256-puaveP9a11rlGgsguCfueYXfYSd7Xew8ZRGeDP8WrSI=";
++
++  meta = with lib; {
++    description = "Tools to handle vendor-supplied, often buggy SVD files";
++    homepage = "https://github.com/stm32-rs/svdtools";
++    changelog = "https://github.com/stm32-rs/svdtools/blob/v${version}/CHANGELOG-rust.md";
++    license = with licenses; [ asl20 /* or */ mit ];
++    maintainers = with maintainers; [ newam ];
++  };
++}
+diff --git a/pkgs/development/python-modules/svdtools/default.nix b/pkgs/development/python-modules/svdtools/default.nix
+deleted file mode 100644
+index 21e6a143ce7e..000000000000
+--- a/pkgs/development/python-modules/svdtools/default.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, pythonOlder
+-, fetchPypi
+-, braceexpand
+-, click
+-, pyyaml
+-, lxml
+-, pytestCheckHook
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "svdtools";
+-  version = "0.1.23";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.8";
+-
+-  src = fetchPypi {
+-    inherit version pname;
+-    hash = "sha256-LuursRuUZEDLbk9Wbnq/S0dsZHbzIJo1YCSVFMUoiog=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    braceexpand
+-    click
+-    pyyaml
+-    lxml
+-  ];
+-
+-  checkInputs = [
+-    pytestCheckHook
+-  ];
+-
+-  pythonImportsCheck = [
+-    "svdtools"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Python package to handle vendor-supplied, often buggy SVD files";
+-    homepage = "https://github.com/stm32-rs/svdtools";
+-    changelog = "https://github.com/stm32-rs/svdtools/blob/v${version}/CHANGELOG-python.md";
+-    license = with licenses; [ asl20 /* or */ mit ];
+-    maintainers = with maintainers; [ newam ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e8eb00942be8..463aadccd34d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14387,7 +14387,7 @@ with pkgs;
+ 
+   svd2rust = callPackage ../development/tools/rust/svd2rust { };
+ 
+-  svdtools = with python3Packages; toPythonApplication svdtools;
++  svdtools = callPackage ../development/embedded/svdtools { };
+ 
+   swift = callPackage ../development/compilers/swift { };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f0ce1547508a..10ee4cadea0b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10338,8 +10338,6 @@ in {
+ 
+   suseapi = callPackage ../development/python-modules/suseapi { };
+ 
+-  svdtools = callPackage ../development/python-modules/svdtools { };
+-
+   svg2tikz = callPackage ../development/python-modules/svg2tikz { };
+ 
+   svglib = callPackage ../development/python-modules/svglib { };
