@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ezemtsov" <ezemtsov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: 2.34-210 -> 2.35-163
-Date: Mon, 25 Jul 2022 08:53:14 +0000
-Message-ID: <182538.c1193770131@nixpkgs.nixlore.dev>
-In-Reply-To: <182538@nixpkgs.nixlore.dev>
-References: <182538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuget-to-nix: fallback to default URL for directories
+Date: Mon, 25 Jul 2022 09:00:05 +0000
+Message-ID: <182101.c1193776665@nixpkgs.nixlore.dev>
+In-Reply-To: <182101@nixpkgs.nixlore.dev>
+References: <182101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182538#issuecomment-1193770131
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182101#issuecomment-1193776665
+X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra jobset, as requested through matrix: https://hydra.nixos.org/jobset/nixpkgs/pr-182538-glibc-2.35
+@IvarWithoutBones done
