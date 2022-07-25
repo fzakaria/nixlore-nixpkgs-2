@@ -1,17 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitaly: fix ldflags
-Date: Mon, 25 Jul 2022 23:29:39 +0000
-Message-ID: <182888.r1050191114@nixpkgs.nixlore.dev>
-In-Reply-To: <182888@nixpkgs.nixlore.dev>
-References: <182888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cypress: 10.2.0 -> 10.3.1
+Date: Mon, 25 Jul 2022 23:29:59 +0000
+Message-ID: <182869.c1194767866@nixpkgs.nixlore.dev>
+In-Reply-To: <182869@nixpkgs.nixlore.dev>
+References: <182869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182888#pullrequestreview-1050191114
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182869#issuecomment-1194767866
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+Please take a look at the failing ofborg build
