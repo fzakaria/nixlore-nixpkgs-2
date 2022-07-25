@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metabase: only require jdk11_headless to reduce closure size
-Date: Mon, 25 Jul 2022 15:47:35 +0000
-Message-ID: <179744.merged.1658764055@nixpkgs.nixlore.dev>
-In-Reply-To: <179744@nixpkgs.nixlore.dev>
-References: <179744@nixpkgs.nixlore.dev>
+Subject: Re: kexec-tools fails to cross-compile for powerpc64
+Date: Mon, 25 Jul 2022 17:39:32 +0000
+Message-ID: <179714.c1194399619@nixpkgs.nixlore.dev>
+In-Reply-To: <179714@nixpkgs.nixlore.dev>
+References: <179714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179744
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179714#issuecomment-1194399619
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5da53c188aeafb0f092f329350b1099d3d2f62a.
+Great to hear! Please do tag me. I can't promise I'll have time to review them but I would certainly like to follow along.
