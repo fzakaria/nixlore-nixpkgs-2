@@ -1,17 +1,15 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2022.06.29-19.32.13 -> 2022.07.24-18.25.43
-Date: Mon, 25 Jul 2022 01:44:11 +0000
-Message-ID: <182761.r1048733253@nixpkgs.nixlore.dev>
-In-Reply-To: <182761@nixpkgs.nixlore.dev>
-References: <182761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jd-diff-patch: 1.5.2 -> 1.6.0
+Date: Mon, 25 Jul 2022 01:44:52 +0000
+Message-ID: <182748.merged.1658713492@nixpkgs.nixlore.dev>
+In-Reply-To: <182748@nixpkgs.nixlore.dev>
+References: <182748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182761#pullrequestreview-1048733253
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182748
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+Merged into master as bebbf089e57dee4ea7dac40364a1505b8ce24c63.
