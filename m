@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 0.1.2 -> 0.1.4
-Date: Mon, 25 Jul 2022 19:18:38 +0000
-Message-ID: <182488.closed.1658776718@nixpkgs.nixlore.dev>
-In-Reply-To: <182488@nixpkgs.nixlore.dev>
-References: <182488@nixpkgs.nixlore.dev>
+Subject: Re: bottles: Add an override for the wine package used
+Date: Mon, 25 Jul 2022 20:05:30 +0000
+Message-ID: <182540.c1194563470@nixpkgs.nixlore.dev>
+In-Reply-To: <182540@nixpkgs.nixlore.dev>
+References: <182540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182488
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182540#issuecomment-1194563470
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+very nice! thanks.
