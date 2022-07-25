@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pex: 2.1.99 -> 2.1.100
-Date: Mon, 25 Jul 2022 02:11:12 +0000
-Message-ID: <182766.patch.09bfd170e066@nixpkgs.nixlore.dev>
-In-Reply-To: <182766@nixpkgs.nixlore.dev>
-References: <182766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soapyrtlsdr: Fix build on Darwin
+Date: Mon, 25 Jul 2022 02:13:26 +0000
+Message-ID: <182763.r1048744695@nixpkgs.nixlore.dev>
+In-Reply-To: <182763@nixpkgs.nixlore.dev>
+References: <182763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182766/commits/09bfd170e066ec58f1daa0e7d57a24730d9ba6fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182763#pullrequestreview-1048744695
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
-index 495af838487e..55a596e7ecb8 100644
---- a/pkgs/development/python-modules/pex/default.nix
-+++ b/pkgs/development/python-modules/pex/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "pex";
--  version = "2.1.99";
-+  version = "2.1.100";
-   format = "flit";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-P+r0JOSVwIVWkQROvsbpUocwB4x0HrVyy9oY9CdNj6s=";
-+    hash = "sha256-CEYoP55w/Zq7RI1u8sbY9vjqDjT9jSIzDuoRIMmxlfY=";
-   };
- 
-   nativeBuildInputs = [
+Result of `nixpkgs-review pr 182763` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- soapyrtlsdr
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
