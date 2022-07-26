@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emscripten: 3.1.15 -> 3.1.17
-Date: Tue, 26 Jul 2022 19:30:31 +0000
-Message-ID: <182124.merged.1658863831@nixpkgs.nixlore.dev>
-In-Reply-To: <182124@nixpkgs.nixlore.dev>
-References: <182124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freshBootstrapTools: rename from stdenvBootstrapTools
+Date: Tue, 26 Jul 2022 21:30:26 +0000
+Message-ID: <182058.c1196002656@nixpkgs.nixlore.dev>
+In-Reply-To: <182058@nixpkgs.nixlore.dev>
+References: <182058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182124
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182058#issuecomment-1196002656
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 736655938397803afe9bc2630c8a5d30bcf57f93.
+> > Is your suggestion to not rename the package and make it work? Or have an eval to fail loudly? (that would still require a rename).
+> 
+> Having it fail loudly and then changing the name to unfail it sounds great.
+
+Added a `pkgs/top-level/release.nix: disallow symbol clash between 'pkgs' and local jobs` change. When applied on `master` it fails as:
+
+```
+$ nix repl ./release.nix
+error: jobs: Unexpected attribute collision between 'jobs' and 'pkgs': stdenvBootstrapTools
+```
+
+> I'm still astonished that Hydra doesn't send notifications of any kind [and people seem to be okay with that](https://github.com/NixOS/nixpkgs/pull/168650#issuecomment-1188269844). That is pretty demotivating.
+
+That's probably worth discussing with infrastrusture team. Maybe in https://github.com/NixOS/nixos-org-configurations/issues/51? I personally would prefer an RSS feed for package state changes I care about. I don't trust email delivery.
