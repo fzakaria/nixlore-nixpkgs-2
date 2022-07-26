@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nnn:_4.5_=E2=86=92_4.6?=
-Date: Tue, 26 Jul 2022 23:34:30 +0000
-Message-ID: <183006.merged.1658878470@nixpkgs.nixlore.dev>
-In-Reply-To: <183006@nixpkgs.nixlore.dev>
-References: <183006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ctop: init
+Date: Tue, 26 Jul 2022 23:34:48 +0000
+Message-ID: <183032.c1196097595@nixpkgs.nixlore.dev>
+In-Reply-To: <183032@nixpkgs.nixlore.dev>
+References: <183032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183006
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183032#issuecomment-1196097595
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e65697f7a1ec0f6123b1c0f2ce4f6de26da5efab.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1032
