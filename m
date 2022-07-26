@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update macOS SDK
-Date: Sun, 24 Jul 2022 13:20:06 +0000
-Message-ID: <101229.c1193317254@nixpkgs.nixlore.dev>
-In-Reply-To: <101229@nixpkgs.nixlore.dev>
-References: <101229@nixpkgs.nixlore.dev>
+Subject: Re: 20.03 -> 20.09 regression: unable to deploy new (20.09) configuration due to initrd secrets of previous (20.03) configuration
+Date: Tue, 26 Jul 2022 01:52:15 +0000
+Message-ID: <101462.c1194879661@nixpkgs.nixlore.dev>
+In-Reply-To: <101462@nixpkgs.nixlore.dev>
+References: <101462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101229#issuecomment-1193317254
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101462#issuecomment-1194879661
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So we probably need to wait until this issue is fixed: #101229
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I think you did.
+https://discourse.nixos.org/t/early-boot-remote-decryption/16146/10
