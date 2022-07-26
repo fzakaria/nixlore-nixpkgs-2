@@ -1,66 +1,41 @@
-From: "Manuel Mendez" <git@i.m.mmlb.dev>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdlv: init at 1.8.0
-Date: Tue, 26 Jul 2022 00:35:29 +0000
-Message-ID: <182899.patch.a1d5c22e959a@nixpkgs.nixlore.dev>
-In-Reply-To: <182899@nixpkgs.nixlore.dev>
-References: <182899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tcat: init at 1.0.0
+Date: Tue, 26 Jul 2022 00:37:06 +0000
+Message-ID: <182900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182899/commits/a1d5c22e959a2422ff96f0aaf83068dd40a73317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182900
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gdlv/default.nix | 25 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  4 ++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/tools/gdlv/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/tools/gdlv/default.nix b/pkgs/development/tools/gdlv/default.nix
-new file mode 100644
-index 000000000000..55e44238b495
---- /dev/null
-+++ b/pkgs/development/tools/gdlv/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, stdenv, buildGoModule, fetchFromGitHub, OpenGL }:
-+
-+buildGoModule rec {
-+  pname = "gdlv";
-+  version = "1.8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "aarzilli";
-+    repo = "gdlv";
-+    rev = "v${version}";
-+    sha256 = "sha256-G1/Wbz836yfGZ/1ArICrNbWU6eh4SHXDmo4FKkjUszY=";
-+  };
-+
-+  vendorSha256 = null;
-+  subPackages = ".";
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [ OpenGL ];
-+
-+  meta = with lib; {
-+    description = "GUI frontend for Delve";
-+    homepage = "https://github.com/aarzilli/gdlv";
-+    maintainers = with maintainers; [ mmlb ];
-+    license = licenses.gpl3;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 12998682665a..f7cbe41044c9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24844,6 +24844,10 @@ with pkgs;
- 
-   ginkgo = callPackage ../development/tools/ginkgo { };
- 
-+  gdlv = callPackage ../development/tools/gdlv {
-+    inherit (darwin.apple_sdk.frameworks) OpenGL;
-+  };
-+
-   go-bindata = callPackage ../development/tools/go-bindata { };
- 
-   go-bindata-assetfs = callPackage ../development/tools/go-bindata-assetfs { };
+`tcat` works much like `cat` but aligns the output on a grid.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182900
+base-commit: 403bfc5a5cc9c8843651bc309b14633fb1e7e1d3
