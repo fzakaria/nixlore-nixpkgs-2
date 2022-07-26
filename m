@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ps3-disc-dumper: init at 3.2.3
-Date: Tue, 26 Jul 2022 19:27:25 +0000
-Message-ID: <182972.rc930337386@nixpkgs.nixlore.dev>
-In-Reply-To: <182972.patch.d4ebb556546b@nixpkgs.nixlore.dev>
-References: <182972@nixpkgs.nixlore.dev> <182972.patch.d4ebb556546b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal-next: init at unstable-2022-07-10
+Date: Tue, 26 Jul 2022 19:34:40 +0000
+Message-ID: <182862.rc930342764@nixpkgs.nixlore.dev>
+In-Reply-To: <182862.rc929435006@nixpkgs.nixlore.dev>
+References: <182862@nixpkgs.nixlore.dev> <182862.rc929435006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182972#discussion_r930337386
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#discussion_r930342764
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/games/ps3-disc-dumper/default.nix b/pkgs/tools/games/ps3-disc-dumper/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
+> @@ -0,0 +1,78 @@
 > [...]
+> +  cargoDeps = rustPlatform.fetchCargoTarball {
+> +    inherit (finalAttrs) src;
+> +    hash = "sha256-2mE26ES+fYSWdfMr8uTsX2VVGTNMDQ9MXEk5E/L95UI=";
+> +  };
 > +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/13xforever/ps3-disc-dumper";
-> +    description = "A handy utility to make decrypted PS3 disc dumps";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ evanjs ];
-> +    platforms = with platforms; linux;
-> +    mainProgram = "ps3-disc-dumper";
+> +  nativeBuildInputs = [
+> +    glib
+> +    gtk4
 
-```suggestion
-```
-
-that should be the default
+Well, `strictDeps = true` makes it display a broken icon, while a missing `gtk4` just makes it show the default icon, and otherwise it shows a low-resolution icon.
