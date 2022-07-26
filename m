@@ -1,37 +1,87 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [22.05] bear: 3.0.14 -> 3.0.19 -> 3.0.20
-Date: Tue, 26 Jul 2022 03:47:28 +0000
-Message-ID: <182911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bear: 3.0.14 -> 3.0.19
+Date: Tue, 26 Jul 2022 03:47:29 +0000
+Message-ID: <182911.patch.127097965585@nixpkgs.nixlore.dev>
+In-Reply-To: <182911@nixpkgs.nixlore.dev>
+References: <182911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182911/commits/127097965585dbf53945b5be64578adcd4251c4c
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 18155c86ce89abf267989a95bc43d4a2962ce6cf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182911
-base-commit: 003fd7c074f9fbda4d4c80ed02527addb4b0b154
+ .../tools/build-managers/bear/default.nix     |  4 +--
+ .../bear/no-double-relative.patch             | 35 +++++++++++--------
+ 2 files changed, 22 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/bear/default.nix b/pkgs/development/tools/build-managers/bear/default.nix
+index 21f7512588c0..e636f938c776 100644
+--- a/pkgs/development/tools/build-managers/bear/default.nix
++++ b/pkgs/development/tools/build-managers/bear/default.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bear";
+-  version = "3.0.14";
++  version = "3.0.19";
+ 
+   src = fetchFromGitHub {
+     owner = "rizsotto";
+     repo = pname;
+     rev = version;
+-    sha256 = "0qy96dyd29bjvfhi46y30hli5cvshw8am0spvcv9v43660wbczd7";
++    sha256 = "sha256-Jj38dmzr8NDDMercfWyJrMFxGBSExCGPeG2IVEtnSxY=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+diff --git a/pkgs/development/tools/build-managers/bear/no-double-relative.patch b/pkgs/development/tools/build-managers/bear/no-double-relative.patch
+index 257c7ffea38f..e8087feb1afb 100644
+--- a/pkgs/development/tools/build-managers/bear/no-double-relative.patch
++++ b/pkgs/development/tools/build-managers/bear/no-double-relative.patch
+@@ -1,22 +1,27 @@
+-diff --git i/source/config.h.in w/source/config.h.in
+-index ffcce3a..0caba6d 100644
+---- i/source/config.h.in
+-+++ w/source/config.h.in
+-@@ -107,7 +107,7 @@ namespace cmd {
++diff --git a/source/config.h.in b/source/config.h.in
++index 6b659c2..f7bdf22 100644
++--- a/source/config.h.in
+++++ b/source/config.h.in
++@@ -108,8 +108,8 @@ namespace cmd {
+      }
+  
+      namespace wrapper {
+--        constexpr char DEFAULT_PATH[] = "@ROOT_INSTALL_PREFIX@/@PRIVATE_INSTALLDIR@/wrapper";
+-+        constexpr char DEFAULT_PATH[] = "@PRIVATE_INSTALLDIR@/wrapper";
+-         constexpr char DEFAULT_DIR_PATH[] = "@ROOT_INSTALL_PREFIX@/@PRIVATE_INSTALLDIR@/wrapper.d";
++-        constexpr char DEFAULT_PATH[] = "@ROOT_INSTALL_PREFIX@/@CMAKE_INSTALL_LIBDIR@/bear/wrapper";
++-        constexpr char DEFAULT_DIR_PATH[] = "@ROOT_INSTALL_PREFIX@/@CMAKE_INSTALL_LIBDIR@/bear/wrapper.d";
+++        constexpr char DEFAULT_PATH[] = "@CMAKE_INSTALL_LIBDIR@/bear/wrapper";
+++        constexpr char DEFAULT_DIR_PATH[] = "@CMAKE_INSTALL_LIBDIR@/bear/wrapper.d";
+  
+          constexpr char FLAG_VERBOSE[] = "--verbose";
+-@@ -120,7 +120,7 @@ namespace cmd {
+-     }
+- 
+-     namespace library {
+--        constexpr char DEFAULT_PATH[] = "@ROOT_INSTALL_PREFIX@/@PRIVATE_INSTALLDIR@/@CMAKE_SHARED_LIBRARY_PREFIX@exec@CMAKE_SHARED_LIBRARY_SUFFIX@";
+-+        constexpr char DEFAULT_PATH[] = "@PRIVATE_INSTALLDIR@/@CMAKE_SHARED_LIBRARY_PREFIX@exec@CMAKE_SHARED_LIBRARY_SUFFIX@";
+- 
++         constexpr char FLAG_DESTINATION[] = "--destination";
++@@ -134,9 +134,9 @@ namespace cmd {
++         // And use the `libexec.so` path default value with a single path,
++         // that matches both. (The match can be achieved by the $LIB token
++         // expansion from the dynamic loader. See `man ld.so` for more.)
++-        constexpr char DEFAULT_PATH[] = "@ROOT_INSTALL_PREFIX@/$LIB/bear/@CMAKE_SHARED_LIBRARY_PREFIX@exec@CMAKE_SHARED_LIBRARY_SUFFIX@";
+++        constexpr char DEFAULT_PATH[] = "$LIB/bear/@CMAKE_SHARED_LIBRARY_PREFIX@exec@CMAKE_SHARED_LIBRARY_SUFFIX@";
++ #else
++-        constexpr char DEFAULT_PATH[] = "@ROOT_INSTALL_PREFIX@/@CMAKE_INSTALL_LIBDIR@/bear/@CMAKE_SHARED_LIBRARY_PREFIX@exec@CMAKE_SHARED_LIBRARY_SUFFIX@";
+++        constexpr char DEFAULT_PATH[] = "@CMAKE_INSTALL_LIBDIR@/bear/@CMAKE_SHARED_LIBRARY_PREFIX@exec@CMAKE_SHARED_LIBRARY_SUFFIX@";
++ #endif
+          constexpr char KEY_REPORTER[] = "INTERCEPT_REPORT_COMMAND";
+          constexpr char KEY_DESTINATION[] = "INTERCEPT_REPORT_DESTINATION";
