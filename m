@@ -1,40 +1,81 @@
-From: "YisuiDenghua" <YisuiDenghua@users.noreply.github.com>
+From: "YisuiDenghua" <bileiner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hyfetch: init at 1.1.2
-Date: Tue, 26 Jul 2022 09:34:48 +0000
-Message-ID: <182944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hyfetch: init at 1.1.2
+Date: Tue, 26 Jul 2022 09:34:49 +0000
+Message-ID: <182944.patch.ec00575864be@nixpkgs.nixlore.dev>
+In-Reply-To: <182944@nixpkgs.nixlore.dev>
+References: <182944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182944/commits/ec00575864be89fc9151ac722f286efec3477499
 X-GitHub-Login: YisuiDenghua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Added [HyFetch](https://github.com/hykilpikonna/hyfetch) package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/182944
-base-commit: 9da9722e432e40d877e07cdee44e896ae426f874
+ pkgs/tools/misc/hyfetch/default.nix | 42 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/tools/misc/hyfetch/default.nix
+
+diff --git a/pkgs/tools/misc/hyfetch/default.nix b/pkgs/tools/misc/hyfetch/default.nix
+new file mode 100644
+index 000000000000..8a346855a7b4
+--- /dev/null
++++ b/pkgs/tools/misc/hyfetch/default.nix
+@@ -0,0 +1,42 @@
++{ lib, python3Packages, fetchFromGitHub }:
++
++python3Packages.buildPythonPackage rec {
++  pname = "HyFetch";
++  version = "1.1.2";
++
++  src = fetchFromGitHub {
++    repo = "hyfetch";
++    owner = "hykilpikonna";
++    rev = "92623417f90f0cf006c0dd2adcf3f24f4308fe0c";
++    sha256 = "sha256-26L2qt+RarRf3+L6+mMy/ZJNVBVirKs5oEclEsImtC0=";
++  };
++
++  propagatedBuildInputs = with python3Packages; [
++    typing-extensions
++    setuptools
++  ];
++
++  preCheck = ''
++    rm -rf hyfetch/color_scale_numpy.py
++  '';
++
++  meta = with lib; {
++    description = "neofetch with pride flags <3";
++    longDescription = ''
++      HyFetch is a command-line system information tool fork of neofetch.
++      HyFetch displays information about your system next to your OS logo
++      in ASCII representation. The ASCII representation is then colored in
++      the pattern of the pride flag of your choice. The main purpose of
++      HyFetch is to be used in screenshots to show other users what
++      operating system or distribution you are running, what theme or
++      icon set you are using, etc.
++    '';
++    homepage = "https://github.com/hykilpikonna/HyFetch";
++    license = licenses.mit;
++    mainProgram = "hyfetch";
++    maintainers = [
++      maintainers.yisuidenghua
++    ];
++
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index df7aaa7ff1fb..4d8c68b63456 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34803,6 +34803,8 @@ with pkgs;
+ 
+   hplipWithPlugin = hplip.override { withPlugin = true; };
+ 
++  hyfetch = callPackage ../tools/misc/hyfetch { };
++
+   hyperfine = callPackage ../tools/misc/hyperfine {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
