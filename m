@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wails: 2.0.0-beta.38 -> 2.0.0-beta.42
-Date: Tue, 26 Jul 2022 16:22:41 +0000
-Message-ID: <182860.merged.1658852561@nixpkgs.nixlore.dev>
-In-Reply-To: <182860@nixpkgs.nixlore.dev>
-References: <182860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond: 2.22.2 -> 2.23.11
+Date: Tue, 26 Jul 2022 16:32:16 +0000
+Message-ID: <182614.c1195711785@nixpkgs.nixlore.dev>
+In-Reply-To: <182614@nixpkgs.nixlore.dev>
+References: <182614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182860
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182614#issuecomment-1195711785
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba7edf31e276cccd40c0c899eb13e5bfb6db66ff.
+Thanks! I should be able to test in the next several days.
