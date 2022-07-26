@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencl-headers: 2021.06.30 -> 2022.05.18
-Date: Tue, 26 Jul 2022 08:21:50 +0000
-Message-ID: <182909.rc929669333@nixpkgs.nixlore.dev>
-In-Reply-To: <182909.rc929655587@nixpkgs.nixlore.dev>
-References: <182909@nixpkgs.nixlore.dev> <182909.rc929655587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.terminfo: not a core pkg if cross compiling
+Date: Tue, 26 Jul 2022 08:27:34 +0000
+Message-ID: <182873.c1195170653@nixpkgs.nixlore.dev>
+In-Reply-To: <182873@nixpkgs.nixlore.dev>
+References: <182873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909#discussion_r929669333
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182873#issuecomment-1195170653
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencl-headers/fix-cmakelists-darwin.patch b/pkgs/development/libraries/opencl-headers/fix-cmakelists-darwin.patch
-> @@ -0,0 +1,25 @@
-> [...]
-> ++++ b/CMakeLists.txt	2022-07-25 23:03:21.785394845 -0400
-> +@@ -22,8 +22,8 @@
-> + 
-> + if(CMAKE_SYSTEM_NAME MATCHES Darwin)
-> +   execute_process(
-> +-    COMMAND ln -shf ${CMAKE_CURRENT_SOURCE_DIR}/CL ${CMAKE_CURRENT_BINARY_DIR}/CL
-> +-    COMMAND ln -shf ${CMAKE_CURRENT_SOURCE_DIR}/CL ${CMAKE_CURRENT_BINARY_DIR}/OpenCL
-> ++    COMMAND ln -snf ${CMAKE_CURRENT_SOURCE_DIR}/CL ${CMAKE_CURRENT_BINARY_DIR}/CL
-
-see https://github.com/KhronosGroup/OpenCL-Headers/pull/203
+Tried it and my build now works without the pesky `override { vty { terminfo = ... } }` :+1:
