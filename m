@@ -1,19 +1,19 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bgpq4: 1.4 -> 1.5
-Date: Tue, 26 Jul 2022 10:34:48 +0000
-Message-ID: <182951.c1195309204@nixpkgs.nixlore.dev>
-In-Reply-To: <182951@nixpkgs.nixlore.dev>
-References: <182951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefox{,-bin}: 102.0.1 -> 103.0; firefox-esr-102: 102.0.1esr -> 102.1.0esr; firefox-esr-91: 91.11.0esr -> 91.12.0esr; spidermonkey_91: 91.11.0 -> 91.12.0
+Date: Tue, 26 Jul 2022 10:35:36 +0000
+Message-ID: <182849.r1050751538@nixpkgs.nixlore.dev>
+In-Reply-To: <182849@nixpkgs.nixlore.dev>
+References: <182849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182951#issuecomment-1195309204
-X-GitHub-Login: vincentbernat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182849#pullrequestreview-1050751538
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 182951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Basic browsing tests pass on NixOS x86_64.
 
-- bgpq4
+Reviewed-by: squalus <squalus@users.noreply.github.com>
