@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] haskellPackages: update stackage and hackage
-Date: Tue, 26 Jul 2022 11:00:00 +0000
-Message-ID: <182400.c1195333511@nixpkgs.nixlore.dev>
-In-Reply-To: <182400@nixpkgs.nixlore.dev>
-References: <182400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Upgrade ocamlPackages.odoc-parser and ocamlformat
+Date: Tue, 26 Jul 2022 11:23:05 +0000
+Message-ID: <182070.c1195356099@nixpkgs.nixlore.dev>
+In-Reply-To: <182070@nixpkgs.nixlore.dev>
+References: <182070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182400#issuecomment-1195333511
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182070#issuecomment-1195356099
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@robx `hasql-dynamic-statements` [broke again](https://hydra.nixos.org/build/184882950/nixlog/2), is this a pure constraints issue? Do we just need to downgrade `hasql-dynamic-statements`?
+I’ve just changed the order of the second and third commits, so as to avoid any breakage.
