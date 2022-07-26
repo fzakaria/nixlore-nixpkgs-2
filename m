@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 112: envoy-1.17.3: 7 advisories [9.8]
-Date: Mon, 25 Jul 2022 10:19:49 +0000
-Message-ID: <166635.closed.1658744389@nixpkgs.nixlore.dev>
-In-Reply-To: <166635@nixpkgs.nixlore.dev>
-References: <166635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] chia: 1.3.1 -> 1.3.3
+Date: Tue, 26 Jul 2022 22:40:16 +0000
+Message-ID: <166908.closed.1658875216@nixpkgs.nixlore.dev>
+In-Reply-To: <166908@nixpkgs.nixlore.dev>
+References: <166908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166635
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166908
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
