@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim: wrapper improvements
-Date: Mon, 25 Jul 2022 23:20:15 +0000
-Message-ID: <144134.c1194758868@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jul 2022 08:46:49 +0000
+Message-ID: <144134.c1195191062@nixpkgs.nixlore.dev>
 In-Reply-To: <144134@nixpkgs.nixlore.dev>
 References: <144134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144134#issuecomment-1194758868
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144134#issuecomment-1195191062
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac I think I will have some time to play with the nix neovim code (to allow for pure lua configuration for instance https://github.com/NixOS/nixpkgs/pull/170533). I would like to merge this but without the clean flag. Could I convince you ?
+I'll make the changes now so you can merge it, looking forward to the different config file types. I saw your changes to home-manager but I couldn't work out how to make the fennel bit work. I was mostly playing with it out of curiosity, I'm more likely to use pure lua or teal
