@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.mako: Add missing check dependency
-Date: Tue, 26 Jul 2022 22:02:23 +0000
-Message-ID: <182938.c1196025790@nixpkgs.nixlore.dev>
-In-Reply-To: <182938@nixpkgs.nixlore.dev>
-References: <182938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal-next: init at unstable-2022-07-10
+Date: Tue, 26 Jul 2022 22:02:38 +0000
+Message-ID: <182862.rc930449300@nixpkgs.nixlore.dev>
+In-Reply-To: <182862.rc929435006@nixpkgs.nixlore.dev>
+References: <182862@nixpkgs.nixlore.dev> <182862.rc929435006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182938#issuecomment-1196025790
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#discussion_r930449300
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python39Packages.Mako
+> diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  cargoDeps = rustPlatform.fetchCargoTarball {
+> +    inherit (finalAttrs) src;
+> +    hash = "sha256-2mE26ES+fYSWdfMr8uTsX2VVGTNMDQ9MXEk5E/L95UI=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    glib
+> +    gtk4
+
+Interesting. Is there any combination of those things that makes it display the proper (presumably high-resolution) icon, or no?
