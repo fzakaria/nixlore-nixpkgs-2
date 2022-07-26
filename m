@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmod: drop darwin support
-Date: Tue, 26 Jul 2022 11:55:52 +0000
-Message-ID: <182714.c1195386467@nixpkgs.nixlore.dev>
-In-Reply-To: <182714@nixpkgs.nixlore.dev>
-References: <182714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fetchurl: disallow specifying both `sha256` and `hash`
+Date: Tue, 26 Jul 2022 11:56:06 +0000
+Message-ID: <182953.rc929872751@nixpkgs.nixlore.dev>
+In-Reply-To: <182953.patch.cb704bf922aa@nixpkgs.nixlore.dev>
+References: <182953@nixpkgs.nixlore.dev> <182953.patch.cb704bf922aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182714#issuecomment-1195386467
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182953#discussion_r929872751
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder why it's marked with so many rebuilds.  If that's a mistake, perhaps target at `staging-next`, as the kmod update is in there already?  (PR #182386)
+> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+> @@ -117,6 +117,9 @@ let
+>      else throw "fetchurl requires either `url` or `urls` to be set";
+>  
+>    hash_ =
+> +    # Many other combinations don't make sense, but this is the most common one:
+> +    if hash != "" && sha256 != "" then throw "multiple hashes passed to fetchurl" else
+
+```suggestion
+    if hash != "" && sha1 != "" && sha256 != "" && sha512 != "" then throw "multiple hashes passed to fetchurl" else
+```
+might as well. Also what about we drop sha1 like md5?
+```
