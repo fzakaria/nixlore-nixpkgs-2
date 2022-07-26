@@ -1,27 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pdm: 1.14.0 -> 2.1.2
-Date: Tue, 26 Jul 2022 15:22:16 +0000
-Message-ID: <182981.rc930102272@nixpkgs.nixlore.dev>
-In-Reply-To: <182981@nixpkgs.nixlore.dev>
-References: <182981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: specify go OS and arch explicitly
+Date: Tue, 26 Jul 2022 15:25:48 +0000
+Message-ID: <182979.rc930106210@nixpkgs.nixlore.dev>
+In-Reply-To: <182979.rc930080140@nixpkgs.nixlore.dev>
+References: <182979@nixpkgs.nixlore.dev> <182979.rc930080140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182981#discussion_r930102272
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182979#discussion_r930106210
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/findpython/default.nix b/pkgs/development/python-modules/findpython/default.nix
-> @@ -13,19 +13,16 @@
-> [...]
->  
-> -let
-> +buildPythonPackage rec {
->    pname = "findpython";
-> -  version = "0.1.6";
-> -in
-> -buildPythonPackage {
-> -  inherit pname version;
+> diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
+> @@ -37,7 +37,8 @@ buildGoModule rec {
+>    ];
+>    preBuild = ''
+>      ldflags+=" -X github.com/fastly/cli/pkg/revision.GitCommit=$(cat COMMIT)"
+> -    ldflags+=" -X 'github.com/fastly/cli/pkg/revision.GoVersion=$(go version)'"
+> +    ldflags+=" -X github.com/fastly/cli/pkg/revision.GoHostOS=${go.GOOS}"
+> +    ldflags+=" -X github.com/fastly/cli/pkg/revision.GoHostArch=${go.GOARCH}"
 
-What was the problem with the let binding that you felt you needed to change that?
+Updated. Don't know about the readlink, I think is better to rely on a nixpkgs-wide solution when that comes.
