@@ -1,32 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vladimir.cunat@nic.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] tts: don't override librosa fetcher, replace it
-Date: Tue, 26 Jul 2022 10:48:53 +0000
-Message-ID: <182953.patch.28eee98b4431@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] powerdns-admin: avoid duplicate hash in src.override
+Date: Tue, 26 Jul 2022 10:48:54 +0000
+Message-ID: <182953.patch.500d1a6d6e75@nixpkgs.nixlore.dev>
 In-Reply-To: <182953@nixpkgs.nixlore.dev>
 References: <182953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182953/commits/28eee98b4431ee15cfddb33d8659e39f4ffd894f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182953/commits/500d1a6d6e7510b24a18ef34f9bc7f3d1b3efc12
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/tts/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/powerdns-admin/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
-index 159d68feac0f..6291c45f839e 100644
---- a/pkgs/tools/audio/tts/default.nix
-+++ b/pkgs/tools/audio/tts/default.nix
-@@ -21,7 +21,8 @@ let
-       # TypeError: mel() takes 0 positional arguments but 2 positional arguments (and 3 keyword-only arguments) were given
-       librosa = super.librosa.overridePythonAttrs (oldAttrs: rec {
-         version = "0.8.1";
--        src = oldAttrs.src.override {
-+        src = super.fetchPypi {
-+          pname = "librosa";
+diff --git a/pkgs/applications/networking/powerdns-admin/default.nix b/pkgs/applications/networking/powerdns-admin/default.nix
+index 81195c4e212b..731e0873f681 100644
+--- a/pkgs/applications/networking/powerdns-admin/default.nix
++++ b/pkgs/applications/networking/powerdns-admin/default.nix
+@@ -19,6 +19,7 @@ let
+         src = oldAttrs.src.override {
            inherit version;
-           sha256 = "c53d05e768ae4a3e553ae21c2e5015293e5efbfd5c12d497f1104cb519cca6b3";
+           hash = "sha256-yKhbKNN3zHc35G4tnytPRO48Dh3qxr9G3e/HGH0weXo=";
++          sha256 = "";
          };
+ 
+         SETUPTOOLS_SCM_PRETEND_VERSION = version;
