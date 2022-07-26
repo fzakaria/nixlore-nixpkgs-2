@@ -1,102 +1,39 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Udev keyboard remapping: ExtraHwdb does not work anymore?
-Date: Tue, 26 Jul 2022 12:16:02 +0000
-Message-ID: <182966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tomlkit: Enable tests
+Date: Tue, 26 Jul 2022 12:16:36 +0000
+Message-ID: <182967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182966
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182967
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I tried to remap some keys in NixOs (Menu key to the key producing `<>` as US keyboards lack this key present on french keyboards). However, nothing works. I even tried to test the test-script proposed [here](https://github.com/NixOS/nixpkgs/issues/127443) proposed by @rnhmjoj :
-```
-import nixos/tests/make-test-python.nix ({...} :
+###### Description of changes
 
-{
-  name = "swapping-keyboard-keys";
+###### Things done
 
-  machine = { pkgs, ... }:
-    {
-      documentation.enable = false;
-      users.users.root.password = "";
-      services.udev.extraHwdb =
-        ''
-          evdev:name:AT Translated Set 2 keyboard:*
-           KEYBOARD_KEY_2c=x  # z -> x
-           KEYBOARD_KEY_2d=z  # x -> z
-        '';
-    };
-
-  testScript =
-    ''
-      machine.start()
-      machine.wait_for_unit("getty.target")
-      machine.sleep(2)
-      machine.send_chars("root\n")
-      machine.sleep(2)
-      machine.send_key("ret")
-      machine.sleep(2)
-      machine.send_chars("echo zx > /test\n")
-      machine.wait_for_file("/test")
-      machine.succeed("grep -q xz /test")
-    '';
-})
-```
-but this test fails (it succeeds if we replace the last `xz` with `zx`, meaning that the change was not taken into account).
-
-### Steps To Reproduce
-Steps to reproduce the behavior:*
-1. Create the above file and run `nix-build` on it.
-
-Otherwise, I tried directly on my own system many combinaison like:
-```
-   service.udev.extraHwdb = ''
-     keyboard:usb:v*p*
-     KEYBOARD_KEY_70065=102nd
-   '';
-  # Or
-  service.udev.extraHwdb = ''
-     evdev:input:b0003v045Ep00DB*
-     KEYBOARD_KEY_70065=102nd
-  '';
-```
-but none of them had any effect any effect.
-
-Also, when I read the code:
-
-https://github.com/NixOS/nixpkgs/blob/fb222e008681fce4608e94f2d1dfdf3d03a364c4/nixos/modules/services/hardware/udev.nix#L38
-
-I see that a file is supposed to be created in `/etc/udev/hwdb.d/99-local.hwdb` but this file is not present in my case, but I'm not sure if this file is going to be merged into the bin file:
-```
-$ ls /etc/udev/
-hwdb.bin  rules.d
-
-```
-Note that I may just have done something bad, I don't know, but I find it weird that even the above test fails while it was supposed to pass before.
-
-### Expected behavior
-
-I expect remapping to work.
-
-### Notify maintainers
-
-I don't see any maintainers, so I'll just ping random people that edited this file https://github.com/NixOS/nixpkgs/issues/127443 @rnhmjoj @flokli @shlevy @alyssais @dasJ sorry if you should not be ping
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-Note that I my system is running 1ffba9f2f68 and I did the test on the latest unstable
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.34, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.0pre20220411_f7276bc`
- - channels(leo): `"home-manager, local-nixos-unstable, local-nixpkgs-unstable, nixgl, nixos-20-03-20.03, nixos-unstable, test"`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/182966
+GitHub: https://github.com/NixOS/nixpkgs/pull/182967
+base-commit: f478386d43999d56b458495e5f8098986e324eef
