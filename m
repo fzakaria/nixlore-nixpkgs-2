@@ -1,47 +1,15 @@
-From: "Yestin L. Harrison" <yestin@ylh.io>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plan9port: remove spurious patches
-Date: Tue, 26 Jul 2022 19:15:58 +0000
-Message-ID: <183008.patch.ab98ee2c9243@nixpkgs.nixlore.dev>
-In-Reply-To: <183008@nixpkgs.nixlore.dev>
-References: <183008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [release-22.05] rust-cbindgen: 0.23.0 -> 0.24.2; firefox{,-bin}: 102.0.1 -> 103.0; firefox-esr-102: 102.0.1esr -> 102.1.0esr; firefox-esr-91: 91.11.0esr -> 91.12.0esr; spidermonkey_91: 91.11.0 -> 91.12.0
+Date: Tue, 26 Jul 2022 19:17:55 +0000
+Message-ID: <182975.merged.1658863075@nixpkgs.nixlore.dev>
+In-Reply-To: <182975@nixpkgs.nixlore.dev>
+References: <182975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183008/commits/ab98ee2c9243823fcfce6f5a285a956c7d522259
-X-GitHub-Login: ylh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182975
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/plan9port/default.nix | 16 ----------------
- 1 file changed, 16 deletions(-)
-
-diff --git a/pkgs/tools/system/plan9port/default.nix b/pkgs/tools/system/plan9port/default.nix
-index 1d64e3b93410..de076e181e8d 100644
---- a/pkgs/tools/system/plan9port/default.nix
-+++ b/pkgs/tools/system/plan9port/default.nix
-@@ -17,24 +17,8 @@ stdenv.mkDerivation rec {
-   };
- 
-   postPatch = ''
--    #hardcoded path
--    substituteInPlace src/cmd/acme/acme.c \
--      --replace /lib/font/bit $out/plan9/font
--
--    #deprecated flags
--    find . -type f \
--      -exec sed -i -e 's/_SVID_SOURCE/_DEFAULT_SOURCE/g' {} \; \
--      -exec sed -i -e 's/_BSD_SOURCE/_DEFAULT_SOURCE/g' {} \;
--
-     substituteInPlace bin/9c \
-       --replace 'which uniq' '${which}/bin/which uniq'
--  '' + lib.optionalString (!stdenv.isDarwin) ''
--    #add missing ctrl+c\z\x\v keybind for non-Darwin
--    substituteInPlace src/cmd/acme/text.c \
--      --replace "case Kcmd+'c':" "case 0x03: case Kcmd+'c':" \
--      --replace "case Kcmd+'z':" "case 0x1a: case Kcmd+'z':" \
--      --replace "case Kcmd+'x':" "case 0x18: case Kcmd+'x':" \
--      --replace "case Kcmd+'v':" "case 0x16: case Kcmd+'v':"
-   '';
- 
-   buildInputs = [ perl ] ++ (if !stdenv.isDarwin then [
+Merged into release-22.05 as aab3441eb644d28dc6fabf856865957cd109df91.
