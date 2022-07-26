@@ -1,44 +1,56 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lighttpd: link nixosTests.lighttpd to passthru.tests
-Date: Tue, 26 Jul 2022 05:50:11 +0000
-Message-ID: <182922.patch.3edc6643ab83@nixpkgs.nixlore.dev>
-In-Reply-To: <182922@nixpkgs.nixlore.dev>
-References: <182922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddosify: 0.8.0 -> 0.8.1
+Date: Tue, 26 Jul 2022 05:57:18 +0000
+Message-ID: <182773.rc929552738@nixpkgs.nixlore.dev>
+In-Reply-To: <182773.rc928466516@nixpkgs.nixlore.dev>
+References: <182773@nixpkgs.nixlore.dev> <182773.rc928466516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182922/commits/3edc6643ab83ac03cbc24bf62f10fc89082f4b06
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182773#discussion_r929552738
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ref. https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking
+> diff --git a/pkgs/development/tools/ddosify/default.nix b/pkgs/development/tools/ddosify/default.nix
+> @@ -2,20 +2,22 @@
+> [...]
+>  
+>    vendorSha256 = "sha256-mq82KNa01gHvW+RUREra+ysaJ1YWIwX0v/uYMxmFN4M=";
+>  
+>    ldflags = [
+>      "-s -w"
+>      "-X main.GitVersion=${version}"
+> +    "-X main.GitCommit=${version}"
+> +    "-X main.BuildDate=1970-01-01T00:00:00"
 
-(cherry picked from commit c699f1a1d087a7e56a30152df9ea5b6baacac817)
----
- pkgs/servers/http/lighttpd/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> Ah, I see why, all flags are a bit wrong because they're not split correctly. It should be
+> 
+> ```
+>    "-s" "-w"
+>    "-X" "main..... 
+> ```
 
-diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
-index d0b11d9b7c16..6773c0457809 100644
---- a/pkgs/servers/http/lighttpd/default.nix
-+++ b/pkgs/servers/http/lighttpd/default.nix
-@@ -10,6 +10,7 @@
- , enableWebDAV ? false, sqlite, libuuid
- , enableExtendedAttrs ? false, attr
- , perl
-+, nixosTests
- }:
+I should trust less in my sleepy version, but I still have problems with below diff:
+
+```
+diff --git a/pkgs/development/tools/ddosify/default.nix b/pkgs/development/tools/ddosify/default.nix
+index e54bea0fc18..12d9f036a32 100644
+--- a/pkgs/development/tools/ddosify/default.nix
++++ b/pkgs/development/tools/ddosify/default.nix
+@@ -14,10 +14,10 @@ buildGoModule rec {
+   vendorSha256 = "sha256-mq82KNa01gHvW+RUREra+ysaJ1YWIwX0v/uYMxmFN4M=";
  
- stdenv.mkDerivation rec {
-@@ -80,6 +81,10 @@ stdenv.mkDerivation rec {
-     rm "$out/share/lighttpd/doc/config/vhosts.d/Makefile"*
-   '';
+   ldflags = [
+-    "-s -w"
++    "-s" "-w"
+     "-X main.GitVersion=${version}"
+     "-X main.GitCommit=${version}"
+-    "-X main.BuildDate=1970-01-01T00:00:00"
++    "-X main.BuildDate=1970-01-01T00:00:00Z"
+   ];
  
-+  passthru.tests = {
-+    inherit (nixosTests) lighttpd;
-+  };
-+
-   meta = with lib; {
-     description = "Lightweight high-performance web server";
-     homepage = "http://www.lighttpd.net/";
+   # TestCreateHammerMultipartPayload error occurred - Get "https://upload.wikimedia.org/wikipedia/commons/b/bd/Test.svg"
+```
+
+EDIT: For reference https://github.com/ddosify/ddosify/search?q=date
