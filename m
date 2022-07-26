@@ -1,68 +1,49 @@
 From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opencl-headers: 2021.06.30 -> 2022.05.18
-Date: Tue, 26 Jul 2022 03:41:42 +0000
-Message-ID: <182909.patch.f0163650edcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] opencl-clhpp: 2.0.15 -> 2.0.17
+Date: Tue, 26 Jul 2022 03:41:43 +0000
+Message-ID: <182909.patch.b446b0451486@nixpkgs.nixlore.dev>
 In-Reply-To: <182909@nixpkgs.nixlore.dev>
 References: <182909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909/commits/f0163650edcc12d456d662310b329e5b70a3e47d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909/commits/b446b0451486e31cf05e2e9a363ec2c7eb1af1d8
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the new CMake-based installer, which installs the headers and CMake
-config files.
+Also fix license.
 ---
- .../libraries/opencl-headers/default.nix      | 29 ++++++++++++++-----
- 1 file changed, 22 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/opencl-clhpp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/opencl-headers/default.nix b/pkgs/development/libraries/opencl-headers/default.nix
-index 879a916d3ea6..bac535c4ea6e 100644
---- a/pkgs/development/libraries/opencl-headers/default.nix
-+++ b/pkgs/development/libraries/opencl-headers/default.nix
-@@ -1,21 +1,36 @@
--{ lib, stdenv, fetchFromGitHub
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake
- }:
+diff --git a/pkgs/development/libraries/opencl-clhpp/default.nix b/pkgs/development/libraries/opencl-clhpp/default.nix
+index 8410aa4aa063..55aaa73a4bd7 100644
+--- a/pkgs/development/libraries/opencl-clhpp/default.nix
++++ b/pkgs/development/libraries/opencl-clhpp/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "opencl-headers";
--  version = "2021.06.30";
-+  version = "2022.05.18";
+   pname = "opencl-clhpp";
+-  version = "2.0.15";
++  version = "2.0.17";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "OpenCL-Headers";
-     rev = "v${version}";
--    sha256 = "sha256-MdKC48f1zhVAcHrqzrgT9iaYrHXurV8vDt+GnDroO9s=";
-+    hash = "sha256-A2MKU1ppfCKroN4qKGKN9XJvkcGZJy+Kn8FvxceQv7o=";
+     repo = "OpenCL-CLHPP";
+-    rev = "v${version}";
+-    sha256 = "sha256-A12GdevbMaO2QkGAk3VsXzwcDkF+6dEapse2xfdqzPM=";
++    rev = "v2022.05.18"; # XXX: tag uses different name than current release
++    hash = "sha256-u4hbcBw3KEPo0+RC7lgPlExS5ZyDubxiLXN9ya0Ork8=";
    };
  
--  installPhase = ''
--    mkdir -p $out/include/CL
--    cp CL/* $out/include/CL
--  '';
-+  nativeBuildInputs = [ cmake ];
-+
-+  patches = [
-+    # Fix CMake-based install on Darwin
-+    # https://github.com/KhronosGroup/OpenCL-Headers/pull/203
-+    (fetchpatch {
-+      url = "https://github.com/KhronosGroup/OpenCL-Headers/commit/7bdd9509899ef9558a71a795b5daa6f6811a165d.patch";
-+      hash = "sha256-NshYHAJlPWLWnfilgb6KNDerHO3bEiIajTSLkw6Ipl8=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/KhronosGroup/OpenCL-Headers/commit/0fbd141e2c18595d5a57590565354c795b9eb8c2.patch";
-+      hash = "sha256-dPdnTwC0qvsiuHlZSgqb/oyPd1HvvSi5iRRQ/eETV4I=";
-+    })
-+  ];
-+
-+  cmakeFlags = [
-+    "-DOPENCL_HEADERS_BUILD_TESTING=OFF"
-+    "-DOPENCL_HEADERS_BUILD_CXX_TESTS=OFF"
-+  ];
- 
+   nativeBuildInputs = [ cmake python3 ];
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
    meta = with lib; {
-     description = "Khronos OpenCL headers version ${version}";
+     description = "OpenCL Host API C++ bindings";
+     homepage = "http://github.khronos.org/OpenCL-CLHPP/";
+-    license = licenses.mit;
++    license = licenses.asl20;
+     platforms = platforms.unix;
+   };
+ }
