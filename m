@@ -1,29 +1,25 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal-next: init at unstable-2022-07-10
-Date: Tue, 26 Jul 2022 00:40:53 +0000
-Message-ID: <182862.rc929427695@nixpkgs.nixlore.dev>
-In-Reply-To: <182862.rc929425001@nixpkgs.nixlore.dev>
-References: <182862@nixpkgs.nixlore.dev> <182862.rc929425001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-kernels: 5.18.13 -> 5.18.14
+Date: Tue, 26 Jul 2022 00:43:47 +0000
+Message-ID: <182703.c1194830021@nixpkgs.nixlore.dev>
+In-Reply-To: <182703@nixpkgs.nixlore.dev>
+References: <182703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#discussion_r929427695
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182703#issuecomment-1194830021
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    description = "Matrix group messaging app—developement version";
-> +    homepage = "https://gitlab.gnome.org/GNOME/fractal";
-> +    license = lib.licenses.gpl3Plus;
-> +    maintainers = lib.teams.gnome.members ++ [ lib.maintainers.anselmschueler ];
-> +  };
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
 
-> That’s invalid syntax, the `with` has to be in brackets.
-
-Figured, couldn't confirm in the moment though and figured you'd know 😅 sorry!
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-182703-to-release-22.05 origin/release-22.05
+cd .worktree/backport-182703-to-release-22.05
+git checkout -b backport-182703-to-release-22.05
+ancref=$(git merge-base 41a2795b767d0155ac2f3590dce66ffc9637390a 6f8b42bb02e543188bfb8a36f8d2bb47a363be0c)
+git cherry-pick -x $ancref..6f8b42bb02e543188bfb8a36f8d2bb47a363be0c
+```
