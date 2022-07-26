@@ -1,15 +1,22 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: fix the kernel build for PowerPC
-Date: Tue, 26 Jul 2022 20:45:25 +0000
-Message-ID: <182827.c1195962995@nixpkgs.nixlore.dev>
-In-Reply-To: <182827@nixpkgs.nixlore.dev>
-References: <182827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pydal: 20220721.1 -> 20220725.1
+Date: Tue, 26 Jul 2022 20:51:51 +0000
+Message-ID: <182988.c1195968538@nixpkgs.nixlore.dev>
+In-Reply-To: <182988@nixpkgs.nixlore.dev>
+References: <182988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182827#issuecomment-1195962995
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182988#issuecomment-1195968538
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that makes sense right now to prevent a world rebuild.
+Result of `nixpkgs-review pr 182988` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.pydal
+- python310Packages.pytm
+- python39Packages.pydal
+- python39Packages.pytm
