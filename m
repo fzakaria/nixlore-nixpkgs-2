@@ -1,27 +1,21 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal-next: init at unstable-2022-07-10
-Date: Tue, 26 Jul 2022 01:51:02 +0000
-Message-ID: <182862.rc929454220@nixpkgs.nixlore.dev>
-In-Reply-To: <182862.rc929435006@nixpkgs.nixlore.dev>
-References: <182862@nixpkgs.nixlore.dev> <182862.rc929435006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcfun: enable on darwin
+Date: Tue, 26 Jul 2022 01:51:08 +0000
+Message-ID: <182903.c1194879027@nixpkgs.nixlore.dev>
+In-Reply-To: <182903@nixpkgs.nixlore.dev>
+References: <182903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#discussion_r929454220
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182903#issuecomment-1194879027
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  cargoDeps = rustPlatform.fetchCargoTarball {
-> +    inherit (finalAttrs) src;
-> +    hash = "sha256-2mE26ES+fYSWdfMr8uTsX2VVGTNMDQ9MXEk5E/L95UI=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    glib
-> +    gtk4
+Result of `nixpkgs-review pr 182903` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm not sure at all and testing from me will have to wait until tomorrow.
+  3 packages built:
+
+- python310Packages.pyscf
+- python39Packages.pyscf
+- xcfun
