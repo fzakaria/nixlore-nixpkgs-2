@@ -1,17 +1,28 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opencl-headers: 2021.06.30 -> 2022.05.18
-Date: Tue, 26 Jul 2022 08:05:40 +0000
-Message-ID: <182909.c1195146654@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jul 2022 08:08:28 +0000
+Message-ID: <182909.rc929655587@nixpkgs.nixlore.dev>
 In-Reply-To: <182909@nixpkgs.nixlore.dev>
 References: <182909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909#issuecomment-1195146654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909#discussion_r929655587
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry, I had to rebase to staging because of the number of rebuilds, and the force push triggered ofborg to requests reviews for unnecessary commits while I was updating the base branch in the UI.
+> diff --git a/pkgs/development/libraries/opencl-headers/fix-cmakelists-darwin.patch b/pkgs/development/libraries/opencl-headers/fix-cmakelists-darwin.patch
+> @@ -0,0 +1,25 @@
+> [...]
+> ++++ b/CMakeLists.txt	2022-07-25 23:03:21.785394845 -0400
+> +@@ -22,8 +22,8 @@
+> + 
+> + if(CMAKE_SYSTEM_NAME MATCHES Darwin)
+> +   execute_process(
+> +-    COMMAND ln -shf ${CMAKE_CURRENT_SOURCE_DIR}/CL ${CMAKE_CURRENT_BINARY_DIR}/CL
+> +-    COMMAND ln -shf ${CMAKE_CURRENT_SOURCE_DIR}/CL ${CMAKE_CURRENT_BINARY_DIR}/OpenCL
+> ++    COMMAND ln -snf ${CMAKE_CURRENT_SOURCE_DIR}/CL ${CMAKE_CURRENT_BINARY_DIR}/CL
 
-Please follow these instructions next time you switch branches: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging to avoid the pings.
+Could you also send this patch upstream as well?
+I have not seen a `-h` flag for ln so far.
