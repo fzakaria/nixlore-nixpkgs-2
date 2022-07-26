@@ -1,21 +1,22 @@
-From: "2gn" <2gn@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: Updated op-vscode from 1.0.0 to 1.0.1
-Date: Tue, 26 Jul 2022 13:24:56 +0000
-Message-ID: <182483.c1195481316@nixpkgs.nixlore.dev>
-In-Reply-To: <182483@nixpkgs.nixlore.dev>
-References: <182483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDotnetModule: add option to make a self-contained build
+Date: Tue, 26 Jul 2022 13:35:31 +0000
+Message-ID: <182273.rc929973625@nixpkgs.nixlore.dev>
+In-Reply-To: <182273.rc929696453@nixpkgs.nixlore.dev>
+References: <182273@nixpkgs.nixlore.dev> <182273.rc929696453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182483#issuecomment-1195481316
-X-GitHub-Login: 2gn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182273#discussion_r929973625
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I have a question: is it safe to add myself as a maintainer of this package? The extension itself was not built by myself, so I feel bad for the original author.
-> 
-> Maintainer means the maintainer of the package at nixpkgs. Not upstream author.
-> 
-> And you should also complete the meta information. And please, add yourself as maintainer. You'll be notified to review package when it updates.
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
+> @@ -15,7 +21,7 @@ dotnetInstallHook() {
+>                  --output "$out/lib/${pname}" \
+>                  --configuration "@buildType@" \
+>                  --no-build \
+> -                --no-self-contained \
 
-OK. Thank you!
+Not super familiar with the process and what's required, but I will add that I was unable to build #182972 without first ensuring this line was changed to `--self-contained`, or using this PR and enabling the `selfContainedBuild` flag
