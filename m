@@ -1,44 +1,69 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] rust-cbindgen: 0.24.2 -> 0.24.3
-Date: Tue, 26 Jul 2022 13:54:52 +0000
-Message-ID: <182975.patch.f2c6940a9717@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] firefox-unwrapped: 102.0.1 -> 103.0
+Date: Tue, 26 Jul 2022 13:54:53 +0000
+Message-ID: <182975.patch.1192e2a4e876@nixpkgs.nixlore.dev>
 In-Reply-To: <182975@nixpkgs.nixlore.dev>
 References: <182975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182975/commits/f2c6940a9717fc9c9e14a001a60534938b3c535f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182975/commits/1192e2a4e8761fa418771762e817c463f9ea6901
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/eqrion/cbindgen/releases/tag/v0.24.3
-(cherry picked from commit 49f69d198833b2ad0f46d1c9a0ddba48f7df04f1)
----
- pkgs/development/tools/rust/cbindgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://www.mozilla.org/en-US/firefox/103.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2022-28/
 
-diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
-index 555ed3a080d9..61553ffad86f 100644
---- a/pkgs/development/tools/rust/cbindgen/default.nix
-+++ b/pkgs/development/tools/rust/cbindgen/default.nix
-@@ -2,16 +2,16 @@
+Fixes: CVE-2022-36319, CVE-2022-36317, CVE-2022-36318, CVE-2022-36314,
+       CVE-2022-36315, CVE-2022-36316, CVE-2022-36320, CVE-2022-2505
+(cherry picked from commit a168249ddcf1dfe53c323358d8a7de771349a378)
+---
+ pkgs/applications/networking/browsers/firefox/common.nix | 9 ++++++++-
+ .../networking/browsers/firefox/packages.nix             | 4 ++--
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 06bfddd1d8d9..86ab36e143bb 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -21,6 +21,7 @@
+ { lib
+ , pkgs
+ , stdenv
++, fetchpatch
  
- rustPlatform.buildRustPackage rec {
-   pname = "rust-cbindgen";
--  version = "0.24.2";
-+  version = "0.24.3";
+ # build time
+ , autoconf
+@@ -218,7 +219,13 @@ buildStdenv.mkDerivation ({
+     "profilingPhase"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "eqrion";
-     repo = "cbindgen";
-     rev = "v${version}";
--    hash = "sha256-7nl2VHw4l0hUVLs4fAnmkVaxTFRe3OcUwHXMqf/cH40=";
-+    hash = "sha256-v5g6/ul6mJtzC4O4WlNopPtFUSbx2Jv79mZL72mucws=";
-   };
+-  patches = [
++  patches = lib.optionals (lib.versionOlder version "103") [
++    (fetchpatch {
++      # https://bugzilla.mozilla.org/show_bug.cgi?id=1773259
++      name = "rust-cbindgen-0.24.2-compat.patch";
++      url = "https://raw.githubusercontent.com/canonical/firefox-snap/5622734942524846fb0eb7108918c8cd8557fde3/patches/fix-ftbfs-newer-cbindgen.patch";
++      hash = "sha256-+wNZhkDB3HSknPRD4N6cQXY7zMT/DzNXx29jQH0Gb1o=";
++    })
+   ]
+   ++ lib.optional (lib.versionAtLeast version "86") ./env_var_for_system_dir-ff86.patch
+   ++ lib.optional (lib.versionAtLeast version "90" && lib.versionOlder version "95") ./no-buildconfig-ffx90.patch
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 3f7d0b631a13..47c07126584c 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ rec {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "102.0.1";
++    version = "103.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "a930d359fb81e473b963a93f6db5110871e9fd57f6d0f352513047d363d930dd4811e8dd786c2f6f3541c3871eb1c0169b718652d9ee076fd13a20f52af30417";
++      sha512 = "016c2f276fb94e5174626f7d8b1a821b2de0f5a07f8a10f00a7ea4d4285591b0c23dd3ef45306579de79b3dfa99ccc527224c33f3319f61cf088b1f4bd097f9e";
+     };
  
--  cargoSha256 = "sha256:0q99vy5k57phi80viqhkw8cyw7kglap1yf6m8n25n4knf7z9l119";
-+  cargoSha256 = "sha256-j3/2cFjSDkx0TXCaxYSCLrBbAHrJfJ6hwBcXlDedwh8=";
- 
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
+     meta = {
