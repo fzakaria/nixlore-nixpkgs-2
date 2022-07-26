@@ -1,27 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal-next: init at unstable-2022-07-10
-Date: Tue, 26 Jul 2022 19:11:37 +0000
-Message-ID: <182862.rc930325657@nixpkgs.nixlore.dev>
-In-Reply-To: <182862.rc929435006@nixpkgs.nixlore.dev>
-References: <182862@nixpkgs.nixlore.dev> <182862.rc929435006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libhwy: 0.15.0 -> 0.17.0
+Date: Tue, 26 Jul 2022 19:15:00 +0000
+Message-ID: <182883.r1051496508@nixpkgs.nixlore.dev>
+In-Reply-To: <182883@nixpkgs.nixlore.dev>
+References: <182883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#discussion_r930325657
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182883#pullrequestreview-1051496508
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  cargoDeps = rustPlatform.fetchCargoTarball {
-> +    inherit (finalAttrs) src;
-> +    hash = "sha256-2mE26ES+fYSWdfMr8uTsX2VVGTNMDQ9MXEk5E/L95UI=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    glib
-> +    gtk4
+Approved.
 
-That's weird, you'd think it would still work since GTK would leak into PATH...
+Reviewed-by: zhaofengli <zhaofengli@users.noreply.github.com>
