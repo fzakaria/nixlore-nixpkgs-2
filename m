@@ -1,31 +1,16 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluespec: set mainProgram=bsc
-Date: Tue, 26 Jul 2022 17:50:17 +0000
-Message-ID: <183003.patch.cbdc34a4909c@nixpkgs.nixlore.dev>
-In-Reply-To: <183003@nixpkgs.nixlore.dev>
-References: <183003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencl-headers: 2021.06.30 -> 2022.05.18
+Date: Tue, 26 Jul 2022 17:58:01 +0000
+Message-ID: <182909.c1195804407@nixpkgs.nixlore.dev>
+In-Reply-To: <182909@nixpkgs.nixlore.dev>
+References: <182909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183003/commits/cbdc34a4909cebd35dcf0b6c78e4d51a480c8539
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909#issuecomment-1195804407
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
----
- pkgs/development/compilers/bluespec/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/compilers/bluespec/default.nix b/pkgs/development/compilers/bluespec/default.nix
-index ae28923871c0..d6accbdbf1fc 100644
---- a/pkgs/development/compilers/bluespec/default.nix
-+++ b/pkgs/development/compilers/bluespec/default.nix
-@@ -126,6 +126,7 @@ in stdenv.mkDerivation rec {
-     homepage = "https://github.com/B-Lang-org/bsc";
-     license = lib.licenses.bsd3;
-     platforms = [ "x86_64-linux" ];
-+    mainProgram = "bsc";
-     # darwin fails at https://github.com/B-Lang-org/bsc/pull/35#issuecomment-583731562
-     # aarch64 fails, as GHC fails with "ghc: could not execute: opt"
-     maintainers = with lib.maintainers; [ jcumming thoughtpolice ];
+I also add the second part of your patch upstream: https://github.com/KhronosGroup/OpenCL-Headers/pull/203/commits/0fbd141e2c18595d5a57590565354c795b9eb8c2
+now both can be fetched from the PR.
