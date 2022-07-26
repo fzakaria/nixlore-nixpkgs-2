@@ -1,15 +1,34 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openal: 1.22.0 -> 1.22.2
-Date: Tue, 26 Jul 2022 08:15:14 +0000
-Message-ID: <182924.merged.1658823314@nixpkgs.nixlore.dev>
-In-Reply-To: <182924@nixpkgs.nixlore.dev>
-References: <182924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencl-headers: 2021.06.30 -> 2022.05.18
+Date: Tue, 26 Jul 2022 08:21:36 +0000
+Message-ID: <182909.rc929669117@nixpkgs.nixlore.dev>
+In-Reply-To: <182909.patch.f0163650edcc@nixpkgs.nixlore.dev>
+References: <182909@nixpkgs.nixlore.dev> <182909.patch.f0163650edcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909#discussion_r929669117
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c93997fca33a59e61f8094a89902239b8d5a3379.
+> diff --git a/pkgs/development/libraries/opencl-headers/default.nix b/pkgs/development/libraries/opencl-headers/default.nix
+> @@ -1,21 +1,24 @@
+> [...]
+> -  installPhase = ''
+> -    mkdir -p $out/include/CL
+> -    cp CL/* $out/include/CL
+> -  '';
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  patches = [
+> +    ./fix-cmakelists-darwin.patch
+
+Can you replace the patch file with
+```
+# part of https://github.com/KhronosGroup/OpenCL-Headers/pull/203
+(fetchpatch { 
+  url = "https://github.com/KhronosGroup/OpenCL-Headers/commit/7bdd9509899ef9558a71a795b5daa6f6811a165d.patch"; 
+  sha256 = "<TODO>"; 
+})
+```
