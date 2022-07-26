@@ -1,15 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [release-22.05] rust-cbindgen: 0.23.0 -> 0.24.2; firefox{,-bin}: 102.0.1 -> 103.0; firefox-esr-102: 102.0.1esr -> 102.1.0esr; firefox-esr-91: 91.11.0esr -> 91.12.0esr; spidermonkey_91: 91.11.0 -> 91.12.0
-Date: Tue, 26 Jul 2022 19:17:55 +0000
-Message-ID: <182975.merged.1658863075@nixpkgs.nixlore.dev>
-In-Reply-To: <182975@nixpkgs.nixlore.dev>
-References: <182975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ps3-disc-dumper: init at 3.2.3
+Date: Tue, 26 Jul 2022 19:27:25 +0000
+Message-ID: <182972.rc930337386@nixpkgs.nixlore.dev>
+In-Reply-To: <182972.patch.d4ebb556546b@nixpkgs.nixlore.dev>
+References: <182972@nixpkgs.nixlore.dev> <182972.patch.d4ebb556546b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182975
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182972#discussion_r930337386
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as aab3441eb644d28dc6fabf856865957cd109df91.
+> diff --git a/pkgs/tools/games/ps3-disc-dumper/default.nix b/pkgs/tools/games/ps3-disc-dumper/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/13xforever/ps3-disc-dumper";
+> +    description = "A handy utility to make decrypted PS3 disc dumps";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ evanjs ];
+> +    platforms = with platforms; linux;
+> +    mainProgram = "ps3-disc-dumper";
+
+```suggestion
+```
+
+that should be the default
