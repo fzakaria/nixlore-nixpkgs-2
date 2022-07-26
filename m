@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] thunderbird*: 102.0.2 -> 102.0.3
-Date: Tue, 26 Jul 2022 23:19:28 +0000
-Message-ID: <182942.c1196075834@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jul 2022 23:19:58 +0000
+Message-ID: <182942.c1196076054@nixpkgs.nixlore.dev>
 In-Reply-To: <182942@nixpkgs.nixlore.dev>
 References: <182942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182942#issuecomment-1196075834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182942#issuecomment-1196076054
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
