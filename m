@@ -1,36 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] poke: 2.3 -> 2.4
-Date: Tue, 26 Jul 2022 08:34:21 +0000
-Message-ID: <182937.patch.6810e93f132a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] poke: move share/vim from $lib to $out
+Date: Tue, 26 Jul 2022 08:34:22 +0000
+Message-ID: <182937.patch.45f46d31a65d@nixpkgs.nixlore.dev>
 In-Reply-To: <182937@nixpkgs.nixlore.dev>
 References: <182937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182937/commits/6810e93f132ad45a3e3501c8eec0f5978bcad82e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182937/commits/45f46d31a65d9788e8b9225bf08dbe66dbb388f9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/poke/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/poke/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/applications/editors/poke/default.nix b/pkgs/applications/editors/poke/default.nix
-index 77466cfdbea8..9e3f5f415029 100644
+index 9e3f5f415029..cf85c0b591b2 100644
 --- a/pkgs/applications/editors/poke/default.nix
 +++ b/pkgs/applications/editors/poke/default.nix
-@@ -22,11 +22,11 @@ let
-   isCross = stdenv.hostPlatform != stdenv.buildPlatform;
- in stdenv.mkDerivation rec {
-   pname = "poke";
--  version = "2.3";
-+  version = "2.4";
+@@ -52,6 +52,8 @@ in stdenv.mkDerivation rec {
+   ++ lib.optional (!isCross) dejagnu;
  
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-NpDPERbafLOp7GtPcAPiU+JotRAhKiiP04qv7Q68x2Y=";
-+    sha256 = "sha256-hB4oWRfGc4zpgqaTDjDr6t7PsGVaedkYTxb4dqn+bkc=";
-   };
+   configureFlags = [
++    # libpoke depends on $datadir/poke, so we specify the datadir in
++    # $lib, and later move anything else it doesn't depend on to $out
+     "--datadir=${placeholder "lib"}/share"
+   ] ++ lib.optionals guiSupport [
+     "--with-tcl=${tcl}/lib"
+@@ -66,6 +68,7 @@ in stdenv.mkDerivation rec {
  
-   outputs = [ "out" "dev" "info" "lib" "man" ];
+   postInstall = ''
+     moveToOutput share/emacs "$out"
++    moveToOutput share/vim "$out"
+   '';
+ 
+   passthru = {
