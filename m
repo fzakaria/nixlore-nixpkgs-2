@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 4.5.0 -> 4.10.1
-Date: Tue, 26 Jul 2022 02:52:08 +0000
-Message-ID: <181793.merged.1658803928@nixpkgs.nixlore.dev>
-In-Reply-To: <181793@nixpkgs.nixlore.dev>
-References: <181793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irqbalance: 1.8.0 -> 1.9.0
+Date: Tue, 26 Jul 2022 03:07:23 +0000
+Message-ID: <181956.merged.1658804843@nixpkgs.nixlore.dev>
+In-Reply-To: <181956@nixpkgs.nixlore.dev>
+References: <181956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181956
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54f19d3ee7de815e317690ed6ef22458ba3cb391.
+Merged into master as 77bdbd88b5580a532f239b9a11706e15f39979cf.
