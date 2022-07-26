@@ -1,57 +1,39 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] poke: mark aarch64-darwin as a bad platform
-Date: Tue, 26 Jul 2022 08:34:26 +0000
-Message-ID: <182937.patch.9f5b96a9e13b@nixpkgs.nixlore.dev>
-In-Reply-To: <182937@nixpkgs.nixlore.dev>
-References: <182937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.mako: Add missing check dependency
+Date: Tue, 26 Jul 2022 08:34:57 +0000
+Message-ID: <182938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182937/commits/9f5b96a9e13b6e934448c576a7a525be70e0ad69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182938
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jitter fails to compile on aarch64-darwin:
+###### Description of changes
 
-Undefined symbols for architecture arm64:
-  "_jitter_print_context_kind_destroy", referenced from:
-      _jitter_print_libtextstyle_finalize in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
-  "_jitter_print_context_kind_make_trivial", referenced from:
-      _jitter_print_libtextstyle_initialize in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
-  "_jitter_print_context_make", referenced from:
-      _jitter_print_context_make_libtextstyle in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
-     (maybe you meant: _jitter_print_context_make_libtextstyle)
-  "_ostream_flush", referenced from:
-      _jitter_print_context_libtextstyle_flush in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
-  "_ostream_write_mem", referenced from:
-      _jitter_print_context_libtextstyle_print_chars in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
-  "_styled_ostream_begin_use_class", referenced from:
-      _jitter_print_context_libtextstyle_begin_decoration in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
-  "_styled_ostream_end_use_class", referenced from:
-      _jitter_print_context_libtextstyle_end_decoration in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
-  "_styled_ostream_set_hyperlink", referenced from:
-      _jitter_print_context_libtextstyle_begin_decoration in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
-      _jitter_print_context_libtextstyle_end_decoration in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
-ld: symbol(s) not found for architecture arm64
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/editors/poke/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/poke/default.nix b/pkgs/applications/editors/poke/default.nix
-index 9bfc142b7d78..df20645a33e1 100644
---- a/pkgs/applications/editors/poke/default.nix
-+++ b/pkgs/applications/editors/poke/default.nix
-@@ -104,10 +104,11 @@ in stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Interactive, extensible editor for binary data";
-     homepage = "http://www.jemarch.net/poke";
-+    changelog = "https://git.savannah.gnu.org/cgit/poke.git/plain/ChangeLog?h=releases/poke-${version}";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ AndersonTorres kira-bruneau ];
-     platforms = platforms.unix;
--    changelog = "https://git.savannah.gnu.org/cgit/poke.git/plain/ChangeLog?h=releases/poke-${version}";
-+    badPlatforms = [ "aarch64-darwin" ]; # Undefined symbols for architecture arm64
-   };
- }
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/182938
+base-commit: a091b42a5c662f06bf2caa58b0cc91a8ae29faa0
