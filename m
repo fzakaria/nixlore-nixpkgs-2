@@ -1,12 +1,12 @@
 From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fractal-next: init at unstable-2022-07-10
-Date: Tue, 26 Jul 2022 00:37:47 +0000
-Message-ID: <182862.rc929426402@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jul 2022 00:38:42 +0000
+Message-ID: <182862.rc929426805@nixpkgs.nixlore.dev>
 In-Reply-To: <182862.rc929425001@nixpkgs.nixlore.dev>
 References: <182862@nixpkgs.nixlore.dev> <182862.rc929425001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#discussion_r929426402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#discussion_r929426805
 X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = lib.teams.gnome.members ++ [ lib.maintainers.anselmschueler ];
 > +  };
 
-That’s invalid syntax, the `with` has to be in brackets.
+Done.
