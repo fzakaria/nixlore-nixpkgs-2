@@ -1,42 +1,40 @@
-From: "Astro" <astro@spaceboyz.net>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtiofsd: 1.3.0 -> 1.4.0
+Subject: [PATCH 1/1] python310Packages.meross-iot: 0.4.4.7 -> 0.4.5.0
 Date: Tue, 26 Jul 2022 20:02:09 +0000
-Message-ID: <183016.patch.082dd2244772@nixpkgs.nixlore.dev>
-In-Reply-To: <183016@nixpkgs.nixlore.dev>
-References: <183016@nixpkgs.nixlore.dev>
+Message-ID: <183017.patch.308db8f76247@nixpkgs.nixlore.dev>
+In-Reply-To: <183017@nixpkgs.nixlore.dev>
+References: <183017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183016/commits/082dd22447728db8acf13a5a013a6bff2a89f1dd
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183017/commits/308db8f762477a915f123da987b7a866b49d3178
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/misc/virtiofsd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/meross-iot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/misc/virtiofsd/default.nix b/pkgs/servers/misc/virtiofsd/default.nix
-index 68f60792c21d..25d3a504ef1f 100644
---- a/pkgs/servers/misc/virtiofsd/default.nix
-+++ b/pkgs/servers/misc/virtiofsd/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/meross-iot/default.nix b/pkgs/development/python-modules/meross-iot/default.nix
+index 5bc7953e39ff..713408e08c1c 100644
+--- a/pkgs/development/python-modules/meross-iot/default.nix
++++ b/pkgs/development/python-modules/meross-iot/default.nix
+@@ -11,7 +11,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "virtiofsd";
--  version = "1.3.0";
-+  version = "1.4.0";
+ buildPythonPackage rec {
+   pname = "meross-iot";
+-  version = "0.4.4.7";
++  version = "0.4.5.0";
+   format = "setuptools";
  
-   src = fetchFromGitLab {
-     owner = "virtio-fs";
-     repo = "virtiofsd";
-     rev = "v${version}";
--    sha256 = "sha256-pLlO9M2r80/t7gGpIk+b1pEuSK2g8HxamaaotOmJxXo=";
-+    sha256 = "sha256-r8r7rDIFgZqxnudVQqO8kOdfNoMkV2LWiW+yE1qJgJM=";
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "albertogeniola";
+     repo = "MerossIot";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-9kRiBYlOX+TcI8+fk+cQ3ehbrV8NnptWa+HN62sKscA=";
++    sha256 = "sha256-6TWtqPYbHZKiAEHAGxZrPxvIiLdNhwOtqtgG+HtQGjI=";
    };
  
--  cargoSha256 = "sha256-03LnZdtbejkrjnuwCDaeAPVJrLY+4fmt7YOJpBemaVc=";
-+  cargoSha256 = "sha256-bK+N11SmdXrWU4HlACkOWav/xuwRUvXrbLC394N9urs=";
- 
-   LIBCAPNG_LIB_PATH = "${lib.getLib libcap_ng}/lib";
-   LIBCAPNG_LINK_TYPE =
+   propagatedBuildInputs = [
