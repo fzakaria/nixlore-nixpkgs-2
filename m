@@ -1,24 +1,27 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: specify go OS and arch explicitly
-Date: Tue, 26 Jul 2022 18:49:33 +0000
-Message-ID: <182979.rc930308546@nixpkgs.nixlore.dev>
-In-Reply-To: <182979.rc930080140@nixpkgs.nixlore.dev>
-References: <182979@nixpkgs.nixlore.dev> <182979.rc930080140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal-next: init at unstable-2022-07-10
+Date: Tue, 26 Jul 2022 18:51:27 +0000
+Message-ID: <182862.rc930310000@nixpkgs.nixlore.dev>
+In-Reply-To: <182862.rc929435006@nixpkgs.nixlore.dev>
+References: <182862@nixpkgs.nixlore.dev> <182862.rc929435006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182979#discussion_r930308546
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#discussion_r930310000
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-> @@ -37,7 +37,8 @@ buildGoModule rec {
->    ];
->    preBuild = ''
->      ldflags+=" -X github.com/fastly/cli/pkg/revision.GitCommit=$(cat COMMIT)"
-> -    ldflags+=" -X 'github.com/fastly/cli/pkg/revision.GoVersion=$(go version)'"
-> +    ldflags+=" -X github.com/fastly/cli/pkg/revision.GoHostOS=${go.GOOS}"
-> +    ldflags+=" -X github.com/fastly/cli/pkg/revision.GoHostArch=${go.GOARCH}"
+> diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  cargoDeps = rustPlatform.fetchCargoTarball {
+> +    inherit (finalAttrs) src;
+> +    hash = "sha256-2mE26ES+fYSWdfMr8uTsX2VVGTNMDQ9MXEk5E/L95UI=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    glib
+> +    gtk4
 
-Thanks for the feedback @06kellyjac!
+Actually, I tested too—and it breaks the alt-tab icon.
