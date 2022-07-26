@@ -1,17 +1,34 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnisharp-roslyn: 1.38.2 -> 1.39.1
-Date: Tue, 26 Jul 2022 06:28:20 +0000
-Message-ID: <182409.r1050426798@nixpkgs.nixlore.dev>
-In-Reply-To: <182409@nixpkgs.nixlore.dev>
-References: <182409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freshBootstrapTools: rename from stdenvBootstrapTools
+Date: Tue, 26 Jul 2022 06:38:32 +0000
+Message-ID: <182058.c1195068079@nixpkgs.nixlore.dev>
+In-Reply-To: <182058@nixpkgs.nixlore.dev>
+References: <182058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182409#pullrequestreview-1050426798
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182058#issuecomment-1195068079
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Personally I don't care what the package is called.
+> 
+> But I think the bug here isn't the package name, it's the fact that name collisions cause jobs to be dropped silently. Simply renaming the package is a band-aid; this will happen again somewhere else. The way [it got this name](https://github.com/NixOS/nixpkgs/pull/168650#issuecomment-1107361774) in the first place is out of a desire to have the same name for jobs in both `release` and `release-cross`.
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+Is your suggestion to not rename the package and make it work? Or have an eval to fail loudly? (that would still require a rename).
+
+Failing loudly should be easier by slightly changing the way attrs are merged. Say, some equivalent of
+
+```
+nix-repl> let as = { a = 1; }; in as // { a = 2; }
+{ a = 2; }
+
+nix-repl> let as = { a = 1; }; bs = { a = 2; }; in { inherit (as) a; inherit (bs) a; }
+error: attribute 'a' already defined at (string):1:56
+
+       at «string»:1:72:
+
+            1| let as = { a = 1; }; bs = { a = 2; }; in { inherit (as) a; inherit (bs) a; }
+             |      
+```
