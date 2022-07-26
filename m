@@ -1,15 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django_silk: 4.1.0 -> 5.0.1
-Date: Tue, 26 Jul 2022 04:31:59 +0000
-Message-ID: <168137.c1194988473@nixpkgs.nixlore.dev>
-In-Reply-To: <168137@nixpkgs.nixlore.dev>
-References: <168137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eureka-ideas: 1.8.1 -> 2.0.0
+Date: Tue, 26 Jul 2022 14:37:29 +0000
+Message-ID: <168243.r1051104710@nixpkgs.nixlore.dev>
+In-Reply-To: <168243@nixpkgs.nixlore.dev>
+References: <168243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168137#issuecomment-1194988473
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168243#pullrequestreview-1051104710
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest version is https://github.com/jazzband/django-silk/releases/tag/5.0.1
+Changes requested.
+
+linux builds are failing, i will try to fix it
