@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "hgl" <hgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kexec-tools fails to cross-compile for powerpc64
-Date: Mon, 25 Jul 2022 17:39:32 +0000
-Message-ID: <179714.c1194399619@nixpkgs.nixlore.dev>
-In-Reply-To: <179714@nixpkgs.nixlore.dev>
-References: <179714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: 12.2.1-41615 -> 17.1.4-51567
+Date: Tue, 26 Jul 2022 02:36:15 +0000
+Message-ID: <179582.c1194923662@nixpkgs.nixlore.dev>
+In-Reply-To: <179582@nixpkgs.nixlore.dev>
+References: <179582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179714#issuecomment-1194399619
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179582#issuecomment-1194923662
+X-GitHub-Login: hgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great to hear! Please do tag me. I can't promise I'll have time to review them but I would certainly like to follow along.
+@sandangel Thanks. Switching to gnome did make all the issues go away.
