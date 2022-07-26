@@ -1,27 +1,20 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal-next: init at unstable-2022-07-10
-Date: Tue, 26 Jul 2022 01:07:56 +0000
-Message-ID: <182862.rc929437581@nixpkgs.nixlore.dev>
-In-Reply-To: <182862.rc929435251@nixpkgs.nixlore.dev>
-References: <182862@nixpkgs.nixlore.dev> <182862.rc929435251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skopeo: 1.9.0 -> 1.9.1
+Date: Tue, 26 Jul 2022 01:08:23 +0000
+Message-ID: <182877.c1194851894@nixpkgs.nixlore.dev>
+In-Reply-To: <182877@nixpkgs.nixlore.dev>
+References: <182877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#discussion_r929437581
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182877#issuecomment-1194851894
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +    libsecret
-> +    openssl
-> +    pipewire
-> +    libshumate
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Matrix group messaging app—developement version";
+Result of `nixpkgs-review pr 182877` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The one they used is the one used in Fractal stable -- don't think it's worth deviating from.
+  2 packages built:
+
+- nix-prefetch-docker
+- skopeo
