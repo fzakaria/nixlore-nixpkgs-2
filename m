@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "YisuiDenghua" <YisuiDenghua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] powerpc64*: use --with-long-double-format=ieee
-Date: Mon, 25 Jul 2022 00:45:15 +0000
-Message-ID: <170215.c1193436282@nixpkgs.nixlore.dev>
-In-Reply-To: <170215@nixpkgs.nixlore.dev>
-References: <170215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyfetch: init at 1.0.7
+Date: Tue, 26 Jul 2022 09:49:14 +0000
+Message-ID: <170309.c1195263705@nixpkgs.nixlore.dev>
+In-Reply-To: <170309@nixpkgs.nixlore.dev>
+References: <170309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170215#issuecomment-1193436282
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170309#issuecomment-1195263705
+X-GitHub-Login: YisuiDenghua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+https://github.com/NixOS/nixpkgs/pull/182944
