@@ -1,32 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dotnet-sdk: 6.0.301 -> 6.0.400, refactor to streamline dotnet updates
-Date: Tue, 26 Jul 2022 10:55:10 +0000
-Message-ID: <181512.rc929820032@nixpkgs.nixlore.dev>
-In-Reply-To: <181512.patch.c3c0fa05fbfa@nixpkgs.nixlore.dev>
-References: <181512@nixpkgs.nixlore.dev> <181512.patch.c3c0fa05fbfa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.hydra: 1.1.1 -> 1.2.0, python310Packages.omegaconf: 2.1.1 -> 2.2.2
+Date: Tue, 26 Jul 2022 11:20:24 +0000
+Message-ID: <181328.merged.1658834424@nixpkgs.nixlore.dev>
+In-Reply-To: <181328@nixpkgs.nixlore.dev>
+References: <181328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181512#discussion_r929820032
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181328
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/print-hashes.sh b/pkgs/development/compilers/dotnet/print-hashes.sh
-> @@ -46,11 +46,116 @@ platform_sources () {
-> [...]
-> +      "runtime.win-x86.Microsoft.NETCore.DotNetHostResolver" \
-> +    )
-> +
-> +    local nuget_url="$(curl -f "https://api.nuget.org/v3/index.json" | jq --raw-output '.resources[] | select(."@type" == "PackageBaseAddress/3.0.0")."@id"')"
-> +
-> +    for pkg in "${pkgs[@]}"; do
-> +        local url="${nuget_url}${pkg,,}/${version,,}/${pkg,,}.${version,,}.nupkg"
-> +        local hash="$(nix-prefetch-url "$url")"
-
-```suggestion
-        local url hash
-        url="${nuget_url}${pkg,,}/${version,,}/${pkg,,}.${version,,}.nupkg"
-        hash="$(nix-prefetch-url "$url")"
-```
-otherwise shellcheck complains about masking return values
+Merged into master as b48aef72e3aea93a6ade39475579b2fd285a64f6.
