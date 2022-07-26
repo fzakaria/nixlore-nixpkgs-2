@@ -1,27 +1,15 @@
-From: "Craftzman7" <Craftzman7@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ctop: init
-Date: Tue, 26 Jul 2022 23:11:52 +0000
-Message-ID: <183032.rc930483965@nixpkgs.nixlore.dev>
-In-Reply-To: <183032.rc930476625@nixpkgs.nixlore.dev>
-References: <183032@nixpkgs.nixlore.dev> <183032.rc930476625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird*: 102.0.2 -> 102.0.3
+Date: Tue, 26 Jul 2022 23:13:13 +0000
+Message-ID: <182942.merged.1658877193@nixpkgs.nixlore.dev>
+In-Reply-To: <182942@nixpkgs.nixlore.dev>
+References: <182942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183032#discussion_r930483965
-X-GitHub-Login: Craftzman7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182942
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ctop.nix b/nixos/modules/programs/ctop.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = [
-> +      cfg.package
-> +    ];
-> +  };
-
-Yeah it would. I'll leave this PR open for now.
+Merged into master as 50ffdda8fabfa68a830a5841131c5ba5256ab8e3.
