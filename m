@@ -1,15 +1,17 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sphinxcontrib-autoapi: 1.8.4 -> 1.9.0
-Date: Tue, 26 Jul 2022 12:32:54 +0000
-Message-ID: <182948.c1195423090@nixpkgs.nixlore.dev>
-In-Reply-To: <182948@nixpkgs.nixlore.dev>
-References: <182948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balanceofsatoshis: add shell completion
+Date: Tue, 26 Jul 2022 12:34:54 +0000
+Message-ID: <182965.r1050902755@nixpkgs.nixlore.dev>
+In-Reply-To: <182965@nixpkgs.nixlore.dev>
+References: <182965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182948#issuecomment-1195423090
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182965#pullrequestreview-1050902755
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use this package any longer, so I can't test it unfortunately.
+Approved.
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
