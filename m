@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] staging-next 2022-07-21
-Date: Tue, 26 Jul 2022 11:57:27 +0000
-Message-ID: <182386.rc929874005@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jul 2022 11:58:43 +0000
+Message-ID: <182386.rc929875106@nixpkgs.nixlore.dev>
 In-Reply-To: <182386.rc929065721@nixpkgs.nixlore.dev>
 References: <182386@nixpkgs.nixlore.dev> <182386.rc929065721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386#discussion_r929874005
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182386#discussion_r929875106
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  });
 
-> it doesn't look like anything in nixpkgs uses both pysaml2 and pymongo at the same time.
-
-but something could use it in the future. Don't we have a hook now that detects it? But I don't think it is perfect.
-
-As long as this never gets propagated it should be fine :tm:
+Something can even get away with using both, as long as it doesn't specifically use pymongo _and_ the mongo storage for pysaml2, but if you're doing that, you'll explode anyway.
