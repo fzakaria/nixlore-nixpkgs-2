@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pydeps: 1.10.18 -> 1.10.22
-Date: Tue, 26 Jul 2022 07:38:08 +0000
-Message-ID: <182931.c1195119764@nixpkgs.nixlore.dev>
-In-Reply-To: <182931@nixpkgs.nixlore.dev>
-References: <182931@nixpkgs.nixlore.dev>
+Subject: Re: Postgres fails to start if locale is not set explicitely
+Date: Tue, 26 Jul 2022 07:38:36 +0000
+Message-ID: <182798.c1195120202@nixpkgs.nixlore.dev>
+In-Reply-To: <182798@nixpkgs.nixlore.dev>
+References: <182798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182931#issuecomment-1195119764
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182798#issuecomment-1195120202
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 182931` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- pydeps (python310Packages.pydeps)
-- python39Packages.pydeps
+Or maybe include `en_US.UTF-8` as it seems to be the default for various applications
