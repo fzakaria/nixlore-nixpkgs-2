@@ -1,33 +1,45 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] haskell.packages.ghc941.terminfo: not a core pkg if cross compiling
-Date: Tue, 26 Jul 2022 19:06:16 +0000
-Message-ID: <183007.patch.5a1b7ea73580@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] haskellPackages.flac: unbreak
+Date: Tue, 26 Jul 2022 19:06:17 +0000
+Message-ID: <183007.patch.dd7b0dca7b1f@nixpkgs.nixlore.dev>
 In-Reply-To: <183007@nixpkgs.nixlore.dev>
 References: <183007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183007/commits/5a1b7ea73580cd1bc8658d6d8a56061b2c11e134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183007/commits/dd7b0dca7b1faa7afb2650c119b4b8ac8896fe7a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reference #182873 and #182785.
+The system library reference has been fixed in cabal2nix HEAD recently.
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index 2f3cc0dd5e43..6b78a528a05b 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -39,7 +39,8 @@ self: super: {
-   stm = null;
-   system-cxx-std-lib = null;
-   template-haskell = null;
--  terminfo = null;
-+  # GHC only builds terminfo if it is a native compiler
-+  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else self.terminfo_0_4_1_5;
-   text = null;
-   time = null;
-   transformers = null;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 4861a1572be7..fb92afa1b123 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1502,7 +1502,6 @@ broken-packages:
+   - fix-symbols-gitit
+   - fizzbuzz
+   - fizzbuzz-as-a-service
+-  - flac
+   - flaccuraterip
+   - flamethrower
+   - flamingra
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 254034ee5fde..babb877ef364 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -98905,8 +98905,6 @@ self: {
+        testToolDepends = [ hspec-discover ];
+        description = "Complete high-level binding to libFLAC";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {inherit (pkgs) flac;};
+ 
+   "flac-picture" = callPackage
