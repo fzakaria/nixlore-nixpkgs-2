@@ -1,58 +1,39 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.apptools: Enable more tests
-Date: Tue, 26 Jul 2022 09:56:55 +0000
-Message-ID: <182946.patch.ab3502d4f0a3@nixpkgs.nixlore.dev>
-In-Reply-To: <182946@nixpkgs.nixlore.dev>
-References: <182946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] termscp: 0.8.2 -> 0.9.0
+Date: Tue, 26 Jul 2022 10:03:57 +0000
+Message-ID: <182947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182946/commits/ab3502d4f0a3311c99c0776b3e85e1157d39c5b3
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182947
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/apptools/default.nix         | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/apptools/default.nix b/pkgs/development/python-modules/apptools/default.nix
-index 1b67f4921e26..c2c14fba3735 100644
---- a/pkgs/development/python-modules/apptools/default.nix
-+++ b/pkgs/development/python-modules/apptools/default.nix
-@@ -26,11 +26,20 @@ buildPythonPackage rec {
-   };
- 
-   patches = [
-+    # python310: Fix tests
-+    # https://github.com/enthought/apptools/issues/303
-+    (fetchpatch {
-+      url = "https://github.com/enthought/apptools/commit/10fb73916124f7ae7edf6c6688a05ad95678488f.patch";
-+      sha256 = "sha256-izAcP5RWobLvnk2PQx31SX/TUGkw+prbYbjamYVmtjY=";
-+      name = "fix_python310_tests.patch";
-+    })
-+
-     # python39: importlib_resources -> importlib.resources. This patch will be included
-     # in the next release after 5.1.0.
-     (fetchpatch {
-       url = "https://github.com/enthought/apptools/commit/0ae4f52f19a8c0ca9d7926e17c7de949097f24b4.patch";
-       sha256 = "165aiwjisr5c3lasg7xblcha7y1y5bq23vi3g9gc80c24bzwcbsw";
-+      name = "fix_importlib-resources_naming.patch";
-     })
-   ];
- 
-@@ -52,14 +61,6 @@ buildPythonPackage rec {
-     export HOME=$TMP
-   '';
- 
--  disabledTestPaths = lib.optionals (pythonAtLeast "3.10") [
--    # https://github.com/enthought/apptools/issues/303
--    "apptools/io/h5/tests/test_dict_node.py"
--    "apptools/io/h5/tests/test_file.py"
--    "apptools/io/h5/tests/test_table_node.py"
--  ];
--
--
-   pythonImportsCheck = [
-     "apptools"
-   ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182947
+base-commit: f26b767ef0776c081b5e642bc3ddb7959772781f
