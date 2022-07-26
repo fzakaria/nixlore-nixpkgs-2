@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opencl-headers: 2021.06.30 -> 2022.05.18
-Date: Tue, 26 Jul 2022 08:08:28 +0000
-Message-ID: <182909.rc929655587@nixpkgs.nixlore.dev>
-In-Reply-To: <182909@nixpkgs.nixlore.dev>
-References: <182909@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jul 2022 08:09:07 +0000
+Message-ID: <182909.rc929656281@nixpkgs.nixlore.dev>
+In-Reply-To: <182909.rc929655587@nixpkgs.nixlore.dev>
+References: <182909@nixpkgs.nixlore.dev> <182909.rc929655587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909#discussion_r929655587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909#discussion_r929656281
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-    COMMAND ln -shf ${CMAKE_CURRENT_SOURCE_DIR}/CL ${CMAKE_CURRENT_BINARY_DIR}/OpenCL
 > ++    COMMAND ln -snf ${CMAKE_CURRENT_SOURCE_DIR}/CL ${CMAKE_CURRENT_BINARY_DIR}/CL
 
-Could you also send this patch upstream as well?
-I have not seen a `-h` flag for ln so far.
+Ok. Seems to come from macos. But macos also supports `-n`: https://ss64.com/osx/ln.html
