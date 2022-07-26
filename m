@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aioserial: 1.3.0 -> 1.3.1
-Date: Tue, 26 Jul 2022 00:07:42 +0000
-Message-ID: <182896.patch.4974775efc98@nixpkgs.nixlore.dev>
-In-Reply-To: <182896@nixpkgs.nixlore.dev>
-References: <182896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] python310Packages.scrapy: 2.6.1 -> 2.6.2
+Date: Tue, 26 Jul 2022 00:10:15 +0000
+Message-ID: <182892.merged.1658794215@nixpkgs.nixlore.dev>
+In-Reply-To: <182892@nixpkgs.nixlore.dev>
+References: <182892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182896/commits/4974775efc98755e664d80bedf378389723dd10e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182892
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioserial/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aioserial/default.nix b/pkgs/development/python-modules/aioserial/default.nix
-index c8c521edbe65..2d15e2794da8 100644
---- a/pkgs/development/python-modules/aioserial/default.nix
-+++ b/pkgs/development/python-modules/aioserial/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "aioserial";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "080j3ws3j2arj2f16mzqn1qliy0bzmb0gzk5jvm5ldkhsf1s061h";
-+    sha256 = "sha256-cCvwOw64S47y2NrFy5JeHmhdzpj3exJVabxv0rO1gig=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into release-22.05 as 77eff0aa10a7b7305254c3c41ec7d753e7e7ab4d.
