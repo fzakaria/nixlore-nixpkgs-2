@@ -1,29 +1,30 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencl-headers: 2021.06.30 -> 2022.05.18
-Date: Tue, 26 Jul 2022 08:36:00 +0000
-Message-ID: <182909.rc929683775@nixpkgs.nixlore.dev>
-In-Reply-To: <182909.rc929669117@nixpkgs.nixlore.dev>
-References: <182909@nixpkgs.nixlore.dev> <182909.rc929669117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal-next: init at unstable-2022-07-10
+Date: Tue, 26 Jul 2022 08:37:45 +0000
+Message-ID: <182862.rc929685466@nixpkgs.nixlore.dev>
+In-Reply-To: <182862.patch.a6f00d8fdd84@nixpkgs.nixlore.dev>
+References: <182862@nixpkgs.nixlore.dev> <182862.patch.a6f00d8fdd84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909#discussion_r929683775
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#discussion_r929685466
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencl-headers/default.nix b/pkgs/development/libraries/opencl-headers/default.nix
-> @@ -1,21 +1,24 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
+> @@ -0,0 +1,76 @@
 > [...]
-> -  installPhase = ''
-> -    mkdir -p $out/include/CL
-> -    cp CL/* $out/include/CL
-> -  '';
-> +  nativeBuildInputs = [ cmake ];
+> +    owner = "GNOME";
+> +    repo = "fractal";
+> +    rev = "837b56978474fe512469805844b8ee234587499a";
+> +    hash = "sha256-6op/+eiDra5EFRludpkQOucBXdPl5a/oQWPwwhJEx+M=";
+> +  };
 > +
-> +  patches = [
-> +    ./fix-cmakelists-darwin.patch
+> +  cargoDeps = rustPlatform.fetchCargoTarball {
+> +    inherit (finalAttrs) src;
 
-So, the point is to not merge this again to re-trigger a big rebuild, better wait until the patches are upstreamed, right?
-
-Ok, I'll create the PRs to upstream and then update this. But I can do it tomorrow, now it's too late in my TZ.
+```suggestion
+    inherit src;
+```
+I don't think that would work at all because it is a FOD.
