@@ -1,24 +1,17 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: specify go OS and arch explicitly
-Date: Tue, 26 Jul 2022 15:25:48 +0000
-Message-ID: <182979.rc930106210@nixpkgs.nixlore.dev>
-In-Reply-To: <182979.rc930080140@nixpkgs.nixlore.dev>
-References: <182979@nixpkgs.nixlore.dev> <182979.rc930080140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [release-22.05] rust-cbindgen: 0.23.0 -> 0.24.2; firefox{,-bin}: 102.0.1 -> 103.0; firefox-esr-102: 102.0.1esr -> 102.1.0esr; firefox-esr-91: 91.11.0esr -> 91.12.0esr; spidermonkey_91: 91.11.0 -> 91.12.0
+Date: Tue, 26 Jul 2022 15:26:18 +0000
+Message-ID: <182975.c1195629648@nixpkgs.nixlore.dev>
+In-Reply-To: <182975@nixpkgs.nixlore.dev>
+References: <182975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182979#discussion_r930106210
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182975#issuecomment-1195629648
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-> @@ -37,7 +37,8 @@ buildGoModule rec {
->    ];
->    preBuild = ''
->      ldflags+=" -X github.com/fastly/cli/pkg/revision.GitCommit=$(cat COMMIT)"
-> -    ldflags+=" -X 'github.com/fastly/cli/pkg/revision.GoVersion=$(go version)'"
-> +    ldflags+=" -X github.com/fastly/cli/pkg/revision.GoHostOS=${go.GOOS}"
-> +    ldflags+=" -X github.com/fastly/cli/pkg/revision.GoHostArch=${go.GOARCH}"
-
-Updated. Don't know about the readlink, I think is better to rely on a nixpkgs-wide solution when that comes.
+Tested
+- [x] Firefox 103 
+- [x] Firefox 91
