@@ -1,24 +1,21 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] musikcube: fix rpath for musikcube
-Date: Tue, 26 Jul 2022 10:07:55 +0000
-Message-ID: <182867.rc929776815@nixpkgs.nixlore.dev>
-In-Reply-To: <182867.rc929358054@nixpkgs.nixlore.dev>
-References: <182867@nixpkgs.nixlore.dev> <182867.rc929358054@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jul 2022 10:08:01 +0000
+Message-ID: <182867.c1195283331@nixpkgs.nixlore.dev>
+In-Reply-To: <182867@nixpkgs.nixlore.dev>
+References: <182867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182867#discussion_r929776815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182867#issuecomment-1195283331
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/musikcube/default.nix b/pkgs/applications/audio/musikcube/default.nix
-> @@ -76,6 +76,11 @@ stdenv.mkDerivation rec {
->      "-DDISABLE_STRIP=true"
->    ];
->  
-> +  postFixup = if stdenv.hostPlatform.isDarwin then ''
-> +    install_name_tool -add_rpath $out/share/${pname} $out/share//${pname}/${pname}
+> Would you like to add yourself as a maintainer?
 
-I did not, thanks for pointing this out, @anderse.
-I also seized the opportunity to improve this Darwin specific `postFixup` a bit.
+Oh? Thank you 😄 To help me decide what are the rights and duties of a nxipkg maintainer?
+
+> I'm sorry I have no knowledge of this platform so I can't comment.
+
+I'll see what the conversation on the [issue in the upstream repo](https://github.com/clangen/musikcube/issues/538) surfaces. It's good to know that at least a workaround, i.e. the changes in this PR, exists now.
