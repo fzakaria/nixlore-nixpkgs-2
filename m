@@ -1,30 +1,38 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vladimir.cunat@nic.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] powerdns-admin: avoid duplicate hash in src.override
-Date: Tue, 26 Jul 2022 10:48:54 +0000
-Message-ID: <182953.patch.500d1a6d6e75@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] oci-cli: avoid duplicate hash in src.override
+Date: Tue, 26 Jul 2022 10:48:55 +0000
+Message-ID: <182953.patch.97afcab28478@nixpkgs.nixlore.dev>
 In-Reply-To: <182953@nixpkgs.nixlore.dev>
 References: <182953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182953/commits/500d1a6d6e7510b24a18ef34f9bc7f3d1b3efc12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182953/commits/97afcab28478a22a7222bbf418e627159b3e9f33
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/powerdns-admin/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/admin/oci-cli/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/powerdns-admin/default.nix b/pkgs/applications/networking/powerdns-admin/default.nix
-index 81195c4e212b..731e0873f681 100644
---- a/pkgs/applications/networking/powerdns-admin/default.nix
-+++ b/pkgs/applications/networking/powerdns-admin/default.nix
-@@ -19,6 +19,7 @@ let
+diff --git a/pkgs/tools/admin/oci-cli/default.nix b/pkgs/tools/admin/oci-cli/default.nix
+index 2272a7efdfbe..4bb219b78aa9 100644
+--- a/pkgs/tools/admin/oci-cli/default.nix
++++ b/pkgs/tools/admin/oci-cli/default.nix
+@@ -13,6 +13,7 @@ let
          src = oldAttrs.src.override {
            inherit version;
-           hash = "sha256-yKhbKNN3zHc35G4tnytPRO48Dh3qxr9G3e/HGH0weXo=";
+           hash = "sha256-0rUlXHxjSbwb0eWeCM0SrLvWPOZJ8liHVXg6qU37axo=";
 +          sha256 = "";
          };
+       });
  
-         SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -21,6 +22,7 @@ let
+         src = oldAttrs.src.override {
+           inherit version;
+           sha256 = "b85d0567b8666149a93172712e68920734333c0ce7e89b78b3e987f71e5ed4f9";
++          hash = "";
+         };
+       });
+ 
