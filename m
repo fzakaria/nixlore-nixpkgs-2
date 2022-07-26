@@ -1,24 +1,15 @@
-From: "dragonhunter056" <dragonhunter056@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging Request: FireDragon Browser
-Date: Tue, 26 Jul 2022 23:32:53 +0000
-Message-ID: <183035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scdl: init at 2.7.2
+Date: Tue, 26 Jul 2022 23:33:04 +0000
+Message-ID: <182961.merged.1658878384@nixpkgs.nixlore.dev>
+In-Reply-To: <182961@nixpkgs.nixlore.dev>
+References: <182961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183035
-X-GitHub-Login: dragonhunter056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182961
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A fork of Librewolf with enhanced KDE integration, saner defaults & custom branding
-
-**Metadata**
-
-* homepage URL: https://forum.garudalinux.org/t/firedragon-librewolf-fork/5018
-* source URL: https://github.com/dr460nf1r3/firedragon-browser
-* license: Mozilla Public License 2.0
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/183035
+Merged into master as aae50b1892489abf5899b06a997f9a2423110e9d.
