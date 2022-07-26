@@ -1,46 +1,57 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] poke: fix cross-compilation
-Date: Tue, 26 Jul 2022 08:34:25 +0000
-Message-ID: <182937.patch.c360ada54cb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] poke: mark aarch64-darwin as a bad platform
+Date: Tue, 26 Jul 2022 08:34:26 +0000
+Message-ID: <182937.patch.9f5b96a9e13b@nixpkgs.nixlore.dev>
 In-Reply-To: <182937@nixpkgs.nixlore.dev>
 References: <182937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182937/commits/c360ada54cb23b754a445f112d4158704202f891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182937/commits/9f5b96a9e13b6e934448c576a7a525be70e0ad69
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Jitter fails to compile on aarch64-darwin:
+
+Undefined symbols for architecture arm64:
+  "_jitter_print_context_kind_destroy", referenced from:
+      _jitter_print_libtextstyle_finalize in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
+  "_jitter_print_context_kind_make_trivial", referenced from:
+      _jitter_print_libtextstyle_initialize in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
+  "_jitter_print_context_make", referenced from:
+      _jitter_print_context_make_libtextstyle in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
+     (maybe you meant: _jitter_print_context_make_libtextstyle)
+  "_ostream_flush", referenced from:
+      _jitter_print_context_libtextstyle_flush in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
+  "_ostream_write_mem", referenced from:
+      _jitter_print_context_libtextstyle_print_chars in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
+  "_styled_ostream_begin_use_class", referenced from:
+      _jitter_print_context_libtextstyle_begin_decoration in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
+  "_styled_ostream_end_use_class", referenced from:
+      _jitter_print_context_libtextstyle_end_decoration in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
+  "_styled_ostream_set_hyperlink", referenced from:
+      _jitter_print_context_libtextstyle_begin_decoration in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
+      _jitter_print_context_libtextstyle_end_decoration in libjitter-libtextstyle.a(jitter-print-libtextstyle.o)
+ld: symbol(s) not found for architecture arm64
 ---
- pkgs/applications/editors/poke/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/poke/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/poke/default.nix b/pkgs/applications/editors/poke/default.nix
-index 1bfd690dd24f..9bfc142b7d78 100644
+index 9bfc142b7d78..df20645a33e1 100644
 --- a/pkgs/applications/editors/poke/default.nix
 +++ b/pkgs/applications/editors/poke/default.nix
-@@ -28,7 +28,10 @@ in stdenv.mkDerivation rec {
-     sha256 = "sha256-hB4oWRfGc4zpgqaTDjDr6t7PsGVaedkYTxb4dqn+bkc=";
+@@ -104,10 +104,11 @@ in stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Interactive, extensible editor for binary data";
+     homepage = "http://www.jemarch.net/poke";
++    changelog = "https://git.savannah.gnu.org/cgit/poke.git/plain/ChangeLog?h=releases/poke-${version}";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ AndersonTorres kira-bruneau ];
+     platforms = platforms.unix;
+-    changelog = "https://git.savannah.gnu.org/cgit/poke.git/plain/ChangeLog?h=releases/poke-${version}";
++    badPlatforms = [ "aarch64-darwin" ]; # Undefined symbols for architecture arm64
    };
+ }
  
--  outputs = [ "out" "dev" "info" "lib" "man" ];
-+  outputs = [ "out" "dev" "info" "lib" ]
-+  # help2man can't cross compile because it runs `poke --help` to
-+  # generate the man page
-+  ++ lib.optional (!isCross) "man";
- 
-   postPatch = ''
-     patchShebangs .
-@@ -38,9 +41,10 @@ in stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     gettext
--    help2man
-     pkg-config
-     texinfo
-+  ] ++ lib.optionals (!isCross) [
-+    help2man
-   ] ++ lib.optionals guiSupport [
-     makeWrapper
-     tcl.tclPackageHook
