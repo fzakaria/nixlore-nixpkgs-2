@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyee: 8.2.2 -> 9.0.3
-Date: Sat, 23 Jul 2022 04:21:35 +0000
-Message-ID: <155805.closed.1658550095@nixpkgs.nixlore.dev>
-In-Reply-To: <155805@nixpkgs.nixlore.dev>
-References: <155805@nixpkgs.nixlore.dev>
+Subject: Re: pcre fails to build for armv6
+Date: Tue, 26 Jul 2022 15:30:15 +0000
+Message-ID: <155837.c1195634554@nixpkgs.nixlore.dev>
+In-Reply-To: <155837@nixpkgs.nixlore.dev>
+References: <155837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155805
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155837#issuecomment-1195634554
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+builds fine now
