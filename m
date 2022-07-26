@@ -1,41 +1,76 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_plymouth:_unstable-2021-10-18_=E2=86=92_22.02.122?=
-Date: Tue, 26 Jul 2022 21:58:56 +0000
-Message-ID: <183024@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_plymouth:_unstable-2021-10-18_=E2=86=92_22.02.122?=
+Date: Tue, 26 Jul 2022 21:58:57 +0000
+Message-ID: <183024.patch.0fa0c3e330ef@nixpkgs.nixlore.dev>
+In-Reply-To: <183024@nixpkgs.nixlore.dev>
+References: <183024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183024/commits/0fa0c3e330ef3bb3ff377d622c5605d44a5524c7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://gitlab.freedesktop.org/plymouth/plymouth/-/compare/18363cd887dbfe7e82a2f4cc1a49ef951391914...22.02.122
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+spinfinity now uses the configured logofile like the other themes:
+https://gitlab.freedesktop.org/plymouth/plymouth/-/commit/729869f5c0cf1cfbc34c92456f70c649a6420daf
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183024
-base-commit: 0225ae0827c347c33919c3321d8ded1f6bb08047
+ nixos/modules/system/boot/plymouth.nix      |  5 -----
+ pkgs/os-specific/linux/plymouth/default.nix | 12 +++---------
+ 2 files changed, 3 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+index 9b6472fea429..0d9b5f5b8e28 100644
+--- a/nixos/modules/system/boot/plymouth.nix
++++ b/nixos/modules/system/boot/plymouth.nix
+@@ -31,11 +31,6 @@ let
+     # See: https://gitlab.freedesktop.org/plymouth/plymouth/-/issues/95#note_813768
+     mkdir -p $out/share/plymouth/themes/spinner
+     ln -s $logo $out/share/plymouth/themes/spinner/watermark.png
+-
+-    # Logo for spinfinity theme
+-    # See: https://gitlab.freedesktop.org/plymouth/plymouth/-/issues/106
+-    mkdir -p $out/share/plymouth/themes/spinfinity
+-    ln -s $logo $out/share/plymouth/themes/spinfinity/header-image.png
+   '';
+ 
+   themesEnv = pkgs.buildEnv {
+diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
+index 4e755a28db8b..879f708e6355 100644
+--- a/pkgs/os-specific/linux/plymouth/default.nix
++++ b/pkgs/os-specific/linux/plymouth/default.nix
+@@ -16,7 +16,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "plymouth";
+-  version = "unstable-2021-10-18";
++  version = "22.02.122";
+ 
+   outputs = [
+     "out"
+@@ -27,8 +27,8 @@ stdenv.mkDerivation rec {
+     domain = "gitlab.freedesktop.org";
+     owner = "plymouth";
+     repo = "plymouth";
+-    rev = "18363cd887dbfe7e82a2f4cc1a49ef9513919142";
+-    sha256 = "sha256-+AP4ALOFdYFt/8MDXjMaHptkogCwK1iXKuza1zfMaws=";
++    rev = version;
++    sha256 = "sha256-0/2k1DtAnjnvF5LeHrbO6cHrFDyQ02AWUj1XgmOZ/wA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -86,12 +86,6 @@ stdenv.mkDerivation rec {
+     "sysconfdir=${placeholder "out"}/etc"
+   ];
+ 
+-  postInstall = ''
+-    # Makes a symlink to /usr/share/pixmaps/system-logo-white.png
+-    # We'll handle it in the nixos module.
+-    rm $out/share/plymouth/themes/spinfinity/header-image.png
+-  '';
+-
+   meta = with lib; {
+     homepage = "https://www.freedesktop.org/wiki/Software/Plymouth/";
+     description = "Boot splash and boot logger";
