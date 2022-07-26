@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.weconnect: 0.45.0 -> 0.45.1
-Date: Tue, 26 Jul 2022 14:57:03 +0000
-Message-ID: <182982.patch.c2f7c0902d12@nixpkgs.nixlore.dev>
-In-Reply-To: <182982@nixpkgs.nixlore.dev>
-References: <182982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] poke: 2.3 -> 2.4
+Date: Tue, 26 Jul 2022 14:57:50 +0000
+Message-ID: <182937.c1195595009@nixpkgs.nixlore.dev>
+In-Reply-To: <182937@nixpkgs.nixlore.dev>
+References: <182937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182982/commits/c2f7c0902d12ca8e24649915bb563a8dde45cf4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182937#issuecomment-1195595009
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weconnect/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I noticed a couple of issues I pushed some fixes for:
+- `share/vim` was being installed to `$lib` so I updated this to move it to `$out`
+- Fixed `guiSupport` (it still doesn't look like it's ready to be enabled by default)
+- Fixed cross-compiliation (verified with `nix build .#pkgsCross.aarch64-multiplatform.poke`)
+- Marked aarch64-darwin as a bad platform (the jitter submodule fails to compile on it)
 
-diff --git a/pkgs/development/python-modules/weconnect/default.nix b/pkgs/development/python-modules/weconnect/default.nix
-index 719682eb005e..167a9f8cea58 100644
---- a/pkgs/development/python-modules/weconnect/default.nix
-+++ b/pkgs/development/python-modules/weconnect/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "weconnect";
--  version = "0.45.0";
-+  version = "0.45.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,8 +20,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "tillsteinbach";
-     repo = "WeConnect-python";
--    rev = "v${version}";
--    hash = "sha256-iAKw05vMaGTQ/V1uwqbkO2AZOOtsMOfSnponnE5AdXE=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-uvo5fwP2VWW+wTV26M604axcpYrtl7Atq2jB7m0VVsM=";
-   };
- 
-   propagatedBuildInputs = [
+Does this still look ok to you @viraptor?
