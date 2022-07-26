@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "shikanime" <shikanime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crc: init at 2.4.1
-Date: Tue, 26 Jul 2022 19:16:16 +0000
-Message-ID: <173681.rc930328969@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jul 2022 20:04:53 +0000
+Message-ID: <173681.rc930365129@nixpkgs.nixlore.dev>
 In-Reply-To: <173681.rc923184935@nixpkgs.nixlore.dev>
 References: <173681@nixpkgs.nixlore.dev> <173681.rc923184935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173681#discussion_r930328969
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173681#discussion_r930365129
+X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-I currently don't have time to deeply debug this but if you tried to get it working and currently it does not I would suggest to just disable tests for now with a comment why the tests are not working.
+I just did it with a TODO, I will try to look into it in the near future, thanks for taking your time for me.
