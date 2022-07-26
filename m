@@ -1,27 +1,26 @@
-From: "Craftzman7" <Craftzman7@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ctop: init
-Date: Tue, 26 Jul 2022 23:05:38 +0000
-Message-ID: <183032.rc930480951@nixpkgs.nixlore.dev>
-In-Reply-To: <183032.rc930476625@nixpkgs.nixlore.dev>
-References: <183032@nixpkgs.nixlore.dev> <183032.rc930476625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libhwy: 0.15.0 -> 0.17.0
+Date: Tue, 26 Jul 2022 23:07:03 +0000
+Message-ID: <182883.c1196068910@nixpkgs.nixlore.dev>
+In-Reply-To: <182883@nixpkgs.nixlore.dev>
+References: <182883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183032#discussion_r930480951
-X-GitHub-Login: Craftzman7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182883#issuecomment-1196068910
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ctop.nix b/nixos/modules/programs/ctop.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = [
-> +      cfg.package
-> +    ];
-> +  };
+Cherry-picked back to master for testing, this causes `libjxl` to fail to build on macos 10.15:
 
-Looks like ctop doesn't support system-wide configuration. It only reads config files from `~/.config/ctop/config` and `~/.ctop`.
+```
+In file included from /tmp/nix-build-libjxl-0.6.1.drv-0/source/lib/jxl/dec_transforms_testonly.cc:10:
+In file included from /nix/store/j1bh6hhjvb6gwzvfx3kzsm1rvyfcaayb-libhwy-0.17.0/include/hwy/foreach_target.h:136:
+In file included from /tmp/nix-build-libjxl-0.6.1.drv-0/source/lib/jxl/dec_transforms_testonly.cc:14:
+In file included from /tmp/nix-build-libjxl-0.6.1.drv-0/source/lib/jxl/dec_transforms-inl.h:19:
+In file included from /tmp/nix-build-libjxl-0.6.1.drv-0/source/lib/jxl/dct-inl.h:21:
+/tmp/nix-build-libjxl-0.6.1.drv-0/source/lib/jxl/transpose-inl.h:148:23: error: no matching function for call to 'InterleaveUpper'
+```
+
+this makes me nervous to backport this bump even once we resolve the above.
