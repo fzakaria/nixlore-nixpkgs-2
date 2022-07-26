@@ -1,19 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: fix the kernel build for PowerPC
-Date: Tue, 26 Jul 2022 19:43:27 +0000
-Message-ID: <182827.r1051526415@nixpkgs.nixlore.dev>
-In-Reply-To: <182827@nixpkgs.nixlore.dev>
-References: <182827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.vallox-websocket-api: 2.11.0 -> 2.12.0
+Date: Tue, 26 Jul 2022 19:44:36 +0000
+Message-ID: <182842.r1051527575@nixpkgs.nixlore.dev>
+In-Reply-To: <182842@nixpkgs.nixlore.dev>
+References: <182842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182827#pullrequestreview-1051526415
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182842#pullrequestreview-1051527575
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Normally we'd want these patches unconditionally, but since it's in the next release anyway / it's upstream I think this is fine.
+Change looks good to me.
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
