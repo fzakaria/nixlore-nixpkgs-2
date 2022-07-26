@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.weconnect: 0.45.0 -> 0.45.1
-Date: Tue, 26 Jul 2022 19:41:25 +0000
-Message-ID: <182982.merged.1658864485@nixpkgs.nixlore.dev>
-In-Reply-To: <182982@nixpkgs.nixlore.dev>
-References: <182982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.homematicip: 1.0.6 -> 1.0.7
+Date: Tue, 26 Jul 2022 19:41:39 +0000
+Message-ID: <182986.r1051524624@nixpkgs.nixlore.dev>
+In-Reply-To: <182986@nixpkgs.nixlore.dev>
+References: <182986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182986#pullrequestreview-1051524624
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84e7ea443b7bb60923640bc214db95fc090571a1.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
