@@ -1,74 +1,72 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.soundcloud-v2: init at 1.3.1
-Date: Tue, 26 Jul 2022 11:44:44 +0000
-Message-ID: <182961.patch.fefa4ba24776@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] scdl: init at 2.7.2
+Date: Tue, 26 Jul 2022 11:44:45 +0000
+Message-ID: <182961.patch.27a02db5844e@nixpkgs.nixlore.dev>
 In-Reply-To: <182961@nixpkgs.nixlore.dev>
 References: <182961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182961/commits/fefa4ba247767727d6992f400466c2904d1ef467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182961/commits/27a02db5844efce87a03b26fa7f9abd9461a18b4
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/soundcloud-v2/default.nix  | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/soundcloud-v2/default.nix
+ pkgs/tools/misc/scdl/default.nix | 33 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/misc/scdl/default.nix
 
-diff --git a/pkgs/development/python-modules/soundcloud-v2/default.nix b/pkgs/development/python-modules/soundcloud-v2/default.nix
+diff --git a/pkgs/tools/misc/scdl/default.nix b/pkgs/tools/misc/scdl/default.nix
 new file mode 100644
-index 000000000000..ca21c4cebb8e
+index 000000000000..5f9cb2e3afb3
 --- /dev/null
-+++ b/pkgs/development/python-modules/soundcloud-v2/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, dacite
-+, python-dateutil
-+, requests
-+}:
++++ b/pkgs/tools/misc/scdl/default.nix
+@@ -0,0 +1,33 @@
++{ lib, python3Packages }:
 +
-+buildPythonPackage rec {
-+  pname = "soundcloud-v2";
-+  version = "1.3.1";
++python3Packages.buildPythonApplication rec {
++  pname = "scdl";
++  version = "2.7.2";
 +
-+  src = fetchPypi {
++  src = python3Packages.fetchPypi {
 +    inherit pname version;
-+    sha256 = "9a9c12aa22e71566e2ca6015267cabc1856afd79fa458f0fc43c44872c184741";
++    sha256 = "7d6212591a5bccf017424f732535475fb9ae3bab26a4fb5bc36064962d33f8e0";
 +  };
 +
-+  propagatedBuildInputs = [
-+    dacite
-+    python-dateutil
++  propagatedBuildInputs = with python3Packages; [
++    docopt
++    mutagen
++    termcolor
 +    requests
++    clint
++    pathvalidate
++    soundcloud-v2
 +  ];
 +
-+  # tests require network
++  # No tests in repository
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "soundcloud" ];
++  pythonImportsCheck = [ "scdl" ];
 +
 +  meta = with lib; {
-+    description = "Python wrapper for the v2 SoundCloud API";
-+    homepage = "https://github.com/7x11x13/soundcloud.py";
-+    license = licenses.mit;
++    description = "Download Music from Souncloud";
++    homepage = "https://github.com/flyingrub/scdl";
++    license = licenses.gpl2Only;
 +    maintainers = with maintainers; [ marsam ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 468f80eaba13..69627c56b40a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9986,6 +9986,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7820cc6b4d0e..7a4c7d63f4bd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10441,6 +10441,8 @@ with pkgs;
  
-   sortedcontainers = callPackage ../development/python-modules/sortedcontainers { };
+   scanbd = callPackage ../tools/graphics/scanbd { };
  
-+  soundcloud-v2 = callPackage ../development/python-modules/soundcloud-v2 { };
++  scdl = callPackage ../tools/misc/scdl { };
 +
-   sounddevice = callPackage ../development/python-modules/sounddevice { };
+   scdoc = callPackage ../tools/typesetting/scdoc { };
  
-   soundfile = callPackage ../development/python-modules/soundfile { };
+   scmpuff = callPackage ../applications/version-management/git-and-tools/scmpuff { };
