@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-perl and nix-serve fails to build
-Date: Mon, 25 Jul 2022 16:06:03 +0000
-Message-ID: <158579.c1194292616@nixpkgs.nixlore.dev>
-In-Reply-To: <158579@nixpkgs.nixlore.dev>
-References: <158579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ganttproject-bin: 2.8.10 -> 3.1.31
+Date: Tue, 26 Jul 2022 13:28:47 +0000
+Message-ID: <158757.c1195485557@nixpkgs.nixlore.dev>
+In-Reply-To: <158757@nixpkgs.nixlore.dev>
+References: <158757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158579#issuecomment-1194292616
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158757#issuecomment-1195485557
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-perl and nix-serve are still [broken](https://hydra.nixos.org/build/184492237) on aarch64-darwin
+But it needs jre11 not jre17
