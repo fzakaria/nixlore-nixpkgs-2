@@ -1,34 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opencl-headers: 2021.06.30 -> 2022.05.18
-Date: Tue, 26 Jul 2022 08:21:36 +0000
-Message-ID: <182909.rc929669117@nixpkgs.nixlore.dev>
-In-Reply-To: <182909.patch.f0163650edcc@nixpkgs.nixlore.dev>
-References: <182909@nixpkgs.nixlore.dev> <182909.patch.f0163650edcc@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jul 2022 08:21:50 +0000
+Message-ID: <182909.rc929669333@nixpkgs.nixlore.dev>
+In-Reply-To: <182909.rc929655587@nixpkgs.nixlore.dev>
+References: <182909@nixpkgs.nixlore.dev> <182909.rc929655587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909#discussion_r929669117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909#discussion_r929669333
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencl-headers/default.nix b/pkgs/development/libraries/opencl-headers/default.nix
-> @@ -1,21 +1,24 @@
+> diff --git a/pkgs/development/libraries/opencl-headers/fix-cmakelists-darwin.patch b/pkgs/development/libraries/opencl-headers/fix-cmakelists-darwin.patch
+> @@ -0,0 +1,25 @@
 > [...]
-> -  installPhase = ''
-> -    mkdir -p $out/include/CL
-> -    cp CL/* $out/include/CL
-> -  '';
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  patches = [
-> +    ./fix-cmakelists-darwin.patch
+> ++++ b/CMakeLists.txt	2022-07-25 23:03:21.785394845 -0400
+> +@@ -22,8 +22,8 @@
+> + 
+> + if(CMAKE_SYSTEM_NAME MATCHES Darwin)
+> +   execute_process(
+> +-    COMMAND ln -shf ${CMAKE_CURRENT_SOURCE_DIR}/CL ${CMAKE_CURRENT_BINARY_DIR}/CL
+> +-    COMMAND ln -shf ${CMAKE_CURRENT_SOURCE_DIR}/CL ${CMAKE_CURRENT_BINARY_DIR}/OpenCL
+> ++    COMMAND ln -snf ${CMAKE_CURRENT_SOURCE_DIR}/CL ${CMAKE_CURRENT_BINARY_DIR}/CL
 
-Can you replace the patch file with
-```
-# part of https://github.com/KhronosGroup/OpenCL-Headers/pull/203
-(fetchpatch { 
-  url = "https://github.com/KhronosGroup/OpenCL-Headers/commit/7bdd9509899ef9558a71a795b5daa6f6811a165d.patch"; 
-  sha256 = "<TODO>"; 
-})
-```
+see https://github.com/KhronosGroup/OpenCL-Headers/pull/203
