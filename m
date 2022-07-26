@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.20.915 -> 0.20.1426
-Date: Tue, 26 Jul 2022 23:48:32 +0000
-Message-ID: <182847.c1196105608@nixpkgs.nixlore.dev>
-In-Reply-To: <182847@nixpkgs.nixlore.dev>
-References: <182847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: Use OpenJPEG from nixpkgs instead of vendored copy
+Date: Tue, 26 Jul 2022 23:50:07 +0000
+Message-ID: <182893.c1196106301@nixpkgs.nixlore.dev>
+In-Reply-To: <182893@nixpkgs.nixlore.dev>
+References: <182893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182847#issuecomment-1196105608
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182893#issuecomment-1196106301
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I accidentally merged https://github.com/NixOS/nixpkgs/pull/169395 instead of this one. Would you mind rebasing this PR onto master?
+(though built `ffmpeg-full` & `facedetect` successfully, macos 10.15. `ffmpeg-full` & `nomacs` on nixos x86_64)
