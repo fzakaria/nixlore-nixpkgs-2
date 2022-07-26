@@ -1,74 +1,29 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.lingua: init at 4.15.0
-Date: Tue, 26 Jul 2022 08:34:59 +0000
-Message-ID: <182938.patch.7b7fe29819c7@nixpkgs.nixlore.dev>
-In-Reply-To: <182938@nixpkgs.nixlore.dev>
-References: <182938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencl-headers: 2021.06.30 -> 2022.05.18
+Date: Tue, 26 Jul 2022 08:36:00 +0000
+Message-ID: <182909.rc929683775@nixpkgs.nixlore.dev>
+In-Reply-To: <182909.rc929669117@nixpkgs.nixlore.dev>
+References: <182909@nixpkgs.nixlore.dev> <182909.rc929669117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182938/commits/7b7fe29819c714bb2209c971452506e78e1d1bbd
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909#discussion_r929683775
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/lingua/default.nix         | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/lingua/default.nix
+> diff --git a/pkgs/development/libraries/opencl-headers/default.nix b/pkgs/development/libraries/opencl-headers/default.nix
+> @@ -1,21 +1,24 @@
+> [...]
+> -  installPhase = ''
+> -    mkdir -p $out/include/CL
+> -    cp CL/* $out/include/CL
+> -  '';
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  patches = [
+> +    ./fix-cmakelists-darwin.patch
 
-diff --git a/pkgs/development/python-modules/lingua/default.nix b/pkgs/development/python-modules/lingua/default.nix
-new file mode 100644
-index 000000000000..f116df7e2fda
---- /dev/null
-+++ b/pkgs/development/python-modules/lingua/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, flit-core
-+, polib
-+, click }:
-+
-+buildPythonPackage rec {
-+  pname = "lingua";
-+  version = "4.15.0";
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-DhqUZ0HbKIpANhrQT/OP4EvwgZg0uKu4TEtTX+2bpO8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    flit-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    click
-+    polib
-+  ];
-+
-+  pythonImportsCheck = [ "lingua" ];
-+
-+  meta = with lib; {
-+    description = "Translation toolset";
-+    homepage = "https://github.com/wichert/lingua";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ np ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4f430c6bb183..0d2810dd4904 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5071,6 +5071,8 @@ in {
- 
-   line_profiler = callPackage ../development/python-modules/line_profiler { };
- 
-+  lingua = callPackage ../development/python-modules/lingua { };
-+
-   linkify-it-py = callPackage ../development/python-modules/linkify-it-py { };
- 
-   linode-api = callPackage ../development/python-modules/linode-api { };
+So, the point is to not merge this again to re-trigger a big rebuild, better wait until the patches are upstreamed, right?
+
+Ok, I'll create the PRs to upstream and then update this. But I can do it tomorrow, now it's too late in my TZ.
