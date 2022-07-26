@@ -1,38 +1,18 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openal: 1.22.0 -> 1.22.2
-Date: Tue, 26 Jul 2022 06:15:08 +0000
-Message-ID: <182924.patch.05a57534dfae@nixpkgs.nixlore.dev>
-In-Reply-To: <182924@nixpkgs.nixlore.dev>
-References: <182924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mygui: 3.4.0 -> 3.4.1
+Date: Tue, 26 Jul 2022 06:18:20 +0000
+Message-ID: <182905.c1195052282@nixpkgs.nixlore.dev>
+In-Reply-To: <182905@nixpkgs.nixlore.dev>
+References: <182905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182924/commits/05a57534dfae8bb110059267a0c5af7e136c1a11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182905#issuecomment-1195052282
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openal-soft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks like this update broke the ogre backend. We currently pin ogre 1.9, but ogre 1.12 is needed. I tried to address those breakages in this branch: https://github.com/Mic92/nixpkgs/commits/mygui-3.4.1
+but I got stuck with new unrelated errors after bumping rigsofrods...
 
-diff --git a/pkgs/development/libraries/openal-soft/default.nix b/pkgs/development/libraries/openal-soft/default.nix
-index 23812229a9d4..368b1b911eb5 100644
---- a/pkgs/development/libraries/openal-soft/default.nix
-+++ b/pkgs/development/libraries/openal-soft/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openal-soft";
--  version = "1.22.0";
-+  version = "1.22.2";
- 
-   src = fetchFromGitHub {
-     owner = "kcat";
-     repo = "openal-soft";
-     rev = version;
--    sha256 = "sha256-Y2KhPkwtG6tBzUhSqwV2DVnOjZwxPihidLKahjaIvyU=";
-+    sha256 = "sha256-MVM0qCZDWcO7/Hnco+0dBqzBLcWD279xjx0slxxlc4w=";
-   };
- 
-   # this will make it find its own data files (e.g. HRTF profiles)
+I would suggest we either mark all packages that use the current mygui that are not compatible with ogre 1.12 as broken or fix the issues.
