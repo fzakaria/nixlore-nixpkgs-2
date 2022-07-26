@@ -1,17 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.adb-shell: Enable tests
-Date: Tue, 26 Jul 2022 08:50:10 +0000
-Message-ID: <182939.r1050604705@nixpkgs.nixlore.dev>
-In-Reply-To: <182939@nixpkgs.nixlore.dev>
-References: <182939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] joshuto: 0.9.3 -> 0.9.4
+Date: Tue, 26 Jul 2022 08:56:43 +0000
+Message-ID: <182736.c1195201783@nixpkgs.nixlore.dev>
+In-Reply-To: <182736@nixpkgs.nixlore.dev>
+References: <182736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182939#pullrequestreview-1050604705
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182736#issuecomment-1195201783
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> my bad, my suggestion changed the hash, can you update the hash for me?
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+@figsoda Done!
