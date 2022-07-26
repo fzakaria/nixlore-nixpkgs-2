@@ -1,17 +1,19 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.20.709 -> 0.20.915
-Date: Mon, 25 Jul 2022 16:52:46 +0000
-Message-ID: <169395.c1194346280@nixpkgs.nixlore.dev>
-In-Reply-To: <169395@nixpkgs.nixlore.dev>
-References: <169395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacebar: 1.2.1 -> 1.4.0
+Date: Tue, 26 Jul 2022 04:25:35 +0000
+Message-ID: <169448.c1194984765@nixpkgs.nixlore.dev>
+In-Reply-To: <169448@nixpkgs.nixlore.dev>
+References: <169448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169395#issuecomment-1194346280
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169448#issuecomment-1194984765
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I make a PR to unlock this. https://github.com/NixOS/nixpkgs/pull/182847
+Result of `nixpkgs-review pr 169448` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-If it is ok I propose myself as additional maintainer
+  1 package built:
+
+- spacebar
