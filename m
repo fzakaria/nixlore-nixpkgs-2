@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dvc-objects: 0.1.4 -> 0.1.5
-Date: Tue, 26 Jul 2022 19:46:45 +0000
-Message-ID: <182802.merged.1658864805@nixpkgs.nixlore.dev>
-In-Reply-To: <182802@nixpkgs.nixlore.dev>
-References: <182802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pick: 1.3.0 -> 1.4.0
+Date: Tue, 26 Jul 2022 19:48:01 +0000
+Message-ID: <182792.r1051530983@nixpkgs.nixlore.dev>
+In-Reply-To: <182792@nixpkgs.nixlore.dev>
+References: <182792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182792#pullrequestreview-1051530983
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ff1bfb04bd02e36b63306d7c15269cc89da02cb.
+Duplicate of #182933
