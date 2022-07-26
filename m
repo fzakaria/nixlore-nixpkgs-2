@@ -1,40 +1,15 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.hatchling: 1.0.0 -> 1.6.0
-Date: Tue, 26 Jul 2022 09:37:40 +0000
-Message-ID: <182945.patch.b2ff04a20088@nixpkgs.nixlore.dev>
-In-Reply-To: <182945@nixpkgs.nixlore.dev>
-References: <182945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird*: 102.0.2 -> 102.0.3
+Date: Tue, 26 Jul 2022 09:42:06 +0000
+Message-ID: <182942.c1195256453@nixpkgs.nixlore.dev>
+In-Reply-To: <182942@nixpkgs.nixlore.dev>
+References: <182942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182945/commits/b2ff04a20088a258d4f06e66d77ae73bd0945273
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182942#issuecomment-1195256453
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hatchling/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
-index d2d212f5417f..eedebeff3108 100644
---- a/pkgs/development/python-modules/hatchling/default.nix
-+++ b/pkgs/development/python-modules/hatchling/default.nix
-@@ -20,7 +20,7 @@
- 
- let
-   pname = "hatchling";
--  version = "1.0.0";
-+  version = "1.6.0";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -28,7 +28,7 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d235a5fa8aff89e8d9d6d4033594aa4c3bc00ec5e31d3e80c153bfcf951b4f98";
-+    sha256 = "sha256-vW6FBd5RGsQhf/UJJ/bRhFSUYI5AHmOmK4MMMfthNUQ=";
-   };
- 
-   # listed in backend/src/hatchling/ouroboros.py
+Hmm, when I stopped 102.0.3 -bin and started compiled 102.0.3, for some reason it defaulted to some empty profile (a fresh one maybe).  So then I ran once with `-P` to choose the one I've been using, and that sticks.  Maybe this one-time glitch was unrelated to the update 🤷🏽
