@@ -1,17 +1,15 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: build with Python 3.9
-Date: Tue, 26 Jul 2022 06:38:25 +0000
-Message-ID: <182858.c1195067978@nixpkgs.nixlore.dev>
-In-Reply-To: <182858@nixpkgs.nixlore.dev>
-References: <182858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mygui: 3.4.0 -> 3.4.1
+Date: Tue, 26 Jul 2022 06:41:10 +0000
+Message-ID: <182905.c1195070101@nixpkgs.nixlore.dev>
+In-Reply-To: <182905@nixpkgs.nixlore.dev>
+References: <182905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182858#issuecomment-1195067978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182905#issuecomment-1195070101
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has to be an attribute of the derivation itself, not in meta.
-
-See: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/boto/default.nix
+I don't have a Linux box to help with the breakage, I was browsing old PRs to see what can be revisited or restored.
