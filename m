@@ -1,19 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freshBootstrapTools: rename from stdenvBootstrapTools
-Date: Tue, 26 Jul 2022 06:45:00 +0000
-Message-ID: <182058.c1195073048@nixpkgs.nixlore.dev>
-In-Reply-To: <182058@nixpkgs.nixlore.dev>
-References: <182058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDotnetModule: add option to make a self-contained build
+Date: Tue, 26 Jul 2022 08:46:30 +0000
+Message-ID: <182273.rc929694438@nixpkgs.nixlore.dev>
+In-Reply-To: <182273.patch.19403a85d93d@nixpkgs.nixlore.dev>
+References: <182273@nixpkgs.nixlore.dev> <182273.patch.19403a85d93d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182058#issuecomment-1195073048
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182273#discussion_r929694438
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is your suggestion to not rename the package and make it work? Or have an eval to fail loudly? (that would still require a rename).
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-build-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-build-hook.sh
+> @@ -28,6 +34,7 @@ dotnetBuildHook() {
+>                  -p:UseAppHost=true \
+>                  --configuration "@buildType@" \
+>                  --no-restore \
+> +                ${selfContainedFlag} \
 
-Having it fail loudly and then changing the name to unfail it sounds great.
-
-I'm still astonished that Hydra doesn't send notifications of any kind [and people seem to be okay with that](https://github.com/NixOS/nixpkgs/pull/168650#issuecomment-1188269844).  That is pretty demotivating.
+```suggestion
+```
