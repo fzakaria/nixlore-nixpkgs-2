@@ -1,27 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termscp: 0.8.2 -> 0.9.0
-Date: Tue, 26 Jul 2022 12:51:50 +0000
-Message-ID: <182947.rc929925595@nixpkgs.nixlore.dev>
-In-Reply-To: <182947.rc929923277@nixpkgs.nixlore.dev>
-References: <182947@nixpkgs.nixlore.dev> <182947.rc929923277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefox{,-bin}: 102.0.1 -> 103.0; firefox-esr-102: 102.0.1esr -> 102.1.0esr; firefox-esr-91: 91.11.0esr -> 91.12.0esr; spidermonkey_91: 91.11.0 -> 91.12.0
+Date: Tue, 26 Jul 2022 13:06:45 +0000
+Message-ID: <182849.c1195459604@nixpkgs.nixlore.dev>
+In-Reply-To: <182849@nixpkgs.nixlore.dev>
+References: <182849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182947#discussion_r929925595
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182849#issuecomment-1195459604
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/termscp/default.nix b/pkgs/tools/networking/termscp/default.nix
-> @@ -5,23 +5,24 @@
-> [...]
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "sha256-7T3VmcI9CWrKROQ0U2du2d8e0A6XnOxpd8Zl0T4w+KQ=";
-> +    sha256 = "sha256-iazp3Qx2AivuL+S1Ma/64BLJtE46tc33dq5qsgw+a6Q=";
->    };
->  
-> -  cargoSha256 = "sha256-WuoN7b9Fw2Op8tck4ek8gyufInlbPkDHHtLAsbG1NLE=";
-> +  cargoSha256 = "sha256-FBW3Hl67Efnc/sNGM1LQw6msWHCYRj3KwfmSD2lpbUc=";
-
-This feels like it should happen automatically. I'm as confused as people in https://github.com/NixOS/nixpkgs/issues/160876#issuecomment-1060113970
+Release notes are up, added security advisories & CVE identifiers to the individual commits. I think we are good to go!
