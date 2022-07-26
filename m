@@ -1,33 +1,41 @@
-From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
+From: "Craftzman7" <Craftzman7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: headscale: 0.15 -> 0.16
-Date: Tue, 26 Jul 2022 03:49:29 +0000
-Message-ID: <182913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] postman: 9.14.0 -> 9.22.2
+Date: Tue, 26 Jul 2022 03:52:41 +0000
+Message-ID: <182914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182913
-X-GitHub-Login: JayRovacsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182914
+X-GitHub-Login: Craftzman7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+###### Description of changes
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Bump version, v9.22.2 is the latest version I could get download links for without using the "latest" download endpoint. I also added myself as a maintainer in hopes to be able to pick this package back up.
 
-###### Project name
-`nix search` name: headscale
-current version: 0.15
-desired version: 0.16
+###### Things done
 
-New version released recently as per: https://github.com/juanfont/headscale/releases/tag/v0.16.0 😍 
-Happy to create the pull request if maintainers prefer 👍 
-
-###### Notify maintainers
-maintainers: @kradalby @NKJe
-
-###### Note for maintainers
-Please tag this issue in your PR.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/182913
+GitHub: https://github.com/NixOS/nixpkgs/pull/182914
+base-commit: 77bdbd88b5580a532f239b9a11706e15f39979cf
