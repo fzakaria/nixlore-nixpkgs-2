@@ -1,27 +1,21 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal-next: init at unstable-2022-07-10
-Date: Tue, 26 Jul 2022 22:02:38 +0000
-Message-ID: <182862.rc930449300@nixpkgs.nixlore.dev>
-In-Reply-To: <182862.rc929435006@nixpkgs.nixlore.dev>
-References: <182862@nixpkgs.nixlore.dev> <182862.rc929435006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.boltons: 20.2.1 -> 21.0.0
+Date: Tue, 26 Jul 2022 22:05:26 +0000
+Message-ID: <182964.r1051666434@nixpkgs.nixlore.dev>
+In-Reply-To: <182964@nixpkgs.nixlore.dev>
+References: <182964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#discussion_r930449300
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182964#pullrequestreview-1051666434
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  cargoDeps = rustPlatform.fetchCargoTarball {
-> +    inherit (finalAttrs) src;
-> +    hash = "sha256-2mE26ES+fYSWdfMr8uTsX2VVGTNMDQ9MXEk5E/L95UI=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    glib
-> +    gtk4
+Approved.
 
-Interesting. Is there any combination of those things that makes it display the proper (presumably high-resolution) icon, or no?
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64.
+
+`python39Packages.boltons` & `python310Packages.boltons` build, nixos aarch64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
