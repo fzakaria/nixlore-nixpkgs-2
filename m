@@ -1,12 +1,12 @@
 From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fractal-next: init at unstable-2022-07-10
-Date: Tue, 26 Jul 2022 01:09:58 +0000
-Message-ID: <182862.rc929438335@nixpkgs.nixlore.dev>
-In-Reply-To: <182862.rc929435251@nixpkgs.nixlore.dev>
-References: <182862@nixpkgs.nixlore.dev> <182862.rc929435251@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jul 2022 01:10:21 +0000
+Message-ID: <182862.rc929438482@nixpkgs.nixlore.dev>
+In-Reply-To: <182862.rc929434674@nixpkgs.nixlore.dev>
+References: <182862@nixpkgs.nixlore.dev> <182862.rc929434674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#discussion_r929438335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#discussion_r929438482
 X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
 > @@ -0,0 +1,78 @@
 > [...]
-> +    libsecret
-> +    openssl
-> +    pipewire
-> +    libshumate
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Matrix group messaging app—developement version";
+> +, gst-plugins-base
+> +, gst-plugins-bad
+> +, libsecret
+> +, desktop-file-utils
+> +, appstream-glib
+> +, openssl
+> +, pipewire
+> +, llvmPackages
 
-Don’t know why I did that, thanks
+Removed, thank you
