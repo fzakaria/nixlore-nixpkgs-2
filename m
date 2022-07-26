@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 22.1.2 -> 22.1.3
-Date: Tue, 26 Jul 2022 02:44:27 +0000
-Message-ID: <182795.merged.1658803467@nixpkgs.nixlore.dev>
-In-Reply-To: <182795@nixpkgs.nixlore.dev>
-References: <182795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: add lighttpd test
+Date: Tue, 26 Jul 2022 02:45:04 +0000
+Message-ID: <182704.merged.1658803504@nixpkgs.nixlore.dev>
+In-Reply-To: <182704@nixpkgs.nixlore.dev>
+References: <182704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182795
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182704
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85caa4e62d14a301b56509007b3804e145902c83.
+Merged into master as 90b3a5b927570da950a7aec66820cf2b0316ba64.
