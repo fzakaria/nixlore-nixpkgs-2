@@ -1,15 +1,20 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitaly: fix ldflags
-Date: Mon, 25 Jul 2022 23:57:16 +0000
-Message-ID: <182888.merged.1658793436@nixpkgs.nixlore.dev>
-In-Reply-To: <182888@nixpkgs.nixlore.dev>
-References: <182888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] gitaly: fix ldflags
+Date: Tue, 26 Jul 2022 00:03:53 +0000
+Message-ID: <182895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182888
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182895
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1eb1463c26ff00762b28c5058cfbeb776018009.
+Bot-based backport to `release-22.05`, triggered by a label in #182888.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182895
+base-commit: b5e425c574aabe0383d70514c564a899e66cbe88
