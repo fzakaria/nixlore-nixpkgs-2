@@ -1,27 +1,22 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal-next: init at unstable-2022-07-10
-Date: Tue, 26 Jul 2022 22:11:30 +0000
-Message-ID: <182862.rc930454113@nixpkgs.nixlore.dev>
-In-Reply-To: <182862.rc929435006@nixpkgs.nixlore.dev>
-References: <182862@nixpkgs.nixlore.dev> <182862.rc929435006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.mako: Add missing check dependency
+Date: Tue, 26 Jul 2022 22:12:03 +0000
+Message-ID: <182938.rc930454434@nixpkgs.nixlore.dev>
+In-Reply-To: <182938.patch.2a4169019ec4@nixpkgs.nixlore.dev>
+References: <182938@nixpkgs.nixlore.dev> <182938.patch.2a4169019ec4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#discussion_r930454113
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182938#discussion_r930454434
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/fractal-next/default.nix b/pkgs/applications/networking/instant-messengers/fractal-next/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  cargoDeps = rustPlatform.fetchCargoTarball {
-> +    inherit (finalAttrs) src;
-> +    hash = "sha256-2mE26ES+fYSWdfMr8uTsX2VVGTNMDQ9MXEk5E/L95UI=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    glib
-> +    gtk4
+> diff --git a/pkgs/development/python-modules/Mako/default.nix b/pkgs/development/python-modules/Mako/default.nix
+> @@ -52,7 +54,7 @@ buildPythonPackage rec {
+>    ];
+>  
+>    disabledTestPaths = [
+> -    # lingua dependency is not packaged
 
-I assume the high-resolution icon is only displayed when the app is installed onto the system, as is my experience with most other packaged GNOME apps
+We are actually running some lingua-related tests though right? Otherwise adding it as a `checkInput` is pointless. And disabling a test because it raises a type error gives no indication that it's not Actually Broken.
