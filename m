@@ -1,15 +1,15 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_puppet-bolt:_3.19.0_=E2=86=92_3.24.0?=
-Date: Wed, 27 Jul 2022 20:43:47 +0000
-Message-ID: <181926.c1197346992@nixpkgs.nixlore.dev>
-In-Reply-To: <181926@nixpkgs.nixlore.dev>
-References: <181926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bedops: 2.4.40 -> 2.4.41
+Date: Wed, 27 Jul 2022 23:14:24 +0000
+Message-ID: <182028.merged.1658963664@nixpkgs.nixlore.dev>
+In-Reply-To: <182028@nixpkgs.nixlore.dev>
+References: <182028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181926#issuecomment-1197346992
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182028
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased on current master, should work now
+Merged into master as 9e80da74b0305d095d9a1adaf7c65ea32dda13dc.
