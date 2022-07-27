@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `curl` called by nix doesn't respect `$NIX_CURL_FLAGS`
-Date: Wed, 27 Jul 2022 18:16:11 +0000
-Message-ID: <183124.c1197135295@nixpkgs.nixlore.dev>
-In-Reply-To: <183124@nixpkgs.nixlore.dev>
-References: <183124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: add update script
+Date: Wed, 27 Jul 2022 18:16:24 +0000
+Message-ID: <183119.c1197136419@nixpkgs.nixlore.dev>
+In-Reply-To: <183119@nixpkgs.nixlore.dev>
+References: <183119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183124#issuecomment-1197135295
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183119#issuecomment-1197136419
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You forgot to ping the maintainers of the package (looks like you deleted it from the template): @lovek323
+Good idea! How do you use it (manually)? I tried `nix-build -A fish.updateScript` but `error: expression does not evaluate to a derivation (or a set or list of those)`.
