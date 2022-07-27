@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] JabRef: 5.5 -> 5.6
-Date: Wed, 27 Jul 2022 21:29:17 +0000
-Message-ID: <182633.merged.1658957357@nixpkgs.nixlore.dev>
-In-Reply-To: <182633@nixpkgs.nixlore.dev>
-References: <182633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2: restore udev support by default on linux
+Date: Wed, 27 Jul 2022 21:33:05 +0000
+Message-ID: <182851.c1197391779@nixpkgs.nixlore.dev>
+In-Reply-To: <182851@nixpkgs.nixlore.dev>
+References: <182851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182633
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182851#issuecomment-1197391779
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 76e54678eb7fd4d9bfda9b13858a6a8df4501582.
+Successfully created backport PR #183153 for `staging-22.05`.
