@@ -1,15 +1,42 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyfaidx: 0.7.0 -> 0.7.1
-Date: Wed, 27 Jul 2022 23:13:16 +0000
-Message-ID: <183050.merged.1658963596@nixpkgs.nixlore.dev>
-In-Reply-To: <183050@nixpkgs.nixlore.dev>
-References: <183050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond: 2.22.2 -> 2.23.11
+Date: Wed, 27 Jul 2022 23:30:33 +0000
+Message-ID: <182614.c1197485810@nixpkgs.nixlore.dev>
+In-Reply-To: <182614@nixpkgs.nixlore.dev>
+References: <182614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183050
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182614#issuecomment-1197485810
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e01c3982538ab208cca10574a07762345d5aee95.
+Result of `nixpkgs-review pr 182614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- lilypond-unstable
+
+  3 packages failed to build:
+
+- solfege
+- spring
+- springLobby
+
+  11 packages built:
+
+- asciidoc-full
+- asciidoc-full-with-plugins
+- clevis
+- denemo
+- disorderfs
+- frescobaldi
+- kakounePlugins.rep
+- lilypond
+- lilypond-with-fonts
+- luksmeta
+- tang
+
+@GrahamcOfBorg build solfege
+@GrahamcOfBorg build spring springLobby
