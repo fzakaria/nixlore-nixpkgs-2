@@ -1,38 +1,33 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clapper: 0.5.1 -> 0.5.2
-Date: Wed, 27 Jul 2022 12:54:21 +0000
-Message-ID: <183096.patch.7f0d2066a3e0@nixpkgs.nixlore.dev>
-In-Reply-To: <183096@nixpkgs.nixlore.dev>
-References: <183096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cmctl: 1.8.2 -> 1.9.1
+Date: Wed, 27 Jul 2022 12:54:43 +0000
+Message-ID: <183093.rc931026326@nixpkgs.nixlore.dev>
+In-Reply-To: <183093.rc931021305@nixpkgs.nixlore.dev>
+References: <183093@nixpkgs.nixlore.dev> <183093.rc931021305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183096/commits/7f0d2066a3e0dd2bc4bb3dba44098ffaecb3cab7
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183093#discussion_r931026326
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/clapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/cmctl/default.nix b/pkgs/applications/networking/cluster/cmctl/default.nix
+> @@ -2,33 +2,49 @@
+> [...]
+> -    installShellCompletion --cmd cmctl \
+> -      --bash <($out/bin/cmctl completion bash) \
+> -      --fish <($out/bin/cmctl completion fish) \
+> -      --zsh <($out/bin/cmctl completion zsh)
+> +    $out/bin/cmctl completion bash > cmctl.bash
+> +    $out/bin/cmctl completion zsh  > cmctl.zsh
+> +    $out/bin/cmctl completion fish > cmctl.fish
+> +    installShellCompletion cmctl.{bash,zsh,fish}
 
-diff --git a/pkgs/applications/video/clapper/default.nix b/pkgs/applications/video/clapper/default.nix
-index 1600b1b4d8bb..9e8e88ecfbf3 100644
---- a/pkgs/applications/video/clapper/default.nix
-+++ b/pkgs/applications/video/clapper/default.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clapper";
--  version = "0.5.1";
-+  version = "0.5.2";
- 
-   src = fetchFromGitHub {
-     owner  = "Rafostar";
-     repo   = pname;
-     rev    = version;
--    sha256 = "sha256-o68IdI20gSwWCPI0g/BhUGF5ro6srXMy0JD1EgmY5ck=";
-+    sha256 = "sha256-s+qdTq3/pHHstwr1W3Hs2Zje++iJFHM6hQTFoZD43bY=";
-   };
- 
-   nativeBuildInputs = [
+> Changes the way completions are written in order to capture runtime
+completion of sub-commands and flag.
+
+I was able to execute and see the output for shell completion commands as it is. But as you said 'runtime
+completion of sub-commands and flag'. Please explain how I can reproduce/check for such problems.
+
+In case this is not causing problems, I'd prefer to keep this part as it is (concise).
