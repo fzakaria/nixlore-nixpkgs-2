@@ -1,42 +1,19 @@
-From: "figsoda" <figsoda@pm.me>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hck: 0.7.1 -> 0.7.5
-Date: Wed, 27 Jul 2022 02:50:55 +0000
-Message-ID: <183049.patch.f4579b3bdacd@nixpkgs.nixlore.dev>
-In-Reply-To: <183049@nixpkgs.nixlore.dev>
-References: <183049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faraday-agent-dispatcher: 2.1.3 -> 2.2.0
+Date: Wed, 27 Jul 2022 02:51:40 +0000
+Message-ID: <183046.c1196207106@nixpkgs.nixlore.dev>
+In-Reply-To: <183046@nixpkgs.nixlore.dev>
+References: <183046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183049/commits/f4579b3bdacd61fc00f41f3677f79c00a35062f6
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183046#issuecomment-1196207106
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/hck/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 183046` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/text/hck/default.nix b/pkgs/tools/text/hck/default.nix
-index ebb66a07a8bf..a888e7655241 100644
---- a/pkgs/tools/text/hck/default.nix
-+++ b/pkgs/tools/text/hck/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hck";
--  version = "0.7.1";
-+  version = "0.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "sstadick";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-6PXhFOXWplj7yEyn7hOQSPS2YDGc1nxTs6wRseRvEVk=";
-+    sha256 = "sha256-29uxcbqAnWCdxKqVdrMVtorXvSLUC+jlt4YwE19Gh+A=";
-   };
- 
--  cargoSha256 = "sha256-VAtvc8K4282twB1MRY72+dCky3JmrTRjOPx1Ft7Oqt8=";
-+  cargoSha256 = "sha256-VHuzv6Zq83byXDEEyYDtlaPC4DZ3GNJaJfO0ACrrqO8=";
- 
-   nativeBuildInputs = [ cmake ];
- 
+  1 package failed to build:
+
+- faraday-agent-dispatcher
