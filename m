@@ -1,12 +1,12 @@
 From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tarmac: init at 0.7.0
-Date: Wed, 27 Jul 2022 00:12:29 +0000
-Message-ID: <181760.rc930510083@nixpkgs.nixlore.dev>
+Date: Wed, 27 Jul 2022 00:12:42 +0000
+Message-ID: <181760.rc930510257@nixpkgs.nixlore.dev>
 In-Reply-To: <181760.patch.65c34b12c280@nixpkgs.nixlore.dev>
 References: <181760@nixpkgs.nixlore.dev> <181760.patch.65c34b12c280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181760#discussion_r930510083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181760#discussion_r930510257
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/tarmac/default.nix b/pkgs/development/tools/tarmac/default.nix
 > @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [
-> +    openssl
-> +  ];
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, rustPlatform
+> +, pkg-config
+> +, openssl
+> +}:
 
 ```suggestion
-  ] ++ lib.optionals stdenv.isDarwin [
-    Security
-  ];
+, Security
+}:
 ```
