@@ -1,15 +1,20 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanboard: fix source hash
-Date: Wed, 27 Jul 2022 10:47:28 +0000
-Message-ID: <183070.merged.1658918848@nixpkgs.nixlore.dev>
-In-Reply-To: <183070@nixpkgs.nixlore.dev>
-References: <183070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] kanboard: fix source hash
+Date: Wed, 27 Jul 2022 10:54:04 +0000
+Message-ID: <183090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183070
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183090
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 836cef982933b5bec26c9996c692bd716a8b6d18.
+Bot-based backport to `release-22.05`, triggered by a label in #183070.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183090
+base-commit: d9536b9b1e33377fb520e115bc8588d093ed97be
