@@ -1,38 +1,67 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] freshBootstrapTools: rename from stdenvBootstrapTools
-Date: Wed, 27 Jul 2022 06:58:38 +0000
-Message-ID: <183072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] release.nix: pass missing parameter
+Date: Wed, 27 Jul 2022 06:58:39 +0000
+Message-ID: <183072.patch.09d4fd0f7713@nixpkgs.nixlore.dev>
+In-Reply-To: <183072@nixpkgs.nixlore.dev>
+References: <183072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183072/commits/09d4fd0f771392252592355387f3015596caed0d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Commit 5643714dea562f0161529ab23058562afeff46d0 introduced a tiny
+bug, neglecting to pass the `pkgs` parameter to `release.nix`.
 
-This is a handoff of #182058
+This bug went unnoticed because commit
+e663518d18e7dedce127edc26888fd997e6c1e73 had introduced a much larger
+bug: an attribute collision resulted in `stdenvBootstrapTools` being
+shadowed, and therefore never evaluated.  As a result, the missing
+`pkgs` parameter did not lead to an error.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] powerpc64le-linux
-  - [x] mips64el-linux
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit passes the missing parameter so that fixing the
+larger/earlier bug will not cause an eval failure.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183072
-base-commit: 2a452a4cbebdd41d3399b64f442f282d819c6d4f
+ pkgs/top-level/release.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index bac3d1b1171d..d96f742d5d3f 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -167,7 +167,9 @@ let
+           (system: {
+             inherit
+               (import ../stdenv/linux/make-bootstrap-tools.nix {
+-                localSystem = { inherit system; };
++                pkgs = import ../.. {
++                  localSystem = { inherit system; };
++                };
+               })
+               dist test;
+           })
+@@ -175,7 +177,9 @@ let
+         // optionalAttrs supportDarwin.x86_64 {
+           x86_64-darwin =
+             let
+-              bootstrap = import ../stdenv/darwin/make-bootstrap-tools.nix { system = "x86_64-darwin"; };
++              bootstrap = import ../stdenv/darwin/make-bootstrap-tools.nix {
++                localSystem = { system = "x86_64-darwin"; };
++              };
+             in {
+               # Lightweight distribution and test
+               inherit (bootstrap) dist test;
+@@ -186,7 +190,10 @@ let
+           # Cross compiled bootstrap tools
+           aarch64-darwin =
+             let
+-              bootstrap = import ../stdenv/darwin/make-bootstrap-tools.nix { system = "x86_64-darwin"; crossSystem = "aarch64-darwin"; };
++              bootstrap = import ../stdenv/darwin/make-bootstrap-tools.nix {
++                localSystem = { system = "x86_64-darwin"; };
++                crossSystem = { system = "aarch64-darwin"; };
++              };
+             in {
+               # Distribution only for now
+               inherit (bootstrap) dist;
