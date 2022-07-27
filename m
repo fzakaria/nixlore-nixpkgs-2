@@ -1,15 +1,25 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nvidia-x11: Package nvidia-bug-report.sh
-Date: Wed, 27 Jul 2022 14:29:53 +0000
-Message-ID: <172739.r1052614139@nixpkgs.nixlore.dev>
-In-Reply-To: <172739@nixpkgs.nixlore.dev>
-References: <172739@nixpkgs.nixlore.dev>
+Date: Wed, 27 Jul 2022 14:30:05 +0000
+Message-ID: <172739.rc931137370@nixpkgs.nixlore.dev>
+In-Reply-To: <172739.rc871747580@nixpkgs.nixlore.dev>
+References: <172739@nixpkgs.nixlore.dev> <172739.rc871747580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172739#pullrequestreview-1052614139
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172739#discussion_r931137370
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+> @@ -191,8 +191,8 @@ installPhase() {
+>                      --set-rpath $out/lib:$libPath $bin/bin/$i
+>              fi
+>          done
+> -        # FIXME: needs PATH and other fixes
+> -        # install -Dm755 nvidia-bug-report.sh $bin/bin/nvidia-bug-report.sh
+> +        sed -E 's#/bin/grep#grep#' nvidia-bug-report.sh > nvidia-bug-report.sh.fixed
+> +        install -Dm755 nvidia-bug-report.sh.fixed $bin/bin/nvidia-bug-report.sh
+
+We also can use `resholve.mkDerivation` for those scripts. It is kinda of a pain to get it right, but it has the advantage of ensuring that no undeclared dependencies is used.
