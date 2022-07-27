@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deploy-rs: init 2022-05-26
-Date: Wed, 27 Jul 2022 08:20:18 +0000
-Message-ID: <182950.c1196411010@nixpkgs.nixlore.dev>
-In-Reply-To: <182950@nixpkgs.nixlore.dev>
-References: <182950@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.8.3_=E2=86=92_2.9.0?=
+Date: Wed, 27 Jul 2022 08:27:52 +0000
+Message-ID: <183034.r1052096076@nixpkgs.nixlore.dev>
+In-Reply-To: <183034@nixpkgs.nixlore.dev>
+References: <183034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182950#issuecomment-1196411010
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183034#pullrequestreview-1052096076
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1034
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
