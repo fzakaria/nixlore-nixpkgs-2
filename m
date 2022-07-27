@@ -1,82 +1,79 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.blspy: 1.0.9 -> 1.0.13
-Date: Wed, 27 Jul 2022 13:22:29 +0000
-Message-ID: <183100.patch.b87d7aa94926@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.clvm-tools-rs: init at 0.1.19
+Date: Wed, 27 Jul 2022 13:22:30 +0000
+Message-ID: <183100.patch.dd02fa02ad49@nixpkgs.nixlore.dev>
 In-Reply-To: <183100@nixpkgs.nixlore.dev>
 References: <183100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183100/commits/b87d7aa94926d16d90c13ab4afca7ff918b08e33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183100/commits/dd02fa02ad499962ef2c998fc90b7a831c3aeec1
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/blspy/default.nix    | 12 ++++++------
- .../blspy/dont_fetch_dependencies.patch              |  4 ++--
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ .../python-modules/clvm-tools-rs/default.nix  | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clvm-tools-rs/default.nix
 
-diff --git a/pkgs/development/python-modules/blspy/default.nix b/pkgs/development/python-modules/blspy/default.nix
-index 9f07fa764f9d..d4122dddc8bc 100644
---- a/pkgs/development/python-modules/blspy/default.nix
-+++ b/pkgs/development/python-modules/blspy/default.nix
-@@ -13,12 +13,12 @@
+diff --git a/pkgs/development/python-modules/clvm-tools-rs/default.nix b/pkgs/development/python-modules/clvm-tools-rs/default.nix
+new file mode 100644
+index 000000000000..3d88084169a1
+--- /dev/null
++++ b/pkgs/development/python-modules/clvm-tools-rs/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
++, rustPlatform
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "clvm-tools-rs";
++  version = "0.1.19";
++  disabled = pythonOlder "3.7";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "Chia-Network";
++    repo = "clvm_tools_rs";
++    rev = version;
++    sha256 = "sha256-LQbFBZBLUAjyqIAWIn+N8tUrBMskRoKvMMg5gfTyVU8=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    sha256 = "sha256-LcDWpMM+PUElsXO82H6QVOp338+NduC/j3pXQKSni3I=";
++  };
++
++  nativeBuildInputs = with rustPlatform; [
++    cargoSetupHook
++    maturinBuildHook
++  ];
++
++  pythonImportsCheck = [ "clvm_tools_rs" ];
++
++  meta = with lib; {
++    homepage = "https://chialisp.com/";
++    description = "Rust port of clvm_tools";
++    license = licenses.asl20;
++    maintainers = teams.chia.members;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 19c36ee694d1..70af4e815a71 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1814,6 +1814,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "blspy";
--  version = "1.0.9";
-+  version = "1.0.13";
-   disabled = pythonOlder "3.7";
+   clvm-tools = callPackage ../development/python-modules/clvm-tools { };
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-6keimQqwh37G9xc1Xyxlr+0n9Qgv87Np2D7Gzj6ik5Y=";
-+    hash = "sha256-feuHVtBgjzGBjY1eSKh47feTT8prdkSwvs993lJSSiI=";
-   };
++  clvm-tools-rs = callPackage ../development/python-modules/clvm-tools-rs { };
++
+   cma = callPackage ../development/python-modules/cma { };
  
-   patches = [
-@@ -29,8 +29,8 @@ buildPythonPackage rec {
-       relic_src = fetchFromGitHub {
-         owner = "Chia-Network";
-         repo = "relic";
--        rev = "1d98e5abf3ca5b14fd729bd5bcced88ea70ecfd7"; # pinned by blspy
--        hash = "sha256-IfTD8DvTEXeLUoKe4Ejafb+PEJW5DV/VXRYuutwGQHU=";
-+        rev = "215c69966cb78b255995f0ee9c86bbbb41c3c42b"; # pinned by blspy
-+        hash = "sha256-wivK18Cp7BMZJvrYxJgSHInRZgFgsgSzd0YIy5IWoYA=";
-       };
-       sodium_src = fetchFromGitHub {
-         owner = "AmineKhaldi";
-@@ -42,8 +42,8 @@ buildPythonPackage rec {
-       catch2_src = fetchFromGitHub {
-         owner = "catchorg";
-         repo = "Catch2";
--        rev = "v2.13.7"; # pinned by blspy
--        sha256 = "NhZ8Hh7dka7KggEKKZyEbIZahuuTYeCT7cYYSUvkPzI=";
-+        rev = "v3.0.0-preview5"; # pinned by blspy
-+        sha256 = "sha256-IQ1yGZo3nKHTqScUoq3i3Njxqvk7uW8hQ3GT0/SxGaw=";
-       };
-     })
-   ];
-diff --git a/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch b/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
-index 337c8df3c4e5..3184e3f0ea8e 100644
---- a/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
-+++ b/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
-@@ -21,7 +21,7 @@ index 6922167..23d8da6 100644
- -  set(RELIC_GIT_TAG "origin/main")
- -else ()
- -  # This is currently anchored to upstream aecdcae7956f542fbee2392c1f0feb0a8ac41dc5
---  set(RELIC_GIT_TAG "1d98e5abf3ca5b14fd729bd5bcced88ea70ecfd7")
-+-  set(RELIC_GIT_TAG "215c69966cb78b255995f0ee9c86bbbb41c3c42b")
- -endif ()
- -
-  message(STATUS "Relic will be built from: ${RELIC_GIT_TAG}")
-@@ -57,7 +57,7 @@ index 449164a..15a955e 100644
-    FetchContent_Declare(
-      Catch2
- -    GIT_REPOSITORY https://github.com/catchorg/Catch2.git
---    GIT_TAG        v2.13.7
-+-    GIT_TAG        v3.0.0-preview5
- +    URL @catch2_src@
-    )
-    FetchContent_MakeAvailable(Catch2)
+   cmarkgfm = callPackage ../development/python-modules/cmarkgfm { };
