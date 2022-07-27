@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cgal_5: 5.4 -> 5.5
-Date: Wed, 27 Jul 2022 23:17:10 +0000
-Message-ID: <183166.patch.16861a5b9f3b@nixpkgs.nixlore.dev>
-In-Reply-To: <183166@nixpkgs.nixlore.dev>
-References: <183166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vaultwarden: 1.24.0 -> 1.25.2; vaultwarden-vault: 2022.5.2 -> 2022.6.2
+Date: Wed, 27 Jul 2022 23:20:21 +0000
+Message-ID: <183167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183166/commits/16861a5b9f3b32d3e2b8e2b90c15a9b46d28fc2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183167
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/CGAL/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/dani-garcia/bw_web_builds/releases/tag/v2022.6.2
+https://github.com/dani-garcia/bw_web_builds/releases/tag/v2022.6.0
+https://github.com/dani-garcia/vaultwarden/releases/tag/1.25.2
+https://github.com/dani-garcia/vaultwarden/releases/tag/1.25.1
+https://github.com/dani-garcia/vaultwarden/releases/tag/1.25.0
 
-diff --git a/pkgs/development/libraries/CGAL/default.nix b/pkgs/development/libraries/CGAL/default.nix
-index 2f2a0905d542..76fe58224839 100644
---- a/pkgs/development/libraries/CGAL/default.nix
-+++ b/pkgs/development/libraries/CGAL/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cgal";
--  version = "5.4";
-+  version = "5.5";
- 
-   src = fetchFromGitHub {
-     owner = "CGAL";
-     repo = "releases";
-     rev = "CGAL-${version}";
--    sha256 = "sha256-flrVWsvGAdGVCZ1Ygy9z30w6aU8WAzpMLv+JbP2CKjE=";
-+    sha256 = "sha256-C576lYTQd6mgJPBqFRN3Ty6WYeXcXlDZ5sRtDwOuKSo=";
-   };
- 
-   # note: optional component libCGAL_ImageIO would need zlib and opengl;
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183167
+base-commit: 9e80da74b0305d095d9a1adaf7c65ea32dda13dc
