@@ -1,15 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable udevSupport in SDL
-Date: Wed, 27 Jul 2022 21:25:28 +0000
-Message-ID: <182558.c1197385467@nixpkgs.nixlore.dev>
-In-Reply-To: <182558@nixpkgs.nixlore.dev>
-References: <182558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] JabRef: 5.5 -> 5.6
+Date: Wed, 27 Jul 2022 21:29:17 +0000
+Message-ID: <182633.merged.1658957357@nixpkgs.nixlore.dev>
+In-Reply-To: <182633@nixpkgs.nixlore.dev>
+References: <182633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182558#issuecomment-1197385467
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182633
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After unpairing and pairing my controller again (via bluetoth) and with the udev flag and the steam udev rules, the controller works in that mode too (including motion control), so now with the PR from @Artturin  it should work for everybody. Will it be backported to the stable release of nixos?
+Merged into release-22.05 as 76e54678eb7fd4d9bfda9b13858a6a8df4501582.
