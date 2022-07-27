@@ -1,36 +1,66 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] semgrep: 0.103.0 -> 0.106.0
-Date: Wed, 27 Jul 2022 08:50:29 +0000
-Message-ID: <183082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] semgrep: 0.103.0 -> 0.106.0
+Date: Wed, 27 Jul 2022 08:50:30 +0000
+Message-ID: <183082.patch.0bf6e21b38fb@nixpkgs.nixlore.dev>
+In-Reply-To: <183082@nixpkgs.nixlore.dev>
+References: <183082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183082/commits/0bf6e21b38fbdefe1e7961afc5f627324507ff42
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump semgrep to 0.106.0
-
-After updating this a couple times I might build up the energy to write an update script for this :sweat_smile:
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183082
-base-commit: b04e7f5ce45856bdd9d25d7b4ee3d924f56cf390
+ pkgs/tools/security/semgrep/common.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/security/semgrep/common.nix b/pkgs/tools/security/semgrep/common.nix
+index 0a99ed984063..bd1bf690e5ff 100644
+--- a/pkgs/tools/security/semgrep/common.nix
++++ b/pkgs/tools/security/semgrep/common.nix
+@@ -1,13 +1,13 @@
+ { lib, fetchFromGitHub, fetchzip }:
+ 
+ rec {
+-  version = "0.103.0";
++  version = "0.106.0";
+ 
+   src = fetchFromGitHub {
+     owner = "returntocorp";
+     repo = "semgrep";
+     rev = "v${version}";
+-    sha256 = "sha256-vk6GBgLsXRLAVu60xW4WWWhhi4b1WLceTxh/TeISIUg=";
++    sha256 = "sha256-/L8w8imvfjO3ICe0FBhfVrTivK58/9Y+j9Hc71tlpjA=";
+   };
+ 
+   # submodule dependencies
+@@ -17,22 +17,22 @@ rec {
+   langsSrc = fetchFromGitHub {
+     owner = "returntocorp";
+     repo = "semgrep-langs";
+-    rev = "78e518dad1ce2a7c76854c944245434bd8426439";
+-    sha256 = "sha256-t9F/OzzT6FI9G4Fxz0lUjz6TVrJlenusQNJnFpiKaQs=";
++    rev = "98e4aacb0d58539b50a642a28d916a5d749e2a42";
++    sha256 = "sha256-7w+8vLmzqBjbeV+a4Br7kLQ2bJv3aZJw8cB0R9d/D+E=";
+   };
+ 
+   interfacesSrc = fetchFromGitHub {
+     owner = "returntocorp";
+     repo = "semgrep-interfaces";
+-    rev = "a64a45034ea428ecbe9da6bd849a4f1cfd23cdd2";
+-    sha256 = "sha256-eatuyA5xyfZVHCmHvZIzQK2c5eEWUEZd9LumJQtk8+s=";
++    rev = "8bc79b2bca62c051e46a33fb65751357a71b87b6";
++    sha256 = "sha256-k/rsTGYqHnw/4bsmeg7pQ/ckNglvuA0yhuz+OayXCdw=";
+   };
+ 
+   # fetch pre-built semgrep-core since the ocaml build is complex and relies on
+   # the opam package manager at some point
+   coreRelease = fetchzip {
+     url = "https://github.com/returntocorp/semgrep/releases/download/v${version}/semgrep-v${version}-ubuntu-16.04.tgz";
+-    sha256 = "sha256-L3NbiVYmgJim7H4W1cr75WOItSiHT1YIkUEefuaCYlY=";
++    sha256 = "sha256-ARf776uOJkCBGsJI8ul3IDWI24vFQxs2jlGEA6uXG+o=";
+   };
+ 
+   meta = with lib; {
