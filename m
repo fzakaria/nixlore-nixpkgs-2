@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zchaff: 2004.5.13 -> 2007.3.12, fix coqPackages.smtcoq
-Date: Wed, 27 Jul 2022 09:08:22 +0000
-Message-ID: <176321.c1196466301@nixpkgs.nixlore.dev>
-In-Reply-To: <176321@nixpkgs.nixlore.dev>
-References: <176321@nixpkgs.nixlore.dev>
+Subject: Re: expose services.restic.package option for restic backup module
+Date: Wed, 27 Jul 2022 17:17:09 +0000
+Message-ID: <176314.c1197066549@nixpkgs.nixlore.dev>
+In-Reply-To: <176314@nixpkgs.nixlore.dev>
+References: <176314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176321#issuecomment-1196466301
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176314#issuecomment-1197066549
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed fix in #183084.
+What would this allow (other than privilege dropping, which we may be able to come up with a better solution for) that the pre-backup and post-backup hooks don't?
