@@ -1,46 +1,80 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.dparse: Enable more tests
-Date: Wed, 27 Jul 2022 09:49:59 +0000
-Message-ID: <183086.patch.56fef3d8e126@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.pipenv: init at 2022.7.24
+Date: Wed, 27 Jul 2022 09:50:00 +0000
+Message-ID: <183086.patch.1b3606d0d603@nixpkgs.nixlore.dev>
 In-Reply-To: <183086@nixpkgs.nixlore.dev>
 References: <183086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183086/commits/56fef3d8e1268fa00a90bf61a78dc772e0bef53a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183086/commits/1b3606d0d603ec8d463a063e1727ddd531a8d75a
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dparse/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../python-modules/pipenv/default.nix         | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pipenv/default.nix
 
-diff --git a/pkgs/development/python-modules/dparse/default.nix b/pkgs/development/python-modules/dparse/default.nix
-index 59fed703e227..7fba717e8fbc 100644
---- a/pkgs/development/python-modules/dparse/default.nix
-+++ b/pkgs/development/python-modules/dparse/default.nix
-@@ -6,6 +6,7 @@
- , pyyaml
- , packaging
- , pytestCheckHook
-+, pipenv
- }:
+diff --git a/pkgs/development/python-modules/pipenv/default.nix b/pkgs/development/python-modules/pipenv/default.nix
+new file mode 100644
+index 000000000000..9587a4492be0
+--- /dev/null
++++ b/pkgs/development/python-modules/pipenv/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
++, virtualenv-clone
++, certifi
++, pytestCheckHook
++, requests
++, pytest-pypi
++}:
++
++buildPythonPackage rec {
++  pname = "pipenv";
++  version = "2022.7.24";
++
++  src = fetchFromGitHub {
++    owner = "pypa";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-vxJ6AcBGM2+s97h8fbYHuQ4EesdZdDcrKgGljIuUG2A=";
++  };
++
++  propagatedBuildInputs = [
++    certifi
++    virtualenv-clone
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    pytest-pypi
++    requests
++  ];
++
++  pythonImportsCheck = [ "pipenv" ];
++
++  meta = with lib; {
++    description = "Python Development Workflow for Humans";
++    homepage = "https://github.com/pypa/pipenv";
++    license = licenses.mit;
++    maintainers = with maintainers; [ onny ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 10ee4cadea0b..3749a2955ec3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6588,6 +6588,8 @@ in {
  
- buildPythonPackage rec {
-@@ -25,13 +26,11 @@ buildPythonPackage rec {
-   ];
+   pipdeptree = callPackage ../development/python-modules/pipdeptree { };
  
-   checkInputs = [
-+    pipenv
-     pytestCheckHook
-   ];
++  pipenv = callPackage ../development/python-modules/pipenv { };
++
+   pipenv-poetry-migrate = callPackage ../development/python-modules/pipenv-poetry-migrate { };
  
--  disabledTests = [
--    # requires unpackaged dependency pipenv
--    "test_update_pipfile"
--  ];
-+  pythonImportsCheck = [ "dparse" ];
- 
-   meta = with lib; {
-     description = "A parser for Python dependency files";
+   pip-api = callPackage ../development/python-modules/pip-api { };
