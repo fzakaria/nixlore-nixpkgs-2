@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2: restore udev support by default on linux
-Date: Wed, 27 Jul 2022 19:30:48 +0000
-Message-ID: <182851.merged.1658950248@nixpkgs.nixlore.dev>
-In-Reply-To: <182851@nixpkgs.nixlore.dev>
-References: <182851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk17: 17.0.3+7 -> 17.0.4+8
+Date: Wed, 27 Jul 2022 20:15:10 +0000
+Message-ID: <182686.c1197319200@nixpkgs.nixlore.dev>
+In-Reply-To: <182686@nixpkgs.nixlore.dev>
+References: <182686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182851
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182686#issuecomment-1197319200
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9e58f0a78c6b285969440db97f9edb1eb8ddb7d5.
+can this also be addressed? https://github.com/NixOS/nixpkgs/issues/103493
