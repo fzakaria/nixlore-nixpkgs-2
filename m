@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Flutter: 2.10.1->3.0.4
-Date: Sat, 23 Jul 2022 14:42:07 +0000
-Message-ID: <173200.c1193136373@nixpkgs.nixlore.dev>
-In-Reply-To: <173200@nixpkgs.nixlore.dev>
-References: <173200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsMacport 27.2-8.3 -> 28.1-9.0
+Date: Wed, 27 Jul 2022 03:04:18 +0000
+Message-ID: <173317.c1196212913@nixpkgs.nixlore.dev>
+In-Reply-To: <173317@nixpkgs.nixlore.dev>
+References: <173317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173200#issuecomment-1193136373
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173317#issuecomment-1196212913
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/anyone-managed-to-install-flutter-3-0-0-on-nixos/20542/2
+@OfBorg build emacsMacport
