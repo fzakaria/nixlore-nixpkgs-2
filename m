@@ -1,87 +1,42 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python310Packages.doit-py: init at 0.5.0
-Date: Wed, 27 Jul 2022 10:20:07 +0000
-Message-ID: <183087.patch.103a3daad7e2@nixpkgs.nixlore.dev>
-In-Reply-To: <183087@nixpkgs.nixlore.dev>
-References: <183087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] graalvm-ce: 22.1.0 -> 22.2.0
+Date: Wed, 27 Jul 2022 10:27:40 +0000
+Message-ID: <183088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183087/commits/103a3daad7e2d40a4ba5a04e03c965bf175592cc
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183088
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/doit-py/default.nix        | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/doit-py/default.nix
+###### Description of changes
+Update graalvm
 
-diff --git a/pkgs/development/python-modules/doit-py/default.nix b/pkgs/development/python-modules/doit-py/default.nix
-new file mode 100644
-index 000000000000..33d128c3d765
---- /dev/null
-+++ b/pkgs/development/python-modules/doit-py/default.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, fetchFromGitHub
-+, buildPythonPackage
-+, doit
-+, configclass
-+, mergedict
-+, pytestCheckHook
-+, hunspell
-+, hunspellDicts
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "doit-py";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "pydoit";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-DBl6/no04ZGRHHmN9gkEtBmAMgmyZWcfPCcFz0uxAv4=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    configclass
-+    doit
-+    mergedict
-+  ];
-+
-+  checkInputs = [
-+    hunspell
-+    hunspellDicts.en_US
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # Disable linting checks
-+    "tests/test_pyflakes.py"
-+  ];
-+
-+  pythonImportsCheck = [ "doitpy" ];
-+
-+  meta = with lib; {
-+    description = "doit tasks for python stuff";
-+    homepage = "http://pythonhosted.org/doit-py";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ onny ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3e5fa218944e..6d0bfd97ae74 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2615,6 +2615,8 @@ in {
- 
-   doit = callPackage ../development/python-modules/doit { };
- 
-+  doit-py = callPackage ../development/python-modules/doit-py { };
-+
-   dominate = callPackage ../development/python-modules/dominate { };
- 
-   doorbirdpy = callPackage ../development/python-modules/doorbirdpy { };
+ping @thiagokokada
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183088
+base-commit: 836cef982933b5bec26c9996c692bd716a8b6d18
