@@ -1,83 +1,43 @@
-From: "huantian" <davidtianli@gmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] breath-theme: init at unstable-2022-12-22
-Date: Wed, 27 Jul 2022 18:44:58 +0000
-Message-ID: <183129.patch.8a1ff26db46d@nixpkgs.nixlore.dev>
-In-Reply-To: <183129@nixpkgs.nixlore.dev>
-References: <183129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] organicmaps: 2022.06.29-3 -> 2022.07.27-3
+Date: Wed, 27 Jul 2022 18:51:30 +0000
+Message-ID: <183132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183129/commits/8a1ff26db46df02c7606dd854c0878575acf5da9
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183132
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/breath-theme/default.nix | 44 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/data/themes/breath-theme/default.nix
+###### Description of changes
 
-diff --git a/pkgs/data/themes/breath-theme/default.nix b/pkgs/data/themes/breath-theme/default.nix
-new file mode 100644
-index 000000000000..79bca7720207
---- /dev/null
-+++ b/pkgs/data/themes/breath-theme/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, cmake
-+, extra-cmake-modules
-+, kdecoration
-+, plasma-workspace
-+, qtbase
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "breath-theme";
-+  version = "unstable-2022-12-22";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.manjaro.org";
-+    owner = "themes";
-+    group = "artwork";
-+    repo = "breath";
-+    rev = "98822e7d903f16116bfb02ff9921824c139d7bbc";
-+    sha256 = "sha256-gvzhHOuOhxV3TC3UZeVpxeSDLpCJV+SaapcJ5mbHskY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+
-+    kdecoration
-+    plasma-workspace
-+    qtbase
-+  ];
-+
-+  dontWrapQtApps = true;
-+
-+  cmakeFlags = [ "-DBUILD_PLASMA_THEMES=ON" "-DBUILD_SDDM_THEME=ON" ];
-+
-+  meta = with lib; {
-+    description = "Manjaro KDE default theme";
-+    homepage = "https://gitlab.manjaro.org/artwork/themes/breath";
-+    license = licenses.cc-by-sa-40;
-+    maintainers = with maintainers; [ huantian ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a1c96f709425..7600a67b4974 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26895,6 +26895,8 @@ with pkgs;
- 
-   blackout = callPackage ../data/fonts/blackout { };
- 
-+  breath-theme = libsForQt5.callPackage ../data/themes/breath-theme { };
-+
-   brise = callPackage ../data/misc/brise { };
- 
-   cacert = callPackage ../data/misc/cacert { };
+https://github.com/organicmaps/organicmaps/releases/tag/2022.07.27-3-android
+
+I can't test this update due to GPU problems so it'd be helpful if someone else did
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183132
+base-commit: 04cd699d812a1e7d9b57b60083831294e3e06947
