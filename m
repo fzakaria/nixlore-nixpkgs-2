@@ -1,17 +1,19 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musikcube: fix rpath for musikcube
-Date: Wed, 27 Jul 2022 10:00:09 +0000
-Message-ID: <182867.c1196522750@nixpkgs.nixlore.dev>
-In-Reply-To: <182867@nixpkgs.nixlore.dev>
-References: <182867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/rust: discard context of lock file contents
+Date: Wed, 27 Jul 2022 10:41:04 +0000
+Message-ID: <182980.r1052285710@nixpkgs.nixlore.dev>
+In-Reply-To: <182980@nixpkgs.nixlore.dev>
+References: <182980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182867#issuecomment-1196522750
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182980#pullrequestreview-1052285710
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've marked this PR ready for review @aanderse, as I believe the pragmatic path forward is to merge the changes proposed in this PR. After some input from the upstream maintainer and thinking about it a bit more the workaround here seems to solve the issue good enough for the time being.
+Approved.
 
-If I find a better upstream fix for this I'll propose the changes upstream and here as necessary.
+The only unsoundness I can think of is if a nix path somehow ends up in Cargo.lock but not in Cargo.toml. I don't think this is likely (or perhaps even possible). Furthermore, it would just be broken as in nix <2.6 and have a fairly straightforward error and workaround (adding the context to the src input).
+
+Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
