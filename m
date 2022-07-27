@@ -1,18 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: replace prelink in gobject-introspection wrapper
-Date: Wed, 27 Jul 2022 18:40:46 +0000
-Message-ID: <183071.c1197221221@nixpkgs.nixlore.dev>
-In-Reply-To: <183071@nixpkgs.nixlore.dev>
-References: <183071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/yggdrasil: want/before systemd's network.target
+Date: Wed, 27 Jul 2022 18:44:39 +0000
+Message-ID: <183126.c1197225235@nixpkgs.nixlore.dev>
+In-Reply-To: <183126@nixpkgs.nixlore.dev>
+References: <183126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183071#issuecomment-1197221221
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183126#issuecomment-1197225235
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openembedded replaced prelink with objdump
-https://github.com/openembedded/openembedded-core/commit/767e0880d4d729e659e859dd99c1cdb084b8ba51
-
-will test
+Why did you remove `wantedBy`?
