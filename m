@@ -1,73 +1,223 @@
-From: =?utf-8?q?Lo=C3=AFc_Reynier?= <loic@loicreynier.fr>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fira-go: init at 1.001
-Date: Wed, 27 Jul 2022 16:00:22 +0000
-Message-ID: <183111.patch.29fb8273cc05@nixpkgs.nixlore.dev>
-In-Reply-To: <183111@nixpkgs.nixlore.dev>
-References: <183111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins.telescope-media-files-nvim: init at 2021-10-21
+Date: Wed, 27 Jul 2022 16:01:41 +0000
+Message-ID: <183091.c1196950936@nixpkgs.nixlore.dev>
+In-Reply-To: <183091@nixpkgs.nixlore.dev>
+References: <183091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183111/commits/29fb8273cc0518a27a54354f964f6d125916ecc0
-X-GitHub-Login: loicreynier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183091#issuecomment-1196950936
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/fira-go/default.nix | 34 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/data/fonts/fira-go/default.nix
+Result of `nixpkgs-review pr 183091` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/data/fonts/fira-go/default.nix b/pkgs/data/fonts/fira-go/default.nix
-new file mode 100644
-index 000000000000..2d5952523a60
---- /dev/null
-+++ b/pkgs/data/fonts/fira-go/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, fetchzip }:
-+
-+let
-+  pname = "fira-go";
-+  version = "1.001";
-+  user = "bBoxType";
-+  repo = "FiraGo";
-+  rev = "9882ba0851f88ab904dc237f250db1d45641f45d";
-+in
-+fetchzip {
-+  name = "${pname}-${version}";
-+
-+  url = "https://github.com/${user}/${repo}/archive/${rev}.zip";
-+
-+  postFetch = ''
-+    mkdir -p $out/share/fonts/opentype
-+    mv $out/Fonts/FiraGO_OTF_1001/{Roman,Italic}/*.otf \
-+      $out/share/fonts/opentype
-+    rm -r $out/{Fonts,'Technical Report PDF',OFL.txt,README.md,*.pdf}
-+  '';
-+
-+  sha256 = "sha256-MDGRba1eao/yVzSuncJ/nvCG8cpdrI4roVPI1G9qCbU=";
-+
-+  meta = with lib; {
-+    homepage = "https://bboxtype.com/typefaces/FiraGO";
-+    description = ''
-+      Font with the same glyph set as Fira Sans 4.3 and additionally
-+      supports Arabic, Devenagari, Georgian, Hebrew and Thai
-+    '';
-+    license = licenses.ofl;
-+    maintainers = [ maintainers.loicreynier ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aaf2fe0d66c9..54c3eb3e085d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24894,6 +24894,8 @@ with pkgs;
-   fira-code = callPackage ../data/fonts/fira-code { };
-   fira-code-symbols = callPackage ../data/fonts/fira-code/symbols.nix { };
- 
-+  fira-go = callPackage ../data/fonts/fira-go { };
-+
-   fira-mono = callPackage ../data/fonts/fira-mono { };
- 
-   flat-remix-icon-theme = callPackage ../data/icons/flat-remix-icon-theme {
+  205 packages built:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.Coqtail
+- vimPlugins.FTerm-nvim
+- vimPlugins.FixCursorHold-nvim
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.SpaceCamp
+- vimPlugins.SpaceVim
+- vimPlugins.aerial-nvim
+- vimPlugins.ale
+- vimPlugins.alpha-nvim
+- vimPlugins.aurora
+- vimPlugins.auto-session
+- vimPlugins.barbar-nvim
+- vimPlugins.bufferline-nvim
+- vimPlugins.calendar-vim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.catppuccin-vim
+- vimPlugins.chad
+- vimPlugins.clangd_extensions-nvim
+- vimPlugins.cmp-clippy
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-dictionary
+- vimPlugins.cmp-digraphs
+- vimPlugins.cmp-fish
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-git
+- vimPlugins.cmp-greek
+- vimPlugins.cmp-look
+- vimPlugins.cmp-neosnippet
+- vimPlugins.cmp-npm
+- vimPlugins.cmp-nvim-lsp-signature-help
+- vimPlugins.cmp-nvim-tags
+- vimPlugins.cmp-pandoc-nvim
+- vimPlugins.cmp-path
+- vimPlugins.cmp-rg
+- vimPlugins.cmp-snippy
+- vimPlugins.cmp-tabnine
+- vimPlugins.cmp-tmux
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.cmp-vimwiki-tags
+- vimPlugins.cmp-zsh
+- vimPlugins.coc-lua
+- vimPlugins.comment-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.conjure
+- vimPlugins.coq-artifacts
+- vimPlugins.coq-thirdparty
+- vimPlugins.coq_nvim
+- vimPlugins.crates-nvim
+- vimPlugins.csharpls-extended-lsp-nvim
+- vimPlugins.dashboard-nvim
+- vimPlugins.deol-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.doki-theme-vim
+- vimPlugins.dressing-nvim
+- vimPlugins.edge
+- vimPlugins.editorconfig-nvim
+- vimPlugins.embark-vim
+- vimPlugins.everforest
+- vimPlugins.feline-nvim
+- vimPlugins.fern-vim
+- vimPlugins.fidget-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.friendly-snippets
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-lsp-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.gentoo-syntax
+- vimPlugins.glow-nvim
+- vimPlugins.gotests-vim
+- vimPlugins.goto-preview
+- vimPlugins.gruvbox-community
+- vimPlugins.gruvbox-material
+- vimPlugins.gruvbox-nvim
+- vimPlugins.hologram-nvim
+- vimPlugins.hop-nvim
+- vimPlugins.hotpot-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.kanagawa-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.lexima-vim
+- vimPlugins.litee-calltree-nvim
+- vimPlugins.litee-filetree-nvim
+- vimPlugins.litee-nvim
+- vimPlugins.litee-symboltree-nvim
+- vimPlugins.lsp_lines-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.luasnip
+- vimPlugins.lush-nvim
+- vimPlugins.marks-nvim
+- vimPlugins.material-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.minimap-vim
+- vimPlugins.mkdir-nvim
+- vimPlugins.neoformat
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neoscroll-nvim
+- vimPlugins.nightfox-nvim
+- vimPlugins.nord-nvim
+- vimPlugins.nordic-nvim
+- vimPlugins.nui-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-dap-virtual-text
+- vimPlugins.nvim-fzf
+- vimPlugins.nvim-gdb
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lsp-ts-utils
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-luapad
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-neoclip-lua
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-snippy
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-ts-rainbow
+- vimPlugins.octo-nvim
+- vimPlugins.onedark-nvim
+- vimPlugins.onedark-vim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.orgmode
+- vimPlugins.packer-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rose-pine
+- vimPlugins.sonokai
+- vimPlugins.spellsitter-nvim
+- vimPlugins.splitjoin-vim
+- vimPlugins.sqlite-lua
+- vimPlugins.stabilize-nvim
+- vimPlugins.swayconfig-vim
+- vimPlugins.syntastic
+- vimPlugins.tcomment_vim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-coc-nvim
+- vimPlugins.telescope-file-browser-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-vim-bookmarks-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.tlib_vim
+- vimPlugins.toggleterm-nvim
+- vimPlugins.vifm-vim
+- vimPlugins.vim-addon-actions
+- vimPlugins.vim-addon-completion
+- vimPlugins.vim-addon-goto-thing-at-cursor
+- vimPlugins.vim-addon-nix
+- vimPlugins.vim-addon-sql
+- vimPlugins.vim-addon-syntax-checker
+- vimPlugins.vim-addon-toggle-buffer
+- vimPlugins.vim-airline
+- vimPlugins.vim-airline-themes
+- vimPlugins.vim-argwrap
+- vimPlugins.vim-auto-save
+- vimPlugins.vim-clap
+- vimPlugins.vim-code-dark
+- vimPlugins.vim-dirvish
+- vimPlugins.vim-endwise
+- vimPlugins.vim-eunuch
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-go
+- vimPlugins.vim-illuminate
+- vimPlugins.vim-kitty-navigator
+- vimPlugins.vim-lsp
+- vimPlugins.vim-manpager
+- vimPlugins.vim-markbar
+- vimPlugins.vim-matchup
+- vimPlugins.vim-merginal
+- vimPlugins.vim-mundo
+- vimPlugins.vim-ocaml
+- vimPlugins.vim-pandoc-syntax
+- vimPlugins.vim-quickrun
+- vimPlugins.vim-rsi
+- vimPlugins.vim-sandwich
+- vimPlugins.vim-slime
+- vimPlugins.vim-snipmate
+- vimPlugins.vim-snippets
+- vimPlugins.vim-startuptime
+- vimPlugins.vim-test
+- vimPlugins.vim-textobj-variable-segment
+- vimPlugins.vim-tpipeline
+- vimPlugins.vim-xkbswitch
+- vimPlugins.vimspector
+- vimPlugins.vimtex
+- vimPlugins.zk-nvim
