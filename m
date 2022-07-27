@@ -1,54 +1,32 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] pkgs/top-level/release.nix: disallow symbol clash between 'pkgs' and local jobs
-Date: Wed, 27 Jul 2022 06:58:42 +0000
-Message-ID: <183072.patch.e7bafc814c26@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] note that `unionOfDisjoint` is commutative, unlike //
+Date: Wed, 27 Jul 2022 06:58:43 +0000
+Message-ID: <183072.patch.99da19387705@nixpkgs.nixlore.dev>
 In-Reply-To: <183072@nixpkgs.nixlore.dev>
 References: <183072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183072/commits/e7bafc814c26812bdad587f347d9a1856287719b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183072/commits/99da19387705b90647741f020ad2f835e6c8056b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change exposes symbol override that accidentally caused job loss on hydra:
-
-    $ nix repl ./release.nix
-    error: jobs: Unexpected attribute collision between 'jobs' and 'pkgs': stdenvBootstrapTools
-
-Added assert makes sure attribute clashes would not be re-introduced.
 ---
- pkgs/top-level/release.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ lib/attrsets.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index d96f742d5d3f..61116328b29f 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -30,7 +30,7 @@ let
-     "aarch64"
-   ] (arch: builtins.elem "${arch}-darwin" systemsWithAnySupport);
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 6c666ea375e5..31dc27969cc0 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -624,7 +624,8 @@ rec {
  
--  jobs =
-+  nonPackageJobs =
-     { tarball = import ./make-tarball.nix { inherit pkgs nixpkgs officialRelease supportedSystems; };
- 
-       metrics = import ./metrics.nix { inherit pkgs nixpkgs; };
-@@ -200,7 +200,15 @@ let
-             };
-           };
- 
--    } // (mapTestOn ((packagePlatforms pkgs) // {
-+       };
-+
-+  # Do not allow attribute collision between jobs inserted in
-+  # 'nonPackageAttrs' and jobs pulled in from 'pkgs'.
-+  # Conflicts usually cause silent job drops like in
-+  #   https://github.com/NixOS/nixpkgs/pull/182058
-+  jobs = lib.attrsets.unionOfDisjoint
-+    nonPackageJobs
-+    (mapTestOn ((packagePlatforms pkgs) // {
-       haskell.compiler = packagePlatforms pkgs.haskell.compiler;
-       haskellPackages = packagePlatforms pkgs.haskellPackages;
-       idrisPackages = packagePlatforms pkgs.idrisPackages;
+   /* `unionOfDisjoint x y` is equal to `x // y // z` where the
+      attrnames in `z` are the intersection of the attrnames in `x` and
+-     `y`, and all values `assert` with an error message */
++     `y`, and all values `assert` with an error message.  This
++      operator is commutative, unlike (//). */
+   unionOfDisjoint = x: y:
+     x // (mapAttrs
+       (name: val:
