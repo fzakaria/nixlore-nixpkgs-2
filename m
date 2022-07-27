@@ -1,12 +1,12 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] pynitrokey: 0.4.9 -> 0.4.26
-Date: Wed, 27 Jul 2022 22:07:09 +0000
-Message-ID: <183099.rc931620166@nixpkgs.nixlore.dev>
-In-Reply-To: <183099.patch.f06e9ce0364f@nixpkgs.nixlore.dev>
-References: <183099@nixpkgs.nixlore.dev> <183099.patch.f06e9ce0364f@nixpkgs.nixlore.dev>
+Date: Wed, 27 Jul 2022 22:08:57 +0000
+Message-ID: <183099.rc931621146@nixpkgs.nixlore.dev>
+In-Reply-To: <183099.rc931620166@nixpkgs.nixlore.dev>
+References: <183099@nixpkgs.nixlore.dev> <183099.rc931620166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099#discussion_r931620166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099#discussion_r931621146
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/NXPmicro/spsdk/commit/a85b854de1093de593d27fa64de442224ab2e0fd.patch";
 
-```suggestion
-      name = "cryptography-37-compat.patch";
-      url = "https://github.com/NXPmicro/spsdk/commit/a85b854de1093de593d27fa64de442224ab2e0fd.patch";
-```
+I think you get the idea and can come up with your own patch names. Often a good patch name can satisfy the need for a comment.
