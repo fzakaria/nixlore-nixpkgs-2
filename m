@@ -1,44 +1,101 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnupg: 2.3.6 -> 2.3.7
-Date: Wed, 27 Jul 2022 23:58:39 +0000
-Message-ID: <183169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnupg: 2.3.6 -> 2.3.7
+Date: Wed, 27 Jul 2022 23:58:40 +0000
+Message-ID: <183169.patch.bf817382e736@nixpkgs.nixlore.dev>
+In-Reply-To: <183169@nixpkgs.nixlore.dev>
+References: <183169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183169/commits/bf817382e7364435fc460e43d2fb14c6d93b1b77
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update `gnupg` from 2.3.6 to 2.3.7
-
 - Release announcement: https://dev.gnupg.org/T5947
 - Removed CVE-2022-34903 patch which is included in 2.3.7
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183169
-base-commit: 64ddb6ad6ba2b3462f29adcde9f32a6916fc2948
+ pkgs/tools/security/gnupg/23.nix              |  7 +--
+ ...led-status-messages-in-NOTATION_DATA.patch | 45 -------------------
+ 2 files changed, 2 insertions(+), 50 deletions(-)
+ delete mode 100644 pkgs/tools/security/gnupg/CVE-2022-34903-g10-fix-garbled-status-messages-in-NOTATION_DATA.patch
+
+diff --git a/pkgs/tools/security/gnupg/23.nix b/pkgs/tools/security/gnupg/23.nix
+index 13364f5498a8..b25cf9e28c16 100644
+--- a/pkgs/tools/security/gnupg/23.nix
++++ b/pkgs/tools/security/gnupg/23.nix
+@@ -15,11 +15,11 @@ assert guiSupport -> pinentry != null && enableMinimal == false;
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnupg";
+-  version = "2.3.6";
++  version = "2.3.7";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-Iff+L8XC8hQYSrBQl37HqOME5Yv64qsJj+xp+Pq9qcE=";
++    sha256 = "sha256-7hY6X7nsmf/BsY5l+u+NCGgAxXE9FaZyq1fTeZ2oNmk=";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+@@ -35,9 +35,6 @@ stdenv.mkDerivation rec {
+     ./allow-import-of-previously-known-keys-even-without-UI.patch
+     ./accept-subkeys-with-a-good-revocation-but-no-self-sig.patch
+ 
+-    # Patch from upstream 34c649b36013, https://dev.gnupg.org/T6027
+-    ./CVE-2022-34903-g10-fix-garbled-status-messages-in-NOTATION_DATA.patch
+-
+     # Patch for DoS vuln from https://seclists.org/oss-sec/2022/q3/27
+     ./v3-0001-Disallow-compressed-signatures-and-certificates.patch
+   ];
+diff --git a/pkgs/tools/security/gnupg/CVE-2022-34903-g10-fix-garbled-status-messages-in-NOTATION_DATA.patch b/pkgs/tools/security/gnupg/CVE-2022-34903-g10-fix-garbled-status-messages-in-NOTATION_DATA.patch
+deleted file mode 100644
+index 4383475a1c83..000000000000
+--- a/pkgs/tools/security/gnupg/CVE-2022-34903-g10-fix-garbled-status-messages-in-NOTATION_DATA.patch
++++ /dev/null
+@@ -1,45 +0,0 @@
+-commit 34c649b3601383cd11dbc76221747ec16fd68e1b
+-Author: Werner Koch <wk@gnupg.org>
+-Date:   2022-06-14 11:33:27 +0200
+-
+-    g10: Fix garbled status messages in NOTATION_DATA
+-    
+-    * g10/cpr.c (write_status_text_and_buffer): Fix off-by-one
+-    --
+-    
+-    Depending on the escaping and line wrapping the computed remaining
+-    buffer length could be wrong.  Fixed by always using a break to
+-    terminate the escape detection loop.  Might have happened for all
+-    status lines which may wrap.
+-    
+-    GnuPG-bug-id: T6027
+-
+-diff --git a/g10/cpr.c b/g10/cpr.c
+-index 9bfdd3c34..fa8005d6f 100644
+---- a/g10/cpr.c
+-+++ b/g10/cpr.c
+-@@ -372,20 +372,15 @@ write_status_text_and_buffer (int no, const char *string,
+-             }
+-           first = 0;
+-         }
+--      for (esc=0, s=buffer, n=len; n && !esc; s++, n--)
+-+      for (esc=0, s=buffer, n=len; n; s++, n--)
+-         {
+-           if (*s == '%' || *(const byte*)s <= lower_limit
+-               || *(const byte*)s == 127 )
+-             esc = 1;
+-           if (wrap && ++count > wrap)
+--            {
+--              dowrap=1;
+--              break;
+--            }
+--        }
+--      if (esc)
+--        {
+--          s--; n++;
+-+            dowrap=1;
+-+          if (esc || dowrap)
+-+            break;
+-         }
+-       if (s != buffer)
+-         es_fwrite (buffer, s-buffer, 1, statusfp);
