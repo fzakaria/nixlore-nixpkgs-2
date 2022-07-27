@@ -1,32 +1,34 @@
-From: "Dmitriy" <43755002+psydvl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zen-kernels: retire myself as a maintainer
-Date: Wed, 27 Jul 2022 17:36:42 +0000
-Message-ID: <183121.patch.2296150de91d@nixpkgs.nixlore.dev>
-In-Reply-To: <183121@nixpkgs.nixlore.dev>
-References: <183121@nixpkgs.nixlore.dev>
+Subject: autoUpgrade: add a setting to send a notification to the user about upgrades being ready
+Date: Wed, 27 Jul 2022 17:37:44 +0000
+Message-ID: <183122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183121/commits/2296150de91d3b4c6e36d02c5548d2880981f103
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183122
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1909ee2df37cde9321ccc3616cadb6a0841cdae9)
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+Currently, the autoUpgrade module/options just let you set a time when the system will reboot, if unset nothing will happen but the system will still upgrade.
+So, getting an option that sends a notification to the user telling them that upgrades are ready so they can reboot on their own accord would be also great to have.
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index b3f13915823b..c1639d09a77d 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -32,7 +32,7 @@ let
- 
-     extraMeta = {
-       branch = lib.versions.majorMinor version + "/master";
--      maintainers = with lib.maintainers; [ andresilva pedrohlc psydvl ];
-+      maintainers = with lib.maintainers; [ andresilva pedrohlc ];
-       description = "Built using the best configuration and kernel sources for desktop, multimedia, and gaming workloads." +
-         lib.optionalString isLqx " (Same as linux_zen but less aggressive release schedule)";
-     };
+### Notify maintainers
+Last person that touched the autoUpgrade.nix file was @dasJ (there is no "maintainers" line on the file.)
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.13-zen1, NixOS, 22.11 (Raccoon), 22.11pre393800.e494a908e88`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/183122
