@@ -1,60 +1,65 @@
 From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] python3Packages.argparse_addons: init at 0.8.0
-Date: Wed, 27 Jul 2022 13:12:46 +0000
-Message-ID: <183099.patch.a2859007976e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] python3Packages.bincopy: init at 17.10.2
+Date: Wed, 27 Jul 2022 13:12:47 +0000
+Message-ID: <183099.patch.af149e56ef63@nixpkgs.nixlore.dev>
 In-Reply-To: <183099@nixpkgs.nixlore.dev>
 References: <183099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099/commits/a2859007976e49d5f7f60046cd483c39d1f6bb45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099/commits/af149e56ef63d127c9beeb76f5fa2a01d7bf9cbb
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../argparse-addons/default.nix               | 21 +++++++++++++++++++
+ .../python-modules/bincopy/default.nix        | 26 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/argparse-addons/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bincopy/default.nix
 
-diff --git a/pkgs/development/python-modules/argparse-addons/default.nix b/pkgs/development/python-modules/argparse-addons/default.nix
+diff --git a/pkgs/development/python-modules/bincopy/default.nix b/pkgs/development/python-modules/bincopy/default.nix
 new file mode 100644
-index 000000000000..1116ff3c3039
+index 000000000000..d5ec4774010c
 --- /dev/null
-+++ b/pkgs/development/python-modules/argparse-addons/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/bincopy/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildPythonPackage, fetchPypi, argparse-addons, humanfriendly, pyelftools }:
 +
 +buildPythonPackage rec {
-+  pname = "argparse-addons";
-+  version = "0.8.0";
++  pname = "bincopy";
++  version = "17.10.2";
 +
 +  src = fetchPypi {
-+    pname = "argparse_addons";
-+    inherit version;
-+    sha256 = "sha256-uwiBB5RNM56NLnCnYwXd41FUTixb3rrxwttWrS5tzeg=";
++    inherit pname version;
++    sha256 = "sha256-d1l+kqyGkBvctfKRHxCpve/8mLa7nTfDwXzxgJznce4=";
 +  };
 +
-+  pythonImportsCheck = [ "argparse_addons" ];
++  propagatedBuildInputs = [
++    argparse-addons
++    humanfriendly
++    pyelftools
++  ];
++
++  pythonImportsCheck = [ "bincopy" ];
 +
 +  meta = with lib; {
-+    description = "Additional Python argparse types and actions";
-+    homepage = "https://github.com/eerimoq/argparse_addons";
++    description = "Mangling of various file formats that conveys binary information (Motorola S-Record, Intel HEX, TI-TXT, ELF and binary files)";
++    homepage = "https://github.com/eerimoq/bincopy";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ frogamic sbruder ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9c5aacd7bfb2..3bd9ed7f19c9 100644
+index 3bd9ed7f19c9..b6cc1b7db6b1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -685,6 +685,8 @@ in {
+@@ -1307,6 +1307,8 @@ in {
  
-   argon2-cffi-bindings = callPackage ../development/python-modules/argon2-cffi-bindings { };
+   binaryornot = callPackage ../development/python-modules/binaryornot { };
  
-+  argparse-addons = callPackage ../development/python-modules/argparse-addons { };
++  bincopy = callPackage ../development/python-modules/bincopy { };
 +
-   args = callPackage ../development/python-modules/args { };
+   binho-host-adapter = callPackage ../development/python-modules/binho-host-adapter { };
  
-   aria2p = callPackage ../development/python-modules/aria2p { };
+   binwalk = callPackage ../development/python-modules/binwalk { };
