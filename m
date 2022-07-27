@@ -1,61 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildGoModule: move setup-hook to gotools
-Date: Wed, 27 Jul 2022 00:13:52 +0000
-Message-ID: <183038.patch.20bf583e60ab@nixpkgs.nixlore.dev>
-In-Reply-To: <183038@nixpkgs.nixlore.dev>
-References: <183038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] poke: 2.3 -> 2.4
+Date: Wed, 27 Jul 2022 00:20:56 +0000
+Message-ID: <182937.rc930514671@nixpkgs.nixlore.dev>
+In-Reply-To: <182937.rc930496082@nixpkgs.nixlore.dev>
+References: <182937@nixpkgs.nixlore.dev> <182937.rc930496082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183038/commits/20bf583e60ab0662ece368663122488528ebb9eb
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182937#discussion_r930514671
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the hook is for gotools, doesn't need to live with buildGoModule
+> diff --git a/pkgs/applications/editors/poke/default.nix b/pkgs/applications/editors/poke/default.nix
+> @@ -85,10 +104,11 @@ in stdenv.mkDerivation rec {
+> [...]
+>      description = "Interactive, extensible editor for binary data";
+>      homepage = "http://www.jemarch.net/poke";
+> +    changelog = "https://git.savannah.gnu.org/cgit/poke.git/plain/ChangeLog?h=releases/poke-${version}";
+>      license = licenses.gpl3Plus;
+>      maintainers = with maintainers; [ AndersonTorres kira-bruneau ];
+>      platforms = platforms.unix;
+> -    changelog = "https://git.savannah.gnu.org/cgit/poke.git/plain/ChangeLog?h=releases/poke-${version}";
+> +    badPlatforms = [ "aarch64-darwin" ]; # Undefined symbols for architecture arm64
 
-- also remove duplicate buildGoPackage hook
----
- pkgs/development/go-modules/tools/setup-hook.sh  | 1 -
- pkgs/development/go-packages/tools/setup-hook.sh | 1 -
- pkgs/development/tools/gotools/default.nix       | 2 +-
- pkgs/development/tools/gotools/setup-hook.sh     | 1 +
- 4 files changed, 2 insertions(+), 3 deletions(-)
- delete mode 100644 pkgs/development/go-modules/tools/setup-hook.sh
- delete mode 100644 pkgs/development/go-packages/tools/setup-hook.sh
- create mode 100644 pkgs/development/tools/gotools/setup-hook.sh
-
-diff --git a/pkgs/development/go-modules/tools/setup-hook.sh b/pkgs/development/go-modules/tools/setup-hook.sh
-deleted file mode 100644
-index e354e50c35aa..000000000000
---- a/pkgs/development/go-modules/tools/setup-hook.sh
-+++ /dev/null
-@@ -1 +0,0 @@
--export GOTOOLDIR=@bin@/bin
-diff --git a/pkgs/development/go-packages/tools/setup-hook.sh b/pkgs/development/go-packages/tools/setup-hook.sh
-deleted file mode 100644
-index e354e50c35aa..000000000000
---- a/pkgs/development/go-packages/tools/setup-hook.sh
-+++ /dev/null
-@@ -1 +0,0 @@
--export GOTOOLDIR=@bin@/bin
-diff --git a/pkgs/development/tools/gotools/default.nix b/pkgs/development/tools/gotools/default.nix
-index 9ea238233c36..eaa521f7a17a 100644
---- a/pkgs/development/tools/gotools/default.nix
-+++ b/pkgs/development/tools/gotools/default.nix
-@@ -43,7 +43,7 @@ buildGoModule rec {
-   # Set GOTOOLDIR for derivations adding this to buildInputs
-   postInstall = ''
-     mkdir -p $out/nix-support
--    substitute ${../../go-modules/tools/setup-hook.sh} $out/nix-support/setup-hook \
-+    substitute ${./setup-hook.sh} $out/nix-support/setup-hook \
-       --subst-var-by bin $out
-   '';
- 
-diff --git a/pkgs/development/tools/gotools/setup-hook.sh b/pkgs/development/tools/gotools/setup-hook.sh
-new file mode 100644
-index 000000000000..e354e50c35aa
---- /dev/null
-+++ b/pkgs/development/tools/gotools/setup-hook.sh
-@@ -0,0 +1 @@
-+export GOTOOLDIR=@bin@/bin
+As far as I know `badPlatforms` is just a nicer & more declarative way to mark a package as broken on a specific platform. The only difference is if you want to force build it you need to set `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM` instead of `NIXPKGS_ALLOW_BROKEN`.
