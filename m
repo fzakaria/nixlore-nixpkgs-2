@@ -1,67 +1,74 @@
-From: "danielphan2003" <danielphan2003@users.noreply.github.com>
+From: "kremovtort" <kremovtort@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: spice: usb redirection fails with setcap
-Date: Wed, 27 Jul 2022 17:57:43 +0000
-Message-ID: <183123@nixpkgs.nixlore.dev>
+Subject: `curl` called by nix doesn't respect `$NIX_CURL_FLAGS`
+Date: Wed, 27 Jul 2022 17:58:06 +0000
+Message-ID: <183124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183123
-X-GitHub-Login: danielphan2003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183124
+X-GitHub-Login: kremovtort
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-I get setcap failure on activation after enabling `virtualisation.spiceUSBRedirection.enable`
+Nix commands (nix-channel, nix-env) don't respect `NIX_CURL_FLAGS` environment variable, so when I try to set curl flag '-k' it doesn't work.
 
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. Enable `virtualisation.spiceUSBRedirection.enable`
-2. Rebuild the config
+1. `export NIX_CURL_FLAGS=<add some flag>`
+2. call `nix-env -iA nixpkgs.<package>` and see that curl doesn't respect it
 
 ### Expected behavior
-System activation works without returning any errors.
+When I set NIX_CURL_FLAGS=-k then nix commands don't fail with `SSH remote key was not OK (60)`
 
 ### Additional context
-Add this to debug:
+I'm trying to use nix on macos under anyconnect VPN. But I'm getting error:
 ```
-system.activationScripts.wrappers.text = lib.mkBefore ''
-  set -x
-'';
+warning: error: unable to download 'https://cache.nixos.org/pxlywz1ja9f6nczbjpzc6xbcj09zvj7a.narinfo': SSL peer certificate or SSH remote key was not OK (60); retrying in 255 ms
 ```
-After activation, setcap throws:
-```
-+ /nix/store/1ypys581n5xa085sbgkakrg6rmfwx13z-libcap-2.63/bin/setcap cap_setpcap,cap_fowner+ep,cap_fowner+ep /run/wrappers/wrappers.68YuUxkKuh/spice-client-glib-usb-acl-helper
-fatal error: Invalid argument
-usage: setcap [-h] [-q] [-v] [-n <rootid>] (-r|-|<caps>) <filename> [ ... (-r|-|<capsN>) <filenameN> ]
+I found that curl from nixpkgs respond with error, when I call it to connect to cache.nixos.org:
+```console
+$ ~/.nix-profile/bin/curl -v -I -4 https://cache.nixos.org         
+*   Trying 151.101.114.217:443...
+* Connected to cache.nixos.org (151.101.114.217) port 443 (#0)
+* ALPN: offers h2
+* ALPN: offers http/1.1
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+* TLSv1.2 (IN), TLS handshake, Certificate (11):
+* TLSv1.2 (OUT), TLS alert, unknown CA (560):
+* SSL certificate problem: unable to get local issuer certificate
+* Closing connection 0
+curl: (60) SSL certificate problem: unable to get local issuer certificate
+More details here: https://curl.se/docs/sslcerts.html
 
- Note <filename> must be a regular (non-symlink) file.
- -r          remove capability from file
- -           read capability text from stdin
- <capsN>     cap_from_text(3) formatted file capability
- [ Note: capsh --suggest="something..." might help you pick. ]
- -h          this message and exit status 0
- -q          quietly
- -v          validate supplied capability matches file
- -n <rootid> write a user namespace (!= 0) limited capability
- --license   display the license info
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+```
+I tried to call curl with -k flag and it worked. Then I did export NIX_CURL_FLAGS=-k, but when I call nix-env it fails again with same error as above `SSL peer certificate or SSH remote key was not OK (60)`
+
+Then I tried to deal with daemon as described below, but it didn't help.
+```console 
+$ sudo launchctl setenv NIX_CURL_FLAGS -k
+
+$ sudo launchctl kickstart -k system/org.nixos.nix-daemon
 ```
 ### Notify maintainers
-
-@lheckemann
+@lovek323
 
 ### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.10-xanmod1, NixOS, 22.11 (Raccoon), 22.11.20220720.be52021`
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 21.5.0, macOS 10.16`
  - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(root): `"nixos-21.11pre295280.fa0326ce523"`
- - channels(danie): `"home-manager"`
- - nixpkgs: `/nix/store/j11rn43ajj5510g53hs6fgch1675vs77-source`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(root): `"nixpkgs"`
+ - channels(al.makarov): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/183123
+GitHub: https://github.com/NixOS/nixpkgs/issues/183124
