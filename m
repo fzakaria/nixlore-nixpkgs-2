@@ -1,15 +1,24 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "CompEng0001" <CompEng0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvm-ce: 22.1.0 -> 22.2.0
-Date: Wed, 27 Jul 2022 11:52:39 +0000
-Message-ID: <183088.c1196628412@nixpkgs.nixlore.dev>
-In-Reply-To: <183088@nixpkgs.nixlore.dev>
-References: <183088@nixpkgs.nixlore.dev>
+Subject: Package Request: Nativefier
+Date: Wed, 27 Jul 2022 11:55:13 +0000
+Message-ID: <183095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183088#issuecomment-1196628412
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183095
+X-GitHub-Login: CompEng0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the info, I missed that in all-packages.nix
+**Project description**
+Nativefier is a command-line tool to easily create a “desktop app” for any web site with minimal fuss. Apps are wrapped by [Electron](https://www.electronjs.org/) (which uses Chromium under the hood) in an OS executable (.app, .exe, etc) usable on Windows, macOS and Linux.
+
+**Metadata**
+
+* homepage URL:https://github.com/nativefier/nativefier
+* source URL:https://github.com/nativefier/nativefier
+* license: mit,
+* platforms: unix, linux, darwin,
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/183095
