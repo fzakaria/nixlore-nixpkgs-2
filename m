@@ -1,63 +1,44 @@
 From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python3Packages.pypemicro: init at 0.1.9
-Date: Wed, 27 Jul 2022 13:12:53 +0000
-Message-ID: <183099.patch.3820a027141b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python3Packages.oscrypto: patch ctypes call
+Date: Wed, 27 Jul 2022 13:12:54 +0000
+Message-ID: <183099.patch.c400724f94d0@nixpkgs.nixlore.dev>
 In-Reply-To: <183099@nixpkgs.nixlore.dev>
 References: <183099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099/commits/3820a027141bb0623b86e23a172af64812839176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099/commits/c400724f94d0294ca285bcd63792fb81b886d0bf
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pypemicro/default.nix      | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/pypemicro/default.nix
+The ctypes call did not work, because it requires binutils.bintools to
+be available in every downstream dependency.
 
-diff --git a/pkgs/development/python-modules/pypemicro/default.nix b/pkgs/development/python-modules/pypemicro/default.nix
-new file mode 100644
-index 000000000000..e1d9d68e92d8
---- /dev/null
-+++ b/pkgs/development/python-modules/pypemicro/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildPythonPackage, fetchPypi, autoPatchelfHook }:
-+
-+buildPythonPackage rec {
-+  pname = "pypemicro";
-+  version = "0.1.9";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-HouDBlqfokKhbdWWDCfaUJrqIEC5f+sSnVmsrRseFmU=";
-+  };
-+
-+  pythonImportsCheck = [ "pypemicro" ];
-+
-+  # tests are neither pytest nor unittest compatible and require a device
-+  # connected via USB
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Python interface for PEMicro debug probes";
-+    homepage = "https://github.com/NXPmicro/pypemicro";
-+    license = with licenses; [ bsd3 unfree ]; # it includes shared libraries for which no license is available (https://github.com/NXPmicro/pypemicro/issues/10)
-+    maintainers = with maintainers; [ frogamic sbruder ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8c0f9fcb5954..86d47bb8f9ef 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6659,6 +6659,8 @@ in {
+Fixes #176917.
+---
+ pkgs/development/python-modules/oscrypto/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/oscrypto/default.nix b/pkgs/development/python-modules/oscrypto/default.nix
+index 96d4416ec965..e4735aa4334d 100644
+--- a/pkgs/development/python-modules/oscrypto/default.nix
++++ b/pkgs/development/python-modules/oscrypto/default.nix
+@@ -22,9 +22,16 @@ buildPythonPackage rec {
+     hash = "sha256-CmDypmlc/kb6ONCUggjT1Iqd29xNSLRaGh5Hz36dvOw=";
+   };
  
-   psrpcore = callPackage ../development/python-modules/psrpcore { };
- 
-+  pypemicro = callPackage ../development/python-modules/pypemicro { };
++  postPatch = ''
++    for file in oscrypto/_openssl/_lib{crypto,ssl}_c{ffi,types}.py; do
++      substituteInPlace $file \
++        --replace "get_library('crypto', 'libcrypto.dylib', '42')" "'${openssl.out}/lib/libcrypto${stdenv.hostPlatform.extensions.sharedLibrary}'" \
++        --replace "get_library('ssl', 'libssl', '44')" "'${openssl.out}/lib/libssl${stdenv.hostPlatform.extensions.sharedLibrary}'"
++    done
++  '';
 +
-   pyprecice = callPackage ../development/python-modules/pyprecice { };
+   propagatedBuildInputs = [
+     asn1crypto
+-    openssl
+   ];
  
-   pypsrp = callPackage ../development/python-modules/pypsrp { };
+   checkInputs = [
