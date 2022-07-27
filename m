@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dvc-data: 0.0.24 -> 0.1.5
-Date: Wed, 27 Jul 2022 14:01:16 +0000
-Message-ID: <183104.patch.32e8e1df852c@nixpkgs.nixlore.dev>
-In-Reply-To: <183104@nixpkgs.nixlore.dev>
-References: <183104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/services: invariant option docs MD conversions
+Date: Wed, 27 Jul 2022 14:14:30 +0000
+Message-ID: <183105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183104/commits/32e8e1df852c918d0bc4a5be388be8108a384338
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183105
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dvc-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/dvc-data/default.nix b/pkgs/development/python-modules/dvc-data/default.nix
-index 0274b523411c..9d8c4633067b 100644
---- a/pkgs/development/python-modules/dvc-data/default.nix
-+++ b/pkgs/development/python-modules/dvc-data/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "dvc-data";
--  version = "0.0.24";
-+  version = "0.1.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-Sk4l9TL0SU6sPrBBed/Y4xDB/GzVzv2YTUD0IdjhB2M=";
-+    hash = "sha256-SQ4w2Yqho5kbM4fRQkji69wOV8rYAIyFFve7pTEjgMM=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+this is much the same as #182685, only bigger. it follows the same two rules: only touch `mkOption` arguments, and don't make changes that change the manual content.
+
+the only tests we've done on this is to build the manual before and after the changes, then diffing the results: diff was empty.
+
+another PR that could be done with the same rules would be to add `mdDoc` to all modules that *don't* have any docbook in their option docs. that might be a good for a transition period towards using MD for everything.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183105
+base-commit: 0af1562d4ef67cb10b289fe7c2bd4cc6656f3e74
