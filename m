@@ -1,15 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk17: 17.0.3+7 -> 17.0.4+8
-Date: Wed, 27 Jul 2022 20:15:10 +0000
-Message-ID: <182686.c1197319200@nixpkgs.nixlore.dev>
-In-Reply-To: <182686@nixpkgs.nixlore.dev>
-References: <182686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ps3-disc-dumper: init at 3.2.3
+Date: Wed, 27 Jul 2022 20:18:35 +0000
+Message-ID: <182972.c1197322741@nixpkgs.nixlore.dev>
+In-Reply-To: <182972@nixpkgs.nixlore.dev>
+References: <182972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182686#issuecomment-1197319200
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182972#issuecomment-1197322741
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can this also be addressed? https://github.com/NixOS/nixpkgs/issues/103493
+```
+/nix/store/yshxqvl9g9vw497rb6qpxckfj06xdg3g-dotnet-sdk-6.0.301/sdk/6.0.301/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.targets(1114,5): warning NETSDK1179: One of '--self-contained' or '--no-self-contained' options are required when '--runtime' is used. [/build/source/IrdLibraryClient/IrdLibraryClient.csproj]
+```
+
+Interesting 🤔 
+
+didn't know that
