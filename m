@@ -1,58 +1,45 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "phijor" <phijor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: use multitarget binutils
-Date: Wed, 27 Jul 2022 21:22:16 +0000
-Message-ID: <183150.patch.0fdceb52c78e@nixpkgs.nixlore.dev>
-In-Reply-To: <183150@nixpkgs.nixlore.dev>
-References: <183150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.levenshtein: disable tests and unbreak
+Date: Wed, 27 Jul 2022 21:25:07 +0000
+Message-ID: <183151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183150/commits/0fdceb52c78eacd4f3235a67929dd1378655c158
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183151
+X-GitHub-Login: phijor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-multitarget binutils is useful for diffing for directories with binaries
-foreign to system where diffoscope runs.
+###### Description of changes
 
-before the change:
+Disable the test suite for `haskellPackages.levenshtein` since it fails with GHC 9.
 
-    $ nix run nixpkgs#diffoscope /tmp/a-Mcrt1.o /tmp/b-Mcrt1.o
-    2022-07-27 21:20:35 E: diffoscope.comparators.elf: Command '['objdump --line-numbers --disassemble --demangle --reloc --no-show-raw-insn --section=.text {}']' returned non-zero exit status 1.
-    2022-07-27 21:20:35 E: diffoscope.comparators.elf: Command '['objdump --disassemble --demangle --no-show-raw-insn --section=.text {}']' returned non-zero exit status 1.
-    --- /tmp/a-Mcrt1.o
-    +++ /tmp/b-Mcrt1.o
-    ├── readelf --wide --decompress --string-dump=.debug_str {}
-    ...
+An issue (hapytex/levenshtein/issues/9) was raised with upstream.
 
-After the change:
+This is my first time contributing to Nix, so I am happy to take any feedback or guidance.
 
-    ./result/bin/diffoscope /tmp/a-Mcrt1.o /tmp/b-Mcrt1.o
-    --- /tmp/a-Mcrt1.o
-    +++ /tmp/b-Mcrt1.o
-    ├── readelf --wide --decompress --string-dump=.debug_str {}
-    ...
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/diffoscope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index d12b6ecf6606..72a72b34373c 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, python3Packages, docutils, help2man, installShellFiles
--, abootimg, acl, apksigner, apktool, binutils-unwrapped, bzip2, cbfstool, cdrkit, colord, colordiff, coreutils, cpio, db, diffutils, dtc
-+, abootimg, acl, apksigner, apktool, binutils-unwrapped-all-targets, bzip2, cbfstool, cdrkit, colord, colordiff, coreutils, cpio, db, diffutils, dtc
- , e2fsprogs, enjarify, file, findutils, fontforge-fonttools, ffmpeg, fpc, gettext, ghc, ghostscriptX, giflib, gnumeric, gnupg, gnutar
- , gzip, hdf5, imagemagick, jdk, libarchive, libcaca, llvm, lz4, mono, ocaml, oggvideotools, openssh, openssl, pdftk, pgpdump, poppler_utils, procyon, qemu, R
- , radare2, sng, sqlite, squashfsTools, tcpdump, ubootTools, odt2txt, unzip, wabt, xmlbeans, xxd, xz, zip, zstd
-@@ -44,7 +44,7 @@ python3Packages.buildPythonApplication rec {
-   #
-   # Still missing these tools: docx2txt lipo otool r2pipe
-   pythonPath = [
--      binutils-unwrapped bzip2 colordiff coreutils cpio db diffutils
-+      binutils-unwrapped-all-targets bzip2 colordiff coreutils cpio db diffutils
-       e2fsprogs file findutils fontforge-fonttools gettext gnutar gzip
-       libarchive lz4 openssl pgpdump sng sqlite squashfsTools unzip xxd
-       xz zip zstd
+GitHub: https://github.com/NixOS/nixpkgs/pull/183151
+base-commit: 7d9730733f8258d430372f41565c4cf49648fd03
