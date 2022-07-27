@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.weconnect-mqtt: 0.38.1 -> 0.38.2
-Date: Wed, 27 Jul 2022 07:58:42 +0000
-Message-ID: <183015.merged.1658908722@nixpkgs.nixlore.dev>
-In-Reply-To: <183015@nixpkgs.nixlore.dev>
-References: <183015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 2.7.4 -> 2.7.5
+Date: Wed, 27 Jul 2022 07:59:12 +0000
+Message-ID: <183013.merged.1658908752@nixpkgs.nixlore.dev>
+In-Reply-To: <183013@nixpkgs.nixlore.dev>
+References: <183013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183013
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f50dbb14d5460f3f53c4f4038813f2693428a20d.
+Merged into master as ecda61289d9a17ae06b3f6dd295d0db4c5e1bf2a.
