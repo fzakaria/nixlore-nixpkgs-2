@@ -1,17 +1,23 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update nrfutil and dependencies.
-Date: Wed, 27 Jul 2022 13:28:15 +0000
-Message-ID: <180075.c1196763806@nixpkgs.nixlore.dev>
-In-Reply-To: <180075@nixpkgs.nixlore.dev>
-References: <180075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncoid: handle syncing dataset without a parent
+Date: Wed, 27 Jul 2022 16:56:16 +0000
+Message-ID: <180111.r1052838302@nixpkgs.nixlore.dev>
+In-Reply-To: <180111@nixpkgs.nixlore.dev>
+References: <180111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180075#issuecomment-1196763806
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180111#pullrequestreview-1052838302
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing I noticed is that the commit messages don’t conform to [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), so you would write `nrfutil: 6.1.3 -> 6.1.6` instead of `Bump nrfutil version.`.
+Approved.
 
-I don’t have any hardware to test this with, but superficially (= without testing the hardware) it works with the new version of pynitrokey.
+The changes seems to work fine on my system.
+
+We also have the tests for `sanoid` as well as `syncoid` in `nixos/tests/sanoid.nix`, running the tests on this branch (`nix-build -A sanoid.tests`) seems to work just fine.
+
+However, I'm thinking if it would be a good idea to add a test-case for the use-case implemented here.
+
+Reviewed-by: etu <etu@users.noreply.github.com>
