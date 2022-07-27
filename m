@@ -1,52 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] freshBootstrapTools: rename from stdenvBootstrapTools
-Date: Wed, 27 Jul 2022 06:58:40 +0000
-Message-ID: <183072.patch.bf4312de3eb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] lib/attrsets.nix: add unionOfDisjoint
+Date: Wed, 27 Jul 2022 06:58:41 +0000
+Message-ID: <183072.patch.47de66b1a437@nixpkgs.nixlore.dev>
 In-Reply-To: <183072@nixpkgs.nixlore.dev>
 References: <183072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183072/commits/bf4312de3eb33c4967c32cdf123a2d97edeb1e4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183072/commits/47de66b1a437c8dbef29b03be51dedb2274d0006
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`stdenvBootstrapTools` was defined in both `nixpkgs` and `releases`
-jobsets. This makes hydra view a bit confusing:
-
-    $ git grep -F 'stdenvBootstrapTools =' | cat
-    pkgs/top-level/all-packages.nix:  stdenvBootstrapTools = if stdenv.hostPlatform.isDarwin then
-    pkgs/top-level/release.nix:      stdenvBootstrapTools = with lib;
-
-The change renames jobset to be distinct. At least it improves grep
-experience.
 ---
- pkgs/top-level/all-packages.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ lib/attrsets.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f2c6b8229238..3ecb1dcd68f5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2186,7 +2186,10 @@ with pkgs;
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 5575e9577029..6c666ea375e5 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -622,6 +622,16 @@ rec {
+   dontRecurseIntoAttrs =
+     attrs: attrs // { recurseForDerivations = false; };
  
-   brewtarget = libsForQt514.callPackage ../applications/misc/brewtarget { } ;
++  /* `unionOfDisjoint x y` is equal to `x // y // z` where the
++     attrnames in `z` are the intersection of the attrnames in `x` and
++     `y`, and all values `assert` with an error message */
++  unionOfDisjoint = x: y:
++    x // (mapAttrs
++      (name: val:
++        if hasAttr name x
++        then builtins.throw "attribute collision: ${name}"
++        else val) y);
++
+   /*** deprecated stuff ***/
  
--  stdenvBootstrapTools = if stdenv.hostPlatform.isDarwin then
-+  # Derivation's result is not used by nixpkgs. Useful for validation for
-+  # regressions of bootstrapTools on hydra and on ofborg. Example:
-+  #     pkgsCross.aarch64-multiplatform.freshBootstrapTools.build
-+  freshBootstrapTools = if stdenv.hostPlatform.isDarwin then
-     callPackage ../stdenv/darwin/make-bootstrap-tools.nix {
-       localSystem = stdenv.buildPlatform;
-       crossSystem =
-@@ -2194,7 +2197,7 @@ with pkgs;
-     }
-   else if stdenv.hostPlatform.isLinux then
-     callPackage ../stdenv/linux/make-bootstrap-tools.nix {}
--  else throw "stdenvBootstrapTools: unknown hostPlatform ${stdenv.hostPlatform.config}";
-+  else throw "freshBootstrapTools: unknown hostPlatform ${stdenv.hostPlatform.config}";
- 
-   boxes = callPackage ../tools/text/boxes { };
- 
+   zipWithNames = zipAttrsWithNames;
