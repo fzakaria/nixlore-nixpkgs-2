@@ -1,50 +1,20 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libqrtr-glib: fix cross
-Date: Wed, 27 Jul 2022 20:57:07 +0000
-Message-ID: <183145.patch.c77d922e9ceb@nixpkgs.nixlore.dev>
-In-Reply-To: <183145@nixpkgs.nixlore.dev>
-References: <183145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nix.perl-bindings: fix build on aarch64-darwin
+Date: Wed, 27 Jul 2022 20:59:29 +0000
+Message-ID: <183146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183145/commits/c77d922e9ceb5d6b99eff8cd1de8f4eaa2292f69
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183146
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libqrtr-glib/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #182844.
 
-diff --git a/pkgs/development/libraries/libqrtr-glib/default.nix b/pkgs/development/libraries/libqrtr-glib/default.nix
-index e7445468ecc3..6e01cda91625 100644
---- a/pkgs/development/libraries/libqrtr-glib/default.nix
-+++ b/pkgs/development/libraries/libqrtr-glib/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchFromGitLab
- , meson
-+, mesonEmulatorHook
- , ninja
- , pkg-config
- , gobject-introspection
-@@ -39,16 +40,15 @@ stdenv.mkDerivation rec {
-     gtk-doc
-     docbook-xsl-nons
-     docbook_xml_dtd_43
-+  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    mesonEmulatorHook
-   ];
- 
-   buildInputs = [
-+    gobject-introspection
-     glib
-   ];
- 
--  mesonFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
--    "-Dgtk_doc=false"
--  ];
--
-   meta = with lib; {
-     homepage = "https://gitlab.freedesktop.org/mobile-broadband/libqrtr-glib";
-     description = "Qualcomm IPC Router protocol helper library";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183146
+base-commit: 0e98c0a41c7f61ef2b2a58f60ebe1f40a5f13c25
