@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.5 -> 11.5.1
-Date: Wed, 27 Jul 2022 18:52:38 +0000
-Message-ID: <183117.merged.1658947958@nixpkgs.nixlore.dev>
-In-Reply-To: <183117@nixpkgs.nixlore.dev>
-References: <183117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-server: 1.8-988 -> 1.8-1021
+Date: Wed, 27 Jul 2022 19:09:19 +0000
+Message-ID: <183113.c1197254928@nixpkgs.nixlore.dev>
+In-Reply-To: <183113@nixpkgs.nixlore.dev>
+References: <183113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183117
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183113#issuecomment-1197254928
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19db0418511d7ad114c32a03fa4fed25b09c80f3.
+> Would it maybe be better to switch this to overlay-style `mkDerivation`? 
+
+What do you mean?
