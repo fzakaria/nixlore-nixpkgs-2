@@ -1,29 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: systemd-coredump: improve disabled state
-Date: Wed, 27 Jul 2022 06:59:22 +0000
-Message-ID: <182577.rc930688889@nixpkgs.nixlore.dev>
-In-Reply-To: <182577@nixpkgs.nixlore.dev>
-References: <182577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreman: 0.3.11 -> 0.3.13
+Date: Wed, 27 Jul 2022 07:45:11 +0000
+Message-ID: <182954.rc930728788@nixpkgs.nixlore.dev>
+In-Reply-To: <182954.rc930315784@nixpkgs.nixlore.dev>
+References: <182954@nixpkgs.nixlore.dev> <182954.rc930315784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182577#discussion_r930688889
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182954#discussion_r930728788
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-coredump-disabled.nix b/nixos/tests/systemd-coredump-disabled.nix
-> @@ -0,0 +1,19 @@
+> diff --git a/pkgs/tools/system/goreman/default.nix b/pkgs/tools/system/goreman/default.nix
+> @@ -1,24 +1,24 @@
 > [...]
-> +    systemd.coredump.enable = false;
-> +    systemd.package = pkgs.systemd.override {
-> +      withCoredump = false;
-> +    };
-> +  };
+> -  ];
+> +  vendorSha256 = "sha256-BWfhvJ6kPz3X3TpHNvRIBgfUAQJB2f/lngRvHq91uyw=";
+>  
+> -  vendorSha256 = "sha256-87aHBRWm5Odv6LeshZty5N31sC+vdSwGlTYhk3BZkPo=";
+> +  ldflags = [ "-s" "-w" ];
 > +
-> +  testScript = ''
-> +    machine.wait_for_unit("multi-user.target")
+> +  passthru.tests.version = testers.testVersion {
+> +    package = goreman;
 
-In the systemd-coredump disabled test, I think we should also let the binary crash here and check for the default behaviour without the systemd sysctl snippet (core dump created in working directory).
-
-You might want to add this logic into systemd-coredump, and override the config with the `specialisation` test feature.
+Agreed. But It's not a common practice, I'm afraid.
