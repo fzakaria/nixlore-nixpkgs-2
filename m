@@ -1,30 +1,35 @@
-From: "ilkecan" <ilkecan@protonmail.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim-vint: set meta.mainProgram
-Date: Wed, 27 Jul 2022 21:41:52 +0000
-Message-ID: <183155.patch.814b2041cec0@nixpkgs.nixlore.dev>
-In-Reply-To: <183155@nixpkgs.nixlore.dev>
-References: <183155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gh-dash: init at 3.2.0
+Date: Wed, 27 Jul 2022 21:48:32 +0000
+Message-ID: <183140.rc931609532@nixpkgs.nixlore.dev>
+In-Reply-To: <183140.patch.8a8af9429c14@nixpkgs.nixlore.dev>
+References: <183140@nixpkgs.nixlore.dev> <183140.patch.8a8af9429c14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183155/commits/814b2041cec0131593d80d0476951ff61186e3fe
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183140#discussion_r931609532
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/vim-vint/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/tools/misc/gh-dash/default.nix b/pkgs/tools/misc/gh-dash/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "gh extension to display a dashboard with pull requests and issues";
+> +    homepage = "https://github.com/dlvhdr/gh-dash";
+> +    changelog = "https://github.com/dlvhdr/gh-dash/releases/tag/v${version}";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ amesgen ];
+> +  };
 
-diff --git a/pkgs/development/tools/vim-vint/default.nix b/pkgs/development/tools/vim-vint/default.nix
-index a6d28b36bffd..5d48a7a3babe 100644
---- a/pkgs/development/tools/vim-vint/default.nix
-+++ b/pkgs/development/tools/vim-vint/default.nix
-@@ -27,6 +27,7 @@ buildPythonApplication rec {
-     description = "Fast and Highly Extensible Vim script Language Lint implemented by Python";
-     homepage = "https://github.com/Kuniwak/vint";
-     license = licenses.mit;
-+    mainProgram = "vint";
-     maintainers = with maintainers; [ andsild ];
-     platforms = platforms.all;
-   };
+```suggestion
+  meta = with lib; {
+    description = "gh extension to display a dashboard with pull requests and issues";
+    homepage = "https://github.com/dlvhdr/gh-dash";
+    changelog = "https://github.com/dlvhdr/gh-dash/releases/tag/${src.rev}";
+    license = licenses.mit;
+    maintainers = with maintainers; [ amesgen ];
+  };
+```
