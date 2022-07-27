@@ -1,47 +1,107 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strawberry: 1.0.5 -> 1.0.7
-Date: Wed, 27 Jul 2022 04:16:12 +0000
-Message-ID: <183058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strawberry: 1.0.5 -> 1.0.7
+Date: Wed, 27 Jul 2022 04:16:13 +0000
+Message-ID: <183058.patch.074740575e84@nixpkgs.nixlore.dev>
+In-Reply-To: <183058@nixpkgs.nixlore.dev>
+References: <183058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183058/commits/074740575e84302f4db27ed97f188e64ceeaf5a3
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Regular upstream bump *and* make it possible to build with Qt6 instead.
-
-The qt6 looks like crap on my side as it's unable to find any icons but at least people can start trying it out more easily.
-
-To take it for a spin:
-```
-nix-shell -p 'qt6Packages.callPackage ./pkgs/applications/audio/strawberry {}'
-```
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183058
-base-commit: 0011e576fb992ea9305d3c49387d09a84eadd596
+ .../applications/audio/strawberry/default.nix | 25 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
+index fc02833207ef..b3dd4bee2143 100644
+--- a/pkgs/applications/audio/strawberry/default.nix
++++ b/pkgs/applications/audio/strawberry/default.nix
+@@ -1,9 +1,9 @@
+-{ mkDerivation
+-, stdenv
++{ stdenv
+ , lib
+ , fetchFromGitHub
+ , cmake
+ , pkg-config
++, wrapQtAppsHook
+ , alsa-lib
+ , boost
+ , chromaprint
+@@ -20,13 +20,14 @@
+ , sqlite
+ , taglib
+ , libgpod
++, libidn2
+ , libpulseaudio
+ , libselinux
+ , libsepol
+ , p11-kit
+ , util-linux
+ , qtbase
+-, qtx11extras
++, qtx11extras ? null # doesn't exist in qt6
+ , qttools
+ , withGstreamer ? true
+ , glib-networking
+@@ -35,15 +36,19 @@
+ , libvlc
+ }:
+ 
+-mkDerivation rec {
++let
++  inherit (lib) optionals;
++
++in
++stdenv.mkDerivation rec {
+   pname = "strawberry";
+-  version = "1.0.5";
++  version = "1.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "jonaski";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-6d7oB54IPI+G5Mhkj+PdQQY93r1SBE2R06qSGIacj8Q=";
++    hash = "sha256-TAt/P9nykUtOoHmprFiUJnip8mAnJlvkufD0v9ZWrp4=";
+   };
+ 
+   # the big strawberry shown in the context menu is *very* much in your face, so use the grey version instead
+@@ -59,6 +64,7 @@ mkDerivation rec {
+     fftw
+     gnutls
+     libcdio
++    libidn2
+     libmtp
+     libpthreadstubs
+     libtasn1
+@@ -69,13 +75,13 @@ mkDerivation rec {
+     taglib
+     qtbase
+     qtx11extras
+-  ] ++ lib.optionals stdenv.isLinux [
++  ] ++ optionals stdenv.isLinux [
+     libgpod
+     libpulseaudio
+     libselinux
+     libsepol
+     p11-kit
+-  ] ++ lib.optionals withGstreamer (with gst_all_1; [
++  ] ++ optionals withGstreamer (with gst_all_1; [
+     glib-networking
+     gstreamer
+     gst-libav
+@@ -90,7 +96,8 @@ mkDerivation rec {
+     ninja
+     pkg-config
+     qttools
+-  ] ++ lib.optionals stdenv.isLinux [
++    wrapQtAppsHook
++  ] ++ optionals stdenv.isLinux [
+     util-linux
+   ];
+ 
