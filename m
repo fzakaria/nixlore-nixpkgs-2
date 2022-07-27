@@ -1,17 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond: 2.22.2 -> 2.23.11
-Date: Wed, 27 Jul 2022 21:20:43 +0000
-Message-ID: <182614.c1197381449@nixpkgs.nixlore.dev>
-In-Reply-To: <182614@nixpkgs.nixlore.dev>
-References: <182614@nixpkgs.nixlore.dev>
+Subject: Re: Enable udevSupport in SDL
+Date: Wed, 27 Jul 2022 21:25:28 +0000
+Message-ID: <182558.c1197385467@nixpkgs.nixlore.dev>
+In-Reply-To: <182558@nixpkgs.nixlore.dev>
+References: <182558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182614#issuecomment-1197381449
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182558#issuecomment-1197385467
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Noticed `2.23.11` just dropped a few days ago [here](https://lilypond.org/download/sources/v2.23/), so I added another commit here. Hope that's okay.
-
-Hi! Could you squash the two, so we have one commit for lilypond: 2.22.2 -> 2.23.11?
+After unpairing and pairing my controller again (via bluetoth) and with the udev flag and the steam udev rules, the controller works in that mode too (including motion control), so now with the PR from @Artturin  it should work for everybody. Will it be backported to the stable release of nixos?
