@@ -1,155 +1,67 @@
 From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python3Packages.spsdk: init at 1.6.3
-Date: Wed, 27 Jul 2022 13:12:55 +0000
-Message-ID: <183099.patch.f06e9ce0364f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] pynitrokey: 0.4.9 -> 0.4.26
+Date: Wed, 27 Jul 2022 13:12:56 +0000
+Message-ID: <183099.patch.d6bbf7d2d15a@nixpkgs.nixlore.dev>
 In-Reply-To: <183099@nixpkgs.nixlore.dev>
 References: <183099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099/commits/f06e9ce0364fa0f8130d869d010fb598f434b902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099/commits/d6bbf7d2d15a2935d30e46a23e77acabd2c0668d
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spsdk/default.nix          | 116 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 118 insertions(+)
- create mode 100644 pkgs/development/python-modules/spsdk/default.nix
+ pkgs/tools/security/pynitrokey/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spsdk/default.nix b/pkgs/development/python-modules/spsdk/default.nix
-new file mode 100644
-index 000000000000..ce566fb94a89
---- /dev/null
-+++ b/pkgs/development/python-modules/spsdk/default.nix
-@@ -0,0 +1,116 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, fetchpatch
-+, dos2unix
-+, pythonRelaxDepsHook
-+, asn1crypto
-+, astunparse
-+, bincopy
-+, bitstring
-+, click
-+, click-option-group
-+, cmsis-pack-manager
-+, commentjson
-+, crcmod
-+, cryptography
-+, deepmerge
-+, fastjsonschema
-+, hexdump
-+, jinja2
-+, libusbsio
-+, oscrypto
-+, pycryptodome
-+, pylink-square
-+, pyocd
-+, pypemicro
-+, pyserial
-+, ruamel-yaml
-+, sly
-+, pytestCheckHook
-+, voluptuous
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "spsdk";
-+  version = "1.6.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "NXPmicro";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-JMhd2XdbjEN6SUzFgcBHd/dStiuYeXXis6pfijSfUso=";
-+  };
-+
-+  patches = [
-+    # https://github.com/NXPmicro/spsdk/pull/43
-+    (fetchpatch {
-+      name = "cryptography-37-compat.patch";
-+      url = "https://github.com/NXPmicro/spsdk/commit/a85b854de1093de593d27fa64de442224ab2e0fd.patch";
-+      sha256 = "sha256-4pXV/8RaNuGl7KNdoGD/8YnPQ2ZmUQOjXWA/Yy0Kxu8=";
-+    })
-+    # https://github.com/NXPmicro/spsdk/pull/41
-+    (fetchpatch {
-+      name = "blhost-click-8-1-compat.patch";
-+      url = "https://github.com/NXPmicro/spsdk/commit/5112b1b69aa681d265035475e73d28ea0c8cb6ab.patch";
-+      sha256 = "sha256-Okz6Er6OVuAA5IlB5IabSa/gUSLa+E2Ltd+J3uoIg6o=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
-+  pythonRelaxDeps = [
-+    "cmsis-pack-manager"
-+    "cryptography"
-+    "deepmerge"
-+    "jinja2"
-+    "pylink-square"
-+    "pyocd"
-+  ];
-+  pythonRemoveDeps = [ "pyocd-pemicro" ];
-+
-+  propagatedBuildInputs = [
-+    asn1crypto
-+    astunparse
-+    bincopy
-+    bitstring
-+    click
-+    click-option-group
-+    cmsis-pack-manager
-+    commentjson
-+    crcmod
-+    cryptography
-+    deepmerge
-+    fastjsonschema
-+    hexdump
-+    jinja2
-+    libusbsio
-+    oscrypto
-+    pycryptodome
-+    pylink-square
-+    pyocd
-+    pypemicro
-+    pyserial
-+    ruamel-yaml
-+    sly
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    voluptuous
-+  ];
-+
-+  disabledTests = [
-+    # tests also fail on debian, so presumable they are broken
-+    "test_elftosb_mbi_signed"
-+    "test_elftosb_sb31"
-+  ];
-+
-+  pythonImportsCheck = [ "spsdk" ];
-+
-+  meta = with lib; {
-+    description = "NXP Secure Provisioning SDK";
-+    homepage = "https://github.com/NXPmicro/spsdk";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ frogamic sbruder ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 86d47bb8f9ef..6674029e17e0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10293,6 +10293,8 @@ in {
+diff --git a/pkgs/tools/security/pynitrokey/default.nix b/pkgs/tools/security/pynitrokey/default.nix
+index b50550e74368..af8fd944cf81 100644
+--- a/pkgs/tools/security/pynitrokey/default.nix
++++ b/pkgs/tools/security/pynitrokey/default.nix
+@@ -1,15 +1,15 @@
+-{ python3Packages, lib }:
++{ python3Packages, lib, nrfutil  }:
  
-   spotipy = callPackage ../development/python-modules/spotipy { };
+ with python3Packages;
  
-+  spsdk = callPackage ../development/python-modules/spsdk { };
+ buildPythonApplication rec {
+   pname = "pynitrokey";
+-  version = "0.4.9";
++  version = "0.4.26";
+   format = "flit";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-mhH6mVgLRX87PSGTFkj1TE75jU1lwcaRZWbC67T+vWo=";
++    sha256 = "sha256-OuLR6txvoOpOUYpkjA5UkXUIIa1hYCwTmmPuUC3i4zM=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -18,17 +18,25 @@ buildPythonApplication rec {
+     ecdsa
+     fido2
+     intelhex
++    nrfutil
+     pyserial
+     pyusb
+     requests
+     pygments
+     python-dateutil
++    spsdk
+     urllib3
+     cffi
+     cbor
+     nkdfu
+   ];
+ 
++  # spsdk is patched to allow for newer cryptography
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++        --replace "cryptography >=3.4.4,<37" "cryptography"
++  '';
 +
-   spur = callPackage ../development/python-modules/spur { };
+   # no tests
+   doCheck = false;
  
-   spyder = callPackage ../development/python-modules/spyder { };
