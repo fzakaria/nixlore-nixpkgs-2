@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httm: 0.12.2 -> 0.13.4
-Date: Tue, 26 Jul 2022 21:47:58 +0000
-Message-ID: <180151.merged.1658872078@nixpkgs.nixlore.dev>
-In-Reply-To: <180151@nixpkgs.nixlore.dev>
-References: <180151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update nrfutil and dependencies.
+Date: Wed, 27 Jul 2022 13:28:15 +0000
+Message-ID: <180075.c1196763806@nixpkgs.nixlore.dev>
+In-Reply-To: <180075@nixpkgs.nixlore.dev>
+References: <180075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180151
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180075#issuecomment-1196763806
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as caa497a16eb0a69c0c1a70a0f473909d48bc6360.
+One thing I noticed is that the commit messages don’t conform to [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), so you would write `nrfutil: 6.1.3 -> 6.1.6` instead of `Bump nrfutil version.`.
+
+I don’t have any hardware to test this with, but superficially (= without testing the hardware) it works with the new version of pynitrokey.
