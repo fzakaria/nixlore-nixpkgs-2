@@ -1,33 +1,61 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmctl: 1.8.2 -> 1.9.1
-Date: Wed, 27 Jul 2022 12:54:43 +0000
-Message-ID: <183093.rc931026326@nixpkgs.nixlore.dev>
-In-Reply-To: <183093.rc931021305@nixpkgs.nixlore.dev>
-References: <183093@nixpkgs.nixlore.dev> <183093.rc931021305@nixpkgs.nixlore.dev>
+Subject: mediawiki doesn't work with postgres
+Date: Wed, 27 Jul 2022 12:55:13 +0000
+Message-ID: <183097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183093#discussion_r931026326
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183097
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/cmctl/default.nix b/pkgs/applications/networking/cluster/cmctl/default.nix
-> @@ -2,33 +2,49 @@
-> [...]
-> -    installShellCompletion --cmd cmctl \
-> -      --bash <($out/bin/cmctl completion bash) \
-> -      --fish <($out/bin/cmctl completion fish) \
-> -      --zsh <($out/bin/cmctl completion zsh)
-> +    $out/bin/cmctl completion bash > cmctl.bash
-> +    $out/bin/cmctl completion zsh  > cmctl.zsh
-> +    $out/bin/cmctl completion fish > cmctl.fish
-> +    installShellCompletion cmctl.{bash,zsh,fish}
+### Describe the bug
+config:
+```nix
+    name = "Test Wiki";
+    passwordFile = ".../admin_password";
+    database = {
+      type = "postgres";
+      socket = "/var/run/postgresql/.s.PGSQL.5432";
+      host = "127.0.0.1";
+      port = 5432;
+      name = "mediawiki";
+      user = "mediawiki";
+      passwordFile = ".../db_password";
+    };
+```
+the install script generated:
+```bash
+/nix/store/...-php-with-extensions-8.1.7/bin/php /nix/store/...mediawiki-full-1.37.2/share/mediawiki/maintenance/install.php \
+  --confpath /tmp \
+  --scriptpath / \
+  --dbserver 127.0.0.1:/var/run/postgresql/.s.PGSQL.5432 \
+  --dbport 5432 \
+  --dbname mediawiki \
+  --dbuser mediawiki \
+  --dbpassfile .../db_password \
+  --passfile .../admin_password \
+  Test Wiki \
+  admin 
+```
+Fixed install script:
+```bash
+/nix/store/...-php-with-extensions-8.1.7/bin/php /nix/store/...mediawiki-full-1.37.2/share/mediawiki/maintenance/install.php \
+  --confpath /tmp \
+  --scriptpath / \
+  --dbtype postgres \
+  --dbserver 127.0.0.1 \
+  --dbport 5432 \
+  --dbname mediawiki \
+  --dbuser mediawiki \
+  --dbpassfile .../db_password \
+  --passfile .../admin_password \
+  "Test Wiki" \
+  admin 
+```
 
-> Changes the way completions are written in order to capture runtime
-completion of sub-commands and flag.
+I'm on 22.05, but the service's code hasn't been updated since 2021 so it's broken on unstable too.
 
-I was able to execute and see the output for shell completion commands as it is. But as you said 'runtime
-completion of sub-commands and flag'. Please explain how I can reproduce/check for such problems.
-
-In case this is not causing problems, I'd prefer to keep this part as it is (concise).
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/183097
