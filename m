@@ -1,27 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "junyi-hou" <junyi-hou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ripe-atlas-cousteau: init at 1.5.1
-Date: Wed, 13 Jul 2022 04:54:02 +0000
-Message-ID: <155270.rc919646851@nixpkgs.nixlore.dev>
-In-Reply-To: <155270.patch.473c29d8b30f@nixpkgs.nixlore.dev>
-References: <155270@nixpkgs.nixlore.dev> <155270.patch.473c29d8b30f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] emacs: integrate macport into generic drv
+Date: Wed, 27 Jul 2022 23:12:02 +0000
+Message-ID: <155360.c1197474572@nixpkgs.nixlore.dev>
+In-Reply-To: <155360@nixpkgs.nixlore.dev>
+References: <155360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155270#discussion_r919646851
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155360#issuecomment-1197474572
+X-GitHub-Login: junyi-hou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ripe-atlas-cousteau/default.nix b/pkgs/development/python-modules/ripe-atlas-cousteau/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "ripe-atlas-cousteau";
-> +  version = "1.4.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "RIPE-NCC";
-> +    repo = pname;
-> +    # TODO: remove this if when https://github.com/RIPE-NCC/ripe-atlas-cousteau/issues/59 is closed.
-
-The issue referencing is closed.
+this is a great patch! it is sad that it hasn't been merged yet. Have you consider publishing it as an overlay?
