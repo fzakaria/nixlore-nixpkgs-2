@@ -1,41 +1,55 @@
-From: "OlivierNicole" <OlivierNicole@users.noreply.github.com>
+From: "Olivier Nicole" <olivier@chnik.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nwg-panel: 0.5.4 -> 0.7.2
-Date: Wed, 27 Jul 2022 15:16:13 +0000
-Message-ID: <183109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nwg-panel: 0.5.4 -> 0.7.2
+Date: Wed, 27 Jul 2022 15:16:14 +0000
+Message-ID: <183109.patch.5b3b1a5642e1@nixpkgs.nixlore.dev>
+In-Reply-To: <183109@nixpkgs.nixlore.dev>
+References: <183109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183109/commits/5b3b1a5642e1404cb56dc886177928a56dc0c2d4
 X-GitHub-Login: OlivierNicole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade nwg-panel from 0.5.4 to 0.7.2.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183109
-base-commit: a0fcc3648ca46534d2e087359c2fb5c68600148c
+ pkgs/applications/misc/nwg-panel/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/nwg-panel/default.nix b/pkgs/applications/misc/nwg-panel/default.nix
+index 488f5cd997d0..c9765b1e1b44 100644
+--- a/pkgs/applications/misc/nwg-panel/default.nix
++++ b/pkgs/applications/misc/nwg-panel/default.nix
+@@ -9,17 +9,18 @@
+ , light            # light
+ , pamixer          # pamixer
+ , pulseaudio       # pactl
++, libdbusmenu-gtk3 # tray
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "nwg-panel";
+-  version = "0.5.7";
++  version = "0.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "nwg-piotr";
+     repo = "nwg-panel";
+     rev = "v${version}";
+-    sha256 = "1d3qh42cwayb5d9ymhfs2vrbg5x5x6x73hw77m3xb9y4vyhji85x";
++    sha256 = "sha256-kQow8jBHxMTgtTaOvq8uT5YjWxml+GoYaoUH3hMQN8g=";
+   };
+ 
+   # No tests
+@@ -31,7 +32,10 @@ python3Packages.buildPythonApplication rec {
+ 
+   buildInputs = [ atk gdk-pixbuf gtk-layer-shell pango ];
+   nativeBuildInputs = [ wrapGAppsHook gobject-introspection ];
+-  propagatedBuildInputs = with python3Packages; [ i3ipc netifaces psutil pybluez pygobject3 ];
++  propagatedBuildInputs = (with python3Packages;
++    [ i3ipc netifaces psutil pybluez pygobject3 requests dasbus setuptools ])
++    # Run-time GTK dependency required by the Tray module
++    ++ [ libdbusmenu-gtk3 ];
+ 
+   postInstall = ''
+     mkdir -p $out/share/{applications,pixmaps}
