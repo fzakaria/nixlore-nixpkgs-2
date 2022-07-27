@@ -1,22 +1,29 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyfetch: init at 1.1.2
-Date: Wed, 27 Jul 2022 00:01:52 +0000
-Message-ID: <182944.r1051737480@nixpkgs.nixlore.dev>
-In-Reply-To: <182944@nixpkgs.nixlore.dev>
-References: <182944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ctop: init
+Date: Wed, 27 Jul 2022 00:07:48 +0000
+Message-ID: <183032.rc930508249@nixpkgs.nixlore.dev>
+In-Reply-To: <183032.rc930476625@nixpkgs.nixlore.dev>
+References: <183032@nixpkgs.nixlore.dev> <183032.rc930476625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182944#pullrequestreview-1051737480
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183032#discussion_r930508249
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 182944` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/programs/ctop.nix b/nixos/modules/programs/ctop.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [
+> +      cfg.package
+> +    ];
+> +  };
 
-  1 package built:
+> I'll leave this PR open for now.
 
-- hyfetch
-
-You should rebase the PR into two commits: adding the maintainer and adding the package.
-But otherwise all 👍
+Why, if I may ask?
