@@ -1,68 +1,87 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.configclass: init at 0.2.0
-Date: Wed, 27 Jul 2022 10:20:06 +0000
-Message-ID: <183087.patch.6c611e3e1146@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.doit-py: init at 0.5.0
+Date: Wed, 27 Jul 2022 10:20:07 +0000
+Message-ID: <183087.patch.103a3daad7e2@nixpkgs.nixlore.dev>
 In-Reply-To: <183087@nixpkgs.nixlore.dev>
 References: <183087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183087/commits/6c611e3e1146a38d69e763cd1406ba33c76e461c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183087/commits/103a3daad7e2d40a4ba5a04e03c965bf175592cc
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/configclass/default.nix    | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/configclass/default.nix
+ .../python-modules/doit-py/default.nix        | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/doit-py/default.nix
 
-diff --git a/pkgs/development/python-modules/configclass/default.nix b/pkgs/development/python-modules/configclass/default.nix
+diff --git a/pkgs/development/python-modules/doit-py/default.nix b/pkgs/development/python-modules/doit-py/default.nix
 new file mode 100644
-index 000000000000..9856be48ac3d
+index 000000000000..33d128c3d765
 --- /dev/null
-+++ b/pkgs/development/python-modules/configclass/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/doit-py/default.nix
+@@ -0,0 +1,48 @@
 +{ lib
-+, fetchPypi
++, fetchFromGitHub
 +, buildPythonPackage
++, doit
++, configclass
 +, mergedict
 +, pytestCheckHook
++, hunspell
++, hunspellDicts
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "configclass";
-+  version = "0.2.0";
++  pname = "doit-py";
++  version = "0.5.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-aoDKBuDxJCeXbVwCXhse6FCbDDM30/Xa8p9qRvDkWBk=";
++  src = fetchFromGitHub {
++    owner = "pydoit";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-DBl6/no04ZGRHHmN9gkEtBmAMgmyZWcfPCcFz0uxAv4=";
 +  };
 +
-+  propagatedBuildInputs = [ mergedict ];
++  propagatedBuildInputs = [
++    configclass
++    doit
++    mergedict
++  ];
 +
-+  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    hunspell
++    hunspellDicts.en_US
++    pytestCheckHook
++  ];
 +
-+  pythonImportsCheck = [ "configclass" ];
++  disabledTestPaths = [
++    # Disable linting checks
++    "tests/test_pyflakes.py"
++  ];
++
++  pythonImportsCheck = [ "doitpy" ];
 +
 +  meta = with lib; {
-+    description = "A Python to class to hold configuration values";
-+    homepage = "https://github.com/schettino72/configclass/";
++    description = "doit tasks for python stuff";
++    homepage = "http://pythonhosted.org/doit-py";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ onny ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 91eda81d8e4b..3e5fa218944e 100644
+index 3e5fa218944e..6d0bfd97ae74 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1914,6 +1914,8 @@ in {
+@@ -2615,6 +2615,8 @@ in {
  
-   configargparse = callPackage ../development/python-modules/configargparse { };
+   doit = callPackage ../development/python-modules/doit { };
  
-+  configclass = callPackage ../development/python-modules/configclass { };
++  doit-py = callPackage ../development/python-modules/doit-py { };
 +
-   configobj = callPackage ../development/python-modules/configobj { };
+   dominate = callPackage ../development/python-modules/dominate { };
  
-   configparser = callPackage ../development/python-modules/configparser { };
+   doorbirdpy = callPackage ../development/python-modules/doorbirdpy { };
