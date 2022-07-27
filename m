@@ -1,22 +1,22 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "gdinh" <gdinh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathcomp: 1.14.0 -> 1.15.0
-Date: Wed, 27 Jul 2022 14:41:18 +0000
-Message-ID: <180779.c1196851047@nixpkgs.nixlore.dev>
-In-Reply-To: <180779@nixpkgs.nixlore.dev>
-References: <180779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plistwatch: init at unstable-2020-12-22
+Date: Wed, 27 Jul 2022 20:29:18 +0000
+Message-ID: <180888.rc931553370@nixpkgs.nixlore.dev>
+In-Reply-To: <180888.rc922617460@nixpkgs.nixlore.dev>
+References: <180888@nixpkgs.nixlore.dev> <180888.rc922617460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180779#issuecomment-1196851047
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180888#discussion_r931553370
+X-GitHub-Login: gdinh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems to break `coqPackages.mathcomp-analysis`.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4682,6 +4682,12 @@
+>      githubId = 1447245;
+>      name = "Robin Gloster";
+>    };
+> +  gnd = {
 
-Actually, it's mathcomp-analysis which is broken, we need to make a release ASAP.
-
-
-> Also, what’s the plan for odd-order (no longer available for Coq > 8.13)?
-
-Oh really? I'll investigate.
+Fixed!
