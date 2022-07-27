@@ -1,69 +1,46 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "0xb1b1" <0xb1b1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bundletool: init at 1.11.0
-Date: Wed, 27 Jul 2022 01:56:13 +0000
-Message-ID: <183043.patch.70ef315fdc91@nixpkgs.nixlore.dev>
-In-Reply-To: <183043@nixpkgs.nixlore.dev>
-References: <183043@nixpkgs.nixlore.dev>
+Subject: Build failed: libraries/libelf
+Date: Wed, 27 Jul 2022 01:56:42 +0000
+Message-ID: <183044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183043/commits/70ef315fdc9102ef39fe914f253086686a08f7d3
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183044
+X-GitHub-Login: 0xb1b1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/bundletool/default.nix | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/tools/bundletool/default.nix
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build /libraries/libelf for NixOS 22.05 Quokka
+2. wait until all attempts at connecting to https://fossies.org/ time out 
 
-diff --git a/pkgs/development/tools/bundletool/default.nix b/pkgs/development/tools/bundletool/default.nix
-new file mode 100644
-index 000000000000..2c9e9092939c
---- /dev/null
-+++ b/pkgs/development/tools/bundletool/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, stdenv, fetchurl, makeBinaryWrapper, jre_headless }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "bundletool";
-+  version = "1.11.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/google/bundletool/releases/download/${version}/bundletool-all-${version}.jar";
-+    sha256 = "sha256-xCw2Wuc2ndTcLrwR7uv5FFnwImxTcG/STeTQBiaKuIw=";
-+  };
-+
-+  dontUnpack = true;
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    makeWrapper ${jre_headless}/bin/java $out/bin/bundletool --add-flags "-jar $src"
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Command-line tool to manipulate Android App Bundles";
-+    homepage = "https://developer.android.com/studio/command-line/bundletool";
-+    changelog = "https://github.com/google/bundletool/releases/tag/${version}";
-+    maintainers = with maintainers; [ marsam ];
-+    platforms = jre_headless.meta.platforms;
-+    license = licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f1865c8ea9e8..39e8c32c890b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3044,6 +3044,8 @@ with pkgs;
- 
-   buildtorrent = callPackage ../tools/misc/buildtorrent { };
- 
-+  bundletool = callPackage ../development/tools/bundletool { };
-+
-   bustle = haskellPackages.bustle;
- 
-   bwm_ng = callPackage ../tools/networking/bwm-ng { };
+### Build log
+```
+-- SNIP --
+error: unable to download 'https://fossies.org/linux/misc/old/libelf-0.8.13.tar.gz': Timeout was reached (28)
+error: builder for '/nix/store/5s87b3i5xfdd1mrl2haavfjrzfp4w4zf-libelf-0.8.13.tar.gz.drv' failed with exit code 1
+-- SNIP --
+```
+
+### Additional context
+https://fossies.org:443 is down worldwide.
+Other affected packages: [misc/pstree/default.nix](https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/pkgs/applications/misc/pstree/default.nix) (via `grep -R "fossies.org" .`)
+
+### Notify maintainers
+@Stunkymonkey (via `git blame`)
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.55, NixOS, 22.05 (Quokka), 22.05.1974.d1ca40ea766`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(voxel): `"home-manager-22.05.tar.gz"`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/183044
