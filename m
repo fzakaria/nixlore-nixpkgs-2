@@ -1,39 +1,76 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "Luc Perkins" <lucperkins@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wapm-cli: init at 0.5.5
-Date: Thu, 28 Jul 2022 20:37:02 +0000
-Message-ID: <183477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wapm-cli: init at 0.5.5
+Date: Thu, 28 Jul 2022 20:37:03 +0000
+Message-ID: <183477.patch.19ec0c81aa16@nixpkgs.nixlore.dev>
+In-Reply-To: <183477@nixpkgs.nixlore.dev>
+References: <183477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183477/commits/19ec0c81aa162ec5b1dfc639c1202ca8d9bbbe0d
 X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183477
-base-commit: a213154a3480f2672e311f18d0f05aa105bc68a5
+ .../package-management/wapm/cli/default.nix   | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/tools/package-management/wapm/cli/default.nix
+
+diff --git a/pkgs/tools/package-management/wapm/cli/default.nix b/pkgs/tools/package-management/wapm/cli/default.nix
+new file mode 100644
+index 000000000000..54d75cf5d4ff
+--- /dev/null
++++ b/pkgs/tools/package-management/wapm/cli/default.nix
+@@ -0,0 +1,35 @@
++{ darwin
++, fetchFromGitHub
++, lib
++, libiconv
++, openssl
++, rustPlatform
++, Security
++, stdenv
++, SystemConfiguration }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "wapm-cli";
++  version = "0.5.5";
++
++  src = fetchFromGitHub {
++    owner = "wasmerio";
++    repo = "wapm-cli";
++    rev = "v${version}";
++    sha256 = "sha256-BKBd1tJwV4VOjRnAx/spQy3LIXzujrO2SS5eA1uybNA=";
++  };
++
++  cargoSha256 = "sha256-dv04AXOnzizjq/qx3qy524ylQHgE4gIBgeYI+2IRTug=";
++
++  buildInputs = [ libiconv openssl ]
++    ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A package manager for WebAssembly modules";
++    homepage = "https://docs.wasmer.io/ecosystem/wapm";
++    license = with licenses; [ mit ];
++    maintainers = [ maintainers.lucperkins ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e449c34634bd..2654befcbd11 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15086,6 +15086,10 @@ with pkgs;
+ 
+   trealla = callPackage ../development/interpreters/trealla { };
+ 
++  wapm-cli = callPackage ../tools/package-management/wapm/cli {
++    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
++  };
++
+   wasm = ocamlPackages.wasm;
+ 
+   wasm3 = callPackage ../development/interpreters/wasm3 { };
