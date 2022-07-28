@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] getoptions: init at 3.3.0
-Date: Sat, 23 Jul 2022 19:13:44 +0000
-Message-ID: <167734.rc928155849@nixpkgs.nixlore.dev>
-In-Reply-To: <167734.patch.e824dfe5011c@nixpkgs.nixlore.dev>
-References: <167734@nixpkgs.nixlore.dev> <167734.patch.e824dfe5011c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cattrs: 1.10.0 -> 22.1.0
+Date: Thu, 28 Jul 2022 19:19:43 +0000
+Message-ID: <167740.closed.1659035983@nixpkgs.nixlore.dev>
+In-Reply-To: <167740@nixpkgs.nixlore.dev>
+References: <167740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167734#discussion_r928155849
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167740
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -7758,6 +7758,12 @@
->      githubId = 1711539;
->      name = "matklad";
->    };
-> +  matrss = {
-> +    name = "Matthias Riße";
-> +    email = "matrss@users.noreply.github.com";
-
-Can you use a none github mail?
+Closed without merging.
