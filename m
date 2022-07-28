@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] checkSSLCert: 2.35.0 -> 2.36.0
-Date: Thu, 28 Jul 2022 21:35:20 +0000
-Message-ID: <183493.patch.c54facc0ffa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] closurecompiler: 20220601 -> 20220719
+Date: Thu, 28 Jul 2022 21:35:21 +0000
+Message-ID: <183493.patch.57627e479ee3@nixpkgs.nixlore.dev>
 In-Reply-To: <183493@nixpkgs.nixlore.dev>
 References: <183493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/c54facc0ffa39c6d1d176bb73e1e9ac6e33206a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/57627e479ee321defba08b121c1def371ba9cdea
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix | 4 ++--
+ pkgs/development/compilers/closure/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-index 758e71d24406..b8e1c9e1ebfc 100644
---- a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-+++ b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/compilers/closure/default.nix b/pkgs/development/compilers/closure/default.nix
+index 61f5fc83c152..408a807df9d9 100644
+--- a/pkgs/development/compilers/closure/default.nix
++++ b/pkgs/development/compilers/closure/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "check_ssl_cert";
--  version = "2.35.0";
-+  version = "2.36.0";
+   pname = "closure-compiler";
+-  version = "20220601";
++  version = "20220719";
  
-   src = fetchFromGitHub {
-     owner = "matteocorti";
-     repo = "check_ssl_cert";
-     rev = "v${version}";
--    hash = "sha256-xJBXINIPJm48LinPAlVHGxO82Jh2Kx/0OqHr87w63yo=";
-+    hash = "sha256-J+sjJEZlkNWGAt66iwNmlIgqzRgp3nKO62FzSXN4cGE=";
+   src = fetchurl {
+     url = "mirror://maven/com/google/javascript/closure-compiler/v${version}/closure-compiler-v${version}.jar";
+-    sha256 = "sha256-S061TQcvLRP1tw+i0XGcpU1cpA6mhISnCjAFV/Y+lLg=";
++    sha256 = "sha256-eEWNhMUjp+iBB9uzVB430kAfkojtKx2DTUGwpxMc+Us=";
    };
  
-   nativeBuildInputs = [
+   dontUnpack = true;
