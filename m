@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeone: 1.4.0 -> 1.4.5
+Subject: [PATCH 1/1] kubergrunt: 0.8.0 -> 0.9.1
 Date: Thu, 28 Jul 2022 19:03:09 +0000
-Message-ID: <183445.patch.65914370ec8d@nixpkgs.nixlore.dev>
-In-Reply-To: <183445@nixpkgs.nixlore.dev>
-References: <183445@nixpkgs.nixlore.dev>
+Message-ID: <183446.patch.a3d3b9e7ee78@nixpkgs.nixlore.dev>
+In-Reply-To: <183446@nixpkgs.nixlore.dev>
+References: <183446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183445/commits/65914370ec8da7d34d75d6bc0fe3418e0c19be58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183446/commits/a3d3b9e7ee7855df970e8b568dfbfb7ea8b6fccd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kubeone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/kubergrunt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kubeone/default.nix b/pkgs/applications/networking/cluster/kubeone/default.nix
-index e08a3b46d156..ee7b3b34dfa8 100644
---- a/pkgs/applications/networking/cluster/kubeone/default.nix
-+++ b/pkgs/applications/networking/cluster/kubeone/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/applications/networking/cluster/kubergrunt/default.nix b/pkgs/applications/networking/cluster/kubergrunt/default.nix
+index 32130ee96d28..569eb7282419 100644
+--- a/pkgs/applications/networking/cluster/kubergrunt/default.nix
++++ b/pkgs/applications/networking/cluster/kubergrunt/default.nix
+@@ -2,16 +2,16 @@
  
  buildGoModule rec {
-   pname = "kubeone";
--  version = "1.4.0";
-+  version = "1.4.5";
+   pname = "kubergrunt";
+-  version = "0.8.0";
++  version = "0.9.1";
  
    src = fetchFromGitHub {
-     owner = "kubermatic";
-     repo = "kubeone";
+     owner = "gruntwork-io";
+     repo = "kubergrunt";
      rev = "v${version}";
--    sha256 = "sha256-uij5daVHKIfxx+8UTmU/HKSbf/RTRFuO8mCQdsC80qI=";
-+    sha256 = "sha256-2+67ctiFkEV4UU7vcF/s+qJWDpdzSRaiy9pa9zt+ccA=";
+-    sha256 = "sha256-K94cGU+cFHOrAGXjHQFFFJYhZi9zNfdlGy5eb2DkcV8=";
++    sha256 = "sha256-PY3qWIK1Q5vW9CgX1F41wf1FbThY0Y/gU9R5XkRDHfA=";
    };
  
-   vendorSha256 = "sha256-kI5i1us3Ooh603HOz9Y+HlfPUy/1J8z89/jvKEenpLw=";
+-  vendorSha256 = "sha256-95rteSEMOBQnAw0QKuj5Yyi8n3xXGl0Tm97WiyTGxVw=";
++  vendorSha256 = "sha256-HupAsDuBLQnuMpG3gvpnhVZhQ6oSxAm9UNdJ8UHzNBU=";
+ 
+   # Disable tests since it requires network access and relies on the
+   # presence of certain AWS infrastructure
