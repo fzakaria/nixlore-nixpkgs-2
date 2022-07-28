@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] PHP: Added SSH2 and msgpack extensions.
-Date: Sun, 22 May 2022 19:17:52 +0000
-Message-ID: <106867.c1133956825@nixpkgs.nixlore.dev>
-In-Reply-To: <106867@nixpkgs.nixlore.dev>
-References: <106867@nixpkgs.nixlore.dev>
+Subject: Re: gpac's MP4Box runtime error
+Date: Thu, 28 Jul 2022 00:02:37 +0000
+Message-ID: <106974.closed.1658966557@nixpkgs.nixlore.dev>
+In-Reply-To: <106974@nixpkgs.nixlore.dev>
+References: <106974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106867#issuecomment-1133956825
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106974
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@akoppela Are you going to take care of this?
+Closed.
