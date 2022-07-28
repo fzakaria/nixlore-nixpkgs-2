@@ -1,43 +1,61 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tcping-go: init at unstable-2022-05-28
-Date: Thu, 28 Jul 2022 18:35:40 +0000
-Message-ID: <183435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tcping-go: init at unstable-2022-05-28
+Date: Thu, 28 Jul 2022 18:35:41 +0000
+Message-ID: <183435.patch.eb1f9ccfb44a@nixpkgs.nixlore.dev>
+In-Reply-To: <183435@nixpkgs.nixlore.dev>
+References: <183435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183435/commits/eb1f9ccfb44a0c34ea3cd80da9397ab803d657e5
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add `tcping` program (`ping` but over TCP).
-
-I've called the package `tcping-go` to distinguish it from the original C version (https://github.com/mkirchner/tcping) which is not in Nixpkgs either.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [NA] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [NA] (Package updates) Added a release notes entry if the change is major or breaking
-  - [NA] (Module updates) Added a release notes entry if the change is significant
-  - [NA] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [NA] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183435
-base-commit: 92f744ad1be81e4a2ff6bdf10eef290ec0f07f1a
+ .../networking/tcping-go/default.nix          | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/networking/tcping-go/default.nix
+
+diff --git a/pkgs/applications/networking/tcping-go/default.nix b/pkgs/applications/networking/tcping-go/default.nix
+new file mode 100644
+index 000000000000..b7f8ceb6d681
+--- /dev/null
++++ b/pkgs/applications/networking/tcping-go/default.nix
+@@ -0,0 +1,22 @@
++{ lib, fetchFromGitHub, buildGoModule }:
++
++buildGoModule {
++  pname = "tcping-go";
++  version = "unstable-2022-05-28";
++
++  src = fetchFromGitHub {
++    owner = "cloverstd";
++    repo = "tcping";
++    rev = "83f644c761819f7c4386f0645cd0a337eccfc62e";
++    sha256 = "sha256-GSkNfaGMJbBqDg8DKhDtLAuUg1yF3FbBdxcf4oG50rI=";
++  };
++
++  vendorSha256 = "sha256-Q+aFgi7GCAn3AxDuGtRG4DdPhI7gQKEo7A9iu1YcTsQ=";
++
++  meta = with lib; {
++    description = "Ping over TCP instead of ICMP, written in Go";
++    homepage = "https://github.com/cloverstd/tcping";
++    license = licenses.mit;
++    maintainers = with maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 014ba7e81648..f1ff07eece9d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29273,6 +29273,8 @@ with pkgs;
+ 
+   taxi-cli = with python3Packages; toPythonApplication taxi;
+ 
++  tcping-go = callPackage ../applications/networking/tcping-go { };
++
+   librep = callPackage ../development/libraries/librep { };
+ 
+   rep-gtk = callPackage ../development/libraries/rep-gtk { };
