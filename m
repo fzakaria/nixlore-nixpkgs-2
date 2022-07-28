@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] Merge pull request #183871 from figsoda/update-taplo-cli
-Date: Thu, 28 Jul 2022 21:36:33 +0000
-Message-ID: <183493.patch.66e419a7eef4@nixpkgs.nixlore.dev>
-In-Reply-To: <183493@nixpkgs.nixlore.dev>
-References: <183493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs/doc: generate consistent docbook ids
+Date: Thu, 28 Jul 2022 21:36:34 +0000
+Message-ID: <183422.c1198657771@nixpkgs.nixlore.dev>
+In-Reply-To: <183422@nixpkgs.nixlore.dev>
+References: <183422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/66e419a7eef4e35c9461e35e2e04569d8f0b2021
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183422#issuecomment-1198657771
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 66e419a7eef4e35c9461e35e2e04569d8f0b2021 is a merge and has no patch of its own.]
+Can you paste a sample of the outputs before and after the change? I cannot see from [docbook documentation](http://docbook.sourceforge.net/release/xsl/current/doc/html/generate.consistent.ids.html) what this entails.
