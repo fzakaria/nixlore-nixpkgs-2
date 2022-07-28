@@ -1,29 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heisenbridge: override to mautrix 0.16.x
-Date: Thu, 28 Jul 2022 23:20:57 +0000
-Message-ID: <183509.rc932749219@nixpkgs.nixlore.dev>
-In-Reply-To: <183509.patch.11fc0df709d9@nixpkgs.nixlore.dev>
-References: <183509@nixpkgs.nixlore.dev> <183509.patch.11fc0df709d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmtp: 1.1.19 -> 1.1.20
+Date: Thu, 28 Jul 2022 23:21:51 +0000
+Message-ID: <183499.merged.1659050511@nixpkgs.nixlore.dev>
+In-Reply-To: <183499@nixpkgs.nixlore.dev>
+References: <183499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183509#discussion_r932749219
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183499
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
-> @@ -1,5 +1,20 @@
->  { lib, fetchFromGitHub, fetchpatch, python3 }:
-> -python3.pkgs.buildPythonApplication rec {
-> +
-> +let
-> +  python = python3.override {
-> +    packageOverrides = self: super: {
-> +      mautrix_0_16 = self.mautrix.overridePythonAttrs (oldAttrs: rec {
-
-```suggestion
-      mautrix = self.mautrix.overridePythonAttrs (oldAttrs: rec {
-```
-
-You can keep the name and simplify the patch.
+Merged into master as 57b2048cc8c34f9a2e3a2edc196e9a98efc3862f.
