@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python310Packages.jax` build failure on x86_64-linux as of `7554374d`
-Date: Thu, 28 Jul 2022 22:26:41 +0000
-Message-ID: <183173.c1198689799@nixpkgs.nixlore.dev>
-In-Reply-To: <183173@nixpkgs.nixlore.dev>
-References: <183173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 15.1.2 -> 15.1.4
+Date: Thu, 28 Jul 2022 22:27:11 +0000
+Message-ID: <183404.r1054831549@nixpkgs.nixlore.dev>
+In-Reply-To: <183404@nixpkgs.nixlore.dev>
+References: <183404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183173#issuecomment-1198689799
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183404#pullrequestreview-1054831549
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/nixpkgss-current-development-workflow-is-not-sustainable/18741/99
+The NixOS test passed and successfully deployed for manual testing.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
