@@ -1,39 +1,82 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heatshrink: init at 0.4.1
-Date: Thu, 28 Jul 2022 09:25:13 +0000
-Message-ID: <183259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heatshrink: init at 0.4.1
+Date: Thu, 28 Jul 2022 09:25:14 +0000
+Message-ID: <183259.patch.3fa1b317ac92@nixpkgs.nixlore.dev>
+In-Reply-To: <183259@nixpkgs.nixlore.dev>
+References: <183259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183259/commits/3fa1b317ac92d2d2cb9148ddf2d17e7850a2aea7
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183259
-base-commit: 68efafbe134d1e356cf7e9dd1c4e944bbed27d6b
+ pkgs/tools/compression/heatshrink/default.nix | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/tools/compression/heatshrink/default.nix
+
+diff --git a/pkgs/tools/compression/heatshrink/default.nix b/pkgs/tools/compression/heatshrink/default.nix
+new file mode 100644
+index 000000000000..290e2dc9d8ca
+--- /dev/null
++++ b/pkgs/tools/compression/heatshrink/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation rec {
++  pname = "heatshrink";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "atomicobject";
++    repo = "heatshrink";
++    rev = "v${version}";
++    hash = "sha256-Nm9/+JFMDXY1N90hmNFGh755V2sXSRQ4VBN9f8TcsGk=";
++  };
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  preInstall = ''
++    mkdir -p $out/{bin,lib,include}
++  '';
++
++  doCheck = true;
++  checkTarget = "test";
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    echo "Hello world" | \
++      $out/bin/heatshrink -e - | \
++      $out/bin/heatshrink -d - | \
++      grep "Hello world"
++    runHook postInstallCheck
++  '';
++
++  meta = with lib; {
++    description = "A data compression/decompression library for embedded/real-time systems";
++    homepage = "https://github.com/atomicobject/heatshrink";
++    license = licenses.isc;
++    maintainers = with maintainers; [ fgaz ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e675d943b06b..2b8d02a57705 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7218,6 +7218,8 @@ with pkgs;
+ 
+   heaptrack = libsForQt5.callPackage ../development/tools/profiling/heaptrack {};
+ 
++  heatshrink = callPackage ../tools/compression/heatshrink { };
++
+   heimdall = libsForQt5.callPackage ../tools/misc/heimdall { };
+ 
+   heimdall-gui = heimdall.override { enableGUI = true; };
