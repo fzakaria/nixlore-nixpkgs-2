@@ -1,10 +1,12 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oxygen-sounds: init at 5.25.3
-Date: Thu, 28 Jul 2022 16:12:30 +0000
-Message-ID: <183381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oxygen-sounds: init at 5.25.3
+Date: Thu, 28 Jul 2022 16:12:31 +0000
+Message-ID: <183381.patch.df2318949efc@nixpkgs.nixlore.dev>
+In-Reply-To: <183381@nixpkgs.nixlore.dev>
+References: <183381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183381/commits/df2318949efc22c6cb270868ce1812d2c60a2feb
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 These are the notification sounds used all over the place by Plasma
 components.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183381
-base-commit: 6af31b8b766e845da22f212f1e87749ca6a47f7c
+ nixos/modules/services/x11/desktop-managers/plasma5.nix | 2 ++
+ pkgs/desktops/plasma-5/default.nix                      | 1 +
+ pkgs/desktops/plasma-5/oxygen-sounds.nix                | 9 +++++++++
+ 3 files changed, 12 insertions(+)
+ create mode 100644 pkgs/desktops/plasma-5/oxygen-sounds.nix
+
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index 0d17d136798c..168b1f5aafda 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -340,6 +340,8 @@ in
+             plasma-workspace
+             plasma-workspace-wallpapers
+ 
++            oxygen-sounds
++
+             breeze-icons
+             pkgs.hicolor-icon-theme
+ 
+diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
+index 41cdc298e987..cb6052026290 100644
+--- a/pkgs/desktops/plasma-5/default.nix
++++ b/pkgs/desktops/plasma-5/default.nix
+@@ -131,6 +131,7 @@ let
+       libksysguard = callPackage ./libksysguard {};
+       milou = callPackage ./milou.nix {};
+       oxygen = callPackage ./oxygen.nix {};
++      oxygen-sounds = callPackage ./oxygen-sounds.nix {};
+       plasma-browser-integration = callPackage ./plasma-browser-integration.nix {};
+       plasma-desktop = callPackage ./plasma-desktop {};
+       plasma-disks = callPackage ./plasma-disks.nix {};
+diff --git a/pkgs/desktops/plasma-5/oxygen-sounds.nix b/pkgs/desktops/plasma-5/oxygen-sounds.nix
+new file mode 100644
+index 000000000000..ddb5be869bea
+--- /dev/null
++++ b/pkgs/desktops/plasma-5/oxygen-sounds.nix
+@@ -0,0 +1,9 @@
++{
++  mkDerivation,
++  extra-cmake-modules,
++}:
++
++mkDerivation {
++  pname = "oxygen-sounds";
++  nativeBuildInputs = [ extra-cmake-modules ];
++}
