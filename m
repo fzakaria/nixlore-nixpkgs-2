@@ -1,35 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] flyway: 9.0.2 -> 9.0.4
-Date: Thu, 28 Jul 2022 21:35:49 +0000
-Message-ID: <183493.patch.f8f428346e51@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] greenfoot: 3.7.0 -> 3.7.1
+Date: Thu, 28 Jul 2022 21:35:50 +0000
+Message-ID: <183493.patch.745dcc426cea@nixpkgs.nixlore.dev>
 In-Reply-To: <183493@nixpkgs.nixlore.dev>
 References: <183493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/f8f428346e5162c404d624f65809225188ee0972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/745dcc426ceae8ae8de583aa7f5840b623d2ab5d
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/flyway/default.nix | 4 ++--
+ pkgs/applications/editors/greenfoot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
-index 5caab59579f8..a8a5327d9ae7 100644
---- a/pkgs/development/tools/flyway/default.nix
-+++ b/pkgs/development/tools/flyway/default.nix
-@@ -1,10 +1,10 @@
- { lib, stdenv, fetchurl, jre_headless, makeWrapper }:
- stdenv.mkDerivation rec{
-   pname = "flyway";
--  version = "9.0.2";
-+  version = "9.0.4";
+diff --git a/pkgs/applications/editors/greenfoot/default.nix b/pkgs/applications/editors/greenfoot/default.nix
+index 6bf26b525b51..f7dc988de153 100644
+--- a/pkgs/applications/editors/greenfoot/default.nix
++++ b/pkgs/applications/editors/greenfoot/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "greenfoot";
+-  version = "3.7.0";
++  version = "3.7.1";
    src = fetchurl {
-     url = "mirror://maven/org/flywaydb/flyway-commandline/${version}/flyway-commandline-${version}.tar.gz";
--    sha256 = "sha256-tio76LolcD7dk3cNyNOH9mjq7h59mRynflCIbwkAcZ0=";
-+    sha256 = "sha256-eLHj8a64q+wxJaNfGS2phtuI2o4xmTWtXRVvjO80NyU=";
+     # We use the deb here. First instinct might be to go for the "generic" JAR
+     # download, but that is actually a graphical installer that is much harder
+     # to unpack than the deb.
+     url = "https://www.greenfoot.org/download/files/Greenfoot-linux-${builtins.replaceStrings ["."] [""] version}.deb";
+-    sha256 = "sha256-K9faU3ZarcR4g8riHpoZYVH0sXtueqfm3Fo+sZAHJA8=";
++    sha256 = "sha256-wGgKDsA/2luw+Nzs9dWb/HRHMx/0S0CFfoI53OCzxug=";
    };
+ 
    nativeBuildInputs = [ makeWrapper ];
-   dontBuild = true;
