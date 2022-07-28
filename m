@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] faiss: init at 1.7.2
-Date: Thu, 28 Jul 2022 20:46:29 +0000
-Message-ID: <168197.c1198615441@nixpkgs.nixlore.dev>
-In-Reply-To: <168197@nixpkgs.nixlore.dev>
-References: <168197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django_silk: 4.1.0 -> 5.0.1
+Date: Thu, 28 Jul 2022 22:06:05 +0000
+Message-ID: <168137.c1198677335@nixpkgs.nixlore.dev>
+In-Reply-To: <168137@nixpkgs.nixlore.dev>
+References: <168137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168197#issuecomment-1198615441
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168137#issuecomment-1198677335
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An other PR depends on this package https://github.com/NixOS/nixpkgs/pull/183479 . The work you did looks really great, hope it can get merged.
+The darwin sandbox is disabled on hydra.
