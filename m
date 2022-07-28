@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitlab-runner: add settings option
-Date: Thu, 28 Jul 2022 15:16:55 +0000
-Message-ID: <182932.merged.1659021415@nixpkgs.nixlore.dev>
-In-Reply-To: <182932@nixpkgs.nixlore.dev>
-References: <182932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.20.915 -> 0.20.1426
+Date: Thu, 28 Jul 2022 15:22:38 +0000
+Message-ID: <182847.merged.1659021758@nixpkgs.nixlore.dev>
+In-Reply-To: <182847@nixpkgs.nixlore.dev>
+References: <182847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182932
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182847
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b1db3db0ea64b74d55f076d3c9f4d272834a21e.
+Merged into master as 614455206d552925a1810cfa9d3b038fad4d702e.
