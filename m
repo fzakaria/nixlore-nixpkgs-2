@@ -1,47 +1,72 @@
 From: "Greizgh" <greizgh@ephax.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] seahub: 8.0.8 -> 9.0.6
-Date: Thu, 28 Jul 2022 21:35:40 +0000
-Message-ID: <183493.patch.8d6df4d03279@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] nixos/seafile: version 9.0x compatibility
+Date: Thu, 28 Jul 2022 21:35:41 +0000
+Message-ID: <183493.patch.dd8386c453df@nixpkgs.nixlore.dev>
 In-Reply-To: <183493@nixpkgs.nixlore.dev>
 References: <183493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/8d6df4d03279ae49b09001abfe86bd5fbbad4a60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/dd8386c453dfa97be3f3a61892da6dc7e9685e53
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/seahub/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/seafile.nix | 22 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/seahub/default.nix b/pkgs/applications/networking/seahub/default.nix
-index 1338f3e56f8e..239494a2d4a1 100644
---- a/pkgs/applications/networking/seahub/default.nix
-+++ b/pkgs/applications/networking/seahub/default.nix
-@@ -19,13 +19,13 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "seahub";
--  version = "8.0.8";
-+  version = "9.0.6";
+diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
+index 2839ffb60a1f..16cea1cfbbfa 100644
+--- a/nixos/modules/services/networking/seafile.nix
++++ b/nixos/modules/services/networking/seafile.nix
+@@ -19,6 +19,8 @@ let
+     MEDIA_ROOT = '${seahubDir}/media/'
+     THUMBNAIL_ROOT = '${seahubDir}/thumbnail/'
  
-   src = fetchFromGitHub {
-     owner = "haiwen";
-     repo = "seahub";
--    rev = "c51346155b2f31e038c3a2a12e69dcc6665502e2"; # using a fixed revision because upstream may re-tag releases :/
--    sha256 = "0dagiifxllfk73xdzfw2g378jccpzplhdrmkwbaakbhgbvvkg92k";
-+    rev = "876b7ba9b680fc668e89706aff535593772ae921"; # using a fixed revision because upstream may re-tag releases :/
-+    sha256 = "sha256-GHvJlm5DVt3IVJnqJu8YobNNqbjdPd08s4DCdQQRQds=";
-   };
++    SERVICE_URL = '${cfg.ccnetSettings.General.SERVICE_URL}'
++
+     with open('${seafRoot}/.seahubSecret') as f:
+         SECRET_KEY = f.readline().rstrip()
  
-   dontBuild = true;
-@@ -52,6 +52,7 @@ python.pkgs.buildPythonApplication rec {
-     openpyxl
-     requests
-     requests-oauthlib
-+    chardet
-     pyjwt
-     pycryptodome
-     qrcode
+@@ -177,6 +179,7 @@ in {
+         after = [ "network.target" ];
+         wantedBy = [ "seafile.target" ];
+         restartTriggers = [ ccnetConf seafileConf ];
++        path = [ pkgs.sqlite ];
+         serviceConfig = securityOptions // {
+           User = "seafile";
+           Group = "seafile";
+@@ -200,11 +203,11 @@ in {
+           if [ ! -f "${seafRoot}/server-setup" ]; then
+               mkdir -p ${dataDir}/library-template
+               mkdir -p ${ccnetDir}/{GroupMgr,misc,OrgMgr,PeerMgr}
+-              ${pkgs.sqlite}/bin/sqlite3 ${ccnetDir}/GroupMgr/groupmgr.db ".read ${cfg.seafilePackage}/share/seafile/sql/sqlite/groupmgr.sql"
+-              ${pkgs.sqlite}/bin/sqlite3 ${ccnetDir}/misc/config.db ".read ${cfg.seafilePackage}/share/seafile/sql/sqlite/config.sql"
+-              ${pkgs.sqlite}/bin/sqlite3 ${ccnetDir}/OrgMgr/orgmgr.db ".read ${cfg.seafilePackage}/share/seafile/sql/sqlite/org.sql"
+-              ${pkgs.sqlite}/bin/sqlite3 ${ccnetDir}/PeerMgr/usermgr.db ".read ${cfg.seafilePackage}/share/seafile/sql/sqlite/user.sql"
+-              ${pkgs.sqlite}/bin/sqlite3 ${dataDir}/seafile.db ".read ${cfg.seafilePackage}/share/seafile/sql/sqlite/seafile.sql"
++              sqlite3 ${ccnetDir}/GroupMgr/groupmgr.db ".read ${cfg.seafilePackage}/share/seafile/sql/sqlite/groupmgr.sql"
++              sqlite3 ${ccnetDir}/misc/config.db ".read ${cfg.seafilePackage}/share/seafile/sql/sqlite/config.sql"
++              sqlite3 ${ccnetDir}/OrgMgr/orgmgr.db ".read ${cfg.seafilePackage}/share/seafile/sql/sqlite/org.sql"
++              sqlite3 ${ccnetDir}/PeerMgr/usermgr.db ".read ${cfg.seafilePackage}/share/seafile/sql/sqlite/user.sql"
++              sqlite3 ${dataDir}/seafile.db ".read ${cfg.seafilePackage}/share/seafile/sql/sqlite/seafile.sql"
+               echo "${cfg.seafilePackage.version}-sqlite" > "${seafRoot}"/server-setup
+           fi
+           # checking for upgrades and handling them
+@@ -213,7 +216,14 @@ in {
+           installedMinor=$(cat "${seafRoot}/server-setup" | cut -d"-" -f1 | cut -d"." -f2)
+           pkgMajor=$(echo "${cfg.seafilePackage.version}" | cut -d"." -f1)
+           pkgMinor=$(echo "${cfg.seafilePackage.version}" | cut -d"." -f2)
+-          if [ $installedMajor != $pkgMajor ] || [ $installedMinor != $pkgMinor ]; then
++
++          if [[ $installedMajor == $pkgMajor && $installedMinor == $pkgMinor ]]; then
++             :
++          elif [[ $installedMajor == 8 && $installedMinor == 0 && $pkgMajor == 9 && $pkgMinor == 0 ]]; then
++              # Upgrade from 8.0 to 9.0
++              sqlite3 ${dataDir}/seafile.db ".read ${pkgs.seahub}/scripts/upgrade/sql/9.0.0/sqlite3/seafile.sql"
++              echo "${cfg.seafilePackage.version}-sqlite" > "${seafRoot}"/server-setup
++          else
+               echo "Unsupported upgrade" >&2
+               exit 1
+           fi
