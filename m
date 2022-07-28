@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] profiles/minimal: reduce size
-Date: Thu, 28 Jul 2022 16:03:21 +0000
-Message-ID: <173661.rc932426562@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jul 2022 16:51:02 +0000
+Message-ID: <173661.rc932470462@nixpkgs.nixlore.dev>
 In-Reply-To: <173661.rc922580015@nixpkgs.nixlore.dev>
 References: <173661@nixpkgs.nixlore.dev> <173661.rc922580015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173661#discussion_r932426562
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173661#discussion_r932470462
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,20 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  services.logrotate.enable = mkDefault false;
 
-> This module is used only in tests and in minimal ISO image.
+I tested with this configuration:
+```
+  containers.test-man = {
+    autoStart = true;
+    privateNetwork = true;
+    hostBridge = "br0";
+    localAddress = "10.11.0.1/24";
+    config = { pkgs, config, ... }: {
+      system.extraDependencies = [ pkgs.hello ];
+      services.openssh = {
+        enable = true;
+      };
+    };
+  };
+```
 
-No, it is also included for nixos-containers because otherwise the stupid ``environment.noXlibs`` option wouldn't mess with some software builds.
+Changes to `nixos/modules/profiles/minimal.nix` did not affect the container
