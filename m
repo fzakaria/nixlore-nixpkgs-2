@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/logiops: init
-Date: Thu, 28 Jul 2022 13:26:25 +0000
-Message-ID: <167388.rc932216789@nixpkgs.nixlore.dev>
-In-Reply-To: <167388.patch.35fd7b08ab84@nixpkgs.nixlore.dev>
-References: <167388@nixpkgs.nixlore.dev> <167388.patch.35fd7b08ab84@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jul 2022 13:46:23 +0000
+Message-ID: <167388.c1198165423@nixpkgs.nixlore.dev>
+In-Reply-To: <167388@nixpkgs.nixlore.dev>
+References: <167388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167388#discussion_r932216789
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167388#issuecomment-1198165423
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/logiops/default.nix b/nixos/modules/hardware/logiops/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    services.udev.packages = [ pkgs.logitech-udev-rules ];
-> +    environment.etc."logid.cfg".source =
-> +      (pkgs.formats.libconfig { }).generate "logid.cfg" cfg.settings;
-> +
-
-```suggestion
-    environment.etc."logid.cfg".source = (pkgs.formats.libconfig { }).generate "logid.cfg" cfg.settings;
-
-```
+For some reason my Emacs is executing nixfmt instead of nixpkgs-fmt. Weird.
