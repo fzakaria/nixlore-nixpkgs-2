@@ -1,19 +1,20 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2pd: 2.41.0 -> 2.42.1
-Date: Thu, 28 Jul 2022 18:25:03 +0000
-Message-ID: <183367.r1054569105@nixpkgs.nixlore.dev>
-In-Reply-To: <183367@nixpkgs.nixlore.dev>
-References: <183367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 3.3.0 -> 4.0.0
+Date: Thu, 28 Jul 2022 18:25:13 +0000
+Message-ID: <183424.c1198492615@nixpkgs.nixlore.dev>
+In-Reply-To: <183424@nixpkgs.nixlore.dev>
+References: <183424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183367#pullrequestreview-1054569105
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183424#issuecomment-1198492615
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 183424` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-looks good to me
+  2 packages built:
 
-Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
+- python310Packages.peaqevcore
+- python39Packages.peaqevcore
