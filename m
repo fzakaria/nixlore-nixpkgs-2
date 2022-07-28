@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gpsd: fix cross-compilation
-Date: Thu, 28 Jul 2022 23:48:03 +0000
-Message-ID: <182175.rc932759477@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jul 2022 23:52:38 +0000
+Message-ID: <182175.rc932761117@nixpkgs.nixlore.dev>
 In-Reply-To: <182175.rc925286961@nixpkgs.nixlore.dev>
 References: <182175@nixpkgs.nixlore.dev> <182175.rc925286961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182175#discussion_r932759477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182175#discussion_r932761117
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >      export TAR=noop
 > +    substituteInPlace SConscript --replace "env['CCVERSION']" "env['CC']"
 
-No, it is not.  The problematic line was added to the SConscript in [this](https://gitlab.com/gpsd/gpsd/-/commit/d0558636038e18d90eb886f668ff5004538f7839) commit to the gpsd repository by a gpsd maintainer.
+All [`fixCmakeFiles()`](https://github.com/NixOS/nixpkgs/blob/57b2048cc8c34f9a2e3a2edc196e9a98efc3862f/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L6) does is eliminate FHS-assuming absolute paths (`/usr/..`, etc).
+
+It's basically the cmake version of `patchShebangs`.
