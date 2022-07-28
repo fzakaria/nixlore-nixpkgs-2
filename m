@@ -1,39 +1,41 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Drop Python 3.6 support
-Date: Thu, 28 Jul 2022 14:26:39 +0000
-Message-ID: <183339.patch.a0dc43851655@nixpkgs.nixlore.dev>
-In-Reply-To: <183339@nixpkgs.nixlore.dev>
-References: <183339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libosinfo: add darwin support
+Date: Thu, 28 Jul 2022 14:26:44 +0000
+Message-ID: <183340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183339/commits/a0dc43851655a0099bf3216f7c08c99da85897c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183340
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/doc8/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/doc8/default.nix b/pkgs/development/python-modules/doc8/default.nix
-index 4c9b61c23b2d..46d0db5e4a4a 100644
---- a/pkgs/development/python-modules/doc8/default.nix
-+++ b/pkgs/development/python-modules/doc8/default.nix
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   version = "1.0.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -52,6 +52,6 @@ buildPythonPackage rec {
-     description = "Style checker for Sphinx (or other) RST documentation";
-     homepage = "https://github.com/pycqa/doc8";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ onny ];
-   };
- }
+A trivial commit that allows building libosinfo on macOS. Previously part of #152348.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183340
+base-commit: 2dbeac492b60f753de48a1d2830091610cc601f9
