@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.05] gpsd: unbreak the build for guiSupport=false
-Date: Thu, 28 Jul 2022 13:42:51 +0000
-Message-ID: <183323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gpsd: unbreak the build for guiSupport=false
+Date: Thu, 28 Jul 2022 13:42:52 +0000
+Message-ID: <183323.patch.617f9bb9ef6f@nixpkgs.nixlore.dev>
+In-Reply-To: <183323@nixpkgs.nixlore.dev>
+References: <183323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183323/commits/617f9bb9ef6ff05aa0c0ca9f1233898fc6a2abeb
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #182173.
+The `rm $out/bin/xgps*` command fails because that file is not there in the first place.  Let's change it to `rm -f $out/bin/xgps*` so we can build with `guiSupport=false`.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit f6772839add744bde626ef0d1544a3ceaaf8a925)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183323
-base-commit: 174e938d593817f2eb5ae363684dea7c412eb96a
+ pkgs/servers/gpsd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/gpsd/default.nix b/pkgs/servers/gpsd/default.nix
+index cf23ef9d2feb..ab6d9fef5eda 100644
+--- a/pkgs/servers/gpsd/default.nix
++++ b/pkgs/servers/gpsd/default.nix
+@@ -109,7 +109,7 @@ stdenv.mkDerivation rec {
+ 
+   # remove binaries for x-less install because xgps sconsflag is partially broken
+   postFixup = ''
+-    ${if guiSupport then "" else "rm $out/bin/xgps*"}
++    ${if guiSupport then "" else "rm -f $out/bin/xgps*"}
+     wrapPythonProgramsIn $out/bin "$out $pythonPath"
+   '';
+ 
