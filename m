@@ -1,58 +1,39 @@
-From: =?utf-8?q?Stephan_He=C3=9Felmann?= <shesselm@redhat.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roxctl: 3.70.1 -> 3.71.0
-Date: Thu, 28 Jul 2022 12:01:39 +0000
-Message-ID: <183286.patch.16392f90bcec@nixpkgs.nixlore.dev>
-In-Reply-To: <183286@nixpkgs.nixlore.dev>
-References: <183286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lscolors: 0.9.0 -> 0.11.0
+Date: Thu, 28 Jul 2022 12:02:58 +0000
+Message-ID: <183287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183286/commits/16392f90bcec6c245e10d98a56d26109c00aeea5
-X-GitHub-Login: stehessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183287
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/roxctl/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix                         | 4 +++-
- 2 files changed, 6 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/roxctl/default.nix b/pkgs/applications/networking/cluster/roxctl/default.nix
-index f022fc90b540..44e96e8c486d 100644
---- a/pkgs/applications/networking/cluster/roxctl/default.nix
-+++ b/pkgs/applications/networking/cluster/roxctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "roxctl";
--  version = "3.70.1";
-+  version = "3.71.0";
- 
-   src = fetchFromGitHub {
-     owner = "stackrox";
-     repo = "stackrox";
-     rev = version;
--    sha256 = "sha256-T06VldyPBIpYWs8+N4OWmaCwXCcb37F7lLD4jHcm1uc=";
-+    sha256 = "sha256-svoSc9cT12nPYbyYz+Uv2edJAt/dJjcqe3E6cKII0KY=";
-   };
- 
--  vendorSha256 = "sha256-xh2bgLSWjQHOjHrgDpQri78LvCL4CDbMteQYARyGLgg=";
-+  vendorSha256 = "sha256-zz8v9HkJPnk4QDRa9eVgI5uvqQLhemq8vOZ0qc9u8es=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 66110b22d9a6..74078858bd5d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29242,7 +29242,9 @@ with pkgs;
- 
-   qemacs = callPackage ../applications/editors/qemacs { };
- 
--  roxctl = callPackage ../applications/networking/cluster/roxctl { };
-+  roxctl = callPackage ../applications/networking/cluster/roxctl {
-+    buildGoModule = buildGo117Module;
-+  };
- 
-   rqbit = callPackage ../applications/networking/p2p/rqbit {
-     inherit (darwin.apple_sdk.frameworks) Security;
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183287
+base-commit: 2d9b7cb5f0a41da95fccc120acf730fd20d8598d
