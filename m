@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python310Packages.pudb: 2022.1.1 -> 2022.1.2
-Date: Thu, 28 Jul 2022 21:36:42 +0000
-Message-ID: <183493.patch.40d72b38c5eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] maestral: fix tests
+Date: Thu, 28 Jul 2022 21:36:43 +0000
+Message-ID: <183493.patch.f6e857bccb57@nixpkgs.nixlore.dev>
 In-Reply-To: <183493@nixpkgs.nixlore.dev>
 References: <183493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/40d72b38c5eb2cf79ad2a53dc23a177582674caa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/f6e857bccb571719684a22b35b3b78f7d67a8804
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pudb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/maestral/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pudb/default.nix b/pkgs/development/python-modules/pudb/default.nix
-index 406d81e15bb0..c135b0b5ccf2 100644
---- a/pkgs/development/python-modules/pudb/default.nix
-+++ b/pkgs/development/python-modules/pudb/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
+index d8f34ae0569a..48b11544fc99 100644
+--- a/pkgs/development/python-modules/maestral/default.nix
++++ b/pkgs/development/python-modules/maestral/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, makePythonPath
+ , pythonOlder
+ , python
+ , click
+@@ -57,14 +58,18 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "pudb";
--  version = "2022.1.1";
-+  version = "2022.1.2";
-   format = "setuptools";
+   makeWrapperArgs = [
+     # Add the installed directories to the python path so the daemon can find them
+-    "--prefix" "PYTHONPATH" ":" "${lib.concatStringsSep ":" (map (p: p + "/lib/${python.libPrefix}/site-packages") (python.pkgs.requiredPythonModules propagatedBuildInputs))}"
+-    "--prefix" "PYTHONPATH" ":" "$out/lib/${python.libPrefix}/site-packages"
++    "--prefix PYTHONPATH : ${makePythonPath propagatedBuildInputs}"
++    "--prefix PYTHONPATH : $out/lib/${python.libPrefix}/site-packages"
+   ];
  
-   disabled = pythonOlder "3.6";
+   checkInputs = [
+     pytestCheckHook
+   ];
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-2zvdZkI8nSkHTBwsSfyyJL0Nbwgxn+0bTn6taDkUCD8=";
-+    hash = "sha256-a4OrgFvdtTcQEJaQoiN+mL+DwLOgADPFF8319qj6Rw0=";
-   };
- 
-   propagatedBuildInputs = [
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
+   disabledTests = [
+     # We don't want to benchmark
+     "test_performance"
