@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 0.14.15 -> 0.15.6
-Date: Thu, 28 Jul 2022 03:50:32 +0000
-Message-ID: <181329.closed.1658980232@nixpkgs.nixlore.dev>
-In-Reply-To: <181329@nixpkgs.nixlore.dev>
-References: <181329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pymavlink: 2.4.29 -> 2.4.31
+Date: Thu, 28 Jul 2022 03:53:25 +0000
+Message-ID: <181397.merged.1658980405@nixpkgs.nixlore.dev>
+In-Reply-To: <181397@nixpkgs.nixlore.dev>
+References: <181397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181397
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3cf8c4692a8b53a685509524c203c021ad302f6e.
