@@ -1,39 +1,159 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fvwm3: init at 1.0.4
-Date: Thu, 28 Jul 2022 04:46:55 +0000
-Message-ID: <183209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fvwm: move-rename to fvwm2
+Date: Thu, 28 Jul 2022 04:46:56 +0000
+Message-ID: <183209.patch.439696441e4d@nixpkgs.nixlore.dev>
+In-Reply-To: <183209@nixpkgs.nixlore.dev>
+References: <183209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183209/commits/439696441e4d1e221fcee3f9289890e5f704f737
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In order to introduce fvwm3, since 2.6.x is now in maintenance mode, with the
+new development occurring in a new repository.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183209
-base-commit: 116cfcb60b2445d97d2789886f3fd2e92dd139e1
+ .../applications/window-managers/fvwm/2.6.nix | 66 +++++++++++++++++++
+ .../window-managers/fvwm/default.nix          | 43 ------------
+ pkgs/top-level/all-packages.nix               |  3 +-
+ 3 files changed, 68 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/applications/window-managers/fvwm/2.6.nix
+ delete mode 100644 pkgs/applications/window-managers/fvwm/default.nix
+
+diff --git a/pkgs/applications/window-managers/fvwm/2.6.nix b/pkgs/applications/window-managers/fvwm/2.6.nix
+new file mode 100644
+index 000000000000..2cecb81ea04b
+--- /dev/null
++++ b/pkgs/applications/window-managers/fvwm/2.6.nix
+@@ -0,0 +1,66 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, cairo
++, fontconfig
++, freetype
++, fribidi
++, libXcursor
++, libXft
++, libXinerama
++, libXpm
++, libXt
++, libpng
++, librsvg
++, libstroke
++, libxslt
++, perl
++, pkg-config
++, readline
++, enableGestures ? false
++}:
++
++stdenv.mkDerivation rec {
++  pname = "fvwm";
++  version = "2.6.9";
++
++  src = fetchFromGitHub {
++    owner = "fvwmorg";
++    repo = pname;
++    rev = version;
++    hash = "sha256-sBVOrrl2WrZ2wWN/r1kDUtR+tPwXgDoSJDaxGeFkXJI=";
++  };
++
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
++
++  buildInputs = [
++    cairo
++    fontconfig
++    freetype
++    fribidi
++    libXcursor
++    libXft
++    libXinerama
++    libXpm
++    libXt
++    libpng
++    librsvg
++    libxslt
++    perl
++    readline
++  ] ++ lib.optional enableGestures libstroke;
++
++  configureFlags = [
++    "--enable-mandoc"
++    "--disable-htmldoc"
++  ];
++
++  meta = with lib; {
++    homepage = "http://fvwm.org";
++    description = "A multiple large virtual desktop window manager";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ edanaher ];
++  };
++}
+diff --git a/pkgs/applications/window-managers/fvwm/default.nix b/pkgs/applications/window-managers/fvwm/default.nix
+deleted file mode 100644
+index 07c3573fb2a7..000000000000
+--- a/pkgs/applications/window-managers/fvwm/default.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{ autoreconfHook, enableGestures ? false, lib, stdenv, fetchFromGitHub
+-, pkg-config, cairo, fontconfig, freetype, libXft, libXcursor, libXinerama
+-, libXpm, libXt, librsvg, libpng, fribidi, perl, libstroke, readline, libxslt }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "fvwm";
+-  version = "2.6.9";
+-
+-  src = fetchFromGitHub {
+-    owner = "fvwmorg";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "14jwckhikc9n4h93m00pzjs7xm2j0dcsyzv3q5vbcnknp6p4w5dh";
+-  };
+-
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-  buildInputs = [
+-    cairo
+-    fontconfig
+-    freetype
+-    libXft
+-    libXcursor
+-    libXinerama
+-    libXpm
+-    libXt
+-    librsvg
+-    libpng
+-    fribidi
+-    perl
+-    readline
+-    libxslt
+-  ] ++ lib.optional enableGestures libstroke;
+-
+-  configureFlags = [ "--enable-mandoc" "--disable-htmldoc" ];
+-
+-  meta = {
+-    homepage = "http://fvwm.org";
+-    description = "A multiple large virtual desktop window manager";
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ edanaher ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2f60e268fc2e..10616d121cd6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26931,7 +26931,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreAudio CoreMIDI CoreServices Cocoa;
+   };
+ 
+-  fvwm = callPackage ../applications/window-managers/fvwm { };
++  fvwm = fvwm2;
++  fvwm2 = callPackage ../applications/window-managers/fvwm/2.6.nix { };
+ 
+   ganttproject-bin = callPackage ../applications/misc/ganttproject-bin { };
+ 
