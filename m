@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gore: 0.5.4 -> 0.5.5
-Date: Thu, 28 Jul 2022 13:27:17 +0000
-Message-ID: <183319.patch.258688198f2d@nixpkgs.nixlore.dev>
-In-Reply-To: <183319@nixpkgs.nixlore.dev>
-References: <183319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vte: fix cross
+Date: Thu, 28 Jul 2022 13:28:03 +0000
+Message-ID: <183278.rc932218663@nixpkgs.nixlore.dev>
+In-Reply-To: <183278.patch.8cad580eddac@nixpkgs.nixlore.dev>
+References: <183278@nixpkgs.nixlore.dev> <183278.patch.8cad580eddac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183319/commits/258688198f2d53d4c9eddb4317cd12794004b0f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183278#discussion_r932218663
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+> @@ -61,6 +61,7 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [
+>      fribidi
+> +    gobject-introspection
 
-diff --git a/pkgs/development/tools/gore/default.nix b/pkgs/development/tools/gore/default.nix
-index 58ff4125c0d0..a8e393a050e7 100644
---- a/pkgs/development/tools/gore/default.nix
-+++ b/pkgs/development/tools/gore/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gore";
--  version = "0.5.4";
-+  version = "0.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "motemen";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ipHvflsVBSjqohV/PliS0s0Nhie4nIP/HgupNH/Yui4=";
-+    sha256 = "sha256-ZNv3sqwOEtxjvyqC9oR8xYwo8sywU2MF8ngBw407/ko=";
-   };
- 
-   vendorSha256 = "sha256-HrdNWsUVz5G5tG/ZFz2z1Vt4kM12I088/6OIkRFyDl8=";
+Possibly because of https://github.com/NixOS/nixpkgs/pull/177538#discussion_r896125213
