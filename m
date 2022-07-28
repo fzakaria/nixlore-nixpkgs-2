@@ -1,23 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system.autoUpgrade: add boot option
-Date: Thu, 28 Jul 2022 16:22:08 +0000
-Message-ID: <183307.rc932444630@nixpkgs.nixlore.dev>
-In-Reply-To: <183307.rc932210861@nixpkgs.nixlore.dev>
-References: <183307@nixpkgs.nixlore.dev> <183307.rc932210861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-client-cli: 1.12.0 -> 1.13.0
+Date: Thu, 28 Jul 2022 16:23:15 +0000
+Message-ID: <183331.merged.1659025395@nixpkgs.nixlore.dev>
+In-Reply-To: <183331@nixpkgs.nixlore.dev>
+References: <183331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183307#discussion_r932444630
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183331
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -21,6 +21,17 @@ in {
->          '';
->        };
->  
-> +      target = mkOption {
-> +        type = types.str;
-
-Just `type = types.enum ["boot" "switch"];` instead of the `type = types.str;` line.
+Merged into master as 237c0f4849220b00da8ab4476dd2f88b817c925e.
