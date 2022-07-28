@@ -1,38 +1,20 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Thu, 28 Jul 2022 20:37:04 +0000
-Message-ID: <183477.patch.04bea1ac45da@nixpkgs.nixlore.dev>
-In-Reply-To: <183477@nixpkgs.nixlore.dev>
-References: <183477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: 6.2 -> 6.2.1
+Date: Thu, 28 Jul 2022 20:37:53 +0000
+Message-ID: <183399.r1054716567@nixpkgs.nixlore.dev>
+In-Reply-To: <183399@nixpkgs.nixlore.dev>
+References: <183399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183477/commits/04bea1ac45da7d2e52d2b3063ba8a7de3bb3ef83
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183399#pullrequestreview-1054716567
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/wapm/cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/package-management/wapm/cli/default.nix b/pkgs/tools/package-management/wapm/cli/default.nix
-index 54d75cf5d4ff..b71bb166ea8b 100644
---- a/pkgs/tools/package-management/wapm/cli/default.nix
-+++ b/pkgs/tools/package-management/wapm/cli/default.nix
-@@ -1,12 +1,12 @@
--{ darwin
-+{ lib
- , fetchFromGitHub
--, lib
- , libiconv
- , openssl
- , rustPlatform
- , Security
- , stdenv
--, SystemConfiguration }:
-+, SystemConfiguration
-+}:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wapm-cli";
+There's still some tests failures mainly due to Python 3.12 deprecation
+warnings, which can be ignored. Diff looks good. OK for merging.
+
+Reviewed-by: pacien <pacien@users.noreply.github.com>
