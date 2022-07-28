@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lunatic: 0.7.5 -> 0.9.0
-Date: Thu, 28 Jul 2022 15:55:00 +0000
-Message-ID: <183190.merged.1659023700@nixpkgs.nixlore.dev>
-In-Reply-To: <183190@nixpkgs.nixlore.dev>
-References: <183190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasel: 1.25.0 -> 1.26.0
+Date: Thu, 28 Jul 2022 15:55:20 +0000
+Message-ID: <183216.r1054378233@nixpkgs.nixlore.dev>
+In-Reply-To: <183216@nixpkgs.nixlore.dev>
+References: <183216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183190
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183216#pullrequestreview-1054378233
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1d87d0aabc1278b422a55d97bab7287c70cec38.
+Approved.
+
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
