@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] temporal: 1.16.2 -> 1.17.1
-Date: Thu, 28 Jul 2022 21:36:54 +0000
-Message-ID: <183493.patch.dd121d6b8f64@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] terraformer: 0.8.19 -> 0.8.21
+Date: Thu, 28 Jul 2022 21:36:55 +0000
+Message-ID: <183493.patch.3cc01e7860cc@nixpkgs.nixlore.dev>
 In-Reply-To: <183493@nixpkgs.nixlore.dev>
 References: <183493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/dd121d6b8f64d203e4ecd00444a99e0242cbfe8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/3cc01e7860ccba3eb8d3df695e072b35591c2797
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/temporal/default.nix | 6 +++---
+ pkgs/development/tools/misc/terraformer/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/temporal/default.nix b/pkgs/applications/networking/cluster/temporal/default.nix
-index b4844015eb6e..55baf5c7a5c8 100644
---- a/pkgs/applications/networking/cluster/temporal/default.nix
-+++ b/pkgs/applications/networking/cluster/temporal/default.nix
+diff --git a/pkgs/development/tools/misc/terraformer/default.nix b/pkgs/development/tools/misc/terraformer/default.nix
+index ccd7c703366a..eddefa44ed87 100644
+--- a/pkgs/development/tools/misc/terraformer/default.nix
++++ b/pkgs/development/tools/misc/terraformer/default.nix
 @@ -2,16 +2,16 @@
  
  buildGoModule rec {
-   pname = "temporal";
--  version = "1.16.2";
-+  version = "1.17.1";
+   pname = "terraformer";
+-  version = "0.8.19";
++  version = "0.8.21";
  
    src = fetchFromGitHub {
-     owner = "temporalio";
-     repo = "temporal";
-     rev = "v${version}";
--    sha256 = "sha256-MPfyjRpjfnuVbj+Pd7yIlaEJCiX1IEy/Lwwkv23kugw=";
-+    sha256 = "sha256-YaFB2OBC5dJjfomkge6w3sGyrESRxAFTDm+jPMLgskc=";
+     owner = "GoogleCloudPlatform";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-h6hqgAHyMNnE7AXNPTUM2srgHW9WGcGmO8d30U2IbSo=";
++    sha256 = "sha256-IcxXR+EQItfUtUfBOlRi8VvxZ3y4OE8mdbch5KqG+wg=";
    };
  
--  vendorSha256 = "sha256-82W1nHhHvvU6poh5szuH9lDkq6YHgyfsJSubxotV270=";
-+  vendorSha256 = "sha256-MT/BmGTdyEzmXjuwlA6WhLIWlrQz3Wc4Tl5dMI1587Q=";
+-  vendorSha256 = "sha256-bT6+fH0VJfcgehiiLIDTEYyWgVHIMUGuRaebzm2st60=";
++  vendorSha256 = "sha256-zek9c5y6HEvY0eFdv78RDS8+Q2/++34VHRJsIONse6c=";
  
-   CGO_ENABLED = 0;
+   subPackages = [ "." ];
  
