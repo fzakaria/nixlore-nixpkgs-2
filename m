@@ -1,19 +1,29 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] nixosTest matrix (prev also modularity, option docs)
-Date: Thu, 28 Jul 2022 23:34:57 +0000
-Message-ID: <176557.c1198725281@nixpkgs.nixlore.dev>
-In-Reply-To: <176557@nixpkgs.nixlore.dev>
-References: <176557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] indi: update and fix dependencies
+Date: Thu, 28 Jul 2022 23:46:57 +0000
+Message-ID: <176839.rc932759060@nixpkgs.nixlore.dev>
+In-Reply-To: <176839.patch.bf74baa87a65@nixpkgs.nixlore.dev>
+References: <176839@nixpkgs.nixlore.dev> <176839.patch.bf74baa87a65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#issuecomment-1198725281
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#discussion_r932759060
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a fantastic addition. Albeit the PR is so large that I cannot imagine anyone seriously reviewing it in full. I only worked through the documentation part and only skimmed the code.
+> diff --git a/pkgs/os-specific/linux/fxload/default.nix b/pkgs/os-specific/linux/fxload/default.nix
+> @@ -1,22 +1,15 @@
+> -{lib, stdenv, fetchurl}:
+> +{lib, stdenv, fetchgit}:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "fxload";
+> -  version = "2002.04.11";
+> +  version = "2013-01-03";
 
-My only major request (next to dropping the cultural reference in the module documentation) is to have a guide how to roughly perform evaluation in your head, because all of the examples read like magic. Right now I would have to dive through code to understand what they actually do and what they evaluate to. I would not be confident at all to start writing my own tests. Maybe a brief documentation of the test framework architecture would be in order, as an introductory subsection.
+Please update the commit message as well.
 
-Ideally you would sit down with someone and watch them using the documentation to write a test on their own, it will reveal the most pressing problems with the explanations.
+```suggestion
+  version = "unstable-2013-01-03";
+```
