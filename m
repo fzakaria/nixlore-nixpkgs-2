@@ -1,17 +1,38 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.05] cachix bump
-Date: Thu, 28 Jul 2022 14:43:12 +0000
-Message-ID: <183350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cachix: 0.8.0 -> 0.8.1
+Date: Thu, 28 Jul 2022 14:43:13 +0000
+Message-ID: <183350.patch.11d10caa509a@nixpkgs.nixlore.dev>
+In-Reply-To: <183350@nixpkgs.nixlore.dev>
+References: <183350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183350/commits/11d10caa509a8b7ad28e8718499d152da5a34d0c
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This aligns the version from hackage on master branch.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183350
-base-commit: 4ec615c04444c31f02b1ba1c94e4f348033e9887
+ pkgs/development/haskell-modules/configuration-common.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 5778c87501b0..22a4cca451d0 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2562,12 +2562,12 @@ self: super: {
+   shower = doJailbreak (dontCheck super.shower);
+ 
+   cachix = overrideCabal (drv: {
+-    version = "0.8.0";
++    version = "0.8.1";
+     src = pkgs.fetchFromGitHub {
+       owner = "cachix";
+       repo = "cachix";
+-      rev = "v0.8.0";
+-      sha256 = "sha256-Dt8CtBh077c7fqCySASr3vR2cmVr3EZWJhibZkfZqRk=";
++      rev = "v0.8.1";
++      sha256 = "sha256-s9JoWsDUVGWhPWLNsvrYK7OlcPZhLO63fo4gN/r4uwU=";
+     };
+     postUnpack = "sourceRoot=$sourceRoot/cachix";
+   }) super.cachix;
