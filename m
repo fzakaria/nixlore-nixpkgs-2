@@ -1,36 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] closurecompiler: 20220601 -> 20220719
-Date: Thu, 28 Jul 2022 21:35:21 +0000
-Message-ID: <183493.patch.57627e479ee3@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] proot: 5.3.0 -> 5.3.1, drop libarchive dependency (#183747)
+Date: Thu, 28 Jul 2022 21:35:22 +0000
+Message-ID: <183493.patch.7efdfc2a5934@nixpkgs.nixlore.dev>
 In-Reply-To: <183493@nixpkgs.nixlore.dev>
 References: <183493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/57627e479ee321defba08b121c1def371ba9cdea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/7efdfc2a593457210e6ea0f378db8d990f7c8249
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
 ---
- pkgs/development/compilers/closure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/system/proot/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/closure/default.nix b/pkgs/development/compilers/closure/default.nix
-index 61f5fc83c152..408a807df9d9 100644
---- a/pkgs/development/compilers/closure/default.nix
-+++ b/pkgs/development/compilers/closure/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
+index d11cd8382c9e..1d5e950e4e61 100644
+--- a/pkgs/tools/system/proot/default.nix
++++ b/pkgs/tools/system/proot/default.nix
+@@ -1,20 +1,19 @@
+ { lib, stdenv, fetchFromGitHub
+ , talloc
+ , pkg-config
+-, libarchive
+ , git
+ , ncurses
+ , docutils, swig, python3, coreutils, enablePython ? true }:
  
  stdenv.mkDerivation rec {
-   pname = "closure-compiler";
--  version = "20220601";
-+  version = "20220719";
+   pname = "proot";
+-  version = "5.3.0";
++  version = "5.3.1";
  
-   src = fetchurl {
-     url = "mirror://maven/com/google/javascript/closure-compiler/v${version}/closure-compiler-v${version}.jar";
--    sha256 = "sha256-S061TQcvLRP1tw+i0XGcpU1cpA6mhISnCjAFV/Y+lLg=";
-+    sha256 = "sha256-eEWNhMUjp+iBB9uzVB430kAfkojtKx2DTUGwpxMc+Us=";
+   src = fetchFromGitHub {
+     repo = "proot";
+     owner = "proot-me";
+     rev = "v${version}";
+-    sha256 = "sha256-89d1a5QBusra0vd3Ph0lQalXrblBwogi6bNgvvpQL+Q=";
++    sha256 = "sha256-uN31wDJjuQmDWeHaZHHQpmXQeQ/TYeS9HNYWEC0shaA=";
    };
  
-   dontUnpack = true;
+   postPatch = ''
+@@ -24,7 +23,7 @@ stdenv.mkDerivation rec {
+     sed -i /CROSS_COMPILE/d src/GNUmakefile
+   '';
+ 
+-  buildInputs = [ ncurses libarchive talloc ] ++ lib.optional enablePython python3;
++  buildInputs = [ ncurses talloc ] ++ lib.optional enablePython python3;
+   nativeBuildInputs = [ pkg-config docutils ] ++ lib.optional enablePython swig;
+ 
+   enableParallelBuilding = true;
