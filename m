@@ -1,15 +1,29 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python39Packages.jax` build failure on x86_64-linux as of `7554374d`
-Date: Thu, 28 Jul 2022 21:43:55 +0000
-Message-ID: <183174.closed.1659044635@nixpkgs.nixlore.dev>
-In-Reply-To: <183174@nixpkgs.nixlore.dev>
-References: <183174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: add defaultPort and defaultSSLPort options
+Date: Thu, 28 Jul 2022 21:45:30 +0000
+Message-ID: <183492.rc932704687@nixpkgs.nixlore.dev>
+In-Reply-To: <183492.patch.0232edc0a4ea@nixpkgs.nixlore.dev>
+References: <183492@nixpkgs.nixlore.dev> <183492.patch.0232edc0a4ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183174
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183492#discussion_r932704687
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -446,6 +446,24 @@ in
+>          ";
+>        };
+>  
+> +      defaultSSLPort = mkOption {
+> +        type = types.port;
+> +        default = 443;
+> +        example = literalExpression ''443'';
+
+We only use `''` when you need multiline strings with contextual indentation
+
+```suggestion
+        example = literalExpression "443";
+```
