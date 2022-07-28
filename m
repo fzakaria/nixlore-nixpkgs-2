@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jbuchermn" <jbuchermn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libbytesize: 2.6 -> 2.7
-Date: Thu, 28 Jul 2022 20:49:56 +0000
-Message-ID: <183480.patch.bfc6898da5d1@nixpkgs.nixlore.dev>
-In-Reply-To: <183480@nixpkgs.nixlore.dev>
-References: <183480@nixpkgs.nixlore.dev>
+Subject: Purescript marked as unsupported on aarch64-darwin
+Date: Thu, 28 Jul 2022 20:51:11 +0000
+Message-ID: <183481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183480/commits/bfc6898da5d156e202dfd21f7e9d72d765cbbaa4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183481
+X-GitHub-Login: jbuchermn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libbytesize/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I don't know if this is the right issue template, sorry.
 
-diff --git a/pkgs/development/libraries/libbytesize/default.nix b/pkgs/development/libraries/libbytesize/default.nix
-index eda85e286b4c..acf77ca3f795 100644
---- a/pkgs/development/libraries/libbytesize/default.nix
-+++ b/pkgs/development/libraries/libbytesize/default.nix
-@@ -4,7 +4,7 @@
- }:
- 
- let
--  version = "2.6";
-+  version = "2.7";
- in stdenv.mkDerivation rec {
-   pname = "libbytesize";
-   inherit version;
-@@ -13,7 +13,7 @@ in stdenv.mkDerivation rec {
-     owner = "storaged-project";
-     repo = "libbytesize";
-     rev = version;
--    sha256 = "sha256-akZFd7rUjBQ/yj79NHWTNUro3wKu81F0Y1GX8gMdJ5Y=";
-+    sha256 = "sha256-oSXa3cxJ+Eaeeusz6QeQrzQBs4eombNGJS+lJQMc2b4=";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" ];
+I see (from my practical use circumventing nix by using `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 ... --impure`) no issues using `purescript` on `aarch64-darwin`. Is there a particular reason, why it is marked as unsupported? Or could this be updated?
+
+###### Checklist
+
+- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: purescript
+
+current version: -
+desired version: -
+
+###### Notify maintainers
+
+maintainers: @justinwoo @mbbx6spp @cdepillabout
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/183481
