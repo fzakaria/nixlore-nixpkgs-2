@@ -1,15 +1,15 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] pynitrokey: 0.4.9 -> 0.4.26
-Date: Thu, 28 Jul 2022 07:30:42 +0000
-Message-ID: <183099.c1197772003@nixpkgs.nixlore.dev>
-In-Reply-To: <183099@nixpkgs.nixlore.dev>
-References: <183099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gremlin-console: 3.6.0 -> 3.6.1
+Date: Thu, 28 Jul 2022 07:49:02 +0000
+Message-ID: <183128.merged.1658994542@nixpkgs.nixlore.dev>
+In-Reply-To: <183128@nixpkgs.nixlore.dev>
+References: <183128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099#issuecomment-1197772003
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183128
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the review! I implemented your suggestions (except for the one from the depending PR). It should now also work on Darwin, though I have no system to test this with. I left the comments to the patches there in addition to the patch names, because I think they add valuable information, though I’m open to removing them.
+Merged into master as ee2f5196172662824826a431d3cd63e20af4af4a.
