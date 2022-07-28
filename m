@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_latest: 13 -> 14
-Date: Tue, 26 Jul 2022 05:17:14 +0000
-Message-ID: <165701.c1195013918@nixpkgs.nixlore.dev>
-In-Reply-To: <165701@nixpkgs.nixlore.dev>
-References: <165701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.mautrix: 0.14.10 -> 0.15.4
+Date: Thu, 28 Jul 2022 00:47:58 +0000
+Message-ID: <166024.closed.1658969278@nixpkgs.nixlore.dev>
+In-Reply-To: <166024@nixpkgs.nixlore.dev>
+References: <166024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165701#issuecomment-1195013918
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166024
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos if it ends up still failing, maybe indeed pin it?
+Closed without merging.
