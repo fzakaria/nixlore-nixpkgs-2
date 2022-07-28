@@ -1,41 +1,47 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stdenv: mesonFlags: specify more targetPrefix'd binaries
-Date: Thu, 28 Jul 2022 22:40:18 +0000
-Message-ID: <183507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] meson: pull patch to use more binutils variables
+Date: Thu, 28 Jul 2022 22:40:19 +0000
+Message-ID: <183507.patch.596a678b7f9e@nixpkgs.nixlore.dev>
+In-Reply-To: <183507@nixpkgs.nixlore.dev>
+References: <183507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183507/commits/596a678b7f9e11505fd455837764a955166047e7
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see commit msgs
+meson did not use these
 
-###### Description of changes
+therefore some packages had to do things
+like this
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+```
+    substituteInPlace meson.build --replace \
+      "find_program('nm')" \
+      "find_program('${stdenv.cc.targetPrefix}nm')"
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183507
-base-commit: 7f269ba85a5d8acdfa3d5a651fcdb7d078d5e8a1
+ pkgs/development/tools/build-managers/meson/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index f62bb22314de..5a9164d426a9 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -29,6 +29,14 @@ python3.pkgs.buildPythonApplication rec {
+     # https://github.com/mesonbuild/meson/pull/6827
+     ./more-env-vars.patch
+ 
++    # Use more binutils variables, so we don't have to define them in stdenv.
++    # pr has been merged
++    # https://github.com/mesonbuild/meson/pull/10640
++    (fetchpatch {
++      url = "https://github.com/mesonbuild/meson/commit/8a8ab9a8e0c2cefb6faa0734e52803c74790576c.patch";
++      sha256 = "sha256-BdBf1NB4SZLFyFRDzD0p//XUgUeAHpo6XXUtsHdCgKE=";
++    })
++
+     # Unlike libtool, vanilla Meson does not pass any information
+     # about the path library will be installed to to g-ir-scanner,
+     # breaking the GIR when path other than ${!outputLib}/lib is used.
