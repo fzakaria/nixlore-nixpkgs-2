@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.aioqsw: 0.1.0 -> 0.1.1
-Date: Thu, 28 Jul 2022 19:36:21 +0000
-Message-ID: <180971.closed.1659036981@nixpkgs.nixlore.dev>
-In-Reply-To: <180971@nixpkgs.nixlore.dev>
-References: <180971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sonic-pi: 3.3.1 -> 4.0.3
+Date: Thu, 28 Jul 2022 20:20:45 +0000
+Message-ID: <180732.rc932634726@nixpkgs.nixlore.dev>
+In-Reply-To: <180732.rc932580841@nixpkgs.nixlore.dev>
+References: <180732@nixpkgs.nixlore.dev> <180732.rc932580841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180971
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180732#discussion_r932634726
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/audio/sonic-pi/default.nix b/pkgs/applications/audio/sonic-pi/default.nix
+> @@ -1,135 +1,229 @@
+> [...]
+> +    aubio
+> +  ] ++ (lib.optionals withTauWidget [
+> +    qtwebengine
+> +  ]) ++ (lib.optionals withImGui [
+> +    gl3w
+> +    SDL2
+> +    fmt
+> +  ]);
+
+Done. Thank you!
