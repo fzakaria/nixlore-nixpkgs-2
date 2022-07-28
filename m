@@ -1,25 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pubnub: 6.4.1 -> 6.5.0
-Date: Thu, 28 Jul 2022 18:31:43 +0000
-Message-ID: <183426.c1198498477@nixpkgs.nixlore.dev>
-In-Reply-To: <183426@nixpkgs.nixlore.dev>
-References: <183426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chezmoi: 2.18.1 -> 2.19.0
+Date: Thu, 28 Jul 2022 18:33:19 +0000
+Message-ID: <183202.merged.1659033199@nixpkgs.nixlore.dev>
+In-Reply-To: <183202@nixpkgs.nixlore.dev>
+References: <183202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183426#issuecomment-1198498477
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183202
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 183426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- home-assistant-component-tests.august
-- python310Packages.pubnub
-- python310Packages.pubnubsub-handler
-- python310Packages.yalexs
-- python39Packages.pubnub
-- python39Packages.pubnubsub-handler
-- python39Packages.yalexs
+Merged into master as 101076e0037d83e9e8b4bdbc8232edf2d84b592f.
