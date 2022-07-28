@@ -1,31 +1,43 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wf-recorder: add myself to maintainers
-Date: Thu, 28 Jul 2022 21:00:17 +0000
-Message-ID: <183485.patch.3b9c6d52451a@nixpkgs.nixlore.dev>
-In-Reply-To: <183485@nixpkgs.nixlore.dev>
-References: <183485@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_webkitgtk:_2.36.4_=E2=86=92_2.36.5?=
+Date: Thu, 28 Jul 2022 21:08:15 +0000
+Message-ID: <183486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183485/commits/3b9c6d52451a29f3c570418453582e2fc2be5179
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183486
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/wf-recorder/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/video/wf-recorder/default.nix b/pkgs/applications/video/wf-recorder/default.nix
-index 49ec13de531c..0b16c478aebf 100644
---- a/pkgs/applications/video/wf-recorder/default.nix
-+++ b/pkgs/applications/video/wf-recorder/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     inherit (src.meta) homepage;
-     changelog = "https://github.com/ammen99/wf-recorder/releases/tag/v${version}";
-     license = licenses.mit;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ yuka ];
-     platforms = platforms.linux;
-   };
- }
+https://webkitgtk.org/2022/07/28/webkitgtk2.36.5-released.html
+https://webkitgtk.org/security/WSA-2022-0007.html
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Epiphany web browser appears to work
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183486
+base-commit: ab0794b1ae2756411d176dd5b82843a4ae56fe6e
