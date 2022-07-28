@@ -1,15 +1,20 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kea: 2.0.2 -> 2.2.0
-Date: Thu, 28 Jul 2022 11:21:40 +0000
-Message-ID: <183154.merged.1659007300@nixpkgs.nixlore.dev>
-In-Reply-To: <183154@nixpkgs.nixlore.dev>
-References: <183154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] heisenbridge: 1.13.0 -> 1.13.1
+Date: Thu, 28 Jul 2022 11:25:14 +0000
+Message-ID: <183279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183154
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183279
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b56c85a9ac45a1b32b96b988d9d7d64ade0033d.
+Bot-based backport to `release-22.05`, triggered by a label in #178933.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183279
+base-commit: 174e938d593817f2eb5ae363684dea7c412eb96a
