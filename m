@@ -1,69 +1,82 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/make-options-doc: give MD conversion error locations
-Date: Thu, 28 Jul 2022 21:31:15 +0000
-Message-ID: <183491.patch.18be724a5840@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/docs: cache mergeJSON md conversion on baseOptionsJSON
+Date: Thu, 28 Jul 2022 21:31:16 +0000
+Message-ID: <183491.patch.52b0ad17e372@nixpkgs.nixlore.dev>
 In-Reply-To: <183491@nixpkgs.nixlore.dev>
 References: <183491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183491/commits/18be724a5840145866f058dbf3b4c83a85d7b05d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183491/commits/52b0ad17e3727fe0c3ca028787128ede5fb86352
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-during docs conversion it can be very useful to know exactly *where* the
-error the script complained about is. the name of the option should be
-sufficient since option merging is rather rare, and won't merge doc
-attributes anyway.
+with ever more options being markdown rather than docbook the conversion
+time is starting to become a significant factor of doc build time.
+luckily we can pre-convert all nixos option docs to MD and cache the
+result of this conversion, then merge the already-converted json file
+with user option docs. we leave options.json unconverted to keep it as
+close to the actual nix code as possible.
 ---
- nixos/lib/make-options-doc/mergeJSON.py | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ nixos/lib/make-options-doc/default.nix | 31 +++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
-index 33e5172270b5..e95352f4fe6f 100644
---- a/nixos/lib/make-options-doc/mergeJSON.py
-+++ b/nixos/lib/make-options-doc/mergeJSON.py
-@@ -53,12 +53,14 @@ def convertMD(options: Dict[str, Any]) -> str:
-         '.note': 'note'
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index 6649fc41d41a..e039bc4a9b73 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -99,6 +99,14 @@ let
+ 
+   optionsNix = builtins.listToAttrs (map (o: { name = o.name; value = removeAttrs o ["name" "visible" "internal"]; }) optionsList);
+ 
++  pythonMD =
++    let
++      self = (pkgs.python3Minimal.override {
++        inherit self;
++        includeSiteCustomize = true;
++        });
++      in self.withPackages (p: [ p.mistune_2_0 ]);
++
+ in rec {
+   inherit optionsNix;
+ 
+@@ -116,17 +124,20 @@ in rec {
+ 
+   optionsJSON = pkgs.runCommand "options.json"
+     { meta.description = "List of NixOS options in JSON format";
+-      buildInputs = [
+-        pkgs.brotli
+-        (let
+-          self = (pkgs.python3Minimal.override {
+-            inherit self;
+-            includeSiteCustomize = true;
+-           });
+-         in self.withPackages (p: [ p.mistune_2_0 ]))
+-      ];
++      buildInputs = [ pkgs.brotli pythonMD ];
+       options = builtins.toFile "options.json"
+         (builtins.unsafeDiscardStringContext (builtins.toJSON optionsNix));
++      # convert markdown to docbook in its own derivation to cache the
++      # conversion results. the conversion is surprisingly expensive.
++      baseJSON =
++        if baseOptionsJSON != null
++        then
++          pkgs.runCommand "base-json-md-converted" {
++            buildInputs = [ pythonMD ];
++          } ''
++            python ${./mergeJSON.py} ${baseOptionsJSON} <(echo '{}') > $out
++          ''
++        else null;
      }
-     class Renderer(mistune.renderers.BaseRenderer):
-+        def __init__(self, path):
-+            self.path = path
-         def _get_method(self, name):
-             try:
-                 return super(Renderer, self)._get_method(name)
-             except AttributeError:
-                 def not_supported(*args, **kwargs):
--                    raise NotImplementedError("md node not supported yet", name, args, **kwargs)
-+                    raise NotImplementedError("md node not supported yet", self.path, name, args, **kwargs)
-                 return not_supported
- 
-         def text(self, text):
-@@ -166,8 +168,8 @@ def convertMD(options: Dict[str, Any]) -> str:
-         md.block.rules.append('admonition')
-     plugins.append(admonition)
- 
--    def convertString(text: str) -> str:
--        rendered = mistune.markdown(text, renderer=Renderer(), plugins=plugins)
-+    def convertString(path: str, text: str) -> str:
-+        rendered = mistune.markdown(text, renderer=Renderer(path), plugins=plugins)
-         # keep trailing spaces so we can diff the generated XML to check for conversion bugs.
-         return rendered.rstrip() + text[len(text.rstrip()):]
- 
-@@ -179,12 +181,12 @@ def convertMD(options: Dict[str, Any]) -> str:
- 
-     for (name, option) in options.items():
-         if optionIs(option, 'description', 'mdDoc'):
--            option['description'] = convertString(option['description']['text'])
-+            option['description'] = convertString(name, option['description']['text'])
-         if optionIs(option, 'example', 'literalMD'):
--            docbook = convertString(option['example']['text'])
-+            docbook = convertString(name, option['example']['text'])
-             option['example'] = { '_type': 'literalDocBook', 'text': docbook }
-         if optionIs(option, 'default', 'literalMD'):
--            docbook = convertString(option['default']['text'])
-+            docbook = convertString(name, option['default']['text'])
-             option['default'] = { '_type': 'literalDocBook', 'text': docbook }
- 
-     return options
+     ''
+       # Export list of options in different format.
+@@ -143,7 +154,7 @@ in rec {
+           else ''
+             python ${./mergeJSON.py} \
+               ${lib.optionalString warningsAreErrors "--warnings-are-errors"} \
+-              ${baseOptionsJSON} $options \
++              $baseJSON $options \
+               > $dst/options.json
+           ''
+       }
