@@ -1,17 +1,17 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nut: 2.7.4 -> 2.8.0 WIP
-Date: Wed, 27 Jul 2022 22:19:29 +0000
-Message-ID: <170930.c1197431672@nixpkgs.nixlore.dev>
-In-Reply-To: <170930@nixpkgs.nixlore.dev>
-References: <170930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems/platforms.nix: use "32" instead of "o32" for mips32 ABI
+Date: Thu, 28 Jul 2022 19:21:32 +0000
+Message-ID: <170736.c1198541713@nixpkgs.nixlore.dev>
+In-Reply-To: <170736@nixpkgs.nixlore.dev>
+References: <170736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170930#issuecomment-1197431672
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170736#issuecomment-1198541713
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just did a thing myself, and only then found yours ;D
+> Yeah Hydra will be fine.
 
-sooo, yeah, my ups works on 2.8.0, however it also needs config in upsd.conf, not ups.conf.
+[All good](https://hydra.nixos.org/build/185311909)!
