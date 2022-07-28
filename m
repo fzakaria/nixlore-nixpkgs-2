@@ -1,19 +1,26 @@
-From: "Congee" <Congee@users.noreply.github.com>
+From: "gvanstee" <gvanstee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leetcode-cli: 0.3.10 -> 0.3.11
-Date: Thu, 28 Jul 2022 20:39:29 +0000
-Message-ID: <183466.r1054722017@nixpkgs.nixlore.dev>
-In-Reply-To: <183466@nixpkgs.nixlore.dev>
-References: <183466@nixpkgs.nixlore.dev>
+Subject: Add Snowflake automatic SQL formatter
+Date: Thu, 28 Jul 2022 20:40:13 +0000
+Message-ID: <183478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183466#pullrequestreview-1054722017
-X-GitHub-Login: Congee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183478
+X-GitHub-Login: gvanstee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+I would like to automatically format SQL code when it is pushed through Github like is commonly done with `black` for Python. An auto-formatter was found at the Snowflake Labs Github website: [GitHub - Snowflake-Labs/snowsql-formatter](https://github.com/Snowflake-Labs/snowsql-formatter) 
 
-manually tested and it worked
+Can this software be added to Nix?
 
-Reviewed-by: Congee <Congee@users.noreply.github.com>
+**Metadata**
+
+* homepage URL:
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/183478
