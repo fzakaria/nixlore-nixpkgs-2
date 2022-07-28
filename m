@@ -1,35 +1,21 @@
-From: "ajs124" <git@ajs124.de>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchnextcloudapp: name -> pname
-Date: Thu, 28 Jul 2022 10:52:38 +0000
-Message-ID: <183277.patch.393f84986cba@nixpkgs.nixlore.dev>
-In-Reply-To: <183277@nixpkgs.nixlore.dev>
-References: <183277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluetuith: 0.0.3 -> 0.0.5
+Date: Thu, 28 Jul 2022 11:02:00 +0000
+Message-ID: <183200.c1197993189@nixpkgs.nixlore.dev>
+In-Reply-To: <183200@nixpkgs.nixlore.dev>
+References: <183200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183277/commits/393f84986cbafe23cd674a16d599131ff52c55fd
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183200#issuecomment-1197993189
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this way name and the storepath contain the version, which can be useful
-sometimes
+Result of `nixpkgs-review pr 183200` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit 0ce971e5d24c82fe2c95395ee9b1ae5bc14dbb5f)
----
- pkgs/build-support/fetchnextcloudapp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  1 package built:
 
-diff --git a/pkgs/build-support/fetchnextcloudapp/default.nix b/pkgs/build-support/fetchnextcloudapp/default.nix
-index 094228ad3aab..1997c80c8a15 100644
---- a/pkgs/build-support/fetchnextcloudapp/default.nix
-+++ b/pkgs/build-support/fetchnextcloudapp/default.nix
-@@ -6,7 +6,7 @@
- , patches ? [ ]
- }:
- stdenv.mkDerivation {
--  name = "nc-app-${name}";
-+  pname = "nc-app-${name}";
-   inherit version patches;
- 
-   src = fetchurl {
+- bluetuith
+
+LGTM!
