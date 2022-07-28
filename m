@@ -1,42 +1,50 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inferno: 0.10.7 -> 0.11.7
-Date: Thu, 28 Jul 2022 03:23:44 +0000
-Message-ID: <183188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inferno: 0.10.7 -> 0.11.7
+Date: Thu, 28 Jul 2022 03:23:45 +0000
+Message-ID: <183188.patch.0459614ce43c@nixpkgs.nixlore.dev>
+In-Reply-To: <183188@nixpkgs.nixlore.dev>
+References: <183188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183188/commits/0459614ce43c3713a3391a1836e77873f14166df
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/jonhoo/inferno/compare/v0.10.7...v0.11.7
-[changelog](https://github.com/jonhoo/inferno/blob/v0.11.7/CHANGELOG.md)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183188
-base-commit: 6378ca9752d03cf97d13f2ac6588c1fe29ca6939
+ pkgs/development/tools/inferno/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/inferno/default.nix b/pkgs/development/tools/inferno/default.nix
+index 9507c2fb4acd..834a32d65b5b 100644
+--- a/pkgs/development/tools/inferno/default.nix
++++ b/pkgs/development/tools/inferno/default.nix
+@@ -2,15 +2,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "inferno";
+-  version = "0.10.7";
++  version = "0.11.7";
+ 
+   # github version doesn't have a Cargo.lock
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "0bzrwa87j56sv03frl0lp6izfxsldn0692g2vpwfndhrsm0gy8z9";
++    sha256 = "sha256-HZBCLgWC9yEo3lY7If18SILKZV3rwHv7FBVdumiTbJg=";
+   };
+ 
+-  cargoSha256 = "1dvk1y1afqlmmqqdm91lg2wvny5q47yfjvmjzaryk2ic1s6g17b1";
++  cargoSha256 = "sha256-upO+G9569NXFuc2vpxR6E4nxJqCjg+RMlxV7oKb7v1E=";
+ 
+   # these tests depend on a patched version of flamegraph which is included in
+   # the github repository as a submodule, but absent from the crates version
+@@ -19,6 +19,8 @@ rustPlatform.buildRustPackage rec {
+     "--skip=collapse::dtrace::tests::test_collapse_multi_dtrace_simple"
+     "--skip=collapse::perf::tests::test_collapse_multi_perf"
+     "--skip=collapse::perf::tests::test_collapse_multi_perf_simple"
++    "--skip=collapse::perf::tests::test_multiple_skip_after"
++    "--skip=collapse::perf::tests::test_one_skip_after"
+   ];
+ 
+   meta = with lib; {
