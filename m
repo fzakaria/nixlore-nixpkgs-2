@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qdigidoc: 4.2.11 -> 4.2.12
-Date: Thu, 28 Jul 2022 10:05:30 +0000
-Message-ID: <182767.merged.1659002730@nixpkgs.nixlore.dev>
-In-Reply-To: <182767@nixpkgs.nixlore.dev>
-References: <182767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mdutils: init at 1.4.0
+Date: Thu, 28 Jul 2022 10:18:24 +0000
+Message-ID: <182634.rc932040128@nixpkgs.nixlore.dev>
+In-Reply-To: <182634.rc931733905@nixpkgs.nixlore.dev>
+References: <182634@nixpkgs.nixlore.dev> <182634.rc931733905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182767
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182634#discussion_r932040128
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 826de2e2cc5c3a7de19efae8288b8cf87b92479d.
+> diff --git a/pkgs/development/python-modules/mdutils/default.nix b/pkgs/development/python-modules/mdutils/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-regIrMWbGmW574dfojxZFJoivpaqOpN1I6YsqLEp8BM=";
+> +  };
+> +
+> +  checkPhase = ''
+> +    python -m unittest discover
+> +  '';
+
+Makes sense. I completely forgot about PyPy.
