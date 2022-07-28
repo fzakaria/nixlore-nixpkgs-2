@@ -1,15 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "arbv" <arbv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/logiops init
-Date: Wed, 27 Jul 2022 03:30:34 +0000
-Message-ID: <124158.c1196224457@nixpkgs.nixlore.dev>
-In-Reply-To: <124158@nixpkgs.nixlore.dev>
-References: <124158@nixpkgs.nixlore.dev>
+Subject: Re: Support Clover as a boot loader
+Date: Thu, 28 Jul 2022 18:41:58 +0000
+Message-ID: <124132.c1198507297@nixpkgs.nixlore.dev>
+In-Reply-To: <124132@nixpkgs.nixlore.dev>
+References: <124132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124158#issuecomment-1196224457
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124132#issuecomment-1198507297
+X-GitHub-Login: arbv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #165936 for basic packaging. @s1341 #167388 would give you the module as well.
+It is possible to install Clover manually and then [chainload sytemd-boot](https://wiki.archlinux.org/title/Clover#chainload_systemd-boot) (which is natively supported by NixOS).
