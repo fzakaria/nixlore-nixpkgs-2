@@ -1,26 +1,21 @@
-From: "gvanstee" <gvanstee@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add Snowflake automatic SQL formatter
-Date: Thu, 28 Jul 2022 20:40:13 +0000
-Message-ID: <183478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: 0.8.0 -> 0.8.1
+Date: Thu, 28 Jul 2022 20:40:52 +0000
+Message-ID: <183474.r1054724393@nixpkgs.nixlore.dev>
+In-Reply-To: <183474@nixpkgs.nixlore.dev>
+References: <183474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183478
-X-GitHub-Login: gvanstee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183474#pullrequestreview-1054724393
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-I would like to automatically format SQL code when it is pushed through Github like is commonly done with `black` for Python. An auto-formatter was found at the Snowflake Labs Github website: [GitHub - Snowflake-Labs/snowsql-formatter](https://github.com/Snowflake-Labs/snowsql-formatter) 
+Approved.
 
-Can this software be added to Nix?
+0.8.1 is just tiny simple commit on top of 0.8.0 on something I doubt anyone is using for us, so sure.
 
-**Metadata**
+(Let's wait for ofborg though, it's got some work with this pulling in a new linux image...)
 
-* homepage URL:
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/183478
+Reviewed-by: martinetd <martinetd@users.noreply.github.com>
