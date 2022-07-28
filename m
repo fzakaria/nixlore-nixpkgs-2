@@ -1,27 +1,27 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] somebar: init at 1.0.0
-Date: Thu, 28 Jul 2022 14:22:18 +0000
-Message-ID: <183164.rc932282562@nixpkgs.nixlore.dev>
-In-Reply-To: <183164.patch.f6c7c8ca99e0@nixpkgs.nixlore.dev>
-References: <183164@nixpkgs.nixlore.dev> <183164.patch.f6c7c8ca99e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fvwm3: init at 1.0.4
+Date: Thu, 28 Jul 2022 14:22:43 +0000
+Message-ID: <183209.rc932283092@nixpkgs.nixlore.dev>
+In-Reply-To: <183209.patch.2617a006997e@nixpkgs.nixlore.dev>
+References: <183209@nixpkgs.nixlore.dev> <183209.patch.2617a006997e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183164#discussion_r932282562
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183209#discussion_r932283092
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/somebar/default.nix b/pkgs/applications/misc/somebar/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/nixos/modules/services/x11/window-managers/fvwm2.nix b/nixos/modules/services/x11/window-managers/fvwm2.nix
+> @@ -3,17 +3,17 @@
 > [...]
-> +  prePatch = "cp ${configFile} src/config.hpp";
-> +
-> +  meta = with lib; {
-> +    homepage = "https://git.sr.ht/~raphi/somebar";
-> +    description = "dwm-like bar for dwl";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ magnouvean ];
-> +    platforms = platforms.all;
+>  {
+>  
+>    ###### interface
+>  
+>    options = {
+> -    services.xserver.windowManager.fvwm = {
+> -      enable = mkEnableOption "Fvwm window manager";
+> +    services.xserver.windowManager.fvwm2 = {
 
-I don't think that's needed if you're not restricting the platforms.
+Does this mean that existing configurations using `services.xserver.windowManager.fvwm` will need to be updated?
