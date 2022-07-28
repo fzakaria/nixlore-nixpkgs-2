@@ -1,32 +1,26 @@
-From: "Ross Light" <ross@zombiezen.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Remove proxyVendor
-Date: Thu, 28 Jul 2022 22:50:59 +0000
-Message-ID: <183514.patch.17aacedbbe87@nixpkgs.nixlore.dev>
-In-Reply-To: <183514@nixpkgs.nixlore.dev>
-References: <183514@nixpkgs.nixlore.dev>
+Subject: heisenbridge, mautrix-telegram don't build after staging-next merge
+Date: Thu, 28 Jul 2022 22:52:15 +0000
+Message-ID: <183515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183514/commits/17aacedbbe879d29561d344349b993b777c3044e
-X-GitHub-Login: zombiezen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183515
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ghz/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+`nix-build https://github.com/nixos/nixpkgs/archive/master.tar.gz -A heisenbridge`
 
-diff --git a/pkgs/tools/networking/ghz/default.nix b/pkgs/tools/networking/ghz/default.nix
-index 4cfd319b9339..ddbb33ceceed 100644
---- a/pkgs/tools/networking/ghz/default.nix
-+++ b/pkgs/tools/networking/ghz/default.nix
-@@ -11,8 +11,7 @@ buildGoModule rec {
-     sha256 = "sha256-5l2PeN+VxTaORAkmAfI9TCGd4W6y8BFs/eY4T9nYJuc=";
-   };
- 
--  proxyVendor = true;
--  vendorSha256 = "sha256-R1OB4jTmyyS2O91vqSNjmSA19KutHzPLcLQ7R7tCsIA=";
-+  vendorSha256 = "sha256-qZD+qxjjFgyQDtjOQcilS4w2sS9I+7iCK2/ThaAJTy4=";
- 
-   subPackages = [ "cmd/ghz" "cmd/ghz-web" ];
- 
+`nix-build https://github.com/nixos/nixpkgs/archive/master.tar.gz -A mautrix-telegram`
+
+currently fail because dependencies (mautrix and asyncpg) were upgraded and now don't match the version requirements.
+
+This has been a problem many times in the past.
+
+I know the python maintainers are working hard to keep everything updated, but it also gives a very bad user experience (broken master, slowly updating channels) when packages are broken because of regular (automated?) python updates.
+
+There clearly needs to be better tooling that allows "fearless updates" without breaking packages with version constraint mismatches.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/183515
