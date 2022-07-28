@@ -1,41 +1,78 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "Francesco Zanini" <francesco@zanini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgbackrest: init at 2.41
-Date: Thu, 28 Jul 2022 19:46:47 +0000
-Message-ID: <183465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgbackrest: init at 2.41
+Date: Thu, 28 Jul 2022 19:46:48 +0000
+Message-ID: <183465.patch.d72eb969b070@nixpkgs.nixlore.dev>
+In-Reply-To: <183465@nixpkgs.nixlore.dev>
+References: <183465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183465/commits/d72eb969b070d8b3e6bfaba908577aa7656d197b
 X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://pgbackrest.org/ -- _Reliable PostgreSQL Backup & Restore_
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183465
-base-commit: d5f444efab68de34e9b362a4c71844fa0eaf5246
+ pkgs/tools/backup/pgbackrest/default.nix | 39 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/tools/backup/pgbackrest/default.nix
+
+diff --git a/pkgs/tools/backup/pgbackrest/default.nix b/pkgs/tools/backup/pgbackrest/default.nix
+new file mode 100644
+index 000000000000..7e66c4fb8d4e
+--- /dev/null
++++ b/pkgs/tools/backup/pgbackrest/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, postgresql
++, openssl
++, lz4
++, bzip2
++, libxml2
++, zlib
++, zstd
++, libyaml
++}:
++stdenv.mkDerivation rec {
++  pname = "pgbackrest";
++  version = "2.41";
++
++  src = fetchFromGitHub {
++    owner = "pgbackrest";
++    repo = "pgbackrest";
++    rev = "release/${version}";
++    sha256 = "sha256-AaFctLXhzq3Wk+KjxskxazpNEX7UAmXeiJxhYXYwksk=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ postgresql openssl lz4 bzip2 libxml2 zlib zstd libyaml ];
++
++  postUnpack = ''
++    sourceRoot+=/src
++  '';
++
++  meta = with lib; {
++    description = "Reliable PostgreSQL backup & restore";
++    homepage = "https://pgbackrest.org/";
++    changelog = "https://github.com/pgbackrest/pgbackrest/releases";
++    license = licenses.mit;
++    maintainers = with maintainers; [ zaninime ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 225b1b7818b5..2626fe39fa51 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7551,6 +7551,8 @@ with pkgs;
+ 
+   pgf_graphics = callPackage ../tools/graphics/pgf { };
+ 
++  pgbackrest = callPackage ../tools/backup/pgbackrest { };
++
+   pgformatter = callPackage ../development/tools/pgformatter { };
+ 
+   pgloader = callPackage ../development/tools/pgloader { };
