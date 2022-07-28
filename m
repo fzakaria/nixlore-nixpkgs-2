@@ -1,16 +1,15 @@
-From: "CollinDewey" <CollinDewey@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] p3x-onenote: 2020.10.111 -> 2022.4.127
-Date: Thu, 28 Jul 2022 11:58:41 +0000
-Message-ID: <177228.c1198044845@nixpkgs.nixlore.dev>
-In-Reply-To: <177228@nixpkgs.nixlore.dev>
-References: <177228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oraclejdk14: Removed as it's end of life since 09/2020
+Date: Thu, 28 Jul 2022 13:02:16 +0000
+Message-ID: <177232.c1198111286@nixpkgs.nixlore.dev>
+In-Reply-To: <177232@nixpkgs.nixlore.dev>
+References: <177232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177228#issuecomment-1198044845
-X-GitHub-Login: CollinDewey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177232#issuecomment-1198111286
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-p3x-onenote has a new update [v2022.10.109](https://github.com/patrikx3/onenote/releases/tag/v2022.10.109).
-According to the change log, it only seems to be a minor update, so I don't expect anything will break, however I have not tried it.
+Please grep for the attribute you're removing and take care of the remaining occurrences.
