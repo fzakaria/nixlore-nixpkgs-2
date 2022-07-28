@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] chia: 1.3.1 -> 1.5.0
-Date: Thu, 28 Jul 2022 13:24:47 +0000
-Message-ID: <183100.rc932214768@nixpkgs.nixlore.dev>
-In-Reply-To: <183100.patch.54cfd78d0a25@nixpkgs.nixlore.dev>
-References: <183100@nixpkgs.nixlore.dev> <183100.patch.54cfd78d0a25@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jul 2022 13:29:09 +0000
+Message-ID: <183100.rc932219872@nixpkgs.nixlore.dev>
+In-Reply-To: <183100.rc932214768@nixpkgs.nixlore.dev>
+References: <183100@nixpkgs.nixlore.dev> <183100.rc932214768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183100#discussion_r932214768
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183100#discussion_r932219872
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Rust crate & wheel with consensus code";
 > +    homepage = "https://www.chia.net/";
 
-Could we link to something specific to this package instead of the super generic homepage?
+Not really. It's first-party and very generic. There's the [GH page](https://github.com/Chia-Network/chia_rs/), but all it says is:
+
+> This cargo workspace contains code useful for working with the Chia network.
+>
+> It contains a rust crate chia (here), a python wheel api chia_rs (in wheel), and web assembly (in wasm).
