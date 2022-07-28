@@ -1,23 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system.autoUpgrade: add boot option
-Date: Thu, 28 Jul 2022 13:21:42 +0000
-Message-ID: <183307.rc932210861@nixpkgs.nixlore.dev>
-In-Reply-To: <183307.patch.8457d9277a53@nixpkgs.nixlore.dev>
-References: <183307@nixpkgs.nixlore.dev> <183307.patch.8457d9277a53@nixpkgs.nixlore.dev>
+Subject: Re: Steam Unpack runtime failed
+Date: Thu, 28 Jul 2022 13:26:05 +0000
+Message-ID: <183315.c1198139563@nixpkgs.nixlore.dev>
+In-Reply-To: <183315@nixpkgs.nixlore.dev>
+References: <183315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183307#discussion_r932210861
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183315#issuecomment-1198139563
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -21,6 +21,17 @@ in {
->          '';
->        };
->  
-> +      target = mkOption {
-> +        type = types.str;
-
-I think this option should be of type `types.enum ["boot" "switch"]` or something.
+I guess this issue affects only NixOS stable, I'm on unstable and Steam launches fine (Plasma Wayland).
