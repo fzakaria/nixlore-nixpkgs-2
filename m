@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: graphical-session.target doesn't always start when running wayland sessions
-Date: Wed, 27 Jul 2022 16:10:32 +0000
-Message-ID: <169143.c1196961413@nixpkgs.nixlore.dev>
-In-Reply-To: <169143@nixpkgs.nixlore.dev>
-References: <169143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.frozendict: 2.3.1 -> 2.3.2
+Date: Thu, 28 Jul 2022 02:12:58 +0000
+Message-ID: <169519.c1197571190@nixpkgs.nixlore.dev>
+In-Reply-To: <169519@nixpkgs.nixlore.dev>
+References: <169519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169143#issuecomment-1196961413
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169519#issuecomment-1197571190
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm just trying to wrap my head around all the different parts :sweat_smile: , it definitely seems like it's over complicated and there should be a cleaner way to do this that's easier to reason about.
+addressed by #181620
