@@ -1,15 +1,18 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "tlaurion" <tlaurion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.gitlab-runner: support runner description
-Date: Thu, 28 Jul 2022 15:17:41 +0000
-Message-ID: <170396.c1198298157@nixpkgs.nixlore.dev>
-In-Reply-To: <170396@nixpkgs.nixlore.dev>
-References: <170396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] powerpc64*: use --with-long-double-format=ieee
+Date: Thu, 28 Jul 2022 19:32:09 +0000
+Message-ID: <170215.c1198550582@nixpkgs.nixlore.dev>
+In-Reply-To: <170215@nixpkgs.nixlore.dev>
+References: <170215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170396#issuecomment-1198298157
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170215#issuecomment-1198550582
+X-GitHub-Login: tlaurion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this broke the unregistering, e.g., the runners are never removed when you use description instead of name. currently investigating.
+> The main reason I haven't tried coreboot on my powerpc64le machines yet is how awkward it is to develop -- or even experiment with -- bootloaders without an Arctic Tern.
+
+@amjoseph-nixpkgs : firmware images can be tested without flashing from OpenBMC on Talos II:
+https://docs.dasharo.com/variants/talos_2/installation-manual/#testing-firmware-images-without-flashing
