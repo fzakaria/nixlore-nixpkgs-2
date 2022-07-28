@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kapp: 0.46.0 -> 0.50.0
-Date: Thu, 28 Jul 2022 17:50:50 +0000
-Message-ID: <183413.patch.a09f5ef10a64@nixpkgs.nixlore.dev>
-In-Reply-To: <183413@nixpkgs.nixlore.dev>
-References: <183413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gping: 1.3.1 -> 1.3.2
+Date: Thu, 28 Jul 2022 17:52:07 +0000
+Message-ID: <183324.merged.1659030727@nixpkgs.nixlore.dev>
+In-Reply-To: <183324@nixpkgs.nixlore.dev>
+References: <183324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183413/commits/a09f5ef10a645f9812e1a4a4daef1124b0cbf6ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183324
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/kapp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/kapp/default.nix b/pkgs/tools/networking/kapp/default.nix
-index f8aab394700d..260b1109f9de 100644
---- a/pkgs/tools/networking/kapp/default.nix
-+++ b/pkgs/tools/networking/kapp/default.nix
-@@ -1,13 +1,13 @@
- { lib, buildGoModule, fetchFromGitHub, installShellFiles }:
- buildGoModule rec {
-   pname = "kapp";
--  version = "0.46.0";
-+  version = "0.50.0";
- 
-   src = fetchFromGitHub {
-     owner = "vmware-tanzu";
-     repo = "carvel-kapp";
-     rev = "v${version}";
--    sha256 = "sha256-Z0BjwzTdKHAeETHya6M5OcsIIY//y6dDbbyZe/irCAY=";
-+    sha256 = "sha256-rNn3CgqOCHe8rTQGM6SscYhX9rR6MBWRs9xdoOWXPIo=";
-   };
- 
-   vendorSha256 = null;
+Merged into master as 15eb2e68168845a499c6803e8a03e865f6b106a6.
