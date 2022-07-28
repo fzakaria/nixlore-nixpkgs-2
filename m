@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xserver: fix cross-compilation
-Date: Wed, 20 Jul 2022 18:37:10 +0000
-Message-ID: <175058.merged.1658342230@nixpkgs.nixlore.dev>
-In-Reply-To: <175058@nixpkgs.nixlore.dev>
-References: <175058@nixpkgs.nixlore.dev>
+Subject: Re: Expressions using `builtins.fromTOML` + `builtins.readFile` can't be evaluated on the installer image.
+Date: Thu, 28 Jul 2022 07:34:18 +0000
+Message-ID: <175125.c1197775302@nixpkgs.nixlore.dev>
+In-Reply-To: <175125@nixpkgs.nixlore.dev>
+References: <175125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175058
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175125#issuecomment-1197775302
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2503667ddc9a9e19ede80ad572cab1e01ba8f64f.
+https://github.com/NixOS/nixpkgs/pull/182980 will fix this for Cargo lockfiles.  I don't know if there are other uses of `fromTOML` in Nixpkgs we'd also need to evaluate.
