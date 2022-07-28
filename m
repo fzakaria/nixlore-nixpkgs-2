@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages*.xmm7360-pci: drop
-Date: Thu, 28 Jul 2022 10:18:01 +0000
-Message-ID: <183273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages*.xmm7360-pci: drop
+Date: Thu, 28 Jul 2022 10:18:02 +0000
+Message-ID: <183273.patch.8687bf7e9c2a@nixpkgs.nixlore.dev>
+In-Reply-To: <183273@nixpkgs.nixlore.dev>
+References: <183273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183273/commits/8687bf7e9c2aa523d11fccd3a731a452a34a9315
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +18,59 @@ https://github.com/torvalds/linux/commit/1f52d7b622854b8bd7a1be3de095ca2e1f77098
 
 There's few reason to still ship this out-of-tree kernel module, which
 broke whenever the laptop was suspended anyways.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183273
-base-commit: 826de2e2cc5c3a7de19efae8288b8cf87b92479d
+ .../os-specific/linux/xmm7360-pci/default.nix | 31 -------------------
+ pkgs/top-level/linux-kernels.nix              |  2 +-
+ 2 files changed, 1 insertion(+), 32 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/xmm7360-pci/default.nix
+
+diff --git a/pkgs/os-specific/linux/xmm7360-pci/default.nix b/pkgs/os-specific/linux/xmm7360-pci/default.nix
+deleted file mode 100644
+index 435ff94afb76..000000000000
+--- a/pkgs/os-specific/linux/xmm7360-pci/default.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, kernel, perl, bc, breakpointHook }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "xmm7360-pci";
+-  version = "unstable-2021-07-19";
+-
+-  src = fetchFromGitHub {
+-    owner = "xmm7360";
+-    repo = "xmm7360-pci";
+-    rev = "7086b80bb609180b1b89fb478751e5e8414ab64f";
+-    sha256 = "1wdb0phqg9rj9g9ycqdya0m7lx24kzjlh25yw0ifp898ddxrrr0c";
+-  };
+-
+-  makeFlags = kernel.makeFlags ++ [
+-    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+-    "INSTALL_MOD_PATH=${placeholder "out"}"
+-  ];
+-
+-  nativeBuildInputs = kernel.moduleBuildDependencies;
+-  installFlags = [ "DEPMOD=true" ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/xmm7360/xmm7360-pci";
+-    description = "PCI driver for Fibocom L850-GL modem based on Intel XMM7360 modem";
+-    downloadPage = "https://github.com/xmm7360/xmm7360-pci";
+-    license = licenses.isc;
+-    maintainers = with maintainers; [ flokli hexa ];
+-    platforms = platforms.linux;
+-    broken = kernel.kernelOlder "4.10" || kernel.kernelAtLeast "5.14";
+-  };
+-}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 5f0463572e3e..3c863e637fcd 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -483,7 +483,7 @@ in {
+ 
+     x86_energy_perf_policy = callPackage ../os-specific/linux/x86_energy_perf_policy { };
+ 
+-    xmm7360-pci = callPackage ../os-specific/linux/xmm7360-pci { };
++    xmm7360-pci = throw "Support for 7360 was added to the iosm mainline kernel module";
+ 
+     xone = if lib.versionAtLeast kernel.version "5.4" then callPackage ../os-specific/linux/xone { } else null;
+ 
