@@ -1,50 +1,44 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] pythonPackage.liblarch: 3.0.1 -> 3.2.0
-Date: Thu, 28 Jul 2022 21:36:46 +0000
-Message-ID: <183493.patch.f7f301f0fb36@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] spire: 1.3.1 -> 1.3.3
+Date: Thu, 28 Jul 2022 21:36:47 +0000
+Message-ID: <183493.patch.98d75d6d58fd@nixpkgs.nixlore.dev>
 In-Reply-To: <183493@nixpkgs.nixlore.dev>
 References: <183493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/f7f301f0fb36c72f22d34aa2f58d31b5178c7dfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/98d75d6d58fdb9237d7888ee04348bb9353047ca
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fix tests adding buildInputs with gtk3
 ---
- pkgs/development/python-modules/liblarch/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/security/spire/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/liblarch/default.nix b/pkgs/development/python-modules/liblarch/default.nix
-index 957d37f2176a..3700ebb85dde 100644
---- a/pkgs/development/python-modules/liblarch/default.nix
-+++ b/pkgs/development/python-modules/liblarch/default.nix
-@@ -10,7 +10,7 @@
- }:
+diff --git a/pkgs/tools/security/spire/default.nix b/pkgs/tools/security/spire/default.nix
+index 42ea0fc8763d..0ddd6d4db722 100644
+--- a/pkgs/tools/security/spire/default.nix
++++ b/pkgs/tools/security/spire/default.nix
+@@ -2,7 +2,7 @@
  
- buildPythonPackage rec {
--  version = "3.0.1";
-+  version = "3.2.0";
-   pname = "liblarch";
-   disabled = pythonOlder "3.5.0";
+ buildGoModule rec {
+   pname = "spire";
+-  version = "1.3.1";
++  version = "1.3.3";
  
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "getting-things-gnome";
-     repo = "liblarch";
+   outputs = [ "out" "agent" "server" ];
+ 
+@@ -10,10 +10,10 @@ buildGoModule rec {
+     owner = "spiffe";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "0xv2mfvyzipbny3iz8vll77wsqxfwh28xj6bj1ff0l452waph45m";
-+    sha256 = "sha256-A2qChe2z6rAhjRVX5VoHQitebf/nMATdVZQgtlquuYg=";
+-    sha256 = "sha256-8LDdHChCTSpepwTMg2hUvQ6ZDoqaZt9QeKrBgfIOLx8=";
++    sha256 = "sha256-hkmmNY0L7yMH1DoPKHUq6F2lWpKnGj6Ftni8E+jIfH4=";
    };
  
-   checkInputs = [
-@@ -26,6 +26,8 @@ buildPythonPackage rec {
-     gtk3
-   ];
+-  vendorSha256 = "sha256-QgPDhUu5uCkmC6L5UKtnz/wt/M1rERxc5nXmVVPtRKY=";
++  vendorSha256 = "sha256-sjR8HCEBWj4BAIMeYkQZqzuOVL3PDG7ELpRo8K5wn1A=";
  
-+  buildInputs = [ gtk3 ];
-+
-   propagatedBuildInputs = [
-     pygobject3
-   ];
+   subPackages = [ "cmd/spire-agent" "cmd/spire-server" ];
+ 
