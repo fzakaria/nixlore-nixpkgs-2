@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS kernel panic in 21.05
-Date: Fri, 22 Jul 2022 13:36:29 +0000
-Message-ID: <134914.closed.1658496989@nixpkgs.nixlore.dev>
-In-Reply-To: <134914@nixpkgs.nixlore.dev>
-References: <134914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] psst: init at 318e069
+Date: Thu, 28 Jul 2022 04:16:31 +0000
+Message-ID: <134921.c1197638144@nixpkgs.nixlore.dev>
+In-Reply-To: <134921@nixpkgs.nixlore.dev>
+References: <134921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134914
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134921#issuecomment-1197638144
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+psst is now in nixpkgs
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/audio/psst/default.nix
