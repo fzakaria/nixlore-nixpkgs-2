@@ -1,23 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deploy-rs: init 2022-05-26
-Date: Thu, 28 Jul 2022 08:32:46 +0000
-Message-ID: <182950.rc931934729@nixpkgs.nixlore.dev>
-In-Reply-To: <182950.rc931307491@nixpkgs.nixlore.dev>
-References: <182950@nixpkgs.nixlore.dev> <182950.rc931307491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k6: 0.38.3 -> 0.39.0
+Date: Thu, 28 Jul 2022 08:35:09 +0000
+Message-ID: <182772.rc931937069@nixpkgs.nixlore.dev>
+In-Reply-To: <182772.rc928556555@nixpkgs.nixlore.dev>
+References: <182772@nixpkgs.nixlore.dev> <182772.rc928556555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182950#discussion_r931934729
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182772#discussion_r931937069
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/deploy-rs/default.nix b/pkgs/tools/package-management/deploy-rs/default.nix
-> @@ -0,0 +1,24 @@
-> +{ stdenv, lib, fetchFromGitHub, rustPlatform, CoreServices, SystemConfiguration }:
+> diff --git a/pkgs/development/tools/k6/default.nix b/pkgs/development/tools/k6/default.nix
+> @@ -1,26 +1,34 @@
+> [...]
+> +  nativeBuildInputs = [ installShellFiles ];
 > +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "deploy-rs-unstable";
-> +  version = "2022-05-26";
+>    doInstallCheck = true;
+>    installCheckPhase = ''
+>      $out/bin/k6 version | grep ${version} > /dev/null
+>    '';
+>  
+> +  postInstall = ''
 
-Thanks, I'll make sure to fix this upon the next version bump
+Thanks @smancill @Mic92, will keep in mind to refactor my packages.
