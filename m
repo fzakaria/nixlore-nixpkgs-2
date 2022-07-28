@@ -1,15 +1,36 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundletool: init at 1.11.0
-Date: Thu, 28 Jul 2022 03:01:56 +0000
-Message-ID: <183043.merged.1658977316@nixpkgs.nixlore.dev>
-In-Reply-To: <183043@nixpkgs.nixlore.dev>
-References: <183043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciftilib: init at 1.6.0
+Date: Thu, 28 Jul 2022 03:09:51 +0000
+Message-ID: <183005.r1053433020@nixpkgs.nixlore.dev>
+In-Reply-To: <183005@nixpkgs.nixlore.dev>
+References: <183005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183043
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183005#pullrequestreview-1053433020
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98a98b29134fc00241cae14ca4cc2fff5e7ef4ef.
+Changes requested.
+
+Boost is part of the public interface, it should be part of `buildInputs`.
+``` sh
+[nix-shell:~/.cache/nixpkgs-review/pr-183005]$ rg boost results/ciftilib/include/
+results/ciftilib/include/CiftiLib/Common/BinaryFile.h
+31:#include "boost/shared_ptr.hpp"
+82:        boost::shared_ptr<ImplInterface> m_impl;
+
+results/ciftilib/include/CiftiLib/CiftiFile.h
+37:#include "boost/shared_ptr.hpp"
+129:        boost::shared_ptr<WriteImplInterface> m_writingImpl;//this will be equal to m_readingImpl when non-null
+130:        boost::shared_ptr<ReadImplInterface> m_readingImpl;
+
+results/ciftilib/include/CiftiLib/Cifti/CiftiXML.h
+41:#include "boost/shared_ptr.hpp"
+102:        std::vector<boost::shared_ptr<CiftiMappingType> > m_indexMaps;
+
+results/ciftilib/include/CiftiLib/Nifti/NiftiHeader.h
+36:#include "boost/shared_ptr.hpp"
+50:        std::vector<boost::shared_ptr<NiftiExtension> > m_extensions;//allow direct access to the extensions
+```
