@@ -1,36 +1,17 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.duecredit: Enable more tests
-Date: Thu, 28 Jul 2022 04:54:49 +0000
-Message-ID: <183211.patch.f46a5f0ba0ba@nixpkgs.nixlore.dev>
-In-Reply-To: <183211@nixpkgs.nixlore.dev>
-References: <183211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inferno: 0.10.7 -> 0.11.7
+Date: Thu, 28 Jul 2022 04:59:46 +0000
+Message-ID: <183188.r1053485699@nixpkgs.nixlore.dev>
+In-Reply-To: <183188@nixpkgs.nixlore.dev>
+References: <183188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183211/commits/f46a5f0ba0ba755f15d5a5fc86f3260f1b14d504
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183188#pullrequestreview-1053485699
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/duecredit/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/duecredit/default.nix b/pkgs/development/python-modules/duecredit/default.nix
-index dfbfe9b183de..249f71c67dca 100644
---- a/pkgs/development/python-modules/duecredit/default.nix
-+++ b/pkgs/development/python-modules/duecredit/default.nix
-@@ -26,7 +26,12 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [ citeproc-py requests setuptools six ];
- 
-   checkInputs = [ contextlib2 pytest pytestCheckHook vcrpy ];
--  disabledTests = [ "test_io" ];
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  pythonImportsCheck = [ "duecredit" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/duecredit/duecredit";
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
