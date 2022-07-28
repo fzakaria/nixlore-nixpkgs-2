@@ -1,60 +1,39 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] ares: 128 -> 129
-Date: Thu, 28 Jul 2022 21:36:41 +0000
-Message-ID: <183493.patch.dd91058dd6c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python310Packages.pudb: 2022.1.1 -> 2022.1.2
+Date: Thu, 28 Jul 2022 21:36:42 +0000
+Message-ID: <183493.patch.40d72b38c5eb@nixpkgs.nixlore.dev>
 In-Reply-To: <183493@nixpkgs.nixlore.dev>
 References: <183493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/dd91058dd6c33aab8de94bc206c6f836ccafdb2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/40d72b38c5eb2cf79ad2a53dc23a177582674caa
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/bsnes/ares/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pudb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/emulators/bsnes/ares/default.nix b/pkgs/applications/emulators/bsnes/ares/default.nix
-index 4cc449ee49f4..9935e51740a1 100644
---- a/pkgs/applications/emulators/bsnes/ares/default.nix
-+++ b/pkgs/applications/emulators/bsnes/ares/default.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/development/python-modules/pudb/default.nix b/pkgs/development/python-modules/pudb/default.nix
+index 406d81e15bb0..c135b0b5ccf2 100644
+--- a/pkgs/development/python-modules/pudb/default.nix
++++ b/pkgs/development/python-modules/pudb/default.nix
+@@ -13,14 +13,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "ares";
--  version = "128";
-+  version = "129";
+ buildPythonPackage rec {
+   pname = "pudb";
+-  version = "2022.1.1";
++  version = "2022.1.2";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "ares-emulator";
-     repo = "ares";
-     rev = "v${version}";
--    sha256 = "sha256-Ojf1kyColBK0S3DwXjGaAZSl0ljhgiXkfKC11BL2fEc=";
-+    hash = "sha256-prfvoGtbnsl/1ahx98jBOgT64W566GoUtE8rIOF7lYc=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-2zvdZkI8nSkHTBwsSfyyJL0Nbwgxn+0bTn6taDkUCD8=";
++    hash = "sha256-a4OrgFvdtTcQEJaQoiN+mL+DwLOgADPFF8319qj6Rw0=";
    };
  
-   patches = [
-@@ -56,18 +56,18 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   makeFlags = [
--    "-C desktop-ui"
-+    "hiro=gtk3"
-     "local=false"
-     "openmp=true"
--    "hiro=gtk3"
-     "prefix=$(out)"
-+    "-C desktop-ui"
-   ];
- 
-   meta = with lib; {
-     homepage = "https://ares.dev";
-     description = "Open-source multi-system emulator with a focus on accuracy and preservation";
-     license = licenses.isc;
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = with maintainers; [ Madouura AndersonTorres ];
-     platforms = platforms.linux;
-   };
- }
+   propagatedBuildInputs = [
