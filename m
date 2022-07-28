@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wf-recorder: Remove myself and CrazedProgrammer as maintainers
-Date: Thu, 28 Jul 2022 20:53:12 +0000
-Message-ID: <181846.merged.1659041592@nixpkgs.nixlore.dev>
-In-Reply-To: <181846@nixpkgs.nixlore.dev>
-References: <181846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 5.50.0 -> 5.51.0
+Date: Thu, 28 Jul 2022 20:56:19 +0000
+Message-ID: <181805.c1198623301@nixpkgs.nixlore.dev>
+In-Reply-To: <181805@nixpkgs.nixlore.dev>
+References: <181805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181846
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181805#issuecomment-1198623301
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab0794b1ae2756411d176dd5b82843a4ae56fe6e.
+Versions [5.51.1](https://github.com/signalapp/Signal-Desktop/releases/tag/v5.51.1) and [5.52.0](https://github.com/signalapp/Signal-Desktop/releases/tag/v5.52.0) have been published in the meantime, so you might consider updating your pr once again.
