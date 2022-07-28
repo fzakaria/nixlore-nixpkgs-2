@@ -1,43 +1,50 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hedgedoc-cli: fix `installPhase`
-Date: Thu, 28 Jul 2022 17:17:34 +0000
-Message-ID: <183398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hedgedoc-cli: fix `installPhase`, use `makeWrapper`.
+Date: Thu, 28 Jul 2022 17:17:35 +0000
+Message-ID: <183398.patch.15e28e03bd00@nixpkgs.nixlore.dev>
+In-Reply-To: <183398@nixpkgs.nixlore.dev>
+References: <183398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183398/commits/15e28e03bd00376ee822b5977e5f7b7435a1d5cd
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using the `hedgedoc-cli` script, it requires `jq`, `wget` and `curl`.
-
-We need to make those derivation available in the script by using `makeWrapper`.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183398
-base-commit: 6662f40c2492c56554aed6c26ed314e3dd695029
+ pkgs/tools/admin/hedgedoc-cli/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/admin/hedgedoc-cli/default.nix b/pkgs/tools/admin/hedgedoc-cli/default.nix
+index 8f68e50ebcf8..0af64919e746 100644
+--- a/pkgs/tools/admin/hedgedoc-cli/default.nix
++++ b/pkgs/tools/admin/hedgedoc-cli/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, wget, jq, curl }:
++{ lib, stdenv, fetchFromGitHub, makeWrapper, wget, jq, curl }:
+ 
+ let
+   version = "1.0";
+@@ -14,15 +14,16 @@ stdenv.mkDerivation {
+     sha256 = "uz+lkRRUTRr8WR295esNEbgjlZ/Em7mBk6Nx0BWLfg4=";
+   };
+ 
+-  buildInputs = [
+-    wget
+-    jq
+-    curl
++  nativeBuildInputs = [
++    makeWrapper
+   ];
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -Dm0755 -t $out/bin $src/bin/codimd
++    mkdir -p $out/bin
++    cp $src/bin/codimd $out/bin
++    wrapProgram $out/bin/codimd \
++      --prefix PATH : ${lib.makeBinPath [ jq wget curl ]}
+     ln -s $out/bin/codimd $out/bin/hedgedoc-cli
+     runHook postInstall
+   '';
