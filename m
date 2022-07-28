@@ -1,27 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vte: fix cross
-Date: Thu, 28 Jul 2022 13:39:43 +0000
-Message-ID: <183278.rc932232376@nixpkgs.nixlore.dev>
-In-Reply-To: <183278.rc932227135@nixpkgs.nixlore.dev>
-References: <183278@nixpkgs.nixlore.dev> <183278.rc932227135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] gpsd: unbreak the build for guiSupport=false
+Date: Thu, 28 Jul 2022 13:42:51 +0000
+Message-ID: <183323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183278#discussion_r932232376
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183323
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21537,8 +21537,16 @@ with pkgs;
-> [...]
->  
->    vte = callPackage ../development/libraries/vte {
-> -    # Needs GCC ≥10 but aarch64 defaults to GCC 9.
-> -    stdenv = clangStdenv;
-> +    stdenv =
-> +      if stdenv.cc.isGNU && lib.versionOlder stdenv.cc.version "10" then
-> +        if stdenv.hostPlatform == stdenv.buildPlatform then
-> +          # Native builds on aarch64 fail with linker errors if GCC ≥10 is used.
+Bot-based backport to `release-22.05`, triggered by a label in #182173.
 
-No, it's the same linker errors you got when you tried with GCC 11.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183323
+base-commit: 174e938d593817f2eb5ae363684dea7c412eb96a
