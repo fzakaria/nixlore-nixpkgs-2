@@ -1,74 +1,47 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnome-console: add darwin support
-Date: Thu, 28 Jul 2022 14:47:58 +0000
-Message-ID: <183352.patch.e76a011eea05@nixpkgs.nixlore.dev>
-In-Reply-To: <183352@nixpkgs.nixlore.dev>
-References: <183352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs/doc: remove unused `unfree.xml`
+Date: Thu, 28 Jul 2022 14:48:24 +0000
+Message-ID: <183353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183352/commits/e76a011eea0583f89625ac8d1832b1da11b12fb6
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183353
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome-console/default.nix                  | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/terminal-emulators/gnome-console/default.nix b/pkgs/applications/terminal-emulators/gnome-console/default.nix
-index 691a2d10c67c..790aa1725923 100644
---- a/pkgs/applications/terminal-emulators/gnome-console/default.nix
-+++ b/pkgs/applications/terminal-emulators/gnome-console/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, fetchpatch
- , gettext
- , gnome
- , libgtop
-@@ -29,14 +30,23 @@ stdenv.mkDerivation rec {
-     sha256 = "fSbmwYdExXWnhykyY/YM7/YwEHCY6eWKd2WwCsdDcEk=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-clang-build-issues.patch";
-+      url = "https://gitlab.gnome.org/GNOME/console/-/commit/0e29a417d52e27da62f5cac461400be6a764dc65.patch";
-+      sha256 = "sha256-5ORNZOxjC5dMk9VKaBcJu5OV1SEZo9SNUbN4Ob5hVJs=";
-+    })
-+  ];
-+
-   buildInputs = [
-     gettext
-     libgtop
--    gnome.nautilus
-     gtk3
-     libhandy
-     pcre2
-     vte
-+  ] ++ lib.optionals stdenv.isLinux [
-+    gnome.nautilus
-   ];
- 
-   nativeBuildInputs = [
-@@ -51,6 +61,10 @@ stdenv.mkDerivation rec {
-     wrapGAppsHook
-   ];
- 
-+  mesonFlags = lib.optionals (!stdenv.isLinux) [
-+    "-Dnautilus=disabled"
-+  ];
-+
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = pname;
-@@ -64,6 +78,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://gitlab.gnome.org/GNOME/console";
-     license = licenses.gpl3Plus;
-     maintainers = teams.gnome.members ++ (with maintainers; [ zhaofengli ]);
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+This section was broken out into its own file in efb55d2a42e but apparently never actually got included anywhere.
+
+Since then a more detailed section on using unfree packages has been introduced.
+
+Copied the introduction and removed the rest of the file.
+
+###### Things done
+
+Built docs with `docs$ nix-build .` and verified they look OK.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183353
+base-commit: c8c8b2593f9d75ce2abee6cd722f97d3da2aa3b4
