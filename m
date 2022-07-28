@@ -1,17 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: move setup-hook to gotools
-Date: Thu, 28 Jul 2022 05:41:48 +0000
-Message-ID: <183038.r1053510899@nixpkgs.nixlore.dev>
-In-Reply-To: <183038@nixpkgs.nixlore.dev>
-References: <183038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.apptools: Enable more tests
+Date: Thu, 28 Jul 2022 05:47:15 +0000
+Message-ID: <182946.c1197692446@nixpkgs.nixlore.dev>
+In-Reply-To: <182946@nixpkgs.nixlore.dev>
+References: <182946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183038#pullrequestreview-1053510899
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182946#issuecomment-1197692446
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+Thank you @risicle, fixed it :)
