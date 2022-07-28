@@ -1,36 +1,69 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] treewide: automatically md-convert option descriptions
-Date: Thu, 28 Jul 2022 21:31:14 +0000
-Message-ID: <183491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/make-options-doc: give MD conversion error locations
+Date: Thu, 28 Jul 2022 21:31:15 +0000
+Message-ID: <183491.patch.18be724a5840@nixpkgs.nixlore.dev>
+In-Reply-To: <183491@nixpkgs.nixlore.dev>
+References: <183491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183491/commits/18be724a5840145866f058dbf3b4c83a85d7b05d
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-alternative to #183105, this time the conversion was done automatically with a rather small program.
-
-the conversion procedure is simple:
-
- - find all things that look like options, ie calls to either `mkOption` or `lib.mkOption` that take an attrset. remember the attrset as the option
- -  for all options, find a `description` attribute who's value is not a call to `mdDoc` or `lib.mdDoc`
- -  textually convert the entire value of the attribute to MD with a few simple regexes (the set from mdize-module.sh)
- - if the change produced a change in the manual output, discard
- - if the change kept the manual unchanged, add some text to the description to make sure we've actually found an option. if the manual changes this time, keep the converted description
-
-this procedure converts 80% of nixos options to markdown. around 2000 options remain to be inspected, but most of those fail the "does not change the manual output check": currently the MD conversion process does not faithfully convert docbook tags like \<code\> and \<package\>, so any option using such tags will not be converted at all.
-
-conversion were done using https://github.com/pennae/nix-doc-munge, which has much the same interface as `mdize-module.sh`: pass it a bunch of module paths as arguments, and it'll convert stuff. it probably makes most sense to review the tool instead of the patch, because the patch is gigantic (10k lines in 1052 files changed!)
-
-### files dropped due to conflicts
-
-- nixos/modules/services/continuous-integration/gitlab-runner.nix
-- nixos/modules/services/x11/window-managers/fvwm.nix
-
+during docs conversion it can be very useful to know exactly *where* the
+error the script complained about is. the name of the option should be
+sufficient since option merging is rather rare, and won't merge doc
+attributes anyway.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183491
-base-commit: 0502d9466ae58ac203341c56c8901d7826fb4498
+ nixos/lib/make-options-doc/mergeJSON.py | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
+index 33e5172270b5..e95352f4fe6f 100644
+--- a/nixos/lib/make-options-doc/mergeJSON.py
++++ b/nixos/lib/make-options-doc/mergeJSON.py
+@@ -53,12 +53,14 @@ def convertMD(options: Dict[str, Any]) -> str:
+         '.note': 'note'
+     }
+     class Renderer(mistune.renderers.BaseRenderer):
++        def __init__(self, path):
++            self.path = path
+         def _get_method(self, name):
+             try:
+                 return super(Renderer, self)._get_method(name)
+             except AttributeError:
+                 def not_supported(*args, **kwargs):
+-                    raise NotImplementedError("md node not supported yet", name, args, **kwargs)
++                    raise NotImplementedError("md node not supported yet", self.path, name, args, **kwargs)
+                 return not_supported
+ 
+         def text(self, text):
+@@ -166,8 +168,8 @@ def convertMD(options: Dict[str, Any]) -> str:
+         md.block.rules.append('admonition')
+     plugins.append(admonition)
+ 
+-    def convertString(text: str) -> str:
+-        rendered = mistune.markdown(text, renderer=Renderer(), plugins=plugins)
++    def convertString(path: str, text: str) -> str:
++        rendered = mistune.markdown(text, renderer=Renderer(path), plugins=plugins)
+         # keep trailing spaces so we can diff the generated XML to check for conversion bugs.
+         return rendered.rstrip() + text[len(text.rstrip()):]
+ 
+@@ -179,12 +181,12 @@ def convertMD(options: Dict[str, Any]) -> str:
+ 
+     for (name, option) in options.items():
+         if optionIs(option, 'description', 'mdDoc'):
+-            option['description'] = convertString(option['description']['text'])
++            option['description'] = convertString(name, option['description']['text'])
+         if optionIs(option, 'example', 'literalMD'):
+-            docbook = convertString(option['example']['text'])
++            docbook = convertString(name, option['example']['text'])
+             option['example'] = { '_type': 'literalDocBook', 'text': docbook }
+         if optionIs(option, 'default', 'literalMD'):
+-            docbook = convertString(option['default']['text'])
++            docbook = convertString(name, option['default']['text'])
+             option['default'] = { '_type': 'literalDocBook', 'text': docbook }
+ 
+     return options
