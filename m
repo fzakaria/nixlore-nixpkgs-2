@@ -1,36 +1,35 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] fwupd-efi: 1.2 -> 1.3
-Date: Thu, 28 Jul 2022 21:35:48 +0000
-Message-ID: <183493.patch.21aeda0e3783@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] flyway: 9.0.2 -> 9.0.4
+Date: Thu, 28 Jul 2022 21:35:49 +0000
+Message-ID: <183493.patch.f8f428346e51@nixpkgs.nixlore.dev>
 In-Reply-To: <183493@nixpkgs.nixlore.dev>
 References: <183493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/21aeda0e3783a80033cb91a8611fbe7842ca2d38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/f8f428346e5162c404d624f65809225188ee0972
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/firmware/fwupd-efi/default.nix | 4 ++--
+ pkgs/development/tools/flyway/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/fwupd-efi/default.nix b/pkgs/os-specific/linux/firmware/fwupd-efi/default.nix
-index bd9f0d2474e4..56001cb225aa 100644
---- a/pkgs/os-specific/linux/firmware/fwupd-efi/default.nix
-+++ b/pkgs/os-specific/linux/firmware/fwupd-efi/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fwupd-efi";
--  version = "1.2";
-+  version = "1.3";
- 
+diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
+index 5caab59579f8..a8a5327d9ae7 100644
+--- a/pkgs/development/tools/flyway/default.nix
++++ b/pkgs/development/tools/flyway/default.nix
+@@ -1,10 +1,10 @@
+ { lib, stdenv, fetchurl, jre_headless, makeWrapper }:
+ stdenv.mkDerivation rec{
+   pname = "flyway";
+-  version = "9.0.2";
++  version = "9.0.4";
    src = fetchurl {
-     url = "https://people.freedesktop.org/~hughsient/releases/${pname}-${version}.tar.xz";
--    sha256 = "sha256-aRx38RwhAQSNjauvY8bQ/iLPrQ5dQyIEHJurzrr86z8=";
-+    sha256 = "sha256-1Ys04TwhWYZ8ORJgr04kGO6/lI1I36sC6kcrVoP/r1k=";
+     url = "mirror://maven/org/flywaydb/flyway-commandline/${version}/flyway-commandline-${version}.tar.gz";
+-    sha256 = "sha256-tio76LolcD7dk3cNyNOH9mjq7h59mRynflCIbwkAcZ0=";
++    sha256 = "sha256-eLHj8a64q+wxJaNfGS2phtuI2o4xmTWtXRVvjO80NyU=";
    };
- 
-   nativeBuildInputs = [
+   nativeBuildInputs = [ makeWrapper ];
+   dontBuild = true;
