@@ -1,15 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dasel: 1.25.0 -> 1.26.0
-Date: Thu, 28 Jul 2022 15:55:37 +0000
-Message-ID: <183216.merged.1659023737@nixpkgs.nixlore.dev>
-In-Reply-To: <183216@nixpkgs.nixlore.dev>
-References: <183216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpm: 0.35.1 -> 0.35.2
+Date: Thu, 28 Jul 2022 15:57:31 +0000
+Message-ID: <183274.merged.1659023851@nixpkgs.nixlore.dev>
+In-Reply-To: <183274@nixpkgs.nixlore.dev>
+References: <183274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183216
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183274
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d937d7cbd390ff930b2bc9b5ef22ec9eee0209f.
+Merged into master as c6a9da37d5ecac7665ba495bdbfd6b10351a69c8.
