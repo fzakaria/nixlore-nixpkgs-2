@@ -1,31 +1,43 @@
-From: "sohalt" <sohalt@sohalt.net>
+From: "olafklingt" <olafklingt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/headscale: do not run gin webframework in debug mode
-Date: Thu, 28 Jul 2022 15:01:50 +0000
-Message-ID: <183360.patch.f1669775bc34@nixpkgs.nixlore.dev>
-In-Reply-To: <183360@nixpkgs.nixlore.dev>
-References: <183360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] use consistently user alice for examples
+Date: Thu, 28 Jul 2022 15:02:07 +0000
+Message-ID: <183361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183360/commits/f1669775bc34e3a578d711ddc6514b174b11d2d1
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183361
+X-GitHub-Login: olafklingt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/headscale.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
-index d62b2bf9d7ca..a9958c884da8 100644
---- a/nixos/modules/services/networking/headscale.nix
-+++ b/nixos/modules/services/networking/headscale.nix
-@@ -429,6 +429,8 @@ in
-       wantedBy = [ "multi-user.target" ];
-       restartTriggers = [ configFile ];
- 
-+      environment.GIN_MODE = "release";
-+
-       script = ''
-         ${optionalString (cfg.database.passwordFile != null) ''
-           export HEADSCALE_DB_PASS="$(head -n1 ${escapeShellArg cfg.database.passwordFile})"
+most examples use the user *alice*. some examples use the user *jane*. The aim of this PR is to make consistently use of the user alice.
+
+Please tell me which tests would be needed for this small PR.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183361
+base-commit: 6f73b0ca7225f532879c8d6b13d8cdebf143eeb3
