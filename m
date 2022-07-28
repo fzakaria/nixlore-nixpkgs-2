@@ -1,50 +1,15 @@
-From: "kilianar" <mail@kilianar.de>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] gitea: 1.16.9 -> 1.17.0
-Date: Thu, 28 Jul 2022 21:36:23 +0000
-Message-ID: <183493.patch.fc9e553653b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] Merge pull request #183993 from r-ryantm/auto-update/dxa
+Date: Thu, 28 Jul 2022 21:36:24 +0000
+Message-ID: <183493.patch.01a67a73424d@nixpkgs.nixlore.dev>
 In-Reply-To: <183493@nixpkgs.nixlore.dev>
 References: <183493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/fc9e553653b9becaf4f678cd5d5eed493397e020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/01a67a73424df5973848bd7099c20d81642a07a5
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/go-gitea/gitea/releases/tag/v1.17.0
-
-The source file now unpacks to a single folder, therefore the custom
-unpackPhase and sourceRoot are no longer needed.
----
- .../applications/version-management/gitea/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index c9af0c8f1f02..c82951768cc6 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -14,21 +14,14 @@
- 
- buildGoPackage rec {
-   pname = "gitea";
--  version = "1.16.9";
-+  version = "1.17.0";
- 
-   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
-   src = fetchurl {
-     url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
--    sha256 = "sha256-LxPYUSyRSfDlGwCC2IFPEISP4wsRJsUbwi9F7sxbMOE=";
-+    sha256 = "sha256-oBbAg2xQ58dLBCjhcKMoUf32ckoFfnFQHL3z3pAKW1Y=";
-   };
- 
--  unpackPhase = ''
--    mkdir source/
--    tar xvf $src -C source/
--  '';
--
--  sourceRoot = "source";
--
-   patches = [
-     ./static-root-path.patch
-   ];
+[nixlore: commit 01a67a73424df5973848bd7099c20d81642a07a5 is a merge and has no patch of its own.]
