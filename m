@@ -1,15 +1,17 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mask: 0.11.1 -> 0.11.2
-Date: Thu, 28 Jul 2022 04:34:36 +0000
-Message-ID: <183192.c1197648689@nixpkgs.nixlore.dev>
-In-Reply-To: <183192@nixpkgs.nixlore.dev>
-References: <183192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita: 13.0 -> 14.0
+Date: Thu, 28 Jul 2022 04:36:10 +0000
+Message-ID: <183171.r1053473249@nixpkgs.nixlore.dev>
+In-Reply-To: <183171@nixpkgs.nixlore.dev>
+References: <183171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183192#issuecomment-1197648689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183171#pullrequestreview-1053473249
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are solely CI-related changes (the author published a new version to build binaries for Windows). Due to this, I think we can skip this version; what do you think?
+Approved.
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
