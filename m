@@ -1,27 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mdutils: init at 1.4.0
-Date: Thu, 28 Jul 2022 07:34:25 +0000
-Message-ID: <182634.rc931877634@nixpkgs.nixlore.dev>
-In-Reply-To: <182634.rc931733905@nixpkgs.nixlore.dev>
-References: <182634@nixpkgs.nixlore.dev> <182634.rc931733905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doppler: 3.38.0 -> 3.40.1
+Date: Thu, 28 Jul 2022 07:41:23 +0000
+Message-ID: <182998.c1197781911@nixpkgs.nixlore.dev>
+In-Reply-To: <182998@nixpkgs.nixlore.dev>
+References: <182998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182634#discussion_r931877634
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182998#issuecomment-1197781911
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mdutils/default.nix b/pkgs/development/python-modules/mdutils/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-regIrMWbGmW574dfojxZFJoivpaqOpN1I6YsqLEp8BM=";
-> +  };
-> +
-> +  checkPhase = ''
-> +    python -m unittest discover
-> +  '';
-
-I was seeing `${python.interpreter}` being used in other Python modules. Why? Isn't it inherited from `buildPythonPackage` as-is?
+@winterqt Done
