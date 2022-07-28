@@ -1,17 +1,15 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: 1.7.2731 -> 1.7.3113
-Date: Wed, 27 Jul 2022 18:00:47 +0000
-Message-ID: <177399.r1052917260@nixpkgs.nixlore.dev>
-In-Reply-To: <177399@nixpkgs.nixlore.dev>
-References: <177399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oraclejdk14: Removed as it's end of life since 09/2020
+Date: Thu, 28 Jul 2022 09:26:13 +0000
+Message-ID: <177232.c1197893441@nixpkgs.nixlore.dev>
+In-Reply-To: <177232@nixpkgs.nixlore.dev>
+References: <177232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177399#pullrequestreview-1052917260
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177232#issuecomment-1197893441
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GovanifY <GovanifY@users.noreply.github.com>
+/cc @mweinelt @edwtjo @roberth
