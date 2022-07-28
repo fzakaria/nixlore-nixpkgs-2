@@ -1,32 +1,17 @@
-From: "Maas Lalani" <maas@lalani.dev>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/applications/misc/gum/default.nix
-Date: Thu, 28 Jul 2022 16:53:18 +0000
-Message-ID: <183396.patch.81a2d9876c74@nixpkgs.nixlore.dev>
-In-Reply-To: <183396@nixpkgs.nixlore.dev>
-References: <183396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgcrypt: 1.1.4 -> 1.1.6
+Date: Thu, 28 Jul 2022 16:55:21 +0000
+Message-ID: <183366.r1054457011@nixpkgs.nixlore.dev>
+In-Reply-To: <183366@nixpkgs.nixlore.dev>
+References: <183366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183396/commits/81a2d9876c74e60a27e6d924c01b083085d4a443
-X-GitHub-Login: maaslalani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183366#pullrequestreview-1054457011
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Winter <winter@winter.cafe>
----
- pkgs/applications/misc/gum/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/gum/default.nix b/pkgs/applications/misc/gum/default.nix
-index 2229c5b397c8..5a925a0d19bc 100644
---- a/pkgs/applications/misc/gum/default.nix
-+++ b/pkgs/applications/misc/gum/default.nix
-@@ -6,7 +6,7 @@ buildGoModule rec {
- 
-   src = fetchFromGitHub {
-     owner = "charmbracelet";
--    repo = "gum";
-+    repo = pname;
-     rev = "v${version}";
-     sha256 = "sha256-od0jJPfvczlru9hhO8ravGou6yYP91L2k37NYm2hD+k=";
-   };
+Reviewed-by: mikroskeem <mikroskeem@users.noreply.github.com>
