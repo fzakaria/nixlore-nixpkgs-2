@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python310Packages.wandb` build failure on x86_64-linux as of `7554374d`
-Date: Thu, 28 Jul 2022 18:43:32 +0000
-Message-ID: <183170.closed.1659033812@nixpkgs.nixlore.dev>
-In-Reply-To: <183170@nixpkgs.nixlore.dev>
-References: <183170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckan: 1.30.4 -> 1.31.0
+Date: Thu, 28 Jul 2022 18:44:30 +0000
+Message-ID: <183203.merged.1659033870@nixpkgs.nixlore.dev>
+In-Reply-To: <183203@nixpkgs.nixlore.dev>
+References: <183203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183203
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 12587267bb96a4e16cea1ab57c387ffe225994b1.
