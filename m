@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] tfswitch: 0.13.1275 -> 0.13.1288
-Date: Thu, 28 Jul 2022 21:36:58 +0000
-Message-ID: <183493.patch.eabdeadceaee@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] thanos: 0.25.2 -> 0.27.0
+Date: Thu, 28 Jul 2022 21:36:59 +0000
+Message-ID: <183493.patch.ac869dedaf56@nixpkgs.nixlore.dev>
 In-Reply-To: <183493@nixpkgs.nixlore.dev>
 References: <183493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/eabdeadceaee1000a7378143a426d6f8df999cf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493/commits/ac869dedaf56800c85f0c9f930fc654156260b28
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/tfswitch/default.nix | 6 +++---
+ pkgs/servers/monitoring/thanos/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/tfswitch/default.nix b/pkgs/applications/networking/cluster/tfswitch/default.nix
-index a57128907eee..9449c5931b4c 100644
---- a/pkgs/applications/networking/cluster/tfswitch/default.nix
-+++ b/pkgs/applications/networking/cluster/tfswitch/default.nix
+diff --git a/pkgs/servers/monitoring/thanos/default.nix b/pkgs/servers/monitoring/thanos/default.nix
+index 7b1bd2960ab9..0507d6de933d 100644
+--- a/pkgs/servers/monitoring/thanos/default.nix
++++ b/pkgs/servers/monitoring/thanos/default.nix
 @@ -1,16 +1,16 @@
- { buildGoModule, lib, fetchFromGitHub }:
+ { lib, buildGoModule, fetchFromGitHub }:
  buildGoModule rec {
-   pname = "tfswitch";
--  version = "0.13.1275";
-+  version = "0.13.1288";
+   pname = "thanos";
+-  version = "0.25.2";
++  version = "0.27.0";
  
    src = fetchFromGitHub {
-     owner = "warrensbox";
-     repo = "terraform-switcher";
-     rev = version;
--    sha256 = "sha256-yuoJkVztLtlr4xOa4muWKquwAb8lo2IQpD7PLxEQfpg=";
-+    sha256 = "sha256-nGFIzYThcuWpcwUahwMPIURubXpOj+ygoDbSnNYkACI=";
+     rev = "v${version}";
+     owner = "thanos-io";
+     repo = "thanos";
+-    sha256 = "sha256-CAeI+5aC8kSQaKOk/5WCQiQMOX82hogAQGP2Em3DJAw=";
++    sha256 = "sha256-QE096mJRRnO86AeA1COgi8gSWwIczefFP7j7V+lx/t4=";
    };
  
--  vendorSha256 = "sha256-jM9xYwBshBpaT4duBTvVwYUOapQfUbq9kL7EaRIGfQY=";
-+  vendorSha256 = "sha256-NX+vzI/Fa/n9ZQjpESes4fNVAmKlA1rqPwSKsL2GEUY=";
+-  vendorSha256 = "sha256-tHtfS4PnO9n3ckUdaG6dQAIE2D2PG6km4Tqofaab/eg=";
++  vendorSha256 = "sha256-BXLndaLR/A4FIgSXgQZlMzVdDAiDMXa8VkuZakiq/5M=";
  
-   # Disable tests since it requires network access and relies on the
-   # presence of release.hashicorp.com
+   doCheck = false;
+ 
