@@ -1,39 +1,74 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnupg: remove ? null from inputs, remove with lib
-Date: Fri, 29 Jul 2022 17:58:53 +0000
-Message-ID: <183753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnupg: remove ? null from inputs, remove with lib
+Date: Fri, 29 Jul 2022 17:58:54 +0000
+Message-ID: <183753.patch.32904b78709b@nixpkgs.nixlore.dev>
+In-Reply-To: <183753@nixpkgs.nixlore.dev>
+References: <183753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183753/commits/32904b78709b92defe39aeb67861911b483fbd3a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183753
-base-commit: 466b08445e7adb38034e52861fc4b5cf79530542
+ pkgs/tools/security/gnupg/23.nix | 21 ++++++++-------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/tools/security/gnupg/23.nix b/pkgs/tools/security/gnupg/23.nix
+index 13364f5498a8..30f6686d75d6 100644
+--- a/pkgs/tools/security/gnupg/23.nix
++++ b/pkgs/tools/security/gnupg/23.nix
+@@ -1,17 +1,11 @@
+ { fetchurl, fetchpatch, lib, stdenv, pkg-config, libgcrypt, libassuan, libksba
+ , libgpg-error, libiconv, npth, gettext, texinfo, buildPackages
+-
+-# Each of the dependencies below are optional.
+-# Gnupg can be built without them at the cost of reduced functionality.
+ , guiSupport ? stdenv.isDarwin, enableMinimal ? false
+-, adns ? null, bzip2 ? null , gnutls ? null , libusb1 ? null , openldap ? null
+-, tpm2-tss ? null
+-, pcsclite ? null , pinentry ? null , readline ? null , sqlite ? null , zlib ? null
++, adns, bzip2, gnutls, libusb1, openldap
++, tpm2-tss, pcsclite, pinentry, readline, sqlite, zlib
+ }:
+ 
+-with lib;
+-
+-assert guiSupport -> pinentry != null && enableMinimal == false;
++assert guiSupport -> enableMinimal == false;
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnupg";
+@@ -26,8 +20,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config texinfo ];
+   buildInputs = [
+     libgcrypt libassuan libksba libiconv npth gettext
++  ] ++ lib.optionals (!enableMinimal) ([
+     readline libusb1 gnutls adns openldap zlib bzip2 sqlite
+-  ] ++ optional (!stdenv.isDarwin) tpm2-tss ;
++  ] ++ lib.optional (!stdenv.isDarwin) tpm2-tss);
+ 
+   patches = [
+     ./fix-libusb-include-path.patch
+@@ -43,7 +38,7 @@ stdenv.mkDerivation rec {
+   ];
+   postPatch = ''
+     sed -i 's,\(hkps\|https\)://keyserver.ubuntu.com,hkps://keys.openpgp.org,g' configure configure.ac doc/dirmngr.texi doc/gnupg.info-1
+-  '' + lib.optionalString (stdenv.isLinux && pcsclite != null) ''
++  '' + lib.optionalString (stdenv.isLinux && (!enableMinimal)) ''
+     sed -i 's,"libpcsclite\.so[^"]*","${lib.getLib pcsclite}/lib/libpcsclite.so",g' scd/scdaemon.c
+   '';
+ 
+@@ -54,8 +49,8 @@ stdenv.mkDerivation rec {
+     "--with-libassuan-prefix=${libassuan.dev}"
+     "--with-ksba-prefix=${libksba.dev}"
+     "--with-npth-prefix=${npth}"
+-  ] ++ optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}"
+-  ++ optional ( (!stdenv.isDarwin) && (tpm2-tss != null) ) "--with-tss=intel";
++  ] ++ lib.optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}"
++  ++ lib.optional ((!stdenv.isDarwin) && (!enableMinimal)) "--with-tss=intel";
+   postInstall = if enableMinimal
+   then ''
+     rm -r $out/{libexec,sbin,share}
