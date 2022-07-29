@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment: make new scope
-Date: Fri, 29 Jul 2022 16:28:11 +0000
-Message-ID: <182471.merged.1659112091@nixpkgs.nixlore.dev>
-In-Reply-To: <182471@nixpkgs.nixlore.dev>
-References: <182471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fritzing: unstable-2021-09-22 -> unstable-2022-07-01
+Date: Fri, 29 Jul 2022 20:05:25 +0000
+Message-ID: <182348.rc933583497@nixpkgs.nixlore.dev>
+In-Reply-To: <182348.patch.8c3afe0978b0@nixpkgs.nixlore.dev>
+References: <182348@nixpkgs.nixlore.dev> <182348.patch.8c3afe0978b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182471
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182348#discussion_r933583497
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33733b1462c136729c3822710d7c5deedbd86043.
+> diff --git a/pkgs/applications/science/electronics/fritzing/default.nix b/pkgs/applications/science/electronics/fritzing/default.nix
+> @@ -1,50 +1,51 @@
+> [...]
+> +  nativeBuildInputs = [ qmake pkg-config qttools wrapQtAppsHook ];
+>  
+>    patches = [
+> -    # Add support for QuaZip 1.x
+>      (fetchpatch {
+> -      url = "https://github.com/fritzing/fritzing-app/commit/ef83ebd9113266bb31b3604e3e9d0332bb48c999.patch";
+> -      sha256 = "sha256-J43E6iBRIVbsuuo82gPk3Q7tyLhNkuuyYwtH8hUfcPU=";
+> +      url = "https://aur.archlinux.org/cgit/aur.git/plain/0001-Quick-Dirty-patch-to-allow-finding-quazip-qt5-on-Arc.patch?h=fritzing";
+
+this url does not contain the commit hash so it might change in the future
