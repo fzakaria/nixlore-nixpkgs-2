@@ -1,20 +1,29 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 0.8.2 -> 0.10.0
-Date: Fri, 29 Jul 2022 12:15:31 +0000
-Message-ID: <179999.c1199208138@nixpkgs.nixlore.dev>
-In-Reply-To: <179999@nixpkgs.nixlore.dev>
-References: <179999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ani-cli: 2.2 -> 3.2
+Date: Fri, 29 Jul 2022 13:25:45 +0000
+Message-ID: <180037.rc933262997@nixpkgs.nixlore.dev>
+In-Reply-To: <180037.patch.732a50c31455@nixpkgs.nixlore.dev>
+References: <180037@nixpkgs.nixlore.dev> <180037.patch.732a50c31455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179999#issuecomment-1199208138
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180037#discussion_r933262997
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 179999` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/video/ani-cli/default.nix b/pkgs/applications/video/ani-cli/default.nix
+> @@ -12,24 +14,26 @@
+> [...]
+> +  version = "3.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "pystardust";
+>      repo = "ani-cli";
+>      rev = "v${version}";
+> -    sha256 = "sha256-B/bIGrSQmKZFh3PpsbwivR2QKLMHIypWLxWuufiFHw4=";
+> +    sha256 = "LSyqcJX+bPW/qtO3FaZh9RaXW2xeGc/9tdC2CmhDwUw=";
 
-  2 packages built:
-
-- rekor-cli
-- rekor-server
+```suggestion
+    sha256 = "sha256-LSyqcJX+bPW/qtO3FaZh9RaXW2xeGc/9tdC2CmhDwUw=";
+```
