@@ -1,25 +1,38 @@
-From: "hufman" <hufman@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] purple-signald: init at 0.11.0
+Subject: [PATCH 1/1] orcania: 2.2.2 -> 2.3.0
 Date: Fri, 29 Jul 2022 14:49:56 +0000
-Message-ID: <183590.rc933351670@nixpkgs.nixlore.dev>
-In-Reply-To: <183590.rc932983423@nixpkgs.nixlore.dev>
-References: <183590@nixpkgs.nixlore.dev> <183590.rc932983423@nixpkgs.nixlore.dev>
+Message-ID: <183700.patch.546a3ad5b1ea@nixpkgs.nixlore.dev>
+In-Reply-To: <183700@nixpkgs.nixlore.dev>
+References: <183700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183590#discussion_r933351670
-X-GitHub-Login: hufman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183700/commits/546a3ad5b1ea815a207174b8228a116ba21ab72b
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-signald/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-signald/default.nix
-> @@ -0,0 +1,32 @@
-> +{ lib, stdenv, fetchgit, fetchFromGitHub, pidgin, glib, json-glib, signald }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "purple-signald";
-> +  version = "0.11.0";
-> +
-> +  src = fetchgit {
+---
+ pkgs/development/libraries/orcania/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-fetchFromGithub seemed unable to fetch the submodules, when I tried before, but I can try again.
+diff --git a/pkgs/development/libraries/orcania/default.nix b/pkgs/development/libraries/orcania/default.nix
+index 158bc9f405fc..abe45b63372f 100644
+--- a/pkgs/development/libraries/orcania/default.nix
++++ b/pkgs/development/libraries/orcania/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, fetchFromGitHub, cmake, check, subunit }:
+ stdenv.mkDerivation rec {
+   pname = "orcania";
+-  version = "2.2.2";
++  version = "2.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "babelouest";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-lrc4VEqmCp/P/h0+5/ix6tx4pjfkLy9BLBZtKYLlyGI=";
++    sha256 = "sha256-QAq/6MGVj+iBHLElHuqokF1v3LU1TZ9hVVJE1s3y6f0=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
