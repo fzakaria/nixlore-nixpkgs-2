@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] signal-desktop: 5.50.0 -> 5.51.0
-Date: Fri, 29 Jul 2022 21:27:35 +0000
-Message-ID: <183762.merged.1659130055@nixpkgs.nixlore.dev>
-In-Reply-To: <183762@nixpkgs.nixlore.dev>
-References: <183762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkcut: fixes for use with newer inkscape and python
+Date: Fri, 29 Jul 2022 21:30:10 +0000
+Message-ID: <183676.rc933628491@nixpkgs.nixlore.dev>
+In-Reply-To: <183676.rc933514835@nixpkgs.nixlore.dev>
+References: <183676@nixpkgs.nixlore.dev> <183676.rc933514835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183762
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183676#discussion_r933628491
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 8b37a0da388f50b0b1100727f6bccfeeda238da9.
+> diff --git a/pkgs/applications/misc/inkcut/default.nix b/pkgs/applications/misc/inkcut/default.nix
+> @@ -18,6 +19,27 @@ buildPythonApplication rec {
+> [...]
+> +    (fetchpatch {
+> +      url = "https://github.com/inkcut/inkcut/commit/d5d5d0ab3c588c576b668f4c7b07a10609ba2fd0.patch";
+> +      hash = "sha256-szfiOujuV7OOwYK/OU51m9FK6dzkbWds+h0cr5dGIg4=";
+> +    })
+> +    # fix loading a document from stdin (as used from the extension)
+> +    # https://github.com/inkcut/inkcut/issues/341
+> +    (fetchpatch {
+> +      url = "https://github.com/raboof/inkcut/commit/e2b618e6e21dc8b27bdbf94d938d29e395e01d0a.patch";
+
+that is indeed cool, TIL
