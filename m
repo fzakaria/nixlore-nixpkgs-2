@@ -1,19 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mprocs: 0.4.0 -> 0.6.1
-Date: Fri, 29 Jul 2022 06:06:46 +0000
-Message-ID: <183550.c1198913918@nixpkgs.nixlore.dev>
-In-Reply-To: <183550@nixpkgs.nixlore.dev>
-References: <183550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gummi: 0.8.2 -> 0.8.3
+Date: Fri, 29 Jul 2022 06:07:51 +0000
+Message-ID: <183333.merged.1659074871@nixpkgs.nixlore.dev>
+In-Reply-To: <183333@nixpkgs.nixlore.dev>
+References: <183333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183550#issuecomment-1198913918
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183333
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 183550` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mprocs
+Merged into master as 2d4cd6f07ff22799f4e2a0f3260b57f4087ed7bc.
