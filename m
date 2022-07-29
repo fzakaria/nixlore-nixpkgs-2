@@ -1,17 +1,15 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yajl: fix url for fetching archive
-Date: Thu, 28 Jul 2022 17:23:55 +0000
-Message-ID: <169589.r1054494714@nixpkgs.nixlore.dev>
-In-Reply-To: <169589@nixpkgs.nixlore.dev>
-References: <169589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sabyenc3: 5.1.7 -> 5.2.0
+Date: Fri, 29 Jul 2022 14:59:19 +0000
+Message-ID: <169899.closed.1659106759@nixpkgs.nixlore.dev>
+In-Reply-To: <169899@nixpkgs.nixlore.dev>
+References: <169899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169589#pullrequestreview-1054494714
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169899
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
+Closed without merging.
