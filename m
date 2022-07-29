@@ -1,43 +1,43 @@
-From: "shanesveller" <shanesveller@users.noreply.github.com>
+From: "Shane Sveller" <shane@sveller.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zellij: 0.30.0 -> 0.31.0
-Date: Fri, 29 Jul 2022 14:58:42 +0000
-Message-ID: <183705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zellij: 0.30.0 -> 0.31.0
+Date: Fri, 29 Jul 2022 14:58:43 +0000
+Message-ID: <183705.patch.2964f53bf6d7@nixpkgs.nixlore.dev>
+In-Reply-To: <183705@nixpkgs.nixlore.dev>
+References: <183705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183705/commits/2964f53bf6d7539cd4c1690273f5fa1c8d3dcf4f
 X-GitHub-Login: shanesveller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://zellij.dev/news/sixel-search-statusbar/
-
-Personal highlight: When used with a [terminal emulator that also supports them](https://www.reddit.com/r/linux/comments/t3m7zm/quick_roundup_of_bitmap_graphics_availability_in/), can render [Sixel graphics](https://en.wikipedia.org/wiki/Sixel) in-line.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183705
-base-commit: c52f737f274b276f174dc7a00a3b448f8a6fb72a
+ pkgs/tools/misc/zellij/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
+index a97402e7ba90..c6dff7b13531 100644
+--- a/pkgs/tools/misc/zellij/default.nix
++++ b/pkgs/tools/misc/zellij/default.nix
+@@ -15,16 +15,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "zellij";
+-  version = "0.30.0";
++  version = "0.31.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zellij-org";
+     repo = "zellij";
+     rev = "v${version}";
+-    sha256 = "sha256-T2mkkE7z6AhHnn/77HcrvbY+32EOwE8jjh+veVOE1CY=";
++    sha256 = "sha256-8QHebxjNKnEhF7CdaEkSuSwvb0nbDSxYTlJN2Vn/pRk=";
+   };
+ 
+-  cargoSha256 = "sha256-XTaQbMK7R43CE03niUaBzlYN4xRo7pUFdNYvUeA+MwA=";
++  cargoSha256 = "sha256-dPK0gq+zCLn5n3tXt2DNqsL4+I+3vwR8ebRsrPlaMl0=";
+ 
+   nativeBuildInputs = [
+     mandown
