@@ -1,29 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: systemd-coredump: improve disabled state
-Date: Fri, 29 Jul 2022 08:35:50 +0000
-Message-ID: <182577.rc933002110@nixpkgs.nixlore.dev>
-In-Reply-To: <182577.rc930688889@nixpkgs.nixlore.dev>
-References: <182577@nixpkgs.nixlore.dev> <182577.rc930688889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/rust: discard context of lock file contents
+Date: Fri, 29 Jul 2022 09:52:30 +0000
+Message-ID: <182980.rc933069776@nixpkgs.nixlore.dev>
+In-Reply-To: <182980.rc931875939@nixpkgs.nixlore.dev>
+References: <182980@nixpkgs.nixlore.dev> <182980.rc931875939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182577#discussion_r933002110
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182980#discussion_r933069776
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-coredump-disabled.nix b/nixos/tests/systemd-coredump-disabled.nix
-> @@ -0,0 +1,19 @@
-> [...]
-> +    systemd.coredump.enable = false;
-> +    systemd.package = pkgs.systemd.override {
-> +      withCoredump = false;
-> +    };
-> +  };
-> +
-> +  testScript = ''
-> +    machine.wait_for_unit("multi-user.target")
+> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+> @@ -33,7 +33,7 @@ let
+>      then builtins.readFile lockFile
+>      else args.lockFileContents;
+>  
+> -  packages = (builtins.fromTOML lockFileContents).package;
+> +  packages = (builtins.fromTOML (builtins.unsafeDiscardStringContext lockFileContents)).package;
 
-I think the sysctl's should also get applied on a simple switch, without a reboot.
-
-Check https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/specialisation.nix for a simple example. It should be sufficient to do a `switch-to-configuration test` (which applies, but doesn't update bootloaders), without a reboot.
+Related: https://github.com/NixOS/nix/issues/6647
