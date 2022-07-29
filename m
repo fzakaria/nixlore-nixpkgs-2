@@ -1,68 +1,53 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] git: don't doInstallCheck on darwin by default
-Date: Fri, 29 Jul 2022 17:51:21 +0000
-Message-ID: <183748.patch.8dc0768762dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] gcc: drop outdated sed for system headers clobber
+Date: Fri, 29 Jul 2022 17:51:22 +0000
+Message-ID: <183748.patch.769956d65b18@nixpkgs.nixlore.dev>
 In-Reply-To: <183748@nixpkgs.nixlore.dev>
 References: <183748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183748/commits/8dc0768762dd87c6836807b5969cd17be8816887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183748/commits/769956d65b185471b2214441731528122e9f0a6c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-however *do* provide a `passthru.tests.withInstallCheck`.
+When reviewing https://github.com/NixOS/nixpkgs/pull/181802#issuecomment-1186834504
+I noticed outdated code that attempted to override /usr/include.
 
-doInstallCheck takes a ridiculous amount of time on darwin, making
-staging builds ever more painful.
+    sed -i \
+        -e "s,glibc_header_dir=/usr/include,glibc_header_dir=$libc_dev/include", \
+        gcc/configure
+
+`glibc_header_dir` was removed from `gcc-4.6` and later in
+https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff;h=6961669f48aa18168b2d7daa7e2235fbec7cb636
+(Dec 2010, "(gcc_cv_ld_eh_frame_hdr): Only check GNU ld for  --eh-frame-hdr.").
+
+Since then gcc got `--with-native-system-header-dir=` which `nixpkgs` uses
+for all packaged `gcc` versions.
+
+The change should be a no-op.
 ---
- .../version-management/git-and-tools/git/default.nix   | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/gcc/builder.sh | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 341e1e0b9c97..9e735edea8af 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -19,6 +19,7 @@
- , pkg-config, glib, libsecret
- , gzip # needed at runtime by gitweb.cgi
- , withSsh ? false
-+, doInstallCheck ? !stdenv.isDarwin  # extremely slow on darwin
- }:
+diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+index 9d0514f17590..187bf8406820 100644
+--- a/pkgs/development/compilers/gcc/builder.sh
++++ b/pkgs/development/compilers/gcc/builder.sh
+@@ -171,15 +171,6 @@ preConfigure() {
+         rm -Rf zlib
+     fi
  
- assert osxkeychainSupport -> stdenv.isDarwin;
-@@ -31,7 +32,7 @@ let
-   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
- in
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "git"
-     + lib.optionalString svnSupport "-with-svn"
-     + lib.optionalString (!svnSupport && !guiSupport && !sendEmailSupport && !withManual && !pythonSupport && !withpcre2) "-minimal";
-@@ -280,7 +281,7 @@ stdenv.mkDerivation {
-   ## InstallCheck
- 
-   doCheck = false;
--  doInstallCheck = true;
-+  inherit doInstallCheck;
- 
-   installCheckTarget = "test";
- 
-@@ -369,6 +370,9 @@ stdenv.mkDerivation {
-   passthru = {
-     shellPath = "/bin/git-shell";
-     tests = {
-+      withInstallCheck = finalAttrs.finalPackage.overrideAttrs (_: {
-+        doInstallCheck = true;
-+      });
-       buildbot-integration = nixosTests.buildbot;
-     };
-   };
-@@ -387,4 +391,4 @@ stdenv.mkDerivation {
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ primeos wmertens globin ];
-   };
--}
-+})
+-    if test -f "$NIX_CC/nix-support/orig-libc"; then
+-        # Patch the configure script so it finds glibc headers.  It's
+-        # important for example in order not to get libssp built,
+-        # because its functionality is in glibc already.
+-        sed -i \
+-            -e "s,glibc_header_dir=/usr/include,glibc_header_dir=$libc_dev/include", \
+-            gcc/configure
+-    fi
+-
+     if test -n "$crossMingw" -a -n "$crossStageStatic"; then
+         mkdir -p ../mingw
+         # --with-build-sysroot expects that:
