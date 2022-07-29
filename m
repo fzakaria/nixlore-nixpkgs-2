@@ -1,15 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oraclejdk14: Removed as it's end of life since 09/2020
-Date: Thu, 28 Jul 2022 18:10:47 +0000
-Message-ID: <177232.merged.1659031847@nixpkgs.nixlore.dev>
-In-Reply-To: <177232@nixpkgs.nixlore.dev>
-References: <177232@nixpkgs.nixlore.dev>
+Subject: Re: NixOs: Can't connect to a WEP network: failure to add network: invalid message format
+Date: Fri, 29 Jul 2022 13:12:13 +0000
+Message-ID: <177501.c1199269895@nixpkgs.nixlore.dev>
+In-Reply-To: <177501@nixpkgs.nixlore.dev>
+References: <177501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177232
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177501#issuecomment-1199269895
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61a510bdcbe05aa61549d59e75748ebba2ca3ad2.
+For people interested I can confirm that the following solved my issues:
+```
+  nixpkgs.overlays = [
+    (self: super: {
+      wpa_supplicant = super.wpa_supplicant.overrideAttrs (oldAttrs: rec {
+        extraConfig = oldAttrs.extraConfig + ''
+	  CONFIG_WEP=y
+	'';
+      });
+    })
+  ];
+```
