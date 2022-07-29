@@ -1,15 +1,25 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] indi: update and fix dependencies
-Date: Fri, 29 Jul 2022 01:11:29 +0000
-Message-ID: <176839.r1054909977@nixpkgs.nixlore.dev>
-In-Reply-To: <176839@nixpkgs.nixlore.dev>
-References: <176839@nixpkgs.nixlore.dev>
+Date: Fri, 29 Jul 2022 02:06:00 +0000
+Message-ID: <176839.rc932807536@nixpkgs.nixlore.dev>
+In-Reply-To: <176839.rc932759060@nixpkgs.nixlore.dev>
+References: <176839@nixpkgs.nixlore.dev> <176839.rc932759060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#pullrequestreview-1054909977
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#discussion_r932807536
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/fxload/default.nix b/pkgs/os-specific/linux/fxload/default.nix
+> @@ -1,22 +1,15 @@
+> -{lib, stdenv, fetchurl}:
+> +{lib, stdenv, fetchgit}:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "fxload";
+> -  version = "2002.04.11";
+> +  version = "2013-01-03";
+
+Update it to what?
