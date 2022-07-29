@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.solax: 0.2.9 -> 0.2.10
-Date: Fri, 29 Jul 2022 15:04:15 +0000
-Message-ID: <169678.closed.1659107055@nixpkgs.nixlore.dev>
-In-Reply-To: <169678@nixpkgs.nixlore.dev>
-References: <169678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyproj: 3.3.0 -> 3.3.1
+Date: Fri, 29 Jul 2022 15:04:16 +0000
+Message-ID: <169690.closed.1659107056@nixpkgs.nixlore.dev>
+In-Reply-To: <169690@nixpkgs.nixlore.dev>
+References: <169690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169690
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
