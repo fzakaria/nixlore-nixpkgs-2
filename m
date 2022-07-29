@@ -1,39 +1,77 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exportarr: init at 1.1.0
-Date: Fri, 29 Jul 2022 19:24:05 +0000
-Message-ID: <183772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exportarr: init at 1.1.0
+Date: Fri, 29 Jul 2022 19:24:06 +0000
+Message-ID: <183772.patch.d9e557dc3f70@nixpkgs.nixlore.dev>
+In-Reply-To: <183772@nixpkgs.nixlore.dev>
+References: <183772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183772/commits/d9e557dc3f7085864f967762b26ad5627e00a5a2
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183772
-base-commit: 0350d6f79ff9180580b67365865dc9a520e515a4
+ pkgs/servers/monitoring/exportarr/default.nix | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/exportarr/default.nix
+
+diff --git a/pkgs/servers/monitoring/exportarr/default.nix b/pkgs/servers/monitoring/exportarr/default.nix
+new file mode 100644
+index 000000000000..911708a53c0c
+--- /dev/null
++++ b/pkgs/servers/monitoring/exportarr/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, stdenv
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "exportarr";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "onedr0p";
++    repo = "exportarr";
++    rev = "v${version}";
++    hash = "sha256-KTuOhyBFS6fgA9N70vq+5fJIGVsgEZ7Uxls8efqLuII=";
++  };
++
++  vendorSha256 = "sha256-Yox3LAVbTZqsDmk45uSuKgITRz3zE+HTAKxVf9wdtjE=";
++
++  subPackages = [ "cmd/exportarr" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ] ++ lib.optionals stdenv.isLinux [
++    "-extldflags=-static"
++  ];
++
++  tags = lib.optionals stdenv.isLinux [ "netgo" ];
++
++  meta = with lib; {
++    description = "AIO Prometheus Exporter for Sonarr, Radarr or Lidarr";
++    homepage = "https://github.com/onedr0p/exportarr";
++    changelog = "https://github.com/onedr0p/exportarr/releases/tag/${src.rev}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ azahi ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a978d6810c52..d1dca4c82066 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6012,6 +6012,8 @@ with pkgs;
+ 
+   expect = callPackage ../tools/misc/expect { };
+ 
++  exportarr = callPackage ../servers/monitoring/exportarr { };
++
+   expliot = callPackage ../tools/security/expliot { };
+ 
+   f2fs-tools = callPackage ../tools/filesystems/f2fs-tools { };
