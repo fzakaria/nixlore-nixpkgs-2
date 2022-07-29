@@ -1,41 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shipyard: 0.3.48 -> 0.4.10
-Date: Fri, 29 Jul 2022 22:42:43 +0000
-Message-ID: <183846.patch.9a7b08c637c6@nixpkgs.nixlore.dev>
-In-Reply-To: <183846@nixpkgs.nixlore.dev>
-References: <183846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.oscpy: fix flaky tests
+Date: Fri, 29 Jul 2022 22:44:17 +0000
+Message-ID: <183695.rc933664281@nixpkgs.nixlore.dev>
+In-Reply-To: <183695.rc933586909@nixpkgs.nixlore.dev>
+References: <183695@nixpkgs.nixlore.dev> <183695.rc933586909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183846/commits/9a7b08c637c6d5ae279a1fd39610d1e215d1db1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183695#discussion_r933664281
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/shipyard/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/oscpy/default.nix b/pkgs/development/python-modules/oscpy/default.nix
+> @@ -11,6 +11,14 @@ buildPythonPackage rec {
+>      hash = "sha256-Luj36JLgU9xbBMydeobyf98U5zs5VwWQOPGV7TPXQwA=";
+>    };
+>  
+> +  patches = [
+> +    # Fix flaky tests with kivy/oscpy#67 - https://github.com/kivy/oscpy/pull/67
+> +    (fetchpatch {
+> +      url = "https://github.com/kivy/oscpy/compare/2bc114a97692aef28f8b84d52d0d5a41554a7d93~1..e75ad7f5939cb8759372f7f14f6effd5c5443ccc.diff";
 
-diff --git a/pkgs/tools/virtualization/shipyard/default.nix b/pkgs/tools/virtualization/shipyard/default.nix
-index ee329828dc30..977cca7a25ea 100644
---- a/pkgs/tools/virtualization/shipyard/default.nix
-+++ b/pkgs/tools/virtualization/shipyard/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "shipyard";
--  version = "0.3.48";
-+  version = "0.4.10";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "shipyard-run";
-     repo = pname;
--    sha256 = "sha256-Hbvp8MV5usg0R+QXM7Laq9I6XeZnvuVCjj/aHmnskiE=";
-+    sha256 = "sha256-3l/lvPSoO4CXMfEDhzCqHT0aOkQLPuvoXg8j/kZdUfU=";
-   };
--  vendorSha256 = "sha256-mXYnmDppVqhjlkGVkvp1YaEwBEkHBUddxLof389huMQ=";
-+  vendorSha256 = "sha256-ATXM3+mi/R+/jS6Ds89J75nDVnc3d8iOGhjD3KQZkkA=";
- 
-   ldflags = [
-     "-s" "-w" "-X main.version=${version}"
+I've reduced it to only fetching the one commit and named the patch file. I wasn't sure what an appropriate name would be, so I named it from the commit message. Let me know if that should be changed
