@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flare-floss: 1.7.0 -> 2.0.0
-Date: Fri, 29 Jul 2022 18:14:15 +0000
-Message-ID: <182814.rc933512242@nixpkgs.nixlore.dev>
-In-Reply-To: <182814.patch.ec0058d69ead@nixpkgs.nixlore.dev>
-References: <182814@nixpkgs.nixlore.dev> <182814.patch.ec0058d69ead@nixpkgs.nixlore.dev>
+Subject: Re: Motrix
+Date: Fri, 29 Jul 2022 19:12:46 +0000
+Message-ID: <182977.c1199867992@nixpkgs.nixlore.dev>
+In-Reply-To: <182977@nixpkgs.nixlore.dev>
+References: <182977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182814#discussion_r933512242
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182977#issuecomment-1199867992
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/flare-floss/default.nix b/pkgs/tools/security/flare-floss/default.nix
-> @@ -1,45 +1,110 @@
-> [...]
-> +    pytest
-> +    pytest-cov
-> +    pytest-instafail
-> +    pytest-sugar
->      pytestCheckHook
-> +    pyyaml
-> +    types-pyyaml
-> +    types-tabulate
-
-```suggestion
-```
-we are not checking types
+Duplicate of #157984
