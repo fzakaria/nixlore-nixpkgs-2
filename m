@@ -1,15 +1,23 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 15.1.4 -> 15.2.2
-Date: Fri, 29 Jul 2022 16:19:01 +0000
-Message-ID: <183718.c1199658582@nixpkgs.nixlore.dev>
-In-Reply-To: <183718@nixpkgs.nixlore.dev>
-References: <183718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spice-gtk: 0.40 -> 0.41, add darwin support
+Date: Fri, 29 Jul 2022 16:19:49 +0000
+Message-ID: <183716.rc933431506@nixpkgs.nixlore.dev>
+In-Reply-To: <183716.rc933426636@nixpkgs.nixlore.dev>
+References: <183716@nixpkgs.nixlore.dev> <183716.rc933426636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183718#issuecomment-1199658582
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183716#discussion_r933431506
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-😅 I'd hate for this to go into staging since the rebuilds are really minimal (it's just a single derivation that copies a few files, gem downloads and builds are unaffected), but I can switch to it if needed.
+> diff --git a/pkgs/development/libraries/spice-gtk/default.nix b/pkgs/development/libraries/spice-gtk/default.nix
+> @@ -16,7 +17,7 @@
+>  , libdrm
+>  , libjpeg_turbo
+>  , libopus
+> -, libsoup
+> +, libsoup_3
+
+Reverted to libsoup.
