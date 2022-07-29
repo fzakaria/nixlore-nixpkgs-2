@@ -1,38 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python3Packages.chiapos: 1.0.9 -> 1.0.10
-Date: Fri, 29 Jul 2022 08:51:28 +0000
-Message-ID: <183608.patch.e157593ce226@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python3Packages.setproctitle: 1.2.2 -> 1.2.3
+Date: Fri, 29 Jul 2022 08:51:29 +0000
+Message-ID: <183608.patch.bf38b2b11f58@nixpkgs.nixlore.dev>
 In-Reply-To: <183608@nixpkgs.nixlore.dev>
 References: <183608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183608/commits/e157593ce226b7ee70d853862771761333e9bc85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183608/commits/bf38b2b11f58dab14fbb9af1372a40c566f42dcd
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ef7621167df207d13fbe288b78cb9f8573bc465)
+(cherry picked from commit 9a7f7e183ead1fe0db05b894f6c859545f432268)
 ---
- pkgs/development/python-modules/chiapos/default.nix | 4 ++--
+ pkgs/development/python-modules/setproctitle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chiapos/default.nix b/pkgs/development/python-modules/chiapos/default.nix
-index 54aa1efeefc1..11452dee2ea5 100644
---- a/pkgs/development/python-modules/chiapos/default.nix
-+++ b/pkgs/development/python-modules/chiapos/default.nix
-@@ -16,12 +16,12 @@
+diff --git a/pkgs/development/python-modules/setproctitle/default.nix b/pkgs/development/python-modules/setproctitle/default.nix
+index 80fb7ab77f5c..c48b7b9e1b3c 100644
+--- a/pkgs/development/python-modules/setproctitle/default.nix
++++ b/pkgs/development/python-modules/setproctitle/default.nix
+@@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "chiapos";
--  version = "1.0.9";
-+  version = "1.0.10";
-   disabled = pythonOlder "3.7";
+   pname = "setproctitle";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-emEHIR74RiIDK04etO/6G7tjzTufOVl4rLRWbEsQit0=";
-+    sha256 = "sha256-2SqWdGzSXs53PafXnCvTGQXNJqD+5gdJnaYi2O2ABLg=";
+-    sha256 = "7dfb472c8852403d34007e01d6e3c68c57eb66433fb8a5c77b13b89a160d97df";
++    sha256 = "sha256-7PKLHAenmddvQyblCBV7ca7aB7hLkDaOpFHAcQ29MsA=";
    };
  
-   patches = [
+   checkInputs = [ pytestCheckHook ];
