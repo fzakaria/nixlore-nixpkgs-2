@@ -1,27 +1,24 @@
 From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos: add mysql/mariadb user authentication module
-Date: Fri, 29 Jul 2022 17:10:19 +0000
-Message-ID: <183717.rc933468491@nixpkgs.nixlore.dev>
-In-Reply-To: <183717.rc933441369@nixpkgs.nixlore.dev>
-References: <183717@nixpkgs.nixlore.dev> <183717.rc933441369@nixpkgs.nixlore.dev>
+Date: Fri, 29 Jul 2022 17:10:28 +0000
+Message-ID: <183717.rc933468611@nixpkgs.nixlore.dev>
+In-Reply-To: <183717.rc933444609@nixpkgs.nixlore.dev>
+References: <183717@nixpkgs.nixlore.dev> <183717.rc933444609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183717#discussion_r933468491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183717#discussion_r933468611
 X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/pam_mysql/default.nix b/pkgs/os-specific/linux/pam_mysql/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    sha256 = "07acf0hbhkd0kg49gnj4nb5ilnv3v4xx3dsggvzvjg8gi3cjmsap";
-> +  };
-> +
-> +  nativeBuildInputs = [ meson pkg-config ninja ];
-> +  buildInputs = [ pam libmysqlclient mariadb ];
-> +
-> +  meta = with lib; {
-> +    description = "A PAM authentication module against a MySQL database";
+> diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
+> @@ -56,6 +56,13 @@ in
+>    config = mkIf cfg.enable {
+>      environment.etc."nscd.conf".text = cfg.config;
+>  
+> +    users.users.nscd = {
+> +      isSystemUser = true;
+> +      group = "nscd";
 
-done
+done.
