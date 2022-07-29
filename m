@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgedoc-cli: fix `installPhase`
-Date: Fri, 29 Jul 2022 11:57:06 +0000
-Message-ID: <183398.rc933162364@nixpkgs.nixlore.dev>
-In-Reply-To: <183398.patch.15e28e03bd00@nixpkgs.nixlore.dev>
-References: <183398@nixpkgs.nixlore.dev> <183398.patch.15e28e03bd00@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: add vendorHash
+Date: Fri, 29 Jul 2022 12:03:37 +0000
+Message-ID: <183520.c1199198024@nixpkgs.nixlore.dev>
+In-Reply-To: <183520@nixpkgs.nixlore.dev>
+References: <183520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183398#discussion_r933162364
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183520#issuecomment-1199198024
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/hedgedoc-cli/default.nix b/pkgs/tools/admin/hedgedoc-cli/default.nix
-> @@ -14,16 +14,16 @@ stdenv.mkDerivation {
-> [...]
->    installPhase = ''
->      runHook preInstall
-> -    install -Dm0755 -t $out/bin $src/bin/codimd
-> -    ln -s $out/bin/codimd $out/bin/hedgedoc-cli
-> +    makeWrapper $src/bin/codimd $out/bin/codimd \
-> +      --prefix PATH : ${lib.makeBinPath [ jq wget curl ]}
-> +    makeWrapper $src/bin/codimd $out/bin/hedgedoc-cli \
-> +      --prefix PATH : ${lib.makeBinPath [ jq wget curl ]}
+> Can we set a default hash type so `vendorHash = "";` doesn't do this: `error: empty hash requires explicit hash type`?
 
-```suggestion
-    ln -s $out/bin/codimd $out/bin/hedgedoc-cli
-```
+Is something like 45f457a75a3f1d10b3cdff2e01cd263b559262e8 what you had in mind?
