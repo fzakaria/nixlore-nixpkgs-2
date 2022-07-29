@@ -1,19 +1,17 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.50.0 -> 5.51.0
-Date: Fri, 29 Jul 2022 04:31:51 +0000
-Message-ID: <181805.r1054999769@nixpkgs.nixlore.dev>
-In-Reply-To: <181805@nixpkgs.nixlore.dev>
-References: <181805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bottles: 2022.5.28-trento-3 -> 2022.7.28-brescia-2
+Date: Fri, 29 Jul 2022 04:37:29 +0000
+Message-ID: <181819.c1198871919@nixpkgs.nixlore.dev>
+In-Reply-To: <181819@nixpkgs.nixlore.dev>
+References: <181819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181805#pullrequestreview-1054999769
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181819#issuecomment-1198871919
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> There is new version https://github.com/bottlesdevs/Bottles/releases/tag/2022.7.28-brescia As I see, new dependencies appeared: python.`orjson` python.`FVS` https://pypi.org/project/FVS/ (not in nixpkgs yet) from bottles author, in beta now [source](https://github.com/mirkobrombin/FVS)
 
-Builds and works fine after version bump to 5.52.0.
-
-Reviewed-by: kilianar <kilianar@users.noreply.github.com>
+Yeap, trying to init fvs atm.
