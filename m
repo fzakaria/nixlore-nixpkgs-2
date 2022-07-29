@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems/platforms.nix: use "32" instead of "o32" for mips32 ABI
-Date: Thu, 28 Jul 2022 19:21:32 +0000
-Message-ID: <170736.c1198541713@nixpkgs.nixlore.dev>
-In-Reply-To: <170736@nixpkgs.nixlore.dev>
-References: <170736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cupy: 10.3.1 -> 10.4.0
+Date: Fri, 29 Jul 2022 14:59:31 +0000
+Message-ID: <170631.closed.1659106771@nixpkgs.nixlore.dev>
+In-Reply-To: <170631@nixpkgs.nixlore.dev>
+References: <170631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170736#issuecomment-1198541713
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170631
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah Hydra will be fine.
-
-[All good](https://hydra.nixos.org/build/185311909)!
+Closed without merging.
