@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faraday-cli: 2.1.5 -> 2.1.6
-Date: Fri, 29 Jul 2022 19:25:00 +0000
-Message-ID: <183047.merged.1659122700@nixpkgs.nixlore.dev>
-In-Reply-To: <183047@nixpkgs.nixlore.dev>
-References: <183047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rephrase nixos installation doc
+Date: Fri, 29 Jul 2022 19:54:47 +0000
+Message-ID: <182829.merged.1659124487@nixpkgs.nixlore.dev>
+In-Reply-To: <182829@nixpkgs.nixlore.dev>
+References: <182829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183047
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182829
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df80817fe53574ba74583b65e3e774957037e67b.
+Merged into master as 273697ed080f2c67f05d2a41b983ac75246ff919.
