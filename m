@@ -1,27 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tasktimer: init at 1.9.4
-Date: Sat, 23 Jul 2022 07:23:35 +0000
-Message-ID: <157912.rc928090782@nixpkgs.nixlore.dev>
-In-Reply-To: <157912.rc928090630@nixpkgs.nixlore.dev>
-References: <157912@nixpkgs.nixlore.dev> <157912.rc928090630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.django_3: 3.2.11 -> 4.0.2
+Date: Fri, 29 Jul 2022 15:02:49 +0000
+Message-ID: <157915.closed.1659106969@nixpkgs.nixlore.dev>
+In-Reply-To: <157915@nixpkgs.nixlore.dev>
+References: <157915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157912#discussion_r928090782
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157915
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/tasktimer/default.nix b/pkgs/applications/misc/tasktimer/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-M88JzcK9HwHeWbQ0McbCF1rIEiKnwh08oEoRck4A/Ho=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-VSrZIM4CnU1AIJs/wDyLxcBd3cGRvpmSD+SYduO7Nlk=";
-> +
-> +  postInstall = ''
-> +    mv $out/bin/tasktimer $out/bin/tt
-
-Ah, I just opened the GitHub repo, it should be `tt`, you are right.
+Closed without merging.
