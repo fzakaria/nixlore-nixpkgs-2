@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-s3: 0.1.39 -> 0.1.42
-Date: Fri, 29 Jul 2022 15:18:42 +0000
-Message-ID: <180614.closed.1659107922@nixpkgs.nixlore.dev>
-In-Reply-To: <180614@nixpkgs.nixlore.dev>
-References: <180614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.blebox-uniapi: 1.3.3 -> 2.0.2
+Date: Fri, 29 Jul 2022 15:19:35 +0000
+Message-ID: <180719.closed.1659107975@nixpkgs.nixlore.dev>
+In-Reply-To: <180719@nixpkgs.nixlore.dev>
+References: <180719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180719
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
