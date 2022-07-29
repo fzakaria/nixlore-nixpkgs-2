@@ -1,30 +1,43 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update default.nix
-Date: Fri, 29 Jul 2022 17:19:12 +0000
-Message-ID: <183740.patch.fca9580ec577@nixpkgs.nixlore.dev>
-In-Reply-To: <183740@nixpkgs.nixlore.dev>
-References: <183740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Linux kernel updates 2022-07-29
+Date: Fri, 29 Jul 2022 17:21:20 +0000
+Message-ID: <183741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183740/commits/fca9580ec577a91097f487e86e4d09c9d1e63e05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183741
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pqrs/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/pqrs/default.nix b/pkgs/development/tools/pqrs/default.nix
-index 8b46d140a7a4..6753446e4f44 100644
---- a/pkgs/development/tools/pqrs/default.nix
-+++ b/pkgs/development/tools/pqrs/default.nix
-@@ -14,7 +14,6 @@ rustPlatform.buildRustPackage rec {
-   cargoSha256 = "sha256-3mrNS0zNgsG7mX3RileFLi5iw3SrlEQC96FSANjpKT8=";
- 
-   meta = with lib; {
--    broken = true; # since 2021-07-05 on hydra
-     description = "CLI tool to inspect Parquet files";
-     homepage = "https://github.com/manojkarthick/pqrs";
-     license = with licenses; [ mit /* or */ asl20 ];
+Updated to the latest versions available.
+
+Still a draft until I built and tested that.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183741
+base-commit: be3c39fb8e58ef5b60febe37da60ec1bda251c18
