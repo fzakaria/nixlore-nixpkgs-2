@@ -1,27 +1,23 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Purescript marked as unsupported on aarch64-darwin
-Date: Fri, 29 Jul 2022 04:10:22 +0000
-Message-ID: <183481.c1198859956@nixpkgs.nixlore.dev>
-In-Reply-To: <183481@nixpkgs.nixlore.dev>
-References: <183481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: mesonFlags: specify more targetPrefix'd binaries
+Date: Fri, 29 Jul 2022 04:12:11 +0000
+Message-ID: <183507.rc932851250@nixpkgs.nixlore.dev>
+In-Reply-To: <183507.rc932734394@nixpkgs.nixlore.dev>
+References: <183507@nixpkgs.nixlore.dev> <183507.rc932734394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183481#issuecomment-1198859956
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183507#discussion_r932851250
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would someone from @NixOS/darwin-maintainers be able to weigh in on this?
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -394,6 +394,20 @@ else let
+>  
+>              [binaries]
+>              llvm-config = 'llvm-config-native'
+> +
+> +            ${lib.optionalString (stdenv.cc ? bintools && stdenv.cc.bintools.targetPrefix != "") ''
 
-The question is about the derivation for the PureScript compiler:
-
-https://github.com/NixOS/nixpkgs/blob/79f4249f74224e77601a5d20634db09829feb7e0/pkgs/development/compilers/purescript/purescript/default.nix
-
-As you can see in the derivation, we're patchelf'ing a pre-built binary.  There are two possible binaries, a `x86_64-darwin` binary, and an `x86_64-linux` binary, both of which are marked as supported platforms:
-
-https://github.com/NixOS/nixpkgs/blob/79f4249f74224e77601a5d20634db09829feb7e0/pkgs/development/compilers/purescript/purescript/default.nix#L65
-
-But @justinwoo and @jbuchermn are reporting that the `x86_64-darwin` binary works fine on `aarch64-darwin`.  So in this case, what is the appropriate way to write `meta.platforms` for PureScript?  Should we add `aarch64-darwin`?  Or are end-users expected to somehow setup their `/etc/nix/nix.conf` in a way that just enables both `x86_64-darwin` and `aarch64-darwin` to be used?
-
-(I don't know anything about OSX)
+Not really, I just wanted to keep the meson file small but on second thought it's better to keep the behavior the same.
