@@ -1,79 +1,40 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] czkawka: 4.1.0 -> 5.0.1
-Date: Fri, 29 Jul 2022 08:48:41 +0000
-Message-ID: <183607.patch.7ab6ab2870d6@nixpkgs.nixlore.dev>
-In-Reply-To: <183607@nixpkgs.nixlore.dev>
-References: <183607@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] [Backport release-22.05] chia: 1.3.1 -> 1.5.0
+Date: Fri, 29 Jul 2022 08:51:19 +0000
+Message-ID: <183608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183607/commits/7ab6ab2870d61c6b90c68f3436c883381a74d4ef
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183608
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/czkawka/default.nix | 25 ++++++++++++++++++++-----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+###### Description of changes
+ #183419 but better
 
-diff --git a/pkgs/tools/misc/czkawka/default.nix b/pkgs/tools/misc/czkawka/default.nix
-index 1bbcaf1f34bc..06127a62df02 100644
---- a/pkgs/tools/misc/czkawka/default.nix
-+++ b/pkgs/tools/misc/czkawka/default.nix
-@@ -7,26 +7,31 @@
- , pango
- , gdk-pixbuf
- , atk
--, gtk3
-+, gtk4
-+, wrapGAppsHook
-+, gobject-introspection
-+, xvfb-run
- , testers
- , czkawka
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "czkawka";
--  version = "4.1.0";
-+  version = "5.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "qarmin";
-     repo = "czkawka";
-     rev = version;
--    sha256 = "sha256-N7fCYcjhYlFVkvWdFpR5cu98Vy+jStlBkR/vz/k1lLY=";
-+    sha256 = "sha256-ochHohwCOKCF9kiiMxMIaJXaHUWNbq7pIh+VNRKQlcg=";
-   };
- 
--  cargoSha256 = "sha256-4L7OjJ26Qpl5YuHil7JEYU8xWH65jiyFz0a/ufr7wYQ=";
-+  cargoSha256 = "sha256-ap8OpaLs1jZtEHbXVZyaGj3gvblWtyHmYrHiHvZKhfs=";
- 
-   nativeBuildInputs = [
-     pkg-config
-+    wrapGAppsHook
-+    gobject-introspection
-   ];
- 
-   buildInputs = [
-@@ -35,9 +40,19 @@ rustPlatform.buildRustPackage rec {
-     pango
-     gdk-pixbuf
-     atk
--    gtk3
-+    gtk4
-   ];
- 
-+  checkInputs = [
-+    xvfb-run
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    xvfb-run cargo test
-+    runHook postCheck
-+  '';
-+
-   passthru.tests.version = testers.testVersion {
-     package = czkawka;
-     command = "czkawka_cli --version";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183608
+base-commit: 9370544d849be8a07193e7611d02e6f6f1b10768
