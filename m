@@ -1,27 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 250.4 -> 251.3
-Date: Fri, 29 Jul 2022 16:39:18 +0000
-Message-ID: <179681.rc933445714@nixpkgs.nixlore.dev>
-In-Reply-To: <179681.rc915521423@nixpkgs.nixlore.dev>
-References: <179681@nixpkgs.nixlore.dev> <179681.rc915521423@nixpkgs.nixlore.dev>
+Subject: Re: Setting locale to "eo" causes NixOS to fail to build, citing "unknown keysym 'left_double_quotation_mark'"
+Date: Fri, 29 Jul 2022 16:58:17 +0000
+Message-ID: <179607.c1199749278@nixpkgs.nixlore.dev>
+In-Reply-To: <179607@nixpkgs.nixlore.dev>
+References: <179607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179681#discussion_r933445714
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179607#issuecomment-1199749278
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -163,28 +163,13 @@ stdenv.mkDerivation {
-> [...]
-> +    ./0014-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
-> +    ./0015-kmod-static-nodes.service-Update-ConditionFileNotEmp.patch
-> +    ./0016-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
-> +    ./0017-pkg-config-derive-prefix-from-prefix.patch
-> +    ./0018-inherit-systemd-environment-when-calling-generators.patch
->    ] ++ lib.optional stdenv.hostPlatform.isMusl (
->      let
->        oe-core = fetchzip {
-
-Cross-ref: https://github.com/NixOS/nixpkgs/pull/183721
+I thought that since `eo` doesn't end with `UTF-8`, `kbd_mode ${if isUnicode then "-u" else "-a"} -C /dev/console` actually enforces ASCII, which Esperanto apparently isn't.
