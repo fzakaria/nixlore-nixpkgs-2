@@ -1,15 +1,24 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: 102.0.1-1 -> 103.0-3
-Date: Fri, 29 Jul 2022 17:20:38 +0000
-Message-ID: <182904.c1199776134@nixpkgs.nixlore.dev>
-In-Reply-To: <182904@nixpkgs.nixlore.dev>
-References: <182904@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME_42_=E2=86=92_43?=
+Date: Fri, 29 Jul 2022 17:22:51 +0000
+Message-ID: <182618.rc933476995@nixpkgs.nixlore.dev>
+In-Reply-To: <182618.patch.6a0555be7b77@nixpkgs.nixlore.dev>
+References: <182618@nixpkgs.nixlore.dev> <182618.patch.6a0555be7b77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182904#issuecomment-1199776134
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618#discussion_r933476995
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `103.0-3` patch update fixed a problem with the uBlock origin icon not appearing. @mweinelt I think this is ready to be merged.
+> diff --git a/pkgs/desktops/gnome/core/evolution-data-server/default.nix b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+> @@ -96,7 +99,8 @@ stdenv.mkDerivation rec {
+>      sqlite
+>      libkrb5
+>      openldap
+> -    webkitgtk
+> +    webkitgtk_4_1
+> +    webkitgtk_5_0
+
+both?
