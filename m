@@ -1,23 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME_42_=E2=86=92_43?=
-Date: Fri, 29 Jul 2022 18:05:28 +0000
-Message-ID: <182618.rc933505848@nixpkgs.nixlore.dev>
-In-Reply-To: <182618.rc933482069@nixpkgs.nixlore.dev>
-References: <182618@nixpkgs.nixlore.dev> <182618.rc933482069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flare-floss: 1.7.0 -> 2.0.0
+Date: Fri, 29 Jul 2022 18:11:54 +0000
+Message-ID: <182814.rc933510927@nixpkgs.nixlore.dev>
+In-Reply-To: <182814.patch.2a12c578f443@nixpkgs.nixlore.dev>
+References: <182814@nixpkgs.nixlore.dev> <182814.patch.2a12c578f443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618#discussion_r933505848
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182814#discussion_r933510927
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21467,6 +21475,10 @@ with pkgs;
->      stdenv = clangStdenv;
+> diff --git a/pkgs/development/python-modules/viv-utils/default.nix b/pkgs/development/python-modules/viv-utils/default.nix
+> @@ -1,45 +1,78 @@
+> [...]
+> -    sha256 = "wZWp6PMn1to/jP6lzlY/x0IhS/0w0Ys7AdklNQ+Vmyc=";
+> +    sha256 = "sha256-JDu+1n1wP2Vsp2V/bKdE+RFp6bE8RNmimi4wdsatwME=";
 >    };
 >  
-> +  vte-gtk4 = vte.override {
-> +    gtk3 = gtk4;
+> -  # argparse is provided by Python itself
+> -  preBuild = ''
+> -    sed '/"argparse",/d' -i setup.py
+> +  postPatch = ''
 
-I switched to passing both and using an extra attribute for control, hopefully, that is better.
+Please use a sed for this or replace all == with >=
