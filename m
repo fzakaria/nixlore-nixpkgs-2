@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Purescript marked as unsupported on aarch64-darwin
-Date: Fri, 29 Jul 2022 13:33:49 +0000
-Message-ID: <183481.c1199292276@nixpkgs.nixlore.dev>
-In-Reply-To: <183481@nixpkgs.nixlore.dev>
-References: <183481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdnf: 0.66.0 -> 0.67.0
+Date: Fri, 29 Jul 2022 13:37:35 +0000
+Message-ID: <183476.r1055584012@nixpkgs.nixlore.dev>
+In-Reply-To: <183476@nixpkgs.nixlore.dev>
+References: <183476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183481#issuecomment-1199292276
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183476#pullrequestreview-1055584012
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried using `haskell.packages.ghc923.purescript` but at least on the first try it didn't work. I'll keep on trying and use my working derivation meanwhile. At least it's clear, there's no need for an additional source-built purescript derivation in nixpkgs.
+Approved.
 
-`haskell.packages.ghc923.purescript` is not expected to work. At the moment only `haskell.packages.ghc902.purescript == haskellPackages.purescript` is known to work.
+Reviewed-by: rb2k <rb2k@users.noreply.github.com>
