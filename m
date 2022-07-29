@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.croniter: 1.3.4 -> 1.3.5
-Date: Fri, 29 Jul 2022 15:07:42 +0000
-Message-ID: <173075.closed.1659107262@nixpkgs.nixlore.dev>
-In-Reply-To: <173075@nixpkgs.nixlore.dev>
-References: <173075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.gridnet: 4.0.0 -> 4.1.0
+Date: Fri, 29 Jul 2022 15:07:43 +0000
+Message-ID: <173248.closed.1659107263@nixpkgs.nixlore.dev>
+In-Reply-To: <173248@nixpkgs.nixlore.dev>
+References: <173248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173248
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
