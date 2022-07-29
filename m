@@ -1,16 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tpm2-pytss: propagate setuptools-scm, fixes build of tpm2-pkcs11
-Date: Fri, 29 Jul 2022 20:41:25 +0000
-Message-ID: <183798.c1199930978@nixpkgs.nixlore.dev>
-In-Reply-To: <183798@nixpkgs.nixlore.dev>
-References: <183798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygls: 0.11.3 -> 0.12
+Date: Fri, 29 Jul 2022 20:43:07 +0000
+Message-ID: <183773.merged.1659127387@nixpkgs.nixlore.dev>
+In-Reply-To: <183773@nixpkgs.nixlore.dev>
+References: <183773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183798#issuecomment-1199930978
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183773
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build tpm2-pkcs11
-@GrahamcOfBorg build python3Packages.tpm2-pytss
+Merged into master as b903926b6471e9506296a8cfea9d1ee6d57c75b3.
