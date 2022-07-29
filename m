@@ -1,19 +1,17 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpick: ensure Gsettings schemas are available
-Date: Fri, 29 Jul 2022 04:49:47 +0000
-Message-ID: <183535.r1055008592@nixpkgs.nixlore.dev>
-In-Reply-To: <183535@nixpkgs.nixlore.dev>
-References: <183535@nixpkgs.nixlore.dev>
+Subject: Re: Purescript marked as unsupported on aarch64-darwin
+Date: Fri, 29 Jul 2022 05:03:33 +0000
+Message-ID: <183481.c1198882789@nixpkgs.nixlore.dev>
+In-Reply-To: <183481@nixpkgs.nixlore.dev>
+References: <183481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183535#pullrequestreview-1055008592
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183481#issuecomment-1198882789
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Personally, I'm not really in favor of adding `aarch64-darwin` to the package, considering that Rosetta 2 is not preinstalled on the platform. 
 
-Thanks for all your contribution!
-
-Reviewed-by: VergeDX <VergeDX@users.noreply.github.com>
+Agreed.
