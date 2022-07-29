@@ -1,32 +1,27 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "hufman" <hufman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] redis-plus-plus: remove linux-only restriction
-Date: Fri, 29 Jul 2022 20:28:46 +0000
-Message-ID: <183794.patch.096731dbb6f8@nixpkgs.nixlore.dev>
-In-Reply-To: <183794@nixpkgs.nixlore.dev>
-References: <183794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] purple-signald: init at 0.11.0
+Date: Fri, 29 Jul 2022 20:29:04 +0000
+Message-ID: <183590.rc933596836@nixpkgs.nixlore.dev>
+In-Reply-To: <183590.rc933496535@nixpkgs.nixlore.dev>
+References: <183590@nixpkgs.nixlore.dev> <183590.rc933496535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183794/commits/096731dbb6f8f9dfb0b638a14a82b0f42dc40dc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183590#discussion_r933596836
+X-GitHub-Login: hufman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WFM on macos 10.15
----
- pkgs/development/libraries/redis-plus-plus/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5312,12 +5297,33 @@
+> [...]
+>      name = "Hugo Tavares Reis";
+>    };
+> +  hufman = {
+> +    email = "hufman@gmail.com";
+> +    github = "hufman";
+> +    githubId = 1592375;
+> +    name = "Walter Huf";
+> +  };
 
-diff --git a/pkgs/development/libraries/redis-plus-plus/default.nix b/pkgs/development/libraries/redis-plus-plus/default.nix
-index 8922c580ed34..7d3d7d486714 100644
---- a/pkgs/development/libraries/redis-plus-plus/default.nix
-+++ b/pkgs/development/libraries/redis-plus-plus/default.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/sewenew/redis-plus-plus";
-     description = "Redis client written in C++";
-     license = licenses.asl20;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ wheelsandmetal ];
-   };
- }
+Very good!
