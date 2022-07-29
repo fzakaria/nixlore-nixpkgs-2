@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: add some more nixosTests to `passthru.tests`
-Date: Fri, 29 Jul 2022 14:58:10 +0000
-Message-ID: <173904.merged.1659106690@nixpkgs.nixlore.dev>
-In-Reply-To: <173904@nixpkgs.nixlore.dev>
-References: <173904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.schema-salad: 8.2.20220204150214 -> 8.3.20220518163624
+Date: Fri, 29 Jul 2022 15:07:44 +0000
+Message-ID: <173593.closed.1659107264@nixpkgs.nixlore.dev>
+In-Reply-To: <173593@nixpkgs.nixlore.dev>
+References: <173593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173904
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173593
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c52f737f274b276f174dc7a00a3b448f8a6fb72a.
+Closed without merging.
