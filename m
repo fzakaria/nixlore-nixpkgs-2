@@ -1,10 +1,12 @@
-From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
+From: "CrystalGamma" <dev@crystalgamma.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vlc: add libmodplug
-Date: Fri, 29 Jul 2022 13:26:05 +0000
-Message-ID: <183664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlc: add libmodplug
+Date: Fri, 29 Jul 2022 13:26:06 +0000
+Message-ID: <183664.patch.64089a5a1b3f@nixpkgs.nixlore.dev>
+In-Reply-To: <183664@nixpkgs.nixlore.dev>
+References: <183664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183664/commits/64089a5a1b3fb5b9868d7a225c53dbf2b1063fa2
 X-GitHub-Login: CrystalGamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,29 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 This enables playback of tracker module formats such as MOD, S3M, XM and
 others.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183664
-base-commit: 6662f40c2492c56554aed6c26ed314e3dd695029
+ pkgs/applications/video/vlc/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index 770fe2cea3ee..7fcf5f7a6b4a 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -31,6 +31,7 @@
+ , libkate
+ , libmad
+ , libmatroska
++, libmodplug
+ , libmtp
+ , liboggz
+ , libopus
+@@ -122,6 +123,7 @@ stdenv.mkDerivation rec {
+     libmad
+     libmatroska
+     libmtp
++    libmodplug
+     liboggz
+     libopus
+     libplacebo
