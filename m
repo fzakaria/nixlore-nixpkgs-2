@@ -1,26 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond: 2.22.2 -> 2.23.11
-Date: Fri, 29 Jul 2022 17:49:35 +0000
-Message-ID: <182614.rc933495425@nixpkgs.nixlore.dev>
-In-Reply-To: <182614.patch.86b8a379c11f@nixpkgs.nixlore.dev>
-References: <182614@nixpkgs.nixlore.dev> <182614.patch.86b8a379c11f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME_42_=E2=86=92_43?=
+Date: Fri, 29 Jul 2022 17:51:27 +0000
+Message-ID: <182618.rc933496556@nixpkgs.nixlore.dev>
+In-Reply-To: <182618.rc933476995@nixpkgs.nixlore.dev>
+References: <182618@nixpkgs.nixlore.dev> <182618.rc933476995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182614#discussion_r933495425
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618#discussion_r933496556
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -34826,7 +34826,7 @@ with pkgs;
->  
->    lguf-brightness = callPackage ../misc/lguf-brightness { };
->  
-> -  lilypond = callPackage ../misc/lilypond { guile = guile_1_8; };
-> +  lilypond = callPackage ../misc/lilypond { guile = guile_2_2; };
+> diff --git a/pkgs/desktops/gnome/core/evolution-data-server/default.nix b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+> @@ -96,7 +99,8 @@ stdenv.mkDerivation rec {
+>      sqlite
+>      libkrb5
+>      openldap
+> -    webkitgtk
+> +    webkitgtk_4_1
+> +    webkitgtk_5_0
 
-```suggestion
-  lilypond = callPackage ../misc/lilypond { };
-```
-that is the default guile version
+Indeed, they are ABI incompatible.
