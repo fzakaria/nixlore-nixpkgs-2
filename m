@@ -1,39 +1,45 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gpm: remove ncurses null override
-Date: Fri, 29 Jul 2022 21:19:48 +0000
-Message-ID: <183810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gpm: remove ncurses null override
+Date: Fri, 29 Jul 2022 21:19:49 +0000
+Message-ID: <183810.patch.d300401c8f12@nixpkgs.nixlore.dev>
+In-Reply-To: <183810@nixpkgs.nixlore.dev>
+References: <183810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183810/commits/d300401c8f122c10ed387a9031a374f34f66497e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183810
-base-commit: 466b08445e7adb38034e52861fc4b5cf79530542
+ pkgs/servers/gpm/default.nix    | 2 +-
+ pkgs/top-level/all-packages.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/gpm/default.nix b/pkgs/servers/gpm/default.nix
+index 66c6607e6472..bdb0ea364fc0 100644
+--- a/pkgs/servers/gpm/default.nix
++++ b/pkgs/servers/gpm/default.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+-    (if ncurses == null then "--without-curses" else "--with-curses")
++    (if withNcurses then "--without-curses" else "--with-curses")
+   ];
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a978d6810c52..ee8e4db3ee70 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23641,7 +23641,7 @@ with pkgs;
+   };
+ 
+   gpm = callPackage ../servers/gpm {
+-    ncurses = null;  # Keep curses disabled for lack of value
++    withNcurses = false; # Keep curses disabled for lack of value
+ 
+     # latest 6.8 mysteriously fails to parse '@headings single':
+     #   https://lists.gnu.org/archive/html/bug-texinfo/2021-09/msg00011.html
