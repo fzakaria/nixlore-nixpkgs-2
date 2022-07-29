@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.branca: 0.4.2 -> 0.5.0
-Date: Fri, 29 Jul 2022 15:04:13 +0000
-Message-ID: <169283.closed.1659107053@nixpkgs.nixlore.dev>
-In-Reply-To: <169283@nixpkgs.nixlore.dev>
-References: <169283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyvips: 2.1.16 -> 2.2.0
+Date: Fri, 29 Jul 2022 15:04:14 +0000
+Message-ID: <169300.closed.1659107054@nixpkgs.nixlore.dev>
+In-Reply-To: <169300@nixpkgs.nixlore.dev>
+References: <169300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169300
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
