@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patchelf: 0.14.5 -> 0.15.0
-Date: Fri, 29 Jul 2022 15:40:20 +0000
-Message-ID: <183715.patch.c826b18a286e@nixpkgs.nixlore.dev>
-In-Reply-To: <183715@nixpkgs.nixlore.dev>
-References: <183715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] showmethekey: init at 1.7.3
+Date: Fri, 29 Jul 2022 15:44:56 +0000
+Message-ID: <183559.rc933399765@nixpkgs.nixlore.dev>
+In-Reply-To: <183559.patch.5bf5bdcd8ae6@nixpkgs.nixlore.dev>
+References: <183559@nixpkgs.nixlore.dev> <183559.patch.5bf5bdcd8ae6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183715/commits/c826b18a286e27686495f6035d57167cf99a1109
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183559#discussion_r933399765
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/patchelf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/showmethekey/default.nix b/pkgs/applications/video/showmethekey/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    sha256 = "sha256-hq4X4dG25YauMjsNXC6Flco9pEpVj3EM2JiFWbRrPaA=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    glib
+> +    meson
+> +    ninja
+> +    cmake
 
-diff --git a/pkgs/development/tools/misc/patchelf/default.nix b/pkgs/development/tools/misc/patchelf/default.nix
-index 855ae40fc5fb..7ce8b93e613e 100644
---- a/pkgs/development/tools/misc/patchelf/default.nix
-+++ b/pkgs/development/tools/misc/patchelf/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "patchelf";
--  version = "0.14.5";
-+  version = "0.15.0";
- 
-   src = fetchurl {
-     url = "https://github.com/NixOS/${pname}/releases/download/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-uaRvKYkyLrifpPYjfiCDbFe0VapDoyVF6gk7Qx2YL1w=";
-+    sha256 = "sha256-9ANtPuTY4ijewb7/8PbkbYpA6eVw4AaOOdd+YuLIvcI=";
-   };
- 
-   strictDeps = true;
+CMake isn't used, please drop it. (Out of curiosity, why did you add it in the first place?)
