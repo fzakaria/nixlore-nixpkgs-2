@@ -1,39 +1,85 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wget: remove ? null from inputs
-Date: Fri, 29 Jul 2022 21:08:01 +0000
-Message-ID: <183806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wget: remove ? null from inputs
+Date: Fri, 29 Jul 2022 21:08:02 +0000
+Message-ID: <183806.patch.f48377426428@nixpkgs.nixlore.dev>
+In-Reply-To: <183806@nixpkgs.nixlore.dev>
+References: <183806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183806/commits/f4837742642848a5d0aa2a81a529ae0acc97978c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183806
-base-commit: b7ff1ee5cc0fa23164aecaea5fa8b8df43e50085
+ pkgs/tools/networking/wget/default.nix | 15 ++++++---------
+ pkgs/top-level/all-packages.nix        |  4 +---
+ 2 files changed, 7 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/networking/wget/default.nix b/pkgs/tools/networking/wget/default.nix
+index e0fdbdff0b3a..99fc6565b1ce 100644
+--- a/pkgs/tools/networking/wget/default.nix
++++ b/pkgs/tools/networking/wget/default.nix
+@@ -1,8 +1,9 @@
+ { lib, stdenv, fetchurl, gettext, pkg-config, perlPackages
+ , libidn2, zlib, pcre, libuuid, libiconv, libintl
+ , python3, lzip
+-, libpsl ? null
+-, openssl ? null }:
++, withLibpsl ? false, libpsl
++, withOpenssl ? true, openssl
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wget";
+@@ -31,12 +32,12 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ gettext pkg-config perlPackages.perl lzip libiconv libintl ];
+   buildInputs = [ libidn2 zlib pcre libuuid ]
+     ++ lib.optionals doCheck [ perlPackages.IOSocketSSL perlPackages.LWP python3 ]
+-    ++ lib.optional (openssl != null) openssl
+-    ++ lib.optional (libpsl != null) libpsl
++    ++ lib.optional withOpenssl openssl
++    ++ lib.optional withLibpsl libpsl
+     ++ lib.optional stdenv.isDarwin perlPackages.perl;
+ 
+   configureFlags = [
+-    (lib.withFeatureAs (openssl != null) "ssl" "openssl")
++    (lib.withFeatureAs withOpenssl "ssl" "openssl")
+   ] ++ lib.optionals stdenv.isDarwin [
+     # https://lists.gnu.org/archive/html/bug-wget/2021-01/msg00076.html
+     "--without-included-regex"
+@@ -46,18 +47,14 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Tool for retrieving files using HTTP, HTTPS, and FTP";
+-
+     longDescription =
+       '' GNU Wget is a free software package for retrieving files using HTTP,
+          HTTPS and FTP, the most widely-used Internet protocols.  It is a
+          non-interactive commandline tool, so it may easily be called from
+          scripts, cron jobs, terminals without X-Windows support, etc.
+       '';
+-
+     license = licenses.gpl3Plus;
+-
+     homepage = "https://www.gnu.org/software/wget/";
+-
+     maintainers = with maintainers; [ fpletz ];
+     platforms = platforms.all;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a978d6810c52..7e0e31679f47 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12073,9 +12073,7 @@ with pkgs;
+ 
+   webalizer = callPackage ../tools/networking/webalizer { };
+ 
+-  wget = callPackage ../tools/networking/wget {
+-    libpsl = null;
+-  };
++  wget = callPackage ../tools/networking/wget { };
+ 
+   wget2 = callPackage ../tools/networking/wget2 {
+     # update breaks grub2
