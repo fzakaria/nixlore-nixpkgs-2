@@ -1,15 +1,27 @@
-From: "max-wittig" <max-wittig@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 15.2.0 -> 15.2.1
-Date: Fri, 29 Jul 2022 11:40:23 +0000
-Message-ID: <183282.c1199179650@nixpkgs.nixlore.dev>
-In-Reply-To: <183282@nixpkgs.nixlore.dev>
-References: <183282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mob: 3.1.3 -> 3.1.5
+Date: Fri, 29 Jul 2022 11:47:27 +0000
+Message-ID: <183542.rc933153594@nixpkgs.nixlore.dev>
+In-Reply-To: <183542.patch.64aeada883fb@nixpkgs.nixlore.dev>
+References: <183542@nixpkgs.nixlore.dev> <183542.patch.64aeada883fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183282#issuecomment-1199179650
-X-GitHub-Login: max-wittig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183542#discussion_r933153594
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm I don't understand this. There is no `old hash` here I think. Nix does not complain, as the hash is clearly wrong for this gitlab-runner version.
+> diff --git a/pkgs/applications/misc/mob/default.nix b/pkgs/applications/misc/mob/default.nix
+> @@ -9,16 +9,16 @@
+> [...]
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-FOZrwOf3IFnwtqAk0RNwvlTUidqWbo1aopSu6SmmV4k=";
+> +    sha256 = "sha256-FnAocL4Lbg/WxvLJuNR8FDBXvxqD2RMkkRvaCKvka8A=";
+>    };
+>  
+> -  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
+> +  vendorSha256 = null;
+
+This doesn't seem right
