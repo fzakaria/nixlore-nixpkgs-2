@@ -1,23 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csharp: 1.23.16 -> 1.25.0
-Date: Fri, 29 Jul 2022 14:48:39 +0000
-Message-ID: <183385.rc933350352@nixpkgs.nixlore.dev>
-In-Reply-To: <183385.rc933333531@nixpkgs.nixlore.dev>
-References: <183385@nixpkgs.nixlore.dev> <183385.rc933333531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubedb-cli: 0.25.0 -> 0.27.0
+Date: Fri, 29 Jul 2022 14:49:21 +0000
+Message-ID: <183438.merged.1659106161@nixpkgs.nixlore.dev>
+In-Reply-To: <183438@nixpkgs.nixlore.dev>
+References: <183438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183385#discussion_r933350352
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183438
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/default.nix
-> @@ -107,46 +104,26 @@ vscode-utils.buildVscodeMarketplaceExtension {
->        patchelf_add_icu_as_needed "$elf"
->        patchelf --add-needed "libssl.so" "$elf"
->        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-> -        --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc openssl icu.out ]}:\$ORIGIN" \
-> +        --set-rpath "${lib.makeLibraryPath [stdenv.cc.cc openssl icu.out]}:\$ORIGIN" \
-
-yeah sorry, my formatOnSave undid that spacing
+Merged into master as 7ec6eb1b8d17a6425e25f75cdbabb6570f343305.
