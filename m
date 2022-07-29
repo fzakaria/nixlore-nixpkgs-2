@@ -1,31 +1,27 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stunnel: 5.64 -> 5.65
-Date: Fri, 29 Jul 2022 21:07:50 +0000
-Message-ID: <183617.rc933618140@nixpkgs.nixlore.dev>
-In-Reply-To: <183617.rc933504077@nixpkgs.nixlore.dev>
-References: <183617@nixpkgs.nixlore.dev> <183617.rc933504077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.oscpy: fix flaky tests
+Date: Fri, 29 Jul 2022 21:08:01 +0000
+Message-ID: <183695.rc933618238@nixpkgs.nixlore.dev>
+In-Reply-To: <183695.rc933586909@nixpkgs.nixlore.dev>
+References: <183695@nixpkgs.nixlore.dev> <183695.rc933586909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183617#discussion_r933618140
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183695#discussion_r933618238
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/stunnel/default.nix b/pkgs/tools/networking/stunnel/default.nix
-> @@ -2,12 +2,12 @@
-> [...]
+> diff --git a/pkgs/development/python-modules/oscpy/default.nix b/pkgs/development/python-modules/oscpy/default.nix
+> @@ -11,6 +11,14 @@ buildPythonPackage rec {
+>      hash = "sha256-Luj36JLgU9xbBMydeobyf98U5zs5VwWQOPGV7TPXQwA=";
+>    };
 >  
->    src = fetchurl {
->      url    = "https://www.stunnel.org/downloads/${pname}-${version}.tar.gz";
-> -    sha256 = "sha256-7r5T7RFrpDsueGdisMK5FRHnt0hXrUdlgk5xmeb6+IM=";
-> -    # please use the contents of "https://www.stunnel.org/downloads/${name}.tar.gz.sha256",
-> +    sha256 = "60c500063bd1feff2877f5726e38278c086f96c178f03f09d264a2012d6bf7fc";
-> +    # please use the contents of "https://www.stunnel.org/downloads/${pname}-${version}.tar.gz.sha256",
->      # not the output of `nix-prefetch-url`
+> +  patches = [
+> +    # Fix flaky tests with kivy/oscpy#67 - https://github.com/kivy/oscpy/pull/67
+> +    (fetchpatch {
+> +      url = "https://github.com/kivy/oscpy/compare/2bc114a97692aef28f8b84d52d0d5a41554a7d93~1..e75ad7f5939cb8759372f7f14f6effd5c5443ccc.diff";
 
-I think that was the point of this advice?  If the server's .sha256 file and nix-prefetch-url produce different results, something has gone wrong and one shouldn't just charge ahead with whatever nix-prefetch-url says, but stop to figure out what the trouble is.
+While you're at it please give the patches names using the `name = ` argument.
 
-My thought in updating this advice was to follow the name -> pname+version change (46420bbaa3f8f79ce7b9ee68e98eba1f7bce2db6) so that the suggested action was easier to perform by copy/pasting the pname and version lines into a shell to set the variables so then one could copy/paste the advice's URL and have it expand correctly.
-
-I've reverted the change to the advice comment to keep this PR narrowly focused on the version bump that's required to fix the build for non-tarball-cache-users.
+... actually, looking more closely at that PR, I think we probably only need the first commit. We don't really care about suppressing warnings.
