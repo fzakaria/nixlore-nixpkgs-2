@@ -1,63 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weston: remove with lib over entire file
-Date: Fri, 29 Jul 2022 21:20:31 +0000
-Message-ID: <183811.patch.699ac8cf81d1@nixpkgs.nixlore.dev>
-In-Reply-To: <183811@nixpkgs.nixlore.dev>
-References: <183811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slurm: remove gtk2 null override
+Date: Fri, 29 Jul 2022 21:21:14 +0000
+Message-ID: <183812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183811/commits/699ac8cf81d14603d11e14a62222417b4af53e79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183812
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/weston/default.nix            | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
-index 10f67558cfcb..799c58283d93 100644
---- a/pkgs/applications/window-managers/weston/default.nix
-+++ b/pkgs/applications/window-managers/weston/default.nix
-@@ -7,7 +7,6 @@
- # beware of null defaults, as the parameters *are* supplied by callPackage by default
- }:
- 
--with lib;
- stdenv.mkDerivation rec {
-   pname = "weston";
-   version = "10.0.1";
-@@ -34,25 +33,25 @@ stdenv.mkDerivation rec {
-   ];
- 
-   mesonFlags= [
--    "-Dbackend-drm-screencast-vaapi=${boolToString (vaapi != null)}"
--    "-Dbackend-rdp=${boolToString (freerdp != null)}"
--    "-Dxwayland=${boolToString (xwayland != null)}" # Default is true!
-+    "-Dbackend-drm-screencast-vaapi=${lib.boolToString (vaapi != null)}"
-+    "-Dbackend-rdp=${lib.boolToString (freerdp != null)}"
-+    "-Dxwayland=${lib.boolToString (xwayland != null)}" # Default is true!
-     "-Dremoting=false" # TODO
--    "-Dpipewire=${boolToString (pipewire != null)}"
--    "-Dimage-webp=${boolToString (libwebp != null)}"
-+    "-Dpipewire=${lib.boolToString (pipewire != null)}"
-+    "-Dimage-webp=${lib.boolToString (libwebp != null)}"
-     "-Ddemo-clients=false"
-     "-Dsimple-clients="
-     "-Dtest-junit-xml=false"
-     # TODO:
-     #"--enable-clients"
-     #"--disable-setuid-install" # prevent install target to chown root weston-launch, which fails
--  ] ++ optionals (xwayland != null) [
-+  ] ++ lib.optionals (xwayland != null) [
-     "-Dxwayland-path=${xwayland.out}/bin/Xwayland"
-   ];
- 
-   passthru.providedSessions = [ "weston" ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "A lightweight and functional Wayland compositor";
-     longDescription = ''
-       Weston is the reference implementation of a Wayland compositor, as well
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183812
+base-commit: 77cbd6d51d5c1e10f224711a686eb214614f14c1
