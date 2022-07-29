@@ -1,15 +1,27 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UnityHub new 3.0 package change
-Date: Fri, 29 Jul 2022 16:58:11 +0000
-Message-ID: <176783.c1199749094@nixpkgs.nixlore.dev>
-In-Reply-To: <176783@nixpkgs.nixlore.dev>
-References: <176783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] indi: update and fix dependencies
+Date: Fri, 29 Jul 2022 18:24:40 +0000
+Message-ID: <176839.rc933522738@nixpkgs.nixlore.dev>
+In-Reply-To: <176839.patch.bf74baa87a65@nixpkgs.nixlore.dev>
+References: <176839@nixpkgs.nixlore.dev> <176839.patch.bf74baa87a65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176783#issuecomment-1199749094
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#discussion_r933522738
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately not, I've seen one other mention of the same error with electron with no solution, and I'm not sure how to do deeper debugging personally.
+> diff --git a/pkgs/os-specific/linux/fxload/default.nix b/pkgs/os-specific/linux/fxload/default.nix
+> @@ -2,21 +2,13 @@
+> [...]
+>    pname = "fxload";
+> -  version = "2002.04.11";
+> +  version = "unstable-2013-01-03";
+>  
+>    src = fetchurl {
+> -    url = "mirror://sourceforge/linux-hotplug/fxload-${lib.replaceStrings ["."] ["_"] version}.tar.gz";
+> -    sha256 = "1hql93bp3dxrv1p67nc63xsbqwljyynm997ysldrc3n9ifi6s48m";
+> +    url = "mirror://sourceforge/fx3load/fx3load.tgz";
+
+Please upload that to web.archive.org
