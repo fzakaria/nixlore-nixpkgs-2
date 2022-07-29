@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csharp: 1.23.16 -> 1.25.0
-Date: Fri, 29 Jul 2022 16:44:47 +0000
-Message-ID: <183385.rc933449747@nixpkgs.nixlore.dev>
+Date: Fri, 29 Jul 2022 16:46:27 +0000
+Message-ID: <183385.rc933450968@nixpkgs.nixlore.dev>
 In-Reply-To: <183385.rc933332796@nixpkgs.nixlore.dev>
 References: <183385@nixpkgs.nixlore.dev> <183385.rc933332796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183385#discussion_r933449747
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183385#discussion_r933450968
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ".debugger/vsdbg"
 > +        ".omnisharp/1.39.0-net6.0/OmniSharp"
 
-yeah I know but we repeat that for every download. Would be nicer if we didn't.
+I mean, if we go that route, one could argue that every binary in this list could be in a variable then we combine them in the arrays
