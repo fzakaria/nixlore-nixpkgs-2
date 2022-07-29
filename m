@@ -1,8 +1,8 @@
 From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `systemctl --user` is broken in tests
-Date: Fri, 29 Jul 2022 12:22:17 +0000
-Message-ID: <183629.closed.1659097337@nixpkgs.nixlore.dev>
+Date: Fri, 29 Jul 2022 12:22:21 +0000
+Message-ID: <183629.reopened.1659097341@nixpkgs.nixlore.dev>
 In-Reply-To: <183629@nixpkgs.nixlore.dev>
 References: <183629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
