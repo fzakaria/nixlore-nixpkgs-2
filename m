@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv: mesonFlags: specify more targetPrefix'd binaries
-Date: Fri, 29 Jul 2022 07:27:36 +0000
-Message-ID: <183507.c1198965434@nixpkgs.nixlore.dev>
-In-Reply-To: <183507@nixpkgs.nixlore.dev>
-References: <183507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: 1.19 -> 1.19.1
+Date: Fri, 29 Jul 2022 08:03:11 +0000
+Message-ID: <183181.r1055159815@nixpkgs.nixlore.dev>
+In-Reply-To: <183181@nixpkgs.nixlore.dev>
+References: <183181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183507#issuecomment-1198965434
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183181#pullrequestreview-1055159815
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message is fantastic now, thank you! :)  (And thanks for going upstream!)
+Approved.
+
+Reviewed-by: jyooru <jyooru@users.noreply.github.com>
