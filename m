@@ -1,26 +1,31 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Purescript marked as unsupported on aarch64-darwin
-Date: Fri, 29 Jul 2022 11:19:39 +0000
-Message-ID: <183481.c1199163076@nixpkgs.nixlore.dev>
-In-Reply-To: <183481@nixpkgs.nixlore.dev>
-References: <183481@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.apache-beam` build failure on x86_64-linux as of `7554374d`
+Date: Fri, 29 Jul 2022 11:39:32 +0000
+Message-ID: <183172.c1199178988@nixpkgs.nixlore.dev>
+In-Reply-To: <183172@nixpkgs.nixlore.dev>
+References: <183172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183481#issuecomment-1199163076
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183172#issuecomment-1199178988
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what it's worth `haskellPackages.purescript` works fine for the moment and should in theory also on `aarch64-darwin`. The situation around purescript from source is, however, always in flux, e.g. it was only to compile it using GHC 8.10.7 until a few weeks ago.
+Did you try unpinning the dependency? If only the pinning is the problem than a revert is not justified.
 
-Since there is no one willing to invest time into keeping purescript built from source long term and upstream purescript has expressed their lack of desire to support Stackage LTS or even Nightly dependencies in a (half) timely manner, there is *no guarantee* that purescript from `haskellPackages` will keep working.
+From their changelog https://jira.mongodb.org/secure/ReleaseNote.jspa?projectId=10004&version=18463
 
+https://jira.mongodb.org/browse/PYTHON-1298
 
-> @jbuchermn, from source builds are always preferred in Nixpkgs AFAIK so such a PR would definitely be welcome.
+>  It should be an easy upgrade for applications that previously upgraded to PyMongo 3.0, with most having to make no changes at all.
 
-Since the current purescript maintainers don't feel like it makes sense / they have the time and upstream has declined maintaining their software in a way that it makes it easier for us to package it, it is not welcome in a sense.
+https://jira.mongodb.org/browse/PYTHON-2245
 
-I think someone with experience working with Haskell in nixpkgs would need to step up and maintain purescript from source long term, but I'm not sure it'd always be feasible. The risk with building purescript from source is that it'll be a huge timesink for maintainers in the future and limit our ability to move with the Haskell ecosystem in nixpkgs, as purescript generally doesn't.
+> However, PyMongo's implicit encoding/decoding behavior still does not comply with this specification as these changes are backward-incompatible. We MUST make these changes as part of the PyMongo 4.0 release and include a section about the change in the migration guide.
 
-Edit: First concrete step forward would be to check if upstream has aarch64-darwin binaries / to request them.
+So maybe unpinning just works? Please give that a try.
+
+Edit:
+
+There is also https://pymongo.readthedocs.io/en/stable/changelog.html#changes-in-version-4-0 which suggests that more is involved.
