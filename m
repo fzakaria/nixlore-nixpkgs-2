@@ -1,44 +1,42 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.oscpy: fix flaky tests
-Date: Fri, 29 Jul 2022 14:38:51 +0000
-Message-ID: <183695.patch.1372c7546f45@nixpkgs.nixlore.dev>
-In-Reply-To: <183695@nixpkgs.nixlore.dev>
-References: <183695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] suckit: 0.1.2 -> 0.2.0
+Date: Fri, 29 Jul 2022 14:38:56 +0000
+Message-ID: <183696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183695/commits/1372c7546f45e33d2ef523f7c642b39de5dc0296
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183696
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oscpy/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/oscpy/default.nix b/pkgs/development/python-modules/oscpy/default.nix
-index 07991a0fac7e..7b2be6ab778c 100644
---- a/pkgs/development/python-modules/oscpy/default.nix
-+++ b/pkgs/development/python-modules/oscpy/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchFromGitHub, pytestCheckHook }:
-+{ lib, buildPythonPackage, fetchFromGitHub, fetchpatch, pytestCheckHook }:
- 
- buildPythonPackage rec {
-   pname = "oscpy";
-@@ -11,6 +11,15 @@ buildPythonPackage rec {
-     hash = "sha256-Luj36JLgU9xbBMydeobyf98U5zs5VwWQOPGV7TPXQwA=";
-   };
- 
-+  patches = [
-+    # Fix flaky tests with kivy/oscpy#67 - https://github.com/kivy/oscpy/pull/67
-+    (fetchpatch {
-+      name = "improve-reliability-of-test_intercept_errors.patch";
-+      url = "https://github.com/kivy/oscpy/commit/2bc114a97692aef28f8b84d52d0d5a41554a7d93.patch";
-+      hash = "sha256-iT7cB3ChWD1o0Zx7//Czkk8TaU1oTU1pRQWvPeIpeWY=";
-+    })
-+  ];
-+
-   checkInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "oscpy" ];
+https://github.com/Skallwar/suckit/compare/v0.1.2...v0.2.0
+https://github.com/Skallwar/suckit/releases/tag/v0.2.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183696
+base-commit: 286cb614f0147d1aa57d2e4a491c0622b03a248a
