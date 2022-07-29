@@ -1,17 +1,32 @@
-From: "fdns" <fdns@users.noreply.github.com>
+From: "fionera" <fionera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compactor: 1.2.0 -> 1.2.2
-Date: Fri, 29 Jul 2022 13:47:40 +0000
-Message-ID: <183610.r1055597568@nixpkgs.nixlore.dev>
-In-Reply-To: <183610@nixpkgs.nixlore.dev>
-References: <183610@nixpkgs.nixlore.dev>
+Subject: flexoptix-app is outdated
+Date: Fri, 29 Jul 2022 13:49:27 +0000
+Message-ID: <183671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183610#pullrequestreview-1055597568
-X-GitHub-Login: fdns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183671
+X-GitHub-Login: fionera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Checklist
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Reviewed-by: fdns <fdns@users.noreply.github.com>
+###### Project name
+`nix search` name:
+flexoptix-app
+
+current version: 5.11.0
+desired version: 5.12.1
+
+###### Notify maintainers
+maintainers: @dasJ
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/183671
