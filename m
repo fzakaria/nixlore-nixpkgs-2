@@ -1,64 +1,63 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] chia: patch deadlock
-Date: Fri, 29 Jul 2022 08:51:26 +0000
-Message-ID: <183608.patch.f98e10c0c7c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] Revert "python310Packages.clvm-rs: fix build"
+Date: Fri, 29 Jul 2022 08:51:27 +0000
+Message-ID: <183608.patch.7722db7fef0b@nixpkgs.nixlore.dev>
 In-Reply-To: <183608@nixpkgs.nixlore.dev>
 References: <183608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183608/commits/f98e10c0c7c0b1567092b5f64f007d0a6128c4c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183608/commits/7722db7fef0be8b3dc8f7ce84c2a35da1de1a566
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d1cca15796ac68abf60c3ed0246d8665e3774ae5)
+This reverts commit 7254ca933d34dacda58aaaad9cd63633093e4ce4.
 ---
- .../applications/blockchains/chia/default.nix |  5 +++++
- .../blockchains/chia/dont_lock_in_store.patch | 21 +++++++++++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/blockchains/chia/dont_lock_in_store.patch
+ .../python-modules/clvm-rs/default.nix        | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
-index 7c874d87462d..d10287f3e3ae 100644
---- a/pkgs/applications/blockchains/chia/default.nix
-+++ b/pkgs/applications/blockchains/chia/default.nix
-@@ -16,6 +16,11 @@ let chia = python3Packages.buildPythonApplication rec {
-     hash = "sha256-OlaAnUy16QBff81XMoYQaZA0wKnsr+/3XEQLBP8IMug=";
-   };
+diff --git a/pkgs/development/python-modules/clvm-rs/default.nix b/pkgs/development/python-modules/clvm-rs/default.nix
+index 7ea85e41476e..231ae47cddc8 100644
+--- a/pkgs/development/python-modules/clvm-rs/default.nix
++++ b/pkgs/development/python-modules/clvm-rs/default.nix
+@@ -9,6 +9,31 @@
+ , pkgs
+ }:
  
-+  patches = [
-+    # chia tries to put lock files in the python modules directory
-+    ./dont_lock_in_store.patch
-+  ];
++let
++  # clvm-rs does not work with maturin 0.12
++  # https://github.com/Chia-Network/clvm_rs/commit/32fba40178a5440a1306623f47d8b0684ae2339a#diff-50c86b7ed8ac2cf95bd48334961bf0530cdc77b5a56f852c5c61b89d735fd711
++  maturin_0_11 = with pkgs; rustPlatform.buildRustPackage rec {
++    pname = "maturin";
++    version = "0.11.5";
++    src = fetchFromGitHub {
++      owner = "PyO3";
++      repo = "maturin";
++      rev = "v${version}";
++      hash = "sha256-hwc6WObcJa6EXf+9PRByUtiupMMYuXThA8i/K4rl0MA=";
++    };
++    cargoHash = "sha256-qGCEfKpQwAC57LKonFnUEgLW4Cc7HFJgSyUOzHkKN9c=";
 +
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace "==" ">="
-diff --git a/pkgs/applications/blockchains/chia/dont_lock_in_store.patch b/pkgs/applications/blockchains/chia/dont_lock_in_store.patch
-new file mode 100644
-index 000000000000..f923b11801a1
---- /dev/null
-+++ b/pkgs/applications/blockchains/chia/dont_lock_in_store.patch
-@@ -0,0 +1,21 @@
-+--- a/chia/wallet/puzzles/load_clvm.py
-++++ b/chia/wallet/puzzles/load_clvm.py
-+@@ -82,18 +82,6 @@ def load_serialized_clvm(clvm_filename, package_or_requirement=__name__) -> Seri
-+     """
-+     hex_filename = f"{clvm_filename}.hex"
-+ 
-+-    try:
-+-        if pkg_resources.resource_exists(package_or_requirement, clvm_filename):
-+-            # Establish whether the size is zero on entry
-+-            full_path = pathlib.Path(pkg_resources.resource_filename(package_or_requirement, clvm_filename))
-+-            output = full_path.parent / hex_filename
-+-            compile_clvm(full_path, output, search_paths=[full_path.parent])
-+-
-+-    except NotImplementedError:
-+-        # pyinstaller doesn't support `pkg_resources.resource_exists`
-+-        # so we just fall through to loading the hex clvm
-+-        pass
-+-
-+     clvm_hex = pkg_resources.resource_string(package_or_requirement, hex_filename).decode("utf8")
-+     assert len(clvm_hex.strip()) != 0
-+     clvm_blob = bytes.fromhex(clvm_hex)
++
++    nativeBuildInputs = [ pkg-config ];
++
++    buildInputs = lib.optionals stdenv.isLinux [ dbus ]
++      ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security libiconv ];
++
++    # Requires network access, fails in sandbox.
++    doCheck = false;
++  };
++in
++
+ buildPythonPackage rec {
+   pname = "clvm_rs";
+   version = "0.1.19";
+@@ -33,6 +58,7 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [
+     perl # used by openssl-sys to configure
++    maturin_0_11
+   ] ++ (with rustPlatform; [
+     cargoSetupHook
+     maturinBuildHook
