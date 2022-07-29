@@ -1,13 +1,13 @@
-From: "asimpson" <asimpson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminus-cli: init at 3.0.6
-Date: Wed, 27 Jul 2022 13:43:02 +0000
-Message-ID: <161857.closed.1658929382@nixpkgs.nixlore.dev>
-In-Reply-To: <161857@nixpkgs.nixlore.dev>
-References: <161857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.symengine: 0.9.0 -> 0.9.1
+Date: Fri, 29 Jul 2022 15:03:36 +0000
+Message-ID: <161851.closed.1659107016@nixpkgs.nixlore.dev>
+In-Reply-To: <161851@nixpkgs.nixlore.dev>
+References: <161851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161857
-X-GitHub-Login: asimpson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161851
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
