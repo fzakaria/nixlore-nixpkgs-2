@@ -1,19 +1,15 @@
-From: "tropf" <tropf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Ink/Stitch
-Date: Sun, 24 Jul 2022 14:46:45 +0000
-Message-ID: <133180.c1193332595@nixpkgs.nixlore.dev>
-In-Reply-To: <133180@nixpkgs.nixlore.dev>
-References: <133180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutelyst: 2.14.2 -> 3.1.0
+Date: Fri, 29 Jul 2022 15:18:41 +0000
+Message-ID: <133275.closed.1659107921@nixpkgs.nixlore.dev>
+In-Reply-To: <133275@nixpkgs.nixlore.dev>
+References: <133275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133180#issuecomment-1193332595
-X-GitHub-Login: tropf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133275
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've hacked together a flake for that, but it's **really** hacky.
-Electron has been a headache (+the usual JS problems), python dependencies seem to be deprecated etc., and I had to disable Color Palettes to get the GUI working.
-
-Either way, better than nothing I guess: https://codeberg.org/tropf/nix-inkstitch
-(I'm kinda against putting my version into the nixpkgs repo just because how wonky it is, and probably a nightmare to update to new releases.)
+Closed without merging.
