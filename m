@@ -1,30 +1,68 @@
-From: "Semion Nadezhdin" <me@sg-studio.ru>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] cc-wrapper: broaden explicit libc++abi linking for LLVM stdenv
-Date: Fri, 29 Jul 2022 17:51:20 +0000
-Message-ID: <183748.patch.b060076e2125@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] git: don't doInstallCheck on darwin by default
+Date: Fri, 29 Jul 2022 17:51:21 +0000
+Message-ID: <183748.patch.8dc0768762dd@nixpkgs.nixlore.dev>
 In-Reply-To: <183748@nixpkgs.nixlore.dev>
 References: <183748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183748/commits/b060076e21257cd46b5bf8e83e1c3efa61187a76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183748/commits/8dc0768762dd87c6836807b5969cd17be8816887
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/cc-wrapper/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+however *do* provide a `passthru.tests.withInstallCheck`.
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index d74d0490b409..d2af065cde2b 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -374,7 +374,6 @@ stdenv.mkDerivation {
-     + optionalString (libcxx.isLLVM or false) (''
-       echo "-isystem ${lib.getDev libcxx}/include/c++/v1" >> $out/nix-support/libcxx-cxxflags
-       echo "-stdlib=libc++" >> $out/nix-support/libcxx-ldflags
--    '' + lib.optionalString stdenv.targetPlatform.isLinux ''
-       echo "-lc++abi" >> $out/nix-support/libcxx-ldflags
-     '')
+doInstallCheck takes a ridiculous amount of time on darwin, making
+staging builds ever more painful.
+---
+ .../version-management/git-and-tools/git/default.nix   | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 341e1e0b9c97..9e735edea8af 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -19,6 +19,7 @@
+ , pkg-config, glib, libsecret
+ , gzip # needed at runtime by gitweb.cgi
+ , withSsh ? false
++, doInstallCheck ? !stdenv.isDarwin  # extremely slow on darwin
+ }:
  
+ assert osxkeychainSupport -> stdenv.isDarwin;
+@@ -31,7 +32,7 @@ let
+   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
+ in
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "git"
+     + lib.optionalString svnSupport "-with-svn"
+     + lib.optionalString (!svnSupport && !guiSupport && !sendEmailSupport && !withManual && !pythonSupport && !withpcre2) "-minimal";
+@@ -280,7 +281,7 @@ stdenv.mkDerivation {
+   ## InstallCheck
+ 
+   doCheck = false;
+-  doInstallCheck = true;
++  inherit doInstallCheck;
+ 
+   installCheckTarget = "test";
+ 
+@@ -369,6 +370,9 @@ stdenv.mkDerivation {
+   passthru = {
+     shellPath = "/bin/git-shell";
+     tests = {
++      withInstallCheck = finalAttrs.finalPackage.overrideAttrs (_: {
++        doInstallCheck = true;
++      });
+       buildbot-integration = nixosTests.buildbot;
+     };
+   };
+@@ -387,4 +391,4 @@ stdenv.mkDerivation {
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [ primeos wmertens globin ];
+   };
+-}
++})
