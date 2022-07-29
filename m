@@ -1,39 +1,76 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slurm: remove gtk2 null override
-Date: Fri, 29 Jul 2022 21:21:14 +0000
-Message-ID: <183812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slurm: remove gtk2 null override
+Date: Fri, 29 Jul 2022 21:21:15 +0000
+Message-ID: <183812.patch.4f2dd9e0ab47@nixpkgs.nixlore.dev>
+In-Reply-To: <183812@nixpkgs.nixlore.dev>
+References: <183812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183812/commits/4f2dd9e0ab47b7571b0c161e2fb3b5446a3d0abb
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183812
-base-commit: 77cbd6d51d5c1e10f224711a686eb214614f14c1
+ pkgs/servers/computing/slurm/default.nix | 10 ++++++----
+ pkgs/top-level/all-packages.nix          |  2 +-
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
+index b64d8b1e442a..b30cde849e0c 100644
+--- a/pkgs/servers/computing/slurm/default.nix
++++ b/pkgs/servers/computing/slurm/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, libtool, curl
+ , python3, munge, perl, pam, shadow, coreutils, dbus, libbpf
+-, ncurses, libmysqlclient, gtk2, lua, hwloc, numactl
++, ncurses, libmysqlclient, lua, hwloc, numactl
+ , readline, freeipmi, xorg, lz4, rdma-core, nixosTests
+ , pmix
+ , libjwt
+@@ -9,6 +9,7 @@
+ , http-parser
+ # enable internal X11 support via libssh2
+ , enableX11 ? true
++, enableGtk2 ? false, gtk2
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -51,11 +52,12 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config libtool python3 perl ];
+   buildInputs = [
+     curl python3 munge pam
+-    libmysqlclient ncurses gtk2 lz4 rdma-core
++    libmysqlclient ncurses lz4 rdma-core
+     lua hwloc numactl readline freeipmi shadow.su
+     pmix json_c libjwt libyaml dbus libbpf
+     http-parser
+-  ] ++ lib.optionals enableX11 [ xorg.xauth ];
++  ] ++ lib.optionals enableX11 [ xorg.xauth ]
++  ++ lib.optionals enableGtk2 [ gtk2 ];
+ 
+   configureFlags = with lib;
+     [ "--with-freeipmi=${freeipmi}"
+@@ -70,7 +72,7 @@ stdenv.mkDerivation rec {
+       "--sysconfdir=/etc/slurm"
+       "--with-pmix=${pmix}"
+       "--with-bpf=${libbpf}"
+-    ] ++ (optional (gtk2 == null)  "--disable-gtktest")
++    ] ++ (optional enableGtk2  "--disable-gtktest")
+       ++ (optional (!enableX11) "--disable-x11");
+ 
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a978d6810c52..ca324eed43e8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23179,7 +23179,7 @@ with pkgs;
+ 
+   switcheroo-control = callPackage ../os-specific/linux/switcheroo-control { };
+ 
+-  slurm = callPackage ../servers/computing/slurm { gtk2 = null; };
++  slurm = callPackage ../servers/computing/slurm { };
+ 
+   slurm-spank-stunnel = callPackage ../servers/computing/slurm-spank-stunnel { };
+ 
