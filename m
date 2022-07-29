@@ -1,16 +1,15 @@
-From: "keksbg" <keksbg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwarfs: init at 0.6.1
-Date: Fri, 29 Jul 2022 14:44:19 +0000
-Message-ID: <181723.c1199432731@nixpkgs.nixlore.dev>
-In-Reply-To: <181723@nixpkgs.nixlore.dev>
-References: <181723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.epson-projector: 0.4.2 -> 0.4.6
+Date: Fri, 29 Jul 2022 15:19:42 +0000
+Message-ID: <181608.closed.1659107982@nixpkgs.nixlore.dev>
+In-Reply-To: <181608@nixpkgs.nixlore.dev>
+References: <181608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181723#issuecomment-1199432731
-X-GitHub-Login: keksbg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181608
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/marvin opt-in
-/status needs_merger
+Closed without merging.
