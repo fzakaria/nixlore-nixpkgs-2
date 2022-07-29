@@ -1,29 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos: add mysql/mariadb user authentication module
+Subject: [PATCH 1/1] pgmetrics: 1.13.0 -> 1.13.1
 Date: Fri, 29 Jul 2022 16:32:57 +0000
-Message-ID: <183717.rc933441369@nixpkgs.nixlore.dev>
-In-Reply-To: <183717.patch.5c2783bccba5@nixpkgs.nixlore.dev>
-References: <183717@nixpkgs.nixlore.dev> <183717.patch.5c2783bccba5@nixpkgs.nixlore.dev>
+Message-ID: <183722.patch.276414dbf7a7@nixpkgs.nixlore.dev>
+In-Reply-To: <183722@nixpkgs.nixlore.dev>
+References: <183722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183717#discussion_r933441369
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183722/commits/276414dbf7a7c37bad65dd39b415916354376072
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/pam_mysql/default.nix b/pkgs/os-specific/linux/pam_mysql/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    sha256 = "07acf0hbhkd0kg49gnj4nb5ilnv3v4xx3dsggvzvjg8gi3cjmsap";
-> +  };
-> +
-> +  nativeBuildInputs = [ meson pkg-config ninja ];
-> +  buildInputs = [ pam libmysqlclient mariadb ];
-> +
-> +  meta = with lib; {
-> +    description = "A PAM authentication module against a MySQL database";
+---
+ pkgs/tools/misc/pgmetrics/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-```suggestion
-    description = "PAM authentication module against a MySQL database";
-```
+diff --git a/pkgs/tools/misc/pgmetrics/default.nix b/pkgs/tools/misc/pgmetrics/default.nix
+index 41e6694267fc..99b5231f82be 100644
+--- a/pkgs/tools/misc/pgmetrics/default.nix
++++ b/pkgs/tools/misc/pgmetrics/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "pgmetrics";
+-  version = "1.13.0";
++  version = "1.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "rapidloop";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-VDobaU+zY1ubVBrb/pdKKfSWCYTRDz1ssqZ0Fsv0KBc=";
++    sha256 = "sha256-Cvx3Lc4FH6RX9UrjX7L3FSt+CcAWieBRTFT1CsLkdFg=";
+   };
+ 
+   vendorSha256 = "sha256-aE/TZ0QlGYvuMVZDntXmYkUKos5NTI/ncRPp9A4CScY=";
