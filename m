@@ -1,91 +1,77 @@
 From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] openldap: test and fix mutable config
-Date: Fri, 29 Jul 2022 17:51:16 +0000
-Message-ID: <183748.patch.8a7193fc0a9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] openldap: test starting with empty DB
+Date: Fri, 29 Jul 2022 17:51:17 +0000
+Message-ID: <183748.patch.334d622ec72c@nixpkgs.nixlore.dev>
 In-Reply-To: <183748@nixpkgs.nixlore.dev>
 References: <183748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183748/commits/8a7193fc0a9fa7fa098299a321fd2bd3f4fa2d7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183748/commits/334d622ec72c79a23bc5102f424ca535685e3dfb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This addresses the original concern behind #92544
 ---
- nixos/modules/services/databases/openldap.nix |  6 ++++--
- nixos/tests/openldap.nix                      | 20 ++++++++++++++++++-
- 2 files changed, 23 insertions(+), 3 deletions(-)
+ nixos/modules/services/databases/openldap.nix |  5 ++++-
+ nixos/tests/openldap.nix                      | 18 ++++++++++++++----
+ 2 files changed, 18 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
-index 45242b2b48fa..167eba16b99d 100644
+index 167eba16b99d..608e88938b43 100644
 --- a/nixos/modules/services/databases/openldap.nix
 +++ b/nixos/modules/services/databases/openldap.nix
-@@ -231,7 +231,7 @@ in {
- 
-   config = let
-     dbSettings = mapAttrs' (name: { attrs, ... }: nameValuePair attrs.olcSuffix attrs)
--      (filterAttrs (name: value: hasPrefix "olcDatabase=" name) cfg.settings.children);
-+      (filterAttrs (name: { attrs, ... }: (hasPrefix "olcDatabase=" name) && attrs ? olcSuffix) cfg.settings.children);
-     settingsFile = pkgs.writeText "config.ldif" (lib.concatStringsSep "\n" (attrsToLdif "cn=config" cfg.settings));
+@@ -236,7 +236,10 @@ in {
      writeConfig = pkgs.writeShellScript "openldap-config" ''
        set -euo pipefail
-@@ -245,7 +245,9 @@ in {
  
-     contentsFiles = mapAttrs (dn: ldif: pkgs.writeText "${dn}.ldif" ldif) cfg.declarativeContents;
-     writeContents = pkgs.writeShellScript "openldap-load" ''
--      rm -rf /var/lib/openldap/$2/*
-+      set -euo pipefail
-+
-+      rm -rf $2/*
-       ${openldap}/bin/slapadd -F ${configDir} -b $1 -l $3
-     '';
-   in mkIf cfg.enable {
+-      ${lib.optionalString (!cfg.mutableConfig) "rm -rf ${configDir}/*"}
++      ${lib.optionalString (!cfg.mutableConfig) ''
++        chmod -R u+w ${configDir}
++        rm -rf ${configDir}/*
++      ''}
+       if [ ! -e "${configDir}/cn=config.ldif" ]; then
+         ${openldap}/bin/slapadd -F ${configDir} -bcn=config -l ${settingsFile}
+       fi
 diff --git a/nixos/tests/openldap.nix b/nixos/tests/openldap.nix
-index 20117b87d4b8..b31df594a36d 100644
+index b31df594a36d..04e2650e3808 100644
 --- a/nixos/tests/openldap.nix
 +++ b/nixos/tests/openldap.nix
-@@ -55,6 +55,14 @@ in {
-             "${pkgs.openldap}/etc/schema/inetorgperson.ldif"
-             "${pkgs.openldap}/etc/schema/nis.ldif"
-           ];
-+          "olcDatabase={0}config" = {
-+            attrs = {
-+              objectClass = [ "olcDatabaseConfig" ];
-+              olcDatabase = "{0}config";
-+              olcRootDN = "cn=root,cn=config";
-+              olcRootPW = "configpassword";
-+            };
-+          };
-           "olcDatabase={1}mdb" = {
-             # This tests string, base64 and path values, as well as lists of string values
-             attrs = {
-@@ -77,6 +85,9 @@ in {
+@@ -81,12 +81,17 @@ in {
+           };
+         };
+       };
+-      declarativeContents."dc=example" = dbContents;
      };
  
      specialisation = {
-+      mutableConfig.configuration = { ... }: {
-+        services.openldap.mutableConfig = true;
++      declarativeContents.configuration = { ... }: {
++        services.openldap.declarativeContents."dc=example" = dbContents;
 +      };
+       mutableConfig.configuration = { ... }: {
+-        services.openldap.mutableConfig = true;
++        services.openldap = {
++          declarativeContents."dc=example" = dbContents;
++          mutableConfig = true;
++        };
+       };
        manualConfigDir = {
          inheritParentConfig = false;
-         configuration = { ... }: {
-@@ -99,10 +110,17 @@ in {
+@@ -108,9 +113,14 @@ in {
+       olcRootPW: foobar
+     '';
    in ''
++    # Test startup with empty DB
      machine.wait_for_unit("openldap.service")
-     machine.succeed('ldapsearch -LLL -D "cn=root,dc=example" -w notapassword -b "dc=example"')
-+    machine.fail('ldapmodify -D cn=root,cn=config -w configpassword -f ${pkgs.writeText "rootpw.ldif" changeRootPw}')
+-    machine.succeed('ldapsearch -LLL -D "cn=root,dc=example" -w notapassword -b "dc=example"')
+-    machine.fail('ldapmodify -D cn=root,cn=config -w configpassword -f ${pkgs.writeText "rootpw.ldif" changeRootPw}')
 +
-+    with subtest("mutable config"):
-+      machine.succeed('${specializations}/mutableConfig/bin/switch-to-configuration test')
++    with subtest("declarative contents"):
++      machine.succeed('${specializations}/declarativeContents/bin/switch-to-configuration test')
++      machine.wait_for_unit("openldap.service")
 +      machine.succeed('ldapsearch -LLL -D "cn=root,dc=example" -w notapassword -b "dc=example"')
-+      machine.succeed('ldapmodify -D cn=root,cn=config -w configpassword -f ${pkgs.writeText "rootpw.ldif" changeRootPw}')
-+      machine.succeed('ldapsearch -LLL -D "cn=root,dc=example" -w foobar -b "dc=example"')
++      machine.fail('ldapmodify -D cn=root,cn=config -w configpassword -f ${pkgs.writeText "rootpw.ldif" changeRootPw}')
  
-     with subtest("manual config dir"):
-       machine.succeed(
--        'mkdir -p /var/db/slapd.d /var/db/openldap',
-+        'mkdir /var/db/slapd.d /var/db/openldap',
-         'slapadd -F /var/db/slapd.d -n0 -l ${pkgs.writeText "config.ldif" ldifConfig}',
-         'slapadd -F /var/db/slapd.d -n1 -l ${pkgs.writeText "contents.ldif" dbContents}',
-         'chown -R openldap:openldap /var/db/slapd.d /var/db/openldap',
+     with subtest("mutable config"):
+       machine.succeed('${specializations}/mutableConfig/bin/switch-to-configuration test')
