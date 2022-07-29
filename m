@@ -1,62 +1,48 @@
-From: "PAI5REECHO" <PAI5REECHO@users.noreply.github.com>
+From: "chiroptical" <chiroptical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add programs.ydotool.enable config option to run required ydotoold daemon
-Date: Fri, 29 Jul 2022 13:10:00 +0000
-Message-ID: <183659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fnlfmt: 0.2.2 -> 0.2.3
+Date: Fri, 29 Jul 2022 13:13:52 +0000
+Message-ID: <183660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183659
-X-GitHub-Login: PAI5REECHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183660
+X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`ydotool` requires `ydotoold` to be running in order to be used otherwise it aborts and crashes (see https://github.com/ReimuNotMoe/ydotool/issues/153#issuecomment-1126316333). It would make sense to have a NixOS configuration option in order to automatically configure `ydotoold` to run.
+###### Description of changes
 
-### Steps To Reproduce
-```console
-$ lldb ydotool type 'This is a test.'
-(lldb) target create "ydotool"
-Current executable set to 'ydotool' (x86_64).
-(lldb) settings set -- target.run-args  "type" "This is a test."
-(lldb) process launch
-Process 1660480 launched: '/nix/store/p7ibf7viqwhp63szy4jxqba9njf19yf7-ydotool-1.0.1/bin/ydotool' (x86_64)
-failed to connect socket: Connection refused
-Process 1660480 stopped
-* thread #1, name = 'ydotool', stop reason = signal SIGABRT
-    frame #0: 0x00007ffff7e4cc1f libc.so.6`__pthread_kill_implementation + 239
-libc.so.6`__pthread_kill_implementation:
-->  0x7ffff7e4cc1f <+239>: mov    ebp, eax
-    0x7ffff7e4cc21 <+241>: neg    ebp
-    0x7ffff7e4cc23 <+243>: cmp    eax, 0xfffff000
-    0x7ffff7e4cc28 <+248>: mov    eax, 0x0
-(lldb) thread backtrace
-* thread #1, name = 'ydotool', stop reason = signal SIGABRT
-  * frame #0: 0x00007ffff7e4cc1f libc.so.6`__pthread_kill_implementation + 239
-    frame #1: 0x00007ffff7e02042 libc.so.6`raise + 18
-    frame #2: 0x00007ffff7ded49c libc.so.6`abort + 194
-    frame #3: 0x000000000040143c ydotool`main + 636
-    frame #4: 0x00007ffff7dee237 libc.so.6`__libc_start_call_main + 103
-    frame #5: 0x00007ffff7dee2f5 libc.so.6`__libc_start_main@@GLIBC_2.34 + 133
-    frame #6: 0x0000000000401471 ydotool`_start + 33
-(lldb)
+Update `fnlfmt` to 0.2.3. There are some bug fixes in this version.
 ```
-### Expected behavior
-Some NixOS module option (perhaps `programs.ydotool.enable`) that automatically configures and runs `ydotool` as a systemd service in the background.
-
-### Notify maintainers
-@WilliButz @kraem
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.10, NixOS, 22.11 (Raccoon), 22.11.20220619.0d68d7c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.0pre20220620_16c6c6c`
- - nixpkgs: `/nix/store/1njdlszpc3bchdcwk45c3ndb0nfmwqcr-source`
+chiroptical at wilder in ~/s/nixpkgs
+↪ nix-build -A pkgs.fnlfmt
+/nix/store/yj9n0ps8djbza0w6q1xl7qb38lwvlh30-fnlfmt-0.2.3
+chiroptical at wilder in ~/s/nixpkgs
+↪ ./result/bin/fnlfmt --version
+fnlfmt version 0.2.3
 ```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/183659
+GitHub: https://github.com/NixOS/nixpkgs/pull/183660
+base-commit: 6662f40c2492c56554aed6c26ed314e3dd695029
