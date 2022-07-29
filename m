@@ -1,27 +1,28 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wapm-cli: init at 0.5.5
-Date: Fri, 29 Jul 2022 14:00:22 +0000
-Message-ID: <183477.rc933304557@nixpkgs.nixlore.dev>
-In-Reply-To: <183477.rc933261955@nixpkgs.nixlore.dev>
-References: <183477@nixpkgs.nixlore.dev> <183477.rc933261955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.prompt-toolkit: Add note to failing test
+Date: Fri, 29 Jul 2022 14:28:50 +0000
+Message-ID: <183337.rc933331377@nixpkgs.nixlore.dev>
+In-Reply-To: <183337.patch.230a5a42b910@nixpkgs.nixlore.dev>
+References: <183337@nixpkgs.nixlore.dev> <183337.patch.230a5a42b910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183477#discussion_r933304557
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183337#discussion_r933331377
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/wapm/cli/default.nix b/pkgs/tools/package-management/wapm/cli/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  inherit (stdenv) isDarwin;
-> +
-> +  # Build inputs for all systems
-> +  standardInputs = [ openssl ];
-> +
-> +  # Build inputs for macOS only
-> +  darwinInputs = optionals isDarwin [ libiconv ]
-> +    ++ (with darwin.apple_sdk.frameworks; [ Security SystemConfiguration ]);
+> diff --git a/pkgs/development/python-modules/prompt-toolkit/default.nix b/pkgs/development/python-modules/prompt-toolkit/default.nix
+> @@ -29,6 +29,8 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>    ];
+>  
+> +  # tests/test_completion.py:206: AssertionError
+> +  # https://github.com/prompt-toolkit/python-prompt-toolkit/issues/1657
+>    disabledTests = [
 
-I firmly disagree for the reasons stated in the other response, and I do hope that Nixpkgs maintainers reconsider this
+```suggestion
+  disabledTests = [
+    # tests/test_completion.py:206: AssertionError
+    # https://github.com/prompt-toolkit/python-prompt-toolkit/issues/1657
+```
