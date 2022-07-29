@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rephrase nixos installation doc
-Date: Fri, 29 Jul 2022 19:54:47 +0000
-Message-ID: <182829.merged.1659124487@nixpkgs.nixlore.dev>
-In-Reply-To: <182829@nixpkgs.nixlore.dev>
-References: <182829@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.8.3_=E2=86=92_2.9.0?=
+Date: Fri, 29 Jul 2022 20:44:35 +0000
+Message-ID: <183034.merged.1659127475@nixpkgs.nixlore.dev>
+In-Reply-To: <183034@nixpkgs.nixlore.dev>
+References: <183034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182829
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183034
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 273697ed080f2c67f05d2a41b983ac75246ff919.
+Merged into master as feb00987fbbabd32de980c3099ca799d015efe89.
