@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Setting locale to "eo" causes NixOS to fail to build, citing "unknown keysym 'left_double_quotation_mark'"
-Date: Fri, 29 Jul 2022 17:55:54 +0000
-Message-ID: <179607.c1199805083@nixpkgs.nixlore.dev>
+Date: Fri, 29 Jul 2022 18:13:35 +0000
+Message-ID: <179607.c1199820797@nixpkgs.nixlore.dev>
 In-Reply-To: <179607@nixpkgs.nixlore.dev>
 References: <179607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179607#issuecomment-1199805083
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179607#issuecomment-1199820797
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gravndal For me, the latest `nixos-unstable` still doesn't work. I had to add something like this to nixpkgs to be able to switch to Esperanto:
+@wegank that's a shame, then that flake.nix is insufficient to reproduce as it also builds against `nixos-unstable`...
 
-https://user-images.githubusercontent.com/9713184/181817102-d677d366-6177-4f8b-8570-fa07b73dbfaa.png
+Though as Esperanto's not the only utf8 locale without the `.UTF-8` suffix, that `isUnicode` predicate really does seem overly naive.
