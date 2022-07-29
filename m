@@ -1,17 +1,19 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "regadas" <regadas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scala-cli: add aarch64-darwin to sources
-Date: Fri, 29 Jul 2022 05:50:37 +0000
-Message-ID: <178711.c1198905205@nixpkgs.nixlore.dev>
+Date: Fri, 29 Jul 2022 07:28:05 +0000
+Message-ID: <178711.c1198965811@nixpkgs.nixlore.dev>
 In-Reply-To: <178711@nixpkgs.nixlore.dev>
 References: <178711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178711#issuecomment-1198905205
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178711#issuecomment-1198965811
+X-GitHub-Login: regadas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kubukoz I think we shouldn't do this, if someone wants to use nix packages through rosetta they can always explicitly set `system` to `x86_64-darwin`, but if the package set is a mix of `x86_64-darwin` and `aarch64-darwin` someone who wants to avoid rosetta doesn't have a good way of doing so.
+Hi, y'all. Looking back and knowing more about Nix now, I also feel this should not be the way to go. All pkgs should follow the same strategy otherwise, it's the source of confusion.
 
-I can revert it if you agree.
+I went ahead and created https://github.com/NixOS/nixpkgs/pull/183601 please take a look.
+
+@kubukoz sorry I missed your reply 🙏
