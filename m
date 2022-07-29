@@ -1,38 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: raft-canonical is broken
-Date: Fri, 29 Jul 2022 18:11:30 +0000
-Message-ID: <183759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.commitizen: 2.21.2 -> 2.29.2
+Date: Fri, 29 Jul 2022 18:12:25 +0000
+Message-ID: <183751.merged.1659118345@nixpkgs.nixlore.dev>
+In-Reply-To: <183751@nixpkgs.nixlore.dev>
+References: <183751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183759
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183751
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... on both [nixos-unstable](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.raft-canonical.x86_64-linux) and [nixpkgs-unstable](https://hydra.nixos.org/job/nixpkgs/trunk/raft-canonical.aarch64-linux). Looks like a test failed.
-
-This at least prevents `lxd`(and therefore `waydroid`) from being built on Linux.
-
-### Build log
-```
-make  check-TESTS
-...
-tcp_connect/closeDuringHandshake                            [ ERROR ]
-Error: test/integration/test_uv_tcp_connect.c:46: assertion failed: status == result->status (0 == 13)
-Error: child killed by signal 6 (Aborted)
-```
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/183759
+Merged into master as 5e9baeeb67dee8055e564b7e39173c888ddaca36.
