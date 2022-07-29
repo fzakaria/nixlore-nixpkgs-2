@@ -1,15 +1,26 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond: 2.22.2 -> 2.23.11
-Date: Fri, 29 Jul 2022 16:28:40 +0000
-Message-ID: <182614.c1199681610@nixpkgs.nixlore.dev>
-In-Reply-To: <182614@nixpkgs.nixlore.dev>
-References: <182614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs/javascript: advise to create less yarn.nix files
+Date: Fri, 29 Jul 2022 16:48:11 +0000
+Message-ID: <182702.rc933452258@nixpkgs.nixlore.dev>
+In-Reply-To: <182702.rc932704314@nixpkgs.nixlore.dev>
+References: <182702@nixpkgs.nixlore.dev> <182702.rc932704314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182614#issuecomment-1199681610
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182702#discussion_r933452258
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We'll want to keep `lilypond` on 1.22, but we can do 1.23 for unstable. Looks like the build is currently failing?
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+> @@ -180,18 +180,25 @@ See `node2nix` [docs](https://github.com/svanderburg/node2nix) for more info.
+>  
+>  #### Preparation {#javascript-yarn2nix-preparation}
+>  
+> -You will need at least a yarn.lock and yarn.nix file.
+> +You will need at least a yarn.lock file. If upstream does not have one you need to generate it and copy it into nixpkgs.
+
+```suggestion
+You will need at least a `yarn.lock` file.
+If upstream does not have one you need to generate it and add it to your package declaration.
+```
