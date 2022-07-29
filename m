@@ -1,17 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kmymoney fails to build
-Date: Fri, 29 Jul 2022 12:33:34 +0000
-Message-ID: <182499.c1199224799@nixpkgs.nixlore.dev>
-In-Reply-To: <182499@nixpkgs.nixlore.dev>
-References: <182499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatext: 1.167.0 -> 1.167.5
+Date: Fri, 29 Jul 2022 14:53:47 +0000
+Message-ID: <182526.merged.1659106427@nixpkgs.nixlore.dev>
+In-Reply-To: <182526@nixpkgs.nixlore.dev>
+References: <182526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182499#issuecomment-1199224799
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182526
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (Before creating a PR, I'm going to try whether just changing `DEPRECATED` to `KMM_MYMONEY_DEPRECATED` also works or whether the changes to the imports are also needed.)
-
-That (https://github.com/NixOS/nixpkgs/commit/a4a07c415fca684cffb68e4cc7d709a17436e3f5) _does_ indeed work, but I can't seem to find where `KMM_MYMONEY_DEPRECATED` is defined, so I have _no idea_ what the effect is (other that it gets the software to compile and run).
+Merged into master as d26cac13cdac9b459b88638a6db2a9421425c9a5.
