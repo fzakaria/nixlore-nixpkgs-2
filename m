@@ -1,75 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.meteocalc: init at 1.1.0
-Date: Fri, 29 Jul 2022 20:02:45 +0000
-Message-ID: <183781.patch.6e1e78533565@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.aioecowitt: init at 2022.7.0
+Date: Fri, 29 Jul 2022 20:02:46 +0000
+Message-ID: <183781.patch.035bd7ff8391@nixpkgs.nixlore.dev>
 In-Reply-To: <183781@nixpkgs.nixlore.dev>
 References: <183781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183781/commits/6e1e7853356589598567e21fd73a174aba71a122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183781/commits/035bd7ff8391d4a9aba02e3270cc25d6effed996
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/meteocalc/default.nix      | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/meteocalc/default.nix
+ .../python-modules/aioecowitt/default.nix     | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioecowitt/default.nix
 
-diff --git a/pkgs/development/python-modules/meteocalc/default.nix b/pkgs/development/python-modules/meteocalc/default.nix
+diff --git a/pkgs/development/python-modules/aioecowitt/default.nix b/pkgs/development/python-modules/aioecowitt/default.nix
 new file mode 100644
-index 000000000000..6b18bba979ca
+index 000000000000..32a6152efc12
 --- /dev/null
-+++ b/pkgs/development/python-modules/meteocalc/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/aioecowitt/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
++, aiohttp
 +, buildPythonPackage
 +, fetchFromGitHub
++, meteocalc
++, pytest-aiohttp
 +, pytestCheckHook
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "meteocalc";
-+  version = "1.1.0";
++  pname = "aioecowitt";
++  version = "2022.7.0";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
 +
 +  src = fetchFromGitHub {
-+    owner = "malexer";
++    owner = "home-assistant-libs";
 +    repo = pname;
-+    rev = version;
-+    hash = "sha256-WuIW6hROQkjMfbCLUouECIrp4s6oCd2/N79hsrTbVTk=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-GALBhapE31CM2mqBrgcdQf5SJV+edN3kj35r0cf7BcU=";
 +  };
 +
++  propagatedBuildInputs = [
++    aiohttp
++    meteocalc
++  ];
++
 +  checkInputs = [
++    pytest-aiohttp
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "meteocalc"
++    "aioecowitt"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Module for calculation of meteorological variables";
-+    homepage = "https://github.com/malexer/meteocalc";
-+    license = licenses.mit;
++    description = "Wrapper for the EcoWitt protocol";
++    homepage = "https://github.com/home-assistant-libs/aioecowitt";
++    changelog = "https://github.com/home-assistant-libs/aioecowitt/releases/tag/${version}";
++    license = with licenses; [ asl20 ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f62c6f49e28d..c00034e9ffc0 100644
+index c00034e9ffc0..1ddd60b4515b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5431,6 +5431,8 @@ in {
+@@ -285,6 +285,8 @@ in {
  
-   meteoalertapi = callPackage ../development/python-modules/meteoalertapi { };
+   aioeagle = callPackage ../development/python-modules/aioeagle { };
  
-+  meteocalc = callPackage ../development/python-modules/meteocalc { };
++  aioecowitt = callPackage ../development/python-modules/aioecowitt { };
 +
-   meteofrance-api = callPackage ../development/python-modules/meteofrance-api { };
+   aioemonitor = callPackage ../development/python-modules/aioemonitor { };
  
-   mezzanine = callPackage ../development/python-modules/mezzanine { };
+   aioesphomeapi = callPackage ../development/python-modules/aioesphomeapi { };
