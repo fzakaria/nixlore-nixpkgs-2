@@ -1,19 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basex: 9.6.3 -> 9.7.3
-Date: Fri, 29 Jul 2022 14:54:39 +0000
-Message-ID: <183586.r1055689189@nixpkgs.nixlore.dev>
-In-Reply-To: <183586@nixpkgs.nixlore.dev>
-References: <183586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] tutanota-desktop: 3.95.4 -> 3.98.15
+Date: Fri, 29 Jul 2022 14:54:43 +0000
+Message-ID: <183704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183586#pullrequestreview-1055689189
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183704
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #183075.
 
-basexgui starts.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183704
+base-commit: 9370544d849be8a07193e7611d02e6f6f1b10768
