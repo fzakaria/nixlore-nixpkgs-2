@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 250.4 -> 251.3
-Date: Fri, 29 Jul 2022 14:53:30 +0000
-Message-ID: <179681.rc933354984@nixpkgs.nixlore.dev>
-In-Reply-To: <179681.rc915521423@nixpkgs.nixlore.dev>
-References: <179681@nixpkgs.nixlore.dev> <179681.rc915521423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.chainer: 7.8.1 -> 7.8.1.post1
+Date: Fri, 29 Jul 2022 15:15:16 +0000
+Message-ID: <179567.closed.1659107716@nixpkgs.nixlore.dev>
+In-Reply-To: <179567@nixpkgs.nixlore.dev>
+References: <179567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179681#discussion_r933354984
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179567
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -163,28 +163,13 @@ stdenv.mkDerivation {
-> [...]
-> +    ./0014-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
-> +    ./0015-kmod-static-nodes.service-Update-ConditionFileNotEmp.patch
-> +    ./0016-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
-> +    ./0017-pkg-config-derive-prefix-from-prefix.patch
-> +    ./0018-inherit-systemd-environment-when-calling-generators.patch
->    ] ++ lib.optional stdenv.hostPlatform.isMusl (
->      let
->        oe-core = fetchzip {
-
-Whoops, I missed that this was merged.  I'll get that fixed.
+Closed without merging.
