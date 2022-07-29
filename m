@@ -1,39 +1,21 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] proot: drop libarchive dependency
-Date: Fri, 29 Jul 2022 17:50:39 +0000
-Message-ID: <183747.patch.6b26c78a2a41@nixpkgs.nixlore.dev>
-In-Reply-To: <183747@nixpkgs.nixlore.dev>
-References: <183747@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2022-07-29
+Date: Fri, 29 Jul 2022 17:51:07 +0000
+Message-ID: <183748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183747/commits/6b26c78a2a413822d0bc28b1cfa6f419d7479dfd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183748
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/proot/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+- workflow docs: [nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy](https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy)
+- important job(s): [hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents](https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents)
+- jobset: [hydra.nixos.org/jobset/nixpkgs/staging-next](https://hydra.nixos.org/jobset/nixpkgs/staging-next)
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/182386
 
-diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
-index 328de11a9e53..1d5e950e4e61 100644
---- a/pkgs/tools/system/proot/default.nix
-+++ b/pkgs/tools/system/proot/default.nix
-@@ -1,7 +1,6 @@
- { lib, stdenv, fetchFromGitHub
- , talloc
- , pkg-config
--, libarchive
- , git
- , ncurses
- , docutils, swig, python3, coreutils, enablePython ? true }:
-@@ -24,7 +23,7 @@ stdenv.mkDerivation rec {
-     sed -i /CROSS_COMPILE/d src/GNUmakefile
-   '';
- 
--  buildInputs = [ ncurses libarchive talloc ] ++ lib.optional enablePython python3;
-+  buildInputs = [ ncurses talloc ] ++ lib.optional enablePython python3;
-   nativeBuildInputs = [ pkg-config docutils ] ++ lib.optional enablePython swig;
- 
-   enableParallelBuilding = true;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183748
+base-commit: 1830dc8874d29cc43e5f3a6120c2be71edaea666
