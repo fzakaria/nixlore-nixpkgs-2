@@ -1,27 +1,22 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos: add mysql/mariadb user authentication module
-Date: Fri, 29 Jul 2022 17:11:26 +0000
-Message-ID: <183717.rc933469344@nixpkgs.nixlore.dev>
-In-Reply-To: <183717.rc933448981@nixpkgs.nixlore.dev>
-References: <183717@nixpkgs.nixlore.dev> <183717.rc933448981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spice-gtk: 0.40 -> 0.41, add darwin support
+Date: Fri, 29 Jul 2022 17:11:27 +0000
+Message-ID: <183716.rc933469359@nixpkgs.nixlore.dev>
+In-Reply-To: <183716.rc933439937@nixpkgs.nixlore.dev>
+References: <183716@nixpkgs.nixlore.dev> <183716.rc933439937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183717#discussion_r933469344
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183716#discussion_r933469359
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/mysql.nix b/nixos/modules/config/mysql.nix
-> @@ -0,0 +1,485 @@
-> [...]
-> +      user = mkOption {
-> +        type = types.str;
-> +        example = "nss-user";
-> +        description = "The username to use when connecting to the database";
-> +      };
-> +      passwordFile = mkOption {
-> +        type = types.path;
-> +        example = "/etc/nss-db-passwd";
+> diff --git a/pkgs/tools/networking/phodav/default.nix b/pkgs/tools/networking/phodav/default.nix
+> @@ -12,13 +12,26 @@ in stdenv.mkDerivation rec {
+>      sha256 = "045rdzf8isqmzix12lkz6z073b5qvcqq6ad028advm5gf36skw3i";
+>    };
+>  
+> +  patches = lib.optionals stdenv.isDarwin [
 
-done.
+Done.
