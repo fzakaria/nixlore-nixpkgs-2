@@ -1,27 +1,15 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] inkcut: fixes for use with newer inkscape and python
-Date: Fri, 29 Jul 2022 18:18:11 +0000
-Message-ID: <183676.rc933514835@nixpkgs.nixlore.dev>
-In-Reply-To: <183676.patch.cde95b8a3e47@nixpkgs.nixlore.dev>
-References: <183676@nixpkgs.nixlore.dev> <183676.patch.cde95b8a3e47@nixpkgs.nixlore.dev>
+Date: Fri, 29 Jul 2022 18:18:15 +0000
+Message-ID: <183676.r1055917549@nixpkgs.nixlore.dev>
+In-Reply-To: <183676@nixpkgs.nixlore.dev>
+References: <183676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183676#discussion_r933514835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183676#pullrequestreview-1055917549
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/inkcut/default.nix b/pkgs/applications/misc/inkcut/default.nix
-> @@ -18,6 +19,27 @@ buildPythonApplication rec {
-> [...]
-> +    (fetchpatch {
-> +      url = "https://github.com/inkcut/inkcut/commit/d5d5d0ab3c588c576b668f4c7b07a10609ba2fd0.patch";
-> +      hash = "sha256-szfiOujuV7OOwYK/OU51m9FK6dzkbWds+h0cr5dGIg4=";
-> +    })
-> +    # fix loading a document from stdin (as used from the extension)
-> +    # https://github.com/inkcut/inkcut/issues/341
-> +    (fetchpatch {
-> +      url = "https://github.com/raboof/inkcut/commit/e2b618e6e21dc8b27bdbf94d938d29e395e01d0a.patch";
-
-Probably best to keep this one in-tree if you're not making a PR for it, just in case you delete your fork.
+Changes requested.
