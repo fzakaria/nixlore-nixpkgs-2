@@ -1,12 +1,12 @@
 From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csharp: 1.23.16 -> 1.25.0
-Date: Fri, 29 Jul 2022 16:46:53 +0000
-Message-ID: <183385.rc933451265@nixpkgs.nixlore.dev>
+Date: Fri, 29 Jul 2022 16:50:51 +0000
+Message-ID: <183385.rc933454177@nixpkgs.nixlore.dev>
 In-Reply-To: <183385.rc933332796@nixpkgs.nixlore.dev>
 References: <183385@nixpkgs.nixlore.dev> <183385.rc933332796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183385#discussion_r933451265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183385#discussion_r933454177
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ".debugger/vsdbg"
 > +        ".omnisharp/1.39.0-net6.0/OmniSharp"
 
-However what I think I'll do is create sets of binaries and combine them based on which ones are available
+@SuperSandro2000 I've updated the PR with the approach I mentioned above, could you check it?
