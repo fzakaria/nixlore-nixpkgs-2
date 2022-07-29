@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "rsync: Work around upstream cross-compilation issue"
-Date: Fri, 29 Jul 2022 20:19:47 +0000
-Message-ID: <183779.r1056025049@nixpkgs.nixlore.dev>
-In-Reply-To: <183779@nixpkgs.nixlore.dev>
-References: <183779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.plantuml-markdown: init at 3.6.2
+Date: Fri, 29 Jul 2022 20:20:05 +0000
+Message-ID: <183637.c1199916379@nixpkgs.nixlore.dev>
+In-Reply-To: <183637@nixpkgs.nixlore.dev>
+References: <183637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183779#pullrequestreview-1056025049
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183637#issuecomment-1199916379
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@SuperSandro2000 thanks for taking the time reviewing this!
