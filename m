@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AnatolyPopov" <AnatolyPopov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] detect-secrets: 1.2.0 -> 1.3.0
-Date: Fri, 29 Jul 2022 18:55:59 +0000
-Message-ID: <183593.merged.1659120959@nixpkgs.nixlore.dev>
-In-Reply-To: <183593@nixpkgs.nixlore.dev>
-References: <183593@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_jetbrains.jdk:_openjdk11_(11.0.13-b1751.25)_?= =?utf-8?q?=E2=86=92_openjdk17_(17.0.3-b469.37)?=
+Date: Fri, 29 Jul 2022 18:57:18 +0000
+Message-ID: <183763.c1199856592@nixpkgs.nixlore.dev>
+In-Reply-To: <183763@nixpkgs.nixlore.dev>
+References: <183763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183593
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183763#issuecomment-1199856592
+X-GitHub-Login: AnatolyPopov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b975a376b3aaece6fac15d455127dd4b483f4b99.
+Exactly the thing I was looking into today also! Will try to take a look soonish.
