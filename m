@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencl-headers: 2021.06.30 -> 2022.01.04
 Date: Fri, 29 Jul 2022 15:00:53 +0000
-Message-ID: <159639.c1199472247@nixpkgs.nixlore.dev>
+Message-ID: <159639.closed.1659106853@nixpkgs.nixlore.dev>
 In-Reply-To: <159639@nixpkgs.nixlore.dev>
 References: <159639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159639#issuecomment-1199472247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159639
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lets let r-ryantm recreate this PR
+Closed without merging.
