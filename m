@@ -1,17 +1,19 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdnf: 0.66.0 -> 0.67.0
-Date: Fri, 29 Jul 2022 13:37:35 +0000
-Message-ID: <183476.r1055584012@nixpkgs.nixlore.dev>
-In-Reply-To: <183476@nixpkgs.nixlore.dev>
-References: <183476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.26 -> 0.9.30
+Date: Fri, 29 Jul 2022 13:45:42 +0000
+Message-ID: <183177.c1199305423@nixpkgs.nixlore.dev>
+In-Reply-To: <183177@nixpkgs.nixlore.dev>
+References: <183177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183476#pullrequestreview-1055584012
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183177#issuecomment-1199305423
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 183177` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: rb2k <rb2k@users.noreply.github.com>
+  1 package built:
+
+- cargo-nextest
