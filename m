@@ -1,34 +1,27 @@
-From: =?utf-8?q?Dawid_Ci=C4=99=C5=BCarkiewicz?= <dpc@dpc.pw>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kops: 1.24.0 -> 1.24.1
-Date: Fri, 29 Jul 2022 20:59:57 +0000
-Message-ID: <183803.patch.98933ed8e055@nixpkgs.nixlore.dev>
-In-Reply-To: <183803@nixpkgs.nixlore.dev>
-References: <183803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nushell: 0.65.0 -> 0.67.0
+Date: Fri, 29 Jul 2022 21:00:20 +0000
+Message-ID: <183712.rc933613789@nixpkgs.nixlore.dev>
+In-Reply-To: <183712.rc933590340@nixpkgs.nixlore.dev>
+References: <183712@nixpkgs.nixlore.dev> <183712.rc933590340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183803/commits/98933ed8e05578d720151f1234196d46d28c9fc2
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183712#discussion_r933613789
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kubernetes/kops/releases/tag/v1.24.1
----
- pkgs/applications/networking/cluster/kops/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+> @@ -21,16 +21,16 @@
+> [...]
+>      rev = version;
+> -    sha256 = "sha256-KgXhmAOJaAvmNuDqSaW+h6GF5rWYgj8/wn+vz9V9S7M=";
+> +    sha256 = "sha256-PaPj2hbObY4wXubN3Mvr0TlpI13Zgkey90qAgpB0qOo=";
+>    };
+>  
+> -  cargoSha256 = "sha256-YqtM/1p6oP0+E0rYSFPeCbof06E81eC2PZIwkU7J0I4=";
+> +  cargoSha256 = "sha256-4gYafGaQu+UWMQoQ9bf8Cm5rKZhO5ZbKDOitC4HXNdI=";
+>    # Since 0.34, nu has an indirect dependency on `zstd-sys` (via `polars` and
 
-diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
-index 8382f6f519db..8b54719d5cad 100644
---- a/pkgs/applications/networking/cluster/kops/default.nix
-+++ b/pkgs/applications/networking/cluster/kops/default.nix
-@@ -62,8 +62,8 @@ rec {
-   };
- 
-   kops_1_24 = mkKops rec {
--    version = "1.24.0";
--    sha256 = "sha256-4vvmwqsRSu8hZZE7fZUTv9v19wRtJvA5IX5w9jr5pEI=";
-+    version = "1.24.1";
-+    sha256 = "sha256-rePNCk76/j6ssvi+gSvxn4GqoW/QovTFCJ0rj2Dd+0A=";
-     rev = "v${version}";
-   };
- 
+It's not really fighting the build system if we just have to flip a feature flag, IMO.
