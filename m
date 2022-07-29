@@ -1,17 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gum: init at 0.1.0
-Date: Fri, 29 Jul 2022 07:18:51 +0000
-Message-ID: <183396.r1055111478@nixpkgs.nixlore.dev>
-In-Reply-To: <183396@nixpkgs.nixlore.dev>
-References: <183396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: mesonFlags: specify more targetPrefix'd binaries
+Date: Fri, 29 Jul 2022 07:27:36 +0000
+Message-ID: <183507.c1198965434@nixpkgs.nixlore.dev>
+In-Reply-To: <183507@nixpkgs.nixlore.dev>
+References: <183507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183396#pullrequestreview-1055111478
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183507#issuecomment-1198965434
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+The commit message is fantastic now, thank you! :)  (And thanks for going upstream!)
