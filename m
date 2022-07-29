@@ -1,43 +1,32 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Revert "rsync: Work around upstream cross-compilation issue"
-Date: Fri, 29 Jul 2022 20:01:31 +0000
-Message-ID: <183779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rsync: enable parallel building
+Date: Fri, 29 Jul 2022 20:01:32 +0000
+Message-ID: <183779.patch.6c93364cc2fb@nixpkgs.nixlore.dev>
+In-Reply-To: <183779@nixpkgs.nixlore.dev>
+References: <183779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183779/commits/6c93364cc2fb61e6be2d2cad687d516959638763
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This reverts PR https://github.com/NixOS/nixpkgs/pull/101204.
-
-Our packaged rsync version now contains the fix.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Tested at -j48.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183779
-base-commit: 466b08445e7adb38034e52861fc4b5cf79530542
+ pkgs/applications/networking/sync/rsync/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
+index f47c9c75367d..c2a1136c972d 100644
+--- a/pkgs/applications/networking/sync/rsync/default.nix
++++ b/pkgs/applications/networking/sync/rsync/default.nix
+@@ -62,6 +62,8 @@ stdenv.mkDerivation rec {
+   # https://github.com/WayneD/rsync/commit/b7fab6f285ff0ff3816b109a8c3131b6ded0b484
+   ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--enable-simd=no";
+ 
++  enableParallelBuilding = true;
++
+   passthru.tests = { inherit (nixosTests) rsyncd; };
+ 
+   meta = with lib; {
