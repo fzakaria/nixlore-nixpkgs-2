@@ -1,63 +1,76 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] go_1_18: backport CL417615
-Date: Fri, 29 Jul 2022 17:52:23 +0000
-Message-ID: <183748.patch.4d1e04c00fe2@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] Revert "gopass*: build with Go with CL417615"
+Date: Fri, 29 Jul 2022 17:52:24 +0000
+Message-ID: <183748.patch.3ac326a93b5e@nixpkgs.nixlore.dev>
 In-Reply-To: <183748@nixpkgs.nixlore.dev>
 References: <183748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183748/commits/4d1e04c00fe2ab1dd485ae198be56f97b7fff41f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183748/commits/3ac326a93b5ebdd9d76e0a3728d069b61de70aca
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream reverted cmd/compile: revert "fix missing dict pass for type
-assertions", as it's causing compilation errors in programs like gopass
-- see https://github.com/gopasspw/gopass/issues/2280 and
-https://github.com/NixOS/nixpkgs/issues/182440.
+This reverts commit 88415923b57851b292d8e74fc9a15d55f29e5a13.
 
-The revert has already been cherry-picked to HEAD, but there's no
-backport release yet. This can be reverted once there's a new release
-with that commit.
+With the fix being in go_1_18 itself, this gopass-specific override
+doesn't need to be shipped anymore.
 ---
- pkgs/development/compilers/go/1.18.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 39 +++++----------------------------
+ 1 file changed, 5 insertions(+), 34 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.18.nix b/pkgs/development/compilers/go/1.18.nix
-index 05c40b689370..f21ee87ad4c4 100644
---- a/pkgs/development/compilers/go/1.18.nix
-+++ b/pkgs/development/compilers/go/1.18.nix
-@@ -1,5 +1,6 @@
- { lib
- , stdenv
-+, fetchpatch
- , fetchurl
- , tzdata
- , iana-etc
-@@ -172,7 +173,11 @@ stdenv.mkDerivation rec {
-     touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
-   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cfaa10a62ee1..0fe4f93bd6de 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2603,44 +2603,15 @@ with pkgs;
  
--  patches = [
-+  patches = let
-+    fetchBase64Patch = args: (fetchpatch args).overrideAttrs (o: {
-+      postFetch = "mv $out p; base64 -d p > $out; " + o.postFetch;
-+    });
-+  in [
-     ./remove-tools-1.11.patch
-     ./ssl-cert-file-1.16.patch
-     ./remove-test-pie-1.15.patch
-@@ -182,6 +187,12 @@ stdenv.mkDerivation rec {
-     ./skip-nohup-tests.patch
-     ./skip-cgo-tests-1.15.patch
-     ./go_no_vendor_checks-1.16.patch
-+
-+    # https://go-review.googlesource.com/c/go/+/417615/
-+    (fetchBase64Patch {
-+      url = "https://go-review.googlesource.com/changes/go~417615/revisions/3/patch";
-+      sha256 = "sha256-Gu5eZUwGGch7et75A/BNynbs4VlQUBClVUxjxPkdjOs=";
-+    })
-   ];
+   go-audit = callPackage ../tools/system/go-audit { };
  
-   postPatch = ''
+-  gopass = callPackage ../tools/security/gopass {
+-    buildGoModule = __buildGo118ModuleCL417615;
+-  };
+-
+-  gopass-hibp = callPackage ../tools/security/gopass/hibp.nix {
+-    buildGoModule = __buildGo118ModuleCL417615;
+-  };
++  gopass = callPackage ../tools/security/gopass { };
+ 
+-  gopass-jsonapi = callPackage ../tools/security/gopass/jsonapi.nix {
+-    buildGoModule = __buildGo118ModuleCL417615;
+-  };
++  gopass-hibp = callPackage ../tools/security/gopass/hibp.nix { };
+ 
+-  git-credential-gopass = callPackage ../tools/security/gopass/git-credential.nix {
+-    buildGoModule = __buildGo118ModuleCL417615;
+-  };
++  gopass-jsonapi = callPackage ../tools/security/gopass/jsonapi.nix { };
+ 
+-  gopass-summon-provider = callPackage ../tools/security/gopass/summon.nix {
+-    buildGoModule = __buildGo118ModuleCL417615;
+-  };
++  git-credential-gopass = callPackage ../tools/security/gopass/git-credential.nix { };
+ 
+-  # custom override for go 1.18 including the revert of CL411617, CL417615.
+-  # Can be dropped if/once go 1.18.5 is released with CL417615.
+-  # or when staging go 1.18.4 includes the revert.
+-  __buildGo118ModuleCL417615 = let
+-    fetchBase64Patch = args: (fetchpatch args).overrideAttrs (o: {
+-      postFetch = "mv $out p; base64 -d p > $out; " + o.postFetch;
+-    });
+-  in darwin.apple_sdk_11_0.callPackage ../development/go-modules/generic {
+-    go = buildPackages.go_1_18.overrideAttrs (oldAttrs: rec {
+-      patches = oldAttrs.patches or [] ++ [
+-        # https://go-review.googlesource.com/c/go/+/417615/
+-        (fetchBase64Patch {
+-          url = "https://go-review.googlesource.com/changes/go~417615/revisions/3/patch";
+-          sha256 = "sha256-Gu5eZUwGGch7et75A/BNynbs4VlQUBClVUxjxPkdjOs=";
+-        })
+-      ];
+-    });
+-  };
++  gopass-summon-provider = callPackage ../tools/security/gopass/summon.nix { };
+ 
+   gosh = callPackage ../tools/security/gosh { };
+ 
