@@ -1,19 +1,23 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "Djabx" <Djabx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgui: 1.87 -> 1.88
-Date: Fri, 29 Jul 2022 06:11:11 +0000
-Message-ID: <183371.c1198916451@nixpkgs.nixlore.dev>
-In-Reply-To: <183371@nixpkgs.nixlore.dev>
-References: <183371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system.autoUpgrade: add boot option
+Date: Fri, 29 Jul 2022 06:22:50 +0000
+Message-ID: <183307.rc932905822@nixpkgs.nixlore.dev>
+In-Reply-To: <183307.rc932210861@nixpkgs.nixlore.dev>
+References: <183307@nixpkgs.nixlore.dev> <183307.rc932210861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183371#issuecomment-1198916451
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183307#discussion_r932905822
+X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 183371` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -21,6 +21,17 @@ in {
+>          '';
+>        };
+>  
+> +      target = mkOption {
+> +        type = types.str;
 
-  1 package built:
-
-- imgui
+Ok done :)
