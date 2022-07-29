@@ -1,59 +1,60 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inkcut: fixes for use with newer inkscape and python
-Date: Fri, 29 Jul 2022 13:57:35 +0000
-Message-ID: <183676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inkcut: fixes for use with newer inkscape and python
+Date: Fri, 29 Jul 2022 13:57:36 +0000
+Message-ID: <183676.patch.cde95b8a3e47@nixpkgs.nixlore.dev>
+In-Reply-To: <183676@nixpkgs.nixlore.dev>
+References: <183676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183676/commits/cde95b8a3e47b2780a180aa64aae503a0d432bbe
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 * avoid inkex.py error with Inkscape 1.2
 * avoid distutils deprecation error with recent python
 * workaround for problem loading documents from stdin
-
-Fixes #183619
-
-###### Things done
-
-Tested both standalone and as an inkscape plugin
-```
-{ pkgs ? import <nixpkgs> {} }:
-
-pkgs.mkShell {
-  buildInputs = [
-    (pkgs.inkscape-with-extensions.override {
-      inkscapeExtensions = [
-        pkgs.inkscape-extensions.inkcut
-      ];
-    })
-  ];
-}
-```
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183676
-base-commit: 082dde8da3a674776240c6ac4a12df22045f432d
+ pkgs/applications/misc/inkcut/default.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/pkgs/applications/misc/inkcut/default.nix b/pkgs/applications/misc/inkcut/default.nix
+index f863f56fcfd7..b5b9b12e15cd 100644
+--- a/pkgs/applications/misc/inkcut/default.nix
++++ b/pkgs/applications/misc/inkcut/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, fetchpatch
+ , python3Packages
+ , fetchFromGitHub
+ , wrapQtAppsHook
+@@ -18,6 +19,28 @@ buildPythonApplication rec {
+     sha256 = "sha256-S5IrNWVoUp1w+P7DrKlOUOyY3Q16CHSct9ndZOB3UpU=";
+   };
+ 
++  patches = [
++    # fix opening the extension on inkscape 1.2
++    # https://github.com/inkcut/inkcut/pull/340
++    (fetchpatch {
++      url = "https://github.com/inkcut/inkcut/commit/d5d5d0ab3c588c576b668f4c7b07a10609ba2fd0.patch";
++      hash = "sha256-szfiOujuV7OOwYK/OU51m9FK6dzkbWds+h0cr5dGIg4=";
++    })
++    # fix loading a document from stdin (as used from the extension)
++    # https://github.com/inkcut/inkcut/issues/341
++    (fetchpatch {
++      url = "https://github.com/inkcut/inkcut/commit/748ab4157f87afec37dadd715094e87d02c9c739.patch";
++      hash = "sha256-ZGiwZru2bUYu749YSz5vxmGwLTAoYIAsafcX6PmdbYo=";
++      revert = true;
++    })
++    # fix distutils deprecation error
++    # https://github.com/inkcut/inkcut/pull/343
++    (fetchpatch {
++      url = "https://github.com/inkcut/inkcut/commit/9fb95204981bcc51401a1bc10caa02d1fae0d6cb.patch";
++      hash = "sha256-nriys7IWPGykZjVz+DIDsE9Tm40DewkHQlIUaxFwtzM=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace inkcut/device/transports/printer/plugin.py \
+       --replace ", 'lpr', " ", '${cups}/bin/lpr', "
