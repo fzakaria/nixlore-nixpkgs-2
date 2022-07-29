@@ -1,38 +1,15 @@
-From: "figsoda" <figsoda@pm.me>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snixembed: 0.3.1 -> 0.3.3
-Date: Fri, 29 Jul 2022 11:25:53 +0000
-Message-ID: <183643.patch.29f0cdefce12@nixpkgs.nixlore.dev>
-In-Reply-To: <183643@nixpkgs.nixlore.dev>
-References: <183643@nixpkgs.nixlore.dev>
+Subject: Re: `systemctl --user` is broken in tests
+Date: Fri, 29 Jul 2022 11:39:41 +0000
+Message-ID: <183629.c1199179120@nixpkgs.nixlore.dev>
+In-Reply-To: <183629@nixpkgs.nixlore.dev>
+References: <183629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183643/commits/29f0cdefce122203bfc614aa58355bca5fca17c0
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183629#issuecomment-1199179120
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/snixembed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/snixembed/default.nix b/pkgs/applications/misc/snixembed/default.nix
-index 1a5391b132b6..71a5837cc126 100644
---- a/pkgs/applications/misc/snixembed/default.nix
-+++ b/pkgs/applications/misc/snixembed/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "snixembed";
--  version = "0.3.1";
-+  version = "0.3.3";
- 
-   src = fetchFromSourcehut {
-     owner = "~steef";
-     repo = pname;
-     rev = version;
--    sha256 = "0yy1i4463q43aq98qk4nvvzpw4i6bid2bywwgf6iq545pr3glfj5";
-+    sha256 = "sha256-co32Xlklg6KVyi+xEoDJ6TeN28V+wCSx73phwnl/05E=";
-   };
- 
-   nativeBuildInputs = [ pkg-config vala ];
+It would be great if we could add this nixos test so that it's not broken again in the future as well.
