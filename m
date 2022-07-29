@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jshholland" <jshholland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freedv: 1.7.0 -> 1.8.2
-Date: Fri, 29 Jul 2022 11:03:50 +0000
-Message-ID: <183632.patch.6b540ee1807e@nixpkgs.nixlore.dev>
-In-Reply-To: <183632@nixpkgs.nixlore.dev>
-References: <183632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] julia-bin: add meta.mainProgram
+Date: Fri, 29 Jul 2022 11:07:49 +0000
+Message-ID: <183633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183632/commits/6b540ee1807eab8ddacb214d1e4035e9f1066f3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183633
+X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/freedv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/radio/freedv/default.nix b/pkgs/applications/radio/freedv/default.nix
-index bbf40a44c2a7..59b22f31d67e 100644
---- a/pkgs/applications/radio/freedv/default.nix
-+++ b/pkgs/applications/radio/freedv/default.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "freedv";
--  version = "1.7.0";
-+  version = "1.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "drowe67";
-     repo = "freedv-gui";
-     rev = "v${version}";
--    hash = "sha256-0E7r/7+AQRPIFAcE6O1WE0NYiKzAlBR0jKbssqWvRMU=";
-+    hash = "sha256-WRCL1qdRGmqWUYVfGILZIc9arubad+FzGXQofcaNi1U=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183633
+base-commit: dfda4ec196a5b882c1e7d962d8d635a8379766aa
