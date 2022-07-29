@@ -1,17 +1,19 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciftilib: init at 1.6.0
-Date: Fri, 29 Jul 2022 05:50:46 +0000
-Message-ID: <183005.r1055041000@nixpkgs.nixlore.dev>
-In-Reply-To: <183005@nixpkgs.nixlore.dev>
-References: <183005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sageWithDoc: update docbuilding-related patches
+Date: Fri, 29 Jul 2022 06:45:20 +0000
+Message-ID: <182809.r1055080768@nixpkgs.nixlore.dev>
+In-Reply-To: <182809@nixpkgs.nixlore.dev>
+References: <182809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183005#pullrequestreview-1055041000
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182809#pullrequestreview-1055080768
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the pinned Boost version may cause ABI issues for downstream projects, but I am not sure how to best prevent that.
+Approved.
 
-Other than that, this look OK to me.
+I have reviewed the patch and had no objection. Also, I confirmed that it was already accepted upstream. Thank you so much!
+
+Reviewed-by: omasanori <omasanori@users.noreply.github.com>
