@@ -1,21 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spice-gtk: 0.40 -> 0.41, add darwin support
-Date: Fri, 29 Jul 2022 17:11:34 +0000
-Message-ID: <183716.rc933469433@nixpkgs.nixlore.dev>
-In-Reply-To: <183716.rc933440122@nixpkgs.nixlore.dev>
-References: <183716@nixpkgs.nixlore.dev> <183716.rc933440122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos: add mysql/mariadb user authentication module
+Date: Fri, 29 Jul 2022 17:11:39 +0000
+Message-ID: <183717.rc933469492@nixpkgs.nixlore.dev>
+In-Reply-To: <183717.rc933447610@nixpkgs.nixlore.dev>
+References: <183717@nixpkgs.nixlore.dev> <183717.rc933447610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183716#discussion_r933469433
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183717#discussion_r933469492
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/phodav/default.nix b/pkgs/tools/networking/phodav/default.nix
-> @@ -28,6 +41,6 @@ in stdenv.mkDerivation rec {
->      homepage = "https://wiki.gnome.org/phodav";
->      license = licenses.lgpl21;
->      maintainers = with maintainers; [ ];
+> diff --git a/nixos/modules/config/mysql.nix b/nixos/modules/config/mysql.nix
+> @@ -0,0 +1,485 @@
+> [...]
+> +      };
+> +      nss = mkOption {
+> +        description = ''
+> +          Settings for <literal>libnss-mysql</literal>.
+> +
+> +          All examples are from the <link
+> +          xlink:href="https://github.com/saknopper/libnss-mysql/tree/master/sample/minimal">minimal example</link>
+> +          of <literal>libnss-mysql</literal>, but they are modified with NixOS paths for bash.
 
-Done.
+done.
