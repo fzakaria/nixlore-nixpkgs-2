@@ -1,35 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.packet-python: 1.44.2 -> 1.44.3
-Date: Fri, 29 Jul 2022 06:24:59 +0000
-Message-ID: <183596.patch.ab48fe80c677@nixpkgs.nixlore.dev>
-In-Reply-To: <183596@nixpkgs.nixlore.dev>
-References: <183596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protoc-gen-go: 1.28.0 -> 1.28.1
+Date: Fri, 29 Jul 2022 06:41:45 +0000
+Message-ID: <183597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183596/commits/ab48fe80c6770533933aa975cfa2b486a411ad20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183597
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/packet-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/packet-python/default.nix b/pkgs/development/python-modules/packet-python/default.nix
-index b63baa80b397..f27b0130a700 100644
---- a/pkgs/development/python-modules/packet-python/default.nix
-+++ b/pkgs/development/python-modules/packet-python/default.nix
-@@ -12,10 +12,10 @@
- 
- buildPythonPackage rec {
-   pname = "packet-python";
--  version = "1.44.2";
-+  version = "1.44.3";
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4ce0827bc41d5bf5558284c18048344343f7c4c6e280b64bbe53fb51ab454892";
-+    sha256 = "sha256-WVfMELOoml7Hx78jy6TAwlFRLuSQu9dtsb6Khs6/cgI=";
-   };
-   nativeBuildInputs = [ pytest-runner ];
-   propagatedBuildInputs = [ requests ];
+https://github.com/protocolbuffers/protobuf-go/releases/tag/v1.28.1
+
+[changes](https://github.com/protocolbuffers/protobuf-go/compare/v1.28.0...v1.28.1)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183597
+base-commit: 80a8ba206d3f70da1242da2ad9cc360195d43539
