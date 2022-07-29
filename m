@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jegp" <Jegp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] labwc: 0.5.0 -> 0.5.3
-Date: Fri, 29 Jul 2022 12:36:18 +0000
-Message-ID: <183656.patch.20eba4c627d2@nixpkgs.nixlore.dev>
-In-Reply-To: <183656@nixpkgs.nixlore.dev>
-References: <183656@nixpkgs.nixlore.dev>
+Subject: Zoom-us renders a black screen on Wayland
+Date: Fri, 29 Jul 2022 12:47:12 +0000
+Message-ID: <183657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183656/commits/20eba4c627d2cd91bd875247e2fd167434f814e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183657
+X-GitHub-Login: Jegp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/labwc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On Wayland, `zoom-us` shows a black screen without any graphical output, likely related to #159267 where Electron uses a wrong GL renderer.
 
-diff --git a/pkgs/applications/window-managers/labwc/default.nix b/pkgs/applications/window-managers/labwc/default.nix
-index f58b71ef03ad..ba145b85286f 100644
---- a/pkgs/applications/window-managers/labwc/default.nix
-+++ b/pkgs/applications/window-managers/labwc/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "labwc";
--  version = "0.5.0";
-+  version = "0.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "labwc";
-     repo = pname;
-     rev = version;
--    hash = "sha256-G0EQuXSHftl4JLXKIro+tmhbApwAhlzcjPEL7DP6LHk=";
-+    hash = "sha256-YD2bGxa7uss6KRvOGM0kn8dM+277ubaYeOB7ugRZCcY=";
-   };
- 
-   nativeBuildInputs = [
+Unfortunately, it seems that the `--use-gl` flag is ignored. Any suggestions for a fix, or will we have to wait until Zoom adopts newer versions of Electron?
+
+## Steps to reproduce
+
+1. Use Wayland
+2. Install `nix run nixpkgs#zoom-us`
+
+## Metadata
+```
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.18.13, NixOS, 22.05 (Quokka), 22.05.2019.d9536b9b1e3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(root): `"nixos-22.05"`
+ - channels(jens): `"home-manager-22.05.tar.gz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/183657
