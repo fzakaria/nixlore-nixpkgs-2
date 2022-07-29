@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/35] nixosTest matrix (prev also modularity, option docs)
-Date: Fri, 29 Jul 2022 07:05:38 +0000
-Message-ID: <176557.rc932931292@nixpkgs.nixlore.dev>
+Date: Fri, 29 Jul 2022 09:08:20 +0000
+Message-ID: <176557.rc933032810@nixpkgs.nixlore.dev>
 In-Reply-To: <176557.rc932721290@nixpkgs.nixlore.dev>
 References: <176557@nixpkgs.nixlore.dev> <176557.rc932721290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#discussion_r932931292
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#discussion_r933032810
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > -A NixOS test is a Nix expression that has the following structure:
 > +A NixOS test is a Nix module that has the following structure:
 
-I don't think we should call a module a NixOS module if it doesn't mix with actual NixOS modules. Calling it a "Nix module" (like I did) is also wrong. I'll use just "module".
+Good point.
