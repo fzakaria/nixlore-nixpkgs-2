@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.chainer: 7.8.1 -> 7.8.1.post1
+Subject: Re: [PATCH 0/1] python310Packages.mlflow: 1.26.1 -> 1.27.0
 Date: Fri, 29 Jul 2022 15:15:16 +0000
-Message-ID: <179567.closed.1659107716@nixpkgs.nixlore.dev>
-In-Reply-To: <179567@nixpkgs.nixlore.dev>
-References: <179567@nixpkgs.nixlore.dev>
+Message-ID: <179578.closed.1659107716@nixpkgs.nixlore.dev>
+In-Reply-To: <179578@nixpkgs.nixlore.dev>
+References: <179578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179578
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
