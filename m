@@ -1,17 +1,27 @@
-From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setting locale to "eo" causes NixOS to fail to build, citing "unknown keysym 'left_double_quotation_mark'"
-Date: Fri, 29 Jul 2022 16:32:06 +0000
-Message-ID: <179607.c1199689716@nixpkgs.nixlore.dev>
-In-Reply-To: <179607@nixpkgs.nixlore.dev>
-References: <179607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 250.4 -> 251.3
+Date: Fri, 29 Jul 2022 16:39:18 +0000
+Message-ID: <179681.rc933445714@nixpkgs.nixlore.dev>
+In-Reply-To: <179681.rc915521423@nixpkgs.nixlore.dev>
+References: <179681@nixpkgs.nixlore.dev> <179681.rc915521423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179607#issuecomment-1199689716
-X-GitHub-Login: JonathanReeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179681#discussion_r933445714
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checking `git blame` here to figure out whom to contact. @dasJ , @rnhmjoj , @ju1m : do you know what could be causing this? I suspect it's because "eo" is one of the only languages that doesn't have a region, so the Nixpkgs logic for handing it breaks. 
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -163,28 +163,13 @@ stdenv.mkDerivation {
+> [...]
+> +    ./0014-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
+> +    ./0015-kmod-static-nodes.service-Update-ConditionFileNotEmp.patch
+> +    ./0016-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
+> +    ./0017-pkg-config-derive-prefix-from-prefix.patch
+> +    ./0018-inherit-systemd-environment-when-calling-generators.patch
+>    ] ++ lib.optional stdenv.hostPlatform.isMusl (
+>      let
+>        oe-core = fetchzip {
 
-This is a rather serious error, because it means that no one can use NixOS in this language.
+Cross-ref: https://github.com/NixOS/nixpkgs/pull/183721
