@@ -1,42 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oauth2-proxy: 7.2.1 -> 7.3.0
-Date: Fri, 29 Jul 2022 13:55:34 +0000
-Message-ID: <183675.patch.3bc35e7dafdb@nixpkgs.nixlore.dev>
-In-Reply-To: <183675@nixpkgs.nixlore.dev>
-References: <183675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inkcut: fixes for use with newer inkscape and python
+Date: Fri, 29 Jul 2022 13:57:35 +0000
+Message-ID: <183676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183675/commits/3bc35e7dafdbed8e7d4cdceaa0e953b544868c24
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183676
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/oauth2-proxy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/oauth2-proxy/default.nix b/pkgs/servers/oauth2-proxy/default.nix
-index 7f9ce7d5b568..6e7672e39f7d 100644
---- a/pkgs/servers/oauth2-proxy/default.nix
-+++ b/pkgs/servers/oauth2-proxy/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "oauth2-proxy";
--  version = "7.2.1";
-+  version = "7.3.0";
- 
-   src = fetchFromGitHub {
-     repo = pname;
-     owner = "oauth2-proxy";
--    sha256 = "sha256-8hYsyHq0iyWzY/HHE4JWBtlaRcSTyM6BdAPcByThme8=";
-+    sha256 = "sha256-GeJRB57CR719Vo1SWk1HYmTR1WEqokMZsUqGO2r0j0Q=";
-     rev = "v${version}";
-   };
- 
--  vendorSha256 = "sha256-+5/j2lZJpyo67uRRSn4Fd8S2K0gfAGMe69OoEEdWijc=";
-+  vendorSha256 = "sha256-sFb3hrjG/Msa29LVicaaAS7LYjDfBsq2DhUwyFQRrSs=";
- 
-   # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile
-   ldflags = [ "-X main.VERSION=${version}" ];
+* avoid inkex.py error with Inkscape 1.2
+* avoid distutils deprecation error with recent python
+* workaround for problem loading documents from stdin
+
+Fixes #183619
+
+###### Things done
+
+Tested both standalone and as an inkscape plugin
+```
+{ pkgs ? import <nixpkgs> {} }:
+
+pkgs.mkShell {
+  buildInputs = [
+    (pkgs.inkscape-with-extensions.override {
+      inkscapeExtensions = [
+        pkgs.inkscape-extensions.inkcut
+      ];
+    })
+  ];
+}
+```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183676
+base-commit: 082dde8da3a674776240c6ac4a12df22045f432d
