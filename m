@@ -1,15 +1,16 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbfmt: init at 0.1.1
-Date: Fri, 29 Jul 2022 05:09:29 +0000
-Message-ID: <183528.merged.1659071369@nixpkgs.nixlore.dev>
-In-Reply-To: <183528@nixpkgs.nixlore.dev>
-References: <183528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: mesonFlags: specify more targetPrefix'd binaries
+Date: Fri, 29 Jul 2022 05:09:55 +0000
+Message-ID: <183507.c1198885672@nixpkgs.nixlore.dev>
+In-Reply-To: <183507@nixpkgs.nixlore.dev>
+References: <183507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183528
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183507#issuecomment-1198885672
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edcf826d1e30c40d8547e0bb7761396daba5037d.
+TODO: investigate using the env vars we already set by adding entries to 
+https://github.com/mesonbuild/meson/blob/1e1dee738b7eae9e9c22601522798f4945391379/mesonbuild/envconfig.py#L114
