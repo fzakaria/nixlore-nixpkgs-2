@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtsp-simple-server: 0.17.17 -> 0.19.3
-Date: Fri, 29 Jul 2022 21:44:44 +0000
-Message-ID: <183823.patch.3aaf1525adab@nixpkgs.nixlore.dev>
-In-Reply-To: <183823@nixpkgs.nixlore.dev>
-References: <183823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-22.05] Linux kernel updates 2022-07-29
+Date: Fri, 29 Jul 2022 21:45:51 +0000
+Message-ID: <183824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183823/commits/3aaf1525adab553482baa7dfd5f570c1190c489c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183824
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/rtsp-simple-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #183741.
 
-diff --git a/pkgs/servers/rtsp-simple-server/default.nix b/pkgs/servers/rtsp-simple-server/default.nix
-index b9ad0a3b5188..80cdf08ab906 100644
---- a/pkgs/servers/rtsp-simple-server/default.nix
-+++ b/pkgs/servers/rtsp-simple-server/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "rtsp-simple-server";
--  version = "0.17.17";
-+  version = "0.19.3";
- 
-   src = fetchFromGitHub {
-     owner = "aler9";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-JHqD9/meOOqR5Uds03/YbhfTVm3QApM64oydB0VqTxM=";
-+    hash = "sha256-nIxh6mbpkM5vX0S2ze8ylfEP1B07/DaqjoF8jDirJb8=";
-   };
- 
--  vendorSha256 = "sha256-8ULyCg36yVSM2En82ZiB+CLak1vQPykgs/i2mNhgebg=";
-+  vendorSha256 = "sha256-zz2RLmljfOw5DtQuFkfS47yHq/bWMJzmmJf+PBlPJJQ=";
- 
-   # Tests need docker
-   doCheck = false;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183824
+base-commit: 86b53cbfaebb16f5a48424810efe6ed32fbb5069
