@@ -1,39 +1,17 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/nginx: fix nginx-etag test
-Date: Fri, 29 Jul 2022 09:55:21 +0000
-Message-ID: <183624.patch.97c56a12ddd7@nixpkgs.nixlore.dev>
-In-Reply-To: <183624@nixpkgs.nixlore.dev>
-References: <183624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-edit: 0.10.2 -> 0.10.3
+Date: Fri, 29 Jul 2022 10:08:03 +0000
+Message-ID: <183588.r1055310908@nixpkgs.nixlore.dev>
+In-Reply-To: <183588@nixpkgs.nixlore.dev>
+References: <183588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183624/commits/97c56a12ddd71c26d3f996ba9af46b2326729a75
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183588#pullrequestreview-1055310908
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/nginx-etag.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/nixos/tests/nginx-etag.nix b/nixos/tests/nginx-etag.nix
-index b69511d081d4..6f45eacf8b41 100644
---- a/nixos/tests/nginx-etag.nix
-+++ b/nixos/tests/nginx-etag.nix
-@@ -53,14 +53,14 @@ import ./make-test-python.nix {
- 
-           driver.implicitly_wait(20)
-           driver.get('http://server/')
--          driver.find_element_by_xpath('//div[@foo="bar"]')
-+          driver.find_element('xpath', '//div[@foo="bar"]')
-           open('/tmp/passed_stage1', 'w')
- 
-           while not os.path.exists('/tmp/proceed'):
-               time.sleep(0.5)
- 
-           driver.get('http://server/')
--          driver.find_element_by_xpath('//div[@foo="yay"]')
-+          driver.find_element('xpath', '//div[@foo="yay"]')
-           open('/tmp/passed', 'w')
-         '';
-       in [ pkgs.firefox-unwrapped pkgs.geckodriver testRunner ];
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
