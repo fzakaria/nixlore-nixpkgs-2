@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] mangohud: 0.6.5 -> 0.6.7-1
-Date: Tue, 26 Jul 2022 10:22:53 +0000
-Message-ID: <174822.c1195297850@nixpkgs.nixlore.dev>
-In-Reply-To: <174822@nixpkgs.nixlore.dev>
-References: <174822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doppler: 3.38.0 -> 3.40.0
+Date: Fri, 29 Jul 2022 15:16:10 +0000
+Message-ID: <174893.closed.1659107770@nixpkgs.nixlore.dev>
+In-Reply-To: <174893@nixpkgs.nixlore.dev>
+References: <174893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174822#issuecomment-1195297850
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174893
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1030
+Closed without merging.
