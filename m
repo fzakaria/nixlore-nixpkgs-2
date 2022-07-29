@@ -1,15 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kanata: init
-Date: Fri, 29 Jul 2022 01:56:19 +0000
-Message-ID: <182756.c1198802375@nixpkgs.nixlore.dev>
-In-Reply-To: <182756@nixpkgs.nixlore.dev>
-References: <182756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k6: 0.38.3 -> 0.39.0
+Date: Fri, 29 Jul 2022 04:52:24 +0000
+Message-ID: <182772.c1198878201@nixpkgs.nixlore.dev>
+In-Reply-To: <182772@nixpkgs.nixlore.dev>
+References: <182772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182756#issuecomment-1198802375
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182772#issuecomment-1198878201
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A friendly ping. Could we merge it?
+Result of `nixpkgs-review pr 182772` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- k6
