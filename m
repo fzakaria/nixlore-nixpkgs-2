@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dendrite: rename http(s)Port to http(s)Address
-Date: Sat, 23 Jul 2022 08:49:33 +0000
-Message-ID: <163772.closed.1658566173@nixpkgs.nixlore.dev>
-In-Reply-To: <163772@nixpkgs.nixlore.dev>
-References: <163772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jax: 0.3.1 -> 0.3.2
+Date: Fri, 29 Jul 2022 15:03:37 +0000
+Message-ID: <163907.closed.1659107017@nixpkgs.nixlore.dev>
+In-Reply-To: <163907@nixpkgs.nixlore.dev>
+References: <163907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163772
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163907
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
