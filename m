@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catch2_3: 3.0.1 -> 3.1.0
-Date: Sat, 30 Jul 2022 19:09:32 +0000
-Message-ID: <183986.c1200278937@nixpkgs.nixlore.dev>
-In-Reply-To: <183986@nixpkgs.nixlore.dev>
-References: <183986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-lsp-server: fix test issues from 1.5.0 upgrade
+Date: Sat, 30 Jul 2022 19:09:42 +0000
+Message-ID: <184026.c1200278961@nixpkgs.nixlore.dev>
+In-Reply-To: <184026@nixpkgs.nixlore.dev>
+References: <184026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183986#issuecomment-1200278937
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184026#issuecomment-1200278961
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already failing on macos, would be good to fix this.
+Oops I swear I searched this, but I missed #183862 somehow. Closing this PR in favor of that one (sorry about the extra noise)
