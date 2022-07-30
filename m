@@ -1,12 +1,12 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/networkd: Fix example for ipv6Prefixes option
-Date: Sat, 30 Jul 2022 04:59:20 +0000
-Message-ID: <183897.patch.a9fbd07f56cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/networkd: Fix example for dhcpServerStaticLeaseOptions option
+Date: Sat, 30 Jul 2022 04:59:21 +0000
+Message-ID: <183897.patch.51adf865a37c@nixpkgs.nixlore.dev>
 In-Reply-To: <183897@nixpkgs.nixlore.dev>
 References: <183897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183897/commits/a9fbd07f56cb6f7937fd03e8cefaf577748635f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183897/commits/51adf865a37c8896cfc3c17ce33c36a0357f2195
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ The example was not valid, and would raise an error.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 357c2bab993b..34d9c92dd6c7 100644
+index 34d9c92dd6c7..66b8323ae01c 100644
 --- a/nixos/modules/system/boot/networkd.nix
 +++ b/nixos/modules/system/boot/networkd.nix
-@@ -1397,7 +1397,7 @@ let
+@@ -1386,7 +1386,7 @@ let
  
-     ipv6Prefixes = mkOption {
+     dhcpServerStaticLeases = mkOption {
        default = [];
--      example = [ { AddressAutoconfiguration = true; OnLink = true; } ];
-+      example = [ { ipv6PrefixConfig = { AddressAutoconfiguration = true; OnLink = true; }; } ];
-       type = with types; listOf (submodule ipv6PrefixOptions);
+-      example = [ { MACAddress = "65:43:4a:5b:d8:5f"; Address = "192.168.1.42"; } ];
++      example = [ { dhcpServerStaticLeaseConfig = { MACAddress = "65:43:4a:5b:d8:5f"; Address = "192.168.1.42"; }; } ];
+       type = with types; listOf (submodule dhcpServerStaticLeaseOptions);
        description = ''
-         A list of ipv6Prefix sections to be added to the unit.  See
+         A list of DHCPServerStaticLease sections to be added to the unit.  See
