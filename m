@@ -1,16 +1,23 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pgadmin4 failed to install on unstable
+Subject: Re: [PATCH 0/1] flyctl: 0.0.362 -> 0.0.363
 Date: Sat, 30 Jul 2022 05:36:41 +0000
-Message-ID: <183861.c1200095751@nixpkgs.nixlore.dev>
-In-Reply-To: <183861@nixpkgs.nixlore.dev>
-References: <183861@nixpkgs.nixlore.dev>
+Message-ID: <183898.r1056237982@nixpkgs.nixlore.dev>
+In-Reply-To: <183898@nixpkgs.nixlore.dev>
+References: <183898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183861#issuecomment-1200095751
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183898#pullrequestreview-1056237982
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dsp I know, thanks for reporting this.
-Please see #183599 for the fix or https://nixpk.gs/pr-tracker.html?pr=183599 for the progress
+Approved.
+
+Result of `nixpkgs-review pr 183898` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- flyctl
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
