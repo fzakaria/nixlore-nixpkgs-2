@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] purple-signald: init at 0.11.0
-Date: Sat, 30 Jul 2022 01:45:39 +0000
-Message-ID: <183590.merged.1659145539@nixpkgs.nixlore.dev>
-In-Reply-To: <183590@nixpkgs.nixlore.dev>
-References: <183590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcm: 1.3.4 -> 1.3.5
+Date: Sat, 30 Jul 2022 01:47:43 +0000
+Message-ID: <183792.merged.1659145663@nixpkgs.nixlore.dev>
+In-Reply-To: <183792@nixpkgs.nixlore.dev>
+References: <183792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183590
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183792
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ffc54e10803664bd50c9c9c0fa24bed7db63b6a.
+Merged into master as 6e2e6ff20d9c22e9ea5b5fbcb0f51327b76931c5.
