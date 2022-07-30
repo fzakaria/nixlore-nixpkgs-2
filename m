@@ -1,31 +1,35 @@
 From: "CompEng0001" <40290417+CompEng0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/24] Removed trailing white space line 65
-Date: Sat, 30 Jul 2022 15:38:35 +0000
-Message-ID: <183988.patch.82592f8272b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/24] fixed missing ';' on lines 52 and 55.
+Date: Sat, 30 Jul 2022 15:38:36 +0000
+Message-ID: <183988.patch.be8886636974@nixpkgs.nixlore.dev>
 In-Reply-To: <183988@nixpkgs.nixlore.dev>
 References: <183988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183988/commits/82592f8272b5912fdb7e052592a1f236f13c79ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183988/commits/be888663697407a8926da129a4d091913a81c00b
 X-GitHub-Login: CompEng0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 925c9e89841a..e60b5e8b42c9 100644
+index e60b5e8b42c9..bf00c0719f1d 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -62,7 +62,7 @@ let
-           maintainers = with maintainers; [ CompEng0001 ];
-         };
-       };
--      
-+
-       _4ops.terraform = buildVscodeMarketplaceExtension {
+@@ -49,10 +49,10 @@ let
+ 
+       _2gua.rainbow-brackets = buildVscodeMarketplaceExtension {
          mktplcRef = {
-           publisher = "4ops";
+-          publisher = "2gua"
++          publisher = "2gua";
+           name = "Rainbow Brackets";
+           version = "0.0.6";
+-          sha256 = "3svGVbaxUh/60NywMdWFsL3fSv+kPgt39bGmPVIu6sI="
++          sha256 = "3svGVbaxUh/60NywMdWFsL3fSv+kPgt39bGmPVIu6sI=";
+         };
+         meta = {
+           description = "Provide rainbow colors for the round brackets, the square brackets and the squiggly brackets. This is particularly useful for Lisp or Clojure programmers, and of course, JavaScript, and other programmer";
