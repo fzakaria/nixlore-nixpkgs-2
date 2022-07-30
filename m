@@ -1,45 +1,35 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [22.05] ipfs_0_14: Init
-Date: Sat, 30 Jul 2022 14:07:56 +0000
-Message-ID: <183968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ipfs: use passthru for repoVersion
+Date: Sat, 30 Jul 2022 14:07:57 +0000
+Message-ID: <183968.patch.bf089d447f75@nixpkgs.nixlore.dev>
+In-Reply-To: <183968@nixpkgs.nixlore.dev>
+References: <183968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183968/commits/bf089d447f750622e1eea0de7764a0a8daad9e67
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The `repoVersion` is only used outside the derivation and not for the build of IPFS itsef. This is exactly the use-case `passthru` was meant for.
+It allows updating the `repoVersion` without rebuilding IPFS. This may come in handy if someone forgets to update it and it needs to be updated later.
 
-On stable we just add new versions, rather than making potentially breaking bumps.
-
-See 6109ba4f3077e2988780452ab16cfcf627691396 for prior art of this.
-
-Also cherry-pick a small cleanup.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 7ff7f6664328a8ce9f4c5f68f21d63d48247516d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183968
-base-commit: dcf5d9fed9b1ccf64e712dfed839550830606948
+ pkgs/applications/networking/ipfs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
+index e501137fa838..50d30b0392d9 100644
+--- a/pkgs/applications/networking/ipfs/default.nix
++++ b/pkgs/applications/networking/ipfs/default.nix
+@@ -5,7 +5,7 @@ buildGoModule rec {
+   version = "0.12.2"; # When updating, also check if the repo version changed and adjust repoVersion below
+   rev = "v${version}";
+ 
+-  repoVersion = "12"; # Also update ipfs-migrator when changing the repo version
++  passthru.repoVersion = "12"; # Also update ipfs-migrator when changing the repo version
+ 
+   # go-ipfs makes changes to it's source tarball that don't match the git source.
+   src = fetchurl {
