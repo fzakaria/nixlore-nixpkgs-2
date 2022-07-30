@@ -1,39 +1,68 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] echoip: unstable-2019-07-12 -> unstable-2021-08-03
-Date: Sat, 30 Jul 2022 19:29:51 +0000
-Message-ID: <184031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] echoip: unstable-2019-07-12 -> unstable-2021-08-03
+Date: Sat, 30 Jul 2022 19:29:52 +0000
+Message-ID: <184031.patch.2c7abe5da41a@nixpkgs.nixlore.dev>
+In-Reply-To: <184031@nixpkgs.nixlore.dev>
+References: <184031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184031/commits/2c7abe5da41a64a503531a5aaaa3c19b8012b96a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184031
-base-commit: 1f146399d13de7294fe036dd6c3e680c39edef13
+ pkgs/servers/echoip/default.nix | 26 +++++++++++++++++---------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/servers/echoip/default.nix b/pkgs/servers/echoip/default.nix
+index 840d7a2d4e6a..91e0818a9cca 100644
+--- a/pkgs/servers/echoip/default.nix
++++ b/pkgs/servers/echoip/default.nix
+@@ -1,28 +1,36 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, makeWrapper
++}:
+ 
+ buildGoModule {
+   pname = "echoip";
+-  version = "unstable-2019-07-12";
++  version = "unstable-2021-08-03";
+ 
+   src = fetchFromGitHub {
+     owner = "mpolden";
+     repo = "echoip";
+-    rev = "fb5fac92d2173c2a5b07ed4ecc7b5fefe8484ed2";
+-    sha256 = "17gkh1qfxasvxy25lmjdwk5fsjkcp7lmw9si3xzf01m7qnj5zi4b";
++    rev = "ffa6674637a5bf906d78ae6675f9a4680a78ab7b";
++    sha256 = "sha256-yN7PIwoIi2SPwwFWnHDoXnwvKohkPPf4kVsNxHLpqCE=";
+   };
+ 
+-  vendorSha256 = "0vvs717pl5gzggxpbn2vkyxmpiw5zjdfnpbh8i81xidbqvlnm22h";
++  vendorSha256 = "sha256-lXYpkeGpBK+WGHqyLxJz7kS3t7a55q55QQLTqtxzroc=";
+ 
+-  outputs = [ "out" "index" ];
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   postInstall = ''
+-    mkdir -p $index
+-    cp $src/index.html $index/index.html
++    install -D html/* -t $out/share/echoip/html
++    wrapProgram $out/bin/echoip \
++      --add-flags "-t $out/share/echoip/html"
+   '';
+ 
++  doCheck = false;
++
+   meta = with lib; {
++    description = "IP address lookup service";
+     homepage = "https://github.com/mpolden/echoip";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ rvolosatovs ];
++    maintainers = with maintainers; [ rvolosatovs SuperSandro2000 ];
+   };
+ }
