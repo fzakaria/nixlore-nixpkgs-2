@@ -1,49 +1,40 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "povik" <povik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] wireplumber: fix cross
+Subject: [PATCH 0/1] sublime-merge: support aarch64-linux
 Date: Sat, 30 Jul 2022 18:58:18 +0000
-Message-ID: <184023.patch.c3a7dfe3b1fc@nixpkgs.nixlore.dev>
-In-Reply-To: <184023@nixpkgs.nixlore.dev>
-References: <184023@nixpkgs.nixlore.dev>
+Message-ID: <184024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184023/commits/c3a7dfe3b1fc6dd1aad680c3c0d2bfd93d72e913
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184024
+X-GitHub-Login: povik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pipewire/wireplumber.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Generalize the common derivation and add hashes for aarch64 binaries.
+Everything seems to apply the same on the new platform.
 
-diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
-index 8769587605ea..46e9315a082a 100644
---- a/pkgs/development/libraries/pipewire/wireplumber.nix
-+++ b/pkgs/development/libraries/pipewire/wireplumber.nix
-@@ -20,7 +20,7 @@
- , pipewire
- , # options
-   enableDocs ? true
--, enableGI ? stdenv.hostPlatform == stdenv.buildPlatform
-+, enableGI ? true
- }:
- let
-   mesonEnableFeature = b: if b then "enabled" else "disabled";
-@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
-     gobject-introspection
-   ] ++ lib.optionals (enableDocs || enableGI) [
-     doxygen
--    (python3.withPackages (ps: with ps;
-+    (python3.pythonForBuild.withPackages (ps: with ps;
-     lib.optionals enableDocs [ sphinx sphinx-rtd-theme breathe ] ++
-       lib.optionals enableGI [ lxml ]
-     ))
-@@ -69,6 +69,8 @@ stdenv.mkDerivation rec {
-     systemd
-     lua5_4
-     pipewire
-+  ] ++ lib.optionals enableGI [
-+    gobject-introspection
-   ];
- 
-   mesonFlags = [
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184024
+base-commit: 82c86c38e515c474be181ca0ed15c05229c73d4c
