@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdiskmark: init at 2.3.0
-Date: Sat, 30 Jul 2022 09:17:36 +0000
-Message-ID: <181605.c1200122744@nixpkgs.nixlore.dev>
-In-Reply-To: <181605@nixpkgs.nixlore.dev>
-References: <181605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edgedb: 2022-06-27 -> 1.2.1
+Date: Sat, 30 Jul 2022 12:05:33 +0000
+Message-ID: <181838.c1200145897@nixpkgs.nixlore.dev>
+In-Reply-To: <181838@nixpkgs.nixlore.dev>
+References: <181838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181605#issuecomment-1200122744
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181838#issuecomment-1200145897
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-did you add kdiskmark to environment.systemPackages in /etc/configuration.nix or did you try in a nix-shell ?
+Was superseded by https://github.com/NixOS/nixpkgs/pull/183603
