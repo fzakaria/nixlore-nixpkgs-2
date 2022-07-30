@@ -1,51 +1,17 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "ofek" <ofek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maestral: fix tests
-Date: Sat, 30 Jul 2022 13:08:22 +0000
-Message-ID: <183963.patch.81d0f78188ba@nixpkgs.nixlore.dev>
-In-Reply-To: <183963@nixpkgs.nixlore.dev>
-References: <183963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hatchling: 1.5.0 -> 1.6.0
+Date: Sat, 30 Jul 2022 13:11:26 +0000
+Message-ID: <183945.r1056301477@nixpkgs.nixlore.dev>
+In-Reply-To: <183945@nixpkgs.nixlore.dev>
+References: <183945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183963/commits/81d0f78188ba2fd411bc8a304f9ecf305cdc8a08
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183945#pullrequestreview-1056301477
+X-GitHub-Login: ofek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/maestral/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
-index d8f34ae0569a..48b11544fc99 100644
---- a/pkgs/development/python-modules/maestral/default.nix
-+++ b/pkgs/development/python-modules/maestral/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, makePythonPath
- , pythonOlder
- , python
- , click
-@@ -57,14 +58,18 @@ buildPythonPackage rec {
- 
-   makeWrapperArgs = [
-     # Add the installed directories to the python path so the daemon can find them
--    "--prefix" "PYTHONPATH" ":" "${lib.concatStringsSep ":" (map (p: p + "/lib/${python.libPrefix}/site-packages") (python.pkgs.requiredPythonModules propagatedBuildInputs))}"
--    "--prefix" "PYTHONPATH" ":" "$out/lib/${python.libPrefix}/site-packages"
-+    "--prefix PYTHONPATH : ${makePythonPath propagatedBuildInputs}"
-+    "--prefix PYTHONPATH : $out/lib/${python.libPrefix}/site-packages"
-   ];
- 
-   checkInputs = [
-     pytestCheckHook
-   ];
- 
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-   disabledTests = [
-     # We don't want to benchmark
-     "test_performance"
+Reviewed-by: ofek <ofek@users.noreply.github.com>
