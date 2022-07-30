@@ -1,15 +1,27 @@
-From: "munyari" <munyari@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Login screen blanks out on fresh install - Framework Intel 12 Gen
-Date: Sat, 30 Jul 2022 13:04:28 +0000
-Message-ID: <183955.c1200154015@nixpkgs.nixlore.dev>
-In-Reply-To: <183955@nixpkgs.nixlore.dev>
-References: <183955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lemmy: improve module and add test
+Date: Sat, 30 Jul 2022 13:05:05 +0000
+Message-ID: <183613.rc933803427@nixpkgs.nixlore.dev>
+In-Reply-To: <183613.rc933049418@nixpkgs.nixlore.dev>
+References: <183613@nixpkgs.nixlore.dev> <183613.rc933049418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183955#issuecomment-1200154015
-X-GitHub-Login: munyari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183613#discussion_r933803427
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And a video https://www.dropbox.com/s/4t3wc08rrijxh2c/2022-07-30%2008.33.13.mp4?dl=0
+> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+> @@ -61,12 +56,15 @@ in
+> [...]
+>  
+> -        options.database.createLocally = mkEnableOption "creation of database on the instance";
+> -
+> +        options.database.createLocalDatabase = mkOption {
+> +          type = types.bool;
+> +          default = true;
+> +          description = "Whether to create a local database automatically.";
+> +        };
+
+Why are you renaming this? The database word is redundant and many other NixOS modules use `database.createLocally`. Consistency and well established patterns are good.
