@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gftp: 2.8.0b -> 2.9.1b
-Date: Sat, 30 Jul 2022 17:24:07 +0000
-Message-ID: <183638.c1200260782@nixpkgs.nixlore.dev>
-In-Reply-To: <183638@nixpkgs.nixlore.dev>
-References: <183638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: use is{Aarch,x86} where appropriate
+Date: Sat, 30 Jul 2022 17:37:44 +0000
+Message-ID: <183997.r1056440243@nixpkgs.nixlore.dev>
+In-Reply-To: <183997@nixpkgs.nixlore.dev>
+References: <183997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183638#issuecomment-1200260782
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183997#pullrequestreview-1056440243
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Approved.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
