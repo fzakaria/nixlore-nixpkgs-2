@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] sage: aarch64 debug (please ignore)
-Date: Sat, 30 Jul 2022 13:06:30 +0000
-Message-ID: <183493.c1200154395@nixpkgs.nixlore.dev>
-In-Reply-To: <183493@nixpkgs.nixlore.dev>
-References: <183493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: automatically md-convert option descriptions
+Date: Sat, 30 Jul 2022 13:17:45 +0000
+Message-ID: <183491.c1200156412@nixpkgs.nixlore.dev>
+In-Reply-To: <183491@nixpkgs.nixlore.dev>
+References: <183491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183493#issuecomment-1200154395
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183491#issuecomment-1200156412
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems impossible to debug this without bisecting. I will try again when I get access to an aarch64 machine.
+considering that ths is a mechanical change that verifiably doesn't break anything we're inclined to merge this in a few days. would also stop merge conflicts appearing.
