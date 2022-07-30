@@ -1,15 +1,25 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-lsp-server: fix test issues from 1.5.0 upgrade
-Date: Sat, 30 Jul 2022 19:09:43 +0000
-Message-ID: <184026.closed.1659208183@nixpkgs.nixlore.dev>
-In-Reply-To: <184026@nixpkgs.nixlore.dev>
-References: <184026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/console: detect unicode properly
+Date: Sat, 30 Jul 2022 19:09:54 +0000
+Message-ID: <183904.rc933878478@nixpkgs.nixlore.dev>
+In-Reply-To: <183904.rc933853372@nixpkgs.nixlore.dev>
+References: <183904@nixpkgs.nixlore.dev> <183904.rc933853372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184026
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183904#discussion_r933878478
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
+> @@ -139,8 +147,13 @@ in
+>          environment.etc.kbd.source = "${consoleEnv pkgs.kbd}/share";
+>  
+>          boot.initrd.preLVMCommands = mkIf (!config.boot.initrd.systemd.enable) (mkBefore ''
+> -          kbd_mode ${if isUnicode then "-u" else "-a"} -C /dev/console
+> -          printf "\033%%${if isUnicode then "G" else "@"}" >> /dev/console
+> +          if ${isUnicode} ; then
+> +            kbd_mode -u -C /dev/console
+
+`isUnicode` is now a string in bash, evaluating it to a native Nix boolean seems to require IFD.
