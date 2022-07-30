@@ -1,50 +1,39 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openalSoft: workaround a cross-compilation issue
-Date: Sat, 30 Jul 2022 01:37:14 +0000
-Message-ID: <183866.patch.be77d9d444a8@nixpkgs.nixlore.dev>
-In-Reply-To: <183866@nixpkgs.nixlore.dev>
-References: <183866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmsx: 17.0 -> 18.0
+Date: Sat, 30 Jul 2022 01:41:18 +0000
+Message-ID: <183867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183866/commits/be77d9d444a800fdd9d36609c78c8c6284de74d8
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183867
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it is a issue openal-soft's FindOSS.cmake https://github.com/kcat/openal-soft/blob/master/cmake/FindOSS.cmake
+###### Description of changes
 
-trofi> Looking at the build failure (if I remove libc from buildInputs) I think the problem here is that it tries to pull in build's headers, not host's headers:
-trofi> These unexpected headers are injected from OSS headers: openal-soft-aarch64-unknown-linux-gnu> -- Found OSS: /nix/store/xy6ngc2gxqcypczxbahrqz31xr97m6gg-glibc-2.35-163-dev/include.
-trofi> The header path detection comes from cmake/FindOSS.cmake:
-trofi> Apparently glibc headers do provide sys/soundcard.h and confuse cmake.
+###### Things done
 
-see nixpkgs issue: https://github.com/NixOS/nixpkgs/issues/183774
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/openal-soft/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/openal-soft/default.nix b/pkgs/development/libraries/openal-soft/default.nix
-index 368b1b911eb5..fa1d5af48042 100644
---- a/pkgs/development/libraries/openal-soft/default.nix
-+++ b/pkgs/development/libraries/openal-soft/default.nix
-@@ -29,8 +29,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake pkg-config ];
- 
--  buildInputs = lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) stdenv.cc.libc
--    ++ lib.optional alsaSupport alsa-lib
-+  buildInputs = lib.optional alsaSupport alsa-lib
-     ++ lib.optional dbusSupport dbus
-     ++ lib.optional pipewireSupport pipewire
-     ++ lib.optional pulseSupport libpulseaudio
-@@ -40,6 +39,9 @@ stdenv.mkDerivation rec {
-     # Automatically links dependencies without having to rely on dlopen, thus
-     # removes the need for NIX_LDFLAGS.
-     "-DALSOFT_DLOPEN=OFF"
-+  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    # https://github.com/NixOS/nixpkgs/issues/183774
-+    "-DOSS_INCLUDE_DIR=${stdenv.cc.libc}/include"
-   ];
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/183867
+base-commit: 2bc8409acadbe8e327099342d9d185e7a0c050f7
