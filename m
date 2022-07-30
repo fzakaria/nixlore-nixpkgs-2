@@ -1,49 +1,43 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/26] gjs: fix cross
-Date: Sat, 30 Jul 2022 18:58:12 +0000
-Message-ID: <184023.patch.3c96b211730c@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/26] libdazzle: fix cross
+Date: Sat, 30 Jul 2022 18:58:13 +0000
+Message-ID: <184023.patch.e289bf05776e@nixpkgs.nixlore.dev>
 In-Reply-To: <184023@nixpkgs.nixlore.dev>
 References: <184023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184023/commits/3c96b211730c1c02c1968cd657cde78b533db940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184023/commits/e289bf05776e433a400fa59fcb99126be1f292b4
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gjs/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libdazzle/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-index 9d621e584860..1e0009828873 100644
---- a/pkgs/development/libraries/gjs/default.nix
-+++ b/pkgs/development/libraries/gjs/default.nix
-@@ -2,6 +2,7 @@
- , lib
- , stdenv
+diff --git a/pkgs/development/libraries/libdazzle/default.nix b/pkgs/development/libraries/libdazzle/default.nix
+index 7f4c53071d0c..f001ec4f6db1 100644
+--- a/pkgs/development/libraries/libdazzle/default.nix
++++ b/pkgs/development/libraries/libdazzle/default.nix
+@@ -3,6 +3,7 @@
+ , fetchurl
+ , ninja
  , meson
 +, mesonEmulatorHook
- , ninja
  , pkg-config
- , gnome
-@@ -55,6 +56,10 @@ in stdenv.mkDerivation rec {
-     makeWrapper
-     which # for locale detection
-     libxml2 # for xml-stripblanks
-+    dbus # for dbus-run-session
-+    gobject-introspection
+ , vala
+ , gobject-introspection
+@@ -42,9 +43,12 @@ stdenv.mkDerivation rec {
+     dbus
+     xvfb-run
+     glib
 +  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
 +    mesonEmulatorHook
    ];
  
    buildInputs = [
-@@ -63,7 +68,6 @@ in stdenv.mkDerivation rec {
-     readline
-     libsysprof-capture
-     spidermonkey_91
--    dbus # for dbus-run-session
++    gobject-introspection
+     glib
+     gtk3
    ];
- 
-   checkInputs = [
