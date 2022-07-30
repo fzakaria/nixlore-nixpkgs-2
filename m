@@ -1,25 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/console: detect unicode properly
-Date: Sat, 30 Jul 2022 19:09:54 +0000
-Message-ID: <183904.rc933878478@nixpkgs.nixlore.dev>
-In-Reply-To: <183904.rc933853372@nixpkgs.nixlore.dev>
-References: <183904@nixpkgs.nixlore.dev> <183904.rc933853372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhallPackages.dhall-cloudformation: init at 0.9.64
+Date: Sat, 30 Jul 2022 19:10:26 +0000
+Message-ID: <183813.c1200279064@nixpkgs.nixlore.dev>
+In-Reply-To: <183813@nixpkgs.nixlore.dev>
+References: <183813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183904#discussion_r933878478
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183813#issuecomment-1200279064
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
-> @@ -139,8 +147,13 @@ in
->          environment.etc.kbd.source = "${consoleEnv pkgs.kbd}/share";
->  
->          boot.initrd.preLVMCommands = mkIf (!config.boot.initrd.systemd.enable) (mkBefore ''
-> -          kbd_mode ${if isUnicode then "-u" else "-a"} -C /dev/console
-> -          printf "\033%%${if isUnicode then "G" else "@"}" >> /dev/console
-> +          if ${isUnicode} ; then
-> +            kbd_mode -u -C /dev/console
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`isUnicode` is now a string in bash, evaluating it to a native Nix boolean seems to require IFD.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1046
