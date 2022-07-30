@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django_silk: 4.1.0 -> 5.0.1
-Date: Sat, 30 Jul 2022 10:52:39 +0000
-Message-ID: <168137.merged.1659178359@nixpkgs.nixlore.dev>
-In-Reply-To: <168137@nixpkgs.nixlore.dev>
-References: <168137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cloudflare-warp: init
+Date: Sat, 30 Jul 2022 19:10:24 +0000
+Message-ID: <168092.c1200279057@nixpkgs.nixlore.dev>
+In-Reply-To: <168092@nixpkgs.nixlore.dev>
+References: <168092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168137
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168092#issuecomment-1200279057
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85922fe25e36ece7f15b8bc6a654c114d07eb347.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1046
