@@ -1,24 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plan9port: use built-in ./INSTALL
-Date: Sat, 30 Jul 2022 17:11:52 +0000
-Message-ID: <183949.rc933859217@nixpkgs.nixlore.dev>
-In-Reply-To: <183949.patch.c9186a15a535@nixpkgs.nixlore.dev>
-References: <183949@nixpkgs.nixlore.dev> <183949.patch.c9186a15a535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greenfoot: 3.7.0 -> 3.7.1
+Date: Sat, 30 Jul 2022 17:12:09 +0000
+Message-ID: <184010.r1056438317@nixpkgs.nixlore.dev>
+In-Reply-To: <184010@nixpkgs.nixlore.dev>
+References: <184010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183949#discussion_r933859217
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184010#pullrequestreview-1056438317
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/plan9port/default.nix b/pkgs/tools/system/plan9port/default.nix
-> @@ -1,8 +1,7 @@
->  { lib, stdenv, fetchFromGitHub
->  , fontconfig, freetype, libX11, libXext, libXt, xorgproto
->  , Carbon, Cocoa, IOKit, Metal, QuartzCore, DarwinTools
-> -, perl # For building web manuals
-> -, which
-> +, perl /* For building web manuals */, which, ed
+Approved.
 
-Why?
+Works for me locally.
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
