@@ -1,38 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "karthanistyr" <karthanistyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkSSLCert: 2.35.0 -> 2.36.0
-Date: Sat, 30 Jul 2022 14:57:29 +0000
-Message-ID: <183979.patch.c54facc0ffa3@nixpkgs.nixlore.dev>
-In-Reply-To: <183979@nixpkgs.nixlore.dev>
-References: <183979@nixpkgs.nixlore.dev>
+Subject: Re: cross compiling rustc-1.60.0 fails (build on x86_64, target aarch64, QEMU)
+Date: Sat, 30 Jul 2022 15:01:32 +0000
+Message-ID: <183956.c1200199851@nixpkgs.nixlore.dev>
+In-Reply-To: <183956@nixpkgs.nixlore.dev>
+References: <183956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183979/commits/c54facc0ffa39c6d1d176bb73e1e9ac6e33206a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183956#issuecomment-1200199851
+X-GitHub-Login: karthanistyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-index 758e71d24406..b8e1c9e1ebfc 100644
---- a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-+++ b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "check_ssl_cert";
--  version = "2.35.0";
-+  version = "2.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "matteocorti";
-     repo = "check_ssl_cert";
-     rev = "v${version}";
--    hash = "sha256-xJBXINIPJm48LinPAlVHGxO82Jh2Kx/0OqHr87w63yo=";
-+    hash = "sha256-J+sjJEZlkNWGAt66iwNmlIgqzRgp3nKO62FzSXN4cGE=";
-   };
- 
-   nativeBuildInputs = [
+Thanks, I'll try now with unstable and then master if it fails again...
+Any thought on why the cpp compiler would fail to include from stdlib though ? On a surface level the command looks fine (sets the cpp standard to C++14 where vector requires C++11) but I'm not skilled enough yet with nix to dig deeper
