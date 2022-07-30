@@ -1,76 +1,75 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.js2py: init at 0.71
-Date: Sat, 30 Jul 2022 10:49:17 +0000
-Message-ID: <183950.patch.1cd88b09ecf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.pyjsparser: init at 2.7.1
+Date: Sat, 30 Jul 2022 10:49:18 +0000
+Message-ID: <183950.patch.f83576d77e02@nixpkgs.nixlore.dev>
 In-Reply-To: <183950@nixpkgs.nixlore.dev>
 References: <183950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183950/commits/1cd88b09ecf0148348efa0d0702b096209b0c1fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183950/commits/f83576d77e02d72b5b07eadc630a8ad6c48363df
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/js2py/default.nix          | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/js2py/default.nix
+ .../python-modules/pyjsparser/default.nix     | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyjsparser/default.nix
 
-diff --git a/pkgs/development/python-modules/js2py/default.nix b/pkgs/development/python-modules/js2py/default.nix
+diff --git a/pkgs/development/python-modules/pyjsparser/default.nix b/pkgs/development/python-modules/pyjsparser/default.nix
 new file mode 100644
-index 000000000000..c47e6aee0bbd
+index 000000000000..0f2ddf62f1a8
 --- /dev/null
-+++ b/pkgs/development/python-modules/js2py/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/pyjsparser/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, fetchFromGitHub
 +, buildPythonPackage
-+, tzlocal
-+, six
-+, pyjsparser
++, pytestCheckHook
++, js2py
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "js2py";
-+  version = "0.71";
++let pyjsparser = buildPythonPackage rec {
++  pname = "pyjsparser";
++  version = "2.7.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "PiotrDabkowski";
-+    repo = "Js2Py";
-+    rev = "5f665f60083a9796ec33861240ce31d6d2b844b6";
-+    sha256 = "sha256-1omTV7zkYSQfxhkNgI4gtXTenWt9J1r3VARRHoRsSfc=";
++    repo = pname;
++    rev = "5465d037b30e334cb0997f2315ec1e451b8ad4c1";
++    sha256 = "sha256-Hqay9/qsjUfe62U7Q79l0Yy01L2Bnj5xNs6427k3Br8=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    pyjsparser
-+    six
-+    tzlocal
-+  ];
++  checkInputs = [ pytestCheckHook js2py ];
 +
-+  # Test require network connection
++  # escape infinite recursion with js2py
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "js2py" ];
++  passthru.tests = {
++    check = pyjsparser.overridePythonAttrs (_: { doCheck = true; });
++  };
++
++  pythonImportsCheck = [ "pyjsparser" ];
 +
 +  meta = with lib; {
-+    description = "JavaScript to Python Translator & JavaScript interpreter written in 100% pure Python";
-+    homepage = "https://github.com/PiotrDabkowski/Js2Py";
++    description = "Fast javascript parser (based on esprima.js)";
++    homepage = "https://github.com/PiotrDabkowski/pyjsparser";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ onny ];
 +  };
-+}
++}; in pyjsparser
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dfa493883041..10716ef3d40b 100644
+index 10716ef3d40b..9a6d90dbebb7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4579,6 +4579,8 @@ in {
-     inherit (pkgs) jq;
-   };
+@@ -7598,6 +7598,8 @@ in {
  
-+  js2py = callPackage ../development/python-modules/js2py { };
+   pyjson5 = callPackage ../development/python-modules/pyjson5 { };
+ 
++  pyjsparser = callPackage ../development/python-modules/pyjsparser { };
 +
-   jsbeautifier = callPackage ../development/python-modules/jsbeautifier { };
+   pyjwkest = callPackage ../development/python-modules/pyjwkest { };
  
-   jschema-to-python = callPackage ../development/python-modules/jschema-to-python { };
+   pyjwt = callPackage ../development/python-modules/pyjwt { };
