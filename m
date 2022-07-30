@@ -1,38 +1,42 @@
-From: "CompEng0001" <40290417+CompEng0001@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/24] add: compeng0001
-Date: Sat, 30 Jul 2022 15:38:42 +0000
-Message-ID: <183988.patch.f740a120ab61@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/24] ssh-to-age: 1.0.1 -> 1.0.2
+Date: Sat, 30 Jul 2022 15:38:43 +0000
+Message-ID: <183988.patch.14b90a145497@nixpkgs.nixlore.dev>
 In-Reply-To: <183988@nixpkgs.nixlore.dev>
 References: <183988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183988/commits/f740a120ab619e1c078c88c7f046f13913deac6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183988/commits/14b90a14549795cc37e2e2bb9e6a21e75c21f26e
 X-GitHub-Login: CompEng0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: superherointj <5861043+superherointj@users.noreply.github.com>
 ---
- maintainers/maintainer-list.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/security/ssh-to-age/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 22b215208633..fcfad0737209 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2565,10 +2565,10 @@
-     name = "Mauricio Collares";
+diff --git a/pkgs/tools/security/ssh-to-age/default.nix b/pkgs/tools/security/ssh-to-age/default.nix
+index 7342c34ee367..d6a26dc957f5 100644
+--- a/pkgs/tools/security/ssh-to-age/default.nix
++++ b/pkgs/tools/security/ssh-to-age/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "ssh-to-age";
+-  version = "1.0.1";
++  version = "1.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Mic92";
+     repo = "ssh-to-age";
+     rev = version;
+-    sha256 = "sha256-ccwCHu6RlWqMnt5nBy54bVEzfE9/3PEL4C5LnYTtnwU=";
++    sha256 = "sha256-sjiOmIoFyl1Kr4RKg1TqXJNIq2/HF91oxDLtRDa+eWw=";
    };
-   compeng0001 ={
--    name = "Sebastian Blair"
--		email = "sb1501@canterbury.ac.uk"
--		github = "compeng0001"
--		githubId = 40290417;
-+    name = "Sebastian Blair";
-+    email = "sb1501@canterbury.ac.uk";
-+    github = "compeng0001";
-+    githubId = 40290417;
-   };
-   copumpkin = {
-     email = "pumpkingod@gmail.com";
+ 
+-  vendorSha256 = "sha256-jiFPcdWnAk54RJv4mHB3A+5tqKzqitfsiRXYZLa3Gu0=";
++  vendorSha256 = "sha256-Xi5aJAYgbtrDq7KBAfZR1LT5/jbslwEa70qaFqW4vcQ=";
+ 
+   checkPhase = ''
+     runHook preCheck
