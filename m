@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmoji-color,openmoji-black: 13.1.0 -> 14.0.0
-Date: Sat, 30 Jul 2022 12:05:56 +0000
-Message-ID: <182987.merged.1659182756@nixpkgs.nixlore.dev>
-In-Reply-To: <182987@nixpkgs.nixlore.dev>
-References: <182987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.stevedore: 3.5.0 -> 4.0.0
+Date: Sat, 30 Jul 2022 13:04:42 +0000
+Message-ID: <182609.c1200154072@nixpkgs.nixlore.dev>
+In-Reply-To: <182609@nixpkgs.nixlore.dev>
+References: <182609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182987
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182609#issuecomment-1200154072
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc08bb87fa533af4e237f44fd86a8c9af65f55d5.
+Think this has been superseded (python-updates?)
