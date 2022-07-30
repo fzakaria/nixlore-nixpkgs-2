@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook-mermaid: 0.11.1 -> 0.11.2
-Date: Sat, 30 Jul 2022 06:12:27 +0000
-Message-ID: <183908.patch.7f2a80da5125@nixpkgs.nixlore.dev>
-In-Reply-To: <183908@nixpkgs.nixlore.dev>
-References: <183908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phosh: 0.17 -> 0.21
+Date: Sat, 30 Jul 2022 06:12:40 +0000
+Message-ID: <183907.c1200099704@nixpkgs.nixlore.dev>
+In-Reply-To: <183907@nixpkgs.nixlore.dev>
+References: <183907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183908/commits/7f2a80da51255497971d70b703622a730caf70c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183907#issuecomment-1200099704
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mdbook-mermaid/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/text/mdbook-mermaid/default.nix b/pkgs/tools/text/mdbook-mermaid/default.nix
-index 859c75776e32..bf666d36cb6d 100644
---- a/pkgs/tools/text/mdbook-mermaid/default.nix
-+++ b/pkgs/tools/text/mdbook-mermaid/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook-mermaid";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "badboy";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Fd6TCmi1PnDJP2osMJNtEGzrI1Ay8s/XkhpzI+DLrGA=";
-+    sha256 = "sha256-zXgXgcMF7MOa9Vx3rhv9aavqRCfMcyRLtaWEvYlyaTs=";
-   };
- 
--  cargoSha256 = "sha256-W/HSPT7X5B4Gyg806H3nm0wWlF89gutW530dgZ/qJLo=";
-+  cargoSha256 = "sha256-sV/1caeXq/he92cvAajDL7pZJNiXCzf/DDXKnPKU4XQ=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
- 
+A more complete set of patches can be found in https://github.com/zhaofengli/nixpkgs/commit/cf4cccece47442fa2c3c75b88a6d121a5af9f95f. I bumped both phoc and phosh in my local branch, and was intending to submit a PR after 0.20 was actually released. Could you add the other patches?
