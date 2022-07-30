@@ -1,47 +1,44 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] makeInitrdNG: add meta and update script
-Date: Sat, 30 Jul 2022 09:26:27 +0000
-Message-ID: <183941.patch.ee3801098158@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] make-initrd-ng: clean up a bit
+Date: Sat, 30 Jul 2022 09:26:28 +0000
+Message-ID: <183941.patch.de93795b4655@nixpkgs.nixlore.dev>
 In-Reply-To: <183941@nixpkgs.nixlore.dev>
 References: <183941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941/commits/ee38010981583e9555aea6b6f964b4de57eb8b51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941/commits/de93795b4655bb9d7fab75290474f584ce67582d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/kernel/make-initrd-ng-tool.nix  | 8 ++++++++
- pkgs/build-support/kernel/make-initrd-ng/update.sh | 4 ++++
- 2 files changed, 12 insertions(+)
- create mode 100755 pkgs/build-support/kernel/make-initrd-ng/update.sh
+ pkgs/build-support/kernel/make-initrd-ng.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/kernel/make-initrd-ng-tool.nix b/pkgs/build-support/kernel/make-initrd-ng-tool.nix
-index 67488168cf22..b1fbee92b32e 100644
---- a/pkgs/build-support/kernel/make-initrd-ng-tool.nix
-+++ b/pkgs/build-support/kernel/make-initrd-ng-tool.nix
-@@ -6,4 +6,12 @@ rustPlatform.buildRustPackage {
+diff --git a/pkgs/build-support/kernel/make-initrd-ng.nix b/pkgs/build-support/kernel/make-initrd-ng.nix
+index 23ed9f3f74e0..e762464fc489 100644
+--- a/pkgs/build-support/kernel/make-initrd-ng.nix
++++ b/pkgs/build-support/kernel/make-initrd-ng.nix
+@@ -8,7 +8,7 @@ let
+   # compression type and filename extension.
+   compressorName = fullCommand: builtins.elemAt (builtins.match "([^ ]*/)?([^ ]+).*" fullCommand) 1;
+ in
+-{ stdenvNoCC, perl, cpio, ubootTools, lib, pkgsBuildHost, makeInitrdNGTool, patchelf, binutils, runCommand
++{ stdenvNoCC, perl, cpio, ubootTools, lib, pkgsBuildHost, makeInitrdNGTool, binutils, runCommand
+ # Name of the derivation (not of the resulting file!)
+ , name ? "initrd"
  
-   src = ./make-initrd-ng;
-   cargoLock.lockFile = ./make-initrd-ng/Cargo.lock;
-+
-+  passthru.updateScript = ./make-initrd-ng/update.sh;
-+
-+  meta = {
-+    description = "Tool for copying binaries and their dependencies";
-+    maintainers = with lib.maintainers; [ das_j elvishjerricco k900 lheckemann ];
-+    license = lib.licenses.mit;
-+  };
- }
-diff --git a/pkgs/build-support/kernel/make-initrd-ng/update.sh b/pkgs/build-support/kernel/make-initrd-ng/update.sh
-new file mode 100755
-index 000000000000..ffc5ad3917f7
---- /dev/null
-+++ b/pkgs/build-support/kernel/make-initrd-ng/update.sh
-@@ -0,0 +1,4 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -p cargo -i bash
-+cd "$(dirname "$0")"
-+cargo update
+@@ -74,10 +74,9 @@ in
+   passAsFile = ["contents"];
+   contents = lib.concatMapStringsSep "\n" ({ object, symlink, ... }: "${object}\n${if symlink == null then "" else symlink}") contents + "\n";
+ 
+-  nativeBuildInputs = [makeInitrdNGTool patchelf cpio] ++ lib.optional makeUInitrd ubootTools ++ lib.optional strip binutils;
++  nativeBuildInputs = [makeInitrdNGTool cpio] ++ lib.optional makeUInitrd ubootTools ++ lib.optional strip binutils;
+ 
+-} // lib.optionalAttrs strip {
+-  STRIP = "${(binutils.nativeDrv or binutils).targetPrefix}strip";
++  STRIP = if strip then "${(binutils.nativeDrv or binutils).targetPrefix}strip" else null;
+ }) ''
+   mkdir ./root
+   make-initrd-ng "$contentsPath" ./root
