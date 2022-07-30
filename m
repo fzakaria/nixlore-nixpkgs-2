@@ -1,41 +1,65 @@
-From: "ylh" <ylh@users.noreply.github.com>
+From: "Yestin L. Harrison" <yestin@ylh.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vkquake: support darwin
-Date: Sat, 30 Jul 2022 15:09:56 +0000
-Message-ID: <183981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vkquake: support darwin
+Date: Sat, 30 Jul 2022 15:09:57 +0000
+Message-ID: <183981.patch.6237fcac982f@nixpkgs.nixlore.dev>
+In-Reply-To: <183981@nixpkgs.nixlore.dev>
+References: <183981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183981/commits/6237fcac982fc233bd8438863c1a7d121a548188
 X-GitHub-Login: ylh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Now that `darwin.moltenvk` is using `xcbuild` and friends instead of an impure dep on Xcode.app, I feel comfortable bringing in macOS support for various Vulkan packages. Tested, plays great. Doesn't cause rebuilds on Linux. Also adding myself as a maintainer.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183981
-base-commit: f37aaf7d97a2d02497ae8ceec5b209eae622db82
+ pkgs/games/quakespasm/vulkan.nix | 10 ++++++----
+ pkgs/top-level/all-packages.nix  |  4 +++-
+ 2 files changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/games/quakespasm/vulkan.nix b/pkgs/games/quakespasm/vulkan.nix
+index a6aadef7a576..eedab296ce93 100644
+--- a/pkgs/games/quakespasm/vulkan.nix
++++ b/pkgs/games/quakespasm/vulkan.nix
+@@ -1,4 +1,6 @@
+-{ lib, stdenv, fetchFromGitHub, makeWrapper, SDL2, gzip, libvorbis, libmad, vulkan-headers, vulkan-loader }:
++{ lib, stdenv, fetchFromGitHub, makeWrapper
++, SDL2, gzip, libvorbis, libmad, vulkan-headers, vulkan-loader, moltenvk
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "vkquake";
+@@ -24,7 +26,7 @@ stdenv.mkDerivation rec {
+     libvorbis
+     libmad
+     vulkan-loader
+-  ];
++  ] ++ lib.optional stdenv.isDarwin moltenvk;
+ 
+   buildFlags = [ "DO_USERDIRS=1" ];
+ 
+@@ -53,7 +55,7 @@ stdenv.mkDerivation rec {
+       specialization constants, CPU/GPU parallelism and memory pooling.
+     '';
+ 
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ ];
++    platforms = with platforms; linux ++ darwin;
++    maintainers = with maintainers; [ ylh ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f07807ade1d8..b73e4128a1c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32900,7 +32900,9 @@ with pkgs;
+   quakespasm = callPackage ../games/quakespasm {
+     inherit (darwin.apple_sdk.frameworks) Cocoa CoreAudio CoreFoundation IOKit OpenGL;
+   };
+-  vkquake = callPackage ../games/quakespasm/vulkan.nix { };
++  vkquake = callPackage ../games/quakespasm/vulkan.nix {
++    inherit (darwin) moltenvk;
++  };
+ 
+   ioquake3 = callPackage ../games/quake3/ioquake { };
+   quake3e = callPackage ../games/quake3/quake3e { };
