@@ -1,41 +1,53 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sptlrx: 0.2.0 -> 1.0.0
-Date: Sat, 30 Jul 2022 09:36:15 +0000
-Message-ID: <183942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sptlrx: 0.2.0 -> 1.0.0
+Date: Sat, 30 Jul 2022 09:36:16 +0000
+Message-ID: <183942.patch.0b5ab92ee448@nixpkgs.nixlore.dev>
+In-Reply-To: <183942@nixpkgs.nixlore.dev>
+References: <183942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183942/commits/0b5ab92ee4488907c3d3007bc6c0816df1effe06
 X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixed #183928  `passthru.tests` issue.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: bobby285271 <rjl931189261@126.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183942
-base-commit: d77ee47dd6d546db674ecfa5d87f2366a81a6368
+ pkgs/applications/audio/sptlrx/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/audio/sptlrx/default.nix b/pkgs/applications/audio/sptlrx/default.nix
+index 4daab4704738..7b31325164b8 100644
+--- a/pkgs/applications/audio/sptlrx/default.nix
++++ b/pkgs/applications/audio/sptlrx/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "sptlrx";
+-  version = "0.2.0";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "raitonoberu";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-b38DACSdnjwPsLMrkt0Ubpqpn/4SDAgrdSlp9iAcxfE=";
++    sha256 = "sha256-UDxmUc902A6+DC254wyvjSzNs95K7QIuDW+24o8VCCc=";
+   };
+ 
+-  vendorSha256 = "sha256-/fqWnRQBpLNoTwqrFDKqQuv1r9do1voysBhLuj223S0=";
++  vendorSha256 = "sha256-t9Mkszzuw7YtBnADsZDjwN2AA6MuQH4+zzDiHe302A4=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 
+@@ -19,8 +19,7 @@ buildGoModule rec {
+     updateScript = nix-update-script { attrPath = pname; };
+     tests.version = testers.testVersion {
+       package = sptlrx;
+-      # TODO Wrong version in `0.2.0`. Has been fixed upstream.
+-      version = "v0.1.0";
++      version = "v${version}"; # needed because testVersion uses grep -Fw
+     };
+   };
+ 
