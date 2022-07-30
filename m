@@ -1,91 +1,64 @@
-From: =?utf-8?q?Martin_Povi=C5=A1er?= <povik@protonmail.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sublime-merge: support aarch64-linux
-Date: Sat, 30 Jul 2022 18:58:19 +0000
-Message-ID: <184024.patch.3cacac706a34@nixpkgs.nixlore.dev>
-In-Reply-To: <184024@nixpkgs.nixlore.dev>
-References: <184024@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/26] TODO! gspell: partial cross fix
+Date: Sat, 30 Jul 2022 18:58:20 +0000
+Message-ID: <184023.patch.78b6ea112dec@nixpkgs.nixlore.dev>
+In-Reply-To: <184023@nixpkgs.nixlore.dev>
+References: <184023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184024/commits/3cacac706a34b5a0f6f87edb55b52e6ee45d6f8b
-X-GitHub-Login: povik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184023/commits/78b6ea112dec35dfee41e7a9b5cd053280e72022
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generalize the common derivation and add hashes for aarch64 binaries.
-Everything seems to apply the same on the new platform.
----
- .../version-management/sublime-merge/common.nix   | 15 ++++++++-------
- .../version-management/sublime-merge/default.nix  | 10 ++++++++--
- 2 files changed, 16 insertions(+), 9 deletions(-)
+currently fails with
+```
+gspell-aarch64-unknown-linux-gnu>   GISCAN   Gspell-1.gir
+gspell-aarch64-unknown-linux-gnu> /build/gspell-1.11.1/gspell/tmp-introspectw7ylnm6h/.libs/Gspell-1: error while loading shared libraries: libgspell-1.so.2: cannot open shared object file: No such file or directory
+gspell-aarch64-unknown-linux-gnu> Command '['/nix/store/1gkf97ssiw7j5vqg89k18f4x306k63rr-qemu-7.0.0/bin/qemu-aarch64', '/build/gspell-1.11.1/gspell/tmp-introspectw7ylnm6h/.libs/Gspell-1', '--introspect-dump=/build/gspell-1.11.1/gspell/tmp-introspectw7ylnm6h/functions.txt,/build/gspel
+l-1.11.1/gspell/tmp-introspectw7ylnm6h/dump.xml']' returned non-zero exit status 127.
+gspell-aarch64-unknown-linux-gnu> make[4]: *** [/nix/store/dg5dffwl678cbxr3q2cqbqvnig31dhlc-gobject-introspection-aarch64-unknown-linux-gnu-1.72.0-dev/share/gobject-introspection-1.0/Makefile.introspection:156: Gspell-1.gir] Error 1
+```
 
-diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
-index 17f36ab4161b..9277b38db39a 100644
---- a/pkgs/applications/version-management/sublime-merge/common.nix
-+++ b/pkgs/applications/version-management/sublime-merge/common.nix
-@@ -1,4 +1,4 @@
--{ buildVersion, sha256, dev ? false }:
-+{ buildVersion, hashes, dev ? false }:
+many other packages which don't use meson fail with a error like that
+too. might be because of `./pkgs/development/libraries/gobject-introspection/absolute_gir_path.patch`
+---
+ pkgs/development/libraries/gspell/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/gspell/default.nix b/pkgs/development/libraries/gspell/default.nix
+index d4bd149e64e3..8003729a740f 100644
+--- a/pkgs/development/libraries/gspell/default.nix
++++ b/pkgs/development/libraries/gspell/default.nix
+@@ -1,4 +1,5 @@
+ { lib, stdenv
++, buildPackages
+ , fetchurl
+ , pkg-config
+ , libxml2
+@@ -38,10 +39,11 @@ stdenv.mkDerivation rec {
+     libxml2
+     autoreconfHook
+     gtk-doc
++    glib
+   ];
  
- { fetchurl, lib, stdenv, xorg, glib, libGL, glibcLocales, gtk3, cairo, pango, libredirect, makeWrapper, wrapGAppsHook
- , pkexecPath ? "/run/wrappers/bin/pkexec"
-@@ -11,12 +11,13 @@ let
-   binaries = [ "sublime_merge" "crash_reporter" "git-credential-sublime" "ssh-askpass-sublime" ];
-   primaryBinary = "sublime_merge";
-   primaryBinaryAliases = [ "smerge" ];
--  downloadUrl = "https://download.sublimetext.com/sublime_merge_build_${buildVersion}_${arch}.tar.xz";
-+  archCode = {
-+    "x86_64-linux" = "x64";
-+    "aarch64-linux" = "arm64";
-+  }.${stdenv.hostPlatform.system};
-+  downloadUrl = "https://download.sublimetext.com/sublime_merge_build_${buildVersion}_${archCode}.tar.xz";
-   versionUrl = "https://www.sublimemerge.com/${if dev then "dev" else "download"}";
-   versionFile = builtins.toString ./default.nix;
--  archSha256 = sha256;
--  arch = "x64";
--
-   libPath = lib.makeLibraryPath [ xorg.libX11 glib gtk3 cairo pango curl ];
-   redirects = [ "/usr/bin/pkexec=${pkexecPath}" "/bin/true=${coreutils}/bin/true" ];
- in let
-@@ -26,7 +27,7 @@ in let
+   buildInputs = [
+-    glib
++    gobject-introspection
+     gtk3
+     icu
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+@@ -53,6 +55,11 @@ stdenv.mkDerivation rec {
+     enchant2
+   ];
  
-     src = fetchurl {
-       url = downloadUrl;
--      sha256 = archSha256;
-+      sha256 = hashes.${stdenv.hostPlatform.system};
-     };
- 
-     dontStrip = true;
-@@ -123,6 +124,6 @@ in stdenv.mkDerivation (rec {
-     maintainers = with maintainers; [ zookatron ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = licenses.unfree;
--    platforms = [ "x86_64-linux" ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-   };
- })
-diff --git a/pkgs/applications/version-management/sublime-merge/default.nix b/pkgs/applications/version-management/sublime-merge/default.nix
-index faf4ef773790..5351aa646f88 100644
---- a/pkgs/applications/version-management/sublime-merge/default.nix
-+++ b/pkgs/applications/version-management/sublime-merge/default.nix
-@@ -5,12 +5,18 @@ let
- in {
-   sublime-merge = common {
-     buildVersion = "2074";
--    sha256 = "REo59Lpi0fmAOp0XJa4Iln3VKxR5kRiMpz2zfqz1MQs=";
-+    hashes = {
-+      "x86_64-linux" = "REo59Lpi0fmAOp0XJa4Iln3VKxR5kRiMpz2zfqz1MQs=";
-+      "aarch64-linux" = "04f1hcqk6mlwi59p16ndqdk459w2kpfl5qz60jqzyg4bw65h342d";
-+    };
-   } {};
- 
-   sublime-merge-dev = common {
-     buildVersion = "2073";
--    sha256 = "AQ0ESdi45LHndRNJnkYS+o9L+dlRJkw3nzBfJo8FYPc=";
-+    hashes = {
-+      "x86_64-linux" = "AQ0ESdi45LHndRNJnkYS+o9L+dlRJkw3nzBfJo8FYPc=";
-+      "aarch64-linux" = "02k9z6hjvj4q5hp96ypbpil8psl4lig8wa9nwbci8710v2hk5g4y";
-+    };
-     dev = true;
-   } {};
- }
++  configureFlags = [
++    "GLIB_COMPILE_RESOURCES=${lib.getDev buildPackages.glib}/bin/glib-compile-resources"
++    "GLIB_MKENUMS=${lib.getDev buildPackages.glib}/bin/glib-mkenums"
++  ];
++
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = pname;
