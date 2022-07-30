@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/24] ssh-to-age: 1.0.1 -> 1.0.2
-Date: Sat, 30 Jul 2022 15:38:43 +0000
-Message-ID: <183988.patch.14b90a145497@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/24] seaweedfs: drop myself as maintainer
+Date: Sat, 30 Jul 2022 15:38:44 +0000
+Message-ID: <183988.patch.bd9d8791cb0b@nixpkgs.nixlore.dev>
 In-Reply-To: <183988@nixpkgs.nixlore.dev>
 References: <183988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183988/commits/14b90a14549795cc37e2e2bb9e6a21e75c21f26e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183988/commits/bd9d8791cb0bc2397c01115314307f4f641987b3
 X-GitHub-Login: CompEng0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since I'm not using it actively and there is someone else listed
 ---
- pkgs/tools/security/ssh-to-age/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/seaweedfs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/ssh-to-age/default.nix b/pkgs/tools/security/ssh-to-age/default.nix
-index 7342c34ee367..d6a26dc957f5 100644
---- a/pkgs/tools/security/ssh-to-age/default.nix
-+++ b/pkgs/tools/security/ssh-to-age/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "ssh-to-age";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "ssh-to-age";
-     rev = version;
--    sha256 = "sha256-ccwCHu6RlWqMnt5nBy54bVEzfE9/3PEL4C5LnYTtnwU=";
-+    sha256 = "sha256-sjiOmIoFyl1Kr4RKg1TqXJNIq2/HF91oxDLtRDa+eWw=";
+diff --git a/pkgs/applications/networking/seaweedfs/default.nix b/pkgs/applications/networking/seaweedfs/default.nix
+index e9dc1eb492bc..1dab78a8fca8 100644
+--- a/pkgs/applications/networking/seaweedfs/default.nix
++++ b/pkgs/applications/networking/seaweedfs/default.nix
+@@ -26,7 +26,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Simple and highly scalable distributed file system";
+     homepage = "https://github.com/chrislusf/seaweedfs";
+-    maintainers = with maintainers; [ cmacrae raboof ];
++    maintainers = with maintainers; [ cmacrae ];
+     mainProgram = "weed";
+     license = licenses.asl20;
    };
- 
--  vendorSha256 = "sha256-jiFPcdWnAk54RJv4mHB3A+5tqKzqitfsiRXYZLa3Gu0=";
-+  vendorSha256 = "sha256-Xi5aJAYgbtrDq7KBAfZR1LT5/jbslwEa70qaFqW4vcQ=";
- 
-   checkPhase = ''
-     runHook preCheck
