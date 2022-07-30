@@ -1,50 +1,42 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/26] libaccounts-glib: fix cross
-Date: Sat, 30 Jul 2022 18:58:10 +0000
-Message-ID: <184023.patch.96cdbd0e4a4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/26] libadwaita: fix cross
+Date: Sat, 30 Jul 2022 18:58:11 +0000
+Message-ID: <184023.patch.2b6d3058b416@nixpkgs.nixlore.dev>
 In-Reply-To: <184023@nixpkgs.nixlore.dev>
 References: <184023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184023/commits/96cdbd0e4a4c49c65a2275500a3de17845c429d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184023/commits/2b6d3058b4162931eaa566ac5d2dacccfec9398a
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libaccounts-glib/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libadwaita/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/libaccounts-glib/default.nix b/pkgs/development/libraries/libaccounts-glib/default.nix
-index 8dfc222f36ac..390ad639879b 100644
---- a/pkgs/development/libraries/libaccounts-glib/default.nix
-+++ b/pkgs/development/libraries/libaccounts-glib/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitLab, meson, ninja, glib, check, python3, vala, gtk-doc, glibcLocales
-+{ lib, stdenv, fetchFromGitLab, meson, mesonEmulatorHook, ninja, glib, check, python3, vala, gtk-doc, glibcLocales
- , libxml2, libxslt, pkg-config, sqlite, docbook_xsl, docbook_xml_dtd_43, gobject-introspection }:
+diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
+index 54bf20601560..75a68637a33c 100644
+--- a/pkgs/development/libraries/libadwaita/default.nix
++++ b/pkgs/development/libraries/libadwaita/default.nix
+@@ -36,6 +36,11 @@ stdenv.mkDerivation rec {
+     hash = "sha256-Mjv4Z9YaIT9atD8ekepBAA1ZV30kWnMnV8+kOuGULnw=";
+   };
  
- stdenv.mkDerivation rec {
-@@ -18,7 +18,6 @@ stdenv.mkDerivation rec {
-   patches = [ ./py-override.patch ];
- 
++  depsBuildBuild = [
++    pkg-config
++  ];
++
++
    nativeBuildInputs = [
--    check
-     docbook_xml_dtd_43
-     docbook_xsl
-     glibcLocales
-@@ -28,9 +27,13 @@ stdenv.mkDerivation rec {
-     ninja
+     docbook-xsl-nons
+     gi-docgen
+@@ -46,6 +51,7 @@ stdenv.mkDerivation rec {
      pkg-config
+     sassc
      vala
-+  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    mesonEmulatorHook
++    gobject-introspection
    ];
  
-   buildInputs = [
-+    check
-+    gobject-introspection
-     glib
-     libxml2
-     libxslt
+   mesonFlags = [
