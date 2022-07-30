@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.potentials: 0.3.3 -> 0.3.4
-Date: Fri, 29 Jul 2022 15:12:54 +0000
-Message-ID: <175941.closed.1659107574@nixpkgs.nixlore.dev>
-In-Reply-To: <175941@nixpkgs.nixlore.dev>
-References: <175941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astroid: patch to fix missing icon bug
+Date: Sat, 30 Jul 2022 13:54:11 +0000
+Message-ID: <175980.c1200161936@nixpkgs.nixlore.dev>
+In-Reply-To: <175980@nixpkgs.nixlore.dev>
+References: <175980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175941
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175980#issuecomment-1200161936
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Could we merge this? Astroid is unusable without it.
+Also after applying this patch, I had to modify `~/.config/gtk-*/settings.ini`, I'm not sure how, but those files were referencing `candy-icons`, so I changed them to `breeze-dark` which i have installed instead.
