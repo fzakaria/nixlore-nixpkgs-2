@@ -1,41 +1,73 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jameica: ensure gsetting schema is available
-Date: Sat, 30 Jul 2022 14:11:13 +0000
-Message-ID: <183969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jameica: ensure gsetting schema is available
+Date: Sat, 30 Jul 2022 14:11:14 +0000
+Message-ID: <183969.patch.7d933d4c347e@nixpkgs.nixlore.dev>
+In-Reply-To: <183969@nixpkgs.nixlore.dev>
+References: <183969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183969/commits/7d933d4c347ea7d0ca2763a689c3437709eede09
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-this fixes #182863
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183969
-base-commit: 0d440c18119406feb8a32cd5ec2ff0b83fc9104b
+ pkgs/applications/office/jameica/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/office/jameica/default.nix b/pkgs/applications/office/jameica/default.nix
+index 55e24d80f277..d4a3028b8943 100644
+--- a/pkgs/applications/office/jameica/default.nix
++++ b/pkgs/applications/office/jameica/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, makeDesktopItem, makeWrapper, ant, jdk, jre, gtk2, glib, xorg, Cocoa }:
++{ lib, stdenv, fetchFromGitHub, makeDesktopItem, makeWrapper, wrapGAppsHook, ant, jdk, jre, gtk2, glib, xorg, Cocoa }:
+ 
+ let
+   _version = "2.10.2";
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   pname = "jameica";
+   inherit version;
+ 
+-  nativeBuildInputs = [ ant jdk makeWrapper ];
++  nativeBuildInputs = [ ant jdk wrapGAppsHook makeWrapper ];
+   buildInputs = lib.optionals stdenv.isLinux [ gtk2 glib xorg.libXtst ]
+                 ++ lib.optional stdenv.isDarwin Cocoa;
+ 
+@@ -35,6 +35,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1x9sybknzsfxp9z0pvw9dx80732ynyap57y03p7xwwjbcrnjla57";
+   };
+ 
++  dontWrapGApps = true;
++
+   # there is also a build.gradle, but it only seems to be used to vendor 3rd party libraries
+   # and is not able to build the application itself
+   buildPhase = ''
+@@ -53,13 +55,16 @@ stdenv.mkDerivation rec {
+     install -Dm644 plugin.xml $out/share/java/
+     install -Dm644 build/jameica-icon.png $out/share/pixmaps/jameica.png
+     cp ${desktopItem}/share/applications/* $out/share/applications/
++  '';
+ 
++  postFixup = ''
+     makeWrapper ${jre}/bin/java $out/bin/jameica \
+       --add-flags "-cp $out/share/java/jameica.jar:$out/share/jameica-${version}/* ${
+         lib.optionalString stdenv.isDarwin ''-Xdock:name="Jameica" -XstartOnFirstThread''
+       } de.willuhn.jameica.Main" \
+       --prefix LD_LIBRARY_PATH : ${lib.escapeShellArg (lib.makeLibraryPath buildInputs)} \
+-      --chdir "$out/share/java/"
++      --chdir "$out/share/java/" \
++      "''${gappsWrapperArgs[@]}"
+   '';
+ 
+   meta = with lib; {
+@@ -71,7 +76,7 @@ stdenv.mkDerivation rec {
+     '';
+     sourceProvenance = with sourceTypes; [
+       fromSource
+-      binaryBytecode  # source bundles dependencies as jars
++      binaryBytecode # source bundles dependencies as jars
+     ];
+     license = licenses.gpl2Plus;
+     platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" ];
