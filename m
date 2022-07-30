@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hardware.video.hidpi.enable fails to set the console font early with systemd stage 1
-Date: Sat, 30 Jul 2022 08:15:15 +0000
-Message-ID: <172403.closed.1659168915@nixpkgs.nixlore.dev>
-In-Reply-To: <172403@nixpkgs.nixlore.dev>
-References: <172403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.scikit-hep-testdata: 0.4.12 -> 0.4.13
+Date: Sat, 30 Jul 2022 18:20:02 +0000
+Message-ID: <172554.c1200269664@nixpkgs.nixlore.dev>
+In-Reply-To: <172554@nixpkgs.nixlore.dev>
+References: <172554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172403
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172554#issuecomment-1200269664
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Why close?
