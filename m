@@ -1,27 +1,31 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] showmethekey: init at 1.7.3
-Date: Sat, 30 Jul 2022 03:35:36 +0000
-Message-ID: <183559.rc933725025@nixpkgs.nixlore.dev>
-In-Reply-To: <183559.rc933399765@nixpkgs.nixlore.dev>
-References: <183559@nixpkgs.nixlore.dev> <183559.rc933399765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: 10.6.2 -> 10.6.3
+Date: Sat, 30 Jul 2022 03:38:07 +0000
+Message-ID: <183784.c1200079614@nixpkgs.nixlore.dev>
+In-Reply-To: <183784@nixpkgs.nixlore.dev>
+References: <183784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183559#discussion_r933725025
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183784#issuecomment-1200079614
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/showmethekey/default.nix b/pkgs/applications/video/showmethekey/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    sha256 = "sha256-hq4X4dG25YauMjsNXC6Flco9pEpVj3EM2JiFWbRrPaA=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    glib
-> +    meson
-> +    ninja
-> +    cmake
+Result of `nixpkgs-review pr 183784` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks, also polkit is unnecessary, both removed.
+  1 package failed to build:
+
+- paperless-ngx
+
+  7 packages built:
+
+- img2pdf (python310Packages.img2pdf)
+- ocrmypdf (python310Packages.ocrmypdf)
+- python310Packages.pikepdf
+- python39Packages.img2pdf
+- python39Packages.ocrmypdf
+- python39Packages.pikepdf
+- qpdf
+
+The package that failed to build is a Darwin sandbox issue unrelated to this update.
