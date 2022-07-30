@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
-Date: Sat, 30 Jul 2022 16:35:05 +0000
-Message-ID: <181963.c1200248397@nixpkgs.nixlore.dev>
-In-Reply-To: <181963@nixpkgs.nixlore.dev>
-References: <181963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dealii: init at 9.4.0
+Date: Sat, 30 Jul 2022 16:42:35 +0000
+Message-ID: <181948.rc933856499@nixpkgs.nixlore.dev>
+In-Reply-To: <181948.rc933809353@nixpkgs.nixlore.dev>
+References: <181948@nixpkgs.nixlore.dev> <181948.rc933809353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#issuecomment-1200248397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181948#discussion_r933856499
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can we just open an issue in the upstream nixpkgs (this repository)?
+> diff --git a/pkgs/development/libraries/science/math/dealii/default.nix b/pkgs/development/libraries/science/math/dealii/default.nix
+> @@ -0,0 +1,183 @@
+> [...]
+> +  doCheck = true;
+> +  preCheck = ''
+> +    export LD_LIBRARY_PATH=$(pwd)/lib:$LD_LIBRARY_PATH
+> +    export PATH=${mpi}/bin:$PATH
+> +  '';
+> +
+> +  passthru = {
+> +    mpi = if withMPI then mpi else null;
 
-Yes or write on matrix or if you have a fix just open a PR.
+yeah, thats nicer than having packages which are null.
