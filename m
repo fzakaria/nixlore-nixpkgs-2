@@ -1,19 +1,17 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.etils: init at 0.6.0
-Date: Sat, 30 Jul 2022 17:10:35 +0000
-Message-ID: <183052.rc933859065@nixpkgs.nixlore.dev>
-In-Reply-To: <183052.rc933854785@nixpkgs.nixlore.dev>
-References: <183052@nixpkgs.nixlore.dev> <183052.rc933854785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] python3Packages.lxml: add patch for CVE-2022-2309
+Date: Sat, 30 Jul 2022 17:24:23 +0000
+Message-ID: <182708.r1056439210@nixpkgs.nixlore.dev>
+In-Reply-To: <182708@nixpkgs.nixlore.dev>
+References: <182708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183052#discussion_r933859065
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182708#pullrequestreview-1056439210
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/etils/skip-failing-tests.patch b/pkgs/development/python-modules/etils/skip-failing-tests.patch
-> @@ -0,0 +1,56 @@
-> +diff --git a/etils/edc/dataclass_utils_test.py b/etils/edc/dataclass_utils_test.py
+Approved.
 
-Only because I wasn't aware of it, thanks for pointing it out. Updated to remove the patch in favor of `disabledTests`.
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
