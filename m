@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vte, gnome-console: add darwin support
-Date: Sat, 30 Jul 2022 20:29:48 +0000
-Message-ID: <183352.rc933885172@nixpkgs.nixlore.dev>
-In-Reply-To: <183352.patch.752c0627366d@nixpkgs.nixlore.dev>
-References: <183352@nixpkgs.nixlore.dev> <183352.patch.752c0627366d@nixpkgs.nixlore.dev>
+Date: Sat, 30 Jul 2022 20:48:21 +0000
+Message-ID: <183352.rc933886702@nixpkgs.nixlore.dev>
+In-Reply-To: <183352.rc933885172@nixpkgs.nixlore.dev>
+References: <183352@nixpkgs.nixlore.dev> <183352.rc933885172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183352#discussion_r933885172
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183352#discussion_r933886702
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  ] ++ lib.optionals stdenv.isDarwin [
 > +    "-D_b_symbolic_functions=false"
 
-Can you add a comment why this is required?
+Done.
