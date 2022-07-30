@@ -1,39 +1,79 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <mn1.674927211@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clash-meta: init at 1.12.0
-Date: Sat, 30 Jul 2022 08:40:34 +0000
-Message-ID: <183938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clash-meta: init at 1.12.0
+Date: Sat, 30 Jul 2022 08:40:35 +0000
+Message-ID: <183938.patch.f83cbfe17575@nixpkgs.nixlore.dev>
+In-Reply-To: <183938@nixpkgs.nixlore.dev>
+References: <183938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183938/commits/f83cbfe17575aa1db39b57ab5274cadb0dc7bec2
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183938
-base-commit: 07eeb8ebc7860f96eae8702871ea34cab56ea96d
+ maintainers/maintainer-list.nix              |  6 ++++
+ pkgs/tools/networking/clash-meta/default.nix | 36 ++++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/tools/networking/clash-meta/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index de936cdc9c1b..5efa8bb04428 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9626,6 +9626,12 @@
+     githubId = 1237862;
+     name = "Ollie Bunting";
+   };
++  oluceps = {
++    name = "oluceps";
++    email = "mn1.674927211@gmail.com";
++    github = "oluceps";
++    githubId = 466340;
++  };
+   olynch = {
+     email = "owen@olynch.me";
+     github = "olynch";
+diff --git a/pkgs/tools/networking/clash-meta/default.nix b/pkgs/tools/networking/clash-meta/default.nix
+new file mode 100644
+index 000000000000..f5bbbea78834
+--- /dev/null
++++ b/pkgs/tools/networking/clash-meta/default.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++}:
++buildGoModule rec {
++  pname = "clash-meta";
++  version = "1.12.0";
++
++  src = fetchFromGitHub {
++    owner = "MetaCubeX";
++    repo = "Clash.Meta";
++    rev = "v${version}";
++    sha256 = "sha256-Im+vn3uLSAOq6dDe39g3y/mBqybaK2aG4XJnBp3IuUs=";
++  };
++
++  vendorSha256 = "sha256-U74HCUSZv7sYVp1G8Xokp8tvUGVQXhfp5plcW4G7/ww=";
++
++  # Do not build testing suit
++  excludedPackages = ["./test"];
++
++  CGO_ENABLED = 0;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/Dreamacro/clash/constant.Version=${version}"
++  ];
++
++  meta = with lib; {
++    description = "Another Clash Kernel";
++    homepage = "https://github.com/MetaCubeX/Clash.Meta";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [oluceps];
++  };
++}
