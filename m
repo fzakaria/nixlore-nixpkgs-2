@@ -1,15 +1,15 @@
-From: "foolnotion" <foolnotion@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seer: init at 1.7
-Date: Sat, 30 Jul 2022 10:47:59 +0000
-Message-ID: <181470.c1200134272@nixpkgs.nixlore.dev>
-In-Reply-To: <181470@nixpkgs.nixlore.dev>
-References: <181470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnumake: unconditionally disable guileSupport on bootstrap
+Date: Sat, 30 Jul 2022 15:11:49 +0000
+Message-ID: <181536.c1200213770@nixpkgs.nixlore.dev>
+In-Reply-To: <181536@nixpkgs.nixlore.dev>
+References: <181536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181470#issuecomment-1200134272
-X-GitHub-Login: foolnotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181536#issuecomment-1200213770
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is there anything else missing from this PR?
+@Ericson2314 , WDYT? How should `override` be inhibited for such cases?
