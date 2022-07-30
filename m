@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmbootstrap: 1.43.0 -> 1.45.0
-Date: Sat, 30 Jul 2022 07:54:08 +0000
-Message-ID: <182707.merged.1659167648@nixpkgs.nixlore.dev>
-In-Reply-To: <182707@nixpkgs.nixlore.dev>
-References: <182707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmoji-color,openmoji-black: 13.1.0 -> 14.0.0
+Date: Sat, 30 Jul 2022 08:53:14 +0000
+Message-ID: <182987.c1200119492@nixpkgs.nixlore.dev>
+In-Reply-To: <182987@nixpkgs.nixlore.dev>
+References: <182987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182707
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182987#issuecomment-1200119492
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf445af87d9747eda8c0958a26c6c78b2ae8d98a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1044
