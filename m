@@ -1,27 +1,63 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: Two small cleanups
-Date: Sat, 30 Jul 2022 13:48:41 +0000
-Message-ID: <183967.rc933808809@nixpkgs.nixlore.dev>
-In-Reply-To: <183967.patch.650380ca0b15@nixpkgs.nixlore.dev>
-References: <183967@nixpkgs.nixlore.dev> <183967.patch.650380ca0b15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/console: detect unicode properly
+Date: Sat, 30 Jul 2022 13:49:56 +0000
+Message-ID: <183904.c1200161310@nixpkgs.nixlore.dev>
+In-Reply-To: <183904@nixpkgs.nixlore.dev>
+References: <183904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183967#discussion_r933808809
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183904#issuecomment-1200161310
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/default.nix b/pkgs/stdenv/default.nix
-> @@ -38,28 +38,10 @@ let
-> [...]
-> -    armv7m-linux = stagesLinux;
-> -    armv8a-linux = stagesLinux;
-> -    armv8r-linux = stagesLinux;
-> -    armv8m-linux = stagesLinux;
-> -    aarch64-linux = stagesLinux;
-> -    mipsel-linux = stagesLinux;
-> -    mips64el-linux = stagesLinux;
-> -    powerpc-linux = /* stagesLinux */ stagesNative;
+  Click to expand
+When testing this:
+```nix
+{
+  inputs = {
+    nixpkgs = { url = "github:wegank/nixpkgs/console-eo"; };
+    # nixpkgs = { url = "github:nixos/nixpkgs"; };
+  };
 
-You missed this one special case :). Should be earlier in the else if chain?
+  outputs = { self, nixpkgs, ... }:
+    let
+      nixosSystem = args: nixpkgs.lib.nixosSystem (args // rec {
+        system = args.system or "x86_64-linux";
+        modules = assert (builtins.isList args.modules); [
+          ({ ... }: {
+            i18n.defaultLocale = "eo";
+            console.useXkbConfig = true;
+            # console.keyMap = "colemak";
+            documentation.enable = false;
+            services.getty.autologinUser = "root";
+            services.xserver = {
+              enable = true;
+              autorun = false;
+              displayManager.startx.enable = true;
+              layout = "us";
+              xkbVariant = "colemak";
+            };
+          })
+        ] ++ args.modules;
+      });
+    in
+    {
+      nixosConfigurations = {
+        esperanto = nixosSystem {
+          modules = [];
+        };
+      };
+    };
+}
+```
+with  `nixos-rebuild build-vm` I'm getting the following when trying to input something in qemu:
+
+![2022-07-30-15:42:57](https://user-images.githubusercontent.com/4656860/181917260-b35d9103-1dfa-4483-9148-c644bd55c865.png)
+
+With `layout = "fr";` it just silently swallows all input.
+
+So I'm curious, is this actually broken or just some qemu oddity?
+
+Edit: and now it suddenly works, so false alarm?
