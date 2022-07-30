@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] souffle: 2.2 -> 2.3
-Date: Sat, 30 Jul 2022 08:02:36 +0000
-Message-ID: <183925.patch.3a3ad4c7a6be@nixpkgs.nixlore.dev>
-In-Reply-To: <183925@nixpkgs.nixlore.dev>
-References: <183925@nixpkgs.nixlore.dev>
+Subject: Re: build of pkgsCross.aarch64-multiplatform.openalSoft with pipewire fails
+Date: Sat, 30 Jul 2022 08:03:46 +0000
+Message-ID: <183774.c1200113278@nixpkgs.nixlore.dev>
+In-Reply-To: <183774@nixpkgs.nixlore.dev>
+References: <183774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183925/commits/3a3ad4c7a6beb86e094b32bcc4aabdab614c485b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183774#issuecomment-1200113278
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/souffle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/souffle/default.nix b/pkgs/development/compilers/souffle/default.nix
-index 967cbbb8ae72..30c87ed99735 100644
---- a/pkgs/development/compilers/souffle/default.nix
-+++ b/pkgs/development/compilers/souffle/default.nix
-@@ -10,13 +10,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "souffle";
--  version = "2.2";
-+  version = "2.3";
- 
-   src = fetchFromGitHub {
-     owner  = "souffle-lang";
-     repo   = "souffle";
-     rev    = version;
--    sha256 = "sha256-whvC+DL9XbQLc4wf2kFxUKXSyJnGkYq0/0uLCLbliJU=";
-+    sha256 = "sha256-wdTBSmyA2I+gaSV577NNKA2oY2fdVTGmvV7h15NY1tU=";
-   };
- 
-   nativeBuildInputs = [ bison cmake flex mcpp doxygen graphviz makeWrapper perl ];
+Wouldn't surprise me if the libc inclusion is related to this issue
