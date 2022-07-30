@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: 3.23.2 -> 3.23.3
-Date: Sat, 30 Jul 2022 15:23:01 +0000
-Message-ID: <183982.patch.a4cfeb7cf18e@nixpkgs.nixlore.dev>
-In-Reply-To: <183982@nixpkgs.nixlore.dev>
-References: <183982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plan9port: use built-in ./INSTALL
+Date: Sat, 30 Jul 2022 15:23:41 +0000
+Message-ID: <183949.r1056406998@nixpkgs.nixlore.dev>
+In-Reply-To: <183949@nixpkgs.nixlore.dev>
+References: <183949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183982/commits/a4cfeb7cf18e0cc1ea6f60ab1935a77982a70b7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183949#pullrequestreview-1056406998
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/cmake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index 7752db352fd3..7755bc996dfa 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -37,11 +37,11 @@ stdenv.mkDerivation rec {
-     + lib.optionalString isBootstrap "-boot"
-     + lib.optionalString cursesUI "-cursesUI"
-     + lib.optionalString qt5UI "-qt5UI";
--  version = "3.23.2";
-+  version = "3.23.3";
- 
-   src = fetchurl {
-     url = "https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
--    sha256 = "sha256-8xa0AFNGb5pBat+YHv2kGxYMqFnpf2pIS0R+opn/Jqo=";
-+    sha256 = "sha256-Bv768K2UmJcktW9zMJPCYj9vhDVuW+uVWVf5zj7iiAk=";
-   };
- 
-   patches = [
+Reviewed-by: ghost <ghost@users.noreply.github.com>
