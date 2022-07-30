@@ -1,344 +1,287 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mat2 broken latest unstable
-Date: Sat, 30 Jul 2022 17:08:20 +0000
-Message-ID: <184013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zen-kernels: 5.18.14 -> 5.18.15
+Date: Sat, 30 Jul 2022 17:10:38 +0000
+Message-ID: <183999.c1200258394@nixpkgs.nixlore.dev>
+In-Reply-To: <183999@nixpkgs.nixlore.dev>
+References: <183999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184013
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183999#issuecomment-1200258394
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-mat2 (more precisely python3.10-mat2) fails to compile
+Result of `nixpkgs-review pr 183999` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix build nixpkgs/2a93ea177c3d7700b934bf95adfe00c435f696b8#mat2`
+  120 packages marked as broken and skipped:
 
-### Additional context
-```
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing setuptools-build-hook
-Using setuptoolsBuildPhase
-Using setuptoolsShellHook
-Sourcing pip-install-hook
-Using pipInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Sourcing setuptools-check-hook
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/23mav5plkjplvb940zx01kkdg5w0mxc2-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/utils/ci/codespell/ignored_words.txt
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-applying patch /nix/store/27xgp75ij0zcm5hagx0b11xh3r3d2l1f-paths.patch
-patching file dolphin/mat2.desktop
-patching file libmat2/exiftool.py
-patching file libmat2/video.py
-applying patch /nix/store/rb87jjnqrgk7lgai1jwhrgr96fd6087j-executable-name.patch
-patching file mat2
-Hunk #1 succeeded at 52 (offset 6 lines).
-applying patch /nix/store/srslk9cxs0y9z7a4jjcvqwl5prqxlcri-tests.patch
-patching file tests/test_climat2.py
-Hunk #1 succeeded at 9 (offset -1 lines).
-applying patch /nix/store/68kb05vpn30i9cqsf3iywn3w9nryhrwy-fix_poppler.patch
-patching file nautilus/mat2.py
-applying patch /nix/store/knbbn9i2id1gp7c62riag44wxwkhknj6-bubblewrap-path.patch
-patching file libmat2/bubblewrap.py
-@nix { "action": "setPhase", "phase": "configurePhase" }
-configuring
-no configure script, doing nothing
-@nix { "action": "setPhase", "phase": "buildPhase" }
-building
-Executing setuptoolsBuildPhase
-running bdist_wheel
-running build
-running build_py
-creating build
-creating build/lib
-creating build/lib/libmat2
-copying libmat2/bubblewrap.py -> build/lib/libmat2
-copying libmat2/video.py -> build/lib/libmat2
-copying libmat2/exiftool.py -> build/lib/libmat2
-copying libmat2/torrent.py -> build/lib/libmat2
-copying libmat2/parser_factory.py -> build/lib/libmat2
-copying libmat2/office.py -> build/lib/libmat2
-copying libmat2/harmless.py -> build/lib/libmat2
-copying libmat2/epub.py -> build/lib/libmat2
-copying libmat2/audio.py -> build/lib/libmat2
-copying libmat2/archive.py -> build/lib/libmat2
-copying libmat2/abstract.py -> build/lib/libmat2
-copying libmat2/__init__.py -> build/lib/libmat2
-copying libmat2/web.py -> build/lib/libmat2
-copying libmat2/pdf.py -> build/lib/libmat2
-copying libmat2/images.py -> build/lib/libmat2
-running build_scripts
-creating build/scripts-3.10
-copying and adjusting mat2 -> build/scripts-3.10
-changing mode of build/scripts-3.10/mat2 from 644 to 755
-/nix/store/w8kdsv5prmkklpqkp8pyhazaknzahfli-python3.10-setuptools-63.2.0/lib/python3.10/site-packages/setuptools/command/install.py:34: SetuptoolsDeprecationWarning: setup.py install is deprecated. Use build and pip and other standards-based tools.
-  warnings.warn(
-installing to build/bdist.linux-x86_64/wheel
-running install
-running install_lib
-creating build/bdist.linux-x86_64
-creating build/bdist.linux-x86_64/wheel
-creating build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/images.py -> build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/pdf.py -> build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/web.py -> build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/__init__.py -> build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/abstract.py -> build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/archive.py -> build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/audio.py -> build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/epub.py -> build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/harmless.py -> build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/office.py -> build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/parser_factory.py -> build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/torrent.py -> build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/exiftool.py -> build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/video.py -> build/bdist.linux-x86_64/wheel/libmat2
-copying build/lib/libmat2/bubblewrap.py -> build/bdist.linux-x86_64/wheel/libmat2
-running install_egg_info
-running egg_info
-creating mat2.egg-info
-writing mat2.egg-info/PKG-INFO
-writing dependency_links to mat2.egg-info/dependency_links.txt
-writing requirements to mat2.egg-info/requires.txt
-writing top-level names to mat2.egg-info/top_level.txt
-writing manifest file 'mat2.egg-info/SOURCES.txt'
-reading manifest file 'mat2.egg-info/SOURCES.txt'
-adding license file 'LICENSE'
-writing manifest file 'mat2.egg-info/SOURCES.txt'
-Copying mat2.egg-info to build/bdist.linux-x86_64/wheel/mat2-0.12.4-py3.10.egg-info
-running install_scripts
-creating build/bdist.linux-x86_64/wheel/mat2-0.12.4.data
-creating build/bdist.linux-x86_64/wheel/mat2-0.12.4.data/scripts
-copying build/scripts-3.10/mat2 -> build/bdist.linux-x86_64/wheel/mat2-0.12.4.data/scripts
-changing mode of build/bdist.linux-x86_64/wheel/mat2-0.12.4.data/scripts/mat2 to 755
-adding license file "LICENSE" (matched pattern "LICEN[CS]E*")
-creating build/bdist.linux-x86_64/wheel/mat2-0.12.4.dist-info/WHEEL
-creating 'dist/mat2-0.12.4-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
-adding 'libmat2/__init__.py'
-adding 'libmat2/abstract.py'
-adding 'libmat2/archive.py'
-adding 'libmat2/audio.py'
-adding 'libmat2/bubblewrap.py'
-adding 'libmat2/epub.py'
-adding 'libmat2/exiftool.py'
-adding 'libmat2/harmless.py'
-adding 'libmat2/images.py'
-adding 'libmat2/office.py'
-adding 'libmat2/parser_factory.py'
-adding 'libmat2/pdf.py'
-adding 'libmat2/torrent.py'
-adding 'libmat2/video.py'
-adding 'libmat2/web.py'
-adding 'mat2-0.12.4.data/scripts/mat2'
-adding 'mat2-0.12.4.dist-info/LICENSE'
-adding 'mat2-0.12.4.dist-info/METADATA'
-adding 'mat2-0.12.4.dist-info/WHEEL'
-adding 'mat2-0.12.4.dist-info/top_level.txt'
-adding 'mat2-0.12.4.dist-info/RECORD'
-removing build/bdist.linux-x86_64/wheel
-Finished executing setuptoolsBuildPhase
-@nix { "action": "setPhase", "phase": "glibPreInstallPhase" }
-glibPreInstallPhase
-@nix { "action": "setPhase", "phase": "installPhase" }
-installing
-Executing pipInstallPhase
-/build/source/dist /build/source
-Processing ./mat2-0.12.4-py3-none-any.whl
-Requirement already satisfied: pycairo in /nix/store/7pm86skpp84ksrdnsr4rsc3smcrlnjll-python3.10-pycairo-1.21.0/lib/python3.10/site-packages (from mat2==0.12.4) (1.21.0)
-Requirement already satisfied: PyGObject in /nix/store/d0m1mk1zbsjysrm1bq44087njrygnl7w-python3.10-pygobject-3.42.1/lib/python3.10/site-packages (from mat2==0.12.4) (3.42.1)
-Requirement already satisfied: mutagen in /nix/store/kihsw96131az95y7pyl2m7dwy9n8xzah-python3.10-mutagen-1.45.1/lib/python3.10/site-packages (from mat2==0.12.4) (1.45.1)
-Installing collected packages: mat2
-Successfully installed mat2-0.12.4
-/build/source
-Finished executing pipInstallPhase
-@nix { "action": "setPhase", "phase": "glibPreFixupPhase" }
-glibPreFixupPhase
-@nix { "action": "setPhase", "phase": "giDiscoverSelf" }
-giDiscoverSelf
-@nix { "action": "setPhase", "phase": "gappsWrapperArgsHook" }
-gappsWrapperArgsHook
-@nix { "action": "setPhase", "phase": "fixupPhase" }
-post-installation fixup
-Wrapping program '/nix/store/i0b2vqaca7sqpm5blga8pmkf0f8qpqmy-python3.10-mat2-0.12.4/bin/mat2'
-shrinking RPATHs of ELF executables and libraries in /nix/store/i0b2vqaca7sqpm5blga8pmkf0f8qpqmy-python3.10-mat2-0.12.4
-shrinking /nix/store/i0b2vqaca7sqpm5blga8pmkf0f8qpqmy-python3.10-mat2-0.12.4/bin/mat2
-gzipping man pages under /nix/store/i0b2vqaca7sqpm5blga8pmkf0f8qpqmy-python3.10-mat2-0.12.4/share/man/
-strip is /nix/store/2vqbkw1s50pvk970k06wkzialgk7jp7v-gcc-wrapper-11.3.0/bin/strip
-stripping (with command strip and flags -S) in /nix/store/i0b2vqaca7sqpm5blga8pmkf0f8qpqmy-python3.10-mat2-0.12.4/lib  /nix/store/i0b2vqaca7sqpm5blga8pmkf0f8qpqmy-python3.10-mat2-0.12.4/bin 
-patching script interpreter paths in /nix/store/i0b2vqaca7sqpm5blga8pmkf0f8qpqmy-python3.10-mat2-0.12.4
-checking for references to /build/ in /nix/store/i0b2vqaca7sqpm5blga8pmkf0f8qpqmy-python3.10-mat2-0.12.4...
-Rewriting #!/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/bin/python3.10 to #!/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5
-wrapping `/nix/store/i0b2vqaca7sqpm5blga8pmkf0f8qpqmy-python3.10-mat2-0.12.4/bin/.mat2-wrapped'...
-Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-@nix { "action": "setPhase", "phase": "installCheckPhase" }
-running install tests
-tests.test_climat2 (unittest.loader._FailedTest) ... ERROR
-tests.test_corrupted_files (unittest.loader._FailedTest) ... ERROR
-tests.test_deep_cleaning (unittest.loader._FailedTest) ... ERROR
-tests.test_libmat2 (unittest.loader._FailedTest) ... ERROR
-tests.test_lightweight_cleaning (unittest.loader._FailedTest) ... ERROR
-tests.test_policy (unittest.loader._FailedTest) ... ERROR
+- linuxKernel.packages.linux_lqx.akvcam
+- linuxKernel.packages.linux_lqx.ax99100
+- linuxKernel.packages.linux_lqx.bbswitch
+- linuxKernel.packages.linux_lqx.can-isotp
+- linuxKernel.packages.linux_lqx.dddvb
+- linuxKernel.packages.linux_lqx.dpdk
+- linuxKernel.packages.linux_lqx.dpdk-kmods
+- linuxKernel.packages.linux_lqx.ena
+- linuxKernel.packages.linux_lqx.intel-speed-select
+- linuxKernel.packages.linux_lqx.ixgbevf
+- linuxKernel.packages.linux_lqx.kvdo
+- linuxKernel.packages.linux_lqx.lttng-modules
+- linuxKernel.packages.linux_lqx.mwprocapture
+- linuxKernel.packages.linux_lqx.mxu11x0
+- linuxKernel.packages.linux_lqx.ndiswrapper
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy340
+- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_lqx.nvidiabl
+- linuxKernel.packages.linux_lqx.openafs_1_9
+- linuxKernel.packages.linux_lqx.phc-intel
+- linuxKernel.packages.linux_lqx.r8125
+- linuxKernel.packages.linux_lqx.r8168
+- linuxKernel.packages.linux_lqx.rtl8188eus-aircrack
+- linuxKernel.packages.linux_lqx.rtl8189es
+- linuxKernel.packages.linux_lqx.rtl8192eu
+- linuxKernel.packages.linux_lqx.rtl8723bs
+- linuxKernel.packages.linux_lqx.rtl8812au
+- linuxKernel.packages.linux_lqx.rtl88xxau-aircrack
+- linuxKernel.packages.linux_lqx.sch_cake
+- linuxKernel.packages.linux_lqx.tbs
+- linuxKernel.packages.linux_zen.akvcam
+- linuxKernel.packages.linux_zen.ax99100
+- linuxKernel.packages.linux_zen.bbswitch
+- linuxKernel.packages.linux_zen.can-isotp
+- linuxKernel.packages.linux_zen.dddvb
+- linuxKernel.packages.linux_zen.dpdk
+- linuxKernel.packages.linux_zen.dpdk-kmods
+- linuxKernel.packages.linux_zen.ena
+- linuxKernel.packages.linux_zen.intel-speed-select
+- linuxKernel.packages.linux_zen.ixgbevf
+- linuxKernel.packages.linux_zen.kvdo
+- linuxKernel.packages.linux_zen.lttng-modules
+- linuxKernel.packages.linux_zen.mwprocapture
+- linuxKernel.packages.linux_zen.mxu11x0
+- linuxKernel.packages.linux_zen.ndiswrapper
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy340
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_zen.nvidiabl
+- linuxKernel.packages.linux_zen.openafs_1_9
+- linuxKernel.packages.linux_zen.phc-intel
+- linuxKernel.packages.linux_zen.r8125
+- linuxKernel.packages.linux_zen.r8168
+- linuxKernel.packages.linux_zen.rtl8188eus-aircrack
+- linuxKernel.packages.linux_zen.rtl8189es
+- linuxKernel.packages.linux_zen.rtl8192eu
+- linuxKernel.packages.linux_zen.rtl8723bs
+- linuxKernel.packages.linux_zen.rtl8812au
+- linuxKernel.packages.linux_zen.rtl88xxau-aircrack
+- linuxKernel.packages.linux_zen.sch_cake
+- linuxKernel.packages.linux_zen.tbs
+- linuxPackages_lqx.akvcam
+- linuxPackages_lqx.ax99100
+- linuxPackages_lqx.bbswitch
+- linuxPackages_lqx.can-isotp
+- linuxPackages_lqx.dddvb
+- linuxPackages_lqx.dpdk
+- linuxPackages_lqx.dpdk-kmods
+- linuxPackages_lqx.ena
+- linuxPackages_lqx.intel-speed-select
+- linuxPackages_lqx.ixgbevf
+- linuxPackages_lqx.kvdo
+- linuxPackages_lqx.lttng-modules
+- linuxPackages_lqx.mwprocapture
+- linuxPackages_lqx.mxu11x0
+- linuxPackages_lqx.ndiswrapper
+- linuxPackages_lqx.nvidia_x11_legacy340
+- linuxPackages_lqx.nvidia_x11_vulkan_beta
+- linuxPackages_lqx.nvidiabl
+- linuxPackages_lqx.openafs_1_9
+- linuxPackages_lqx.phc-intel
+- linuxPackages_lqx.r8125
+- linuxPackages_lqx.r8168
+- linuxPackages_lqx.rtl8188eus-aircrack
+- linuxPackages_lqx.rtl8189es
+- linuxPackages_lqx.rtl8192eu
+- linuxPackages_lqx.rtl8723bs
+- linuxPackages_lqx.rtl8812au
+- linuxPackages_lqx.rtl88xxau-aircrack
+- linuxPackages_lqx.sch_cake
+- linuxPackages_lqx.tbs
+- linuxPackages_zen.akvcam
+- linuxPackages_zen.ax99100
+- linuxPackages_zen.bbswitch
+- linuxPackages_zen.can-isotp
+- linuxPackages_zen.dddvb
+- linuxPackages_zen.dpdk
+- linuxPackages_zen.dpdk-kmods
+- linuxPackages_zen.ena
+- linuxPackages_zen.intel-speed-select
+- linuxPackages_zen.ixgbevf
+- linuxPackages_zen.kvdo
+- linuxPackages_zen.lttng-modules
+- linuxPackages_zen.mwprocapture
+- linuxPackages_zen.mxu11x0
+- linuxPackages_zen.ndiswrapper
+- linuxPackages_zen.nvidia_x11_legacy340
+- linuxPackages_zen.nvidia_x11_vulkan_beta
+- linuxPackages_zen.nvidiabl
+- linuxPackages_zen.openafs_1_9
+- linuxPackages_zen.phc-intel
+- linuxPackages_zen.r8125
+- linuxPackages_zen.r8168
+- linuxPackages_zen.rtl8188eus-aircrack
+- linuxPackages_zen.rtl8189es
+- linuxPackages_zen.rtl8192eu
+- linuxPackages_zen.rtl8723bs
+- linuxPackages_zen.rtl8812au
+- linuxPackages_zen.rtl88xxau-aircrack
+- linuxPackages_zen.sch_cake
+- linuxPackages_zen.tbs
 
-======================================================================
-ERROR: tests.test_climat2 (unittest.loader._FailedTest)
-----------------------------------------------------------------------
-ImportError: Failed to import test module: tests.test_climat2
-Traceback (most recent call last):
-  File "/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/lib/python3.10/unittest/loader.py", line 436, in _find_test_path
-    module = self._get_module_from_name(name)
-  File "/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/lib/python3.10/unittest/loader.py", line 377, in _get_module_from_name
-    __import__(name)
-  File "/build/source/tests/test_climat2.py", line 9, in <module>
-    from libmat2 import images, parser_factory
-  File "/build/source/libmat2/images.py", line 9, in <module>
-    gi.require_version('GdkPixbuf', '2.0')
-  File "/nix/store/d0m1mk1zbsjysrm1bq44087njrygnl7w-python3.10-pygobject-3.42.1/lib/python3.10/site-packages/gi/__init__.py", line 126, in require_version
-    raise ValueError('Namespace %s not available' % namespace)
-ValueError: Namespace GdkPixbuf not available
+  146 packages built:
 
-
-======================================================================
-ERROR: tests.test_corrupted_files (unittest.loader._FailedTest)
-----------------------------------------------------------------------
-ImportError: Failed to import test module: tests.test_corrupted_files
-Traceback (most recent call last):
-  File "/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/lib/python3.10/unittest/loader.py", line 436, in _find_test_path
-    module = self._get_module_from_name(name)
-  File "/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/lib/python3.10/unittest/loader.py", line 377, in _get_module_from_name
-    __import__(name)
-  File "/build/source/tests/test_corrupted_files.py", line 12, in <module>
-    from libmat2 import pdf, images, audio, office, parser_factory, torrent
-  File "/build/source/libmat2/pdf.py", line 15, in <module>
-    gi.require_version('Poppler', '0.18')
-  File "/nix/store/d0m1mk1zbsjysrm1bq44087njrygnl7w-python3.10-pygobject-3.42.1/lib/python3.10/site-packages/gi/__init__.py", line 126, in require_version
-    raise ValueError('Namespace %s not available' % namespace)
-ValueError: Namespace Poppler not available
-
-
-======================================================================
-ERROR: tests.test_deep_cleaning (unittest.loader._FailedTest)
-----------------------------------------------------------------------
-ImportError: Failed to import test module: tests.test_deep_cleaning
-Traceback (most recent call last):
-  File "/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/lib/python3.10/unittest/loader.py", line 436, in _find_test_path
-    module = self._get_module_from_name(name)
-  File "/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/lib/python3.10/unittest/loader.py", line 377, in _get_module_from_name
-    __import__(name)
-  File "/build/source/tests/test_deep_cleaning.py", line 9, in <module>
-    from libmat2 import office, parser_factory
-  File "/build/source/libmat2/office.py", line 11, in <module>
-    from .archive import ZipParser
-  File "/build/source/libmat2/archive.py", line 12, in <module>
-    from . import abstract, UnknownMemberPolicy, parser_factory
-  File "/build/source/libmat2/parser_factory.py", line 30, in <module>
-    __load_all_parsers()
-  File "/build/source/libmat2/parser_factory.py", line 27, in __load_all_parsers
-    importlib.import_module('.' + name, package='libmat2')
-  File "/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/lib/python3.10/importlib/__init__.py", line 126, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-  File "/build/source/libmat2/epub.py", line 10, in <module>
-    class EPUBParser(archive.ZipParser):
-AttributeError: partially initialized module 'libmat2.archive' has no attribute 'ZipParser' (most likely due to a circular import)
-
-
-======================================================================
-ERROR: tests.test_libmat2 (unittest.loader._FailedTest)
-----------------------------------------------------------------------
-ImportError: Failed to import test module: tests.test_libmat2
-Traceback (most recent call last):
-  File "/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/lib/python3.10/unittest/loader.py", line 436, in _find_test_path
-    module = self._get_module_from_name(name)
-  File "/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/lib/python3.10/unittest/loader.py", line 377, in _get_module_from_name
-    __import__(name)
-  File "/build/source/tests/test_libmat2.py", line 11, in <module>
-    from libmat2 import pdf, images, audio, office, parser_factory, torrent, harmless
-  File "/build/source/libmat2/pdf.py", line 15, in <module>
-    gi.require_version('Poppler', '0.18')
-  File "/nix/store/d0m1mk1zbsjysrm1bq44087njrygnl7w-python3.10-pygobject-3.42.1/lib/python3.10/site-packages/gi/__init__.py", line 126, in require_version
-    raise ValueError('Namespace %s not available' % namespace)
-ValueError: Namespace Poppler not available
-
-
-======================================================================
-ERROR: tests.test_lightweight_cleaning (unittest.loader._FailedTest)
-----------------------------------------------------------------------
-ImportError: Failed to import test module: tests.test_lightweight_cleaning
-Traceback (most recent call last):
-  File "/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/lib/python3.10/unittest/loader.py", line 436, in _find_test_path
-    module = self._get_module_from_name(name)
-  File "/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/lib/python3.10/unittest/loader.py", line 377, in _get_module_from_name
-    __import__(name)
-  File "/build/source/tests/test_lightweight_cleaning.py", line 7, in <module>
-    from libmat2 import pdf, images, torrent
-  File "/build/source/libmat2/pdf.py", line 15, in <module>
-    gi.require_version('Poppler', '0.18')
-  File "/nix/store/d0m1mk1zbsjysrm1bq44087njrygnl7w-python3.10-pygobject-3.42.1/lib/python3.10/site-packages/gi/__init__.py", line 126, in require_version
-    raise ValueError('Namespace %s not available' % namespace)
-ValueError: Namespace Poppler not available
-
-
-======================================================================
-ERROR: tests.test_policy (unittest.loader._FailedTest)
-----------------------------------------------------------------------
-ImportError: Failed to import test module: tests.test_policy
-Traceback (most recent call last):
-  File "/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/lib/python3.10/unittest/loader.py", line 436, in _find_test_path
-    module = self._get_module_from_name(name)
-  File "/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/lib/python3.10/unittest/loader.py", line 377, in _get_module_from_name
-    __import__(name)
-  File "/build/source/tests/test_policy.py", line 7, in <module>
-    from libmat2 import office, UnknownMemberPolicy
-  File "/build/source/libmat2/office.py", line 11, in <module>
-    from .archive import ZipParser
-  File "/build/source/libmat2/archive.py", line 12, in <module>
-    from . import abstract, UnknownMemberPolicy, parser_factory
-  File "/build/source/libmat2/parser_factory.py", line 30, in <module>
-    __load_all_parsers()
-  File "/build/source/libmat2/parser_factory.py", line 27, in __load_all_parsers
-    importlib.import_module('.' + name, package='libmat2')
-  File "/nix/store/9wa02q541sxq7372f8zv27rl57aribxj-python3-3.10.5/lib/python3.10/importlib/__init__.py", line 126, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-  File "/build/source/libmat2/epub.py", line 10, in <module>
-    class EPUBParser(archive.ZipParser):
-AttributeError: partially initialized module 'libmat2.archive' has no attribute 'ZipParser' (most likely due to a circular import)
-
-
-----------------------------------------------------------------------
-Ran 6 tests in 0.000s
-
-FAILED (errors=6)
-
-```
-### Notify maintainers
-
-@dotlambda
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.1-xanmod1, NixOS, 22.11 (Raccoon), 22.11.20220721.a65b5b3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(root): `"nixos"`
- - channels(wyndon): `""`
- - nixpkgs: `/nix/store/xsqw5wd5lqgjz3z752zbnywp8zjxv4nw-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/184013
+- linuxPackages_lqx.kernel (linuxKernel.kernels.linux_lqx)
+- linuxPackages_zen.kernel (linuxKernel.kernels.linux_zen)
+- linuxPackages_lqx.acpi_call (linuxKernel.packages.linux_lqx.acpi_call)
+- linuxPackages_lqx.apfs (linuxKernel.packages.linux_lqx.apfs)
+- linuxPackages_lqx.asus-ec-sensors (linuxKernel.packages.linux_lqx.asus-ec-sensors)
+- linuxPackages_lqx.asus-wmi-sensors (linuxKernel.packages.linux_lqx.asus-wmi-sensors)
+- linuxPackages_lqx.batman_adv (linuxKernel.packages.linux_lqx.batman_adv)
+- linuxPackages_lqx.broadcom_sta (linuxKernel.packages.linux_lqx.broadcom_sta)
+- linuxPackages_lqx.chipsec (linuxKernel.packages.linux_lqx.chipsec)
+- linuxPackages_lqx.cpupower (linuxKernel.packages.linux_lqx.cpupower)
+- linuxPackages_lqx.cryptodev (linuxKernel.packages.linux_lqx.cryptodev)
+- linuxPackages_lqx.ddcci-driver (linuxKernel.packages.linux_lqx.ddcci-driver)
+- linuxPackages_lqx.digimend (linuxKernel.packages.linux_lqx.digimend)
+- linuxPackages_lqx.evdi (linuxKernel.packages.linux_lqx.evdi)
+- linuxPackages_lqx.facetimehd (linuxKernel.packages.linux_lqx.facetimehd)
+- linuxPackages_lqx.fwts-efi-runtime (linuxKernel.packages.linux_lqx.fwts-efi-runtime)
+- linuxPackages_lqx.gcadapter-oc-kmod (linuxKernel.packages.linux_lqx.gcadapter-oc-kmod)
+- linuxPackages_lqx.hid-ite8291r3 (linuxKernel.packages.linux_lqx.hid-ite8291r3)
+- linuxPackages_lqx.hid-nintendo (linuxKernel.packages.linux_lqx.hid-nintendo)
+- linuxPackages_lqx.hyperv-daemons (linuxKernel.packages.linux_lqx.hyperv-daemons)
+- linuxPackages_lqx.isgx (linuxKernel.packages.linux_lqx.isgx)
+- linuxPackages_lqx.it87 (linuxKernel.packages.linux_lqx.it87)
+- linuxPackages_lqx.ithc (linuxKernel.packages.linux_lqx.ithc)
+- linuxPackages_lqx.jool (linuxKernel.packages.linux_lqx.jool)
+- linuxPackages_lqx.kvmfr (linuxKernel.packages.linux_lqx.kvmfr)
+- linuxPackages_lqx.liquidtux (linuxKernel.packages.linux_lqx.liquidtux)
+- linuxPackages_lqx.mba6x_bl (linuxKernel.packages.linux_lqx.mba6x_bl)
+- linuxPackages_lqx.mbp2018-bridge-drv (linuxKernel.packages.linux_lqx.mbp2018-bridge-drv)
+- linuxPackages_lqx.netatop (linuxKernel.packages.linux_lqx.netatop)
+- linuxPackages_lqx.new-lg4ff (linuxKernel.packages.linux_lqx.new-lg4ff)
+- linuxPackages_lqx.nvidia_x11 (linuxKernel.packages.linux_lqx.nvidia_x11)
+- linuxPackages_lqx.nvidia_x11_beta (linuxKernel.packages.linux_lqx.nvidia_x11_beta)
+- linuxPackages_lqx.nvidia_x11_beta_open (linuxKernel.packages.linux_lqx.nvidia_x11_beta_open)
+- linuxPackages_lqx.nvidia_x11_legacy390 (linuxKernel.packages.linux_lqx.nvidia_x11_legacy390)
+- linuxPackages_lqx.nvidia_x11_legacy470 (linuxKernel.packages.linux_lqx.nvidia_x11_legacy470)
+- linuxPackages_lqx.openafs (linuxKernel.packages.linux_lqx.openafs ,linuxPackages_lqx.openafs_1_8)
+- linuxPackages_lqx.openrazer (linuxKernel.packages.linux_lqx.openrazer)
+- linuxPackages_lqx.perf (linuxKernel.packages.linux_lqx.perf)
+- linuxPackages_lqx.ply (linuxKernel.packages.linux_lqx.ply)
+- linuxPackages_lqx.prl-tools (linuxKernel.packages.linux_lqx.prl-tools)
+- linuxPackages_lqx.qc71_laptop (linuxKernel.packages.linux_lqx.qc71_laptop)
+- linuxPackages_lqx.rr-zen_workaround (linuxKernel.packages.linux_lqx.rr-zen_workaround)
+- linuxPackages_lqx.rtl8189fs (linuxKernel.packages.linux_lqx.rtl8189fs)
+- linuxPackages_lqx.rtl8814au (linuxKernel.packages.linux_lqx.rtl8814au)
+- linuxPackages_lqx.rtl8821au (linuxKernel.packages.linux_lqx.rtl8821au)
+- linuxPackages_lqx.rtl8821ce (linuxKernel.packages.linux_lqx.rtl8821ce)
+- linuxPackages_lqx.rtl8821cu (linuxKernel.packages.linux_lqx.rtl8821cu)
+- linuxPackages_lqx.rtl88x2bu (linuxKernel.packages.linux_lqx.rtl88x2bu)
+- linuxPackages_lqx.rtw88 (linuxPackages_lqx.rtlwifi_new)
+- linuxPackages_lqx.sysdig (linuxKernel.packages.linux_lqx.sysdig)
+- linuxPackages_lqx.system76 (linuxKernel.packages.linux_lqx.system76)
+- linuxPackages_lqx.system76-acpi (linuxKernel.packages.linux_lqx.system76-acpi)
+- linuxPackages_lqx.system76-io (linuxKernel.packages.linux_lqx.system76-io)
+- linuxPackages_lqx.systemtap (linuxKernel.packages.linux_lqx.systemtap)
+- linuxPackages_lqx.tmon (linuxKernel.packages.linux_lqx.tmon)
+- linuxPackages_lqx.tp_smapi (linuxKernel.packages.linux_lqx.tp_smapi)
+- linuxPackages_lqx.turbostat (linuxKernel.packages.linux_lqx.turbostat)
+- linuxPackages_lqx.tuxedo-keyboard (linuxKernel.packages.linux_lqx.tuxedo-keyboard)
+- linuxPackages_lqx.usbip (linuxKernel.packages.linux_lqx.usbip)
+- linuxPackages_lqx.v4l2loopback (linuxKernel.packages.linux_lqx.v4l2loopback)
+- linuxPackages_lqx.v86d (linuxKernel.packages.linux_lqx.v86d)
+- linuxPackages_lqx.veikk-linux-driver (linuxKernel.packages.linux_lqx.veikk-linux-driver)
+- linuxPackages_lqx.vendor-reset (linuxKernel.packages.linux_lqx.vendor-reset)
+- linuxPackages_lqx.vhba (linuxKernel.packages.linux_lqx.vhba)
+- linuxPackages_lqx.virtio_vmmci (linuxKernel.packages.linux_lqx.virtio_vmmci)
+- linuxPackages_lqx.virtualbox (linuxKernel.packages.linux_lqx.virtualbox)
+- linuxPackages_lqx.virtualboxGuestAdditions (linuxKernel.packages.linux_lqx.virtualboxGuestAdditions)
+- linuxPackages_lqx.vmm_clock (linuxKernel.packages.linux_lqx.vmm_clock)
+- linuxPackages_lqx.vmware (linuxKernel.packages.linux_lqx.vmware)
+- linuxPackages_lqx.x86_energy_perf_policy (linuxKernel.packages.linux_lqx.x86_energy_perf_policy)
+- linuxPackages_lqx.xone (linuxKernel.packages.linux_lqx.xone)
+- linuxPackages_lqx.xpadneo (linuxKernel.packages.linux_lqx.xpadneo)
+- linuxPackages_lqx.zenpower (linuxKernel.packages.linux_lqx.zenpower)
+- linuxPackages_lqx.zfs (linuxKernel.packages.linux_lqx.zfs ,linuxPackages_lqx.zfsStable ,linuxPackages_lqx.zfsUnstable)
+- linuxPackages_zen.acpi_call (linuxKernel.packages.linux_zen.acpi_call)
+- linuxPackages_zen.apfs (linuxKernel.packages.linux_zen.apfs)
+- linuxPackages_zen.asus-ec-sensors (linuxKernel.packages.linux_zen.asus-ec-sensors)
+- linuxPackages_zen.asus-wmi-sensors (linuxKernel.packages.linux_zen.asus-wmi-sensors)
+- linuxPackages_zen.batman_adv (linuxKernel.packages.linux_zen.batman_adv)
+- linuxPackages_zen.broadcom_sta (linuxKernel.packages.linux_zen.broadcom_sta)
+- linuxPackages_zen.chipsec (linuxKernel.packages.linux_zen.chipsec)
+- linuxPackages_zen.cpupower (linuxKernel.packages.linux_zen.cpupower)
+- linuxPackages_zen.cryptodev (linuxKernel.packages.linux_zen.cryptodev)
+- linuxPackages_zen.ddcci-driver (linuxKernel.packages.linux_zen.ddcci-driver)
+- linuxPackages_zen.digimend (linuxKernel.packages.linux_zen.digimend)
+- linuxPackages_zen.evdi (linuxKernel.packages.linux_zen.evdi)
+- linuxPackages_zen.facetimehd (linuxKernel.packages.linux_zen.facetimehd)
+- linuxPackages_zen.fwts-efi-runtime (linuxKernel.packages.linux_zen.fwts-efi-runtime)
+- linuxPackages_zen.gcadapter-oc-kmod (linuxKernel.packages.linux_zen.gcadapter-oc-kmod)
+- linuxPackages_zen.hid-ite8291r3 (linuxKernel.packages.linux_zen.hid-ite8291r3)
+- linuxPackages_zen.hid-nintendo (linuxKernel.packages.linux_zen.hid-nintendo)
+- linuxPackages_zen.hyperv-daemons (linuxKernel.packages.linux_zen.hyperv-daemons)
+- linuxPackages_zen.isgx (linuxKernel.packages.linux_zen.isgx)
+- linuxPackages_zen.it87 (linuxKernel.packages.linux_zen.it87)
+- linuxPackages_zen.ithc (linuxKernel.packages.linux_zen.ithc)
+- linuxPackages_zen.jool (linuxKernel.packages.linux_zen.jool)
+- linuxPackages_zen.kvmfr (linuxKernel.packages.linux_zen.kvmfr)
+- linuxPackages_zen.liquidtux (linuxKernel.packages.linux_zen.liquidtux)
+- linuxPackages_zen.mba6x_bl (linuxKernel.packages.linux_zen.mba6x_bl)
+- linuxPackages_zen.mbp2018-bridge-drv (linuxKernel.packages.linux_zen.mbp2018-bridge-drv)
+- linuxPackages_zen.netatop (linuxKernel.packages.linux_zen.netatop)
+- linuxPackages_zen.new-lg4ff (linuxKernel.packages.linux_zen.new-lg4ff)
+- linuxPackages_zen.nvidia_x11 (linuxKernel.packages.linux_zen.nvidia_x11)
+- linuxPackages_zen.nvidia_x11_beta (linuxKernel.packages.linux_zen.nvidia_x11_beta)
+- linuxPackages_zen.nvidia_x11_beta_open (linuxKernel.packages.linux_zen.nvidia_x11_beta_open)
+- linuxPackages_zen.nvidia_x11_legacy390 (linuxKernel.packages.linux_zen.nvidia_x11_legacy390)
+- linuxPackages_zen.nvidia_x11_legacy470 (linuxKernel.packages.linux_zen.nvidia_x11_legacy470)
+- linuxPackages_zen.openafs (linuxKernel.packages.linux_zen.openafs ,linuxPackages_zen.openafs_1_8)
+- linuxPackages_zen.openrazer (linuxKernel.packages.linux_zen.openrazer)
+- linuxPackages_zen.perf (linuxKernel.packages.linux_zen.perf)
+- linuxPackages_zen.ply (linuxKernel.packages.linux_zen.ply)
+- linuxPackages_zen.prl-tools (linuxKernel.packages.linux_zen.prl-tools)
+- linuxPackages_zen.qc71_laptop (linuxKernel.packages.linux_zen.qc71_laptop)
+- linuxPackages_zen.rr-zen_workaround (linuxKernel.packages.linux_zen.rr-zen_workaround)
+- linuxPackages_zen.rtl8189fs (linuxKernel.packages.linux_zen.rtl8189fs)
+- linuxPackages_zen.rtl8814au (linuxKernel.packages.linux_zen.rtl8814au)
+- linuxPackages_zen.rtl8821au (linuxKernel.packages.linux_zen.rtl8821au)
+- linuxPackages_zen.rtl8821ce (linuxKernel.packages.linux_zen.rtl8821ce)
+- linuxPackages_zen.rtl8821cu (linuxKernel.packages.linux_zen.rtl8821cu)
+- linuxPackages_zen.rtl88x2bu (linuxKernel.packages.linux_zen.rtl88x2bu)
+- linuxPackages_zen.rtw88 (linuxPackages_zen.rtlwifi_new)
+- linuxPackages_zen.sysdig (linuxKernel.packages.linux_zen.sysdig)
+- linuxPackages_zen.system76 (linuxKernel.packages.linux_zen.system76)
+- linuxPackages_zen.system76-acpi (linuxKernel.packages.linux_zen.system76-acpi)
+- linuxPackages_zen.system76-io (linuxKernel.packages.linux_zen.system76-io)
+- linuxPackages_zen.systemtap (linuxKernel.packages.linux_zen.systemtap)
+- linuxPackages_zen.tmon (linuxKernel.packages.linux_zen.tmon)
+- linuxPackages_zen.tp_smapi (linuxKernel.packages.linux_zen.tp_smapi)
+- linuxPackages_zen.turbostat (linuxKernel.packages.linux_zen.turbostat)
+- linuxPackages_zen.tuxedo-keyboard (linuxKernel.packages.linux_zen.tuxedo-keyboard)
+- linuxPackages_zen.usbip (linuxKernel.packages.linux_zen.usbip)
+- linuxPackages_zen.v4l2loopback (linuxKernel.packages.linux_zen.v4l2loopback)
+- linuxPackages_zen.v86d (linuxKernel.packages.linux_zen.v86d)
+- linuxPackages_zen.veikk-linux-driver (linuxKernel.packages.linux_zen.veikk-linux-driver)
+- linuxPackages_zen.vendor-reset (linuxKernel.packages.linux_zen.vendor-reset)
+- linuxPackages_zen.vhba (linuxKernel.packages.linux_zen.vhba)
+- linuxPackages_zen.virtio_vmmci (linuxKernel.packages.linux_zen.virtio_vmmci)
+- linuxPackages_zen.virtualbox (linuxKernel.packages.linux_zen.virtualbox)
+- linuxPackages_zen.virtualboxGuestAdditions (linuxKernel.packages.linux_zen.virtualboxGuestAdditions)
+- linuxPackages_zen.vmm_clock (linuxKernel.packages.linux_zen.vmm_clock)
+- linuxPackages_zen.vmware (linuxKernel.packages.linux_zen.vmware)
+- linuxPackages_zen.x86_energy_perf_policy (linuxKernel.packages.linux_zen.x86_energy_perf_policy)
+- linuxPackages_zen.xone (linuxKernel.packages.linux_zen.xone)
+- linuxPackages_zen.xpadneo (linuxKernel.packages.linux_zen.xpadneo)
+- linuxPackages_zen.zenpower (linuxKernel.packages.linux_zen.zenpower)
+- linuxPackages_zen.zfs (linuxKernel.packages.linux_zen.zfs ,linuxPackages_zen.zfsStable ,linuxPackages_zen.zfsUnstable)
