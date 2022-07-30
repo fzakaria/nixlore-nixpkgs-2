@@ -1,27 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "tanshihaj" <tanshihaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalp: init at unstable-2022-03-15
-Date: Sat, 30 Jul 2022 02:57:59 +0000
-Message-ID: <180507.rc933722025@nixpkgs.nixlore.dev>
-In-Reply-To: <180507.rc931312758@nixpkgs.nixlore.dev>
-References: <180507@nixpkgs.nixlore.dev> <180507.rc931312758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtbase: Fix build for aarch64-darwin
+Date: Sat, 30 Jul 2022 09:35:29 +0000
+Message-ID: <180327.c1200124843@nixpkgs.nixlore.dev>
+In-Reply-To: <180327@nixpkgs.nixlore.dev>
+References: <180327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180507#discussion_r933722025
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180327#issuecomment-1200124843
+X-GitHub-Login: tanshihaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/scalp/default.nix b/pkgs/applications/science/math/scalp/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "scalp";
-> +  version = "63";
-> +
-> +  src = fetchgit {
-> +    url = "https://digidev.digi.e-technik.uni-kassel.de/git/scalp.git";
+> Have you encountered issues other than qt regarding this change?
 
-@SuperSandro2000 this needs your approval in order to move forward.
+PR is merged, but for the history - it seems your diff was enough to build qt. I didn't faced with no other issues.
