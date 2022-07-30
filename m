@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.fzf-fish: 9.0 -> 9.2
-Date: Sat, 30 Jul 2022 16:24:00 +0000
-Message-ID: <183996.patch.f28b29999b43@nixpkgs.nixlore.dev>
-In-Reply-To: <183996@nixpkgs.nixlore.dev>
-References: <183996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stunnel: 5.64 -> 5.65
+Date: Sat, 30 Jul 2022 16:24:43 +0000
+Message-ID: <183617.rc933854660@nixpkgs.nixlore.dev>
+In-Reply-To: <183617.patch.57582ddfd863@nixpkgs.nixlore.dev>
+References: <183617@nixpkgs.nixlore.dev> <183617.patch.57582ddfd863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183996/commits/f28b29999b4351b2ed9dc5f06cd50879bd698da5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183617#discussion_r933854660
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/fzf-fish.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/stunnel/default.nix b/pkgs/tools/networking/stunnel/default.nix
+> @@ -2,11 +2,11 @@
+> [...]
+> -  version = "5.64";
+> +  version = "5.65";
+>  
+>    src = fetchurl {
+>      url    = "https://www.stunnel.org/downloads/${pname}-${version}.tar.gz";
+> -    sha256 = "sha256-7r5T7RFrpDsueGdisMK5FRHnt0hXrUdlgk5xmeb6+IM=";
+> +    sha256 = "60c500063bd1feff2877f5726e38278c086f96c178f03f09d264a2012d6bf7fc";
+>      # please use the contents of "https://www.stunnel.org/downloads/${name}.tar.gz.sha256",
 
-diff --git a/pkgs/shells/fish/plugins/fzf-fish.nix b/pkgs/shells/fish/plugins/fzf-fish.nix
-index a4a4e319c6bb..5f55808cb514 100644
---- a/pkgs/shells/fish/plugins/fzf-fish.nix
-+++ b/pkgs/shells/fish/plugins/fzf-fish.nix
-@@ -2,13 +2,13 @@
- 
- buildFishPlugin rec {
-   pname = "fzf.fish";
--  version = "9.0";
-+  version = "9.2";
- 
-   src = fetchFromGitHub {
-     owner = "PatrickF1";
-     repo = "fzf.fish";
-     rev = "v${version}";
--    sha256 = "sha256-0rnd8oJzLw8x/U7OLqoOMQpK81gRc7DTxZRSHxN9YlM=";
-+    sha256 = "sha256-XmRGe39O3xXmTvfawwT2mCwLIyXOlQm7f40mH5tzz+s=";
-   };
- 
-   checkInputs = [ fzf fd util-linux ];
+```suggestion
+    # please use the contents of "https://www.stunnel.org/downloads/stunnel-${version}.tar.gz.sha256",
+```
