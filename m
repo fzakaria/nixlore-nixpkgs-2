@@ -1,27 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-lsp-server: fix build
-Date: Sat, 30 Jul 2022 21:20:28 +0000
-Message-ID: <183862.rc933893927@nixpkgs.nixlore.dev>
-In-Reply-To: <183862.rc933892592@nixpkgs.nixlore.dev>
-References: <183862@nixpkgs.nixlore.dev> <183862.rc933892592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] dxa: 0.1.4 -> 0.1.5
+Date: Sat, 30 Jul 2022 21:21:41 +0000
+Message-ID: <184040.merged.1659216101@nixpkgs.nixlore.dev>
+In-Reply-To: <184040@nixpkgs.nixlore.dev>
+References: <184040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183862#discussion_r933893927
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184040
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-lsp-server/default.nix b/pkgs/development/python-modules/python-lsp-server/default.nix
-> @@ -75,19 +77,22 @@ buildPythonPackage rec {
-> [...]
-> +  ++ lib.optionals withYapf [ whatthepatch yapf ];
->  
->    checkInputs = [
->      flaky
->      matplotlib
->      numpy
->      pandas
-> +    pytest-cov
-
-(To be more clear: adjust the patch that removes the coverage arguments to patch `pyproject.toml` instead of `setup.cfg`.)
+Merged into release-22.05 as 620181da88d856cebd82b3c5f36936d2e5fbaef7.
