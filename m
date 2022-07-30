@@ -1,33 +1,41 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_zoom-us:_5.11.1.3595_=E2=86=92_5.11.3.3882?=
-Date: Sat, 30 Jul 2022 13:29:55 +0000
-Message-ID: <183964.patch.53dcbf33594d@nixpkgs.nixlore.dev>
-In-Reply-To: <183964@nixpkgs.nixlore.dev>
-References: <183964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] image-roll: 1.4.1 -> 2.1.0
+Date: Sat, 30 Jul 2022 13:30:05 +0000
+Message-ID: <183965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183964/commits/53dcbf33594d2dfb747e796c81b104ad8675e173
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183965
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/zoom-us/x86_64-linux-sha.nix  | 2 +-
- .../instant-messengers/zoom-us/x86_64-linux-version.nix         | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-sha.nix b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-sha.nix
-index c50424c7a5b0..778aaf85f56b 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-sha.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-sha.nix
-@@ -1 +1 @@
--"1ir5akl4vrzb0b5s37s2viqisvf4sylw8rfnfj434h1q0gqz79sc"
-+"09x0l50frck8v2zhgp84m57q3kj74chk37sc69mpbhwy0s6vg980"
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-version.nix b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-version.nix
-index e776017ccb04..e3f51ac695de 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-version.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-version.nix
-@@ -1 +1 @@
--"5.11.1.3595"
-+"5.11.3.3882"
+https://github.com/weclaw1/image-roll/compare/1.4.1...2.1.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/183965
+base-commit: 0502d9466ae58ac203341c56c8901d7826fb4498
