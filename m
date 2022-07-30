@@ -1,39 +1,93 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go, buildGo{Module,Package}: put top-level attributes together
-Date: Sat, 30 Jul 2022 06:20:55 +0000
-Message-ID: <183910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go, buildGo{Module,Package}: put top-level attributes together
+Date: Sat, 30 Jul 2022 06:20:56 +0000
+Message-ID: <183910.patch.333888a8c83a@nixpkgs.nixlore.dev>
+In-Reply-To: <183910@nixpkgs.nixlore.dev>
+References: <183910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183910/commits/333888a8c83aa3493259ead229ce81fb6bbaf629
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183910
-base-commit: 3f50785567b4d1cdc4b2ae452a1a4ea4fe6aa652
+ pkgs/top-level/all-packages.nix | 47 ++++++++++++++-------------------
+ 1 file changed, 20 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 890e17724a87..8ddf50d65b5e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13544,20 +13544,6 @@ with pkgs;
+ 
+   glslang = callPackage ../development/compilers/glslang { };
+ 
+-  go_1_17 = callPackage ../development/compilers/go/1.17.nix ({
+-    inherit (darwin.apple_sdk.frameworks) Security Foundation;
+-  } // lib.optionalAttrs (stdenv.cc.isGNU && stdenv.isAarch64) {
+-    stdenv = gcc8Stdenv;
+-    buildPackages = buildPackages // { stdenv = buildPackages.gcc8Stdenv; };
+-  });
+-
+-  # go 1.18 requires a newer Apple SDK to be build. See commit message for more details.
+-  go_1_18 = darwin.apple_sdk_11_0.callPackage ../development/compilers/go/1.18.nix {
+-    inherit (darwin.apple_sdk_11_0.frameworks) Security Foundation;
+-  };
+-
+-  go = go_1_18;
+-
+   go-junit-report = callPackage ../development/tools/go-junit-report { };
+ 
+   gobang = callPackage ../development/tools/database/gobang {
+@@ -21927,29 +21913,36 @@ with pkgs;
+ 
+   buildBowerComponents = callPackage ../development/bower-modules/generic { };
+ 
+-  ### DEVELOPMENT / GO MODULES
+-
+-  buildGo117Package = callPackage ../development/go-packages/generic {
+-    go = buildPackages.go_1_17;
+-  };
+-
+-  # go 1.18 requires a newer Apple SDK to be build. See commit message for more details.
+-  buildGo118Package = darwin.apple_sdk_11_0.callPackage ../development/go-packages/generic {
+-    go = buildPackages.go_1_18;
+-  };
++  ### DEVELOPMENT / GO
+ 
++  # the unversioned attributes should always point to the same go version
++  go = go_1_18;
++  buildGoModule = buildGo118Module;
+   buildGoPackage = buildGo118Package;
+ 
++  go_1_17 = callPackage ../development/compilers/go/1.17.nix ({
++    inherit (darwin.apple_sdk.frameworks) Foundation Security;
++  } // lib.optionalAttrs (stdenv.cc.isGNU && stdenv.isAarch64) {
++    stdenv = gcc8Stdenv;
++    buildPackages = buildPackages // { stdenv = buildPackages.gcc8Stdenv; };
++  });
+   buildGo117Module = callPackage ../development/go-modules/generic {
+     go = buildPackages.go_1_17;
+   };
++  buildGo117Package = callPackage ../development/go-packages/generic {
++    go = buildPackages.go_1_17;
++  };
+ 
+-  # go 1.18 requires a newer Apple SDK to be build. See commit message for more details.
++  # requires a newer Apple SDK
++  go_1_18 = darwin.apple_sdk_11_0.callPackage ../development/compilers/go/1.18.nix {
++    inherit (darwin.apple_sdk_11_0.frameworks) Foundation Security;
++  };
+   buildGo118Module = darwin.apple_sdk_11_0.callPackage ../development/go-modules/generic {
+     go = buildPackages.go_1_18;
+   };
+-
+-  buildGoModule = buildGo118Module;
++  buildGo118Package = darwin.apple_sdk_11_0.callPackage ../development/go-packages/generic {
++    go = buildPackages.go_1_18;
++  };
+ 
+   go2nix = callPackage ../development/tools/go2nix { };
+ 
