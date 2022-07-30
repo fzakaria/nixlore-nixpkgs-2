@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector-contrib: 0.51.0 -> 0.56.0
-Date: Fri, 29 Jul 2022 23:58:49 +0000
-Message-ID: <183697.merged.1659139129@nixpkgs.nixlore.dev>
-In-Reply-To: <183697@nixpkgs.nixlore.dev>
-References: <183697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qFlipper: 1.1.0 -> 1.1.1
+Date: Sat, 30 Jul 2022 00:08:39 +0000
+Message-ID: <183776.c1200043132@nixpkgs.nixlore.dev>
+In-Reply-To: <183776@nixpkgs.nixlore.dev>
+References: <183776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183697
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183776#issuecomment-1200043132
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2f9abdcc04bd5e0ef5e2dbb6bad2c3fbe657c3c.
+hooray, it works
