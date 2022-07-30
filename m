@@ -1,27 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] indi: update and fix dependencies
-Date: Sat, 30 Jul 2022 16:08:00 +0000
-Message-ID: <176839.rc933853087@nixpkgs.nixlore.dev>
-In-Reply-To: <176839.rc933522738@nixpkgs.nixlore.dev>
-References: <176839@nixpkgs.nixlore.dev> <176839.rc933522738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.protonvpn-nm-lib: 3.10.0 -> 3.11.0
+Date: Sat, 30 Jul 2022 19:10:25 +0000
+Message-ID: <176817.c1200279059@nixpkgs.nixlore.dev>
+In-Reply-To: <176817@nixpkgs.nixlore.dev>
+References: <176817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#discussion_r933853087
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176817#issuecomment-1200279059
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fxload/default.nix b/pkgs/os-specific/linux/fxload/default.nix
-> @@ -2,21 +2,13 @@
-> [...]
->    pname = "fxload";
-> -  version = "2002.04.11";
-> +  version = "unstable-2013-01-03";
->  
->    src = fetchurl {
-> -    url = "mirror://sourceforge/linux-hotplug/fxload-${lib.replaceStrings ["."] ["_"] version}.tar.gz";
-> -    sha256 = "1hql93bp3dxrv1p67nc63xsbqwljyynm997ysldrc3n9ifi6s48m";
-> +    url = "mirror://sourceforge/fx3load/fx3load.tgz";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-That's fair.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1046
