@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtbase: Fix build for aarch64-darwin
-Date: Fri, 29 Jul 2022 17:35:56 +0000
-Message-ID: <180327.merged.1659116156@nixpkgs.nixlore.dev>
-In-Reply-To: <180327@nixpkgs.nixlore.dev>
-References: <180327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalp: init at unstable-2022-03-15
+Date: Sat, 30 Jul 2022 02:57:59 +0000
+Message-ID: <180507.rc933722025@nixpkgs.nixlore.dev>
+In-Reply-To: <180507.rc931312758@nixpkgs.nixlore.dev>
+References: <180507@nixpkgs.nixlore.dev> <180507.rc931312758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180327
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180507#discussion_r933722025
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9cfb24af2d4f5778284ec441f9d6cf4c2b174f3d.
+> diff --git a/pkgs/applications/science/math/scalp/default.nix b/pkgs/applications/science/math/scalp/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "scalp";
+> +  version = "63";
+> +
+> +  src = fetchgit {
+> +    url = "https://digidev.digi.e-technik.uni-kassel.de/git/scalp.git";
+
+@SuperSandro2000 this needs your approval in order to move forward.
