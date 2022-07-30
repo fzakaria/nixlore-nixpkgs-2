@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mistune_2_0: 2.0.2 -> 2.0.4
-Date: Sat, 30 Jul 2022 18:49:07 +0000
-Message-ID: <184019.c1200275843@nixpkgs.nixlore.dev>
-In-Reply-To: <184019@nixpkgs.nixlore.dev>
-References: <184019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: always set flakeFlags
+Date: Sat, 30 Jul 2022 18:51:08 +0000
+Message-ID: <183600.r1056468996@nixpkgs.nixlore.dev>
+In-Reply-To: <183600@nixpkgs.nixlore.dev>
+References: <183600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184019#issuecomment-1200275843
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183600#pullrequestreview-1056468996
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.mistune_2_0
+Approved.
+
+Could also set it in the auto-detect section, but either seems fine to me.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
