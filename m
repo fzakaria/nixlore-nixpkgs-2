@@ -1,47 +1,68 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] phosh: 0.17 -> 0.21
-Date: Sat, 30 Jul 2022 06:09:52 +0000
-Message-ID: <183907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] phosh: 0.17.0 -> 0.20.0
+Date: Sat, 30 Jul 2022 06:09:53 +0000
+Message-ID: <183907.patch.f83a329eb1dd@nixpkgs.nixlore.dev>
+In-Reply-To: <183907@nixpkgs.nixlore.dev>
+References: <183907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183907/commits/f83a329eb1dd25a50e5be038d28dfbea098c5b42
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates:
-* Phosh to https://gitlab.gnome.org/World/Phosh/phosh/-/releases/v0.21.0
-* Phoc to https://gitlab.gnome.org/World/Phosh/phoc/-/tags/v0.21.0
-
-This PR also removes phoc's dependency on wlroots 0.14: https://github.com/NixOS/nixpkgs/issues/151311.
-
-Tested by running on Pinephone Pro.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183907
-base-commit: 4d38122a19cc3c415baf04b99906c8caa828a5fc
+ .../window-managers/phosh/default.nix          | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
+index 11a5c9b56cad..5bc0ce43eee6 100644
+--- a/pkgs/applications/window-managers/phosh/default.nix
++++ b/pkgs/applications/window-managers/phosh/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitLab
+-, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+@@ -32,7 +31,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "phosh";
+-  version = "0.17.0";
++  version = "0.20.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+@@ -41,7 +40,7 @@ stdenv.mkDerivation rec {
+     repo = pname;
+     rev = "v${version}";
+     fetchSubmodules = true; # including gvc and libcall-ui which are designated as subprojects
+-    sha256 = "sha256-o/0NJZo1EPpXguN/tkUc+/9XaVTQWaLGe+2pU0B91Cg=";
++    sha256 = "sha256-oC0qW64VA8EDzFUfac3I4N11SJPs2R0B5TjcvNhruzQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -85,19 +84,6 @@ stdenv.mkDerivation rec {
+ 
+   mesonFlags = [ "-Dsystemd=true" "-Dcompositor=${phoc}/bin/phoc" ];
+ 
+-  patches = [
+-    # build: Adjust to polkit version changes
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/World/Phosh/phosh/-/commit/16b46e295b86cbf1beaccf8218cf65ebb4b7a6f1.patch";
+-      sha256 = "sha256-Db1OEdiI1QBHGEBs1Coi7LTF9bCScdDgxmovpBdIY/g=";
+-    })
+-    # polkit-auth-agent: Scope cleanup function for PolkitAgentListener
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/World/Phosh/phosh/-/commit/b864653df50bfd8f34766fc6b37a3bf32cfbdfa4.patch";
+-      sha256 = "sha256-YCw3tGk94NAa6PPTmA1lCJVzzi9GC74BmvtTcvuHPh0=";
+-    })
+-  ];
+-
+   postPatch = ''
+     chmod +x build-aux/post_install.py
+     patchShebangs build-aux/post_install.py
