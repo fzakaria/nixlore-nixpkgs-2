@@ -1,27 +1,18 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "aiotter" <aiotter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dealii: init at 9.4.0
-Date: Sat, 30 Jul 2022 16:45:55 +0000
-Message-ID: <181948.rc933856739@nixpkgs.nixlore.dev>
-In-Reply-To: <181948.rc933809353@nixpkgs.nixlore.dev>
-References: <181948@nixpkgs.nixlore.dev> <181948.rc933809353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blesh: init at 2022-07-24
+Date: Sat, 30 Jul 2022 16:47:44 +0000
+Message-ID: <181963.c1200250392@nixpkgs.nixlore.dev>
+In-Reply-To: <181963@nixpkgs.nixlore.dev>
+References: <181963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181948#discussion_r933856739
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181963#issuecomment-1200250392
+X-GitHub-Login: aiotter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/dealii/default.nix b/pkgs/development/libraries/science/math/dealii/default.nix
-> @@ -0,0 +1,183 @@
-> [...]
-> +  doCheck = true;
-> +  preCheck = ''
-> +    export LD_LIBRARY_PATH=$(pwd)/lib:$LD_LIBRARY_PATH
-> +    export PATH=${mpi}/bin:$PATH
-> +  '';
-> +
-> +  passthru = {
-> +    mpi = if withMPI then mpi else null;
+@akinomyoga Thank you for your patch and review. I have confirmed that `make check` exits with no errors🎉
+I'll check your review and open another PR to fix what you pointed out. See you soon!
 
-Okay, will change it then!
+p.s. I'll fix the wiki after fixing `blesh-share`👍
