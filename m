@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oauth2-proxy: 7.2.1 -> 7.3.0
-Date: Sat, 30 Jul 2022 08:40:45 +0000
-Message-ID: <183675.c1200118056@nixpkgs.nixlore.dev>
-In-Reply-To: <183675@nixpkgs.nixlore.dev>
-References: <183675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godns: 2.8.5 -> 2.8.6
+Date: Sat, 30 Jul 2022 08:41:15 +0000
+Message-ID: <183901.merged.1659170475@nixpkgs.nixlore.dev>
+In-Reply-To: <183901@nixpkgs.nixlore.dev>
+References: <183901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183675#issuecomment-1200118056
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183901
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Merged into master as 1e7625f3851238e2010fbbeb0aa1fa03b7836e1b.
