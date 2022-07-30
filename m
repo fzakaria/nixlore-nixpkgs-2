@@ -1,39 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hatchling: 1.5.0 -> 1.6.0
-Date: Sat, 30 Jul 2022 10:19:10 +0000
-Message-ID: <183945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hatchling: 1.5.0 -> 1.6.0
+Date: Sat, 30 Jul 2022 10:19:11 +0000
+Message-ID: <183945.patch.ab9a97de6b5b@nixpkgs.nixlore.dev>
+In-Reply-To: <183945@nixpkgs.nixlore.dev>
+References: <183945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183945/commits/ab9a97de6b5b5138ad8f23d5a1534f0fda838acb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://hatch.pypa.io/dev/history/#hatchling-v1.6.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183945
-base-commit: 2ebaf53d611ff29ba18515026c929c5b4a9dc30d
+ pkgs/development/python-modules/hatchling/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
+index 684703e6b780..eedebeff3108 100644
+--- a/pkgs/development/python-modules/hatchling/default.nix
++++ b/pkgs/development/python-modules/hatchling/default.nix
+@@ -20,7 +20,7 @@
+ 
+ let
+   pname = "hatchling";
+-  version = "1.5.0";
++  version = "1.6.0";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -28,7 +28,7 @@ buildPythonPackage {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-nKQJpBFAzGYhZGgLeK3NO6d7I6lFmEvZlw0R/jjoajg=";
++    sha256 = "sha256-vW6FBd5RGsQhf/UJJ/bRhFSUYI5AHmOmK4MMMfthNUQ=";
+   };
+ 
+   # listed in backend/src/hatchling/ouroboros.py
