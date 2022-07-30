@@ -1,17 +1,30 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The protonvpn-cli reconnect service fails on start
-Date: Sat, 30 Jul 2022 18:12:32 +0000
-Message-ID: <182071.c1200268520@nixpkgs.nixlore.dev>
-In-Reply-To: <182071@nixpkgs.nixlore.dev>
-References: <182071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/k3s: add multi-node test, test basic flannel networking
+Date: Sat, 30 Jul 2022 18:59:20 +0000
+Message-ID: <182445.c1200277429@nixpkgs.nixlore.dev>
+In-Reply-To: <182445@nixpkgs.nixlore.dev>
+References: <182445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182071#issuecomment-1200268520
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182445#issuecomment-1200277429
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So at least I'm able to wrap the `dbus_daemon_reconnector.py` file into a script (which is working) that can be used for the service.
+Thanks for catching that @superherointj!
 
-The main issue I'm facing is that this service file is generated when you start a connection with any of the ProtonVPN services (be it CLI or GUI), not during the installation (which would be the preferred course of action). I know on the `protonvpn-nm-lib` code [where this service file is written](https://github.com/ProtonVPN/protonvpn-nm-lib/blob/6a3740fd38cbf21ee98073782b056c653550c568/protonvpn_nm_lib/core/dbus/dbus_reconnect.py#L35), but patching the ExecStart code is not working.
+It looks like I had an extra layer of function calls because I didn't have an `import` in `tests/k3s/default.nix`; actually `import`ing there makes the attributes be actual test derivations rather than functions that `nix build` doesn't evaluate.
+
+I've verified with what I've got now both:
+
+```
+$ nix-build -A k3s.passthru.tests.single-node
+$ nix build '.#k3s.passthru.tests.multi-node'
+```
+
+work as I'd expect.
+
+Want to double check this works like you'd expect now?
+
+For what it's worth, I modeled `tests/k3s/default.nix` off the `kubernetes` tests setup, and I clearly messed something up in trying to simplify down from the k8s ones since theirs worked fine. Just some bad refactoring on my part I think.
