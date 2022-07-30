@@ -1,41 +1,91 @@
-From: "sondr3" <sondr3@users.noreply.github.com>
+From: "Sondre Aasemoen" <sondre@eons.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: remove myself as maintainer
-Date: Sat, 30 Jul 2022 16:59:23 +0000
-Message-ID: <184009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: remove myself as maintainer
+Date: Sat, 30 Jul 2022 16:59:24 +0000
+Message-ID: <184009.patch.b17a7705cbd4@nixpkgs.nixlore.dev>
+In-Reply-To: <184009@nixpkgs.nixlore.dev>
+References: <184009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184009/commits/b17a7705cbd407f4061553f4ea84a2bc551f0cc8
 X-GitHub-Login: sondr3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I haven't used Nix/NixOS in over two years, and as such cannot maintain any of the packages I previously maintained. Cheers :slightly_smiling_face:
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184009
-base-commit: 6a956ae44ae27e994977da70e94b47a121f7401b
+ maintainers/maintainer-list.nix                          | 9 ---------
+ .../git-and-tools/git-ignore/default.nix                 | 2 +-
+ pkgs/development/python-modules/jsonlines/default.nix    | 2 +-
+ pkgs/development/tools/rust/cargo-outdated/default.nix   | 2 +-
+ pkgs/tools/system/jump/default.nix                       | 2 +-
+ 5 files changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index de936cdc9c1b..338202655e42 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12065,15 +12065,6 @@
+     githubId = 9720532;
+     name = "Sergei K";
+   };
+-  sondr3 = {
+-    email = "nilsen.sondre@gmail.com";
+-    github = "sondr3";
+-    githubId = 2280539;
+-    name = "Sondre Nilsen";
+-    keys = [{
+-      fingerprint = "0EC3 FA89 EFBA B421 F82E  40B0 2567 6BCB FFAD 76B1";
+-    }];
+-  };
+   sophrosyne = {
+     email = "joshuaortiz@tutanota.com";
+     github = "sophrosyne97";
+diff --git a/pkgs/applications/version-management/git-and-tools/git-ignore/default.nix b/pkgs/applications/version-management/git-and-tools/git-ignore/default.nix
+index 98da70a274e4..b6595a7278ea 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-ignore/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-ignore/default.nix
+@@ -31,6 +31,6 @@ buildRustPackage rec {
+     description = "Quickly and easily fetch .gitignore templates from gitignore.io";
+     homepage = "https://github.com/sondr3/git-ignore";
+     license = licenses.gpl3Plus;
+-    maintainers = [ maintainers.sondr3 ];
++    maintainers = [ ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/jsonlines/default.nix b/pkgs/development/python-modules/jsonlines/default.nix
+index 4892d72aae91..73e7d308ec4a 100644
+--- a/pkgs/development/python-modules/jsonlines/default.nix
++++ b/pkgs/development/python-modules/jsonlines/default.nix
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python library to simplify working with jsonlines and ndjson data";
+     homepage = "https://github.com/wbolster/jsonlines";
+-    maintainers = with maintainers; [ sondr3 ];
++    maintainers = with maintainers; [ ];
+     license = licenses.bsd3;
+   };
+ }
+diff --git a/pkgs/development/tools/rust/cargo-outdated/default.nix b/pkgs/development/tools/rust/cargo-outdated/default.nix
+index 2013f15d1e1a..8103229bb66a 100644
+--- a/pkgs/development/tools/rust/cargo-outdated/default.nix
++++ b/pkgs/development/tools/rust/cargo-outdated/default.nix
+@@ -33,6 +33,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/kbknapp/cargo-outdated";
+     changelog = "https://github.com/kbknapp/cargo-outdated/blob/${version}/CHANGELOG.md";
+     license = with licenses; [ asl20 /* or */ mit ];
+-    maintainers = with maintainers; [ sondr3 ivan ];
++    maintainers = with maintainers; [ ivan ];
+   };
+ }
+diff --git a/pkgs/tools/system/jump/default.nix b/pkgs/tools/system/jump/default.nix
+index 2f69f6a0ef6a..0061a3d7c88a 100644
+--- a/pkgs/tools/system/jump/default.nix
++++ b/pkgs/tools/system/jump/default.nix
+@@ -36,6 +36,6 @@ buildGoModule rec {
+     '';
+     homepage = "https://github.com/gsamokovarov/jump";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ sondr3 ];
++    maintainers = with maintainers; [ ];
+   };
+ }
