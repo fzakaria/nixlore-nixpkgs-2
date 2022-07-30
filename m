@@ -1,15 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {waifu2x,realcugan}-ncnn-vulkan: init at 20220419 and 20220318
-Date: Sat, 30 Jul 2022 20:05:50 +0000
-Message-ID: <182551.r1056473901@nixpkgs.nixlore.dev>
-In-Reply-To: <182551@nixpkgs.nixlore.dev>
-References: <182551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grpc: 1.47.0 -> 1.48.0
+Date: Sat, 30 Jul 2022 21:19:56 +0000
+Message-ID: <182157.r1056493408@nixpkgs.nixlore.dev>
+In-Reply-To: <182157@nixpkgs.nixlore.dev>
+References: <182157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182551#pullrequestreview-1056473901
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182157#pullrequestreview-1056493408
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: smancill <smancill@users.noreply.github.com>
