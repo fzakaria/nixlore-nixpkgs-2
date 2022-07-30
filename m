@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] free42: 3.0.9 -> 3.0.13
-Date: Sat, 30 Jul 2022 19:20:24 +0000
-Message-ID: <184029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] free42: 3.0.9 -> 3.0.13
+Date: Sat, 30 Jul 2022 19:20:25 +0000
+Message-ID: <184029.patch.fc813058f60a@nixpkgs.nixlore.dev>
+In-Reply-To: <184029@nixpkgs.nixlore.dev>
+References: <184029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184029/commits/fc813058f60a71fc3303221060297d4577b5c0c1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #184001.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit cc8cefb0a8e467a5b2233220358b5d841b91b22c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184029
-base-commit: b19560aa61d4e7a441547540e68d75e8d9d22e39
+ pkgs/applications/misc/free42/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/free42/default.nix b/pkgs/applications/misc/free42/default.nix
+index e793618f9d2d..08af45be5d48 100644
+--- a/pkgs/applications/misc/free42/default.nix
++++ b/pkgs/applications/misc/free42/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "free42";
+-  version = "3.0.9";
++  version = "3.0.13";
+ 
+   src = fetchFromGitHub {
+     owner = "thomasokken";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-ZSwqgHsfe9apyYZ1fkvDMnQxdNb9E8U1l9jvC9t693w=";
++    hash = "sha256-0CFDkGUV9dihshYbjc0JL0axBcW499mt13xxdfO31vg=";
+   };
+ 
+   nativeBuildInputs = [
