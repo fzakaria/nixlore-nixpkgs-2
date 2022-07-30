@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] rtsp-simple-server: 0.17.17 -> 0.19.3
-Date: Sat, 30 Jul 2022 15:38:45 +0000
-Message-ID: <183988.patch.f962b53b4bbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] nixos/headscale: only set oidc secret if not null
+Date: Sat, 30 Jul 2022 15:38:46 +0000
+Message-ID: <183988.patch.6c95e74ac341@nixpkgs.nixlore.dev>
 In-Reply-To: <183988@nixpkgs.nixlore.dev>
 References: <183988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183988/commits/f962b53b4bbb67e42292a082df02ecbe819c7ece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183988/commits/6c95e74ac341bb1273f0ec577fbd8001ea91636a
 X-GitHub-Login: CompEng0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/rtsp-simple-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/headscale.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/rtsp-simple-server/default.nix b/pkgs/servers/rtsp-simple-server/default.nix
-index b9ad0a3b5188..80cdf08ab906 100644
---- a/pkgs/servers/rtsp-simple-server/default.nix
-+++ b/pkgs/servers/rtsp-simple-server/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
+index 5b07beadb45f..d62b2bf9d7ca 100644
+--- a/nixos/modules/services/networking/headscale.nix
++++ b/nixos/modules/services/networking/headscale.nix
+@@ -434,7 +434,9 @@ in
+           export HEADSCALE_DB_PASS="$(head -n1 ${escapeShellArg cfg.database.passwordFile})"
+         ''}
  
- buildGoModule rec {
-   pname = "rtsp-simple-server";
--  version = "0.17.17";
-+  version = "0.19.3";
+-        export HEADSCALE_OIDC_CLIENT_SECRET="$(head -n1 ${escapeShellArg cfg.openIdConnect.clientSecretFile})"
++        ${optionalString (cfg.openIdConnect.clientSecretFile != null) ''
++          export HEADSCALE_OIDC_CLIENT_SECRET="$(head -n1 ${escapeShellArg cfg.openIdConnect.clientSecretFile})"
++        ''}
+         exec ${cfg.package}/bin/headscale serve
+       '';
  
-   src = fetchFromGitHub {
-     owner = "aler9";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-JHqD9/meOOqR5Uds03/YbhfTVm3QApM64oydB0VqTxM=";
-+    hash = "sha256-nIxh6mbpkM5vX0S2ze8ylfEP1B07/DaqjoF8jDirJb8=";
-   };
- 
--  vendorSha256 = "sha256-8ULyCg36yVSM2En82ZiB+CLak1vQPykgs/i2mNhgebg=";
-+  vendorSha256 = "sha256-zz2RLmljfOw5DtQuFkfS47yHq/bWMJzmmJf+PBlPJJQ=";
- 
-   # Tests need docker
-   doCheck = false;
