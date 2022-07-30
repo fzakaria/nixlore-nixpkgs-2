@@ -1,43 +1,63 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Revert "python3Packages.rx: 3.2.0 -> 4.0.4"
-Date: Sat, 30 Jul 2022 11:28:34 +0000
-Message-ID: <183952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "python3Packages.rx: 3.2.0 -> 4.0.4"
+Date: Sat, 30 Jul 2022 11:28:35 +0000
+Message-ID: <183952.patch.7bc2ac64896d@nixpkgs.nixlore.dev>
+In-Reply-To: <183952@nixpkgs.nixlore.dev>
+References: <183952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183952/commits/7bc2ac64896d80fe21a7288988271f500d4f5f99
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/ReactiveX/rxpy renamed the module name to `reactivex` effectively breaking dependent packages.
+https://github.com/ReactiveX/rxpy renamed the module name to `reactivex`
+effectively breaking dependent packages.
 
 This reverts commit eb885d30f983a78778220b10309f6d10b1295cde.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183952
-base-commit: b2c1806cfee2f19050aaf6ce9b6752b1a22e1097
+ .../development/python-modules/rx/default.nix | 22 ++++---------------
+ 1 file changed, 4 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rx/default.nix b/pkgs/development/python-modules/rx/default.nix
+index fc9cc3f172d9..5febbe9f9a9d 100644
+--- a/pkgs/development/python-modules/rx/default.nix
++++ b/pkgs/development/python-modules/rx/default.nix
+@@ -1,32 +1,18 @@
+-{ lib, fetchFromGitHub, buildPythonPackage
+-, pythonOlder
+-, poetry-core
+-, nose
+-, typing-extensions
+-}:
++{ lib, fetchFromGitHub, buildPythonPackage, pythonOlder, nose }:
+ 
+ buildPythonPackage rec {
+   pname = "rx";
+-  version = "4.0.4";
++  version = "3.2.0";
+   disabled = pythonOlder "3.6";
+-  format = "pyproject";
+ 
+   # There are no tests on the pypi source
+   src = fetchFromGitHub {
+     owner = "ReactiveX";
+     repo = "rxpy";
+-    rev = "refs/tags/v${version}";
+-    sha256 = "sha256-W1qYNbYV6Roz1GJtP/vpoPD6KigWaaQOWe1R5DZHlUw=";
++    rev = "v${version}";
++    sha256 = "159ln0c721rrdz0mqyl3zvv6qsry7ql7ddlpwpnxs9q15ik15mnj";
+   };
+ 
+-  nativeBuildInputs = [
+-    poetry-core
+-  ];
+-
+-  propagatedBuildInputs = [
+-    typing-extensions
+-  ];
+-
+   checkInputs = [ nose ];
+ 
+   # Some tests are nondeterministic. (`grep sleep -r tests`)
