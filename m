@@ -1,17 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plan9port: update darwin inputs
-Date: Sat, 30 Jul 2022 01:56:50 +0000
-Message-ID: <182352.c1200063817@nixpkgs.nixlore.dev>
-In-Reply-To: <182352@nixpkgs.nixlore.dev>
-References: <182352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grpc: 1.47.0 -> 1.48.0
+Date: Sat, 30 Jul 2022 04:21:35 +0000
+Message-ID: <182157.rc933735196@nixpkgs.nixlore.dev>
+In-Reply-To: <182157.rc925253918@nixpkgs.nixlore.dev>
+References: <182157@nixpkgs.nixlore.dev> <182157.rc925253918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182352#issuecomment-1200063817
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182157#discussion_r933735196
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes. But split it then push the first of those two, or both, to this branch? I'll assume the latter.
+> diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+> @@ -20,15 +20,15 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "grpc";
+> -  version = "1.47.0"; # N.B: if you change this, please update:
+> +  version = "1.48.0"; # N.B: if you change this, please update:
 
-We rarely ask for separate pull requests. In a github-like workflow it is easier to split a commit and force-push it.
+> unfortunately, there are no releases for `v1.48.0` https://pypi.org/project/grpcio-tools/ https://pypi.org/project/grpcio-status/
+
+They have been updated now.
