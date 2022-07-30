@@ -1,41 +1,100 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] make-initrd-ng: use goblin instead of shelling out to patchelf and friends
-Date: Sat, 30 Jul 2022 09:26:23 +0000
-Message-ID: <183941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] make-initrd-ng: rustfmt
+Date: Sat, 30 Jul 2022 09:26:24 +0000
+Message-ID: <183941.patch.1356441cb15f@nixpkgs.nixlore.dev>
+In-Reply-To: <183941@nixpkgs.nixlore.dev>
+References: <183941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941/commits/1356441cb15f623442dee51e3bb7d66f85eadcde
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Should be faster and also fix cross maybe?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183941
-base-commit: 3b7fa572e631c840d182738d3680df537e188347
+ .../kernel/make-initrd-ng/src/main.rs         | 37 ++++++++++++++-----
+ 1 file changed, 27 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/build-support/kernel/make-initrd-ng/src/main.rs b/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
+index 294c570a3741..32830ff4e795 100644
+--- a/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
++++ b/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
+@@ -3,7 +3,7 @@ use std::env;
+ use std::ffi::OsStr;
+ use std::fs;
+ use std::hash::Hash;
+-use std::io::{BufReader, BufRead, Error, ErrorKind};
++use std::io::{BufRead, BufReader, Error, ErrorKind};
+ use std::os::unix;
+ use std::path::{Component, Path, PathBuf};
+ use std::process::Command;
+@@ -39,14 +39,18 @@ impl<T: Clone + Eq + Hash> NonRepeatingQueue<T> {
+ }
+ 
+ fn patch_elf<S: AsRef<OsStr>, P: AsRef<OsStr>>(mode: S, path: P) -> Result<String, Error> {
+-    let output = Command::new("patchelf")
+-        .arg(&mode)
+-        .arg(&path)
+-        .output()?;
++    let output = Command::new("patchelf").arg(&mode).arg(&path).output()?;
+     if output.status.success() {
+         Ok(String::from_utf8(output.stdout).expect("Failed to parse output"))
+     } else {
+-        Err(Error::new(ErrorKind::Other, format!("failed: patchelf {:?} {:?}", OsStr::new(&mode), OsStr::new(&path))))
++        Err(Error::new(
++            ErrorKind::Other,
++            format!(
++                "failed: patchelf {:?} {:?}",
++                OsStr::new(&mode),
++                OsStr::new(&path)
++            ),
++        ))
+     }
+ }
+ 
+@@ -69,7 +73,11 @@ fn copy_file<P: AsRef<Path> + AsRef<OsStr>, S: AsRef<Path> + AsRef<OsStr>>(
+         queue.push_back(Box::from(Path::new(&interpreter_string.trim())));
+     }
+ 
+-    let rpath = rpath_string.trim().split(":").map(|p| Box::<Path>::from(Path::new(p))).collect::<Vec<_>>();
++    let rpath = rpath_string
++        .trim()
++        .split(":")
++        .map(|p| Box::<Path>::from(Path::new(p)))
++        .collect::<Vec<_>>();
+ 
+     for line in needed_string.lines() {
+         let mut found = false;
+@@ -85,7 +93,11 @@ fn copy_file<P: AsRef<Path> + AsRef<OsStr>, S: AsRef<Path> + AsRef<OsStr>>(
+         if !found {
+             // glibc makes it tricky to make this an error because
+             // none of the files have a useful rpath.
+-            println!("Warning: Couldn't satisfy dependency {} for {:?}", line, OsStr::new(&source));
++            println!(
++                "Warning: Couldn't satisfy dependency {} for {:?}",
++                line,
++                OsStr::new(&source)
++            );
+         }
+     }
+ 
+@@ -95,11 +107,16 @@ fn copy_file<P: AsRef<Path> + AsRef<OsStr>, S: AsRef<Path> + AsRef<OsStr>>(
+     fs::set_permissions(&target, permissions)?;
+ 
+     // Strip further than normal
+-    if !Command::new("strip").arg("--strip-all").arg(OsStr::new(&target)).output()?.status.success() {
++    if !Command::new("strip")
++        .arg("--strip-all")
++        .arg(OsStr::new(&target))
++        .output()?
++        .status
++        .success()
++    {
+         println!("{:?} was not successfully stripped.", OsStr::new(&target));
+     }
+ 
+-
+     Ok(())
+ }
+ 
