@@ -1,23 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-to-age: 1.0.1 -> 1.0.2
-Date: Sat, 30 Jul 2022 10:18:43 +0000
-Message-ID: <183931.r1056257980@nixpkgs.nixlore.dev>
-In-Reply-To: <183931@nixpkgs.nixlore.dev>
-References: <183931@nixpkgs.nixlore.dev>
+Subject: Re: build of pkgsCross.aarch64-multiplatform.openalSoft with pipewire fails
+Date: Sat, 30 Jul 2022 10:19:01 +0000
+Message-ID: <183774.c1200130243@nixpkgs.nixlore.dev>
+In-Reply-To: <183774@nixpkgs.nixlore.dev>
+References: <183774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183931#pullrequestreview-1056257980
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183774#issuecomment-1200130243
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 183931` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ssh-to-age
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+Yes, libc headers should not be included directly via `-I` flags. `gcc` wraps libc headers and filters out extras that pollute namespace. I would say it should never be included. It's already present via other means.
