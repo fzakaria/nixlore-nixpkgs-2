@@ -1,42 +1,69 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "Joel" <joel@joel.tokyo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-lsp-server: fix build
-Date: Sat, 30 Jul 2022 00:10:16 +0000
-Message-ID: <183862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] whatthepatch: init at 1.0.2
+Date: Sat, 30 Jul 2022 00:10:17 +0000
+Message-ID: <183862.patch.abf1d55e7eb4@nixpkgs.nixlore.dev>
+In-Reply-To: <183862@nixpkgs.nixlore.dev>
+References: <183862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183862/commits/abf1d55e7eb4b9daca3f5ee5f5f09263c5b22cd1
 X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- yapf tests were failing due to missing whatthepatch
-- disabled a test that was failing due to an incompatibility with numpy 1.23 (https://github.com/python-lsp/python-lsp-server/issues/243)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183862
-base-commit: b2544f1301520be456fc33d296e6c9a5f6126391
+ .../python-modules/whatthepatch/default.nix   | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/whatthepatch/default.nix
+
+diff --git a/pkgs/development/python-modules/whatthepatch/default.nix b/pkgs/development/python-modules/whatthepatch/default.nix
+new file mode 100644
+index 000000000000..9244e26520cd
+--- /dev/null
++++ b/pkgs/development/python-modules/whatthepatch/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "whatthepatch";
++  version = "1.0.2";
++
++  src = fetchFromGitHub {
++    owner = "cscorley";
++    repo = pname;
++    rev = version;
++    hash = "sha256-0l/Ebq7Js9sKFJ/RzkQ1aWEDCxt+COVd2qVnLSWwFx0=";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "whatthepatch" ];
++
++  meta = with lib; {
++    description = "Python library for both parsing and applying patch files";
++    homepage = "https://github.com/cscorley/whatthepatch";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jyooru ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 902d3b9be6fa..ba2de057719a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11353,6 +11353,8 @@ in {
+ 
+   wget = callPackage ../development/python-modules/wget { };
+ 
++  whatthepatch = callPackage ../development/python-modules/whatthepatch { };
++
+   wheel = callPackage ../development/python-modules/wheel { };
+ 
+   wheel-filename = callPackage ../development/python-modules/wheel-filename { };
