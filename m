@@ -1,20 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libp11: 0.4.11 -> 0.4.12
-Date: Sat, 30 Jul 2022 03:54:29 +0000
-Message-ID: <183489.c1200081836@nixpkgs.nixlore.dev>
-In-Reply-To: <183489@nixpkgs.nixlore.dev>
-References: <183489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptsd: 0.5 -> 0.5.1
+Date: Sat, 30 Jul 2022 04:54:50 +0000
+Message-ID: <183390.c1200089691@nixpkgs.nixlore.dev>
+In-Reply-To: <183390@nixpkgs.nixlore.dev>
+References: <183390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183489#issuecomment-1200081836
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183390#issuecomment-1200089691
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 183489` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- libp11
-- pam_p11
+(unable to test, no longer using Surface)
