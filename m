@@ -1,17 +1,19 @@
-From: "PanAeon" <PanAeon@users.noreply.github.com>
+From: "tmnvanderberg" <tmnvanderberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noisetorch: install desktop item
-Date: Sat, 30 Jul 2022 21:31:13 +0000
-Message-ID: <184022.r1056494046@nixpkgs.nixlore.dev>
-In-Reply-To: <184022@nixpkgs.nixlore.dev>
-References: <184022@nixpkgs.nixlore.dev>
+Subject: Re: error: selector 'glibc-locales' matches no derivations
+Date: Sat, 30 Jul 2022 21:35:11 +0000
+Message-ID: <183960.c1200297916@nixpkgs.nixlore.dev>
+In-Reply-To: <183960@nixpkgs.nixlore.dev>
+References: <183960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184022#pullrequestreview-1056494046
-X-GitHub-Login: PanAeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183960#issuecomment-1200297916
+X-GitHub-Login: tmnvanderberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://gist.github.com/tmnvanderberg/f55b51e4ab0cc8bc441e2e7317028eb3
 
-Reviewed-by: PanAeon <PanAeon@users.noreply.github.com>
+It's quite a dump.
+
+Rebooting doesn't help unfortunately.
