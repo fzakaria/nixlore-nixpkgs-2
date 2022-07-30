@@ -1,17 +1,15 @@
-From: "zoedsoupe" <zoedsoupe@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpacks: 0.1.7 -> 0.2.11
-Date: Sat, 30 Jul 2022 17:46:53 +0000
-Message-ID: <183575.r1056444118@nixpkgs.nixlore.dev>
-In-Reply-To: <183575@nixpkgs.nixlore.dev>
-References: <183575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] gftp: 2.8.0b -> 2.9.1b
+Date: Sat, 30 Jul 2022 18:11:34 +0000
+Message-ID: <184016.merged.1659204694@nixpkgs.nixlore.dev>
+In-Reply-To: <184016@nixpkgs.nixlore.dev>
+References: <184016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183575#pullrequestreview-1056444118
-X-GitHub-Login: zoedsoupe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184016
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zoedsoupe <zoedsoupe@users.noreply.github.com>
+Merged into release-22.05 as 48e760269215857628caa9e08eb14754cefd0c1a.
