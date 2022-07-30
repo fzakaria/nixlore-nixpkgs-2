@@ -1,33 +1,21 @@
-From: "Piotr Dobrowolski" <admin@tastycode.pl>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildFHSUserEnv: add /etc/alsa configuration symlink
-Date: Sat, 30 Jul 2022 11:31:59 +0000
-Message-ID: <183953.patch.ad957ac864f1@nixpkgs.nixlore.dev>
-In-Reply-To: <183953@nixpkgs.nixlore.dev>
-References: <183953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-rust: init at 3.1.0
+Date: Sat, 30 Jul 2022 11:32:15 +0000
+Message-ID: <183943.r1056294243@nixpkgs.nixlore.dev>
+In-Reply-To: <183943@nixpkgs.nixlore.dev>
+References: <183943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183953/commits/ad957ac864f18ff51e197772d955c52196196e89
-X-GitHub-Login: Informatic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183943#pullrequestreview-1056294243
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On hosts with pipewire alsa compatiblity set up, apropriate
-configuration is put into /etc/alsa. This was not symlinked into
-fhsuserenv, which broke alsa-only applications.
----
- pkgs/build-support/build-fhs-userenv/env.nix | 1 +
- 1 file changed, 1 insertion(+)
+Seems ok otherwise
 
-diff --git a/pkgs/build-support/build-fhs-userenv/env.nix b/pkgs/build-support/build-fhs-userenv/env.nix
-index 09457caecb86..ffab804900b1 100644
---- a/pkgs/build-support/build-fhs-userenv/env.nix
-+++ b/pkgs/build-support/build-fhs-userenv/env.nix
-@@ -121,6 +121,7 @@ let
- 
-       # symlink ALSA stuff
-       ln -s /host/etc/asound.conf asound.conf
-+      ln -s /host/etc/alsa alsa
- 
-       # symlink SSL certs
-       mkdir -p ssl
+Result of `nixpkgs-review pr 183943` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- protoc-gen-rust
