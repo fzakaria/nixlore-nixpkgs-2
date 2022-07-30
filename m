@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dealii: init at 9.4.0
-Date: Sat, 30 Jul 2022 16:42:35 +0000
-Message-ID: <181948.rc933856499@nixpkgs.nixlore.dev>
+Date: Sat, 30 Jul 2022 16:45:55 +0000
+Message-ID: <181948.rc933856739@nixpkgs.nixlore.dev>
 In-Reply-To: <181948.rc933809353@nixpkgs.nixlore.dev>
 References: <181948@nixpkgs.nixlore.dev> <181948.rc933809353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181948#discussion_r933856499
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181948#discussion_r933856739
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  passthru = {
 > +    mpi = if withMPI then mpi else null;
 
-yeah, thats nicer than having packages which are null.
+Okay, will change it then!
