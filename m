@@ -1,29 +1,15 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos: add mysql/mariadb user authentication module
-Date: Sat, 30 Jul 2022 18:33:34 +0000
-Message-ID: <183717.rc933875186@nixpkgs.nixlore.dev>
-In-Reply-To: <183717.rc933448786@nixpkgs.nixlore.dev>
-References: <183717@nixpkgs.nixlore.dev> <183717.rc933448786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gifski: 1.6.4 -> 1.7.0
+Date: Sat, 30 Jul 2022 18:34:22 +0000
+Message-ID: <183958.merged.1659206062@nixpkgs.nixlore.dev>
+In-Reply-To: <183958@nixpkgs.nixlore.dev>
+References: <183958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183717#discussion_r933875186
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183958
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/mysql.nix b/nixos/modules/config/mysql.nix
-> @@ -0,0 +1,485 @@
-> [...]
-> +            };
-> +            userColumn = mkOption {
-> +              type = types.str;
-> +              example = "username";
-> +              description = "The name of the column that contains a unix login name.";
-> +            };
-> +            passwordColumn = mkOption {
-> +              type = types.str;
-
-Again: that is not a password. It is just the name of the column in the users table of the database which _stores_ the passwords.
-
-So the content of this option is just a column name and this is not critical in my opinion.
+Merged into master as 82c86c38e515c474be181ca0ed15c05229c73d4c.
