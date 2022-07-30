@@ -1,19 +1,43 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: always set flakeFlags
-Date: Sat, 30 Jul 2022 18:51:08 +0000
-Message-ID: <183600.r1056468996@nixpkgs.nixlore.dev>
-In-Reply-To: <183600@nixpkgs.nixlore.dev>
-References: <183600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] noisetorch: install desktop item
+Date: Sat, 30 Jul 2022 18:57:58 +0000
+Message-ID: <184022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183600#pullrequestreview-1056468996
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184022
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-Could also set it in the auto-detect section, but either seems fine to me.
+When a user installs noisetorch via `environment.systemPackages = [ pkgs.noisetorch ];` or `home.packages = [ pkgs.noisetorch ];` it still does not show in the menu of a desktop environment.
+when checking for the reason i recognized that its due not having the `.desktop` copied to the derivation.
+When checking how `copyDesktopItems` actually works it seems that it should load desktop items from `desktopItems`. As there is no other package in nixpkgs which does call that hook directly or does set the corresponding variable `desktopItems` with a predefined desktop item, this PR changes the package back to use `install` to copy the `.desktop` to the right position
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184022
+base-commit: 82c86c38e515c474be181ca0ed15c05229c73d4c
