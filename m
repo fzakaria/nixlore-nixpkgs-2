@@ -1,136 +1,127 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] fvwm: rename nixos module to fvwm2
-Date: Sat, 30 Jul 2022 00:16:10 +0000
-Message-ID: <183863.patch.cf8765dddb4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] fvwm3: init at 1.0.4
+Date: Sat, 30 Jul 2022 00:16:11 +0000
+Message-ID: <183863.patch.f86672c6c0e1@nixpkgs.nixlore.dev>
 In-Reply-To: <183863@nixpkgs.nixlore.dev>
 References: <183863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183863/commits/cf8765dddb4e9808922ce6fb18f1be4c19473dfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183863/commits/f86672c6c0e17db73a01df9219a197d54fb2ee79
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2617a006997e27275b85f7b6bb3e0f40a9305b23)
+(cherry picked from commit cd43f8b8bd9217f2effa4f475ade3809f26e76d4)
 ---
- .../services/x11/window-managers/default.nix  |  2 +-
- .../services/x11/window-managers/fvwm.nix     | 41 ----------------
- .../services/x11/window-managers/fvwm2.nix    | 47 +++++++++++++++++++
- 3 files changed, 48 insertions(+), 42 deletions(-)
- delete mode 100644 nixos/modules/services/x11/window-managers/fvwm.nix
- create mode 100644 nixos/modules/services/x11/window-managers/fvwm2.nix
+ pkgs/applications/window-managers/fvwm/3.nix | 88 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  1 +
+ 2 files changed, 89 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/fvwm/3.nix
 
-diff --git a/nixos/modules/services/x11/window-managers/default.nix b/nixos/modules/services/x11/window-managers/default.nix
-index d71738ea633f..5d4ddf0c2804 100644
---- a/nixos/modules/services/x11/window-managers/default.nix
-+++ b/nixos/modules/services/x11/window-managers/default.nix
-@@ -19,7 +19,7 @@ in
-     ./evilwm.nix
-     ./exwm.nix
-     ./fluxbox.nix
--    ./fvwm.nix
-+    ./fvwm2.nix
-     ./herbstluftwm.nix
-     ./i3.nix
-     ./jwm.nix
-diff --git a/nixos/modules/services/x11/window-managers/fvwm.nix b/nixos/modules/services/x11/window-managers/fvwm.nix
-deleted file mode 100644
-index e283886ecc40..000000000000
---- a/nixos/modules/services/x11/window-managers/fvwm.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{ config, lib, pkgs, ... }:
--
--with lib;
--
--let
--  cfg = config.services.xserver.windowManager.fvwm;
--  fvwm = pkgs.fvwm.override { enableGestures = cfg.gestures; };
--in
--
--{
--
--  ###### interface
--
--  options = {
--    services.xserver.windowManager.fvwm = {
--      enable = mkEnableOption "Fvwm window manager";
--
--      gestures = mkOption {
--        default = false;
--        type = types.bool;
--        description = "Whether or not to enable libstroke for gesture support";
--      };
--    };
--  };
--
--
--  ###### implementation
--
--  config = mkIf cfg.enable {
--    services.xserver.windowManager.session = singleton
--      { name = "fvwm";
--        start =
--          ''
--            ${fvwm}/bin/fvwm &
--            waitPID=$!
--          '';
--      };
--
--    environment.systemPackages = [ fvwm ];
--  };
--}
-diff --git a/nixos/modules/services/x11/window-managers/fvwm2.nix b/nixos/modules/services/x11/window-managers/fvwm2.nix
+diff --git a/pkgs/applications/window-managers/fvwm/3.nix b/pkgs/applications/window-managers/fvwm/3.nix
 new file mode 100644
-index 000000000000..909b3a475a9c
+index 000000000000..f3862f9ac0d8
 --- /dev/null
-+++ b/nixos/modules/services/x11/window-managers/fvwm2.nix
-@@ -0,0 +1,47 @@
-+{ config, lib, pkgs, ... }:
++++ b/pkgs/applications/window-managers/fvwm/3.nix
+@@ -0,0 +1,88 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, asciidoctor
++, autoreconfHook
++, cairo
++, fontconfig
++, freetype
++, fribidi
++, imlib
++, libSM
++, libX11
++, libXcursor
++, libXft
++, libXi
++, libXinerama
++, libXpm
++, libXrandr
++, libXt
++, libevent
++, libintl
++, libpng
++, librsvg
++, libstroke
++, libxslt
++, perl
++, pkg-config
++, python3
++, readline
++, sharutils
++}:
 +
-+with lib;
++stdenv.mkDerivation (finalAttrs: {
++  pname = "fvwm3";
++  version = "1.0.4";
 +
-+let
-+  cfg = config.services.xserver.windowManager.fvwm2;
-+  fvwm2 = pkgs.fvwm2.override { enableGestures = cfg.gestures; };
-+in
++  src = fetchFromGitHub {
++    owner = "fvwmorg";
++    repo = "fvwm3";
++    rev = finalAttrs.version;
++    hash = "sha256-ByMSX4nwXkp+ly39C2+cYy3e9B0vnGcJlyIiS7V6zoI=";
++  };
 +
-+{
-+
-+  imports = [
-+    (mkRenamedOptionModule
-+      [ "services" "xserver" "windowManager" "fvwm" ]
-+      [ "services" "xserver" "windowManager" "fvwm2" ])
++  nativeBuildInputs = [
++    autoreconfHook
++    asciidoctor
++    pkg-config
 +  ];
 +
-+  ###### interface
++  buildInputs = [
++    cairo
++    fontconfig
++    freetype
++    fribidi
++    imlib
++    libSM
++    libX11
++    libXcursor
++    libXft
++    libXi
++    libXinerama
++    libXpm
++    libXrandr
++    libXt
++    libevent
++    libintl
++    libpng
++    librsvg
++    libstroke
++    libxslt
++    perl
++    python3
++    readline
++    sharutils
++  ];
 +
-+  options = {
-+    services.xserver.windowManager.fvwm2 = {
-+      enable = mkEnableOption "Fvwm2 window manager";
++  configureFlags = [
++    "--enable-mandoc"
++  ];
 +
-+      gestures = mkOption {
-+        default = false;
-+        type = types.bool;
-+        description = "Whether or not to enable libstroke for gesture support";
-+      };
-+    };
++  meta = with lib; {
++    homepage = "http://fvwm.org";
++    description = "A multiple large virtual desktop window manager - Version 3";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
++    inherit (libX11.meta) platforms;
 +  };
-+
-+
-+  ###### implementation
-+
-+  config = mkIf cfg.enable {
-+    services.xserver.windowManager.session = singleton
-+      { name = "fvwm2";
-+        start =
-+          ''
-+            ${fvwm2}/bin/fvwm &
-+            waitPID=$!
-+          '';
-+      };
-+
-+    environment.systemPackages = [ fvwm2 ];
-+  };
-+}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b012e69a98a4..e73b55b492b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26323,6 +26323,7 @@ with pkgs;
+ 
+   fvwm = fvwm2;
+   fvwm2 = callPackage ../applications/window-managers/fvwm/2.6.nix { };
++  fvwm3 = callPackage ../applications/window-managers/fvwm/3.nix { };
+ 
+   ganttproject-bin = callPackage ../applications/misc/ganttproject-bin { };
+ 
