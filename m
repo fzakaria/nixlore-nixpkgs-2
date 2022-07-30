@@ -1,42 +1,44 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] peertube: 4.2.1 -> 4.2.2
-Date: Sat, 30 Jul 2022 16:50:17 +0000
-Message-ID: <184003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] peertube: 4.2.1 -> 4.2.2
+Date: Sat, 30 Jul 2022 16:50:18 +0000
+Message-ID: <184003.patch.4344950312ae@nixpkgs.nixlore.dev>
+In-Reply-To: <184003@nixpkgs.nixlore.dev>
+References: <184003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184003/commits/4344950312ae0b0775efdd112412b787a1c73bb2
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update peertube to 4.2.2
-
-cc @marsam @mohe2015 @immae
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184003
-base-commit: 7e5ce549220729d6a3ebe08c5a6a0325be7a8641
+ pkgs/servers/peertube/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
+index f4a80cbe26f6..6b94fec15384 100644
+--- a/pkgs/servers/peertube/default.nix
++++ b/pkgs/servers/peertube/default.nix
+@@ -6,18 +6,18 @@ let
+     if stdenv.hostPlatform.system == "x86_64-linux" then "linux-x64"
+     else throw "Unsupported architecture: ${stdenv.hostPlatform.system}";
+ 
+-  version = "4.2.1";
++  version = "4.2.2";
+ 
+   source = fetchFromGitHub {
+     owner = "Chocobozzz";
+     repo = "PeerTube";
+     rev = "v${version}";
+-    sha256 = "sha256-bb22/GidSPaRtvbht6FzVqTGzzNDYgBdHqHGnzA1Iy0=";
++    sha256 = "sha256-q6wSk5AO91Z6dw5MgpO7QTAlA8Q5Xx1CboBr7SElVUA=";
+   };
+ 
+   yarnOfflineCacheServer = fetchYarnDeps {
+     yarnLock = "${source}/yarn.lock";
+-    sha256 = "sha256-7fYQ4YS92XbzeI7nwpQfI2reDp6EiDgncK5YGSWzHF0=";
++    sha256 = "sha256-MMsxh20jcbW4YYsJyoupKbT9+Xa1BWZAmYHoj2/t+LM=";
+   };
+ 
+   yarnOfflineCacheTools = fetchYarnDeps {
