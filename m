@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "max-wittig" <max-wittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.duecredit: Enable more tests
-Date: Sat, 30 Jul 2022 08:05:12 +0000
-Message-ID: <183211.merged.1659168312@nixpkgs.nixlore.dev>
-In-Reply-To: <183211@nixpkgs.nixlore.dev>
-References: <183211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 15.2.0 -> 15.2.1
+Date: Sat, 30 Jul 2022 08:22:02 +0000
+Message-ID: <183282.c1200115709@nixpkgs.nixlore.dev>
+In-Reply-To: <183282@nixpkgs.nixlore.dev>
+References: <183282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183211
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183282#issuecomment-1200115709
+X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5709ef33c6ad9c29a10462ab6afd640f793b14ae.
+@yayayayaka I still don't understand why it worked without modifying the hashes. Isn't that like a security issue, if it just accepts the old hashes and the new version?
