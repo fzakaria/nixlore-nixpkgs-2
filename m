@@ -1,39 +1,83 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes-helmPlugins.helm-cm-push: init at 0.10.3
-Date: Sat, 30 Jul 2022 10:32:32 +0000
-Message-ID: <183946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes-helmPlugins.helm-push: init at 0.10.3
+Date: Sat, 30 Jul 2022 10:32:33 +0000
+Message-ID: <183946.patch.11a6b7ea4a16@nixpkgs.nixlore.dev>
+In-Reply-To: <183946@nixpkgs.nixlore.dev>
+References: <183946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183946/commits/11a6b7ea4a1681c0c9713f075c4c10c7cca6d201
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/183946
-base-commit: 91706b1a3f9c4decef07a54a7b0c5bf06cdfcf80
+ .../cluster/helm/plugins/default.nix          |  2 +
+ .../cluster/helm/plugins/helm-cm-push.nix     | 44 +++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/helm/plugins/helm-cm-push.nix
+
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/default.nix b/pkgs/applications/networking/cluster/helm/plugins/default.nix
+index 342fd9e686a2..16fceff4ee1a 100644
+--- a/pkgs/applications/networking/cluster/helm/plugins/default.nix
++++ b/pkgs/applications/networking/cluster/helm/plugins/default.nix
+@@ -6,6 +6,8 @@
+ 
+   helm-git = callPackage ./helm-git.nix { };
+ 
++  helm-cm-push = callPackage ./helm-cm-push.nix { };
++
+   helm-s3 = callPackage ./helm-s3.nix { };
+ 
+   helm-secrets = callPackage ./helm-secrets.nix { };
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-cm-push.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-cm-push.nix
+new file mode 100644
+index 000000000000..f54d2b332f27
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/helm/plugins/helm-cm-push.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "helm-cm-push";
++  version = "0.10.3";
++
++  src = fetchFromGitHub {
++    owner = "chartmuseum";
++    repo = "helm-push";
++    rev = "v${version}";
++    hash = "sha256-GyVhjCosVaUS1DtztztFxKuuRlUdxlsOP4/QMQ7+TaU=";
++  };
++
++  vendorSha256 = "sha256-9LhokpQrREmcyBqwb33BSMyG8z7IAsl9NtE3B631PnM=";
++
++  subPackage = [ "cmd/helm-cm-push" ];
++
++  # Remove hooks.
++  postPatch = ''
++    sed -e '/^hooks:/,+2 d' -i plugin.yaml
++  '';
++
++  CGO_ENABLED = 0;
++
++  ldflags = [ "-s" "-w" ];
++
++  postInstall = ''
++    install -Dm644 plugin.yaml $out/helm-cm-push/plugin.yaml
++    mv $out/bin $out/helm-cm-push
++  '';
++
++  # Tests require the ChartMuseum service.
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Helm plugin to push chart package to ChartMuseum";
++    homepage = "https://github.com/chartmuseum/helm-push";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ azahi ];
++  };
++}
