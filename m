@@ -1,27 +1,15 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-rust: init at 3.1.0
-Date: Sat, 30 Jul 2022 12:27:24 +0000
-Message-ID: <183943.rc933800011@nixpkgs.nixlore.dev>
-In-Reply-To: <183943.rc933794797@nixpkgs.nixlore.dev>
-References: <183943@nixpkgs.nixlore.dev> <183943.rc933794797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtsp-simple-server: 0.17.17 -> 0.19.3
+Date: Sat, 30 Jul 2022 12:31:51 +0000
+Message-ID: <183823.merged.1659184311@nixpkgs.nixlore.dev>
+In-Reply-To: <183823@nixpkgs.nixlore.dev>
+References: <183823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183943#discussion_r933800011
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183823
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/protoc-gen-rust/default.nix b/pkgs/development/tools/protoc-gen-rust/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  doCheck = true;
-> +
-> +  meta = with lib; {
-> +    description = "Protobuf plugin for generating Rust code";
-> +    homepage = "https://github.com/stepancheg/rust-protobuf";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ lucperkins ];
-> +    mainProgram = "dapr";
-
-Ah, derp. Fixed!
+Merged into master as adc0ce4b6fb98554f671780497b883659673fa8d.
