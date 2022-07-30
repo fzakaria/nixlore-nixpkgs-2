@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windows.mingw_w64: enable stripping
-Date: Sat, 30 Jul 2022 21:09:47 +0000
-Message-ID: <183484.merged.1659215387@nixpkgs.nixlore.dev>
-In-Reply-To: <183484@nixpkgs.nixlore.dev>
-References: <183484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: add vendorHash
+Date: Sat, 30 Jul 2022 23:14:28 +0000
+Message-ID: <183520.c1200310778@nixpkgs.nixlore.dev>
+In-Reply-To: <183520@nixpkgs.nixlore.dev>
+References: <183520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183484
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183520#issuecomment-1200310778
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d3a9a89ea71eee344062067a0daf930e67333ec0.
+Can you squash all the commits except for f822b5c63d7872b6ce4dca6bd100335d05924f98 please?
