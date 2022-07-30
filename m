@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnumake: unconditionally disable guileSupport on bootstrap
-Date: Sat, 30 Jul 2022 15:11:49 +0000
-Message-ID: <181536.c1200213770@nixpkgs.nixlore.dev>
-In-Reply-To: <181536@nixpkgs.nixlore.dev>
-References: <181536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oddjob: init at 0.34.7
+Date: Sat, 30 Jul 2022 20:27:37 +0000
+Message-ID: <181366.c1200288859@nixpkgs.nixlore.dev>
+In-Reply-To: <181366@nixpkgs.nixlore.dev>
+References: <181366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181536#issuecomment-1200213770
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181366#issuecomment-1200288859
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 , WDYT? How should `override` be inhibited for such cases?
+Bump for visibility. Waiting on this for realmd
