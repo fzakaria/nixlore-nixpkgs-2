@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] openmsx: 17.0 -> 18.0
-Date: Sat, 30 Jul 2022 20:59:10 +0000
-Message-ID: <183875.merged.1659214750@nixpkgs.nixlore.dev>
-In-Reply-To: <183875@nixpkgs.nixlore.dev>
-References: <183875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkSSLCert: 2.35.0 -> 2.36.0
+Date: Sat, 30 Jul 2022 21:00:08 +0000
+Message-ID: <183979.r1056492257@nixpkgs.nixlore.dev>
+In-Reply-To: <183979@nixpkgs.nixlore.dev>
+References: <183979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183875
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183979#pullrequestreview-1056492257
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 783f4c48770a687158ae5b9fe57e446335126ebd.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
