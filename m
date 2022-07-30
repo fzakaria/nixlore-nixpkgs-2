@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "munyari" <munyari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: drop myself as maintainer
-Date: Sat, 30 Jul 2022 12:22:25 +0000
-Message-ID: <183959.merged.1659183745@nixpkgs.nixlore.dev>
-In-Reply-To: <183959@nixpkgs.nixlore.dev>
-References: <183959@nixpkgs.nixlore.dev>
+Subject: Re: Login screen blanks out on fresh install - Framework Intel 12 Gen
+Date: Sat, 30 Jul 2022 12:23:50 +0000
+Message-ID: <183955.c1200148484@nixpkgs.nixlore.dev>
+In-Reply-To: <183955@nixpkgs.nixlore.dev>
+References: <183955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183959
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183955#issuecomment-1200148484
+X-GitHub-Login: munyari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3207d8412f4b682684d545069a17f5917da353b1.
+I've also posted about this on the framework forum https://community.frame.work/t/nixos-login-screen-blanks-out-on-fresh-install-framework-intel-12-gen/20747
