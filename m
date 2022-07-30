@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/i18n: don't build all supportedLocales by default
-Date: Sat, 30 Jul 2022 18:48:07 +0000
-Message-ID: <177318.c1200275673@nixpkgs.nixlore.dev>
-In-Reply-To: <177318@nixpkgs.nixlore.dev>
-References: <177318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] protonvpn-gui: 1.9.0 -> 1.10.0
+Date: Sat, 30 Jul 2022 19:10:26 +0000
+Message-ID: <177312.c1200279060@nixpkgs.nixlore.dev>
+In-Reply-To: <177312@nixpkgs.nixlore.dev>
+References: <177312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177318#issuecomment-1200275673
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177312#issuecomment-1200279060
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another issue https://github.com/NixOS/nixpkgs/issues/183960
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1046
