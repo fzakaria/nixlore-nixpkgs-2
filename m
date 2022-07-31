@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] pandoc-tablenos: add setuptools to nativeBuildInputs
-Date: Sun, 31 Jul 2022 02:14:43 +0000
-Message-ID: <184061.patch.689dc2633115@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] pass2csv: add setuptools to nativeBuildInputs
+Date: Sun, 31 Jul 2022 02:14:44 +0000
+Message-ID: <184061.patch.532dc1474383@nixpkgs.nixlore.dev>
 In-Reply-To: <184061@nixpkgs.nixlore.dev>
 References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/689dc2633115105bc63b670ac000d6a10f0b1468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/532dc1474383cdd99ab52b8c25d7ef86ee0fb6e9
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/pandoc-tablenos/default.nix | 5 +++++
+ pkgs/tools/security/pass2csv/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/misc/pandoc-tablenos/default.nix b/pkgs/tools/misc/pandoc-tablenos/default.nix
-index f3d67826a454..e1fb785a7a9f 100644
---- a/pkgs/tools/misc/pandoc-tablenos/default.nix
-+++ b/pkgs/tools/misc/pandoc-tablenos/default.nix
+diff --git a/pkgs/tools/security/pass2csv/default.nix b/pkgs/tools/security/pass2csv/default.nix
+index 1817d63f1ee6..2e48f541ca84 100644
+--- a/pkgs/tools/security/pass2csv/default.nix
++++ b/pkgs/tools/security/pass2csv/default.nix
 @@ -2,6 +2,7 @@
- , fetchFromGitHub
+ , fetchPypi
  , lib
- , pandoc-xnos
+ , python-gnupg
 +, setuptools
  }:
  
  buildPythonApplication rec {
-@@ -16,6 +17,10 @@ buildPythonApplication rec {
-     sha256 = "sha256-FwzsRziY3PoySo9hIFuLw6tOO9oQij6oQEyoY8HgnII=";
+@@ -14,6 +15,10 @@ buildPythonApplication rec {
+     sha256 = "03a11bd0b0905737f4adb21d87aa1653d84cc1d9b5dcfdfb8a29092245d65db8";
    };
  
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
-   propagatedBuildInputs = [ pandoc-xnos ];
- 
-   # Different pandoc executables are not available
+   propagatedBuildInputs = [
+     python-gnupg
+   ];
