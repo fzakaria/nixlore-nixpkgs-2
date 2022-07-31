@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keyd: 2.4.1 -> 2.4.2
-Date: Sun, 31 Jul 2022 16:42:16 +0000
-Message-ID: <184264.patch.183f05a33121@nixpkgs.nixlore.dev>
-In-Reply-To: <184264@nixpkgs.nixlore.dev>
-References: <184264@nixpkgs.nixlore.dev>
+Subject: exiv2: build failure on aarch64-darwin since 2021
+Date: Sun, 31 Jul 2022 16:43:33 +0000
+Message-ID: <184265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184264/commits/183f05a331215542dd5f3cbe3454517d2abc375b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184265
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/keyd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix build nixpkgs#exiv2`
 
-diff --git a/pkgs/tools/inputmethods/keyd/default.nix b/pkgs/tools/inputmethods/keyd/default.nix
-index a2ff8c4b10c2..0e323ffeb102 100644
---- a/pkgs/tools/inputmethods/keyd/default.nix
-+++ b/pkgs/tools/inputmethods/keyd/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "keyd";
--  version = "2.4.1";
-+  version = "2.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "rvaiya";
-     repo = "keyd";
-     rev = "v" + version;
--    hash = "sha256-p0f8iGT4QtyWAnlcG4SfOhD94ySNNkQrnVjnGCmQwAk=";
-+    hash = "sha256-QWr+xog16MmybhQlEWbskYa/dypb9Ld54MOdobTbyMo=";
-   };
- 
-   postPatch = ''
+### Build log
+
+```
+======================================================================
+FAIL: test_run (bugfixes.redmine.test_issue_683.PercentABrokenInRename)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/nix-build-exiv2-0.27.5.drv-0/source/tests/bugfixes/redmine/test_issue_683.py", line 26, in tearDown
+    self.assertTrue(os.path.exists(self.new_file))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 266 tests in 22.655s
+```
+
+See [Hydra](https://hydra.nixos.org/job/nixpkgs/staging-next/exiv2.aarch64-darwin/all?page=6).
+
+### Additional context
+
+- Adding `rm -f ../tests/bugfixes/redmine/test_issue_683.py` in `preCheck` fixes the build on my machine.
+- Broken since #127172.
+
+### Notify maintainers
+
+@paperdigits
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/184265
