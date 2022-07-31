@@ -1,29 +1,29 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.PowerShell: init at 2022.7.2
-Date: Sun, 31 Jul 2022 14:22:20 +0000
-Message-ID: <182817.rc933994568@nixpkgs.nixlore.dev>
-In-Reply-To: <182817.patch.fbf4f7dcc072@nixpkgs.nixlore.dev>
-References: <182817@nixpkgs.nixlore.dev> <182817.patch.fbf4f7dcc072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ssl: 0.5.10 -> 0.5.11
+Date: Sun, 31 Jul 2022 16:05:09 +0000
+Message-ID: <182758.rc934007342@nixpkgs.nixlore.dev>
+In-Reply-To: <182758.patch.95ba3d1e69e4@nixpkgs.nixlore.dev>
+References: <182758@nixpkgs.nixlore.dev> <182758.patch.95ba3d1e69e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182817#discussion_r933994568
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182758#discussion_r934007342
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -1674,6 +1674,22 @@ let
+> diff --git a/pkgs/development/ocaml-modules/ssl/default.nix b/pkgs/development/ocaml-modules/ssl/default.nix
+> @@ -1,30 +1,38 @@
 > [...]
-> +        mktplcRef = {
-> +          name = "PowerShell";
-> +          publisher = "ms-vscode";
-> +          version = "2022.6.3";
-> +          sha256 = "sha256-P8kakmpT3yAkKFroKttiLOV7PneOIoQOEtwImPIDHQY=";
-> +        };
-> +        meta = {
-> +          description = "PowerShell Language Support for Visual Studio Code.";
+>  
+> -  useDune2 = true;
+>    nativeBuildInputs = [ pkg-config ];
+>    buildInputs = [ dune-configurator ];
+> -  propagatedBuildInputs = [openssl];
+> +  propagatedBuildInputs = [ openssl ];
+> +
+> +  doCheck = true;
 
 ```suggestion
-          description = "PowerShell Language Support for Visual Studio Code";
+  doCheck = lib.versionAtLeast ocaml.version "4.06";
 ```
