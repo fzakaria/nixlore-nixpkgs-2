@@ -1,31 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] mitmproxy: disable failign test
-Date: Sun, 31 Jul 2022 02:14:38 +0000
-Message-ID: <184061.patch.79e7f221541e@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] pandoc-eqnos: add setuptools to nativeBuildInputs
+Date: Sun, 31 Jul 2022 02:14:39 +0000
+Message-ID: <184061.patch.55ae38c05aa3@nixpkgs.nixlore.dev>
 In-Reply-To: <184061@nixpkgs.nixlore.dev>
 References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/79e7f221541e31c82185beeb04cb9ebb5c7994c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/55ae38c05aa3549fc4cf073a2c771b66f4cfb8c6
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mitmproxy/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/misc/pandoc-eqnos/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-index 1b89d73864b0..4b4cf1315b5f 100644
---- a/pkgs/development/python-modules/mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy/default.nix
-@@ -117,6 +117,8 @@ buildPythonPackage rec {
-     "test_integration"
-     "test_contentview_flowview"
-     "test_flowview"
-+    # ValueError: Exceeds the limit (4300) for integer string conversion
-+    "test_roundtrip_big_integer"
-   ];
-   dontUsePytestXdist = true;
+diff --git a/pkgs/tools/misc/pandoc-eqnos/default.nix b/pkgs/tools/misc/pandoc-eqnos/default.nix
+index 310826c35b06..d808060fc23a 100644
+--- a/pkgs/tools/misc/pandoc-eqnos/default.nix
++++ b/pkgs/tools/misc/pandoc-eqnos/default.nix
+@@ -2,6 +2,7 @@
+ , fetchFromGitHub
+ , lib
+ , pandoc-xnos
++, setuptools
+ }:
  
+ buildPythonApplication rec {
+@@ -16,6 +17,10 @@ buildPythonApplication rec {
+     sha256 = "sha256-7GQdfGHhtQs6LZK+ZyMmcPSkoFfBWmATTMejMiFcS7Y=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [ pandoc-xnos ];
+ 
+   # Different pandoc executables are not available
