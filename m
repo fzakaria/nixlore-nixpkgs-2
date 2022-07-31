@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libshout: 2.4.5 -> 2.4.6
-Date: Sun, 31 Jul 2022 21:51:12 +0000
-Message-ID: <184351.patch.2c241721b18a@nixpkgs.nixlore.dev>
-In-Reply-To: <184351@nixpkgs.nixlore.dev>
-References: <184351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ghdl: use gnat11 to unbreak build
+Date: Sun, 31 Jul 2022 22:02:09 +0000
+Message-ID: <184352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184351/commits/2c241721b18af3d91b9d7a4a08a869758ccf8ae8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184352
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libshout/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libshout/default.nix b/pkgs/development/libraries/libshout/default.nix
-index 400c9b25f78c..75fc2afbf187 100644
---- a/pkgs/development/libraries/libshout/default.nix
-+++ b/pkgs/development/libraries/libshout/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libshout";
--  version = "2.4.5";
-+  version = "2.4.6";
- 
-   src = fetchurl {
-     url = "https://downloads.xiph.org/releases/libshout/${pname}-${version}.tar.gz";
--    sha256 = "sha256-2eVoZopnOZTr4/HrXyvuBuMjal25K40MSH4cD4hqaJA=";
-+    sha256 = "sha256-OcvU8O/f3cl1XYghfkf48tcQj6dn+dWKK6JqFtj3yRA=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ];
+Our ghdl is currently broken because ghdl-1.0.0 does not build with gnat12.  The fixes appear to be upstream, but are spread across several patches.  I tried cherry-picking the following:
+
+* https://github.com/ghdl/ghdl/pull/2057/commits/4c3825daf54f81433e5de46cc25fdfac7189ffab.patch
+* https://github.com/ghdl/ghdl/pull/2057/commits/8c5689b93e68ac34cdf7dd089a3990ae22f0049c.patch
+* https://github.com/ghdl/ghdl/commit/f8b87697e8b893b6293ebbfc34670c32bfb49397.patch
+* https://github.com/ghdl/ghdl/commit/54a18dda071449e80982da9e31be4685da30f0ed.patch
+
+... but eventually ran up against a failure in a file which had been deleted from upstream prior to their "fix gnat12" push, so there is no simple cherry-pick.
+
+Let's fall back to gnat11 until we can update to a newer ghdl.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184352
+base-commit: 8ea914999fe5f87757912e6f74a71c7201d5c1a4
