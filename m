@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remodel: init at 0.10.0
-Date: Sun, 31 Jul 2022 21:12:49 +0000
-Message-ID: <181756.merged.1659301969@nixpkgs.nixlore.dev>
-In-Reply-To: <181756@nixpkgs.nixlore.dev>
-References: <181756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam-rom-manager: init at 2.3.40
+Date: Sun, 31 Jul 2022 21:16:34 +0000
+Message-ID: <182036.c1200501924@nixpkgs.nixlore.dev>
+In-Reply-To: <182036@nixpkgs.nixlore.dev>
+References: <182036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181756
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182036#issuecomment-1200501924
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ea914999fe5f87757912e6f74a71c7201d5c1a4.
+I think `pkgs/tools/games` might be a better location for this.
