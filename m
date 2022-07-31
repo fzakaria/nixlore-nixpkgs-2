@@ -1,15 +1,17 @@
-From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update watchman (and create all the packages it now depends on)
-Date: Sun, 31 Jul 2022 00:39:23 +0000
-Message-ID: <181787.c1200321281@nixpkgs.nixlore.dev>
-In-Reply-To: <181787@nixpkgs.nixlore.dev>
-References: <181787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwarfs: init at 0.6.1
+Date: Sun, 31 Jul 2022 01:37:38 +0000
+Message-ID: <181723.c1200327952@nixpkgs.nixlore.dev>
+In-Reply-To: <181723@nixpkgs.nixlore.dev>
+References: <181723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181787#issuecomment-1200321281
-X-GitHub-Login: kylesferrazza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181723#issuecomment-1200327952
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated all versions from `2022.07.11.00` to `2022.07.25.00`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1048
