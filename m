@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-recoveryservices: 2.0.0 -> 2.1.0
-Date: Sun, 31 Jul 2022 08:24:02 +0000
-Message-ID: <184168.merged.1659255842@nixpkgs.nixlore.dev>
-In-Reply-To: <184168@nixpkgs.nixlore.dev>
-References: <184168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-nix-shell: 0.4.0 -> 0.5.0
+Date: Sun, 31 Jul 2022 08:26:38 +0000
+Message-ID: <184158.merged.1659255998@nixpkgs.nixlore.dev>
+In-Reply-To: <184158@nixpkgs.nixlore.dev>
+References: <184158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184168
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184158
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf4c7dc88e3635576f2a897a2cd802cf3ed53952.
+Merged into master as 57c9bb8e368ea8d5e8efb54889712606af8a6158.
