@@ -1,38 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] mypaint: build with format other and add setuptools
-Date: Sun, 31 Jul 2022 02:15:10 +0000
-Message-ID: <184061.patch.c0c5bc4eec36@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.django-cryptography: add setuptools to nativeBuildInputs
+Date: Sun, 31 Jul 2022 02:15:11 +0000
+Message-ID: <184061.patch.915faea21c37@nixpkgs.nixlore.dev>
 In-Reply-To: <184061@nixpkgs.nixlore.dev>
 References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/c0c5bc4eec368399b4f2adc89c23081888b760ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/915faea21c372d746167a247138cc1b4b6610338
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/mypaint/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/django-cryptography/default.nix        | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/mypaint/default.nix b/pkgs/applications/graphics/mypaint/default.nix
-index b93b4794db81..7f1ba67acce6 100644
---- a/pkgs/applications/graphics/mypaint/default.nix
-+++ b/pkgs/applications/graphics/mypaint/default.nix
-@@ -23,6 +23,7 @@ let
- in buildPythonApplication rec {
-   pname = "mypaint";
-   version = "2.0.1";
-+  format = "other";
+diff --git a/pkgs/development/python-modules/django-cryptography/default.nix b/pkgs/development/python-modules/django-cryptography/default.nix
+index 6443e74aa378..0aa6df4f2d2c 100644
+--- a/pkgs/development/python-modules/django-cryptography/default.nix
++++ b/pkgs/development/python-modules/django-cryptography/default.nix
+@@ -5,7 +5,9 @@
+ , fetchFromGitHub
+ , lib
+ , python
+-, pythonOlder }:
++, pythonOlder
++, setuptools
++}:
  
-   src = fetchFromGitHub {
-     owner = "mypaint";
-@@ -48,6 +49,7 @@ in buildPythonApplication rec {
-     wrapGAppsHook
-     gobject-introspection # for setup hook
-     hicolor-icon-theme # fór setup hook
-+    python3.pkgs.setuptools
-   ];
+ buildPythonPackage rec {
+   pname = "django-cryptography";
+@@ -20,6 +22,10 @@ buildPythonPackage rec {
+     hash = "sha256-C3E2iT9JdLvF+1g+xhZ8dPDjjh25JUxLAtTMnalIxPk=";
+   };
  
-   buildInputs = [
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     cryptography
+     django
