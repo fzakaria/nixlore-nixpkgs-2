@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.scikit-hep-testdata: 0.4.12 -> 0.4.13
-Date: Sat, 30 Jul 2022 18:20:02 +0000
-Message-ID: <172554.c1200269664@nixpkgs.nixlore.dev>
-In-Reply-To: <172554@nixpkgs.nixlore.dev>
-References: <172554@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 114: ffmpeg-4.4.1: 1 advisory [5.5]
+Date: Sun, 31 Jul 2022 08:53:07 +0000
+Message-ID: <172483.c1200381083@nixpkgs.nixlore.dev>
+In-Reply-To: <172483@nixpkgs.nixlore.dev>
+References: <172483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172554#issuecomment-1200269664
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172483#issuecomment-1200381083
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why close?
+fixed by #179507
