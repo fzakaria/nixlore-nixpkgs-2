@@ -1,36 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libidn: 1.38 -> 1.41
+Subject: libiptcdata: build failure on aarch64-darwin since 2021
 Date: Sun, 31 Jul 2022 17:35:07 +0000
-Message-ID: <184279.patch.4697faa87a6d@nixpkgs.nixlore.dev>
-In-Reply-To: <184279@nixpkgs.nixlore.dev>
-References: <184279@nixpkgs.nixlore.dev>
+Message-ID: <184280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184279/commits/4697faa87a6d74b9f72a2ea222ba8ad15e0a89f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184280
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libidn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix build nixpkgs#libiptcdata`
 
-diff --git a/pkgs/development/libraries/libidn/default.nix b/pkgs/development/libraries/libidn/default.nix
-index a84b617e4c0e..83f69cfaa02b 100644
---- a/pkgs/development/libraries/libidn/default.nix
-+++ b/pkgs/development/libraries/libidn/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libidn";
--  version = "1.38";
-+  version = "1.41";
- 
-   src = fetchurl {
-     url = "mirror://gnu/libidn/${pname}-${version}.tar.gz";
--    sha256 = "sha256-3gC4QPdXzTuxTdmiDVk2RzI13cugbUvC2oBGVLi78PY=";
-+    sha256 = "sha256-iE1wY2S4Gr3Re+6Whtj/KudDHFoUZRBHxorfizH9iUU=";
-   };
- 
-   outputs = [ "bin" "dev" "out" "info" "devdoc" ];
+### Build log
+```
+clang -DHAVE_CONFIG_H -I. -I.. -I.. -I../libiptcdata -DIPTC_LOCALEDIR=\""/nix/store/mqxjicaf1zn0iams8gh1avfhirk8mws7-libiptcdata-1.0.4/share/locale"\"    -g -O2 -g -Wall -Wmissing-declarations -Wmissing-prototypes -c main.c
+main.c:101:14: error: use of undeclared identifier 'ICONV_CONST'
+        iconv (ic, (ICONV_CONST char **)&str, &in_len, &a, &out_left);
+                    ^
+main.c:132:14: error: use of undeclared identifier 'ICONV_CONST'
+        iconv (ic, (ICONV_CONST char **)&str, &in_len, &a, &w_left);
+                    ^
+main.c:566:14: warning: expression result unused [-Wunused-value]
+        textdomain (IPTC_GETTEXT_PACKAGE);
+                    ^~~~~~~~~~~~~~~~~~~~
+../config.h:64:30: note: expanded from macro 'IPTC_GETTEXT_PACKAGE'
+#define IPTC_GETTEXT_PACKAGE "iptc"
+                             ^~~~~~
+./i18n.h:34:31: note: expanded from macro 'textdomain'
+#  define textdomain(String) (String)
+                              ^~~~~~
+main.c:567:18: warning: expression result unused [-Wunused-value]
+        bindtextdomain (IPTC_GETTEXT_PACKAGE, IPTC_LOCALEDIR);
+                        ^~~~~~~~~~~~~~~~~~~~
+../config.h:64:30: note: expanded from macro 'IPTC_GETTEXT_PACKAGE'
+#define IPTC_GETTEXT_PACKAGE "iptc"
+                             ^~~~~~
+./i18n.h:43:47: note: expanded from macro 'bindtextdomain'
+#    define bindtextdomain(Domain,Directory) (Domain)
+                                              ^~~~~~
+2 warnings and 2 errors generated.
+make[3]: *** [Makefile:368: main.o] Error 1
+```
+### Additional context
+
+- Adding `buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];` fixes the issue.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/184280
