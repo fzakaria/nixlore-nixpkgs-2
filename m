@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ylh" <ylh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccls: 0.20210330 -> 0.20220729
-Date: Sun, 31 Jul 2022 11:24:33 +0000
-Message-ID: <183987.merged.1659266673@nixpkgs.nixlore.dev>
-In-Reply-To: <183987@nixpkgs.nixlore.dev>
-References: <183987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plan9port: use built-in ./INSTALL
+Date: Sun, 31 Jul 2022 11:42:02 +0000
+Message-ID: <183949.c1200407735@nixpkgs.nixlore.dev>
+In-Reply-To: <183949@nixpkgs.nixlore.dev>
+References: <183949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183987
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183949#issuecomment-1200407735
+X-GitHub-Login: ylh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5433f913893fd52d704ab7ef7541790c27d7835.
+changes pushed FWIW
