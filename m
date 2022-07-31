@@ -1,15 +1,19 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: 2.7.0 -> 2.7.3
-Date: Sun, 31 Jul 2022 15:10:39 +0000
-Message-ID: <183934.c1200443663@nixpkgs.nixlore.dev>
-In-Reply-To: <183934@nixpkgs.nixlore.dev>
-References: <183934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryzenadj: 0.9.0 -> 0.10.0
+Date: Sun, 31 Jul 2022 15:22:40 +0000
+Message-ID: <183825.r1056581541@nixpkgs.nixlore.dev>
+In-Reply-To: <183825@nixpkgs.nixlore.dev>
+References: <183825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183934#issuecomment-1200443663
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183825#pullrequestreview-1056581541
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test sssd
+Approved.
+
+Build and executed `ryzenadj --version` without problems.
+
+Reviewed-by: asbachb <asbachb@users.noreply.github.com>
