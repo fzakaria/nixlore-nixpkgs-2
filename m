@@ -1,39 +1,54 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awscli2: 2.7.14 -> 2.7.20
-Date: Sun, 31 Jul 2022 09:34:09 +0000
-Message-ID: <184184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awscli2: 2.7.14 -> 2.7.20
+Date: Sun, 31 Jul 2022 09:34:10 +0000
+Message-ID: <184184.patch.439b14793495@nixpkgs.nixlore.dev>
+In-Reply-To: <184184@nixpkgs.nixlore.dev>
+References: <184184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184184/commits/439b147934954e9fe178d81af6d524b06daacfae
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184184
-base-commit: d0617b0846cdf6e717f6418adcfe7f834ec20586
+ pkgs/tools/admin/awscli2/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+index 9a4ffe3d28e4..caae3f550334 100644
+--- a/pkgs/tools/admin/awscli2/default.nix
++++ b/pkgs/tools/admin/awscli2/default.nix
+@@ -15,29 +15,19 @@ let
+           sha256 = "sha256-Yx3I3RD57Nx6Cvm4moc5zmMbdsHeYiMghDfbQUor38E=";
+         };
+       });
+-      jmespath = super.jmespath.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.10.0";
+-        src = self.fetchPypi {
+-          inherit (oldAttrs) pname;
+-          inherit version;
+-          sha256 = "sha256-uF0FZ7hmYUmpMXJxLmiSBzQzPAzn6Jt4s+mH9x5e1Pk=";
+-        };
+-        # pypi missing test suite
+-        doCheck = false;
+-      });
+     };
+   };
+ 
+ in
+ with py.pkgs; buildPythonApplication rec {
+   pname = "awscli2";
+-  version = "2.7.14"; # N.B: if you change this, check if overrides are still up-to-date
++  version = "2.7.20"; # N.B: if you change this, check if overrides are still up-to-date
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "aws-cli";
+     rev = version;
+-    sha256 = "sha256-ji/hKoYxM3wag9DXy2e/VsJZVGN5UEebWX/ctOVJ42M=";
++    sha256 = "sha256-o6rs9OMP3154WApboSqUfVn3TRxap0htHczyjAMQe2I=";
+   };
+ 
+   propagatedBuildInputs = [
