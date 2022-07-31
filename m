@@ -1,39 +1,41 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libcerf: add reverse dependency to passthru.tests
-Date: Sun, 31 Jul 2022 17:36:43 +0000
-Message-ID: <184281.patch.61201f55ea74@nixpkgs.nixlore.dev>
-In-Reply-To: <184281@nixpkgs.nixlore.dev>
-References: <184281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] refinery-cli: init at 0.8.5
+Date: Sun, 31 Jul 2022 17:37:08 +0000
+Message-ID: <184282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184281/commits/61201f55ea74e6d55316aeb659d28cc7fb464e33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184282
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcerf/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libcerf/default.nix b/pkgs/development/libraries/libcerf/default.nix
-index 83d9dd49b81d..7a3b96314189 100644
---- a/pkgs/development/libraries/libcerf/default.nix
-+++ b/pkgs/development/libraries/libcerf/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, cmake, perl }:
-+{ stdenv, lib, fetchurl, cmake, perl, gnuplot }:
- 
- stdenv.mkDerivation rec {
-   pname = "libcerf";
-@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake perl ];
- 
-+  passthru.tests = {
-+    inherit gnuplot;
-+  };
-+
-   meta = with lib; {
-     description = "Complex error (erf), Dawson, Faddeeva, and Voigt function library";
-     homepage = "https://jugit.fz-juelich.de/mlz/libcerf";
+This PR creates a package for the [Refinery CLI tool](https://crates.io/crates/refinery_cli) (Refinery is a popular ORM for Rust).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184282
+base-commit: 45fefadd3d9866cec1f1a3c2bfd3fc112f47aa63
