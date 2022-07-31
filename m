@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoserver: 2.21.0 -> 2.21.1
-Date: Sun, 31 Jul 2022 12:19:50 +0000
-Message-ID: <184180.merged.1659269990@nixpkgs.nixlore.dev>
-In-Reply-To: <184180@nixpkgs.nixlore.dev>
-References: <184180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/parsedmarc: follow upstream configuration
+Date: Sun, 31 Jul 2022 12:26:09 +0000
+Message-ID: <184206.c1200414929@nixpkgs.nixlore.dev>
+In-Reply-To: <184206@nixpkgs.nixlore.dev>
+References: <184206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184180
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184206#issuecomment-1200414929
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f59e84a0d99c79beaef6650d4d1e256b3408bc3.
+CCing @talyz for a review since I'm unable to do so via GitHub.
