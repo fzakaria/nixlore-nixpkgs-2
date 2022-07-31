@@ -1,24 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opensimplex: 0.4.2 -> 0.4.3
-Date: Sun, 31 Jul 2022 15:27:35 +0000
-Message-ID: <184234.r1056582137@nixpkgs.nixlore.dev>
-In-Reply-To: <184234@nixpkgs.nixlore.dev>
-References: <184234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.wasabi: 0.9.1 -> 0.10.1
+Date: Sun, 31 Jul 2022 15:27:47 +0000
+Message-ID: <184176.c1200446516@nixpkgs.nixlore.dev>
+In-Reply-To: <184176@nixpkgs.nixlore.dev>
+References: <184176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184234#pullrequestreview-1056582137
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184176#issuecomment-1200446516
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64.
 
-LGTM
-
-Result of nixpkgs-review pr 184234 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python310Packages.opensimplex
-- python39Packages.opensimplex
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+But many of the reverse-dependencies _are_ already broken, so hard to know if they'd be happy with this.
