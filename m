@@ -1,32 +1,20 @@
-From: "K900" <me@0upti.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/plasma5: default runUsingSystemd to on
-Date: Sun, 31 Jul 2022 07:41:06 +0000
-Message-ID: <184163.patch.a9425ad52856@nixpkgs.nixlore.dev>
-In-Reply-To: <184163@nixpkgs.nixlore.dev>
-References: <184163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nixos-rebuild: always set flakeFlags
+Date: Sun, 31 Jul 2022 07:42:24 +0000
+Message-ID: <184164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184163/commits/a9425ad528568658e1721d9604239e14121776ca
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184164
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream switched as of 5.25
----
- nixos/modules/services/x11/desktop-managers/plasma5.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-22.05`, triggered by a label in #183600.
 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index 0d17d136798c..e7bdd01655b9 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -189,7 +189,7 @@ in
-     runUsingSystemd = mkOption {
-       description = "Use systemd to manage the Plasma session";
-       type = types.bool;
--      default = false;
-+      default = true;
-     };
- 
-     excludePackages = mkOption {
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184164
+base-commit: 720249407bac757012d9c2e6280f33afc8b76686
