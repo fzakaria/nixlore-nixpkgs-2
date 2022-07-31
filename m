@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pip-audit: 2.4.2 -> 2.4.3
-Date: Sun, 31 Jul 2022 11:25:34 +0000
-Message-ID: <184173.merged.1659266734@nixpkgs.nixlore.dev>
-In-Reply-To: <184173@nixpkgs.nixlore.dev>
-References: <184173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-22.05] Fix broken seafile
+Date: Sun, 31 Jul 2022 11:28:16 +0000
+Message-ID: <184202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184173
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184202
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4eae13353ad8bbb6fd7fa3341fb5068c45c38208.
+Bot-based backport to `release-22.05`, triggered by a label in #178873.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184202
+base-commit: ede02b4ccb13557b95058d66146640a2b0bb198f
