@@ -1,15 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] indi: update and fix dependencies
-Date: Sun, 31 Jul 2022 05:23:24 +0000
-Message-ID: <176839.r1056516473@nixpkgs.nixlore.dev>
-In-Reply-To: <176839@nixpkgs.nixlore.dev>
-References: <176839@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jul 2022 05:26:17 +0000
+Message-ID: <176839.rc933927652@nixpkgs.nixlore.dev>
+In-Reply-To: <176839.rc933927169@nixpkgs.nixlore.dev>
+References: <176839@nixpkgs.nixlore.dev> <176839.rc933927169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#pullrequestreview-1056516473
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#discussion_r933927652
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/science/astronomy/indilib/default.nix b/pkgs/development/libraries/science/astronomy/indilib/default.nix
+> @@ -38,19 +40,30 @@ stdenv.mkDerivation rec {
+> [...]
+> +  postPatch = ''
+> +    for f in drivers/*/*.rules;
+> +    do
+> +      substituteInPlace $f \
+> +        --replace "/lib/udev/rules.d" "lib/udev/rules.d" \
+> +        --replace "/etc/udev/rules.d" "lib/udev/rules.d" \
+> +        --replace "/lib/firmware" "lib/firmware" \
+> +        --replace "/bin/sh" "${bash}/bin/sh"
+
+Yep, for the same reason as fxload; the udev module is pretty naive. See https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/hardware/udev.nix#L50
