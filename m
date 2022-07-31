@@ -1,19 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cliff: 0.7.0 -> 0.8.1
-Date: Sun, 31 Jul 2022 17:45:55 +0000
-Message-ID: <183301.c1200469289@nixpkgs.nixlore.dev>
-In-Reply-To: <183301@nixpkgs.nixlore.dev>
-References: <183301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-swag: 1.8.0 -> 1.8.4
+Date: Sun, 31 Jul 2022 18:48:00 +0000
+Message-ID: <183310.r1056603466@nixpkgs.nixlore.dev>
+In-Reply-To: <183310@nixpkgs.nixlore.dev>
+References: <183310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183301#issuecomment-1200469289
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183310#pullrequestreview-1056603466
+X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 183301` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+tested built binary
 
-- git-cliff
+Reviewed-by: StephenWithPH <StephenWithPH@users.noreply.github.com>
