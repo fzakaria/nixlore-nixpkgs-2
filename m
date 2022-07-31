@@ -1,45 +1,55 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gscrabble: mark as broken
-Date: Sun, 31 Jul 2022 11:02:33 +0000
-Message-ID: <184198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gscrabble: mark as broken
+Date: Sun, 31 Jul 2022 11:02:34 +0000
+Message-ID: <184198.patch.9dd6ec456b93@nixpkgs.nixlore.dev>
+In-Reply-To: <184198@nixpkgs.nixlore.dev>
+References: <184198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184198/commits/9dd6ec456b934e1cc3452f001d4f4ef32a774a39
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-marking it as broken since it doesn't seem to work with latest python versions.
-
-couldn't find any patches elsewhere
-
-reported the issue upstream https://github.com/RaaH/gscrabble/issues/13
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184198
-base-commit: 7ded42e3567f41aaf26f93bf5d40e14a011d10a6
+ pkgs/games/gscrabble/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/gscrabble/default.nix b/pkgs/games/gscrabble/default.nix
+index f0e4121d8f2c..b21cdadac1e0 100644
+--- a/pkgs/games/gscrabble/default.nix
++++ b/pkgs/games/gscrabble/default.nix
+@@ -4,13 +4,13 @@
+ 
+ buildPythonApplication {
+   pname = "gscrabble";
+-  version = "unstable-2019-03-11";
++  version = "unstable-2020-04-21";
+ 
+   src = fetchFromGitHub {
+     owner = "RaaH";
+     repo = "gscrabble";
+-    rev = "4b6e4e151a4cd4a4f66a5be2c8616becac3f2a29";
+-    sha256 = "0a89kqh04x52q7qyv1rfa7xif0pdw3zc0dw5a24msala919g90q2";
++    rev = "aba37f062a6b183dcc084c453f395af1dc437ec8";
++    sha256 = "sha256-rYpPHgOlPRnlA+Nkvo/J+/8/vl24/Ssk55fTq9oNCz4=";
+   };
+ 
+   doCheck = false;
+@@ -31,10 +31,14 @@ buildPythonApplication {
+   '';
+ 
+   meta = with lib; {
++    # Fails to build, propably incompatible with latest Python
++    # error: Multiple top-level packages discovered in a flat-layout
++    # https://github.com/RaaH/gscrabble/issues/13
++    broken = true;
+     description = "Golden Scrabble crossword puzzle game";
+     homepage = "https://github.com/RaaH/gscrabble/";
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ onny ];
+   };
+ }
