@@ -1,39 +1,60 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ares: 128 -> 129
-Date: Sun, 31 Jul 2022 00:02:35 +0000
-Message-ID: <184048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ares: 128 -> 129
+Date: Sun, 31 Jul 2022 00:02:36 +0000
+Message-ID: <184048.patch.dd91058dd6c3@nixpkgs.nixlore.dev>
+In-Reply-To: <184048@nixpkgs.nixlore.dev>
+References: <184048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184048/commits/dd91058dd6c33aab8de94bc206c6f836ccafdb2c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184048
-base-commit: 6d1f689374e40db874f08ce5903298d1c14b2724
+ pkgs/applications/emulators/bsnes/ares/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/emulators/bsnes/ares/default.nix b/pkgs/applications/emulators/bsnes/ares/default.nix
+index 4cc449ee49f4..9935e51740a1 100644
+--- a/pkgs/applications/emulators/bsnes/ares/default.nix
++++ b/pkgs/applications/emulators/bsnes/ares/default.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ares";
+-  version = "128";
++  version = "129";
+ 
+   src = fetchFromGitHub {
+     owner = "ares-emulator";
+     repo = "ares";
+     rev = "v${version}";
+-    sha256 = "sha256-Ojf1kyColBK0S3DwXjGaAZSl0ljhgiXkfKC11BL2fEc=";
++    hash = "sha256-prfvoGtbnsl/1ahx98jBOgT64W566GoUtE8rIOF7lYc=";
+   };
+ 
+   patches = [
+@@ -56,18 +56,18 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   makeFlags = [
+-    "-C desktop-ui"
++    "hiro=gtk3"
+     "local=false"
+     "openmp=true"
+-    "hiro=gtk3"
+     "prefix=$(out)"
++    "-C desktop-ui"
+   ];
+ 
+   meta = with lib; {
+     homepage = "https://ares.dev";
+     description = "Open-source multi-system emulator with a focus on accuracy and preservation";
+     license = licenses.isc;
+-    maintainers = with maintainers; [ Madouura ];
++    maintainers = with maintainers; [ Madouura AndersonTorres ];
+     platforms = platforms.linux;
+   };
+ }
