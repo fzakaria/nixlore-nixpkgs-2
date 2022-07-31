@@ -1,15 +1,15 @@
-From: "ylh" <ylh@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plan9port: use built-in ./INSTALL
-Date: Sun, 31 Jul 2022 11:42:02 +0000
-Message-ID: <183949.c1200407735@nixpkgs.nixlore.dev>
-In-Reply-To: <183949@nixpkgs.nixlore.dev>
-References: <183949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.0.0057 -> 9.0.0115
+Date: Sun, 31 Jul 2022 12:04:24 +0000
+Message-ID: <184025.c1200411252@nixpkgs.nixlore.dev>
+In-Reply-To: <184025@nixpkgs.nixlore.dev>
+References: <184025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183949#issuecomment-1200407735
-X-GitHub-Login: ylh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184025#issuecomment-1200411252
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changes pushed FWIW
+@OfBorg build pkgsCross.riscv64.vim
