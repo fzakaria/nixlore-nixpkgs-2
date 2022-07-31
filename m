@@ -1,31 +1,28 @@
 From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] asusctl: init and nixos/asusd: init
-Date: Sun, 31 Jul 2022 19:52:35 +0000
-Message-ID: <146751.rc934031704@nixpkgs.nixlore.dev>
-In-Reply-To: <146751.rc934008419@nixpkgs.nixlore.dev>
-References: <146751@nixpkgs.nixlore.dev> <146751.rc934008419@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jul 2022 20:33:43 +0000
+Message-ID: <146751.c1200495133@nixpkgs.nixlore.dev>
+In-Reply-To: <146751@nixpkgs.nixlore.dev>
+References: <146751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146751#discussion_r934031704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146751#issuecomment-1200495133
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/asusctl/default.nix b/pkgs/os-specific/linux/asusctl/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    # target/release. We'll create target/release to be compatible with Makefile.
-> +    substituteInPlace Makefile \
-> +      --replace "./target/release/" "./target/${rust.toRustTargetSpec stdenv.hostPlatform}/release/"
-> +  '';
-> +
-> +  installPhase = ''
-> +    make install DESTDIR="$out" prefix=""
-> +  '';
+> Does [GitLab search for /usr](https://gitlab.com/search?project_id=20328305&search=%2Fusr) matter? It seems that most of them are /usr/share/asusd and /usr/share/rog-gui, which I think should be replaced by $out/share.
 
-I'm not 100% sure which approach I liked better, but it does make sense to let `buildRustPackage` do its thing. I added a comment explaining that `make install` is only executed for the data :+1: I used `preInstall` for that so that `buildRustPackage`'s hooks is used in `installPhase`.
+I patched those in the latest commit.
 
-Nice find on `rust` and `stdenv`. I removed them, as they were indeed unused.
+> * [daemon/src/ctrl_rog_bios.rs#L183](https://gitlab.com/asus-linux/asusctl/-/blob/e99d8766fcc9ba1ebd31abaca9043c5d79f5fd80/daemon/src/ctrl_rog_bios.rs#L183): `/usr/bin/chattr` -> `${e2fsprogs}/bin/chattr`
 
-Thanks for the suggestions!
+Also patched.
+
+Confirmed patches to be working by calling `strings result/bin/asusd | grep /anime/custom/sonic-run.gif`. It showed up with the right `/nix/store/` path.
+
+> * [daemon/src/ctrl_rog_bios.rs#L15-L16](https://gitlab.com/asus-linux/asusctl/-/blob/e99d8766fcc9ba1ebd31abaca9043c5d79f5fd80/daemon/src/ctrl_rog_bios.rs#L15-L16): `/usr/sbin/update-initramfs` and `/usr/bin/dracut`, which sounds more complicated. See [daemon/src/ctrl_rog_bios.rs#L279](https://gitlab.com/asus-linux/asusctl/-/blob/e99d8766fcc9ba1ebd31abaca9043c5d79f5fd80/daemon/src/ctrl_rog_bios.rs#L279) for example.
+
+
+It doesn't make sense to patch this. We don't have update-initramfs. Anyone using asusctl could just add the needed modules in their NixOS configuration. I personally think these kinds of things are better fit for [nixos-hardware](https://github.com/NixOS/nixos-hardware) and not tightly coupled to asusctl nor its daemon.
