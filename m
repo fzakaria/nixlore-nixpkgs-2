@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vault: 1.11.0 -> 1.11.1
-Date: Sun, 31 Jul 2022 12:51:51 +0000
-Message-ID: <182375.c1200419201@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jul 2022 12:57:09 +0000
+Message-ID: <182375.c1200420035@nixpkgs.nixlore.dev>
 In-Reply-To: <182375@nixpkgs.nixlore.dev>
 References: <182375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182375#issuecomment-1200419201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182375#issuecomment-1200420035
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
