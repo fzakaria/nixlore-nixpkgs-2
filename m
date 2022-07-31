@@ -1,36 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ltris: 1.2.4 -> 1.2.5
-Date: Sun, 31 Jul 2022 19:30:06 +0000
-Message-ID: <184316.patch.e17f70ef4245@nixpkgs.nixlore.dev>
-In-Reply-To: <184316@nixpkgs.nixlore.dev>
-References: <184316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtiff: add patch for CVE-2022-34526
+Date: Sun, 31 Jul 2022 19:31:00 +0000
+Message-ID: <184317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184316/commits/e17f70ef42452d65273e06c5ed9532b584043fb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184317
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/lgames/ltris/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+https://nvd.nist.gov/vuln/detail/CVE-2022-34526
 
-diff --git a/pkgs/games/lgames/ltris/default.nix b/pkgs/games/lgames/ltris/default.nix
-index acf0f64d8c2b..618e86561f03 100644
---- a/pkgs/games/lgames/ltris/default.nix
-+++ b/pkgs/games/lgames/ltris/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ltris";
--  version = "1.2.4";
-+  version = "1.2.5";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/lgames/${pname}-${version}.tar.gz";
--    hash = "sha256-1ut7MBAjJ4YE2SkqkvL9L1ED7kEqdaEm0lUOLsI2j4M=";
-+    hash = "sha256-Ksb5TdQMTEzaJfjHVhgq27dSFvZxUnNUQ6OpAU+xwzM=";
-   };
- 
-   buildInputs = [
+Personally tested PoC is fixed by this patch on nixos x86_64.
+
+Indicated testing was done on this fix cherry-picked to `master`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux - built `passthru.tests`, `pkgsMusl` & `pkgsCross.aarch64-multiplatform`  variants
+  - [x] aarch64-linux
+  - [x] x86_64-darwin - built `passthru.tests`
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184317
+base-commit: b8dff84931b4192eb93c10c6bc06752e9c93f88e
