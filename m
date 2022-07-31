@@ -1,25 +1,25 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] pandoc-secnos: add setuptools to nativeBuildInputs
-Date: Sun, 31 Jul 2022 02:14:42 +0000
-Message-ID: <184061.patch.6c52138903bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] pandoc-tablenos: add setuptools to nativeBuildInputs
+Date: Sun, 31 Jul 2022 02:14:43 +0000
+Message-ID: <184061.patch.689dc2633115@nixpkgs.nixlore.dev>
 In-Reply-To: <184061@nixpkgs.nixlore.dev>
 References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/6c52138903bb51a91fb571799452ad9bed060947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/689dc2633115105bc63b670ac000d6a10f0b1468
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/pandoc-secnos/default.nix | 5 +++++
+ pkgs/tools/misc/pandoc-tablenos/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/misc/pandoc-secnos/default.nix b/pkgs/tools/misc/pandoc-secnos/default.nix
-index 95c67dde0ec0..507d7df400e3 100644
---- a/pkgs/tools/misc/pandoc-secnos/default.nix
-+++ b/pkgs/tools/misc/pandoc-secnos/default.nix
+diff --git a/pkgs/tools/misc/pandoc-tablenos/default.nix b/pkgs/tools/misc/pandoc-tablenos/default.nix
+index f3d67826a454..e1fb785a7a9f 100644
+--- a/pkgs/tools/misc/pandoc-tablenos/default.nix
++++ b/pkgs/tools/misc/pandoc-tablenos/default.nix
 @@ -2,6 +2,7 @@
  , fetchFromGitHub
  , lib
@@ -29,7 +29,7 @@ index 95c67dde0ec0..507d7df400e3 100644
  
  buildPythonApplication rec {
 @@ -16,6 +17,10 @@ buildPythonApplication rec {
-     sha256 = "sha256-J9KLZvioYM3Pl2UXjrEgd4PuLTwCLYy9SsJIzgw5/jU=";
+     sha256 = "sha256-FwzsRziY3PoySo9hIFuLw6tOO9oQij6oQEyoY8HgnII=";
    };
  
 +  nativeBuildInputs = [
@@ -38,4 +38,4 @@ index 95c67dde0ec0..507d7df400e3 100644
 +
    propagatedBuildInputs = [ pandoc-xnos ];
  
-   patches = [
+   # Different pandoc executables are not available
