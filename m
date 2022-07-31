@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] pandoc-fignos: add setuptools to nativeBuildInputs
-Date: Sun, 31 Jul 2022 02:14:40 +0000
-Message-ID: <184061.patch.b6d6d89311f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] pandoc-include: add setuptools to nativeBuildInputs
+Date: Sun, 31 Jul 2022 02:14:41 +0000
+Message-ID: <184061.patch.f83bc3746db5@nixpkgs.nixlore.dev>
 In-Reply-To: <184061@nixpkgs.nixlore.dev>
 References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/b6d6d89311f11afe5ab187f1bbf411b1cf646512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/f83bc3746db5cd5c9fea94efcb38c629caa78788
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/pandoc-fignos/default.nix | 5 +++++
+ pkgs/tools/misc/pandoc-include/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/misc/pandoc-fignos/default.nix b/pkgs/tools/misc/pandoc-fignos/default.nix
-index 846d1abe8d7f..7ed7a8e710a7 100644
---- a/pkgs/tools/misc/pandoc-fignos/default.nix
-+++ b/pkgs/tools/misc/pandoc-fignos/default.nix
-@@ -2,6 +2,7 @@
- , fetchFromGitHub
+diff --git a/pkgs/tools/misc/pandoc-include/default.nix b/pkgs/tools/misc/pandoc-include/default.nix
+index a0ce0f96b437..684af986b017 100644
+--- a/pkgs/tools/misc/pandoc-include/default.nix
++++ b/pkgs/tools/misc/pandoc-include/default.nix
+@@ -3,6 +3,7 @@
  , lib
- , pandoc-xnos
+ , natsort
+ , panflute
 +, setuptools
  }:
  
  buildPythonApplication rec {
-@@ -16,6 +17,10 @@ buildPythonApplication rec {
-     sha256 = "sha256-eDwAW0nLB4YqrWT3Ajt9bmX1A43wl+tOPm2St5VpCLk=";
+@@ -17,6 +18,10 @@ buildPythonApplication rec {
+     sha256 = "sha256-kuxud7m+sWcNqE8A+Fwb8ATgiUwxQvHeYBTyw1UzX4U=";
    };
  
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
-   propagatedBuildInputs = [ pandoc-xnos ];
+   propagatedBuildInputs = [ natsort panflute ];
  
-   # Different pandoc executables are not available
+   pythonImportsCheck = [ "pandoc_include.main" ];
