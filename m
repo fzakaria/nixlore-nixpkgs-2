@@ -1,50 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3Packages.tensorflow: 2.10.0-rc0 -> 2.10.0
-Date: Sun, 31 Jul 2022 02:14:17 +0000
-Message-ID: <184061.patch.e67db7f066f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.nested-lookup: 0.2.23 -> 0.2.25
+Date: Sun, 31 Jul 2022 02:14:18 +0000
+Message-ID: <184061.patch.f29b39a6b401@nixpkgs.nixlore.dev>
 In-Reply-To: <184061@nixpkgs.nixlore.dev>
 References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/e67db7f066f510415d80b4ae390fe836aad09d52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/f29b39a6b4012712f7cf9fae05611b788901665d
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tensorflow/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../python-modules/nested-lookup/default.nix        | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index 338affcbf156..31fff4832052 100644
---- a/pkgs/development/python-modules/tensorflow/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -76,7 +76,7 @@ let
+diff --git a/pkgs/development/python-modules/nested-lookup/default.nix b/pkgs/development/python-modules/nested-lookup/default.nix
+index 7e56158ff145..dc186606f41c 100644
+--- a/pkgs/development/python-modules/nested-lookup/default.nix
++++ b/pkgs/development/python-modules/nested-lookup/default.nix
+@@ -1,5 +1,5 @@
+ { buildPythonPackage
+-, fetchFromGitHub
++, fetchPypi
+ , lib
+ , pytestCheckHook
+ , six
+@@ -7,14 +7,11 @@
  
-   tfFeature = x: if x then "1" else "0";
+ buildPythonPackage rec {
+   pname = "nested-lookup";
+-  version = "0.2.23";
++  version = "0.2.25";
  
--  version = "2.10.0-rc0";
-+  version = "2.10.0";
-   variant = if cudaSupport then "-gpu" else "";
-   pname = "tensorflow${variant}";
+-  src = fetchFromGitHub {
+-    owner = "russellballestrini";
+-    repo = "nested-lookup";
+-    # https://github.com/russellballestrini/nested-lookup/issues/47
+-    rev = "c1b0421479efa378545bc71efa3b72882e8fec17";
+-    sha256 = "sha256-jgfYLSsFLQSsOH4NzbDPKFIG+tWWZ1zTWcZEaX2lthg=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-b6gydIyQOB8ikdhQgJ4ySSUZ7l8lPWpay8Kdk37KAug=";
+   };
  
-@@ -190,7 +190,7 @@ let
-       owner = "tensorflow";
-       repo = "tensorflow";
-       rev = "v${version}";
--      hash = "sha256-zN8I0wxKrxWcI0RuOqDz6srdW0Q+kgaZhJdXM46N1e8=";
-+      hash = "sha256-Y6cujiMoQXKQlsLBr7d0T278ltdd00IfsTRycJbRVN4=";
-     };
- 
-     # On update, it can be useful to steal the changes from gentoo
-@@ -445,7 +445,8 @@ in buildPythonPackage {
-       -e "s/'gast[^']*',/'gast',/" \
-       -e "/'libclang[^']*',/d" \
-       -e "/'keras[^']*')\?,/d" \
--      -e "/'tensorflow-io-gcs-filesystem[^']*',/d"
-+      -e "/'tensorflow-io-gcs-filesystem[^']*',/d" \
-+      -e "s/'protobuf[^']*',/'protobuf',/" \
-   '';
- 
-   # Upstream has a pip hack that results in bin/tensorboard being in both tensorflow
+   propagatedBuildInputs = [
