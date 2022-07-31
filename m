@@ -1,43 +1,53 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [22.05] fava: 1.21 -> 1.22.2
-Date: Sun, 31 Jul 2022 21:28:17 +0000
-Message-ID: <184345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fava: 1.21 -> 1.22.1
+Date: Sun, 31 Jul 2022 21:28:18 +0000
+Message-ID: <184345.patch.6631511775c4@nixpkgs.nixlore.dev>
+In-Reply-To: <184345@nixpkgs.nixlore.dev>
+References: <184345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184345/commits/6631511775c4270f65c4333ba22c50ae2a331b64
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2022-2523
-
-Backport of  #182497 &  #183976
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit a1bf8ce827fdd1996cc75f7971fcdb0f61336cad)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184345
-base-commit: 8b7ba20e599e3ea8aee4f99e17caf9a0981f08bf
+ pkgs/applications/office/fava/default.nix | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
+index c702c02c147a..e339b2a0c4bf 100644
+--- a/pkgs/applications/office/fava/default.nix
++++ b/pkgs/applications/office/fava/default.nix
+@@ -1,26 +1,15 @@
+-{ lib, python3, fetchpatch }:
++{ lib, python3 }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "fava";
+-  version = "1.21";
++  version = "1.22.1";
+   format = "pyproject";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-0aFCKEjmXn6yddgNMi9t4rzqHcN7VBLoz3LEg9apmNY=";
++    sha256 = "sha256-gte1N43b9AokmEqONdvEcaGXDPIeGflsk+wuxDtTeR4=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # Update werkzeug compatibility
+-      url = "https://github.com/beancount/fava/commit/5a99417a42e1d739b1e57fae2d01ff1d146dcbc2.patch";
+-      hash = "sha256-Y6IcxZAcFJEYgT8/xBIABdkP+pUdQX1EgSS5uNdSJUE=";
+-      excludes = [
+-        ".pre-commit-config.yaml"
+-      ];
+-    })
+-  ];
+-
+   nativeBuildInputs = with python3.pkgs; [ setuptools-scm ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
