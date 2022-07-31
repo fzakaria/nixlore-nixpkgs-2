@@ -1,38 +1,41 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: didyoumean: 1.1.0 -> 1.1.3
-Date: Sun, 31 Jul 2022 07:34:10 +0000
-Message-ID: <184088.c1200367716@nixpkgs.nixlore.dev>
-In-Reply-To: <184088@nixpkgs.nixlore.dev>
-References: <184088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/plasma5: default runUsingSystemd to on
+Date: Sun, 31 Jul 2022 07:41:05 +0000
+Message-ID: <184163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184088#issuecomment-1200367716
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184163
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- To update the hashes, simply set `sha256 = "";` and `cargoSha256 = "";`, and update them as suggested by `nix build .#didyoumean`. Having done it right, you'll have
-```nix
-  src = fetchFromGitHub {
-    owner = "hisbaan";
-    repo = "didyoumean";
-    rev = "v${version}";
-    sha256 = "sha256-hHl9PGNDFN7Dad2JOlAy99dz0pC9OmphwYMJHBBwx7Y=";
-  };
+###### Description of changes
 
-  cargoSha256 = "sha256-rjkj9MO6fXVOk3fA87olGt/iIaJ8Zv/cy/Cqy/pg6yI=";
-```
-- To install the man page and the shell completions, set
-```nix
-  nativeBuildInputs = [
-    installShellFiles
-  ];
+Upstream switched as of 5.25. We should too.
 
-  postInstall = ''
-    installManPage man/dym.1
-    installShellCompletion completions/dym.{bash,fish}
-    installShellCompletion --zsh completions/_dym
-  '';
-```
-- You may also need to set `doCheck = false;` on some platforms (at least on `aarch64-darwin`?). Before doing this, feel free to make a pull request.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184163
+base-commit: b09409387014fc3858489ca2fe997622bfe2f950
