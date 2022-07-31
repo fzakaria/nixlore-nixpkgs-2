@@ -1,8 +1,8 @@
 From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] sage: aarch64 debug (please ignore)
-Date: Sun, 31 Jul 2022 21:05:40 +0000
-Message-ID: <183493.reopened.1659301540@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jul 2022 21:15:06 +0000
+Message-ID: <183493.closed.1659302106@nixpkgs.nixlore.dev>
 In-Reply-To: <183493@nixpkgs.nixlore.dev>
 References: <183493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
