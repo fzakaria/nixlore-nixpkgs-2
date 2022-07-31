@@ -1,60 +1,37 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] haskellPackages.cabal-hoogle: disable cabal v2 layout dependent test
-Date: Sun, 31 Jul 2022 10:21:43 +0000
-Message-ID: <184194.patch.120a70d038f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] haskellPackages.debian: drop obsolete patches
+Date: Sun, 31 Jul 2022 10:21:44 +0000
+Message-ID: <184194.patch.41d77132d901@nixpkgs.nixlore.dev>
 In-Reply-To: <184194@nixpkgs.nixlore.dev>
 References: <184194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184194/commits/120a70d038f959f4a5898514de6477e858afc114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184194/commits/41d77132d90112238adeac7fbfb677505101567e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+debian-4.0.4 has added GHC 9.0 support in a released version.
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
- pkgs/development/haskell-modules/configuration-nix.nix         | 3 +++
- pkgs/development/haskell-modules/hackage-packages.nix          | 2 --
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index f8ba389c990a..c5543b23b2e5 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -543,7 +543,6 @@ broken-packages:
-   - cabalgraph
-   - cabal-graphdeps
-   - cabal-helper
--  - cabal-hoogle
-   - Cabal-ide-backend
-   - cabal-info
-   - cabal-install-bundle
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 2b11f4a8ebe1..c38dfe1fc89d 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -977,6 +977,9 @@ self: super: builtins.intersectAttrs super {
-     '';
-   }) super.jacinda;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index b667e691cf89..80cfcae82eb4 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2504,13 +2504,6 @@ self: super: {
+   servant-cassava = assert super.servant-cassava.version == "0.10.1";
+     doJailbreak super.servant-cassava;
  
-+  # Tests assume dist-newstyle build directory is present
-+  cabal-hoogle = dontCheck super.cabal-hoogle;
-+
-   nfc = overrideCabal (drv: {
-     isExecutable = true;
-     executableHaskellDepends = with self; drv.executableHaskellDepends or [] ++ [ base base16-bytestring bytestring ];
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 7a956d166f7f..5df3d4212f96 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -51664,9 +51664,7 @@ self: {
-        testToolDepends = [ hoogle tasty-discover ];
-        description = "generate hoogle database for cabal project and dependencies";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "cabal-hoogle";
--       broken = true;
-      }) {};
- 
-   "cabal-info" = callPackage
+-  # Fix tests failure for ghc 9 (https://github.com/clinty/debian-haskell/pull/3)
+-  debian = appendPatch (fetchpatch {
+-    name = "debian-haskell.3.patch";
+-    url = "https://github.com/clinty/debian-haskell/pull/3/commits/47441c8e4a7a00a3c8825eec98bf7a823594f9be.patch";
+-    sha256 = "0wxpqazjnal9naibapg63nm7x6qz0lklcfw2m5mzjrh2q9x2cvnd";
+-  }) super.debian;
+-
+   # Test data missing from sdist
+   # https://github.com/ngless-toolkit/ngless/issues/152
+   NGLess = dontCheck super.NGLess;
