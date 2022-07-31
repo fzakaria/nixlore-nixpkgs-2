@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.protonvpn-nm-lib: 3.10.0 -> 3.11.0
-Date: Sat, 30 Jul 2022 19:34:26 +0000
-Message-ID: <176817.c1200282288@nixpkgs.nixlore.dev>
-In-Reply-To: <176817@nixpkgs.nixlore.dev>
-References: <176817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] indi: update and fix dependencies
+Date: Sun, 31 Jul 2022 01:35:40 +0000
+Message-ID: <176839.rc933912129@nixpkgs.nixlore.dev>
+In-Reply-To: <176839.rc933522738@nixpkgs.nixlore.dev>
+References: <176839@nixpkgs.nixlore.dev> <176839.rc933522738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176817#issuecomment-1200282288
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#discussion_r933912129
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/os-specific/linux/fxload/default.nix b/pkgs/os-specific/linux/fxload/default.nix
+> @@ -2,21 +2,13 @@
+> [...]
+>    pname = "fxload";
+> -  version = "2002.04.11";
+> +  version = "unstable-2013-01-03";
+>  
+>    src = fetchurl {
+> -    url = "mirror://sourceforge/linux-hotplug/fxload-${lib.replaceStrings ["."] ["_"] version}.tar.gz";
+> -    sha256 = "1hql93bp3dxrv1p67nc63xsbqwljyynm997ysldrc3n9ifi6s48m";
+> +    url = "mirror://sourceforge/fx3load/fx3load.tgz";
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-176817-to-release-22.05 origin/release-22.05
-cd .worktree/backport-176817-to-release-22.05
-git checkout -b backport-176817-to-release-22.05
-ancref=$(git merge-base 3242a9cab41300ea5924e6e82c7a6fcdb37850d3 f5a14e169e305b9295e4c63b0dbc5d561e923649)
-git cherry-pick -x $ancref..f5a14e169e305b9295e4c63b0dbc5d561e923649
-```
+@spacekitteh Can you move back to `fetchgit`? Probably better than tossing it up on IA.
