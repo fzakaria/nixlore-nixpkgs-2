@@ -1,59 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.glean-sdk: 51.1.0 -> 51.2.0
-Date: Sun, 31 Jul 2022 02:14:27 +0000
-Message-ID: <184061.patch.c7c9be22739f@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] paperless-ngx: disable eth-keys tests
+Date: Sun, 31 Jul 2022 02:14:28 +0000
+Message-ID: <184061.patch.73e44107a857@nixpkgs.nixlore.dev>
 In-Reply-To: <184061@nixpkgs.nixlore.dev>
 References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/c7c9be22739f32467a8849e66054141d2ab360c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/73e44107a8574724e1bcf81f86fc961f3779f00f
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Some other override in this package set makes them fail.
 ---
- pkgs/development/python-modules/glean-sdk/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/applications/office/paperless-ngx/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/glean-sdk/default.nix b/pkgs/development/python-modules/glean-sdk/default.nix
-index 8ede9275db89..68d50c435fc2 100644
---- a/pkgs/development/python-modules/glean-sdk/default.nix
-+++ b/pkgs/development/python-modules/glean-sdk/default.nix
-@@ -11,24 +11,25 @@
- , pythonOlder
- , rustc
- , rustPlatform
-+, semver
- , setuptools-rust
- }:
- 
- buildPythonPackage rec {
-   pname = "glean-sdk";
--  version = "51.1.0";
-+  version = "51.2.0";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Rt+N/sqX7IyoXbytzF9UkyXsx0vQXbGs+XJkaMhevE0=";
-+    hash = "sha256-4EXCYthMabdmxWYltcnO0UTNeAYXwXQeRfwxt1WD3Ug=";
+diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+index e85f13b892f7..cfd1b0b596b3 100644
+--- a/pkgs/applications/office/paperless-ngx/default.nix
++++ b/pkgs/applications/office/paperless-ngx/default.nix
+@@ -46,6 +46,10 @@ let
+           sha256 = "0fi7jd5hlx8cnv1m97kv9hc4ih4l8v15wzkqwsp73is4n0qazy0m";
+         };
+       });
++
++      eth-keys = super.eth-keys.overridePythonAttrs (_: {
++        doCheck = false;
++      });
+     };
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-oY94YVs6I+/klogyajBoCrYexp9oUSrQ6znWVbigf2E=";
-+    hash = "sha256-qOGoonutuIY+0UVaVSVVt0NbqEICdNs3qHWG0Epmkl0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,6 +43,7 @@ buildPythonPackage rec {
-     cffi
-     glean-parser
-     iso8601
-+    semver
-   ];
- 
-   checkInputs = [
