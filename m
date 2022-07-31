@@ -1,52 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.amazon-ion: 0.9.2 -> 0.9.3
-Date: Sun, 31 Jul 2022 02:14:16 +0000
-Message-ID: <184061.patch.bfb51b91f1c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.tensorflow: 2.10.0-rc0 -> 2.10.0
+Date: Sun, 31 Jul 2022 02:14:17 +0000
+Message-ID: <184061.patch.e67db7f066f5@nixpkgs.nixlore.dev>
 In-Reply-To: <184061@nixpkgs.nixlore.dev>
 References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/bfb51b91f1c30a755ad6286357086ea8d35c2a58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/e67db7f066f510415d80b4ae390fe836aad09d52
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/amazon-ion/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tensorflow/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/amazon-ion/default.nix b/pkgs/development/python-modules/amazon-ion/default.nix
-index 0e97eda4701f..365e4cc14a64 100644
---- a/pkgs/development/python-modules/amazon-ion/default.nix
-+++ b/pkgs/development/python-modules/amazon-ion/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index 338affcbf156..31fff4832052 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -76,7 +76,7 @@ let
  
- buildPythonPackage rec {
-   pname = "amazon-ion";
--  version = "0.9.2";
-+  version = "0.9.3";
-   format = "setuptools";
+   tfFeature = x: if x then "1" else "0";
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     repo = "ion-python";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-BLlKxm63KsmMFajS4uJne/LPNXboOfy4uVm8HqO9Wfo=";
-+    hash = "sha256-FLwzHcge+vLcRY4gOzrxS3kWlprCkRXX5KeGOoTJDSw=";
-   };
+-  version = "2.10.0-rc0";
++  version = "2.10.0";
+   variant = if cudaSupport then "-gpu" else "";
+   pname = "tensorflow${variant}";
  
-   postPatch = ''
-@@ -37,6 +37,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
+@@ -190,7 +190,7 @@ let
+       owner = "tensorflow";
+       repo = "tensorflow";
+       rev = "v${version}";
+-      hash = "sha256-zN8I0wxKrxWcI0RuOqDz6srdW0Q+kgaZhJdXM46N1e8=";
++      hash = "sha256-Y6cujiMoQXKQlsLBr7d0T278ltdd00IfsTRycJbRVN4=";
+     };
  
-+  disabledTests = [
-+    # ValueError: Exceeds the limit (4300) for integer string conversion
-+    "test_roundtrips"
-+  ];
-+
-   pythonImportsCheck = [
-     "amazon.ion"
-   ];
+     # On update, it can be useful to steal the changes from gentoo
+@@ -445,7 +445,8 @@ in buildPythonPackage {
+       -e "s/'gast[^']*',/'gast',/" \
+       -e "/'libclang[^']*',/d" \
+       -e "/'keras[^']*')\?,/d" \
+-      -e "/'tensorflow-io-gcs-filesystem[^']*',/d"
++      -e "/'tensorflow-io-gcs-filesystem[^']*',/d" \
++      -e "s/'protobuf[^']*',/'protobuf',/" \
+   '';
+ 
+   # Upstream has a pip hack that results in bin/tensorboard being in both tensorflow
