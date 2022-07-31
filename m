@@ -1,15 +1,24 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maestral: fix tests
-Date: Sun, 31 Jul 2022 00:40:03 +0000
-Message-ID: <183963.c1200321366@nixpkgs.nixlore.dev>
-In-Reply-To: <183963@nixpkgs.nixlore.dev>
-References: <183963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pudb: 2022.1.1 -> 2022.1.2
+Date: Sun, 31 Jul 2022 00:47:39 +0000
+Message-ID: <184042.r1056504320@nixpkgs.nixlore.dev>
+In-Reply-To: <184042@nixpkgs.nixlore.dev>
+References: <184042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183963#issuecomment-1200321366
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184042#pullrequestreview-1056504320
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GUI version requires the CLI version, correct. I don't think they necessarily need to be the same version (I guess it depends on the changes), but yes, we cannot bump -gui until we get pyqt6 which is currently WIP. I've been running 1.6.3 for  a while locally (I don't use the GUI) but hadn't submitted it for nixpkgs due to the pyqt6 issue. In any case, without this PR *both* the cli and gui versions are broken.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 184042 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.pudb
+- python39Packages.pudb
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
