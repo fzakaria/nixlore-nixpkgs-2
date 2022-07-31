@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z-lua: 1.8.14 -> 1.8.16
-Date: Sun, 31 Jul 2022 08:15:22 +0000
-Message-ID: <184156.merged.1659255322@nixpkgs.nixlore.dev>
-In-Reply-To: <184156@nixpkgs.nixlore.dev>
-References: <184156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskwarrior-tui: 0.22.0 -> 0.23.5
+Date: Sun, 31 Jul 2022 08:16:22 +0000
+Message-ID: <184075.r1056532195@nixpkgs.nixlore.dev>
+In-Reply-To: <184075@nixpkgs.nixlore.dev>
+References: <184075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184156
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184075#pullrequestreview-1056532195
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 209d178a36be07541777bbd32a5915c00a823aef.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
