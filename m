@@ -1,27 +1,27 @@
 From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos: add mysql/mariadb user authentication module
-Date: Sun, 31 Jul 2022 17:39:35 +0000
-Message-ID: <183717.rc934018220@nixpkgs.nixlore.dev>
-In-Reply-To: <183717.rc933963638@nixpkgs.nixlore.dev>
-References: <183717@nixpkgs.nixlore.dev> <183717.rc933963638@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jul 2022 17:40:10 +0000
+Message-ID: <183717.rc934018273@nixpkgs.nixlore.dev>
+In-Reply-To: <183717.rc933964505@nixpkgs.nixlore.dev>
+References: <183717@nixpkgs.nixlore.dev> <183717.rc933964505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183717#discussion_r934018220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183717#discussion_r934018273
 X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/mysql.nix b/nixos/modules/config/mysql.nix
-> @@ -0,0 +1,471 @@
+> diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
+> @@ -69,18 +92,23 @@ in
 > [...]
-> +
-> +    # Activation script to append the password from the password file
-> +    # to the configuration files. It also fixes the owner of the
-> +    # libnss-mysql-root.cfg because it is changed to root after the
-> +    # password is appended.
-> +    system.activationScripts.mysql-auth-passwords = ''
-> +      if [[ -r ${cfg.passwordFile} ]]; then
-> +        umask 0077
+> -        # from dropping privileges early. See ExecStart in systemd.service(5).
+> +        # In some configurations, nscd needs to be started as root; it will
+> +        # drop privileges after all the NSS modules have read their
+> +        # configuration files. So prefix the ExecStart command with "!" to
+> +        # prevent systemd from dropping privileges early. See ExecStart in
+> +        # systemd.service(5). We use a static user, because some NSS modules
+> +        # sill want to read their configuration files after the privilege drop
+> +        # and so users can set the owner of those files to the nscd user.
 
-Done.
+Now I have pushed the hardenings.
