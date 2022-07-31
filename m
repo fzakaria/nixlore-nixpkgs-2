@@ -1,15 +1,17 @@
-From: "WhyNotHugo" <WhyNotHugo@users.noreply.github.com>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: add "aarch64-linux" support
-Date: Sun, 31 Jul 2022 11:59:28 +0000
-Message-ID: <183260.c1200410365@nixpkgs.nixlore.dev>
-In-Reply-To: <183260@nixpkgs.nixlore.dev>
-References: <183260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcfly: 0.6.0 -> 0.6.1
+Date: Sun, 31 Jul 2022 12:05:24 +0000
+Message-ID: <183531.r1056557977@nixpkgs.nixlore.dev>
+In-Reply-To: <183531@nixpkgs.nixlore.dev>
+References: <183531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183260#issuecomment-1200410365
-X-GitHub-Login: WhyNotHugo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183531#pullrequestreview-1056557977
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maxeaubrey Maybe you're the right person to ping? :)
+Approved.
+
+Reviewed-by: Melkor333 <Melkor333@users.noreply.github.com>
