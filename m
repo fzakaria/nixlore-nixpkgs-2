@@ -1,41 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.ailment: add setuptools to nativeBuildInputs
-Date: Sun, 31 Jul 2022 02:14:26 +0000
-Message-ID: <184061.patch.3a5173ef1810@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.glean-sdk: 51.1.0 -> 51.2.0
+Date: Sun, 31 Jul 2022 02:14:27 +0000
+Message-ID: <184061.patch.c7c9be22739f@nixpkgs.nixlore.dev>
 In-Reply-To: <184061@nixpkgs.nixlore.dev>
 References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/3a5173ef18108adae59f9dfd4d4be444ca74e07d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/c7c9be22739f32467a8849e66054141d2ab360c9
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ailment/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/glean-sdk/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
-index f90cc4683203..bf27864d8908 100644
---- a/pkgs/development/python-modules/ailment/default.nix
-+++ b/pkgs/development/python-modules/ailment/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
+diff --git a/pkgs/development/python-modules/glean-sdk/default.nix b/pkgs/development/python-modules/glean-sdk/default.nix
+index 8ede9275db89..68d50c435fc2 100644
+--- a/pkgs/development/python-modules/glean-sdk/default.nix
++++ b/pkgs/development/python-modules/glean-sdk/default.nix
+@@ -11,24 +11,25 @@
  , pythonOlder
- , pyvex
-+, setuptools
+ , rustc
+ , rustPlatform
++, semver
+ , setuptools-rust
  }:
  
  buildPythonPackage rec {
-@@ -19,6 +20,10 @@ buildPythonPackage rec {
-     hash = "sha256-CXJ9UVTrJzXumDJ6wghDbxVfZo9ZC67qBpz8B5D0DLo=";
+   pname = "glean-sdk";
+-  version = "51.1.0";
++  version = "51.2.0";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Rt+N/sqX7IyoXbytzF9UkyXsx0vQXbGs+XJkaMhevE0=";
++    hash = "sha256-4EXCYthMabdmxWYltcnO0UTNeAYXwXQeRfwxt1WD3Ug=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     pyvex
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-oY94YVs6I+/klogyajBoCrYexp9oUSrQ6znWVbigf2E=";
++    hash = "sha256-qOGoonutuIY+0UVaVSVVt0NbqEICdNs3qHWG0Epmkl0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,6 +43,7 @@ buildPythonPackage rec {
+     cffi
+     glean-parser
+     iso8601
++    semver
    ];
+ 
+   checkInputs = [
