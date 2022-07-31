@@ -1,19 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] make-initrd-ng: use goblin instead of shelling out to patchelf and friends
-Date: Sun, 31 Jul 2022 12:54:20 +0000
-Message-ID: <183941.r1056563908@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jul 2022 12:58:59 +0000
+Message-ID: <183941.c1200420351@nixpkgs.nixlore.dev>
 In-Reply-To: <183941@nixpkgs.nixlore.dev>
 References: <183941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941#pullrequestreview-1056563908
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941#issuecomment-1200420351
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Just to reiterate my arguments in favor of this on Matrix:
 
-On the condition that we are OK with adding external rust deps to `make-initrd-ng`, LGTM. I'll let others decide on that, because I'm finding it too difficult to decide.
-
-Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
+- `goblin` isn't some random crate, it's actively maintained and used by a whole lot of people, including Sentry, Maturin, a bunch of crypto projects and many others
+- The deps are pure Rust, so we're not really increasing closure size or bootstrap complexity by a relevant amount
+- Keeping the deps up to date will be much easier when make-initrd-ng grows out of nixpkgs and into its own repo, which I'm expecting to happen sooner rather than later
