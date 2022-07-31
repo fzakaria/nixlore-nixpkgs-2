@@ -1,41 +1,60 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "Luc Perkins" <lucperkins@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protoc-gen-rust-grpc: init at 0.8.3
-Date: Sun, 31 Jul 2022 17:25:23 +0000
-Message-ID: <184275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protoc-gen-rust-grpc: init at 0.8.3
+Date: Sun, 31 Jul 2022 17:25:24 +0000
+Message-ID: <184275.patch.78404c62e47a@nixpkgs.nixlore.dev>
+In-Reply-To: <184275@nixpkgs.nixlore.dev>
+References: <184275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184275/commits/78404c62e47a4b15acfa77a5523f294f22045e46
 X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds a Protobuf generator for Rust + gRPC code from the [`grpc-rust`](https://github.com/stepancheg/grpc-rust) project.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184275
-base-commit: 0e0cc471928c9f20253b5c02ccab0829315e66b1
+ .../tools/protoc-gen-rust-grpc/default.nix    | 21 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/tools/protoc-gen-rust-grpc/default.nix
+
+diff --git a/pkgs/development/tools/protoc-gen-rust-grpc/default.nix b/pkgs/development/tools/protoc-gen-rust-grpc/default.nix
+new file mode 100644
+index 000000000000..7a28c93df6d1
+--- /dev/null
++++ b/pkgs/development/tools/protoc-gen-rust-grpc/default.nix
+@@ -0,0 +1,21 @@
++{ fetchCrate, lib, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "protoc-gen-rust-grpc";
++  version = "0.8.3";
++
++  src = fetchCrate {
++    pname = "grpc-compiler";
++    inherit version;
++    sha256 = "sha256-gt+Qa68N5EkqhCAvU2ISvVPT9vYPXMySad4DCyTVHkQ=";
++  };
++
++  cargoSha256 = "sha256-08xEPc1GaRIYLbIlSRpfBvSQcs16vduJ7v/NDg7Awfs=";
++
++  meta = with lib; {
++    description = "Protobuf plugin for generating Rust code for gRPC";
++    homepage = "https://github.com/stepancheg/grpc-rust";
++    license = licenses.mit;
++    maintainers = with maintainers; [ lucperkins ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index de50a74f5cea..1f15c3bb3166 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -484,6 +484,8 @@ with pkgs;
+ 
+   protoc-gen-rust = callPackage ../development/tools/protoc-gen-rust { };
+ 
++  protoc-gen-rust-grpc = callPackage ../development/tools/protoc-gen-rust-grpc { };
++
+   protoc-gen-twirp = callPackage ../development/tools/protoc-gen-twirp { };
+ 
+   protoc-gen-twirp_php = callPackage ../development/tools/protoc-gen-twirp_php { };
