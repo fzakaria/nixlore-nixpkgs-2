@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stella: 6.6 -> 6.7
-Date: Sun, 31 Jul 2022 13:42:36 +0000
-Message-ID: <184056.c1200428044@nixpkgs.nixlore.dev>
-In-Reply-To: <184056@nixpkgs.nixlore.dev>
-References: <184056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] ares: 128 -> 129
+Date: Sun, 31 Jul 2022 13:43:36 +0000
+Message-ID: <184222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184056#issuecomment-1200428044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184222
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #184221 for `release-22.05`.
+Bot-based backport to `release-22.05`, triggered by a label in #184048.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184222
+base-commit: 14f1cb285d66266bc41d2c4171ddfd8b5c94ceb1
