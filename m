@@ -1,20 +1,19 @@
-From: "Nosirus" <Nosirus@users.noreply.github.com>
+From: "penguwin" <penguwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to properly setup labwc in nixos ?
-Date: Sun, 31 Jul 2022 19:44:00 +0000
-Message-ID: <184324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wishlist: 0.5.0 -> 0.7.0
+Date: Sun, 31 Jul 2022 19:45:46 +0000
+Message-ID: <184136.r1056607995@nixpkgs.nixlore.dev>
+In-Reply-To: <184136@nixpkgs.nixlore.dev>
+References: <184136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184324
-X-GitHub-Login: Nosirus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184136#pullrequestreview-1056607995
+X-GitHub-Login: penguwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see the labwc package is available, but I don't see any options there.
+Approved.
 
-How to launch it on startup?
+lgtm on `nixos x86_64`
 
-Do you have any configuration examples? it could help me a lot
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/184324
+Reviewed-by: penguwin <penguwin@users.noreply.github.com>
