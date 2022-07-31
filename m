@@ -1,13 +1,13 @@
-From: "danielphan2003" <danielphan2003@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] asusctl: init and nixos/asusd: init
-Date: Sun, 31 Jul 2022 16:13:56 +0000
-Message-ID: <146751.rc934008419@nixpkgs.nixlore.dev>
-In-Reply-To: <146751.patch.fe66bef6f92b@nixpkgs.nixlore.dev>
-References: <146751@nixpkgs.nixlore.dev> <146751.patch.fe66bef6f92b@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jul 2022 19:52:35 +0000
+Message-ID: <146751.rc934031704@nixpkgs.nixlore.dev>
+In-Reply-To: <146751.rc934008419@nixpkgs.nixlore.dev>
+References: <146751@nixpkgs.nixlore.dev> <146751.rc934008419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146751#discussion_r934008419
-X-GitHub-Login: danielphan2003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146751#discussion_r934031704
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    make install DESTDIR="$out" prefix=""
 > +  '';
 
-buildRustPackage can copy all the build artifacts to `$out/bin`, so you can set `INSTALL_PROGRAM=true` without having to patch Makefile, and without depending on `rust` and `stdenv`.
+I'm not 100% sure which approach I liked better, but it does make sense to let `buildRustPackage` do its thing. I added a comment explaining that `make install` is only executed for the data :+1: I used `preInstall` for that so that `buildRustPackage`'s hooks is used in `installPhase`.
 
-Not really needed, but `INSTALL_DATA="install -D -m 0444"` would be nicer since you can't directly write to a nix path anyway.
+Nice find on `rust` and `stdenv`. I removed them, as they were indeed unused.
+
+Thanks for the suggestions!
