@@ -1,27 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sptlrx: 0.2.0 -> 1.0.0
-Date: Sun, 31 Jul 2022 14:17:40 +0000
-Message-ID: <183942.rc933993929@nixpkgs.nixlore.dev>
-In-Reply-To: <183942.patch.0b5ab92ee448@nixpkgs.nixlore.dev>
-References: <183942@nixpkgs.nixlore.dev> <183942.patch.0b5ab92ee448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] make-initrd-ng: use goblin instead of shelling out to patchelf and friends
+Date: Sun, 31 Jul 2022 14:18:05 +0000
+Message-ID: <183941.c1200434443@nixpkgs.nixlore.dev>
+In-Reply-To: <183941@nixpkgs.nixlore.dev>
+References: <183941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183942#discussion_r933993929
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941#issuecomment-1200434443
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/sptlrx/default.nix b/pkgs/applications/audio/sptlrx/default.nix
-> @@ -2,25 +2,23 @@
-> [...]
->    ldflags = [ "-s" "-w" ];
->  
->    passthru = {
->      updateScript = nix-update-script { attrPath = pname; };
->      tests.version = testers.testVersion {
->        package = sptlrx;
-> -      # TODO Wrong version in `0.2.0`. Has been fixed upstream.
-> -      version = "v0.1.0";
+>Keeping the deps up to date
 
-Maybe you can try `version = "v${version}";`, testers.testVersion uses `grep -Fw` to look for version string (and ofborg says passthru.tests are failing)
+https://github.com/lheckemann/nixpkgs/commit/cc635373df45e1959213bc7b1beb81b901387f29 ? (cc @dasJ @ElvishJerricco I took the liberty of adding you as maintainers in this commit, let me know if you don't want that)
