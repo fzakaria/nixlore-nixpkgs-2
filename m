@@ -1,31 +1,38 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nushell: 0.65.0 -> 0.67.0
-Date: Sun, 31 Jul 2022 21:59:22 +0000
-Message-ID: <183712.rc934044824@nixpkgs.nixlore.dev>
-In-Reply-To: <183712.rc933590340@nixpkgs.nixlore.dev>
-References: <183712@nixpkgs.nixlore.dev> <183712.rc933590340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos: add mysql/mariadb user authentication module
+Date: Sun, 31 Jul 2022 22:10:56 +0000
+Message-ID: <183717.c1200510251@nixpkgs.nixlore.dev>
+In-Reply-To: <183717@nixpkgs.nixlore.dev>
+References: <183717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183712#discussion_r934044824
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183717#issuecomment-1200510251
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-> @@ -21,16 +21,16 @@
-> [...]
->      rev = version;
-> -    sha256 = "sha256-KgXhmAOJaAvmNuDqSaW+h6GF5rWYgj8/wn+vz9V9S7M=";
-> +    sha256 = "sha256-PaPj2hbObY4wXubN3Mvr0TlpI13Zgkey90qAgpB0qOo=";
->    };
->  
-> -  cargoSha256 = "sha256-YqtM/1p6oP0+E0rYSFPeCbof06E81eC2PZIwkU7J0I4=";
-> +  cargoSha256 = "sha256-4gYafGaQu+UWMQoQ9bf8Cm5rKZhO5ZbKDOitC4HXNdI=";
->    # Since 0.34, nu has an indirect dependency on `zstd-sys` (via `polars` and
+Now I have added the VM test. But during the test I noticed a problem in PAM, which probably also affects something like the `users.ldap` module:
 
-It doesn't really matter honestly, ideally it would be in the `Cargo.toml` so it's future proof to more `zstd-sys` dependents, but depending on how often upstream changes its dependencies, the patch will probably have to be regenerated at some point so it could be just done then. 
+In the PAM account chain, the first place was:
+```account required pam_unix.so```
 
-But now that I think about it, the dependency in the `Cargo.toml` should probably be the package which directly consumes the `pkg-config` feature flag, which is `zstd-sys`, as a matter of form/correctness. What do you think, am I just nitpicking here?
+And now a quote from `man 5 pam.conf`:
+>required
+>           failure of such a PAM will ultimately lead to the PAM-API returning failure but only after
+>           the remaining stacked modules (for this service and type) have been invoked.
 
-(Also, this patch will hopefully be made redundant in the future. When I get a chance, I'll send a patch upstream to allow setting this option, so we won't have to patch it at all for the next version. (Anyone else interested can PR this change upstream, I don't mind -- I'm just also happy to do it.))
+--> During account lookup, it is assumed that the user logging in exists locally (in /etc/passwd and /etc/shadow). However, this is not the case with MySQL and also with LDAP, which is why the account lookup will always fail.
+
+I only noticed this now, as when I developed the module I only tested logging in via SSH and apparently the `sshd` only asks the `auth` chain from PAM for authentication and not the `account` chain. However, in the VM test I tested with `login` and this asks both the `auth` chain for authentication and the `account` chain for account status. And as mentioned before, querying the account status via the `account` chain fails if `pam_unix` required is at the top and the account does not exist locally.
+
+Therefore I put in commit [1102423](https://github.com/NixOS/nixpkgs/pull/183717/commits/11024239f16ed0f49efc73524ea30932df3ddf0f) the required `pam_unix.so` under all the sufficient modules, so that they can be asked at all, if the user does not exist locally.
+
+I also strongly suspect that without this fix, LDAP authentication with `users.ldap` via `login` will also currently fail to query the `account` chain.
+
+For completeness here is the description of the account chain from `man 5 pam.conf`:
+>account
+>           this module type performs non-authentication based account management. It is typically used
+>           to restrict/permit access to a service based on the time of day, currently available system
+>           resources (maximum number of users) or perhaps the location of the applicant user -- 'root'
+>           login only on the console.
