@@ -1,30 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] persistent-evdev: build with format other
-Date: Sun, 31 Jul 2022 02:14:45 +0000
-Message-ID: <184061.patch.caf662452d34@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] pferd: add setuptools to nativeBuildInputs
+Date: Sun, 31 Jul 2022 02:14:46 +0000
+Message-ID: <184061.patch.16497eb9da9f@nixpkgs.nixlore.dev>
 In-Reply-To: <184061@nixpkgs.nixlore.dev>
 References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/caf662452d34816e6d09225f37aa4ba2e1282d13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/16497eb9da9f840dbf008abb4e87a7a02b1ba02f
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/persistent-evdev/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/misc/pferd/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/servers/persistent-evdev/default.nix b/pkgs/servers/persistent-evdev/default.nix
-index c666e9c8d799..97f0ea01219c 100644
---- a/pkgs/servers/persistent-evdev/default.nix
-+++ b/pkgs/servers/persistent-evdev/default.nix
-@@ -3,6 +3,7 @@
- buildPythonPackage rec {
-   pname = "persistent-evdev";
-   version = "unstable-2022-05-07";
-+  format = "other";
+diff --git a/pkgs/tools/misc/pferd/default.nix b/pkgs/tools/misc/pferd/default.nix
+index 8bd95b6fc651..d715e35e580f 100644
+--- a/pkgs/tools/misc/pferd/default.nix
++++ b/pkgs/tools/misc/pferd/default.nix
+@@ -15,6 +15,10 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "05f9b7wzld0jcalc7n5h2a6nqjr1w0fxwkd4cih6gkjc9117skii";
+   };
  
-   src = fetchFromGitHub {
-     owner = "aiberia";
++  nativeBuildInputs = with python3Packages; [
++    setuptools
++  ];
++
+   propagatedBuildInputs = with python3Packages; [
+     aiohttp
+     beautifulsoup4
