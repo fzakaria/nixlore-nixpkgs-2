@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seer: init at 1.7
-Date: Sun, 31 Jul 2022 13:40:48 +0000
-Message-ID: <181470.r1056569679@nixpkgs.nixlore.dev>
-In-Reply-To: <181470@nixpkgs.nixlore.dev>
-References: <181470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs-cluster: 1.0.1 -> 1.0.2
+Date: Sun, 31 Jul 2022 14:22:31 +0000
+Message-ID: <181382.c1200435297@nixpkgs.nixlore.dev>
+In-Reply-To: <181382@nixpkgs.nixlore.dev>
+References: <181382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181470#pullrequestreview-1056569679
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181382#issuecomment-1200435297
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 181382` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ipfs-cluster
