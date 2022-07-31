@@ -1,36 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] awscli: 1.25.42 -> 1.25.76
-Date: Sun, 31 Jul 2022 02:14:21 +0000
-Message-ID: <184061.patch.7275d316f842@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] awsebcli: fixup botocore, pathspec, termcolor dependencies
+Date: Sun, 31 Jul 2022 02:14:22 +0000
+Message-ID: <184061.patch.d47e9bf0cd92@nixpkgs.nixlore.dev>
 In-Reply-To: <184061@nixpkgs.nixlore.dev>
 References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/7275d316f84221b1628584da924990a9b8a2777f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/d47e9bf0cd9237c353432c4edec37ab5d6b61205
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/awscli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/virtualization/awsebcli/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index df3953b030fd..dbf990807e98 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -35,11 +35,11 @@ let
- in
- with py.pkgs; buildPythonApplication rec {
-   pname = "awscli";
--  version = "1.25.42"; # N.B: if you change this, change botocore and boto3 to a matching version too
-+  version = "1.25.76"; # N.B: if you change this, change botocore and boto3 to a matching version too
+diff --git a/pkgs/tools/virtualization/awsebcli/default.nix b/pkgs/tools/virtualization/awsebcli/default.nix
+index f3ebb7cc5dfc..d1c4d1035f3f 100644
+--- a/pkgs/tools/virtualization/awsebcli/default.nix
++++ b/pkgs/tools/virtualization/awsebcli/default.nix
+@@ -50,8 +50,9 @@ with localPython.pkgs; buildPythonApplication rec {
+     substituteInPlace setup.py \
+       --replace "six>=1.11.0,<1.15.0" "six==1.16.0" \
+       --replace "requests>=2.20.1,<=2.26" "requests==2.28.1" \
+-      --replace "jmespath>=0.7.1,<1.0.0" "jmespath==1.0.1" \
+-      --replace "botocore>1.23.41,<1.24.0" "botocore>1.23.41,<1.27.49"
++      --replace "botocore>1.23.41,<1.24.0" "botocore>1.23.41,<1.27.76" \
++      --replace "pathspec==0.9.0" "pathspec>=0.10.0,<0.11.0" \
++      --replace "termcolor == 1.1.0" "termcolor>=2.0.0,<2.1.0"
+   '';
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-5DH3Ik0DHmHfZ+XfFjmC2CL5WRoA9ENgzDeYfCgwtTI=";
-+    hash = "sha256-PSr0zZEGXFxcFSN7QQ5Ux0Z4aCwwm9na+2hIv/gR6+s=";
-   };
- 
-   # https://github.com/aws/aws-cli/issues/4837
+   buildInputs = [
