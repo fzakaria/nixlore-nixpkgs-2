@@ -1,29 +1,27 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml-server: 1.2022.2 -> 1.2022.6
-Date: Sun, 31 Jul 2022 10:45:18 +0000
-Message-ID: <183731.r1056548624@nixpkgs.nixlore.dev>
-In-Reply-To: <183731@nixpkgs.nixlore.dev>
-References: <183731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos: add mysql/mariadb user authentication module
+Date: Sun, 31 Jul 2022 10:51:22 +0000
+Message-ID: <183717.rc933966387@nixpkgs.nixlore.dev>
+In-Reply-To: <183717.rc933964505@nixpkgs.nixlore.dev>
+References: <183717@nixpkgs.nixlore.dev> <183717.rc933964505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183731#pullrequestreview-1056548624
-X-GitHub-Login: truh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183717#discussion_r933966387
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
+> @@ -69,18 +92,23 @@ in
+> [...]
+> -        # from dropping privileges early. See ExecStart in systemd.service(5).
+> +        # In some configurations, nscd needs to be started as root; it will
+> +        # drop privileges after all the NSS modules have read their
+> +        # configuration files. So prefix the ExecStart command with "!" to
+> +        # prevent systemd from dropping privileges early. See ExecStart in
+> +        # systemd.service(5). We use a static user, because some NSS modules
+> +        # sill want to read their configuration files after the privilege drop
+> +        # and so users can set the owner of those files to the nscd user.
 
-Works for me.
-
-Tested 
-* build on MacOS
-
-* Start on MacOS with Jetty
-
-  ```
-  nix-build -A plantuml-server -A jetty .
-  java -jar result-2/start.jar --module=deploy,http,jsp jetty.home=result-2/ jetty.base=result/
-  ```
-
-Reviewed-by: truh <truh@users.noreply.github.com>
+Yes, sounds like DynamicUser + SupplementaryGroups is the way to go.
