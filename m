@@ -1,52 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3Packages.ansible-doctor: 1.4.1 -> 1.4.4
-Date: Sun, 31 Jul 2022 02:14:19 +0000
-Message-ID: <184061.patch.f92156e12156@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.ansible-later: 2.0.16 -> 2.0.20
+Date: Sun, 31 Jul 2022 02:14:20 +0000
+Message-ID: <184061.patch.a975e15be11c@nixpkgs.nixlore.dev>
 In-Reply-To: <184061@nixpkgs.nixlore.dev>
 References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/f92156e12156e47cf59fdadd4a722470aba39f3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/a975e15be11c270570e8986576e812aefe84252a
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/ansible-doctor/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/ansible-later/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible-doctor/default.nix b/pkgs/development/python-modules/ansible-doctor/default.nix
-index 67dc34f19b84..c07a1e5d5f3e 100644
---- a/pkgs/development/python-modules/ansible-doctor/default.nix
-+++ b/pkgs/development/python-modules/ansible-doctor/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/ansible-later/default.nix b/pkgs/development/python-modules/ansible-later/default.nix
+index 9e0af254b3f9..c989dba4d16c 100644
+--- a/pkgs/development/python-modules/ansible-later/default.nix
++++ b/pkgs/development/python-modules/ansible-later/default.nix
+@@ -23,7 +23,7 @@
  
  buildPythonPackage rec {
-   pname = "ansible-doctor";
--  version = "1.4.1";
-+  version = "1.4.4";
+   pname = "ansible-later";
+-  version = "2.0.16";
++  version = "2.0.20";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.8";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
      owner = "thegeeklab";
-     repo = "ansible-doctor";
+     repo = pname;
      rev = "refs/tags/v${version}";
--    hash = "sha256-kfBEV3PXU+C7FD9xiBMvdamb3b2KXp+Qi23/xUnoXHM=";
-+    hash = "sha256-blCBlSCp7W6tlCa5381ex7yq37iY9v6u7ITHmJEUxl0=";
+-    hash = "sha256-AlLy8rqqNrJtoI01OHq8W1Oi8iN8RiBdtq2sZ7zlTyM=";
++    hash = "sha256-LoJ02PGOo/qrwH4PJYI0CFZ/cMxhjNj1JiUPnK2FIlA=";
    };
  
-   nativeBuildInputs = [
-@@ -56,9 +56,9 @@ buildPythonPackage rec {
-       --replace 'Jinja2 = "3.1.2"' 'Jinja2 = "*"' \
-       --replace 'anyconfig = "0.13.0"' 'anyconfig = "*"' \
-       --replace 'environs = "9.5.0"' 'environs = "*"' \
--      --replace 'jsonschema = "4.6.0"' 'jsonschema = "*"' \
-+      --replace 'jsonschema = "4.15.0"' 'jsonschema = "*"' \
-       --replace '"ruamel.yaml" = "0.17.21"' '"ruamel.yaml" = "*"' \
--      --replace 'python-json-logger = "2.0.2"' 'python-json-logger = "*"'
-+      --replace 'python-json-logger = "2.0.4"' 'python-json-logger = "*"'
-   '';
- 
-   # Module has no tests
+   postPatch = ''
