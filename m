@@ -1,21 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maestral-gui: fix build by using compatible maestral library
-Date: Sun, 31 Jul 2022 09:16:23 +0000
-Message-ID: <184177.c1200385096@nixpkgs.nixlore.dev>
-In-Reply-To: <184177@nixpkgs.nixlore.dev>
-References: <184177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbx: 0.5.0 -> 0.6.8 (also fix nixpkgs-review)
+Date: Sun, 31 Jul 2022 09:16:35 +0000
+Message-ID: <184179.c1200385131@nixpkgs.nixlore.dev>
+In-Reply-To: <184179@nixpkgs.nixlore.dev>
+References: <184179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184177#issuecomment-1200385096
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184179#issuecomment-1200385131
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 184177` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- maestral-gui
-- python310Packages.maestral_1_5_3
-- python39Packages.maestral_1_5_3
+Merging already because it blocks nixpkgs-review on master. Also the high test coverages gives me confidence, that the package is correct.
