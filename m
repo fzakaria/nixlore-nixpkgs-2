@@ -1,43 +1,53 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libportal: add darwin support
-Date: Sun, 31 Jul 2022 18:58:59 +0000
-Message-ID: <184309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libportal: add darwin support
+Date: Sun, 31 Jul 2022 18:59:00 +0000
+Message-ID: <184309.patch.944a51a7a5cc@nixpkgs.nixlore.dev>
+In-Reply-To: <184309@nixpkgs.nixlore.dev>
+References: <184309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184309/commits/944a51a7a5cc6a3b7c430cbad7fffa3d785a686d
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The GNOME devs have started [making libportal mandatory](https://gitlab.gnome.org/GNOME/nautilus/-/merge_requests/845), which I think is bad since Flatpak stuffs are mostly pure Linuxism. Still, this library could easily be ported to Darwin.
-
-This PR is required for porting GNOME Files to macOS (wait, what?).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184309
-base-commit: fb689e491647c4bc39054e4cdd6c7aa14b9e733b
+ pkgs/development/libraries/libportal/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libportal/default.nix b/pkgs/development/libraries/libportal/default.nix
+index cb0da5c560d2..29080f119cd4 100644
+--- a/pkgs/development/libraries/libportal/default.nix
++++ b/pkgs/development/libraries/libportal/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
++, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+@@ -29,6 +30,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-wDDE43UC6FBgPYLS+WWExeheURCH/3fCKu5oJg7GM+A=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "fix-build-on-darwin.patch";
++      url = "https://github.com/flatpak/libportal/pull/106/commits/73f63ee57669c4fa604a7772484cd235d4fb612c.patch";
++      sha256 = "sha256-c9WUQPhn4IA3X1ie7SwnxuZXdvpPkpGdU4xgDwKN/L0=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
+@@ -65,6 +74,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/flatpak/libportal";
+     license = licenses.lgpl3Plus;
+     maintainers = with maintainers; [ jtojnar ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
