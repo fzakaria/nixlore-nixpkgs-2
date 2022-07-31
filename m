@@ -1,38 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.django-cryptography: add setuptools to nativeBuildInputs
-Date: Sun, 31 Jul 2022 02:15:11 +0000
-Message-ID: <184061.patch.915faea21c37@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.dvclive: add setuptools to nativeBuildInputs
+Date: Sun, 31 Jul 2022 02:15:12 +0000
+Message-ID: <184061.patch.59fc00babd49@nixpkgs.nixlore.dev>
 In-Reply-To: <184061@nixpkgs.nixlore.dev>
 References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/915faea21c372d746167a247138cc1b4b6610338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/59fc00babd4937d15fee47a76768bc63ab468297
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-cryptography/default.nix        | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/dvclive/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/django-cryptography/default.nix b/pkgs/development/python-modules/django-cryptography/default.nix
-index 6443e74aa378..0aa6df4f2d2c 100644
---- a/pkgs/development/python-modules/django-cryptography/default.nix
-+++ b/pkgs/development/python-modules/django-cryptography/default.nix
-@@ -5,7 +5,9 @@
+diff --git a/pkgs/development/python-modules/dvclive/default.nix b/pkgs/development/python-modules/dvclive/default.nix
+index 23755f10652b..1507156112d1 100644
+--- a/pkgs/development/python-modules/dvclive/default.nix
++++ b/pkgs/development/python-modules/dvclive/default.nix
+@@ -4,6 +4,7 @@
  , fetchFromGitHub
- , lib
- , python
--, pythonOlder }:
-+, pythonOlder
+ , pytestCheckHook
+ , pythonOlder
 +, setuptools
-+}:
+ , tabulate
+ }:
  
- buildPythonPackage rec {
-   pname = "django-cryptography";
-@@ -20,6 +22,10 @@ buildPythonPackage rec {
-     hash = "sha256-C3E2iT9JdLvF+1g+xhZ8dPDjjh25JUxLAtTMnalIxPk=";
+@@ -21,6 +22,10 @@ buildPythonPackage rec {
+     hash = "sha256-4sixsWZNnI3UJRlFyB21eAdUCgF8iIZ56ECgIeFV/u8=";
    };
  
 +  nativeBuildInputs = [
@@ -40,5 +37,5 @@ index 6443e74aa378..0aa6df4f2d2c 100644
 +  ];
 +
    propagatedBuildInputs = [
-     cryptography
-     django
+     dvc-render
+     tabulate # will be available as dvc-render.optional-dependencies.table
