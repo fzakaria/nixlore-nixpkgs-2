@@ -1,41 +1,32 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.rstcheck-core: Fix build
-Date: Sun, 31 Jul 2022 14:18:27 +0000
-Message-ID: <184236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.rstcheck-core: Fix build
+Date: Sun, 31 Jul 2022 14:18:28 +0000
+Message-ID: <184236.patch.fc9aaa845aa9@nixpkgs.nixlore.dev>
+In-Reply-To: <184236@nixpkgs.nixlore.dev>
+References: <184236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184236/commits/fc9aaa845aa9a3bc8611ec8fbdc05cdbd76546f1
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-FIx broken build https://hydra.nixos.org/build/185488144/nixlog/1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184236
-base-commit: d77ee47dd6d546db674ecfa5d87f2366a81a6368
+ pkgs/development/python-modules/rstcheck-core/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/rstcheck-core/default.nix b/pkgs/development/python-modules/rstcheck-core/default.nix
+index a867a9434820..b296f5dc168d 100644
+--- a/pkgs/development/python-modules/rstcheck-core/default.nix
++++ b/pkgs/development/python-modules/rstcheck-core/default.nix
+@@ -47,7 +47,8 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace 'types-docutils = ">=0.18, <0.19"' 'types-docutils = ">=0.18"'
++      --replace 'types-docutils = ">=0.18, <0.19"' 'types-docutils = ">=0.18"' \
++      --replace 'docutils = ">=0.7, <0.19"' 'docutils = ">=0.7"'
+   '';
+ 
+   pythonImportsCheck = [
