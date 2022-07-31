@@ -1,27 +1,49 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] indi: update and fix dependencies
-Date: Sun, 31 Jul 2022 09:57:04 +0000
-Message-ID: <176839.rc933960009@nixpkgs.nixlore.dev>
-In-Reply-To: <176839.rc933927405@nixpkgs.nixlore.dev>
-References: <176839@nixpkgs.nixlore.dev> <176839.rc933927405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: init at 1.5.6
+Date: Sun, 31 Jul 2022 10:21:18 +0000
+Message-ID: <176819.c1200395098@nixpkgs.nixlore.dev>
+In-Reply-To: <176819@nixpkgs.nixlore.dev>
+References: <176819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#discussion_r933960009
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176819#issuecomment-1200395098
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-firmware.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-firmware.nix
-> @@ -45,9 +48,33 @@ stdenv.mkDerivation rec {
-> [...]
-> +  '';
-> +
-> +  postInstall = ''
-> +    for f in $out/lib/udev/rules.d/*.rules;
-> +    do
-> +      substituteInPlace $f \
-> +        --replace "lib/firmware" "$out/lib/firmware"
->      done
+Released 1.6.1.
+```diff
+diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
+index da7edfa9e42..483176258f4 100644
+--- a/pkgs/tools/misc/fastfetch/default.nix
++++ b/pkgs/tools/misc/fastfetch/default.nix
+@@ -31,13 +31,13 @@
 
-Is `$out` defined at that point?
+ stdenv.mkDerivation rec {
+   pname = "fastfetch";
+-  version = "1.5.6";
++  version = "1.6.1";
+
+   src = fetchFromGitHub {
+     owner = "LinusDierheimer";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-OsK78irfO9r6pSEmlN6mFoKhQZgBqIYO8syj5AHH4IE=";
++    hash = "sha256-cWnGKBEnmioS6E/Ug2iRa7S/MpOp1cM3D31DKc/Heys=";
+   };
+
+   nativeBuildInputs = [ cmake makeWrapper pkg-config ];
+@@ -66,6 +66,10 @@ stdenv.mkDerivation rec {
+
+   LD_LIBRARY_PATH = lib.makeLibraryPath runtimeDependencies;
+
++  cmakeFlags = [
++    "-DCMAKE_INSTALL_SYSCONFDIR=${builtins.placeholder "out"}/etc"
++  ];
++
+   postInstall = ''
+     wrapProgram $out/bin/fastfetch --prefix LD_LIBRARY_PATH : "${LD_LIBRARY_PATH}"
+     wrapProgram $out/bin/flashfetch --prefix LD_LIBRARY_PATH : "${LD_LIBRARY_PATH}"
+
+```
