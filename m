@@ -1,45 +1,59 @@
-From: "thequux" <thequux@users.noreply.github.com>
+From: "TQ Hirsch" <thequux@thequux.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_guile:_Fix_reference_to_libunistring_in_pkgconfig_f?= =?utf-8?q?ile_to_refer_to_th=E2=80=A6?=
-Date: Sun, 31 Jul 2022 13:30:28 +0000
-Message-ID: <184215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile: Fix reference to libunistring in pkgconfig file to refer to the correct output
+Date: Sun, 31 Jul 2022 13:30:29 +0000
+Message-ID: <184215.patch.42d77e876241@nixpkgs.nixlore.dev>
+In-Reply-To: <184215@nixpkgs.nixlore.dev>
+References: <184215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184215/commits/42d77e876241b51420fb55ffb5e7db6ccc6e3669
 X-GitHub-Login: thequux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…e correct output
-
-###### Description of changes
-
-Previously, the pkg-config file for guile referred to `${libunistring}/include`, which didn't exist. This results in build failures for programs that are built with CMake and link to guile.
-
-This fixes the pkg-config file to correctly refer to `${libunistring.dev}/include`, which does exist.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184215
-base-commit: 2cd793dda0dfd3723947d8817bfd75b64e1e7a03
+ pkgs/development/interpreters/guile/2.0.nix | 2 +-
+ pkgs/development/interpreters/guile/2.2.nix | 2 +-
+ pkgs/development/interpreters/guile/3.0.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
+index 73fb564077a3..9e2953aa2f9e 100644
+--- a/pkgs/development/interpreters/guile/2.0.nix
++++ b/pkgs/development/interpreters/guile/2.0.nix
+@@ -120,7 +120,7 @@ builder rec {
+   + ''
+     sed -i "$out/lib/pkgconfig/guile"-*.pc    \
+         -e "s|-lunistring|-L${libunistring}/lib -lunistring|g ;
+-            s|^Cflags:\(.*\)$|Cflags: -I${libunistring}/include \1|g ;
++            s|^Cflags:\(.*\)$|Cflags: -I${libunistring.dev}/include \1|g ;
+             s|-lltdl|-L${libtool.lib}/lib -lltdl|g ;
+             s|includedir=$out|includedir=$dev|g
+             "
+diff --git a/pkgs/development/interpreters/guile/2.2.nix b/pkgs/development/interpreters/guile/2.2.nix
+index 31803d9c1665..c101f5ae3903 100644
+--- a/pkgs/development/interpreters/guile/2.2.nix
++++ b/pkgs/development/interpreters/guile/2.2.nix
+@@ -111,7 +111,7 @@ builder rec {
+   + ''
+     sed -i "$out/lib/pkgconfig/guile"-*.pc    \
+         -e "s|-lunistring|-L${libunistring}/lib -lunistring|g ;
+-            s|^Cflags:\(.*\)$|Cflags: -I${libunistring}/include \1|g ;
++            s|^Cflags:\(.*\)$|Cflags: -I${libunistring.dev}/include \1|g ;
+             s|-lltdl|-L${libtool.lib}/lib -lltdl|g ;
+             s|includedir=$out|includedir=$dev|g
+             "
+diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
+index 380e983ab6f5..7950c44d3509 100644
+--- a/pkgs/development/interpreters/guile/3.0.nix
++++ b/pkgs/development/interpreters/guile/3.0.nix
+@@ -116,7 +116,7 @@ builder rec {
+   + ''
+     sed -i "$out/lib/pkgconfig/guile"-*.pc    \
+         -e "s|-lunistring|-L${libunistring}/lib -lunistring|g ;
+-            s|^Cflags:\(.*\)$|Cflags: -I${libunistring}/include \1|g ;
++            s|^Cflags:\(.*\)$|Cflags: -I${libunistring.dev}/include \1|g ;
+             s|-lltdl|-L${libtool.lib}/lib -lltdl|g ;
+             s|includedir=$out|includedir=$dev|g
+             "
