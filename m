@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hisbaan" <hisbaan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thanos: 0.25.2 -> 0.27.0
-Date: Sun, 31 Jul 2022 03:29:17 +0000
-Message-ID: <184087.patch.ac869dedaf56@nixpkgs.nixlore.dev>
-In-Reply-To: <184087@nixpkgs.nixlore.dev>
-References: <184087@nixpkgs.nixlore.dev>
+Subject: didyoumean: 1.1.0 -> 1.1.3
+Date: Sun, 31 Jul 2022 03:29:51 +0000
+Message-ID: <184088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184087/commits/ac869dedaf56800c85f0c9f930fc654156260b28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184088
+X-GitHub-Login: hisbaan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/thanos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Checklist
 
-diff --git a/pkgs/servers/monitoring/thanos/default.nix b/pkgs/servers/monitoring/thanos/default.nix
-index 7b1bd2960ab9..0507d6de933d 100644
---- a/pkgs/servers/monitoring/thanos/default.nix
-+++ b/pkgs/servers/monitoring/thanos/default.nix
-@@ -1,16 +1,16 @@
- { lib, buildGoModule, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "thanos";
--  version = "0.25.2";
-+  version = "0.27.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "thanos-io";
-     repo = "thanos";
--    sha256 = "sha256-CAeI+5aC8kSQaKOk/5WCQiQMOX82hogAQGP2Em3DJAw=";
-+    sha256 = "sha256-QE096mJRRnO86AeA1COgi8gSWwIczefFP7j7V+lx/t4=";
-   };
- 
--  vendorSha256 = "sha256-tHtfS4PnO9n3ckUdaG6dQAIE2D2PG6km4Tqofaab/eg=";
-+  vendorSha256 = "sha256-BXLndaLR/A4FIgSXgQZlMzVdDAiDMXa8VkuZakiq/5M=";
- 
-   doCheck = false;
- 
+- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: didyoumean
+
+current version: 1.1.0
+desired version: 1.1.3
+
+###### Notify maintainers
+
+maintainers: @evanjs 
+
+###### Note for maintainers
+
+Version 1.1.3 comes with a man page as well as shell completions for a few shells (bash, zsh, fish, elvish). I'd like to have the script install these. I'm more than willing to do the actual update myself, but I'm very new to Nix, so I'll probably need some guidance, specifically on how to install these completions and the man page, and how to update the `sha256` hash.
+
+Thanks!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/184088
