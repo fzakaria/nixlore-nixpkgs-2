@@ -1,27 +1,27 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] indi: update and fix dependencies
-Date: Sun, 31 Jul 2022 01:35:40 +0000
-Message-ID: <176839.rc933912129@nixpkgs.nixlore.dev>
-In-Reply-To: <176839.rc933522738@nixpkgs.nixlore.dev>
-References: <176839@nixpkgs.nixlore.dev> <176839.rc933522738@nixpkgs.nixlore.dev>
+Date: Sun, 31 Jul 2022 05:17:05 +0000
+Message-ID: <176839.rc933926972@nixpkgs.nixlore.dev>
+In-Reply-To: <176839.patch.31291f01a263@nixpkgs.nixlore.dev>
+References: <176839@nixpkgs.nixlore.dev> <176839.patch.31291f01a263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#discussion_r933912129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#discussion_r933926972
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fxload/default.nix b/pkgs/os-specific/linux/fxload/default.nix
-> @@ -2,21 +2,13 @@
+> diff --git a/pkgs/development/libraries/science/astronomy/indilib/default.nix b/pkgs/development/libraries/science/astronomy/indilib/default.nix
+> @@ -38,19 +40,30 @@ stdenv.mkDerivation rec {
 > [...]
->    pname = "fxload";
-> -  version = "2002.04.11";
-> +  version = "unstable-2013-01-03";
+> +    libev
+>    ];
 >  
->    src = fetchurl {
-> -    url = "mirror://sourceforge/linux-hotplug/fxload-${lib.replaceStrings ["."] ["_"] version}.tar.gz";
-> -    sha256 = "1hql93bp3dxrv1p67nc63xsbqwljyynm997ysldrc3n9ifi6s48m";
-> +    url = "mirror://sourceforge/fx3load/fx3load.tgz";
+>    cmakeFlags = [
+>      "-DCMAKE_INSTALL_LIBDIR=lib"
+>      "-DUDEVRULES_INSTALL_DIR=lib/udev/rules.d"
+>    ];
+> +  postPatch = ''
 
-@spacekitteh Can you move back to `fetchgit`? Probably better than tossing it up on IA.
+This should probably go after `src`.
