@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthingtray: 1.1.20 -> 1.2.1
-Date: Sun, 31 Jul 2022 08:44:22 +0000
-Message-ID: <184069.merged.1659257062@nixpkgs.nixlore.dev>
-In-Reply-To: <184069@nixpkgs.nixlore.dev>
-References: <184069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pip-audit: 2.4.2 -> 2.4.3
+Date: Sun, 31 Jul 2022 08:46:41 +0000
+Message-ID: <184173.c1200380107@nixpkgs.nixlore.dev>
+In-Reply-To: <184173@nixpkgs.nixlore.dev>
+References: <184173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184069
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184173#issuecomment-1200380107
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29603583d584c783b3499e04c0199c2c260d0794.
+Result of `nixpkgs-review pr 184173` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pip-audit
