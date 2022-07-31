@@ -1,21 +1,29 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "ylh" <ylh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: selector 'glibc-locales' matches no derivations
-Date: Sun, 31 Jul 2022 15:39:57 +0000
-Message-ID: <183960.c1200448498@nixpkgs.nixlore.dev>
-In-Reply-To: <183960@nixpkgs.nixlore.dev>
-References: <183960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plan9port: use built-in ./INSTALL
+Date: Sun, 31 Jul 2022 15:46:32 +0000
+Message-ID: <183949.rc934005172@nixpkgs.nixlore.dev>
+In-Reply-To: <183949.rc933878717@nixpkgs.nixlore.dev>
+References: <183949@nixpkgs.nixlore.dev> <183949.rc933878717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183960#issuecomment-1200448498
-X-GitHub-Login: gravndal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183949#discussion_r934005172
+X-GitHub-Login: ylh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notice I overlooked this yesterday.
+> diff --git a/pkgs/tools/system/plan9port/default.nix b/pkgs/tools/system/plan9port/default.nix
+> @@ -19,26 +19,67 @@ stdenv.mkDerivation rec {
+> [...]
+> -    fontconfig
+> -    freetype # fontsrv wants ft2build.h
+> -    libX11
+> -    libXext
+> -    libXt
+> -    xorgproto
+> +  buildInputs = [ perl which ed ] ++ (if !stdenv.isDarwin then [
+> +    fontconfig freetype # fontsrv uses these
 
-> I should clarify this was broken before I started changing the locale settings - otherwise I would not have touched them. There is no working generation to fall back to, AFAIK this was broken on my fresh install.
+The original comment was wrong -- freetype was not the only package that's solely used by fontsrv; that goes for fontconfig too. The packages are very intentionally grouped into lines to indicate that.
 
-If this really was always broken your best bet might be to boot an up to date install medium and run `nixos-install` again, as your configuration.nix seems fine aside from the—as we've already covered—broken locale settings.
-
-Unless someone with deeper knowledge ends up sweeping in and saving the day that is.
+Similarly, DarwinTools is on its own line to indicate that it's taken from the `darwin` attribute, not `darwin.apple_sdk.frameworks`, mirrorring the `callPackage` invocation in all-packages.nix.
