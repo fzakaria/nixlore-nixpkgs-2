@@ -1,44 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.wheel-filename: add setuptools to nativeBuildInputs
-Date: Sun, 31 Jul 2022 02:14:13 +0000
-Message-ID: <184061.patch.fc8447f1bfe5@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.wsgidav: add setuptools to nativeBuildInputs
+Date: Sun, 31 Jul 2022 02:14:14 +0000
+Message-ID: <184061.patch.8b2278eaf331@nixpkgs.nixlore.dev>
 In-Reply-To: <184061@nixpkgs.nixlore.dev>
 References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/fc8447f1bfe5f0fa7e327e56593b7a0331b65d1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061/commits/8b2278eaf3314ad89eff3c719c6791cf9d8b90b6
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wheel-filename/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/wsgidav/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/wheel-filename/default.nix b/pkgs/development/python-modules/wheel-filename/default.nix
-index 3140870289d8..d4dd51ab2c89 100644
---- a/pkgs/development/python-modules/wheel-filename/default.nix
-+++ b/pkgs/development/python-modules/wheel-filename/default.nix
-@@ -1,9 +1,9 @@
- { lib
--, attrs
- , buildPythonPackage
- , fetchFromGitHub
- , pytestCheckHook
- , pythonOlder
+diff --git a/pkgs/development/python-modules/wsgidav/default.nix b/pkgs/development/python-modules/wsgidav/default.nix
+index 882f4091040f..4c61b476486e 100644
+--- a/pkgs/development/python-modules/wsgidav/default.nix
++++ b/pkgs/development/python-modules/wsgidav/default.nix
+@@ -10,6 +10,7 @@
+ , python-pam
+ , pyyaml
+ , requests
 +, setuptools
+ , webtest
  }:
  
- buildPythonPackage rec {
-@@ -20,8 +20,8 @@ buildPythonPackage rec {
-     hash = "sha256-M3XGHG733X5qKuMS6mvFSFHYOwWPaBMXw+w0eYo6ByE=";
+@@ -27,6 +28,10 @@ buildPythonPackage rec {
+     hash = "sha256-LQdS9d2DB4PXqRSzmtZCSyCQI47ncLCG+RSB+goZYoA=";
    };
  
--  buildInputs = [
--    attrs
 +  nativeBuildInputs = [
 +    setuptools
-   ];
- 
-   checkInputs = [
++  ];
++
+   propagatedBuildInputs = [
+     defusedxml
+     jinja2
