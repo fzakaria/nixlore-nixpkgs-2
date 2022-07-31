@@ -1,19 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "edmundmiller" <edmundmiller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwinfo: 21.80 -> 21.82
-Date: Sun, 31 Jul 2022 20:47:26 +0000
-Message-ID: <184223.r1056612731@nixpkgs.nixlore.dev>
-In-Reply-To: <184223@nixpkgs.nixlore.dev>
-References: <184223@nixpkgs.nixlore.dev>
+Subject: Re: juliaup
+Date: Sun, 31 Jul 2022 20:49:14 +0000
+Message-ID: <184186.c1200497493@nixpkgs.nixlore.dev>
+In-Reply-To: <184186@nixpkgs.nixlore.dev>
+References: <184186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184223#pullrequestreview-1056612731
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184186#issuecomment-1200497493
+X-GitHub-Login: edmundmiller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This works for me :+1:
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+I just watched the Juliacon talk on this. It might be similar to the way rustup is packaged?
