@@ -1,32 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mistune_2_0: 2.0.2 -> 2.0.4
-Date: Sun, 31 Jul 2022 00:53:25 +0000
-Message-ID: <184019.r1056504518@nixpkgs.nixlore.dev>
-In-Reply-To: <184019@nixpkgs.nixlore.dev>
-References: <184019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fossil: 2.18 -> 2.19
+Date: Sun, 31 Jul 2022 00:56:20 +0000
+Message-ID: <184007.r1056504639@nixpkgs.nixlore.dev>
+In-Reply-To: <184007@nixpkgs.nixlore.dev>
+References: <184007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184019#pullrequestreview-1056504518
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184007#pullrequestreview-1056504639
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64. `pkgsMusl` variant builds.
 
-Result of nixpkgs-review pr 184019 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test    7 packages built:
-
-- iredis
-- mailman-web
-- md2gemini (python310Packages.md2gemini)
-- present
-- python310Packages.mistune_2_0
-- python39Packages.md2gemini
-- python39Packages.mistune_2_0
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>
