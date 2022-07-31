@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] make-initrd-ng: use goblin instead of shelling out to patchelf and friends
-Date: Sun, 31 Jul 2022 07:33:51 +0000
-Message-ID: <183941.c1200367677@nixpkgs.nixlore.dev>
-In-Reply-To: <183941@nixpkgs.nixlore.dev>
-References: <183941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: always set flakeFlags
+Date: Sun, 31 Jul 2022 07:36:47 +0000
+Message-ID: <183600.merged.1659253007@nixpkgs.nixlore.dev>
+In-Reply-To: <183600@nixpkgs.nixlore.dev>
+References: <183600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941#issuecomment-1200367677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183600
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased out the llvm-strip commit.
+Merged into master as b09409387014fc3858489ca2fe997622bfe2f950.
