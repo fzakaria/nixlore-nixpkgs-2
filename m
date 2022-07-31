@@ -1,15 +1,27 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "foolnotion" <foolnotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] hadoop: security updates
-Date: Sun, 31 Jul 2022 17:27:18 +0000
-Message-ID: <181344.c1200466571@nixpkgs.nixlore.dev>
-In-Reply-To: <181344@nixpkgs.nixlore.dev>
-References: <181344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seer: init at 1.7
+Date: Sun, 31 Jul 2022 18:09:03 +0000
+Message-ID: <181470.rc934021136@nixpkgs.nixlore.dev>
+In-Reply-To: <181470.rc933989066@nixpkgs.nixlore.dev>
+References: <181470@nixpkgs.nixlore.dev> <181470.rc933989066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181344#issuecomment-1200466571
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181470#discussion_r934021136
+X-GitHub-Login: foolnotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package has changed a lot in master, so a direct cherry-pick would fail. 8eee2ef95db2f820aa6c6f75f01e9f1010bda2cd wasn't a direct cherry-pick either, just a manual backport of the changes, with the added change of marking the aarch64 version as vulnerable separately. Sorry for the confusion.
+> diff --git a/pkgs/development/tools/misc/seer/default.nix b/pkgs/development/tools/misc/seer/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    description = "A Qt gui frontend for GDB";
+> +    homepage = "https://github.com/epasveer/seer";
+> +    license = licenses.gpl3Only;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ foolnotion ];
+> +  };
+> +}
+> +
+
+fixed!
