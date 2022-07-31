@@ -1,17 +1,15 @@
-From: "berryp" <berryp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcluster: 0.7.0 -> 0.11.1
-Date: Sun, 31 Jul 2022 12:51:08 +0000
-Message-ID: <184116.r1056563489@nixpkgs.nixlore.dev>
-In-Reply-To: <184116@nixpkgs.nixlore.dev>
-References: <184116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vale: 2.20.0 -> 2.20.1
+Date: Sun, 31 Jul 2022 12:51:25 +0000
+Message-ID: <184114.merged.1659271885@nixpkgs.nixlore.dev>
+In-Reply-To: <184114@nixpkgs.nixlore.dev>
+References: <184114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184116#pullrequestreview-1056563489
-X-GitHub-Login: berryp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184114
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: berryp <berryp@users.noreply.github.com>
+Merged into master as bd60e5bfe59f4aa37c084ab103535c5a423548e6.
