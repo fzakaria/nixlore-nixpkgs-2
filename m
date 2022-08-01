@@ -1,17 +1,19 @@
-From: "gvanstee" <gvanstee@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Snowflake automatic SQL formatter
-Date: Mon, 01 Aug 2022 18:25:54 +0000
-Message-ID: <183478.c1201556200@nixpkgs.nixlore.dev>
-In-Reply-To: <183478@nixpkgs.nixlore.dev>
-References: <183478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: mesonFlags: specify more targetPrefix'd binaries
+Date: Mon, 01 Aug 2022 19:31:56 +0000
+Message-ID: <183507.r1057760120@nixpkgs.nixlore.dev>
+In-Reply-To: <183507@nixpkgs.nixlore.dev>
+References: <183507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183478#issuecomment-1201556200
-X-GitHub-Login: gvanstee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183507#pullrequestreview-1057760120
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dit7ya , thank you for your response. I examined the data at the link you shared. The link you shared is probably a better solution, but I would like to see whether this SQL dialect can be added to https://github.com/sql-formatter-org/sql-formatter. 
+Approved.
 
-I opened a ticket to explore this: https://github.com/sql-formatter-org/sql-formatter/issues/366.
+This is really great! Great job!!
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
