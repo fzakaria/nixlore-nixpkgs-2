@@ -1,25 +1,16 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv: mesonFlags: specify more targetPrefix'd binaries
-Date: Mon, 01 Aug 2022 17:04:04 +0000
-Message-ID: <183507.rc934740786@nixpkgs.nixlore.dev>
-In-Reply-To: <183507.rc934585523@nixpkgs.nixlore.dev>
-References: <183507@nixpkgs.nixlore.dev> <183507.rc934585523@nixpkgs.nixlore.dev>
+Subject: Re: Steam Unpack runtime failed
+Date: Mon, 01 Aug 2022 17:16:43 +0000
+Message-ID: <183315.c1201488202@nixpkgs.nixlore.dev>
+In-Reply-To: <183315@nixpkgs.nixlore.dev>
+References: <183315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183507#discussion_r934740786
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183315#issuecomment-1201488202
+X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-> @@ -29,6 +29,11 @@ python3.pkgs.buildPythonApplication rec {
->      # https://github.com/mesonbuild/meson/pull/6827
->      ./more-env-vars.patch
->  
-> +    # Use more binutils variables, so we don't have to define them in stdenv.
-> +    # pr has been merged
-> +    # https://github.com/mesonbuild/meson/pull/10640
-> +    ./more-binutils-vars.patch
-
-switched
+@SuperSamus 
+I'm using flakes with 22.11, so unstable, and still got those errors...
