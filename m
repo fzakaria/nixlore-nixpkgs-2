@@ -1,41 +1,67 @@
-From: "danc86" <danc86@users.noreply.github.com>
+From: "Dan Callaghan" <djc@djc.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pam: add options for access.conf (pam_access)
-Date: Mon, 01 Aug 2022 11:21:56 +0000
-Message-ID: <184551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pam: add options for access.conf (pam_access)
+Date: Mon, 01 Aug 2022 11:21:57 +0000
+Message-ID: <184551.patch.0f4e7953ae04@nixpkgs.nixlore.dev>
+In-Reply-To: <184551@nixpkgs.nixlore.dev>
+References: <184551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184551/commits/0f4e7953ae04afc36fcae3ae5d4faa1a35faeb08
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The pam_access module gives a way to allow or deny logins to certain users on the local terminal or via the network. See https://linux.die.net/man/5/access.conf
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184551
-base-commit: 66ac96a8745b7c407587a042e5728d21507a3e7b
+ nixos/modules/security/pam.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index 273bc796341c..0c81e08f1ba3 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -469,6 +469,9 @@ let
+           ''
+             # Account management.
+           '' +
++          optionalString config.security.pam.access.enable ''
++            account required pam_access.so accessfile=${accessConf}
++          '' +
+           optionalString use_ldap ''
+             account sufficient ${pam_ldap}/lib/security/pam_ldap.so
+           '' +
+@@ -779,6 +782,8 @@ let
+          then pkgs.writeText "motd" config.users.motd
+          else config.users.motdFile;
+ 
++  accessConf = pkgs.writeText "access.conf" config.security.pam.access.accessConf;
++
+   makePAMService = name: service:
+     { name = "pam.d/${name}";
+       value.source = pkgs.writeText "${name}.pam" service.text;
+@@ -1194,6 +1199,25 @@ in
+       adjust this PAM service.
+     '');
+ 
++    security.pam.access = {
++      enable = mkEnableOption (lib.mdDoc ''
++        Enables the `pam_access` module, for logdaemon-style login access control.
++
++        If set, the access control table in `accessConf` is
++        consulted when allowing or disallowing specific users or groups to
++        log in from specific hosts or terminals.
++
++        See {manpage}`access.conf(5)`.
++      '');
++      accessConf = mkOption {
++        type = types.lines;
++        description = lib.mdDoc ''
++          The contents of `/etc/security/access.conf`.
++          See {manpage}`access.conf(5)`.
++        '';
++      };
++    };
++
+     users.motd = mkOption {
+       default = null;
+       example = "Today is Sweetmorn, the 4th day of The Aftermath in the YOLD 3178.";
