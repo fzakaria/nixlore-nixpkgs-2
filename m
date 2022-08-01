@@ -1,17 +1,19 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/logiops: init
-Date: Sun, 31 Jul 2022 20:26:30 +0000
-Message-ID: <167388.c1200494098@nixpkgs.nixlore.dev>
-In-Reply-To: <167388@nixpkgs.nixlore.dev>
-References: <167388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cgit: init
+Date: Mon, 01 Aug 2022 10:59:46 +0000
+Message-ID: <167319.r1057115952@nixpkgs.nixlore.dev>
+In-Reply-To: <167319@nixpkgs.nixlore.dev>
+References: <167319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167388#issuecomment-1200494098
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167319#pullrequestreview-1057115952
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops. Put the new libconfig changes in the wrong commit.
+Approved.
 
-Edit: That was perhaps my most ambitious git-fu so far, edited it all in place with a rebase, reset and stash :P
+@schnusch Thank you!
+
+Reviewed-by: yrd <yrd@users.noreply.github.com>
