@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argparse: init at 2.6
-Date: Mon, 01 Aug 2022 23:00:22 +0000
-Message-ID: <183713.merged.1659394822@nixpkgs.nixlore.dev>
-In-Reply-To: <183713@nixpkgs.nixlore.dev>
-References: <183713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biliass: 1.3.5 -> 1.3.4
+Date: Mon, 01 Aug 2022 23:03:35 +0000
+Message-ID: <184012.rc934981422@nixpkgs.nixlore.dev>
+In-Reply-To: <184012.rc933999486@nixpkgs.nixlore.dev>
+References: <184012@nixpkgs.nixlore.dev> <184012.rc933999486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184012#discussion_r934981422
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b322581bd50c3f1d65e1f8f05c947ff182fc3be.
+> diff --git a/pkgs/development/python-modules/biliass/default.nix b/pkgs/development/python-modules/biliass/default.nix
+> @@ -2,20 +2,20 @@
+>  , buildPythonPackage
+>  , fetchPypi
+>  , pythonOlder
+> -, protobuf
+> +, protobuf4_21
+
+Move this to an python package override outside of pythonPackages
