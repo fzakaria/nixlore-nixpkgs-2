@@ -1,70 +1,54 @@
 From: "bezmuth" <benkel97@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/68] ocamlPackages.alcotest: 1.5.0 -> 1.6.0
-Date: Mon, 01 Aug 2022 01:26:06 +0000
-Message-ID: <184394.patch.f18280f3e511@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/68] ocamlPackages.awa: 0.1.0 -> 0.1.1
+Date: Mon, 01 Aug 2022 01:26:07 +0000
+Message-ID: <184394.patch.1cdde08a01ba@nixpkgs.nixlore.dev>
 In-Reply-To: <184394@nixpkgs.nixlore.dev>
 References: <184394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184394/commits/f18280f3e5111ebd26f37c91881cec0893625d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184394/commits/1cdde08a01badb74664f69fed563a360a131ddf0
 X-GitHub-Login: bezmuth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/alcotest/default.nix | 10 +++++-----
- pkgs/development/ocaml-modules/alcotest/lwt.nix     |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/ocaml-modules/awa/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/alcotest/default.nix b/pkgs/development/ocaml-modules/alcotest/default.nix
-index c54deed737a7..8719821ea41a 100644
---- a/pkgs/development/ocaml-modules/alcotest/default.nix
-+++ b/pkgs/development/ocaml-modules/alcotest/default.nix
-@@ -1,21 +1,21 @@
- { lib, buildDunePackage, fetchurl
--, astring, cmdliner, fmt, uuidm, re, stdlib-shims, uutf, ocaml-syntax-shims
-+, astring, cmdliner_1_1, fmt, uuidm, re, stdlib-shims, uutf, ocaml-syntax-shims
+diff --git a/pkgs/development/ocaml-modules/awa/default.nix b/pkgs/development/ocaml-modules/awa/default.nix
+index 4ba54c48d2e3..2f6b2472a584 100644
+--- a/pkgs/development/ocaml-modules/awa/default.nix
++++ b/pkgs/development/ocaml-modules/awa/default.nix
+@@ -2,19 +2,19 @@
+ , ppx_sexp_conv, ppx_cstruct
+ , mirage-crypto, mirage-crypto-ec, mirage-crypto-rng, mirage-crypto-pk
+ , x509, cstruct, cstruct-unix, cstruct-sexp, sexplib, eqaf
+-, rresult, mtime, logs, fmt, cmdliner, base64
++, rresult, mtime, logs, fmt, cmdliner_1_1, base64
+ , zarith
  }:
  
  buildDunePackage rec {
-   pname = "alcotest";
--  version = "1.5.0";
-+  version = "1.6.0";
+   pname = "awa";
+-  version = "0.1.0";
++  version = "0.1.1";
  
-   useDune2 = true;
+   minimalOCamlVersion = "4.08";
  
    src = fetchurl {
--    url = "https://github.com/mirage/alcotest/releases/download/${version}/alcotest-js-${version}.tbz";
--    sha256 = "sha256-VCgZB+AteJld8kbcLhDtGCgoKUrSBZNHoeOhM1SEj2w=";
-+    url = "https://github.com/mirage/alcotest/releases/download/${version}/alcotest-${version}.tbz";
-+    sha256 = "sha256-/QD5ZoOVh0/zsdfvVm0U78Avp900Ej6yXVk1W+lLIyk=";
+     url = "https://github.com/mirage/awa-ssh/releases/download/v${version}/awa-${version}.tbz";
+-    sha256 = "sha256-aPnFDp52oYVHr/56lFw0gtVJ0KvHawyM5FGtpHPOVY8=";
++    sha256 = "sha256-ae1gTx3Emmkof/2Gnhq0d5RyfkFx21hHkVEVgyPdXuo=";
    };
  
-   nativeBuildInputs = [ ocaml-syntax-shims ];
- 
--  propagatedBuildInputs = [ astring cmdliner fmt uuidm re stdlib-shims uutf ];
-+  propagatedBuildInputs = [ astring cmdliner_1_1 fmt uuidm re stdlib-shims uutf ];
- 
-   doCheck = true;
- 
-diff --git a/pkgs/development/ocaml-modules/alcotest/lwt.nix b/pkgs/development/ocaml-modules/alcotest/lwt.nix
-index 5a57dc0fcc2e..41b4b6c89f32 100644
---- a/pkgs/development/ocaml-modules/alcotest/lwt.nix
-+++ b/pkgs/development/ocaml-modules/alcotest/lwt.nix
-@@ -1,5 +1,5 @@
- { lib, buildDunePackage, alcotest, logs, ocaml_lwt, fmt
--, re, cmdliner
-+, re, cmdliner_1_1
- }:
- 
- buildDunePackage {
-@@ -10,7 +10,7 @@ buildDunePackage {
-   propagatedBuildInputs = [ alcotest logs ocaml_lwt fmt ];
+   nativeBuildInputs = [ ppx_cstruct ];
+@@ -27,7 +27,7 @@ buildDunePackage rec {
+   ];
  
    doCheck = true;
--  checkInputs = [ re cmdliner ];
-+  checkInputs = [ re cmdliner_1_1 ];
+-  checkInputs = [ cstruct-unix cmdliner fmt ];
++  checkInputs = [ cstruct-unix cmdliner_1_1 fmt ];
  
-   meta = alcotest.meta // {
-     description = "Lwt-based helpers for Alcotest";
+   meta = with lib; {
+     description = "SSH implementation in OCaml";
