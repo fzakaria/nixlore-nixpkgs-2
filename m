@@ -1,32 +1,34 @@
-From: "zeorin" <zeorin@users.noreply.github.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-keyring: unable to create new keyring
-Date: Mon, 01 Aug 2022 20:40:23 +0000
-Message-ID: <174099.c1201697954@nixpkgs.nixlore.dev>
-In-Reply-To: <174099@nixpkgs.nixlore.dev>
-References: <174099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/setup.sh: fix parallel make
+Date: Mon, 01 Aug 2022 22:00:59 +0000
+Message-ID: <174473.c1201767018@nixpkgs.nixlore.dev>
+In-Reply-To: <174473@nixpkgs.nixlore.dev>
+References: <174473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174099#issuecomment-1201697954
-X-GitHub-Login: zeorin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174473#issuecomment-1201767018
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Running `dbus-update-activation-environment --systemd DISPLAY` in my login shell fixed the problem for me when I just have the `services.gnome.gnome-keyring` system service enabled.
+Okay. What do y'all think of this plan?
+1. Add an integer `nix.conf` setting named `core-limit`.
+2. [Inject `NIX_CORE_LIMIT` in to the build environment](https://github.com/NixOS/nix/blob/e9178d7d4a9d3f689f911440fa71f135e55b570b/src/libstore/build/local-derivation-goal.cc#L1071):
+```cpp
+env["NIX_CORE_LIMIT"] = (format("%d") % settings.coreLimit).str();
+```
+3. Rework `stdenv` as follows:
+```shell
+NIX_CORE_LIMIT="${NIX_CORE_LIMIT:-$NIX_BUILD_CORES}"
+export NIX_CORE_LIMIT
 
-@MaxSchlueter thanks for this, it sent me in the right direction.
+local flagsArray=(
+    ${enableParallelBuilding:+-j${NIX_BUILD_CORES}}
+...
+)
 
-There's actually a NixOS option [`services.xserver.updateDbusEnvironment`](https://search.nixos.org/options?channel=22.05&show=services.xserver.updateDbusEnvironment&from=0&size=50&sort=relevance&type=packages&query=updateDbusEnvironment), which will run `dbus-update-activation-environment --systemd --all` when the display manager logs you in if it's set to `true`. There are some desktop environments that set this option to `true` for you (including Gnome).
-
-If you set it explicitly it should fix this issue, *unless* you've got an `~/.xsession` file. If that exists, it gets run before the code that would look for any defined sessions, which all get wrapped with a script that responds to this option.
-
-In that case, one can run that same code like this:
-```nix
-{ pkgs, lib, ... }:
-
-{
-  services.xserver.displayManager.sessionCommands = ''
-    ${lib.getBin pkgs.dbus}/bin/dbus-update-activation-environment --systemd --all
-  '';
-}
+if ((NIX_CORE_LIMIT > 0)); then
+    flagsArray+=("-l${NIX_CORE_LIMIT}")
+fi
 ```
