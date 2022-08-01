@@ -1,41 +1,60 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_{11,12,13,14}: remove stdenv override
-Date: Mon, 01 Aug 2022 03:10:58 +0000
-Message-ID: <184408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_{11,12,13,14}: remove stdenv override
+Date: Mon, 01 Aug 2022 03:10:59 +0000
+Message-ID: <184408.patch.eca87f7196f9@nixpkgs.nixlore.dev>
+In-Reply-To: <184408@nixpkgs.nixlore.dev>
+References: <184408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184408/commits/eca87f7196f9b51a2db3a3e5d67294d70f5e8fbb
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't seem required anymore. (Present in NixOS x86_64 via i686 compat libs with things like wine/steam)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This doesn't seem required anymore. (Present in NixOS x86_64 via i686
+compat libs with things like wine/steam)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184408
-base-commit: 3586ad34ff9227542c13909ce94785f9778eb2fe
+ pkgs/top-level/all-packages.nix | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e0250438fa03..6fb3b41b0557 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14727,8 +14727,6 @@ with pkgs;
+     buildLlvmTools = buildPackages.llvmPackages_11.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_11.libraries or llvmPackages_11.libraries;
+     targetLlvm = targetPackages.llvmPackages_11.llvm or llvmPackages_11.llvm;
+-  } // lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.hostPlatform == stdenv.buildPlatform && buildPackages.stdenv.cc.isGNU) {
+-    stdenv = gcc7Stdenv;
+   }));
+ 
+   llvmPackages_12 = recurseIntoAttrs (callPackage ../development/compilers/llvm/12 ({
+@@ -14736,8 +14734,6 @@ with pkgs;
+     buildLlvmTools = buildPackages.llvmPackages_12.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_12.libraries or llvmPackages_12.libraries;
+     targetLlvm = targetPackages.llvmPackages_12.llvm or llvmPackages_12.llvm;
+-  } // lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.hostPlatform == stdenv.buildPlatform && buildPackages.stdenv.cc.isGNU) {
+-    stdenv = gcc7Stdenv;
+   }));
+ 
+   llvmPackages_13 = recurseIntoAttrs (callPackage ../development/compilers/llvm/13 ({
+@@ -14745,8 +14741,6 @@ with pkgs;
+     buildLlvmTools = buildPackages.llvmPackages_13.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_13.libraries or llvmPackages_13.libraries;
+     targetLlvm = targetPackages.llvmPackages_13.llvm or llvmPackages_13.llvm;
+-  } // lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.hostPlatform == stdenv.buildPlatform && buildPackages.stdenv.cc.isGNU) {
+-    stdenv = gcc7Stdenv;
+   }));
+ 
+   llvmPackages_14 = recurseIntoAttrs (callPackage ../development/compilers/llvm/14 ({
+@@ -14754,8 +14748,6 @@ with pkgs;
+     buildLlvmTools = buildPackages.llvmPackages_14.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_14.libraries or llvmPackages_14.libraries;
+     targetLlvm = targetPackages.llvmPackages_14.llvm or llvmPackages_14.llvm;
+-  } // lib.optionalAttrs (stdenv.hostPlatform.isi686 && stdenv.hostPlatform == stdenv.buildPlatform && buildPackages.stdenv.cc.isGNU) {
+-    stdenv = gcc7Stdenv;
+   }));
+ 
+   llvmPackages_latest = llvmPackages_14;
