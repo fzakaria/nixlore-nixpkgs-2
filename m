@@ -1,55 +1,50 @@
 From: "bezmuth" <benkel97@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/68] ocamlPackages.ctypes_stubs_js: init at 0.1
-Date: Mon, 01 Aug 2022 01:26:58 +0000
-Message-ID: <184394.patch.8e41d6eada00@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/68] ocamlPackages.integers_stubs_js: init at 1.0
+Date: Mon, 01 Aug 2022 01:26:59 +0000
+Message-ID: <184394.patch.efca3fc5e2b4@nixpkgs.nixlore.dev>
 In-Reply-To: <184394@nixpkgs.nixlore.dev>
 References: <184394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184394/commits/8e41d6eada00e874d80d69b94aadc3df17551b35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184394/commits/efca3fc5e2b463f3f4f3e0d1f11b6ac586c95f16
 X-GitHub-Login: bezmuth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ctypes_stubs_js/default.nix | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ctypes_stubs_js/default.nix
+ .../integers_stubs_js/default.nix             | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/integers_stubs_js/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/ctypes_stubs_js/default.nix b/pkgs/development/ocaml-modules/ctypes_stubs_js/default.nix
+diff --git a/pkgs/development/ocaml-modules/integers_stubs_js/default.nix b/pkgs/development/ocaml-modules/integers_stubs_js/default.nix
 new file mode 100644
-index 000000000000..1cffedb4ea36
+index 000000000000..90db85d2af00
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/ctypes_stubs_js/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/ocaml-modules/integers_stubs_js/default.nix
+@@ -0,0 +1,27 @@
 +{
-+  pkgs, stdenv, lib, fetchurl, buildDunePackage
-+, integers_stubs_js, ctypes, ppx_expect
++  stdenv, lib, fetchurl, buildDunePackage
++, js_of_ocaml, zarith_stubs_js
 +}:
 +
 +buildDunePackage rec {
-+  pname = "ctypes_stubs_js";
-+  version = "0.1";
++  pname = "integers_stubs_js";
++  version = "1.0";
 +
 +  minimumOCamlVersion = "4.08";
 +  useDune2 = true;
 +
 +  src = fetchurl {
-+    url = "https://gitlab.com/nomadic-labs/${pname}/-/archive/${version}/${pname}-${version}.tar.gz";
-+    sha256 = "74ab170e064bff88eaa592efc992d24fa1665c67047fc822276eae52c0f3384d";
++    url = "https://github.com/o1-labs/${pname}/archive/${version}.tar.gz";
++    sha256 = "01yzqppwnpzg8cyc0ixw2lc3y87l1hbwbk0siscphmx5r1w8n0yn";
 +  };
 +
-+  propagatedBuildInputs = [ integers_stubs_js ];
-+  checkInputs = [
-+    ctypes
-+    ppx_expect
-+    pkgs.nodejs
-+  ];
++  propagatedBuildInputs = [ js_of_ocaml zarith_stubs_js ];
 +  doCheck = true;
 +
 +  meta = {
-+    description = "Js_of_ocaml Javascript stubs for the OCaml ctypes library";
++    description = "Javascript stubs for the integers library in js_of_ocaml";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ bezmuth ];
 +    homepage = "https://gitlab.com/nomadic-labs/ctypes_stubs_js";
