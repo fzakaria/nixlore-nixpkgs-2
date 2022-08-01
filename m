@@ -1,33 +1,84 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.dbus-python: add missing egg-info
-Date: Mon, 01 Aug 2022 16:01:41 +0000
-Message-ID: <184590.patch.c99ff464e0cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages: drop dbus-python workarounds
+Date: Mon, 01 Aug 2022 16:01:42 +0000
+Message-ID: <184590.patch.35ae59f47b44@nixpkgs.nixlore.dev>
 In-Reply-To: <184590@nixpkgs.nixlore.dev>
 References: <184590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184590/commits/c99ff464e0cf6014a9ddf7701bc2497ab3499718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184590/commits/35ae59f47b4497cdf0c90728233e1a96188e95ed
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dbus/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../instant-messengers/matrix-commander/default.nix         | 5 -----
+ pkgs/applications/terminal-emulators/terminator/default.nix | 3 ---
+ pkgs/development/python-modules/python-dbusmock/default.nix | 5 -----
+ pkgs/development/python-modules/swspotify/default.nix       | 6 ------
+ 4 files changed, 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbus/default.nix b/pkgs/development/python-modules/dbus/default.nix
-index 9d88bb4a9f17..81052c62caed 100644
---- a/pkgs/development/python-modules/dbus/default.nix
-+++ b/pkgs/development/python-modules/dbus/default.nix
-@@ -35,6 +35,10 @@ buildPythonPackage rec {
-   doCheck = isPy3k;
-   checkInputs = [ dbus.out pygobject3 ];
+diff --git a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
+index 85c3dc86ea0f..87148b0af974 100644
+--- a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
++++ b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
+@@ -36,11 +36,6 @@ buildPythonApplication rec {
+       -e '/asyncio/d' \
+       -e '/datetime/d' \
+       setup.cfg requirements.txt
+-
+-    # Dependencies not correctly detected
+-    sed -i \
+-      -e '/dbus-python/d' \
+-      setup.cfg requirements.txt
+   '';
  
-+  postInstall = ''
-+    cp -r dbus_python.egg-info $out/${python.sitePackages}/
-+  '';
-+
-   meta = with lib; {
-     description = "Python DBus bindings";
-     license = licenses.mit;
+   propagatedBuildInputs = [
+diff --git a/pkgs/applications/terminal-emulators/terminator/default.nix b/pkgs/applications/terminal-emulators/terminator/default.nix
+index 04d4af0ccaf0..0f1dd5ddd064 100644
+--- a/pkgs/applications/terminal-emulators/terminator/default.nix
++++ b/pkgs/applications/terminal-emulators/terminator/default.nix
+@@ -50,9 +50,6 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   postPatch = ''
+     patchShebangs tests po
+-    # dbus-python is correctly passed in propagatedBuildInputs, but for some reason setup.py complains.
+-    # The wrapped terminator has the correct path added, so ignore this.
+-    substituteInPlace setup.py --replace "'dbus-python'," ""
+   '';
+ 
+   doCheck = false;
+diff --git a/pkgs/development/python-modules/python-dbusmock/default.nix b/pkgs/development/python-modules/python-dbusmock/default.nix
+index 1be846aa2ae8..8af0a2c2fdbe 100644
+--- a/pkgs/development/python-modules/python-dbusmock/default.nix
++++ b/pkgs/development/python-modules/python-dbusmock/default.nix
+@@ -21,11 +21,6 @@ buildPythonPackage rec {
+     sha256 = "sha256-LV94F2f0Ir2Ayzk2YLL76TqeUuC0f7e+bH3vC/xKgfU=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace '"dbus-python"' ""
+-  '';
+-
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/python-modules/swspotify/default.nix b/pkgs/development/python-modules/swspotify/default.nix
+index 1e1a9fd9cea4..e2627660006b 100644
+--- a/pkgs/development/python-modules/swspotify/default.nix
++++ b/pkgs/development/python-modules/swspotify/default.nix
+@@ -35,12 +35,6 @@ buildPythonPackage rec {
+     requests
+   ];
+ 
+-  postPatch = ''
+-    # Detection of the  platform doesn't always works with 1.2.3
+-    substituteInPlace pyproject.toml \
+-      --replace 'dbus-python = {version = "^1.2.16", platform = "linux"}' ""
+-  '';
+-
+   # Tests want to use Dbus
+   doCheck = false;
+ 
