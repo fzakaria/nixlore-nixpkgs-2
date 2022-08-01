@@ -1,19 +1,33 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] quickder: 1.3.0 -> 1.7.1
-Date: Mon, 01 Aug 2022 17:06:25 +0000
-Message-ID: <184588.r1057609157@nixpkgs.nixlore.dev>
-In-Reply-To: <184588@nixpkgs.nixlore.dev>
-References: <184588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] polymc: use LD_LIBRARY_PATH, not GAME_LIBRARY_PATH
+Date: Mon, 01 Aug 2022 17:08:46 +0000
+Message-ID: <184604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184588#pullrequestreview-1057609157
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184604
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-LGTM
+Since 1.4.0, PolyMC simply uses LD_LIBRARY_PATH, rather than a custom GAME_LIBRARY_PATH variable.
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+This change was made in PolyMC/PolyMC#893, which also fixes the in-tree Nix wrapper script to match. NixOS/nixpkgs#182621 updated our PolyMC to 1.4.0, but did not port the wrapper changes along.
+
+The lack of LD_LIBRARY_PATH causes libpulse to be unavailable, causing the sound issues observed in NixOS/nixpkgs#184189.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184604
+base-commit: dd33169a079018880e341c744501661e0dc0471a
