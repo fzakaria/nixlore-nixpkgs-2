@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "DeskworkTrickster" <DeskworkTrickster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snipe-it: 6.0.7 -> 6.0.8
-Date: Mon, 01 Aug 2022 14:30:56 +0000
-Message-ID: <182068.merged.1659364256@nixpkgs.nixlore.dev>
-In-Reply-To: <182068@nixpkgs.nixlore.dev>
-References: <182068@nixpkgs.nixlore.dev>
+Subject: Re: The protonvpn-cli reconnect service fails on start
+Date: Mon, 01 Aug 2022 17:33:15 +0000
+Message-ID: <182071.c1201505533@nixpkgs.nixlore.dev>
+In-Reply-To: <182071@nixpkgs.nixlore.dev>
+References: <182071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182068
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182071#issuecomment-1201505533
+X-GitHub-Login: DeskworkTrickster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 968334b43a17a5cc4da505cddcbaa88b3429cdc7.
+Thanks a lot. So far it works fine now.
+It's strictly reconnecting? And auto connecting to a VPN server at startup is another thing?
+Just wanna make sure, since I have a startup script for that already and don't want to double connecting. :)
