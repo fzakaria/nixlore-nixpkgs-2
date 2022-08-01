@@ -1,81 +1,64 @@
 From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] ysieve: init at unstable-2021-09-17
-Date: Mon, 01 Aug 2022 11:19:17 +0000
-Message-ID: <184550.patch.8d776ad6aced@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.egcd: init at 0.4.1
+Date: Mon, 01 Aug 2022 11:19:18 +0000
+Message-ID: <184550.patch.e388cd384421@nixpkgs.nixlore.dev>
 In-Reply-To: <184550@nixpkgs.nixlore.dev>
 References: <184550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184550/commits/8d776ad6aced6cac17d567f5fcf4f4b2319fab10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184550/commits/e388cd3844211dac3c0d9823a9e0c45055eab593
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/ysieve/default.nix           | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/science/math/ysieve/default.nix
+ .../python-modules/egcd/default.nix           | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/egcd/default.nix
 
-diff --git a/pkgs/applications/science/math/ysieve/default.nix b/pkgs/applications/science/math/ysieve/default.nix
+diff --git a/pkgs/development/python-modules/egcd/default.nix b/pkgs/development/python-modules/egcd/default.nix
 new file mode 100644
-index 000000000000..d4f7e5a24d22
+index 000000000000..5eb9ed8aea2a
 --- /dev/null
-+++ b/pkgs/applications/science/math/ysieve/default.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, ytools
-+, gmp
-+}:
++++ b/pkgs/development/python-modules/egcd/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonPackage, fetchFromGitHub }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "ysieve";
-+  version = "unstable-2021-09-17";
-+  outputs = [ "out" "lib" "dev" ];
++buildPythonPackage rec {
++  pname = "egcd";
++  version = "0.4.1";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "bbuhrow";
++    owner = "lapets";
 +    repo = pname;
-+    rev = "275fb23f05fd870f3b3afba00c8dbe63994b434f";
-+    sha256 = "k+j1Cs+TPnXCnYolgpMibFrXECjMLrmGm8AUGUooGpk=";
++    rev = version;
++    sha256 = "I6bjW4TJIXsLvw12DB8oPpM+jSg02l/Lw7FAFu5/wWE=";
 +  };
 +
-+  buildInputs = [
-+    ytools
-+    gmp
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dt $out/bin ysieve
-+    install -Dt $lib/lib libysieve.*
-+    install -Dt $dev/include *.h
-+
-+    runHook postInstall
-+  '';
++  # Project doesn't contain tests
++  doCheck = false;
++  pythonImportsCheck = [ "egcd" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/bbuhrow/ysieve";
-+    description = "YAFU's sieve of Eratosthenes in library form with standalone executable";
-+    license = licenses.publicDomain;
++    description = "Pure-Python implementation of the extended Euclidean algorithm";
++    homepage = "https://github.com/lapets/egcd";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ emilytrau ];
-+    platforms = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d41b716fd221..b6daf57239ee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34447,6 +34447,8 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5122f35a058e..2e1ca428fff3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2750,6 +2750,8 @@ in {
  
-   yafu = callPackage ../applications/science/math/yafu { };
+   effect = callPackage ../development/python-modules/effect { };
  
-+  ysieve = callPackage ../applications/science/math/ysieve { };
++  egcd = callPackage ../development/python-modules/egcd { };
 +
-   ytools = callPackage ../development/libraries/ytools { };
+   eggdeps = callPackage ../development/python-modules/eggdeps { };
  
-   speedcrunch = libsForQt5.callPackage ../applications/science/math/speedcrunch { };
+   einops = callPackage ../development/python-modules/einops { };
