@@ -1,23 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biliass: 1.3.5 -> 1.3.4
-Date: Mon, 01 Aug 2022 23:03:35 +0000
-Message-ID: <184012.rc934981422@nixpkgs.nixlore.dev>
-In-Reply-To: <184012.rc933999486@nixpkgs.nixlore.dev>
-References: <184012@nixpkgs.nixlore.dev> <184012.rc933999486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lemmy: improve module and add test
+Date: Mon, 01 Aug 2022 23:44:45 +0000
+Message-ID: <183613.rc934997410@nixpkgs.nixlore.dev>
+In-Reply-To: <183613.rc934971099@nixpkgs.nixlore.dev>
+References: <183613@nixpkgs.nixlore.dev> <183613.rc934971099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184012#discussion_r934981422
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183613#discussion_r934997410
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/biliass/default.nix b/pkgs/development/python-modules/biliass/default.nix
-> @@ -2,20 +2,20 @@
->  , buildPythonPackage
->  , fetchPypi
->  , pythonOlder
-> -, protobuf
-> +, protobuf4_21
+> diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
+> @@ -33,3 +33,6 @@ d08ede042b74b8199dc748323768227b88efcf7c
+>  
+>  # fix indentation in mk-python-derivation.nix
+>  d1c1a0c656ccd8bd3b25d3c4287f2d075faf3cf3
+> +
+> +# fix style in nixos/modules/services/web-apps/lemmy.nix
+> +c0f0b4ef0bc01e446c94bfe705425eeb138d6b0d
 
-Move this to an python package override outside of pythonPackages
+It actually works in the same PR provided the PR is merged via a merge commit; the hashes to be included would be those of the constituent non-merge commits. But I agree that it might be good to ditch this for now since it wasn't readjusted during the last force-push.
