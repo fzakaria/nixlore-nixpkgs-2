@@ -1,27 +1,15 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jprofiler-agent: init at 13.0.2
-Date: Mon, 01 Aug 2022 21:50:55 +0000
-Message-ID: <179963.rc934946680@nixpkgs.nixlore.dev>
-In-Reply-To: <179963.rc934928850@nixpkgs.nixlore.dev>
-References: <179963@nixpkgs.nixlore.dev> <179963.rc934928850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgroundcontrol: 4.2.1 -> 4.2.3
+Date: Mon, 01 Aug 2022 21:51:06 +0000
+Message-ID: <180052.merged.1659390666@nixpkgs.nixlore.dev>
+In-Reply-To: <180052@nixpkgs.nixlore.dev>
+References: <180052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179963#discussion_r934946680
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180052
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/java/jprofiler/default.nix b/pkgs/development/tools/java/jprofiler/default.nix
-> @@ -1,22 +1,70 @@
-> [...]
->  , copyDesktopItems
-> -, undmg
-> +, autoPatchelfHook
-> +, callPackage
->  , jdk
-> +, libX11
-> +, musl
-> +, component ? "ui"
-
-done
+Merged into master as 7207f24c320cb54ddbacf9ab5a4fefa94de4c56d.
