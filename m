@@ -1,149 +1,162 @@
 From: "Varun Narravula" <varun@cvte.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] lightdm-slick-greeter: init at 1.5.9
-Date: Mon, 01 Aug 2022 03:16:35 +0000
-Message-ID: <184409.patch.81e4c5cc151b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/lightdm-greeters/slick: init
+Date: Mon, 01 Aug 2022 03:16:36 +0000
+Message-ID: <184409.patch.fdac82a30720@nixpkgs.nixlore.dev>
 In-Reply-To: <184409@nixpkgs.nixlore.dev>
 References: <184409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184409/commits/81e4c5cc151b20e6a6dcec153a089b72f7b29d35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184409/commits/fdac82a307201be6ee1e27fa24fd04e8e8b2c711
 X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lightdm-slick-greeter/default.nix         | 110 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 112 insertions(+)
- create mode 100644 pkgs/applications/display-managers/lightdm-slick-greeter/default.nix
+ .../lightdm-greeters/slick.nix                | 124 ++++++++++++++++++
+ .../services/x11/display-managers/lightdm.nix |   1 +
+ 2 files changed, 125 insertions(+)
+ create mode 100644 nixos/modules/services/x11/display-managers/lightdm-greeters/slick.nix
 
-diff --git a/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix b/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix
+diff --git a/nixos/modules/services/x11/display-managers/lightdm-greeters/slick.nix b/nixos/modules/services/x11/display-managers/lightdm-greeters/slick.nix
 new file mode 100644
-index 000000000000..fe8132fb1b46
+index 000000000000..5199f33c0611
 --- /dev/null
-+++ b/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix
-@@ -0,0 +1,110 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, python3
-+, vala
-+, intltool
-+, autoreconfHook
-+, wrapGAppsHook
-+, lightdm
-+, gtk3
-+, pixman
-+, libcanberra
-+, libX11
-+, libXext
-+, linkFarm
-+, lightdm-slick-greeter
-+, numlockx
-+}:
++++ b/nixos/modules/services/x11/display-managers/lightdm-greeters/slick.nix
+@@ -0,0 +1,124 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "lightdm-slick-greeter";
-+  version = "1.5.9";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "linuxmint";
-+    repo = "slick-greeter";
-+    rev = version;
-+    sha256 = "sha256-UEzidH4ZWggcOWHHuAclHbbgATDBdogL99Ze0PlwRoc=";
++let
++  ldmcfg = config.services.xserver.displayManager.lightdm;
++  cfg = ldmcfg.greeters.slick;
++
++  inherit (pkgs) writeText;
++
++  theme = cfg.theme.package;
++  icons = cfg.iconTheme.package;
++  font = cfg.font.package;
++
++  slickGreeterConf = writeText "slick-greeter.conf" ''
++    [Greeter]
++    background=${ldmcfg.background}
++    theme-name=${cfg.theme.name}
++    icon-theme-name=${cfg.iconTheme.name}
++    font-name=${cfg.font.name}
++    draw-user-backgrounds=${boolToString cfg.draw-user-backgrounds}
++    ${cfg.extraConfig}
++  '';
++in
++{
++  options = {
++    services.xserver.displayManager.lightdm.greeters.slick = {
++      enable = mkOption {
++        type = types.bool;
++        default = true;
++        description = lib.mdDoc ''
++          Whether to enable lightdm-slick-greeter as the lightdm greeter.
++        '';
++      };
++
++      theme = {
++        package = mkOption {
++          type = types.package;
++          default = pkgs.gnome.gnome-themes-extra;
++          defaultText = literalExpression "pkgs.gnome.gnome-themes-extra";
++          description = lib.mdDoc ''
++            The package path that contains the theme given in the name option.
++          '';
++        };
++
++        name = mkOption {
++          type = types.str;
++          default = "Adwaita";
++          description = lib.mdDoc ''
++            Name of the theme to use for the lightdm-slick-greeter.
++          '';
++        };
++      };
++
++      iconTheme = {
++        package = mkOption {
++          type = types.package;
++          default = pkgs.gnome.adwaita-icon-theme;
++          defaultText = literalExpression "pkgs.gnome.adwaita-icon-theme";
++          description = lib.mdDoc ''
++            The package path that contains the icon theme given in the name option.
++          '';
++        };
++
++        name = mkOption {
++          type = types.str;
++          default = "Adwaita";
++          description = lib.mdDoc ''
++            Name of the icon theme to use for the lightdm-slick-greeter.
++          '';
++        };
++      };
++
++      font = {
++        package = mkOption {
++          type = types.package;
++          default = pkgs.ubuntu_font_family;
++          defaultText = literalExpression "pkgs.ubuntu_font_family";
++          description = lib.mdDoc ''
++            The package path that contains the font given in the name option.
++          '';
++        };
++
++        name = mkOption {
++          type = types.str;
++          default = "Ubuntu 11";
++          description = lib.mdDoc ''
++            Name of the font to use.
++          '';
++        };
++      };
++
++      draw-user-backgrounds = mkEnableOption "draw user backgrounds";
++
++      extraConfig = mkOption {
++        type = types.lines;
++        default = "";
++        description = lib.mdDoc ''
++          Extra configuration that should be put in the lightdm-slick-greeter.conf
++          configuration file.
++        '';
++      };
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    vala
-+    intltool
-+    autoreconfHook
-+    wrapGAppsHook
-+    python3
-+    python3.pkgs.wrapPython
-+  ];
++  config = mkIf (ldmcfg.enable && cfg.enable) {
++    services.xserver.displayManager.lightdm = {
++      greeters.gtk.enable = false;
++      greeter = mkDefault {
++        package = pkgs.lightdm-slick-greeter.xgreeters;
++        name = "lightdm-slick-greeter";
++      };
++    };
 +
-+  buildInputs = [
-+    lightdm
-+    gtk3
-+    pixman
-+    libcanberra
-+    libX11
-+    libXext
-+  ];
++    environment.systemPackages = [
++      icons
++      theme
++    ];
 +
-+  pythonPath = [
-+    python3.pkgs.pygobject3 # for slick-greeter-check-hidpi
-+  ];
++    fonts.fonts = [ font ];
 +
-+  postPatch = ''
-+    substituteInPlace src/slick-greeter.vala \
-+      --replace "/usr/bin/numlockx" "${numlockx}/bin/numlockx" \
-+      --replace "/usr/share/xsessions/" "/run/current-system/sw/share/xsessions/" \
-+      --replace "/usr/bin/slick-greeter" "${placeholder "out"}/bin/slick-greeter"
-+
-+    substituteInPlace src/session-list.vala \
-+      --replace "/usr/share" "${placeholder "out"}/share"
-+
-+    patchShebangs files/usr/bin/*
-+  '';
-+
-+  preAutoreconf = ''
-+    # intltoolize fails during autoreconfPhase unless this
-+    # directory is created manually.
-+    mkdir m4
-+  '';
-+
-+  configureFlags = [
-+    "--localstatedir=/var"
-+    "--sysconfdir=/etc"
-+    "--sbindir=${placeholder "out"}/bin"
-+  ];
-+
-+  installFlags = [
-+    "localstatedir=\${TMPDIR}"
-+    "sysconfdir=${placeholder "out"}/etc"
-+  ];
-+
-+  postInstall = ''
-+    substituteInPlace "$out/share/xgreeters/slick-greeter.desktop" \
-+      --replace "Exec=slick-greeter" "Exec=$out/bin/slick-greeter"
-+
-+    cp -r files/usr/* $out
-+  '';
-+
-+  preFixup = ''
-+    buildPythonPath "$out $pythonPath"
-+    gappsWrapperArgs+=(
-+      --prefix PYTHONPATH : "$program_PYTHONPATH"
-+    )
-+  '';
-+
-+  passthru.xgreeters = linkFarm "lightdm-slick-greeter-xgreeters" [{
-+    path = "${lightdm-slick-greeter}/share/xgreeters/slick-greeter.desktop";
-+    name = "lightdm-slick-greeter.desktop";
-+  }];
-+
-+  meta = with lib; {
-+    description = "A slick-looking LightDM greeter";
-+    homepage = "https://github.com/linuxmint/slick-greeter";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ water-sucks ];
-+    platforms = platforms.linux;
++    environment.etc."lightdm/slick-greeter.conf".source = slickGreeterConf;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b472f5be828b..cd8249b66f7b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30551,6 +30551,8 @@ with pkgs;
-     inherit (xfce) xfce4-dev-tools;
-   };
- 
-+  lightdm-slick-greeter = callPackage ../applications/display-managers/lightdm-slick-greeter { };
-+
-   lightdm-mini-greeter = callPackage ../applications/display-managers/lightdm-mini-greeter { };
- 
-   lightdm-tiny-greeter = callPackage ../applications/display-managers/lightdm-tiny-greeter {
+diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+index 2d1ae0ed0a36..1d557fb5f33d 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm.nix
+@@ -82,6 +82,7 @@ in
+     ./lightdm-greeters/enso-os.nix
+     ./lightdm-greeters/pantheon.nix
+     ./lightdm-greeters/tiny.nix
++    ./lightdm-greeters/slick.nix
+     (mkRenamedOptionModule [ "services" "xserver" "displayManager" "lightdm" "autoLogin" "enable" ] [
+       "services"
+       "xserver"
