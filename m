@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] make-initrd-ng: use goblin instead of shelling out to patchelf and friends
-Date: Mon, 01 Aug 2022 15:36:48 +0000
-Message-ID: <183941.rc934665943@nixpkgs.nixlore.dev>
+Date: Mon, 01 Aug 2022 15:38:37 +0000
+Message-ID: <183941.rc934667649@nixpkgs.nixlore.dev>
 In-Reply-To: <183941.rc934637142@nixpkgs.nixlore.dev>
 References: <183941@nixpkgs.nixlore.dev> <183941.rc934637142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941#discussion_r934665943
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941#discussion_r934667649
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +} // lib.optionalAttrs strip {
 > +  STRIP = "${(binutils.nativeDrv or binutils).targetPrefix}strip";
 
-No it shouldn't. It needs to be *unset* for the program to work, not empty.
+I think setting it to `null` would make it unset in the stdenv, but don't quote me on that.
