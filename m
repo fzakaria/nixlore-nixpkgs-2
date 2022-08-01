@@ -1,46 +1,41 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] owncast: Fix statedirectory issue after upgrade
-Date: Mon, 01 Aug 2022 14:30:54 +0000
-Message-ID: <184571.patch.a1822d1e29bb@nixpkgs.nixlore.dev>
-In-Reply-To: <184571@nixpkgs.nixlore.dev>
-References: <184571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qFlipper: use udev rules from upstream instead of inlining them in nixpkgs
+Date: Mon, 01 Aug 2022 14:38:22 +0000
+Message-ID: <184572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184571/commits/a1822d1e29bb80c196752a140aa627f5cb0e2cf1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184572
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The entrypoint script would ensure a symlink to
-the nix store exists in the state directory.
-The script would fail when trying to overwrite an
-existing symlink.
+###### Description of changes
 
-Steps to trigger the issue:
+This way we cannot forget to update the inlined rules when they change. We are already missing `Flipper ESP32s2 BlackMagic`. Upstream rules also set the group to dialout, but I don't think it matters for us.
 
-* Install owncast
-* Upgrade owncast
-* Garbage collect the store
-* Upgrade owncast
+###### Things done
 
-I chose not to use the -f option in `ln`, as this is
-more explicit.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-(cherry picked from commit ac2d6bef042e817b7c8734a2aca4ffa904996425)
 ---
- pkgs/servers/owncast/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/servers/owncast/default.nix b/pkgs/servers/owncast/default.nix
-index 313d17e8e8d4..a4dff20d31e1 100644
---- a/pkgs/servers/owncast/default.nix
-+++ b/pkgs/servers/owncast/default.nix
-@@ -30,6 +30,7 @@ buildGoModule rec {
-       )
- 
-       [ ! -d "$PWD/static" ] && (
-+        [ -L "$PWD/static" ] && ${coreutils}/bin/rm "$PWD/static"
-         ${coreutils}/bin/ln -s "${placeholder "out"}/static" "$PWD"
-       )
-     '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/184572
+base-commit: ad20aa1d0f74da9be42bf3eb4b17430fafde5a67
