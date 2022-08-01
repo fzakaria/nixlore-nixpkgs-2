@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] make-initrd-ng: use goblin instead of shelling out to patchelf and friends
-Date: Mon, 01 Aug 2022 17:32:56 +0000
-Message-ID: <183941.c1201505238@nixpkgs.nixlore.dev>
-In-Reply-To: <183941@nixpkgs.nixlore.dev>
-References: <183941@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fwupd:_1.8.1_=E2=86=92_1.8.3?=
+Date: Mon, 01 Aug 2022 19:07:31 +0000
+Message-ID: <183686.merged.1659380851@nixpkgs.nixlore.dev>
+In-Reply-To: <183686@nixpkgs.nixlore.dev>
+References: <183686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941#issuecomment-1201505238
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183686
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The correct answer is "I am physically unable to keep track of all the ways we spell it".
+Merged into master as 41ed7e2fd4b094a3f8275ddf4f4a0287b8b4748c.
