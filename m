@@ -1,22 +1,23 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: add vendorHash
-Date: Mon, 01 Aug 2022 11:13:34 +0000
-Message-ID: <183520.rc934412841@nixpkgs.nixlore.dev>
-In-Reply-To: <183520.rc934202403@nixpkgs.nixlore.dev>
-References: <183520@nixpkgs.nixlore.dev> <183520.rc934202403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vte, gnome-console: add darwin support
+Date: Mon, 01 Aug 2022 12:33:19 +0000
+Message-ID: <183352.rc934475733@nixpkgs.nixlore.dev>
+In-Reply-To: <183352.patch.e76a011eea05@nixpkgs.nixlore.dev>
+References: <183352@nixpkgs.nixlore.dev> <183352.patch.e76a011eea05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183520#discussion_r934412841
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183352#discussion_r934475733
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -55,11 +58,23 @@
->  with builtins;
+> diff --git a/pkgs/applications/terminal-emulators/gnome-console/default.nix b/pkgs/applications/terminal-emulators/gnome-console/default.nix
+> @@ -51,6 +52,11 @@ stdenv.mkDerivation rec {
+>      wrapGAppsHook
+>    ];
 >  
->  assert goPackagePath != "" -> throw "`goPackagePath` is not needed with `buildGoModule`";
-> +assert (vendorSha256 == "_unset" && vendorHash == "_unset") -> throw "either `vendorHash` or `vendorHash` is required";
+> +  mesonFlags = lib.optionals (!stdenv.isLinux) [
+> +    "-Dnautilus=disabled"
 
-good that you're reviewing this. apparently I've only been working on this half-asleep :grimacing:
+Werror should always be passed
