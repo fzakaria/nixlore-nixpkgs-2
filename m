@@ -1,25 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebp: 1.2.2 -> 1.2.3
-Date: Mon, 01 Aug 2022 11:26:02 +0000
-Message-ID: <184343.c1201073311@nixpkgs.nixlore.dev>
-In-Reply-To: <184343@nixpkgs.nixlore.dev>
-References: <184343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] Move most ocamlPackages to cmdLiner_1_1
+Date: Mon, 01 Aug 2022 11:26:33 +0000
+Message-ID: <184394.rc934422610@nixpkgs.nixlore.dev>
+In-Reply-To: <184394.patch.31a7fd7d81e4@nixpkgs.nixlore.dev>
+References: <184394@nixpkgs.nixlore.dev> <184394.patch.31a7fd7d81e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184343#issuecomment-1201073311
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184394#discussion_r934422610
+X-GitHub-Login: gytis-ivaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-22.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/ocaml-modules/mirage-block-ramdisk/default.nix b/pkgs/development/ocaml-modules/mirage-block-ramdisk/default.nix
+> @@ -21,5 +21,9 @@ buildDunePackage rec {
+>      homepage = "https://github.com/mirage/mirage-block-ramdisk";
+>      license = licenses.isc;
+>      maintainers = with maintainers; [ ehmry ];
+> +    # mirage-block-ramdisk uses an incompatable version of cstruct (<6.1.0) and
+> +    # is only dependen on by other broken packages. No update has been pushed
+> +    # since 2022-07-06, so might be abandoned?
+> +    broken = true;
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin staging-22.05
-git worktree add -d .worktree/backport-184343-to-staging-22.05 origin/staging-22.05
-cd .worktree/backport-184343-to-staging-22.05
-git checkout -b backport-184343-to-staging-22.05
-ancref=$(git merge-base b8dff84931b4192eb93c10c6bc06752e9c93f88e 964ee6f55f23058eead4bbfd3c3c037213a251f0)
-git cherry-pick -x $ancref..964ee6f55f23058eead4bbfd3c3c037213a251f0
-```
+Maybe we could create an issue on their repo to fix up cstruct compatibility or package an older version into nixpkgs?
