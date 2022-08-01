@@ -1,41 +1,109 @@
-From: "danc86" <danc86@users.noreply.github.com>
+From: "Dan Callaghan" <djc@djc.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pam: add an option to control Kerberos PAM modules
-Date: Mon, 01 Aug 2022 11:30:03 +0000
-Message-ID: <184553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pam: add an option to control Kerberos PAM modules
+Date: Mon, 01 Aug 2022 11:30:04 +0000
+Message-ID: <184553.patch.43aab2f50bae@nixpkgs.nixlore.dev>
+In-Reply-To: <184553@nixpkgs.nixlore.dev>
+References: <184553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184553/commits/43aab2f50bae4e9a7ed276c46f3623938e44dbed
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Instead of enabling the PAM modules based on config.krb5.enable,
+introduce a new option to control the PAM modules specifically.
 
-Adds a new option to control Kerberos PAM module enablement, instead of tying it to `config.krb5.enable`. On systems using sssd, where you already have pam_sss to handle authentication, pam_krb5 is not wanted but I still want a valid Kerberos configuration for other client programs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Users may want to turn on config.krb5.enable, to get a working Kerberos
+client config with tools like kinit, while letting pam_sss or something
+else handle Kerberos password lookups.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184553
-base-commit: 7945cf18f6a65c53d4d6130c988935451ca26cf0
+ nixos/modules/security/pam.nix | 32 ++++++++++++++++++++++++++------
+ 1 file changed, 26 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index d9d072b36e6e..16f4193d3bce 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -453,7 +453,7 @@ let
+           optionalString (config.services.sssd.enable && cfg.sssdStrictAccess) ''
+             account [default=bad success=ok user_unknown=ignore] ${pkgs.sssd}/lib/security/pam_sss.so
+           '' +
+-          optionalString config.krb5.enable ''
++          optionalString config.security.pam.krb5.enable ''
+             account sufficient ${pam_krb5}/lib/security/pam_krb5.so
+           '' +
+           optionalString cfg.googleOsLoginAccountVerification ''
+@@ -553,7 +553,7 @@ let
+           optionalString config.services.sssd.enable ''
+             auth sufficient ${pkgs.sssd}/lib/security/pam_sss.so use_first_pass
+           '' +
+-          optionalString config.krb5.enable ''
++          optionalString config.security.pam.krb5.enable ''
+             auth [default=ignore success=1 service_err=reset] ${pam_krb5}/lib/security/pam_krb5.so use_first_pass
+             auth [default=die success=done] ${pam_ccreds}/lib/security/pam_ccreds.so action=validate use_first_pass
+             auth sufficient ${pam_ccreds}/lib/security/pam_ccreds.so action=store use_first_pass
+@@ -576,7 +576,7 @@ let
+           optionalString config.services.sssd.enable ''
+             password sufficient ${pkgs.sssd}/lib/security/pam_sss.so use_authtok
+           '' +
+-          optionalString config.krb5.enable ''
++          optionalString config.security.pam.krb5.enable ''
+             password sufficient ${pam_krb5}/lib/security/pam_krb5.so use_first_pass
+           '' +
+           optionalString cfg.enableGnomeKeyring ''
+@@ -619,7 +619,7 @@ let
+           optionalString config.services.sssd.enable ''
+             session optional ${pkgs.sssd}/lib/security/pam_sss.so
+           '' +
+-          optionalString config.krb5.enable ''
++          optionalString config.security.pam.krb5.enable ''
+             session optional ${pam_krb5}/lib/security/pam_krb5.so
+           '' +
+           optionalString cfg.otpwAuth ''
+@@ -802,6 +802,26 @@ in
+ 
+     security.pam.enableOTPW = mkEnableOption "the OTPW (one-time password) PAM module";
+ 
++    security.pam.krb5 = {
++      enable = mkOption {
++        default = config.krb5.enable;
++        defaultText = literalExpression "config.krb5.enable";
++        type = types.bool;
++        description = ''
++          Enables Kerberos PAM modules (<literal>pam-krb5</literal>,
++          <literal>pam-ccreds</literal>).
++
++          If set, users can authenticate with their Kerberos password.
++          This requires a valid Kerberos configuration
++          (<literal>config.krb5.enable</literal> should be set to
++          <literal>true</literal>).
++
++          Note that the Kerberos PAM modules are not necessary when using SSS
++          to handle Kerberos authentication.
++        '';
++      };
++    };
++
+     security.pam.p11 = {
+       enable = mkOption {
+         default = false;
+@@ -1147,7 +1167,7 @@ in
+       [ pkgs.pam ]
+       ++ optional config.users.ldap.enable pam_ldap
+       ++ optional config.services.sssd.enable pkgs.sssd
+-      ++ optionals config.krb5.enable [pam_krb5 pam_ccreds]
++      ++ optionals config.security.pam.krb5.enable [pam_krb5 pam_ccreds]
+       ++ optionals config.security.pam.enableOTPW [ pkgs.otpw ]
+       ++ optionals config.security.pam.oath.enable [ pkgs.oath-toolkit ]
+       ++ optionals config.security.pam.p11.enable [ pkgs.pam_p11 ]
+@@ -1211,7 +1231,7 @@ in
+       optionalString config.services.sssd.enable ''
+         mr ${pkgs.sssd}/lib/security/pam_sss.so,
+       '' +
+-      optionalString config.krb5.enable ''
++      optionalString config.security.pam.krb5.enable ''
+         mr ${pam_krb5}/lib/security/pam_krb5.so,
+         mr ${pam_ccreds}/lib/security/pam_ccreds.so,
+       '' +
