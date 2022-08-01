@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lilypond-unstable: init at 2.23.11
-Date: Mon, 01 Aug 2022 22:36:51 +0000
-Message-ID: <184327.c1201801722@nixpkgs.nixlore.dev>
+Date: Mon, 01 Aug 2022 22:39:23 +0000
+Message-ID: <184327.c1201803381@nixpkgs.nixlore.dev>
 In-Reply-To: <184327@nixpkgs.nixlore.dev>
 References: <184327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184327#issuecomment-1201801722
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184327#issuecomment-1201803381
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What broken fonts? Sorry, I don't know what you are talking about.
+> Seems like fonts are not working. I'll have to test more...
+
+@SuperSandro2000 Ah I was referring to the comments above.
