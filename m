@@ -1,10 +1,12 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "Eric Wolf" <eric.wolf@vier.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/programs/gnupg: Use `--disable-ccid` if pcscd is enabled.
-Date: Mon, 01 Aug 2022 07:54:13 +0000
-Message-ID: <184493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/programs/gnupg: Use `--disable-ccid` if pcscd is enabled.
+Date: Mon, 01 Aug 2022 07:54:14 +0000
+Message-ID: <184493.patch.6ea2c531ba3a@nixpkgs.nixlore.dev>
+In-Reply-To: <184493@nixpkgs.nixlore.dev>
+References: <184493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184493/commits/6ea2c531ba3af383699bdb0b3b1038d87bfc55b3
 X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +18,52 @@ falls back to using pcscd.
 
 Otherwise scdaemon and pcscd will race and only one of those
 programs gets access to the smartcard.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184493
-base-commit: 9f43cb37527eb00792cddbf6348f8eb0f364d642
+ nixos/modules/programs/gnupg.nix | 27 ++++++++++++++++++++++-----
+ 1 file changed, 22 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
+index ad27766b72ec..fbd0744affe4 100644
+--- a/nixos/modules/programs/gnupg.nix
++++ b/nixos/modules/programs/gnupg.nix
+@@ -19,6 +19,20 @@ let
+     else
+       "curses";
+ 
++  scdaemonDisableCcid = pkgs.stdenv.mkDerivation {
++    pname = "scdaemon-disable-ccid";
++    version = cfg.package.version;
++    phases = [ "installPhase" ];
++    nativeBuildInputs = [ pkgs.makeWrapper ];
++    installPhase = ''
++      mkdir -p $out/bin
++      makeWrapper ${cfg.package}/libexec/scdaemon $out/bin/scdaemon-disable-ccid --add-flags --disable-ccid
++    '';
++  };
++
++  gpgAgentExtraArgs =
++    (lib.optional (cfg.agent.pinentryFlavor != null) "--pinentry-program ${pkgs.pinentry.${cfg.agent.pinentryFlavor}}/bin/pinentry")
++    ++ (lib.optional config.services.pcscd.enable "--scdaemon-program ${scdaemonDisableCcid}/bin/scdaemon-disable-ccid");
+ in
+ 
+ {
+@@ -94,11 +108,14 @@ in
+ 
+   config = mkIf cfg.agent.enable {
+     # This overrides the systemd user unit shipped with the gnupg package
+-    systemd.user.services.gpg-agent = mkIf (cfg.agent.pinentryFlavor != null) {
+-      serviceConfig.ExecStart = [ "" ''
+-        ${cfg.package}/bin/gpg-agent --supervised \
+-          --pinentry-program ${pkgs.pinentry.${cfg.agent.pinentryFlavor}}/bin/pinentry
+-      '' ];
++    systemd.user.services.gpg-agent = mkIf (gpgAgentExtraArgs != [ ]) {
++      serviceConfig.ExecStart = [
++        ""
++        ''
++          ${cfg.package}/bin/gpg-agent --supervised \
++          ${concatStringsSep " \\\n" gpgAgentExtraArgs}
++        ''
++      ];
+     };
+ 
+     systemd.user.sockets.gpg-agent = {
