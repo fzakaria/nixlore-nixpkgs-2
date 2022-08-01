@@ -1,27 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scarab: init at 1.19.0.0
-Date: Mon, 01 Aug 2022 18:58:21 +0000
-Message-ID: <184413.rc934825329@nixpkgs.nixlore.dev>
-In-Reply-To: <184413.rc934620879@nixpkgs.nixlore.dev>
-References: <184413@nixpkgs.nixlore.dev> <184413.rc934620879@nixpkgs.nixlore.dev>
+Subject: Re: Alias TrueZen-nvim is still in vim-plugins
+Date: Mon, 01 Aug 2022 18:58:35 +0000
+Message-ID: <184552.c1201589118@nixpkgs.nixlore.dev>
+In-Reply-To: <184552@nixpkgs.nixlore.dev>
+References: <184552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184413#discussion_r934825329
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184552#issuecomment-1201589118
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/scarab/default.nix b/pkgs/games/scarab/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +    graphicsmagick
-> +    wrapGAppsHook
-> +    gtk3
-> +  ];
-> +
-> +  postFixup = ''
-> +    # Icon for .desktop
-> +    install -d -m755 $out/share/icons/hicolor/256x256/apps/
-
-Yeah I forgot that those permissions should be the default for `mkdir`.
+I've got my hands full at the moment so feel free to take a stab at it.
