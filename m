@@ -1,15 +1,15 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unbound: 1.16.0 -> 1.16.2
-Date: Mon, 01 Aug 2022 17:37:01 +0000
-Message-ID: <184577.merged.1659375421@nixpkgs.nixlore.dev>
-In-Reply-To: <184577@nixpkgs.nixlore.dev>
-References: <184577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deluge: fix the build
+Date: Mon, 01 Aug 2022 17:37:17 +0000
+Message-ID: <184567.merged.1659375437@nixpkgs.nixlore.dev>
+In-Reply-To: <184567@nixpkgs.nixlore.dev>
+References: <184567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184567
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5ae322a93ec55a3464aa97c818601f0e949ebd10.
+Merged into master as b92a146c14bf1eba84583cbdb3566c80e5368fb0.
