@@ -1,30 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.05] unbound: fix CVE-2022-30698 and CVE-2022-30699
-Date: Mon, 01 Aug 2022 19:51:48 +0000
-Message-ID: <184579.rc934862945@nixpkgs.nixlore.dev>
-In-Reply-To: <184579.patch.408c3e304991@nixpkgs.nixlore.dev>
-References: <184579@nixpkgs.nixlore.dev> <184579.patch.408c3e304991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] python310Packages.mat2: 0.12.4 -> 0.13.0
+Date: Mon, 01 Aug 2022 19:52:31 +0000
+Message-ID: <184610.merged.1659383551@nixpkgs.nixlore.dev>
+In-Reply-To: <184610@nixpkgs.nixlore.dev>
+References: <184610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184579#discussion_r934862945
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184610
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-> @@ -107,6 +108,15 @@ stdenv.mkDerivation rec {
->  
->    doCheck = true;
->  
-> +  patches = [
-> +    # Fix CVE-2022-30698 and CVE-2022-30699
-> +    (fetchpatch {
-> +      url = "https://github.com/NLnetLabs/unbound/commit/f6753a0f1018133df552347a199e0362fc1dac68.patch";
-
-```suggestion
-      name = "CVE-2022-30698.CVE-2022-30699.patch";
-      url = "https://github.com/NLnetLabs/unbound/commit/f6753a0f1018133df552347a199e0362fc1dac68.patch";
-```
-
-Give vulnix a chance at detecting the fix.
+Merged into release-22.05 as c45ab4b6a5c980087640705f9be4c6a1b49b66bb.
