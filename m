@@ -1,70 +1,80 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] lightdm: 1.30.0 -> 1.32.0
-Date: Mon, 01 Aug 2022 06:06:19 +0000
-Message-ID: <184454.patch.2d37d649bc2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] lightdm-gtk-greeter: rename from lightdm_gtk_greeter
+Date: Mon, 01 Aug 2022 06:06:20 +0000
+Message-ID: <184454.patch.231631eb93aa@nixpkgs.nixlore.dev>
 In-Reply-To: <184454@nixpkgs.nixlore.dev>
 References: <184454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184454/commits/2d37d649bc2e26deb5384770255d99391de2ef24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184454/commits/231631eb93aafcfcab8f549a8292b978a19c2513
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/canonical/lightdm/compare/1.30.0...1.32.0
+To match the current naming convention.
 ---
- .../display-managers/lightdm/default.nix      | 20 ++++---------------
- 1 file changed, 4 insertions(+), 16 deletions(-)
+ .../services/x11/display-managers/lightdm-greeters/gtk.nix    | 2 +-
+ pkgs/applications/display-managers/lightdm/gtk-greeter.nix    | 4 ++--
+ pkgs/top-level/aliases.nix                                    | 1 +
+ pkgs/top-level/all-packages.nix                               | 2 +-
+ 4 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/display-managers/lightdm/default.nix b/pkgs/applications/display-managers/lightdm/default.nix
-index fa49e761753b..34e890f38726 100644
---- a/pkgs/applications/display-managers/lightdm/default.nix
-+++ b/pkgs/applications/display-managers/lightdm/default.nix
-@@ -33,15 +33,15 @@ with lib;
+diff --git a/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix b/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
+index debd4b568bf6..30940da103a9 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
+@@ -158,7 +158,7 @@ in
+   config = mkIf (ldmcfg.enable && cfg.enable) {
  
- stdenv.mkDerivation rec {
-   pname = "lightdm";
--  version = "1.30.0";
-+  version = "1.32.0";
+     services.xserver.displayManager.lightdm.greeter = mkDefault {
+-      package = pkgs.lightdm_gtk_greeter.xgreeters;
++      package = pkgs.lightdm-gtk-greeter.xgreeters;
+       name = "lightdm-gtk-greeter";
+     };
  
-   outputs = [ "out" "dev" ];
+diff --git a/pkgs/applications/display-managers/lightdm/gtk-greeter.nix b/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
+index b012699a16ba..8f28b9ac180b 100644
+--- a/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
++++ b/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv
+-, lightdm_gtk_greeter
++, lightdm-gtk-greeter
+ , fetchurl
+ , lightdm
+ , pkg-config
+@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
+   '';
  
-   src = fetchFromGitHub {
--    owner = "CanonicalLtd";
-+    owner = "canonical";
-     repo = pname;
-     rev = version;
--    sha256 = "0i1yygmjbkdjnqdl9jn8zsa1mfs2l19qc4k2capd8q1ndhnjm2dx";
-+    sha256 = "sha256-ttNlhWD0Ran4d3QvZ+PxbFbSUGMkfrRm+hJdQxIDJvM=";
+   passthru.xgreeters = linkFarm "lightdm-gtk-greeter-xgreeters" [{
+-    path = "${lightdm_gtk_greeter}/share/xgreeters/lightdm-gtk-greeter.desktop";
++    path = "${lightdm-gtk-greeter}/share/xgreeters/lightdm-gtk-greeter.desktop";
+     name = "lightdm-gtk-greeter.desktop";
+   }];
+ 
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index aa86ec511f6b..00e3c3f54a6d 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -752,6 +752,7 @@ mapAliases ({
+   libva-full = throw "'libva-full' has been renamed to/replaced by 'libva'"; # Converted to throw 2022-02-22
+   libva1-full = throw "'libva1-full' has been renamed to/replaced by 'libva1'"; # Converted to throw 2022-02-22
+   libwnck3 = libwnck;
++  lightdm_gtk_greeter = lightdm-gtk-greeter; # Added 2022-08-01
+   lighthouse = throw "lighthouse has been removed: abandoned by upstream"; # Added 2022-04-24
+   lighttable = throw "'lighttable' crashes (SIGSEGV) on startup, has not been updated in years and depends on deprecated GTK2"; # Added 2022-06-15
+   lilypond-unstable = lilypond; # Added 2021-03-11
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a19c44b88d63..00296f396e19 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30384,7 +30384,7 @@ with pkgs;
+     inherit (xorg) libX11 libXdmcp libpthreadstubs;
    };
  
-   nativeBuildInputs = [
-@@ -77,18 +77,6 @@ stdenv.mkDerivation rec {
-       sha256 = "06f7iabagrsiws2l75sx2jyljknr9js7ydn151p3qfi104d1541n";
-     })
+-  lightdm_gtk_greeter = callPackage ../applications/display-managers/lightdm/gtk-greeter.nix {
++  lightdm-gtk-greeter = callPackage ../applications/display-managers/lightdm/gtk-greeter.nix {
+     inherit (xfce) xfce4-dev-tools;
+   };
  
--    # Don't use etc/dbus-1/system.d
--    (fetchpatch {
--      url = "https://github.com/canonical/lightdm/commit/a99376f5f51aa147aaf81287d7ce70db76022c47.patch";
--      sha256 = "1zyx1qqajrmqcf9hbsapd39gmdanswd9l78rq7q6rdy4692il3yn";
--    })
--
--    # https://github.com/canonical/lightdm/pull/104
--    (fetchpatch {
--      url = "https://github.com/canonical/lightdm/commit/03f218981733e50d810767f9d04e42ee156f7feb.patch";
--      sha256 = "07w18m2gpk29z6ym4y3lzsmg5dk3ffn39sq6lac26ap7narf4ma7";
--    })
--
-     # Hardcode plymouth to fix transitions.
-     # For some reason it can't find `plymouth`
-     # even when it's in PATH in environment.systemPackages.
-@@ -134,7 +122,7 @@ stdenv.mkDerivation rec {
- 
- 
-   meta = {
--    homepage = "https://github.com/CanonicalLtd/lightdm";
-+    homepage = "https://github.com/canonical/lightdm";
-     description = "A cross-desktop display manager";
-     platforms = platforms.linux;
-     license = licenses.gpl3;
