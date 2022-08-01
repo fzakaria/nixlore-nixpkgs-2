@@ -1,41 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prometheus-systemd-exporter: 0.4.0 -> 0.5.0
-Date: Mon, 01 Aug 2022 06:01:44 +0000
-Message-ID: <184452.patch.3ff276b5cd25@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/prometheus-exporters/systemd: Update for 0.5.0 release
+Date: Mon, 01 Aug 2022 06:01:45 +0000
+Message-ID: <184452.patch.ebf7f8648918@nixpkgs.nixlore.dev>
 In-Reply-To: <184452@nixpkgs.nixlore.dev>
 References: <184452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184452/commits/3ff276b5cd25ea96da27cc4ed6497bcb40ab5ad5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184452/commits/ebf7f864891802213f32cde2a613bd8a5c30a89c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/systemd-exporter.nix | 6 +++---
+ nixos/tests/prometheus-exporters.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/systemd-exporter.nix b/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
-index 96029c99d8c6..4d5d97da7683 100644
---- a/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
-@@ -2,15 +2,15 @@
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 0a1ec824986a..549c3e0c09f3 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -1181,21 +1181,21 @@ let
+         enable = true;
  
- buildGoModule rec {
-   pname = "systemd_exporter";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
--  vendorSha256 = "sha256-bYoB0r+d0j3esi/kK2a7/Duup9cf4M3WJjiBNs2+bj8=";
-+  vendorSha256 = "sha256-XkwBhj2M1poirPkWzS71NbRTshc8dTKwaHoDfFxpykU=";
- 
-   src = fetchFromGitHub {
-     owner = "povilasv";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-JDfRHczFnTP9sxA7polUE9qzJhSPIiAU58GBNDYkX4c=";
-+    sha256 = "sha256-q6rnD8JCtB1zTkUfZt6f2Uyo91uFi3HYI7WFlZdzpBM=";
-   };
- 
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) systemd; };
+         extraFlags = [
+-          "--collector.enable-restart-count"
++          "--systemd.collector.enable-restart-count"
+         ];
+       };
+       metricProvider = { };
+       exporterTest = ''
+         wait_for_unit("prometheus-systemd-exporter.service")
+         wait_for_open_port(9558)
+-        succeed(
++        wait_until_succeeds(
+             "curl -sSf localhost:9558/metrics | grep '{}'".format(
+                 'systemd_unit_state{name="basic.target",state="active",type="target"} 1'
+             )
+         )
+         succeed(
+             "curl -sSf localhost:9558/metrics | grep '{}'".format(
+-                'systemd_service_restart_total{state="prometheus-systemd-exporter.service"} 0'
++                'systemd_service_restart_total{name="prometheus-systemd-exporter.service"} 0'
+             )
+         )
+       '';
