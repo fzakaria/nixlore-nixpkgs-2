@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotify-cli: 2.2.1 -> 2.2.2
-Date: Mon, 01 Aug 2022 13:30:10 +0000
-Message-ID: <183325.merged.1659360610@nixpkgs.nixlore.dev>
-In-Reply-To: <183325@nixpkgs.nixlore.dev>
-References: <183325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jql: 3.2.4 -> 4.0.6
+Date: Mon, 01 Aug 2022 13:30:38 +0000
+Message-ID: <183397.merged.1659360638@nixpkgs.nixlore.dev>
+In-Reply-To: <183397@nixpkgs.nixlore.dev>
+References: <183397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183397
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23485a6831424c1fffb00f76f1e4afade69e8d4a.
+Merged into master as 5383e9a8d5e7040d9c01a4879d4196d0748f76f1.
