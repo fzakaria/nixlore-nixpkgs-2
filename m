@@ -1,41 +1,83 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] compiler-rt: Fix "bare metal" case boolean logic
-Date: Mon, 01 Aug 2022 17:30:22 +0000
-Message-ID: <184608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] compiler-rt: Fix "bare metal" case boolean logic
+Date: Mon, 01 Aug 2022 17:30:23 +0000
+Message-ID: <184608.patch.0a284ae9b958@nixpkgs.nixlore.dev>
+In-Reply-To: <184608@nixpkgs.nixlore.dev>
+References: <184608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184608/commits/0a284ae9b9585d7ff0606092d1df2c01301c2ed5
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+It is possible to both be bare metal and have a libc (newlib).
 
-Backport of #184601
+This libc doesn't provide very much --- not enough for CMake to think
+the C toolchain works. We therefore adjust our logic so we hit the "bare
+metal" case with or without libc.
 
-###### Things done
+The "use LLVM" bootstrap is intentionally not affected.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit bf39e322721e581f972a14e18310797260f7f35f)
+(cherry picked from commit c820cd8cee30f09431d8ce78dee613360052727a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184608
-base-commit: a1fe662eb26ffc2a036b37c4670392ade632c413
+ pkgs/development/compilers/llvm/12/compiler-rt/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/13/compiler-rt/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/14/compiler-rt/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/git/compiler-rt/default.nix | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+index 4b2907ed3078..d1497e6db1e3 100644
+--- a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+     "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
+-  ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
++  ] ++ lib.optionals ((useLLVM && !haveLibc) || bareMetal) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+diff --git a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+index 10b89b91b96f..7b9312eecf24 100644
+--- a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+@@ -35,7 +35,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+     "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
+     "-DCOMPILER_RT_BUILD_ORC=OFF" # may be possible to build with musl if necessary
+-  ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
++  ] ++ lib.optionals ((useLLVM && !haveLibc) || bareMetal) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+diff --git a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
+index 59ca5348fed4..cc1a8dc0481f 100644
+--- a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
+@@ -44,7 +44,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+     "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
+     "-DCOMPILER_RT_BUILD_ORC=OFF" # may be possible to build with musl if necessary
+-  ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
++  ] ++ lib.optionals ((useLLVM && !haveLibc) || bareMetal) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+index 019148039d17..628d0a108dfc 100644
+--- a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+     "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
+     "-DCOMPILER_RT_BUILD_ORC=OFF" # may be possible to build with musl if necessary
+-  ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
++  ] ++ lib.optionals ((useLLVM && !haveLibc) || bareMetal) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
