@@ -1,17 +1,27 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs.boogie: 2.4.1 -> 2.15.7
-Date: Mon, 01 Aug 2022 15:29:06 +0000
-Message-ID: <184021.r1057490393@nixpkgs.nixlore.dev>
-In-Reply-To: <184021@nixpkgs.nixlore.dev>
-References: <184021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] make-initrd-ng: use goblin instead of shelling out to patchelf and friends
+Date: Mon, 01 Aug 2022 15:36:48 +0000
+Message-ID: <183941.rc934665943@nixpkgs.nixlore.dev>
+In-Reply-To: <183941.rc934637142@nixpkgs.nixlore.dev>
+References: <183941@nixpkgs.nixlore.dev> <183941.rc934637142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184021#pullrequestreview-1057490393
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941#discussion_r934665943
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/build-support/kernel/make-initrd-ng.nix b/pkgs/build-support/kernel/make-initrd-ng.nix
+> @@ -72,8 +74,11 @@ in
+> [...]
+>    contents = lib.concatMapStringsSep "\n" ({ object, symlink, ... }: "${object}\n${if symlink == null then "" else symlink}") contents + "\n";
+>  
+> -  nativeBuildInputs = [makeInitrdNGTool patchelf cpio] ++ lib.optional makeUInitrd ubootTools;
+> -} ''
+> +  nativeBuildInputs = [makeInitrdNGTool patchelf cpio] ++ lib.optional makeUInitrd ubootTools ++ lib.optional strip binutils;
+> +
+> +} // lib.optionalAttrs strip {
+> +  STRIP = "${(binutils.nativeDrv or binutils).targetPrefix}strip";
 
-This definitely breaks Dafny, and I have spent too much time trying to fix it. Please mark Dafny as broken and let's call it a day.
+No it shouldn't. It needs to be *unset* for the program to work, not empty.
