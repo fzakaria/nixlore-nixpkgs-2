@@ -1,53 +1,81 @@
 From: "Brian Leung" <leungbk@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] arpa2common: 2.2.14 -> 2.2.18
-Date: Mon, 01 Aug 2022 15:58:01 +0000
-Message-ID: <184588.patch.df5affb7b754@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] quickmem: init at 0.3.0
+Date: Mon, 01 Aug 2022 15:58:02 +0000
+Message-ID: <184588.patch.43fe1cb0dcf6@nixpkgs.nixlore.dev>
 In-Reply-To: <184588@nixpkgs.nixlore.dev>
 References: <184588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184588/commits/df5affb7b7548c710b2820bb926e9192fc717187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184588/commits/43fe1cb0dcf6d95ed0aeb8b8df2dbcdf97e698ef
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/arpa2common/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../libraries/quickmem/default.nix            | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/libraries/quickmem/default.nix
 
-diff --git a/pkgs/development/libraries/arpa2common/default.nix b/pkgs/development/libraries/arpa2common/default.nix
-index 7fcb2a945e8f..0ada354ce1e6 100644
---- a/pkgs/development/libraries/arpa2common/default.nix
-+++ b/pkgs/development/libraries/arpa2common/default.nix
-@@ -6,6 +6,7 @@
- , arpa2cm
- , doxygen
- , e2fsprogs
+diff --git a/pkgs/development/libraries/quickmem/default.nix b/pkgs/development/libraries/quickmem/default.nix
+new file mode 100644
+index 000000000000..60ea330dc014
+--- /dev/null
++++ b/pkgs/development/libraries/quickmem/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, cmake
++, doxygen
 +, graphviz
- , lmdb
- , openssl
- , pkg-config
-@@ -14,19 +15,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "arpa2common";
--  version = "2.2.14";
-+  version = "2.2.18";
- 
-   src = fetchFromGitLab {
-     owner = "arpa2";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-LWsWoHRdLWRSF9JaEwrw+CXm5Azgh7zNeq0a8Z/hijQ=";
-+    sha256 = "sha256-UpAVyDXCe07ZwjD307t6G9f/Nny4QYXxGxft1KsiYYg=";
-   };
- 
-   nativeBuildInputs = [
-     cmake
-     arpa2cm
-     doxygen
++, arpa2common
++, arpa2cm
++}:
++
++stdenv.mkDerivation rec {
++  pname = "quickmem";
++  version = "0.3.0";
++
++  src = fetchFromGitLab {
++    owner = "arpa2";
++    repo = "Quick-MEM";
++    rev = "v${version}";
++    sha256 = "sha256-cqg8QN4/I+zql7lVDDAgFA05Dmg4ylBTvPSPP7WATdc=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    doxygen
 +    graphviz
-     pkg-config
-   ];
++  ];
++
++  buildInputs = [
++    arpa2cm
++    arpa2common
++  ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "Memory pooling for ARPA2 projects";
++    homepage = "https://gitlab.com/arpa2/Quick-MEM/";
++    license = licenses.bsd2;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ leungbk ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3b86d2dc01de..811b46717cb9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20809,6 +20809,8 @@ with pkgs;
  
+   quickder = callPackage ../development/libraries/quickder {};
+ 
++  quickmem = callPackage ../development/libraries/quickmem {};
++
+   quicksynergy = callPackage ../applications/misc/quicksynergy { };
+ 
+   quill = callPackage ../tools/security/quill {
