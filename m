@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/setup.sh: fix parallel make
-Date: Sun, 31 Jul 2022 18:18:23 +0000
-Message-ID: <174473.closed.1659291503@nixpkgs.nixlore.dev>
-In-Reply-To: <174473@nixpkgs.nixlore.dev>
-References: <174473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/doc: document fakeNss, binSh
+Date: Mon, 01 Aug 2022 06:42:42 +0000
+Message-ID: <174093.c1200779274@nixpkgs.nixlore.dev>
+In-Reply-To: <174093@nixpkgs.nixlore.dev>
+References: <174093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174473
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174093#issuecomment-1200779274
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@roberth I rebased and updated this. PTAL.
