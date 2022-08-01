@@ -1,44 +1,35 @@
-From: "Luiz Ribeiro" <luizribeiro@gmail.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/48] llvm14: Skip broken tests on riscv
-Date: Mon, 01 Aug 2022 08:52:55 +0000
-Message-ID: <184513.patch.0908ec663fd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/48] pixman: Limit threads
+Date: Mon, 01 Aug 2022 08:52:56 +0000
+Message-ID: <184513.patch.e2b024c13dfb@nixpkgs.nixlore.dev>
 In-Reply-To: <184513@nixpkgs.nixlore.dev>
 References: <184513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184513/commits/0908ec663fd8d880093b3fb71884aedad9059ca5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184513/commits/e2b024c13dfb4bf94a3f87126b24b5aaf5eb48a9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c74330843816fb834f2cf2cd3c24b2d065625c7e)
+(cherry picked from commit 719e350414e6a4f4ac0ee6a19e79cceac82b3313)
 ---
- .../development/compilers/llvm/14/llvm/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/development/libraries/pixman/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/14/llvm/default.nix b/pkgs/development/compilers/llvm/14/llvm/default.nix
-index 05aac728b452..be80189454af 100644
---- a/pkgs/development/compilers/llvm/14/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/14/llvm/default.nix
-@@ -92,6 +92,20 @@ in stdenv.mkDerivation (rec {
-   '' + optionalString (stdenv.hostPlatform.system == "armv6l-linux") ''
-     # Seems to require certain floating point hardware (NEON?)
-     rm test/ExecutionEngine/frem.ll
-+  '' + optionalString stdenv.hostPlatform.isRiscV ''
-+    rm test/ExecutionEngine/frem.ll
-+    rm test/ExecutionEngine/mov64zext32.ll
-+    rm test/ExecutionEngine/test-interp-vec-arithm_float.ll
-+    rm test/ExecutionEngine/test-interp-vec-arithm_int.ll
-+    rm test/ExecutionEngine/test-interp-vec-logical.ll
-+    rm test/ExecutionEngine/test-interp-vec-setcond-fp.ll
-+    rm test/ExecutionEngine/test-interp-vec-setcond-int.ll
-+    substituteInPlace unittests/Support/CMakeLists.txt \
-+      --replace "CrashRecoveryTest.cpp" ""
-+    rm unittests/Support/CrashRecoveryTest.cpp
-+    substituteInPlace unittests/ExecutionEngine/Orc/CMakeLists.txt \
-+      --replace "OrcCAPITest.cpp" ""
-+    rm unittests/ExecutionEngine/Orc/OrcCAPITest.cpp
-   '' + ''
-     patchShebangs test/BugPoint/compile-custom.ll.py
-   '';
+diff --git a/pkgs/development/libraries/pixman/default.nix b/pkgs/development/libraries/pixman/default.nix
+index be41526c4f23..ffdaeaef035a 100644
+--- a/pkgs/development/libraries/pixman/default.nix
++++ b/pkgs/development/libraries/pixman/default.nix
+@@ -17,6 +17,11 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = lib.optional stdenv.isAarch32 "--disable-arm-iwmmxt";
+ 
++  preConfigure = ''
++    # https://gitlab.freedesktop.org/pixman/pixman/-/issues/62
++    export OMP_NUM_THREADS=$((NIX_BUILD_CORES > 184 ? 184 : NIX_BUILD_CORES))
++  '';
++
+   doCheck = true;
+ 
+   postInstall = glib.flattenInclude;
