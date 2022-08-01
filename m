@@ -1,79 +1,39 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_latest: 5.18.15 -> 5.19
-Date: Mon, 01 Aug 2022 08:35:25 +0000
-Message-ID: <184505.patch.bbbebf95242f@nixpkgs.nixlore.dev>
-In-Reply-To: <184505@nixpkgs.nixlore.dev>
-References: <184505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] o: init at 2.55.1
+Date: Mon, 01 Aug 2022 08:38:39 +0000
+Message-ID: <184506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184505/commits/bbbebf95242f33dd930f4b9d2983b8d9b531db3c
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184506
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-5.19.nix | 18 ++++++++++++++++++
- pkgs/top-level/linux-kernels.nix             | 10 +++++++++-
- 2 files changed, 27 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/os-specific/linux/kernel/linux-5.19.nix
+###### Description of changes
+**[o](https://github.com/xyproto/o)** is a text editor and a minimalistic IDE.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.19.nix b/pkgs/os-specific/linux/kernel/linux-5.19.nix
-new file mode 100644
-index 000000000000..5c622c24a576
---- /dev/null
-+++ b/pkgs/os-specific/linux/kernel/linux-5.19.nix
-@@ -0,0 +1,18 @@
-+{ lib, buildPackages, fetchurl, perl, buildLinux, nixosTests, modDirVersionArg ? null, ... } @ args:
-+
-+with lib;
-+
-+buildLinux (args // rec {
-+  version = "5.19";
-+
-+  # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-+  modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-+
-+  # branchVersion needs to be x.y
-+  extraMeta.branch = versions.majorMinor version;
-+
-+  src = fetchurl {
-+    url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
-+    sha256 = "1a05a3hw4w3k530mxhns96xw7hag743xw5w967yazqcykdbhq97z";
-+  };
-+} // (args.argsOverride or { }))
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 1ae512456f5c..efc6a9e97ddd 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -175,6 +175,13 @@ in {
-       ];
-     };
- 
-+    linux_5_19 = callPackage ../os-specific/linux/kernel/linux-5.19.nix {
-+      kernelPatches = [
-+        kernelPatches.bridge_stp_helper
-+        kernelPatches.request_key_helper
-+      ];
-+    };
-+
-     linux_testing = let
-       testing = callPackage ../os-specific/linux/kernel/linux-testing.nix {
-         kernelPatches = [
-@@ -523,6 +530,7 @@ in {
-     linux_5_16 = throw "linux 5.16 was removed because it reached its end of life upstream"; # Added 2022-04-23
-     linux_5_17 = throw "linux 5.17 was removed because it reached its end of life upstream"; # Added 2022-06-23
-     linux_5_18 = recurseIntoAttrs (packagesFor kernels.linux_5_18);
-+    linux_5_19 = recurseIntoAttrs (packagesFor kernels.linux_5_19);
-   };
- 
-   rtPackages = {
-@@ -579,7 +587,7 @@ in {
-   packageAliases = {
-     linux_default = packages.linux_5_15;
-     # Update this when adding the newest kernel major version!
--    linux_latest = packages.linux_5_18;
-+    linux_latest = packages.linux_5_19;
-     linux_mptcp = packages.linux_mptcp_95;
-     linux_rt_default = packages.linux_rt_5_4;
-     linux_rt_latest = packages.linux_rt_5_10;
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184506
+base-commit: 99bbbc70217bb4abc5560da603b5f36b44702c6c
