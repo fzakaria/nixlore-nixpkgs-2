@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dwarfs: init at 0.6.1
-Date: Mon, 01 Aug 2022 19:23:00 +0000
-Message-ID: <181723.rc934842796@nixpkgs.nixlore.dev>
+Date: Mon, 01 Aug 2022 19:27:25 +0000
+Message-ID: <181723.rc934845788@nixpkgs.nixlore.dev>
 In-Reply-To: <181723.rc933913728@nixpkgs.nixlore.dev>
 References: <181723@nixpkgs.nixlore.dev> <181723.rc933913728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181723#discussion_r934842796
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181723#discussion_r934845788
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # Needs tagged git repo for generating some files
 
-Your approach looks good, seems to work because of how CMake's `execute_process` just doesn't throw an error unconditionally since Git doesn't exist.
-
-Do you mind if it's pulled into this PR? I think that would be the best way to do this.
+Not at all, please do so.
