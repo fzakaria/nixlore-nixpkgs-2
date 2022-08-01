@@ -1,26 +1,23 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: add vendorHash
-Date: Mon, 01 Aug 2022 07:07:45 +0000
-Message-ID: <183520.rc934202403@nixpkgs.nixlore.dev>
-In-Reply-To: <183520.patch.4028f94cf58d@nixpkgs.nixlore.dev>
-References: <183520@nixpkgs.nixlore.dev> <183520.patch.4028f94cf58d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: add "aarch64-linux" support
+Date: Mon, 01 Aug 2022 08:24:39 +0000
+Message-ID: <183260.rc934265254@nixpkgs.nixlore.dev>
+In-Reply-To: <183260.patch.f0cb1db5ffc6@nixpkgs.nixlore.dev>
+References: <183260@nixpkgs.nixlore.dev> <183260.patch.f0cb1db5ffc6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183520#discussion_r934202403
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183260#discussion_r934265254
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -55,11 +58,23 @@
->  with builtins;
->  
->  assert goPackagePath != "" -> throw "`goPackagePath` is not needed with `buildGoModule`";
-> +assert (vendorSha256 == "_unset" && vendorHash == "_unset") -> throw "either `vendorHash` or `vendorHash` is required";
+> diff --git a/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix b/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
+> @@ -5,9 +5,12 @@ let
+>      if stdenv.isDarwin then {
+>        url = "https://s3.amazonaws.com/session-manager-downloads/plugin/${ver}/mac/sessionmanager-bundle.zip";
+>        sha256 = "0gr6frdn9jvxnkymkcpvgkqw4z2sac9jdf5qj4hzakq1zkfviazf";
+> -    } else {
+> +    } else if stdenv.isx86_64 then {
 
-throw has `vendorHash` twice.
-
-```suggestion
-assert (vendorSha256 == "_unset" && vendorHash == "_unset") -> throw "either `vendorHash` or `vendorSha256` is required";
-```
+Please use attr select instead of if else chains.
