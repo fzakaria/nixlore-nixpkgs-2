@@ -1,29 +1,31 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/35] nixosTest matrix (prev also modularity, option docs)
-Date: Mon, 01 Aug 2022 06:57:36 +0000
-Message-ID: <176557.rc934195579@nixpkgs.nixlore.dev>
-In-Reply-To: <176557.patch.1b39fb2f294a@nixpkgs.nixlore.dev>
-References: <176557@nixpkgs.nixlore.dev> <176557.patch.1b39fb2f294a@nixpkgs.nixlore.dev>
+Date: Mon, 01 Aug 2022 07:41:27 +0000
+Message-ID: <176557.rc934228091@nixpkgs.nixlore.dev>
+In-Reply-To: <176557.patch.ecd4e7316c54@nixpkgs.nixlore.dev>
+References: <176557@nixpkgs.nixlore.dev> <176557.patch.ecd4e7316c54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#discussion_r934195579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#discussion_r934228091
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/matrix.nix b/nixos/lib/testing/matrix.nix
-> @@ -0,0 +1,255 @@
+> diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+> @@ -417,3 +478,183 @@ import ./make-test-python.nix
 > [...]
-> +        with conditional configuration, test cases that run separately in isolated builds, and arbitrary combinations of those.
+> +  recurseForDerivations = true;
+> +  # …
+> +}
+> +```
 > +
-> +        The commonality between these features is multiplicity, or equivalently from another perspective: choice.
+> +It has picked up on the `matrix` and only returns the derivations constructed for each choice.
 > +
-> +        This option constructs a hierarchy of options, where each decision to be made is represented by `<...>.matrix.<name>`.
-> +        These options themselves contain `choice.<name>`, which represent the possible values for each decision.
-> +
-> +        The `module` submodule is special, because it duplicates and extends the entire test configuration the existed before making the decision.
+> +`runTest` works by invoking the module system to lazily produce all option values, and then extracts the relevant values from it.
 
 ```suggestion
-        The `module` submodule is special, because it duplicates and extends the entire test configuration that existed before making the decision.
+`runTest` works by invoking the module system to lazily produce all option values for each test configuration.
 ```
+
+I think the next sentence says the same thing that I removed.
