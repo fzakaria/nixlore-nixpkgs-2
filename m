@@ -1,16 +1,15 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond-unstable: init at 2.23.11
-Date: Mon, 01 Aug 2022 22:19:23 +0000
-Message-ID: <184327.c1201788041@nixpkgs.nixlore.dev>
-In-Reply-To: <184327@nixpkgs.nixlore.dev>
-References: <184327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wander: 0.5.1 -> 0.7.0
+Date: Mon, 01 Aug 2022 22:35:45 +0000
+Message-ID: <184127.merged.1659393345@nixpkgs.nixlore.dev>
+In-Reply-To: <184127@nixpkgs.nixlore.dev>
+References: <184127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184327#issuecomment-1201788041
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184127
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Changes are done!
-But if fonts really do break in 2.23 then unstable could work imho. I will wait to hear back from the tests, but I don't mind reopening the last PR if that's what we want in the end.
+Merged into master as aa4459f8772748d4ae1d9d9e94cc1059ac438a28.
