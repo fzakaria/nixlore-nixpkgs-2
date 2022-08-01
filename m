@@ -1,15 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] compiler-rt: Fix "bare metal" case boolean logic
-Date: Mon, 01 Aug 2022 17:44:13 +0000
-Message-ID: <184608.merged.1659375853@nixpkgs.nixlore.dev>
-In-Reply-To: <184608@nixpkgs.nixlore.dev>
-References: <184608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wizer: init at 1.4.0
+Date: Mon, 01 Aug 2022 17:47:38 +0000
+Message-ID: <184597.rc934772638@nixpkgs.nixlore.dev>
+In-Reply-To: <184597.patch.2dc5ed7cdd7d@nixpkgs.nixlore.dev>
+References: <184597@nixpkgs.nixlore.dev> <184597.patch.2dc5ed7cdd7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184608
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184597#discussion_r934772638
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 511f6a5c3248f9019a41e70c1891484de2bc906c.
+> diff --git a/pkgs/development/tools/wizer/default.nix b/pkgs/development/tools/wizer/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  # the test suite creates a cache directory at $HOME/Library/Caches/BytecodeAlliance.wasmtime.
+> +  preCheck = ''
+> +    export HOME=$(mktemp -d)
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/bytecodealliance/wizer";
+> +    description = "The WebAssembly pre-initializer";
+
+Another style nit, feel free not to make the change.
+
+```suggestion
+    description = "The WebAssembly pre-initializer";
+    homepage = "https://github.com/bytecodealliance/wizer";
+```
