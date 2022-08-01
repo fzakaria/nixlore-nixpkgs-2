@@ -1,46 +1,131 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imhex: init at 1.19.3
-Date: Mon, 01 Aug 2022 07:40:48 +0000
-Message-ID: <184488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imhex: init at 1.19.3
+Date: Mon, 01 Aug 2022 07:40:49 +0000
+Message-ID: <184488.patch.1d8269b74bf7@nixpkgs.nixlore.dev>
+In-Reply-To: <184488@nixpkgs.nixlore.dev>
+References: <184488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184488/commits/1d8269b74bf7db599b1ca32e684980f0e4ace55d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Further to https://github.com/NixOS/nixpkgs/pull/148646
-
-Closes #105997
-Closes #148646
-
-A slightly more elegant approach compared to symlinking the plugins dir to $out/bin would be to patch things up to look for it in the right place.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184488
-base-commit: 5a4ddc22a994535813787a7c0e284efb34105397
+ pkgs/applications/editors/imhex/default.nix | 92 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 94 insertions(+)
+ create mode 100644 pkgs/applications/editors/imhex/default.nix
+
+diff --git a/pkgs/applications/editors/imhex/default.nix b/pkgs/applications/editors/imhex/default.nix
+new file mode 100644
+index 000000000000..3a7463f89f83
+--- /dev/null
++++ b/pkgs/applications/editors/imhex/default.nix
+@@ -0,0 +1,92 @@
++{ lib
++, gcc12Stdenv
++, cmake
++, llvm
++, fetchFromGitHub
++, mbedtls
++, gtk3
++, pkg-config
++, capstone
++, dbus
++, libGLU
++, glfw3
++, file
++, perl
++, python3
++, jansson
++, curl
++, fmt_8
++, nlohmann_json
++, xlibsWrapper
++, yara
++}:
++
++let
++  # when bumping the version, check if imhex has gotten support for the capstone version in nixpkgs
++  version = "1.19.3";
++
++  patterns_src = fetchFromGitHub {
++    owner = "WerWolv";
++    repo = "ImHex-Patterns";
++    rev = "ImHex-v${version}";
++    hash = "sha256-mukGPN2TugJZLLuZ5FTvZ4DxUsMGfVNhBFAPnBRC0qs=";
++  };
++
++in
++gcc12Stdenv.mkDerivation rec {
++  pname = "imhex";
++  inherit version;
++
++  src = fetchFromGitHub {
++    fetchSubmodules = true;
++    owner = "WerWolv";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-SFv5ulyjm5Yf+3Gpx+A74so2YClCJx1sx0LE5fh5eG4=";
++  };
++
++  nativeBuildInputs = [ cmake llvm python3 perl pkg-config xlibsWrapper ];
++
++  buildInputs = [
++    capstone
++    curl
++    dbus
++    file
++    fmt_8
++    glfw3
++    gtk3
++    jansson
++    libGLU
++    mbedtls
++    nlohmann_json
++    yara
++  ];
++
++  cmakeFlags = [
++    "-DIMHEX_OFFLINE_BUILD=ON"
++    # see comment at the top about our version of capstone
++    "-DUSE_SYSTEM_CAPSTONE=OFF"
++    "-DUSE_SYSTEM_CURL=ON"
++    "-DUSE_SYSTEM_FMT=ON"
++    "-DUSE_SYSTEM_LLVM=ON"
++    "-DUSE_SYSTEM_NLOHMANN_JSON=ON"
++    "-DUSE_SYSTEM_YARA=ON"
++  ];
++
++  # for reasons unknown, the built-in plugin isn't found unless made available under $out/bin
++  postInstall = ''
++    ln -s $out/share/imhex/plugins $out/bin/
++
++    for d in ${patterns_src}/{constants,encodings,includes,magic,patterns}; do
++      cp -r $d $out/share/imhex/
++    done
++  '';
++
++  meta = with lib; {
++    description = "Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM";
++    homepage = "https://github.com/WerWolv/ImHex";
++    license = with licenses; [ gpl2Only ];
++    maintainers = with maintainers; [ luis ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a19c44b88d63..584d5576613f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28118,6 +28118,8 @@ with pkgs;
+ 
+   imgp = python3Packages.callPackage ../applications/graphics/imgp { };
+ 
++  imhex = callPackage ../applications/editors/imhex { };
++
+   inkcut = libsForQt5.callPackage ../applications/misc/inkcut { };
+ 
+   inkscape = callPackage ../applications/graphics/inkscape {
