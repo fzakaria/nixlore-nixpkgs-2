@@ -1,41 +1,37 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unbound: 1.16.0 -> 1.16.2
-Date: Mon, 01 Aug 2022 15:24:34 +0000
-Message-ID: <184577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unbound: 1.16.0 -> 1.16.2
+Date: Mon, 01 Aug 2022 15:24:35 +0000
+Message-ID: <184577.patch.f2298fcf8f52@nixpkgs.nixlore.dev>
+In-Reply-To: <184577@nixpkgs.nixlore.dev>
+References: <184577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184577/commits/f2298fcf8f528e25f1e5da2bde63f6d714b40183
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 fixes CVE-2022-30698 and CVE-2022-30699
-
-https://lists.nlnetlabs.nl/pipermail/unbound-users/2022-August/007851.html
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184577
-base-commit: 7f269ba85a5d8acdfa3d5a651fcdb7d078d5e8a1
+ pkgs/tools/networking/unbound/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+index cf1c7f717e66..d2b1c25246c8 100644
+--- a/pkgs/tools/networking/unbound/default.nix
++++ b/pkgs/tools/networking/unbound/default.nix
+@@ -43,11 +43,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "unbound";
+-  version = "1.16.0";
++  version = "1.16.2";
+ 
+   src = fetchurl {
+     url = "https://nlnetlabs.nl/downloads/unbound/unbound-${version}.tar.gz";
+-    hash = "sha256-ZwFTTJOOsBliZgEZHtxtAS/FNMCdJBjVuSgn2wy+SKU=";
++    hash = "sha256-LjLyg4IMJMUcod2K/s/bdHxzhaE3q+hlyZ20sldANYE=";
+   };
+ 
+   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
