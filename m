@@ -1,37 +1,25 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "netthier" <netthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raft-canonical: ignore broken test
+Subject: Flux CD v2 packages
 Date: Mon, 01 Aug 2022 09:13:24 +0000
-Message-ID: <184524.patch.b693f928f0c9@nixpkgs.nixlore.dev>
-In-Reply-To: <184524@nixpkgs.nixlore.dev>
-References: <184524@nixpkgs.nixlore.dev>
+Message-ID: <184525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184524/commits/b693f928f0c924736c6e958064a170d3e130e19c
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184525
+X-GitHub-Login: netthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/raft-canonical/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+**Project description**
+nixpkgs already provides packages for the legacy Flux 1 (fluxcd, fluxctl), but this version has since been superseded by Flux 2 (https://github.com/fluxcd/flux2).
+The packages fluxcd and fluxctl should either be updated, or seperate flux2 packages be created.
 
-diff --git a/pkgs/development/libraries/raft-canonical/default.nix b/pkgs/development/libraries/raft-canonical/default.nix
-index 4614c1498146..72da2a34e752 100644
---- a/pkgs/development/libraries/raft-canonical/default.nix
-+++ b/pkgs/development/libraries/raft-canonical/default.nix
-@@ -16,6 +16,14 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  # Ignore broken test, likely not causing huge breakage
-+  # (https://github.com/canonical/raft/issues/292)
-+  postPatch = ''
-+    substituteInPlace test/integration/test_uv_tcp_connect.c --replace \
-+      "TEST(tcp_connect, closeDuringHandshake, setUp, tearDownDeps, 0, NULL)" \
-+      "TEST(tcp_connect, closeDuringHandshake, setUp, tearDownDeps, MUNIT_TEST_OPTION_TODO, NULL)"
-+  '';
-+
-   preConfigure = ''
-     substituteInPlace configure --replace /usr/bin/ " "
-   '';
+**Metadata**
+
+* homepage URL: https://fluxcd.io/
+* source URL: https://github.com/fluxcd/flux2
+* license: Apache 2.0
+* platforms: Linux/Mac/Windows amd64/arm64 + Windows i386 + Linux armhf
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/184525
