@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httpx: 1.2.3 -> 1.2.4
-Date: Mon, 01 Aug 2022 14:57:19 +0000
-Message-ID: <184573.patch.025941124579@nixpkgs.nixlore.dev>
-In-Reply-To: <184573@nixpkgs.nixlore.dev>
-References: <184573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-22.05] firefox{,-bin}: 103.0 -> 103.0.1; firefox-{devedition,beta}-bin: 103.0b9 -> 104.0b4
+Date: Mon, 01 Aug 2022 15:05:26 +0000
+Message-ID: <184574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184573/commits/025941124579548cbe74ecdf85ce2d3f0fb49392
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184574
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/httpx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #184548.
 
-diff --git a/pkgs/tools/security/httpx/default.nix b/pkgs/tools/security/httpx/default.nix
-index 2519e714b70b..de7060e69f19 100644
---- a/pkgs/tools/security/httpx/default.nix
-+++ b/pkgs/tools/security/httpx/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "httpx";
--  version = "1.2.3";
-+  version = "1.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "httpx";
-     rev = "v${version}";
--    sha256 = "sha256-gBt1xllfzw8M+n+vgUmOQ3vgDxDuDaQ7YXfWdLWnpVk=";
-+    sha256 = "sha256-w4VELxmahqjfiMGXflSnhp5NKPi3HUucjxEUegljbVY=";
-   };
- 
--  vendorSha256 = "sha256-9ZwRbeZ1iSuJiIJDBauU1U9PpGn8QQPTd3MfrnSmF+w=";
-+  vendorSha256 = "sha256-9zLZyXrLvxwwkTwtpKxdGftzCZISZ/al98VnPiaMqGA=";
- 
-   meta = with lib; {
-     description = "Fast and multi-purpose HTTP toolkit";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184574
+base-commit: e43cf1748462c81202a32b26294e9f8eefcc3462
