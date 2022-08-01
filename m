@@ -1,110 +1,41 @@
-From: "Brian Leung" <leungbk@posteo.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] quickder: 1.3.0 -> 1.7.1
-Date: Mon, 01 Aug 2022 15:58:03 +0000
-Message-ID: <184588.patch.ce9f1f38b1bb@nixpkgs.nixlore.dev>
-In-Reply-To: <184588@nixpkgs.nixlore.dev>
-References: <184588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deltachat-desktop: fix build
+Date: Mon, 01 Aug 2022 15:59:40 +0000
+Message-ID: <184589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184588/commits/ce9f1f38b1bb34e1081fc0a6c0420e9b2f05fbd5
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184589
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/quickder/default.nix            | 67 ++++++++++---------
- 1 file changed, 37 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/libraries/quickder/default.nix b/pkgs/development/libraries/quickder/default.nix
-index 80eb64a577c1..68da796aa0a5 100644
---- a/pkgs/development/libraries/quickder/default.nix
-+++ b/pkgs/development/libraries/quickder/default.nix
-@@ -1,50 +1,57 @@
--{ lib, stdenv, fetchFromGitHub, python3Packages, hexio
--, cmake, bash, arpa2cm, git, asn2quickder }:
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, python3
-+, cmake
-+, doxygen
-+, graphviz
-+, quickmem
-+, arpa2common
-+, arpa2cm
-+, ensureNewerSourcesForZipFilesHook
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "quickder";
--  version = "1.3.0";
-+  version = "1.7.1";
- 
--  src = fetchFromGitHub {
--    sha256 = "15lxv8vcjnsjxg7ywcac5p6mj5vf5pxq1219yap653ci4f1liqfr";
--    rev = "version-${version}";
--    owner = "vanrein";
-+  src = fetchFromGitLab {
-+    owner = "arpa2";
-     repo = "quick-der";
-+    rev = "v${version}";
-+    sha256 = "sha256-f+ph5PL+uWRkswpOLDwZFWjh938wxoJ6xocJZ2WZLEk=";
-   };
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    cmake
-+    doxygen
-+    graphviz
-+    ensureNewerSourcesForZipFilesHook
-+  ];
- 
--  buildInputs = with python3Packages; [
-+  buildInputs = [
-     arpa2cm
--    asn1ate
--    hexio
--    pyparsing
--    python
--    six
--    asn1ate
--    asn2quickder
-+    arpa2common
-+    (python3.withPackages (ps: with ps; [
-+      asn1ate
-+      colored
-+      pyparsing
-+      setuptools
-+      six
-+    ]))
-+    quickmem
-   ];
- 
-+
-   postPatch = ''
--    substituteInPlace ./CMakeLists.txt \
--      --replace "get_version_from_git" "set (Quick-DER_VERSION 1.2) #"
--    substituteInPlace ./CMakeLists.txt \
--      --replace \$\{ARPA2CM_TOOLCHAIN_DIR} "$out/share/ARPA2CM/toolchain/"
--    patchShebangs python/scripts/
-+    substituteInPlace setup.py --replace 'pyparsing==' 'pyparsing>='
-   '';
- 
--  cmakeFlags = [
--    "-DNO_TESTING=ON"
--    "-DARPA2CM_TOOLCHAIN_DIR=$out/share/ARPA2CM/toolchain/"
--  ];
--
--  preConfigure = ''
--    export PREFIX=$out
--  '';
-+  doCheck = true;
- 
-   meta = with lib; {
-     description = "Quick (and Easy) DER, a Library for parsing ASN.1";
--    homepage = "https://github.com/vanrein/quick-der";
-+    homepage = "https://gitlab.com/arpa2/quick-der/";
-     license = licenses.bsd2;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ leenaars ];
+###### Description of changes
+I'm using a trick from https://github.com/NixOS/nixpkgs/issues/86349 to override esbuild's vendorSha256.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184589
+base-commit: 84cc06af6fc0bfded90c3bafd97c1588fb3c5702
