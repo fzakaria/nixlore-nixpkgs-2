@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_stellarium:_0.22.1_=E2=86=92_0.22.2,_unbreak_on?= =?utf-8?q?_darwin?=
-Date: Mon, 01 Aug 2022 12:46:13 +0000
-Message-ID: <181762.c1201155474@nixpkgs.nixlore.dev>
-In-Reply-To: <181762@nixpkgs.nixlore.dev>
-References: <181762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glib: add man pages, make bash completion work
+Date: Mon, 01 Aug 2022 13:06:03 +0000
+Message-ID: <182054.c1201176735@nixpkgs.nixlore.dev>
+In-Reply-To: <182054@nixpkgs.nixlore.dev>
+References: <182054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181762#issuecomment-1201155474
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182054#issuecomment-1201176735
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Found the aarch64-darwin logs. I don't see any significant difference between failing and successful build. I tried to rebase on current nixos-unstable to check, whether it helps.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1056
+@ofborg build glib
