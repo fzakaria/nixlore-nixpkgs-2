@@ -1,41 +1,101 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] rsactftool: init at unstable-2022-07-28
-Date: Mon, 01 Aug 2022 11:19:13 +0000
-Message-ID: <184550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] msieve: add lib outputs and fix i686-linux
+Date: Mon, 01 Aug 2022 11:19:14 +0000
+Message-ID: <184550.patch.243ed9798728@nixpkgs.nixlore.dev>
+In-Reply-To: <184550@nixpkgs.nixlore.dev>
+References: <184550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184550/commits/243ed9798728f2a0bc1affb36a5e3317503f0b30
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-RSA multi attacks tool : uncipher data from weak public key and try to recover private key Automatic selection of best attack for the given public key.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184550
-base-commit: a093c35beee0a64ad68312d747a4c49eaa5b1105
+ .../science/math/msieve/default.nix           | 23 ++++++++++++-----
+ .../math/msieve/disable-i686-assembly.patch   | 25 +++++++++++++++++++
+ 2 files changed, 42 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/applications/science/math/msieve/disable-i686-assembly.patch
+
+diff --git a/pkgs/applications/science/math/msieve/default.nix b/pkgs/applications/science/math/msieve/default.nix
+index 6456608e7dbc..9c9bbd035bf5 100644
+--- a/pkgs/applications/science/math/msieve/default.nix
++++ b/pkgs/applications/science/math/msieve/default.nix
+@@ -3,12 +3,18 @@
+ stdenv.mkDerivation rec {
+   pname = "msieve";
+   version = "1.53";
++  outputs = [ "out" "lib" "dev" ];
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/msieve/msieve/Msieve%20v${version}/msieve${lib.replaceStrings ["."] [""] version}_src.tar.gz";
+     sha256 = "1d1vv7j4rh3nnxsmvafi73qy7lw7n3akjlm5pjl3m936yapvmz65";
+   };
+ 
++  patches = [
++    # Disable i686 SIMD optimisations that are unsupported by nix
++    ./disable-i686-assembly.patch
++  ];
++
+   buildInputs = [ zlib gmp ecm ];
+ 
+   ECM = if ecm == null then "0" else "1";
+@@ -17,15 +23,20 @@ stdenv.mkDerivation rec {
+   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" "all" ];
+ 
+   installPhase = ''
+-    mkdir -p $out/bin/
+-    cp msieve $out/bin/
++    runHook preInstall
++
++    install -D msieve $out/bin/msieve
++    install -D libmsieve.a $lib/lib/libmsieve.a
++    install -D include/msieve.h $dev/include/msieve.h
++
++    runHook postInstall
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     description = "A C library implementing a suite of algorithms to factor large integers";
+-    license = lib.licenses.publicDomain;
++    license = licenses.publicDomain;
+     homepage = "http://msieve.sourceforge.net/";
+-    maintainers = [ lib.maintainers.roconnor ];
+-    platforms = [ "x86_64-linux" ] ++ lib.platforms.darwin;
++    maintainers = with maintainers; [ roconnor emilytrau ];
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/applications/science/math/msieve/disable-i686-assembly.patch b/pkgs/applications/science/math/msieve/disable-i686-assembly.patch
+new file mode 100644
+index 000000000000..c0fec1186189
+--- /dev/null
++++ b/pkgs/applications/science/math/msieve/disable-i686-assembly.patch
+@@ -0,0 +1,25 @@
++diff --git a/include/util.h b/include/util.h
++index 5ab7003..3125286 100644
++--- a/include/util.h
+++++ b/include/util.h
++@@ -320,10 +320,6 @@ enum cpu_type get_cpu_type(void);
++ 			#define GCC_ASM64A
++ 			#define GCC_ASM64X
++ 			#define MSC_ASM64X
++-		#elif defined(__i386__)
++-			#define GCC_ASM32A
++-			#define GCC_ASM32X
++-			#define MSC_ASM32X
++ 		#endif
++ 	#endif
++ 
++@@ -348,9 +344,6 @@ enum cpu_type get_cpu_type(void);
++ 	#if defined(__x86_64__) 
++ 		#define GCC_ASM64A
++ 		#define GCC_ASM64X
++-	#elif defined(__i386__)
++-		#define GCC_ASM32A
++-		#define GCC_ASM32X
++ 	#endif
++ 
++ #elif defined(_MSC_VER)
