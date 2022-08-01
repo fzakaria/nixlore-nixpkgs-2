@@ -1,17 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] make-initrd-ng: use goblin instead of shelling out to patchelf and friends
-Date: Mon, 01 Aug 2022 17:29:21 +0000
-Message-ID: <183941.c1201501496@nixpkgs.nixlore.dev>
-In-Reply-To: <183941@nixpkgs.nixlore.dev>
-References: <183941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] zen-kernels: 5.18.14 -> 5.18.15
+Date: Mon, 01 Aug 2022 17:30:01 +0000
+Message-ID: <184037.closed.1659375001@nixpkgs.nixlore.dev>
+In-Reply-To: <184037@nixpkgs.nixlore.dev>
+References: <184037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941#issuecomment-1201501496
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184037
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is a nit, but we should also probably use a consistent commit naming scheme -- make-initrd-ng versus makeInitrdNG.
-
-We want to avoid confusion between the Nix function `makeInitrdNG` (which creates a derivation that calls the tool, and is named after the old `makeInitrd`), and the tool itself. So its all-packages.nix attribute got the name `makeInitrdNGTool`.
+Closed without merging.
