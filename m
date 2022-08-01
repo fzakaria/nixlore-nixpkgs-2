@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.fix: 20211231 -> 20220121
-Date: Fri, 29 Jul 2022 15:21:54 +0000
-Message-ID: <159588.merged.1659108114@nixpkgs.nixlore.dev>
-In-Reply-To: <159588@nixpkgs.nixlore.dev>
-References: <159588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exportarr: init at 1.0.0
+Date: Mon, 01 Aug 2022 07:18:46 +0000
+Message-ID: <160002.r1056844274@nixpkgs.nixlore.dev>
+In-Reply-To: <160002@nixpkgs.nixlore.dev>
+References: <160002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159588
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160002#pullrequestreview-1056844274
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1db1ca2a700579dd7efd05fa32b0c74d6c326581.
+I had missed this PR, I'd be interested to get this in! :)
+
+I was just thinking, is it worth to make a service for it as well or is it... to much that "depends" on the running configurations of sonarr and radarr to make it feasable?
