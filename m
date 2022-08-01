@@ -1,41 +1,44 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] photoflow: fix build
-Date: Mon, 01 Aug 2022 07:52:14 +0000
-Message-ID: <184491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libiptcdata: fix build on darwin
+Date: Mon, 01 Aug 2022 07:52:15 +0000
+Message-ID: <184491.patch.bfeefbc5fe4d@nixpkgs.nixlore.dev>
+In-Reply-To: <184491@nixpkgs.nixlore.dev>
+References: <184491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184491/commits/bfeefbc5fe4de1241dbb959faa227dd4a9bfc4f1
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes #139970 and closes #184280. Also add myself as maintainer.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184491
-base-commit: ecf0fd9462babdf99b01572b275cc3eb838cc3c7
+ pkgs/development/libraries/libiptcdata/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libiptcdata/default.nix b/pkgs/development/libraries/libiptcdata/default.nix
+index 540d6d01a411..1c5acd2a1401 100644
+--- a/pkgs/development/libraries/libiptcdata/default.nix
++++ b/pkgs/development/libraries/libiptcdata/default.nix
+@@ -1,9 +1,13 @@
+-{lib, stdenv, fetchurl}:
++{ lib, stdenv, fetchurl, libiconv }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libiptcdata";
+   version = "1.0.4";
+ 
++  buildInputs = lib.optionals stdenv.isDarwin [
++    libiconv
++  ];
++
+   src = fetchurl {
+     url = "mirror://sourceforge/libiptcdata/${pname}-${version}.tar.gz";
+     sha256 = "03pfvkmmx762iydq0q207x2028d275pbdysfsgpmrr0ywy63pxkr";
+@@ -14,5 +18,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://libiptcdata.sourceforge.net/";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ wegank ];
+   };
+ }
