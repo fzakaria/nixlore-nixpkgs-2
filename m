@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osinfo-db: 20220516 -> 20220727
-Date: Mon, 01 Aug 2022 13:21:19 +0000
-Message-ID: <184420.merged.1659360079@nixpkgs.nixlore.dev>
-In-Reply-To: <184420@nixpkgs.nixlore.dev>
-References: <184420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghdl: use gnat11 to unbreak build
+Date: Mon, 01 Aug 2022 13:22:30 +0000
+Message-ID: <184352.c1201198133@nixpkgs.nixlore.dev>
+In-Reply-To: <184352@nixpkgs.nixlore.dev>
+References: <184352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184420
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184352#issuecomment-1201198133
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c19f325c045a065db63b6cdae656f795ab2cca1a.
+Or actually, updating to ghdl 2.0.0 is trivial but still needs gnat11.
