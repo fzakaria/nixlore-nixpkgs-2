@@ -1,19 +1,15 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/klipper: Add Klipper firmware options
-Date: Mon, 01 Aug 2022 06:16:07 +0000
-Message-ID: <165151.r1056786705@nixpkgs.nixlore.dev>
+Date: Mon, 01 Aug 2022 21:07:27 +0000
+Message-ID: <165151.merged.1659388047@nixpkgs.nixlore.dev>
 In-Reply-To: <165151@nixpkgs.nixlore.dev>
 References: <165151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165151#pullrequestreview-1056786705
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165151
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Well done! `klipper-firmware.nix` just saved me from using another distro.
-
-Reviewed-by: sorki <sorki@users.noreply.github.com>
+Merged into master as 6f435e54b5fa853027d01f11d88b0c4102970eaf.
