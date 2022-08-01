@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rapidfuzz-cpp: 1.1.0 -> 1.1.1
-Date: Mon, 01 Aug 2022 20:18:45 +0000
-Message-ID: <184630.patch.9c488703000f@nixpkgs.nixlore.dev>
-In-Reply-To: <184630@nixpkgs.nixlore.dev>
-References: <184630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: 3.11.3 -> 3.11.4
+Date: Mon, 01 Aug 2022 20:20:54 +0000
+Message-ID: <184569.r1057808210@nixpkgs.nixlore.dev>
+In-Reply-To: <184569@nixpkgs.nixlore.dev>
+References: <184569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184630/commits/9c488703000f51788450d1e37840759a49b9c745
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184569#pullrequestreview-1057808210
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rapidfuzz-cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-index e21ff01018db..3e3ab72d2720 100644
---- a/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-+++ b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rapidfuzz-cpp";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "maxbachmann";
-     repo = "rapidfuzz-cpp";
-     rev = "v${version}";
--    hash = "sha256-ltxOn8thAiYgi5rG6xYFSnPl20Uyf4mWs1Rcv3lP++E=";
-+    hash = "sha256-ogj8eFkiDtjFcBb3Yip909gKBIeALsoH3LnRIjQmLMA=";
-   };
- 
-   patches = [
+Reviewed-by: blitz <blitz@users.noreply.github.com>
