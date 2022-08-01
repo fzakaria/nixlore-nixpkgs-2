@@ -1,46 +1,61 @@
 From: "bezmuth" <benkel97@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/68] ocamlPacakges.crunch: 3.1.0 -> 3.3.0
-Date: Mon, 01 Aug 2022 01:26:54 +0000
-Message-ID: <184394.patch.0effd94da886@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/68] ocamlPackages.data-encoding: 0.4.0 -> 0.5.3
+Date: Mon, 01 Aug 2022 01:26:55 +0000
+Message-ID: <184394.patch.d4c96363c4d1@nixpkgs.nixlore.dev>
 In-Reply-To: <184394@nixpkgs.nixlore.dev>
 References: <184394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184394/commits/0effd94da8866a3bf1d247e1c8015d29dcf8b391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184394/commits/d4c96363c4d1213ff7c10215c234a093996c050b
 X-GitHub-Login: bezmuth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/crunch/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../ocaml-modules/data-encoding/default.nix            | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/crunch/default.nix b/pkgs/development/tools/ocaml/crunch/default.nix
-index 07082b7f5d22..9321a720bf6e 100644
---- a/pkgs/development/tools/ocaml/crunch/default.nix
-+++ b/pkgs/development/tools/ocaml/crunch/default.nix
-@@ -1,18 +1,18 @@
--{ lib, buildDunePackage, fetchurl, ocaml, cmdliner, ptime }:
-+{ lib, buildDunePackage, fetchurl, ocaml, cmdliner_1_1, ptime }:
+diff --git a/pkgs/development/ocaml-modules/data-encoding/default.nix b/pkgs/development/ocaml-modules/data-encoding/default.nix
+index f7036d38d388..68f1322a4fa7 100644
+--- a/pkgs/development/ocaml-modules/data-encoding/default.nix
++++ b/pkgs/development/ocaml-modules/data-encoding/default.nix
+@@ -3,31 +3,35 @@
+ , buildDunePackage
+ , ezjsonm
+ , zarith
++, zarith_stubs_js
+ , hex
+ , json-data-encoding
+ , json-data-encoding-bson
++, either
+ , alcotest
+ , crowbar
+ }:
  
- buildDunePackage rec {
+ buildDunePackage {
+   pname = "data-encoding";
+-  version = "0.4.0";
++  version = "0.5.3";
  
-   pname = "crunch";
--  version = "3.1.0";
-+  version = "3.3.0";
- 
+   src = fetchFromGitLab {
+     owner = "nomadic-labs";
+     repo = "data-encoding";
+-    rev = "v0.4";
+-    sha256 = "1f88l9azpfk730hps5v6zlg4yyyyhj1gl27qy3cbbkzjc82d2rhx";
++    rev = "v0.5.3";
++    sha256 = "0626pvwjbhfk6iiyqdk88c8a3x1sdlr4c3blj4zzbvki3s76khqw";
+   };
    useDune2 = true;
  
-   src = fetchurl {
--    url = "https://github.com/mirage/ocaml-crunch/releases/download/v${version}/crunch-v${version}.tbz";
--    sha256 = "0d26715a4h9r1wibnc12xy690m1kan7hrcgbb5qk8x78zsr67lnf";
-+    url = "https://github.com/mirage/ocaml-crunch/releases/download/v${version}/crunch-${version}.tbz";
-+    sha256 = "0b6mqr5nlijhn0r0cryz72yk32x5vqnnp1c6zvpppqg7f7hf312q";
-   };
+   propagatedBuildInputs = [
+     ezjsonm
+     zarith
++    zarith_stubs_js
+     hex
+     json-data-encoding
+     json-data-encoding-bson
++    either
+   ];
  
--  propagatedBuildInputs = [ cmdliner ptime ];
-+  propagatedBuildInputs = [ cmdliner_1_1 ptime ];
- 
-   outputs = [ "lib" "bin" "out" ];
- 
+   checkInputs = [
