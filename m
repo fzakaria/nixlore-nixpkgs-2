@@ -1,15 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.biocaml: disable for OCaml < 4.11
-Date: Sun, 31 Jul 2022 21:08:13 +0000
-Message-ID: <182930.merged.1659301693@nixpkgs.nixlore.dev>
-In-Reply-To: <182930@nixpkgs.nixlore.dev>
-References: <182930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal-next: init at unstable-2022-07-10
+Date: Mon, 01 Aug 2022 02:54:17 +0000
+Message-ID: <182862.r1056688019@nixpkgs.nixlore.dev>
+In-Reply-To: <182862@nixpkgs.nixlore.dev>
+References: <182862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182930
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182862#pullrequestreview-1056688019
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d665874d28d1558ac5e750a5f0e0c697e05a98b.
+Approved.
+
+Still no clue what's going on with the whole "GTK has to be in both build inputs" thing, but LGTM otherwise; it's always something that can be revisited later.
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
