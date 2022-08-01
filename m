@@ -1,16 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifcopenshell: 210410 -> 220707
-Date: Sun, 31 Jul 2022 11:05:48 +0000
-Message-ID: <180993.c1200401727@nixpkgs.nixlore.dev>
-In-Reply-To: <180993@nixpkgs.nixlore.dev>
-References: <180993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-cli: init at 1.19.0
+Date: Mon, 01 Aug 2022 08:35:24 +0000
+Message-ID: <180844.c1200893072@nixpkgs.nixlore.dev>
+In-Reply-To: <180844@nixpkgs.nixlore.dev>
+References: <180844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180993#issuecomment-1200401727
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180844#issuecomment-1200893072
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
-@ofborg build ifcopenshell
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1054
