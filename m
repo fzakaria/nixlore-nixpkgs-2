@@ -1,15 +1,25 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jami: 20220503.1550.0f35faa -> 20220726.1515.da8d1da
-Date: Mon, 01 Aug 2022 14:43:55 +0000
-Message-ID: <183296.merged.1659365035@nixpkgs.nixlore.dev>
-In-Reply-To: <183296@nixpkgs.nixlore.dev>
-References: <183296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: mesonFlags: specify more targetPrefix'd binaries
+Date: Mon, 01 Aug 2022 17:04:04 +0000
+Message-ID: <183507.rc934740786@nixpkgs.nixlore.dev>
+In-Reply-To: <183507.rc934585523@nixpkgs.nixlore.dev>
+References: <183507@nixpkgs.nixlore.dev> <183507.rc934585523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183296
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183507#discussion_r934740786
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34d7d2c4df5fa15ed0136229d7cc18a750c24d4c.
+> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+> @@ -29,6 +29,11 @@ python3.pkgs.buildPythonApplication rec {
+>      # https://github.com/mesonbuild/meson/pull/6827
+>      ./more-env-vars.patch
+>  
+> +    # Use more binutils variables, so we don't have to define them in stdenv.
+> +    # pr has been merged
+> +    # https://github.com/mesonbuild/meson/pull/10640
+> +    ./more-binutils-vars.patch
+
+switched
