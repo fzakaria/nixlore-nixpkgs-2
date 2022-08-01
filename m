@@ -1,15 +1,17 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonobuoy: 0.56.4 -> 0.56.10
-Date: Mon, 01 Aug 2022 07:00:30 +0000
-Message-ID: <183859.r1056824787@nixpkgs.nixlore.dev>
-In-Reply-To: <183859@nixpkgs.nixlore.dev>
-References: <183859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add cabal-paths patch for ghc 9.2.x
+Date: Mon, 01 Aug 2022 08:15:51 +0000
+Message-ID: <184041.c1200871399@nixpkgs.nixlore.dev>
+In-Reply-To: <184041@nixpkgs.nixlore.dev>
+References: <184041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183859#pullrequestreview-1056824787
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184041#issuecomment-1200871399
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Any recommendation for a cleaner method of doing this?
+
+There's an override section in `configuration-darwin.nix` that only gets applied on `aarch64-darwin` (towards the bottom of the file).
