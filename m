@@ -1,54 +1,25 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Alias TrueZen-nvim is still in vim-plugins
-Date: Mon, 01 Aug 2022 11:24:32 +0000
-Message-ID: <184552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebp: 1.2.2 -> 1.2.3
+Date: Mon, 01 Aug 2022 11:26:02 +0000
+Message-ID: <184343.c1201073311@nixpkgs.nixlore.dev>
+In-Reply-To: <184343@nixpkgs.nixlore.dev>
+References: <184343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184552
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184343#issuecomment-1201073311
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Backport failed for `staging-22.05`, because it was unable to cherry-pick the commit(s).
 
-Building the TrueZen-nvim plugin on nixpkgs master leads to the evaluation error:
-
+Please cherry-pick the changes locally.
+```bash
+git fetch origin staging-22.05
+git worktree add -d .worktree/backport-184343-to-staging-22.05 origin/staging-22.05
+cd .worktree/backport-184343-to-staging-22.05
+git checkout -b backport-184343-to-staging-22.05
+ancref=$(git merge-base b8dff84931b4192eb93c10c6bc06752e9c93f88e 964ee6f55f23058eead4bbfd3c3c037213a251f0)
+git cherry-pick -x $ancref..964ee6f55f23058eead4bbfd3c3c037213a251f0
 ```
-error: Alias TrueZen-nvim is still in vim-plugins
-```
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix build '.#vimPlugins.TrueZen-nvim'`
-
-### Expected behavior
-
-TrueZen-nvim builds.
-
-### Additional context
-
-It seems that the `TrueZen-nvim` attribute is deprecated, but the new attribute (`true-zen-nvim`) does not exist in `generated.nix`. I'm not sure what's going on here.
-
-The change originates from https://github.com/NixOS/nixpkgs/pull/183091, but TrueZen-nvim was updated automatically.
-
-### Notify maintainers
-
-@teto since it seems like an update script issue?
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.55, NixOS, 22.05 (Quokka), 22.05.20220727.d9536b9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(root): `"nixos-22.05"`
- - channels(minijackson): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/184552
