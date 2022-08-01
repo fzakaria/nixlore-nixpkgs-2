@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system.autoUpgrade: add boot option
-Date: Sun, 31 Jul 2022 22:13:00 +0000
-Message-ID: <183307.merged.1659305580@nixpkgs.nixlore.dev>
-In-Reply-To: <183307@nixpkgs.nixlore.dev>
-References: <183307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: add "aarch64-linux" support
+Date: Mon, 01 Aug 2022 01:40:53 +0000
+Message-ID: <183260.c1200584044@nixpkgs.nixlore.dev>
+In-Reply-To: <183260@nixpkgs.nixlore.dev>
+References: <183260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183307
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183260#issuecomment-1200584044
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5857574d45925585baffde730369414319228a84.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1053
