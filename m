@@ -1,15 +1,15 @@
-From: "Lucus16" <Lucus16@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghdl: use gnat11 to unbreak build
+Subject: Re: [PATCH 0/1] parted: 3.4 -> 3.5
 Date: Mon, 01 Aug 2022 13:22:30 +0000
-Message-ID: <184352.c1201198133@nixpkgs.nixlore.dev>
-In-Reply-To: <184352@nixpkgs.nixlore.dev>
-References: <184352@nixpkgs.nixlore.dev>
+Message-ID: <184437.c1201198129@nixpkgs.nixlore.dev>
+In-Reply-To: <184437@nixpkgs.nixlore.dev>
+References: <184437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184352#issuecomment-1201198133
-X-GitHub-Login: Lucus16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184437#issuecomment-1201198129
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or actually, updating to ghdl 2.0.0 is trivial but still needs gnat11.
+@GrahamcOfBorg eval
