@@ -1,45 +1,34 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Yaya" <mak@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/sftpgo: init, nixos/tests/sftpgo: init
-Date: Mon, 01 Aug 2022 15:50:26 +0000
-Message-ID: <184586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] sftpgo: Include openapi, static and templates folders
+Date: Mon, 01 Aug 2022 15:50:27 +0000
+Message-ID: <184586.patch.12c32b5583e0@nixpkgs.nixlore.dev>
+In-Reply-To: <184586@nixpkgs.nixlore.dev>
+References: <184586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184586/commits/12c32b5583e03ac3834b5e9fc60c76ff66151b5b
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SFTPGo is a fully featured and highly configurable SFTP server with optional HTTP/S, FTP/S and WebDAV support.
-
-https://github.com/drakkan/sftpgo
-
-###### Description of changes
-- adds an sftpgo NixOS module
-- adds a NixOS test for sftpgo
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Those are needed for serving the web client
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184586
-base-commit: 8bf5fb47708dfaacce0d18132e90d56d646847c1
+ pkgs/servers/sftpgo/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/servers/sftpgo/default.nix b/pkgs/servers/sftpgo/default.nix
+index 74bb33d4d957..3e673deb2d94 100644
+--- a/pkgs/servers/sftpgo/default.nix
++++ b/pkgs/servers/sftpgo/default.nix
+@@ -38,6 +38,10 @@ buildGoModule rec {
+       --bash <($out/bin/sftpgo gen completion bash) \
+       --zsh <($out/bin/sftpgo gen completion zsh) \
+       --fish <($out/bin/sftpgo gen completion fish)
++
++    shareDirectory="$out/share/sftpgo"
++    mkdir -p "$shareDirectory"
++    cp -r ./{openapi,static,templates} "$shareDirectory"
+   '';
+ 
+   meta = with lib; {
