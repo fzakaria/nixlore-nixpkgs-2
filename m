@@ -1,27 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/console: detect unicode properly
-Date: Tue, 02 Aug 2022 12:14:46 +0000
-Message-ID: <183904.rc935506789@nixpkgs.nixlore.dev>
-In-Reply-To: <183904.rc935501848@nixpkgs.nixlore.dev>
-References: <183904@nixpkgs.nixlore.dev> <183904.rc935501848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] make-initrd-ng: use goblin instead of shelling out to patchelf and friends
+Date: Tue, 02 Aug 2022 12:33:05 +0000
+Message-ID: <183941.rc935529129@nixpkgs.nixlore.dev>
+In-Reply-To: <183941.patch.ee3801098158@nixpkgs.nixlore.dev>
+References: <183941@nixpkgs.nixlore.dev> <183941.patch.ee3801098158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183904#discussion_r935506789
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941#discussion_r935529129
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
-> @@ -8,14 +8,22 @@ let
-> [...]
-> +    LOCALE_ARCHIVE=${config.i18n.glibcLocales}/lib/locale/locale-archive \
-> +    LANG=${config.i18n.defaultLocale} \
-> +    locale -k identification-codeset | grep -i UTF-8 \
-> +  '';
+> diff --git a/pkgs/build-support/kernel/make-initrd-ng-tool.nix b/pkgs/build-support/kernel/make-initrd-ng-tool.nix
+> @@ -7,10 +7,11 @@ rustPlatform.buildRustPackage {
+>    src = ./make-initrd-ng;
+>    cargoLock.lockFile = ./make-initrd-ng/Cargo.lock;
 >  
->    optimizedKeymap = pkgs.runCommand "keymap" {
-> -    nativeBuildInputs = [ pkgs.buildPackages.kbd ];
-> +    nativeBuildInputs = [ pkgs.buildPackages.kbd pkgs.buildPackages.locale ];
+> -  nativeBuildInputs = [ makeWrapper ];
+> +  passthru.updateScript = ./make-initrd-ng/update.sh;
 
-Done.
+I don't think that will work if version is not updated.
