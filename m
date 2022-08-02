@@ -1,15 +1,23 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phosh: 0.17.0 -> 0.20.0_beta2
-Date: Tue, 02 Aug 2022 12:56:47 +0000
-Message-ID: <183906.closed.1659445007@nixpkgs.nixlore.dev>
-In-Reply-To: <183906@nixpkgs.nixlore.dev>
-References: <183906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] make-initrd-ng: use goblin instead of shelling out to patchelf and friends
+Date: Tue, 02 Aug 2022 12:57:56 +0000
+Message-ID: <183941.rc935554319@nixpkgs.nixlore.dev>
+In-Reply-To: <183941.rc935529129@nixpkgs.nixlore.dev>
+References: <183941@nixpkgs.nixlore.dev> <183941.rc935529129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183906
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941#discussion_r935554319
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/build-support/kernel/make-initrd-ng-tool.nix b/pkgs/build-support/kernel/make-initrd-ng-tool.nix
+> @@ -7,10 +7,11 @@ rustPlatform.buildRustPackage {
+>    src = ./make-initrd-ng;
+>    cargoLock.lockFile = ./make-initrd-ng/Cargo.lock;
+>  
+> -  nativeBuildInputs = [ makeWrapper ];
+> +  passthru.updateScript = ./make-initrd-ng/update.sh;
+
+It did for meshcentral: https://github.com/NixOS/nixpkgs/pull/164212
