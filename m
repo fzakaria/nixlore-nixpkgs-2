@@ -1,22 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracker: add darwin support
-Date: Tue, 02 Aug 2022 09:40:51 +0000
-Message-ID: <184293.rc935339521@nixpkgs.nixlore.dev>
-In-Reply-To: <184293.rc935058733@nixpkgs.nixlore.dev>
-References: <184293@nixpkgs.nixlore.dev> <184293.rc935058733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanata: 1.0.5 -> 1.0.6
+Date: Tue, 02 Aug 2022 09:42:11 +0000
+Message-ID: <184522.rc935340796@nixpkgs.nixlore.dev>
+In-Reply-To: <184522.rc935336162@nixpkgs.nixlore.dev>
+References: <184522@nixpkgs.nixlore.dev> <184522.rc935336162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184293#discussion_r935339521
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184522#discussion_r935340796
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
-> @@ -104,6 +107,8 @@ stdenv.mkDerivation rec {
->      # We are using a symlink that will be overridden during installation.
->      mkdir -p $out/lib
->      ln -s $PWD/src/libtracker-sparql/libtracker-sparql-3.0.so $out/lib/libtracker-sparql-3.0.so.0
-> +  '' + lib.optionalString stdenv.isDarwin ''
+> diff --git a/nixos/modules/services/hardware/kanata.nix b/nixos/modules/services/hardware/kanata.nix
+> @@ -47,6 +47,16 @@ let
+> [...]
+> +      extraArgs = mkOption {
+> +        type = types.str;
+> +        default = "";
+> +        description = ''
+> +          Extra command line arguments passed to kanata.
+> +
+> +          If the port flag is used, you need to change some network-related
+> +          hardening options of this systemd service using lib.mkForce.
 
-Fixed.
+Which one do you think is better?
+- provide an option `port`. if `port` is not `null`, change needed hardening options
+- list hardening options needing to be changed in the description
