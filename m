@@ -1,15 +1,27 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.network_cmds: fix build on aarch64-darwin
-Date: Tue, 02 Aug 2022 02:36:21 +0000
-Message-ID: <179971.merged.1659407781@nixpkgs.nixlore.dev>
-In-Reply-To: <179971@nixpkgs.nixlore.dev>
-References: <179971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jprofiler-agent: init at 13.0.2
+Date: Tue, 02 Aug 2022 10:06:33 +0000
+Message-ID: <179963.rc935365791@nixpkgs.nixlore.dev>
+In-Reply-To: <179963.rc926776179@nixpkgs.nixlore.dev>
+References: <179963@nixpkgs.nixlore.dev> <179963.rc926776179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179971
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179963#discussion_r935365791
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b62a2b3cf46186b677bd4ec94356e758669a2df.
+> diff --git a/pkgs/development/tools/java/jprofiler/default.nix b/pkgs/development/tools/java/jprofiler/default.nix
+> @@ -51,49 +51,32 @@ let
+> [...]
+> -  darwin = stdenv.mkDerivation {
+> -    inherit pname version src;
+> +      ${lib.optionalString stdenv.isDarwin ''
+> +        mkdir -p $out/Applications
+> +        ln -s $out/bin/${pname}.app $out/Applications/${nameApp}.app
+> +        ln -s ${jdk.home} $out/.install4j/jre
+> +      ''}
+> +    ''}
+
+something with formatting got messed up but essentially we should optionally append a multiline string instead of nesting it into variable.
