@@ -1,41 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] imagemagick: remove dev outputs from closure
-Date: Tue, 02 Aug 2022 23:56:39 +0000
-Message-ID: <184922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] liblqr1: split outputs
+Date: Tue, 02 Aug 2022 23:56:40 +0000
+Message-ID: <184922.patch.ff630bdc67ac@nixpkgs.nixlore.dev>
+In-Reply-To: <184922@nixpkgs.nixlore.dev>
+References: <184922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184922/commits/ff630bdc67ac5135ecd679c96fe51395dca5467e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Prevent glib.dev reference from ending up in out due to glib being propagated.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184922
-base-commit: 93322c460de605a7d6ea5df50788fea779d05604
+ pkgs/development/libraries/liblqr-1/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/liblqr-1/default.nix b/pkgs/development/libraries/liblqr-1/default.nix
+index 914cc0c2ab69..b9e6eeba0f3f 100644
+--- a/pkgs/development/libraries/liblqr-1/default.nix
++++ b/pkgs/development/libraries/liblqr-1/default.nix
+@@ -4,6 +4,8 @@ stdenv.mkDerivation rec {
+   pname = "liblqr-1";
+   version = "0.4.2";
+ 
++  outputs = [ "out" "dev" ];
++
+   src = fetchFromGitHub {
+     owner = "carlobaldassi";
+     repo = "liblqr";
