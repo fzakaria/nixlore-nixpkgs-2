@@ -1,29 +1,30 @@
-From: "JoshVanL" <JoshVanL@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cmctl: 1.8.2 -> 1.9.1
-Date: Tue, 02 Aug 2022 11:21:55 +0000
-Message-ID: <183093.rc935446346@nixpkgs.nixlore.dev>
-In-Reply-To: <183093.rc931021305@nixpkgs.nixlore.dev>
-References: <183093@nixpkgs.nixlore.dev> <183093.rc931021305@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 11:31:52 +0000
+Message-ID: <183093.rc935456853@nixpkgs.nixlore.dev>
+In-Reply-To: <183093.patch.4517d73a9eaa@nixpkgs.nixlore.dev>
+References: <183093@nixpkgs.nixlore.dev> <183093.patch.4517d73a9eaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183093#discussion_r935446346
-X-GitHub-Login: JoshVanL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183093#discussion_r935456853
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/cluster/cmctl/default.nix b/pkgs/applications/networking/cluster/cmctl/default.nix
-> @@ -2,33 +2,49 @@
+> @@ -2,20 +2,24 @@
 > [...]
-> -    installShellCompletion --cmd cmctl \
-> -      --bash <($out/bin/cmctl completion bash) \
-> -      --fish <($out/bin/cmctl completion fish) \
-> -      --zsh <($out/bin/cmctl completion zsh)
-> +    $out/bin/cmctl completion bash > cmctl.bash
-> +    $out/bin/cmctl completion zsh  > cmctl.zsh
-> +    $out/bin/cmctl completion fish > cmctl.fish
-> +    installShellCompletion cmctl.{bash,zsh,fish}
+>  
+>    subPackages = [ "cmd/ctl" ];
+>  
+> -  ldflags = [ "-s" "-w" ];
+> +  ldflags = [
+> +    "-s" "-w"
+> +    "-X" "github.com/cert-manager/cert-manager/cmd/ctl/pkg/build.name=cmctl"
+> +    "-X" "github.com/cert-manager/cert-manager/cmd/ctl/pkg/build/commands.registerCompletion=true"
 
-Yes- sorry for the noise here. I must have gotten myself confused with another package..
-
-I've reverted back the changes.
+```suggestion
+    "-X github.com/cert-manager/cert-manager/cmd/ctl/pkg/build.name=cmctl"
+    "-X github.com/cert-manager/cert-manager/cmd/ctl/pkg/build/commands.registerCompletion=true"
+```
