@@ -1,24 +1,28 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_kmymoney:_5.1.1_=E2=86=92_5.1.3?=
-Date: Tue, 02 Aug 2022 16:29:01 +0000
-Message-ID: <183973.rc935798605@nixpkgs.nixlore.dev>
-In-Reply-To: <183973.patch.d9cc0419c95a@nixpkgs.nixlore.dev>
-References: <183973@nixpkgs.nixlore.dev> <183973.patch.d9cc0419c95a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.rapidfuzz: 2.1.3 -> 2.4.2
+Date: Tue, 02 Aug 2022 16:41:18 +0000
+Message-ID: <184004.c1202971928@nixpkgs.nixlore.dev>
+In-Reply-To: <184004@nixpkgs.nixlore.dev>
+References: <184004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183973#discussion_r935798605
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184004#issuecomment-1202971928
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/kmymoney/default.nix b/pkgs/applications/office/kmymoney/default.nix
-> @@ -10,24 +11,24 @@
->  # Needed for running tests:
->  , qtbase, xvfb-run
+Result of `nixpkgs-review pr 184004` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
+  6 packages failed to build:
 
-, python3
-```
-(needed for https://github.com/NixOS/nixpkgs/pull/183973/files#r935577346)
+- puddletag
+- python310Packages.levenshtein
+- python310Packages.rapidfuzz
+- python39Packages.levenshtein
+- python39Packages.rapidfuzz
+- spotdl
+
+  1 package built:
+
+- rapidfuzz-cpp
