@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] trilium: 0.51.2 -> 0.53.2 + update script
-Date: Mon, 01 Aug 2022 22:26:09 +0000
-Message-ID: <177484.rc934965143@nixpkgs.nixlore.dev>
-In-Reply-To: <177484.patch.01abc59fc5aa@nixpkgs.nixlore.dev>
-References: <177484@nixpkgs.nixlore.dev> <177484.patch.01abc59fc5aa@nixpkgs.nixlore.dev>
+Subject: Re: plasma styles are not found with plasma 5.24 and frameworks >= 5.94
+Date: Tue, 02 Aug 2022 02:56:13 +0000
+Message-ID: <177482.c1201957415@nixpkgs.nixlore.dev>
+In-Reply-To: <177482@nixpkgs.nixlore.dev>
+References: <177482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177484#discussion_r934965143
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177482#issuecomment-1201957415
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
-> @@ -20,46 +20,47 @@ let
-> [...]
->        wrapGAppsHook
-> +      copyDesktopItems
->      ];
->  
-> -    buildInputs = atomEnv.packages ++ [ gtk3 libxshmfence ];
-> +    buildInputs = atomEnv.packages ++ [ libxshmfence ];
-> +
-> +    desktopItems = [ desktopItem ];
-
-Why not inline this?
+We now have the newer versions, so all is good again.
