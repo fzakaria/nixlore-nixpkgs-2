@@ -1,23 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biliass: 1.3.5 -> 1.3.4
-Date: Tue, 02 Aug 2022 12:03:44 +0000
-Message-ID: <184012.rc935493024@nixpkgs.nixlore.dev>
-In-Reply-To: <184012.rc933999486@nixpkgs.nixlore.dev>
-References: <184012@nixpkgs.nixlore.dev> <184012.rc933999486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/console: detect unicode properly
+Date: Tue, 02 Aug 2022 12:10:41 +0000
+Message-ID: <183904.rc935501848@nixpkgs.nixlore.dev>
+In-Reply-To: <183904.patch.4d6a9a0ba12c@nixpkgs.nixlore.dev>
+References: <183904@nixpkgs.nixlore.dev> <183904.patch.4d6a9a0ba12c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184012#discussion_r935493024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183904#discussion_r935501848
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/biliass/default.nix b/pkgs/development/python-modules/biliass/default.nix
-> @@ -2,20 +2,20 @@
->  , buildPythonPackage
->  , fetchPypi
->  , pythonOlder
-> -, protobuf
-> +, protobuf4_21
+> diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
+> @@ -8,14 +8,22 @@ let
+> [...]
+> +    LOCALE_ARCHIVE=${config.i18n.glibcLocales}/lib/locale/locale-archive \
+> +    LANG=${config.i18n.defaultLocale} \
+> +    locale -k identification-codeset | grep -i UTF-8 \
+> +  '';
+>  
+>    optimizedKeymap = pkgs.runCommand "keymap" {
+> -    nativeBuildInputs = [ pkgs.buildPackages.kbd ];
+> +    nativeBuildInputs = [ pkgs.buildPackages.kbd pkgs.buildPackages.locale ];
 
-It should be used as a local overwrite in the package that requires it which must be outside of python-modules
+```suggestion
+    nativeBuildInputs = with pkgs.buildPackages; [ kbd locale ];
+```
