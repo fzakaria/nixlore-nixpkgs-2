@@ -1,41 +1,100 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apache-users: init at 2.1
-Date: Tue, 02 Aug 2022 11:48:41 +0000
-Message-ID: <184803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apache-users: init at 2.1
+Date: Tue, 02 Aug 2022 11:48:42 +0000
+Message-ID: <184803.patch.9f8b5add5f31@nixpkgs.nixlore.dev>
+In-Reply-To: <184803@nixpkgs.nixlore.dev>
+References: <184803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184803/commits/9f8b5add5f31977230080704e873ab547a316b27
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Request from #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184803
-base-commit: 971718f1d9e1534f96a5377840197a2fc9e0adf8
+ .../ap/apache-users/optional-args.patch       | 24 +++++++++++
+ pkgs/by-name/ap/apache-users/package.nix      | 43 +++++++++++++++++++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/ap/apache-users/optional-args.patch
+ create mode 100644 pkgs/by-name/ap/apache-users/package.nix
+
+diff --git a/pkgs/by-name/ap/apache-users/optional-args.patch b/pkgs/by-name/ap/apache-users/optional-args.patch
+new file mode 100644
+index 000000000000..7b921a21ce0c
+--- /dev/null
++++ b/pkgs/by-name/ap/apache-users/optional-args.patch
+@@ -0,0 +1,24 @@
++--- a/apache2.1.pl
+++++ b/apache2.1.pl
++@@ -63,10 +63,10 @@ getopt ("h: l: p: e: s: t:" ,\%opts);
++ use LWP;
++ 
++ 
++-if (!(exists $opts{h})||!(exists $opts{p})||!(exists $opts{l})||!(exists $opts{e})){ &usage;}
+++if (!(exists $opts{h})){ &usage;}
++ 
++ sub usage{
++-print "\nUSAGE: apache.pl [-h 1.2.3.4] [-l names] [-p 80] [-s (SSL Support 1=true 0=false)] [-e 403 (http code)] [-t threads]\n\n ";
+++print "\nUSAGE: apache-users -h 1.2.3.4 [-l names] [-p 80] [-s (SSL Support 1=true 0=false)] [-e 403 (http code)] [-t threads]\n\n ";
++ exit 1;	
++ };
++ 
++@@ -75,7 +75,7 @@ if (exists $opts{h}){
++ }
++ if (exists $opts{l}){ 
++     $list=$opts{l};
++-}else {$list="names";}
+++}else {$list="@out@/share/apache-users/names";}
++ if (exists $opts{p}){ 
++      $port=$opts{p};
++ }else{$port=80;}
+diff --git a/pkgs/by-name/ap/apache-users/package.nix b/pkgs/by-name/ap/apache-users/package.nix
+new file mode 100644
+index 000000000000..8780a13a3f8a
+--- /dev/null
++++ b/pkgs/by-name/ap/apache-users/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchurl
++, perl
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "apache-users";
++  version = "2.1";
++
++  src = fetchurl {
++    url = "https://labs.portcullis.co.uk/download/apache_users-${finalAttrs.version}.tar.gz";
++    hash = "sha256-rylW4F8Si6KKYxaxEJlVFnbLqfqS6ytMPfHpc8MgriA=";
++  };
++
++  # Allow optional arguments where defaults are provided
++  patches = [ ./optional-args.patch ];
++
++  postPatch = ''
++    substituteAllInPlace apache${finalAttrs.version}.pl
++  '';
++
++  buildInputs = [
++    (perl.withPackages (p: [ p.ParallelForkManager p.LWP ]))
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D apache${finalAttrs.version}.pl $out/bin/apache-users
++    install -Dm444 names $out/share/apache-users/names
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Username Enumeration through Apache UserDir";
++    homepage = "https://labs.portcullis.co.uk/downloads/";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ emilytrau ];
++    mainProgram = "apache-users";
++  };
++})
