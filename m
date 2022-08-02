@@ -1,19 +1,17 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nerdctl: 0.22.0 -> 0.22.1
-Date: Tue, 02 Aug 2022 12:03:14 +0000
-Message-ID: <184614.c1202395860@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 12:03:47 +0000
+Message-ID: <184614.r1058643836@nixpkgs.nixlore.dev>
 In-Reply-To: <184614@nixpkgs.nixlore.dev>
 References: <184614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184614#issuecomment-1202395860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184614#pullrequestreview-1058643836
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 184614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- nerdctl
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
