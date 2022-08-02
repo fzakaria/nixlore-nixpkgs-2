@@ -1,15 +1,27 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "water-sucks" <water-sucks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] last: 1268 -> 1406
-Date: Tue, 02 Aug 2022 01:09:32 +0000
-Message-ID: <184271.merged.1659402572@nixpkgs.nixlore.dev>
-In-Reply-To: <184271@nixpkgs.nixlore.dev>
-References: <184271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lightdm-slick-greeter: init at 1.5.9
+Date: Tue, 02 Aug 2022 01:20:37 +0000
+Message-ID: <184409.rc935032420@nixpkgs.nixlore.dev>
+In-Reply-To: <184409.rc934920115@nixpkgs.nixlore.dev>
+References: <184409@nixpkgs.nixlore.dev> <184409.rc934920115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184271
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184409#discussion_r935032420
+X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48a6027d0862742ccbf06ba68009dee42c451eac.
+> diff --git a/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix b/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    sha256 = "sha256-UEzidH4ZWggcOWHHuAclHbbgATDBdogL99Ze0PlwRoc=";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config vala intltool autoreconfHook wrapGAppsHook ];
+> +  buildInputs = [ lightdm gtk3 pixman libcanberra libX11 libXext ];
+> +
+> +  postPatch = ''
+> +    mkdir m4
+
+Got it; the build was failing during the autoreconfPhase unless this directory was manually created.
