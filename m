@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plan9port: use built-in ./INSTALL
-Date: Tue, 02 Aug 2022 21:28:09 +0000
-Message-ID: <183949.rc936041894@nixpkgs.nixlore.dev>
-In-Reply-To: <183949.rc933878692@nixpkgs.nixlore.dev>
-References: <183949@nixpkgs.nixlore.dev> <183949.rc933878692@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 21:29:24 +0000
+Message-ID: <183949.rc936042660@nixpkgs.nixlore.dev>
+In-Reply-To: <183949.patch.c9186a15a535@nixpkgs.nixlore.dev>
+References: <183949@nixpkgs.nixlore.dev> <183949.patch.c9186a15a535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183949#discussion_r936041894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183949#discussion_r936042660
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,5 @@ Content-Transfer-Encoding: 8bit
 >    postPatch = ''
 >      substituteInPlace bin/9c \
 >        --replace 'which uniq' '${which}/bin/which uniq'
-> +    ed -sE INSTALL <<EOF
 
-I have mixed feelings about this.
-I know almost nothing about ed syntax, and so to me it looks as clumsy as a typical sed one-liner.
+If `which` is included as a build input (therefore, it can be found in the `$PATH`), then what is the meaning of this line?
