@@ -1,15 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libadwaita, gnome-text-editor: add darwin support
-Date: Tue, 02 Aug 2022 21:39:58 +0000
-Message-ID: <184297.merged.1659476398@nixpkgs.nixlore.dev>
-In-Reply-To: <184297@nixpkgs.nixlore.dev>
-References: <184297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libportal: add darwin support
+Date: Tue, 02 Aug 2022 21:43:49 +0000
+Message-ID: <184309.rc936051649@nixpkgs.nixlore.dev>
+In-Reply-To: <184309.rc935638521@nixpkgs.nixlore.dev>
+References: <184309@nixpkgs.nixlore.dev> <184309.rc935638521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184297
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184309#discussion_r936051649
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f8a2a493f7db9d632fb48d1a1032c8696607bb3.
+> diff --git a/pkgs/development/libraries/libportal/default.nix b/pkgs/development/libraries/libportal/default.nix
+> @@ -55,6 +55,10 @@ stdenv.mkDerivation rec {
+>      "-Dintrospection=${if variant != "qt5" then "true" else "false"}"
+>    ];
+>  
+> +  postPatch = lib.optionalString stdenv.isDarwin ''
+> +    substituteInPlace libportal/portal.c --replace "sys/vfs.h" "sys/mount.h"
+> +  '';
+
+Created PR here: flatpak/libportal#106.
