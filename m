@@ -1,13 +1,13 @@
-From: "WhyNotHugo" <WhyNotHugo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: add "aarch64-linux" support
-Date: Tue, 02 Aug 2022 11:57:06 +0000
-Message-ID: <183260.rc935485616@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 12:24:14 +0000
+Message-ID: <183260.rc935518223@nixpkgs.nixlore.dev>
 In-Reply-To: <183260.rc935480968@nixpkgs.nixlore.dev>
 References: <183260@nixpkgs.nixlore.dev> <183260.rc935480968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183260#discussion_r935485616
-X-GitHub-Login: WhyNotHugo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183260#discussion_r935518223
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "aarch64-darwin" = x86_64-darwin;
 > +    }."${system}";
 
-It's not: [`error: undefined variable 'system'`](git@github.com:pimutils/khal.git).
-
-`arch` isn't enough here, it also depends on what OS we're building for.
+I think you want to replace ``system`` with ``stdenv.hostPlatform.system``.
