@@ -1,35 +1,20 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etcd_3_3: mark broken on darwin
-Date: Tue, 02 Aug 2022 21:37:43 +0000
-Message-ID: <184903.patch.c7d413232698@nixpkgs.nixlore.dev>
-In-Reply-To: <184903@nixpkgs.nixlore.dev>
-References: <184903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] ltris: 1.2.4 -> 1.2.5
+Date: Tue, 02 Aug 2022 21:38:39 +0000
+Message-ID: <184904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184903/commits/c7d413232698ec1e3146ef95ef80379472d3a4d5
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184904
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/etcd/3.3.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-22.05`, triggered by a label in #184316.
 
-diff --git a/pkgs/servers/etcd/3.3.nix b/pkgs/servers/etcd/3.3.nix
-index 4dbe69329725..44edfd76a299 100644
---- a/pkgs/servers/etcd/3.3.nix
-+++ b/pkgs/servers/etcd/3.3.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoPackage, fetchFromGitHub, nixosTests }:
-+{ lib, buildGoPackage, fetchFromGitHub, nixosTests, stdenv }:
- 
- buildGoPackage rec {
-   pname = "etcd";
-@@ -31,5 +31,6 @@ buildGoPackage rec {
-     license = licenses.asl20;
-     homepage = "https://etcd.io/";
-     maintainers = with maintainers; [ offline zowoq ];
-+    broken = stdenv.isDarwin; # outdated golang.org/x/sys
-   };
- }
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184904
+base-commit: a5fe330b9efa6f602bd0e6d85d41055a7b418931
