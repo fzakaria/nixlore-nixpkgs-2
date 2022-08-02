@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-keyring: unable to create new keyring
-Date: Tue, 02 Aug 2022 14:20:47 +0000
-Message-ID: <174099.c1202678541@nixpkgs.nixlore.dev>
-In-Reply-To: <174099@nixpkgs.nixlore.dev>
-References: <174099@nixpkgs.nixlore.dev>
+Subject: Re: vim with ctrlp plugin unable to read/write temporary files
+Date: Tue, 02 Aug 2022 19:21:52 +0000
+Message-ID: <174420.c1203120134@nixpkgs.nixlore.dev>
+In-Reply-To: <174420@nixpkgs.nixlore.dev>
+References: <174420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174099#issuecomment-1202678541
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174420#issuecomment-1203120134
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/opening-i3-from-home-manager-automatically/4849/15
+I have not. I just reverted to using the built-in system, although it's a bit slower. That only really affects things with very large repositories, which I work on infrequently
