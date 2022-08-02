@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libagent: 0.14.4 -> 0.14.5
-Date: Tue, 02 Aug 2022 17:53:23 +0000
-Message-ID: <182682.merged.1659462803@nixpkgs.nixlore.dev>
-In-Reply-To: <182682@nixpkgs.nixlore.dev>
-References: <182682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreman: 0.3.11 -> 0.3.13
+Date: Tue, 02 Aug 2022 18:52:52 +0000
+Message-ID: <182954.rc935924496@nixpkgs.nixlore.dev>
+In-Reply-To: <182954.rc930315784@nixpkgs.nixlore.dev>
+References: <182954@nixpkgs.nixlore.dev> <182954.rc930315784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182682
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182954#discussion_r935924496
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 063618d20441680c9121e6c7761e58d9956213a2.
+> diff --git a/pkgs/tools/system/goreman/default.nix b/pkgs/tools/system/goreman/default.nix
+> @@ -1,24 +1,24 @@
+> [...]
+> -  ];
+> +  vendorSha256 = "sha256-BWfhvJ6kPz3X3TpHNvRIBgfUAQJB2f/lngRvHq91uyw=";
+>  
+> -  vendorSha256 = "sha256-87aHBRWm5Odv6LeshZty5N31sC+vdSwGlTYhk3BZkPo=";
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  passthru.tests.version = testers.testVersion {
+> +    package = goreman;
+
+@zimbatm Wouldn't that be good to test top-level too?
