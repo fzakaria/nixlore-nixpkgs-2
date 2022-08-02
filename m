@@ -1,31 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: node-packages cannot be generated
-Date: Tue, 02 Aug 2022 22:25:03 +0000
-Message-ID: <184913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.27.2.5929-a806c5905 -> 1.28.0.5999-97678ded3
+Date: Tue, 02 Aug 2022 22:26:02 +0000
+Message-ID: <184897.r1059492486@nixpkgs.nixlore.dev>
+In-Reply-To: <184897@nixpkgs.nixlore.dev>
+References: <184897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184913
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184897#pullrequestreview-1059492486
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Approved.
 
-`node-packages` cannot be generated, due to `webassemblyjs`'s maintainer publishing new packages that depend on other packages of theirs that don't exist (https://github.com/xtuc/webassemblyjs/issues/1132).
-
-### Steps to reproduce
-
-Attempt to generate `node-packages`
-
-```
-http request GET https://registry.npmjs.org/webassemblyjs
-http 200 https://registry.npmjs.org/webassemblyjs
-info attempt registry request try #1 at 5:48:17 p.m.
-http request GET https://registry.npmjs.org/@webassemblyjs%2Fhelper-numbers
-http 200 https://registry.npmjs.org/@webassemblyjs%2Fhelper-numbers
-Cannot resolve version: @webassemblyjs/helper-numbers@1.11.3
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/184913
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
