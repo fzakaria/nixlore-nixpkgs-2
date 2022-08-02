@@ -1,41 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/openldap: fix option description markdown
-Date: Tue, 02 Aug 2022 21:33:23 +0000
-Message-ID: <184902.patch.1e8102cd580e@nixpkgs.nixlore.dev>
-In-Reply-To: <184902@nixpkgs.nixlore.dev>
-References: <184902@nixpkgs.nixlore.dev>
+Subject: Re: woodpecker-cli: fails to find certs
+Date: Tue, 02 Aug 2022 21:33:52 +0000
+Message-ID: <184875.c1203235801@nixpkgs.nixlore.dev>
+In-Reply-To: <184875@nixpkgs.nixlore.dev>
+References: <184875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184902/commits/1e8102cd580e4c968af839aae007943f1c3de70d
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184875#issuecomment-1203235801
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise manual build fails as:
+Oh, lmfao: https://github.com/woodpecker-ci/woodpecker/commit/1fb800329488de74c9db7cfc5dc43fb5a4efbad8
 
-    $ nix build -f nixos/release.nix manual.x86_64-linux
-    ...
-     > NotImplementedError: ('md node not supported yet', 'services.openldap.declarativeContents', 'inline_html', ('<code>',))
-     For full logs, run 'nix log /nix/store/pfa7bg3pflp0c31ma0rc2ahwqabs88dd-base-json-md-converted.drv'.
----
- nixos/modules/services/databases/openldap.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+They were throwing an error no matter what, even if the process didn't fail (that's why you see `nil` in the logs).
 
-diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
-index 9bb064043947..94fc155000e2 100644
---- a/nixos/modules/services/databases/openldap.nix
-+++ b/nixos/modules/services/databases/openldap.nix
-@@ -204,9 +204,9 @@ in {
-           especially with large databases.
- 
-           Note that the root of the DB must be defined in
--          <code>services.openldap.settings</code> and the
--          <code>olcDbDirectory</code> must begin with
--          <literal>"/var/lib/openldap"</literal>.
-+          `services.openldap.settings` and the
-+          `olcDbDirectory` must begin with
-+          `"/var/lib/openldap"`.
-         '';
-         example = lib.literalExpression ''
-           {
+You can apply that patch as a stopgap, to maintain compatibility with the server version (since I have no clue if the currently packaged server would be compatible with the newest CLI, we're a few months out of date). Alternatively, you can PR an upgrade for the entire Woodpecker suite.
