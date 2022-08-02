@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vte, gnome-console: add darwin support
-Date: Mon, 01 Aug 2022 23:15:50 +0000
-Message-ID: <183352.merged.1659395750@nixpkgs.nixlore.dev>
-In-Reply-To: <183352@nixpkgs.nixlore.dev>
-References: <183352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: automatically md-convert option descriptions
+Date: Tue, 02 Aug 2022 00:15:30 +0000
+Message-ID: <183491.merged.1659399330@nixpkgs.nixlore.dev>
+In-Reply-To: <183491@nixpkgs.nixlore.dev>
+References: <183491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183352
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183491
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85f8f07086fa770f95977c04a646cd771facd7ca.
+Merged into master as 6b13dd0e9e7e0097bf796394386f0e88c33b172e.
