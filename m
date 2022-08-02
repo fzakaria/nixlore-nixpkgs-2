@@ -1,41 +1,59 @@
-From: "Craftzman7" <Craftzman7@users.noreply.github.com>
+From: "Craftman7" <zezetta@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bun: 0.1.5 -> 0.1.6
-Date: Tue, 02 Aug 2022 03:13:18 +0000
-Message-ID: <184699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bun: 0.1.5 -> 0.1.6
+Date: Tue, 02 Aug 2022 03:13:19 +0000
+Message-ID: <184699.patch.84f5edfc93d8@nixpkgs.nixlore.dev>
+In-Reply-To: <184699@nixpkgs.nixlore.dev>
+References: <184699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184699/commits/84f5edfc93d8404e29f291f93db39c35bce90ef9
 X-GitHub-Login: Craftzman7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump version. I'm also hoping to get this back ported as it introduces new non-breaking functionality.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184699
-base-commit: 3b62a2b3cf46186b677bd4ec94356e758669a2df
+ pkgs/development/web/bun/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
+index fd1e4616afda..5cdab24a76a8 100644
+--- a/pkgs/development/web/bun/default.nix
++++ b/pkgs/development/web/bun/default.nix
+@@ -4,31 +4,31 @@ let
+     aarch64-darwin = {
+       arch = "aarch64";
+       shortName = "darwin";
+-      sha256 = "80304f6cf43c6be3db0303bdcb4de4995ace1a394ac6068bbe1e2b6fba32b2e5";
++      sha256 = "c82547d96125bf93ae76dafe203cae5f7cd50d041bfb1cf972f9f0232a0d1cc1";
+     };
+ 
+     aarch64-linux = {
+       arch = "aarch64";
+       shortName = "linux";
+-      sha256 = "6b22b6221014fed9e6b6cb432505424e618ef095b2060945ad119cd8f2155fae";
++      sha256 = "3430f3ff456ee86ddb607a46ee937c9c1a02b8e4d2546de52b4493878f66afb8";
+     };
+ 
+     x86_64-darwin = {
+       arch = "x64";
+       shortName = "darwin";
+-      sha256 = "33f4c420467af85584ba444606651a0352906c9135d952b266bb6da100ef95bf";
++      sha256 = "51fb5f29b5f00207ede11c892ccf5bb3ab437b77e7420e1c18b7fc91e02e2494";
+     };
+ 
+     x86_64-linux = {
+       arch = "x64";
+       shortName = "linux";
+-      sha256 = "524a2d7e51ddda4786799552ae1c18ab8e6173bb30f158f26cae899a7e74f22f";
++      sha256 = "89fe00713a4e0e9f77d8842c5e07f771bd743271746fcb755c5d98cb5c00456e";
+     };
+   };
+   dist = dists.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
+ in
+ stdenvNoCC.mkDerivation rec {
+-  version = "0.1.5";
++  version = "0.1.6";
+   pname = "bun";
+ 
+   src = fetchurl {
