@@ -1,26 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracker: add darwin support
-Date: Tue, 02 Aug 2022 13:50:24 +0000
-Message-ID: <184293.rc935622090@nixpkgs.nixlore.dev>
-In-Reply-To: <184293.patch.00f3d67bff6d@nixpkgs.nixlore.dev>
-References: <184293@nixpkgs.nixlore.dev> <184293.patch.00f3d67bff6d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pulseaudio: add darwin support
+Date: Tue, 02 Aug 2022 13:58:27 +0000
+Message-ID: <184329.rc935631981@nixpkgs.nixlore.dev>
+In-Reply-To: <184329.rc935613743@nixpkgs.nixlore.dev>
+References: <184329@nixpkgs.nixlore.dev> <184329.rc935613743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184293#discussion_r935622090
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184329#discussion_r935631981
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
-> @@ -103,7 +106,7 @@ stdenv.mkDerivation rec {
->      # though, so we need to replace the absolute path with a local one during build.
->      # We are using a symlink that will be overridden during installation.
->      mkdir -p $out/lib
-> -    ln -s $PWD/src/libtracker-sparql/libtracker-sparql-3.0.so $out/lib/libtracker-sparql-3.0.so.0
-> +    ln -s $PWD/src/libtracker-sparql/libtracker-sparql-3.0${if stdenv.isDarwin then ".0.dylib" else ".so"} $out/lib/libtracker-sparql-3.0${if stdenv.isDarwin then ".0.dylib" else ".so.0"}
+> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+> @@ -57,6 +61,9 @@ stdenv.mkDerivation rec {
+>      ./0006-Only-use-version-script-on-GNU-ish-linkers.patch
+>      ./0007-Adapt-undefined-link-args-per-linker.patch
+>      ./0008-Use-correct-semaphore-on-darwin.patch
+> +    ./0009-Do-not-include-cpuid.h-on-aarch64-darwin.patch
+> +    ./0010-Enable-coreaudio-on-darwin.patch
+> +    ./0011-Patch-link-args-on-darwin.patch
 
-```suggestion
-    ln -s src/libtracker-sparql/libtracker-sparql-3.0${lib.optionalString stdenv.isDarwin ".0"}${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libtracker-sparql-3.0${if stdenv.isDarwin then ".0${stdenv.hostPlatform.extensions.sharedLibrary}" else "${stdenv.hostPlatform.extensions.sharedLibrary}.0"}
-```
-This can probably shortened a bit but I hope my idea gets transported
+Yeah, I think, if we don't really care about massive Linux rebuilds. I will rewrite the patches and test in my repo.
