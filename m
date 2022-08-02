@@ -1,24 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Thorium Browser
-Date: Tue, 02 Aug 2022 13:17:02 +0000
-Message-ID: <184823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport release-21.11] buildRustCrate: Add support for standard library deps
+Date: Tue, 02 Aug 2022 13:17:11 +0000
+Message-ID: <184820.merged.1659446231@nixpkgs.nixlore.dev>
+In-Reply-To: <184820@nixpkgs.nixlore.dev>
+References: <184820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184823
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184820
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Chromium fork with performance & privacy benefits.
-
-**Metadata**
-
-* homepage URL: https://thorium.rocks/
-* source URL: https://github.com/Alex313031/Thorium
-* license:  GPL-3.0
-* platforms: Linux, Darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/184823
+Merged into release-21.11 as eabc38219184cc3e04a974fe31857d8e0eac098d.
