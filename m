@@ -1,20 +1,27 @@
-From: "JoshVanL" <JoshVanL@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cmctl: 1.8.2 -> 1.9.1
-Date: Tue, 02 Aug 2022 10:49:29 +0000
-Message-ID: <183093.c1202324354@nixpkgs.nixlore.dev>
-In-Reply-To: <183093@nixpkgs.nixlore.dev>
-References: <183093@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 10:51:10 +0000
+Message-ID: <183093.rc935413298@nixpkgs.nixlore.dev>
+In-Reply-To: <183093.rc931021305@nixpkgs.nixlore.dev>
+References: <183093@nixpkgs.nixlore.dev> <183093.rc931021305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183093#issuecomment-1202324354
-X-GitHub-Login: JoshVanL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183093#discussion_r935413298
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I gave you feedback 4 times. I haven't heard from you on any of them.
-For example, you are using Go style indentation instead of Nix indentation (nixpkgs-fmt).
-Or, shell completion is it really not working? I asked. No answer. Note, that you are changing code that I'm not sure is the problem you pointed out. So I want to confirm that.
-If you just do what I said (4 things), I think we are good to go.
+> diff --git a/pkgs/applications/networking/cluster/cmctl/default.nix b/pkgs/applications/networking/cluster/cmctl/default.nix
+> @@ -2,33 +2,49 @@
+> [...]
+> -    installShellCompletion --cmd cmctl \
+> -      --bash <($out/bin/cmctl completion bash) \
+> -      --fish <($out/bin/cmctl completion fish) \
+> -      --zsh <($out/bin/cmctl completion zsh)
+> +    $out/bin/cmctl completion bash > cmctl.bash
+> +    $out/bin/cmctl completion zsh  > cmctl.zsh
+> +    $out/bin/cmctl completion fish > cmctl.fish
+> +    installShellCompletion cmctl.{bash,zsh,fish}
 
-Hi @superherointj, sorry- I can't see any of that review from my side. It might be a case that that the GitHub review is still pending and needs to be "submitted"?
+My expectation is the previous code to be equivalent to the code you are suggesting. I couldn't reproduce problem. So I'd like to confirm that this is really causing a problem before we change it.
