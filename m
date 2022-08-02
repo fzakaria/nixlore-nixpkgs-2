@@ -1,23 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pulseaudio: add darwin support
-Date: Tue, 02 Aug 2022 16:51:30 +0000
-Message-ID: <184329.rc935819723@nixpkgs.nixlore.dev>
-In-Reply-To: <184329.rc935611520@nixpkgs.nixlore.dev>
-References: <184329@nixpkgs.nixlore.dev> <184329.rc935611520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-desktop: add darwin support
+Date: Tue, 02 Aug 2022 18:23:30 +0000
+Message-ID: <184332.merged.1659464610@nixpkgs.nixlore.dev>
+In-Reply-To: <184332@nixpkgs.nixlore.dev>
+References: <184332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184329#discussion_r935819723
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184332
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-> @@ -88,7 +95,7 @@ stdenv.mkDerivation rec {
->    );
->  
->    mesonFlags = [
-> -    "-Dalsa=${if !libOnly then "enabled" else "disabled"}"
-> +    "-Dalsa=${if !libOnly && stdenv.isLinux then "enabled" else "disabled"}"
-
-Done.
+Merged into master as f310f24f0d4cd5e8660ccde49e8cbd8dbf0295fa.
