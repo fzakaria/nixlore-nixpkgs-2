@@ -1,15 +1,27 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UnityHub new 3.0 package change
-Date: Tue, 02 Aug 2022 19:36:28 +0000
-Message-ID: <176783.c1203134461@nixpkgs.nixlore.dev>
-In-Reply-To: <176783@nixpkgs.nixlore.dev>
-References: <176783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] indi: update and fix dependencies
+Date: Tue, 02 Aug 2022 22:17:26 +0000
+Message-ID: <176839.rc936071185@nixpkgs.nixlore.dev>
+In-Reply-To: <176839.rc933927405@nixpkgs.nixlore.dev>
+References: <176839@nixpkgs.nixlore.dev> <176839.rc933927405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176783#issuecomment-1203134461
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#discussion_r936071185
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made a tad more progress, I forgot to enable gnome-keychain so that was causing the hang, but now it's segfaulting :sweat: I do see it looking for `libnvtegrahv.so` but I'm not sure what that even is
+> diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-firmware.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-firmware.nix
+> @@ -45,9 +48,33 @@ stdenv.mkDerivation rec {
+> [...]
+> +  '';
+> +
+> +  postInstall = ''
+> +    for f in $out/lib/udev/rules.d/*.rules;
+> +    do
+> +      substituteInPlace $f \
+> +        --replace "lib/firmware" "$out/lib/firmware"
+>      done
+
+Yes.
