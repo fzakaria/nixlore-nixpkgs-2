@@ -1,17 +1,19 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jrnl: 2.8.4 -> 3.0.0
-Date: Tue, 02 Aug 2022 12:47:19 +0000
-Message-ID: <184429.c1202464210@nixpkgs.nixlore.dev>
-In-Reply-To: <184429@nixpkgs.nixlore.dev>
-References: <184429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil: 0.11.0 -> 0.12.0
+Date: Tue, 02 Aug 2022 12:52:25 +0000
+Message-ID: <184419.c1202476475@nixpkgs.nixlore.dev>
+In-Reply-To: <184419@nixpkgs.nixlore.dev>
+References: <184419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184429#issuecomment-1202464210
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184419#issuecomment-1202476475
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada could you PTAL?
+Result of `nixpkgs-review pr 184419` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks.
+  1 package built:
+
+- oil
