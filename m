@@ -1,12 +1,12 @@
 From: "Benjamin Grosse" <ste3ls@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Update pkgs/by-name/pi/pista/package.nix
-Date: Tue, 02 Aug 2022 08:02:13 +0000
-Message-ID: <184768.patch.4339e7462c48@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Apply suggestions from code review
+Date: Tue, 02 Aug 2022 08:02:14 +0000
+Message-ID: <184768.patch.309a71c19492@nixpkgs.nixlore.dev>
 In-Reply-To: <184768@nixpkgs.nixlore.dev>
 References: <184768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184768/commits/4339e7462c4824e18f4941e1a69a109ab2a92c2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184768/commits/309a71c19492d51b4ab5551c7b9c57510812d606
 X-GitHub-Login: benjajaja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Arne Keller <arne.keller@posteo.de>
 ---
- pkgs/by-name/pi/pista/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/pi/pista/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/pi/pista/package.nix b/pkgs/by-name/pi/pista/package.nix
-index 4362b68aa400..a6bd77be0843 100644
+index a6bd77be0843..c34f1fc9378c 100644
 --- a/pkgs/by-name/pi/pista/package.nix
 +++ b/pkgs/by-name/pi/pista/package.nix
-@@ -21,8 +21,7 @@ rustPlatform.buildRustPackage rec {
+@@ -9,7 +9,7 @@
  
-   cargoHash = "sha256-ADollmF60nJN8tnOZRCi755enFhf6A6M/1xqow9z110=";
+ rustPlatform.buildRustPackage rec {
+   pname = "pista";
+-  version = "unstable-2023-02-20";
++  version = "0.1.5-unstable-2023-02-20";
  
--  buildInputs = lib.optionals stdenv.isDarwin [
--    darwin.apple_sdk.frameworks.Security
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+   src = fetchFromGitHub {
+     owner = "oppiliappan";
+@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+     fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-ADollmF60nJN8tnOZRCi755enFhf6A6M/1xqow9z110=";
++  cargoHash = "sha256-Wforq2PHruQPFFLIiXzhulh+pZen6fFCfTktHJgt+Vw=";
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
      zlib
-   ];
-   doCheck = false; # no tests
