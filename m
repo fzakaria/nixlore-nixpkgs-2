@@ -1,23 +1,23 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] make-initrd-ng: use goblin instead of shelling out to patchelf and friends
-Date: Tue, 02 Aug 2022 12:57:56 +0000
-Message-ID: <183941.rc935554319@nixpkgs.nixlore.dev>
-In-Reply-To: <183941.rc935529129@nixpkgs.nixlore.dev>
-References: <183941@nixpkgs.nixlore.dev> <183941.rc935529129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phosh: fix build
+Date: Tue, 02 Aug 2022 13:01:23 +0000
+Message-ID: <183913.rc935559808@nixpkgs.nixlore.dev>
+In-Reply-To: <183913.patch.fa60985d57fc@nixpkgs.nixlore.dev>
+References: <183913@nixpkgs.nixlore.dev> <183913.patch.fa60985d57fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941#discussion_r935554319
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183913#discussion_r935559808
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/kernel/make-initrd-ng-tool.nix b/pkgs/build-support/kernel/make-initrd-ng-tool.nix
-> @@ -7,10 +7,11 @@ rustPlatform.buildRustPackage {
->    src = ./make-initrd-ng;
->    cargoLock.lockFile = ./make-initrd-ng/Cargo.lock;
+> diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
+> @@ -84,6 +85,17 @@ stdenv.mkDerivation rec {
 >  
-> -  nativeBuildInputs = [ makeWrapper ];
-> +  passthru.updateScript = ./make-initrd-ng/update.sh;
+>    mesonFlags = [ "-Dsystemd=true" "-Dcompositor=${phoc}/bin/phoc" ];
+>  
+> +  patches = [
+> +    (fetchpatch {
 
-It did for meshcentral: https://github.com/NixOS/nixpkgs/pull/164212
+Please add a comment "build: Adjust to polkit version changes" to describe the patch.
