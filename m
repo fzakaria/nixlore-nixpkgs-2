@@ -1,19 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.PowerShell: init at 2022.7.2
-Date: Tue, 02 Aug 2022 21:26:46 +0000
-Message-ID: <182817.c1203230508@nixpkgs.nixlore.dev>
-In-Reply-To: <182817@nixpkgs.nixlore.dev>
-References: <182817@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ostree:_2022.2_=E2=86=92_2022.5?=
+Date: Tue, 02 Aug 2022 21:36:00 +0000
+Message-ID: <183022.merged.1659476160@nixpkgs.nixlore.dev>
+In-Reply-To: <183022@nixpkgs.nixlore.dev>
+References: <183022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182817#issuecomment-1203230508
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183022
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 182817` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- vscode-extensions.ms-vscode.PowerShell
+Merged into master as 93c6488a8a971857800f46ef5e6630cf03a3e3b8.
