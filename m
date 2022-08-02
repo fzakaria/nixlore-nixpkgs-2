@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WhyNotHugo" <WhyNotHugo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: add "aarch64-linux" support
-Date: Tue, 02 Aug 2022 11:52:55 +0000
-Message-ID: <183260.rc935480968@nixpkgs.nixlore.dev>
-In-Reply-To: <183260.patch.f0cb1db5ffc6@nixpkgs.nixlore.dev>
-References: <183260@nixpkgs.nixlore.dev> <183260.patch.f0cb1db5ffc6@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 11:57:06 +0000
+Message-ID: <183260.rc935485616@nixpkgs.nixlore.dev>
+In-Reply-To: <183260.rc935480968@nixpkgs.nixlore.dev>
+References: <183260@nixpkgs.nixlore.dev> <183260.rc935480968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183260#discussion_r935480968
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183260#discussion_r935485616
+X-GitHub-Login: WhyNotHugo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      "aarch64-darwin" = x86_64-darwin;
 > +    }."${system}";
 
-```suggestion
-    }.$system or (throw "Unsupported system: ${system}");
-```
-forgot to mention that. Same for line 10. Also I am not sure if that works, yet. system seems to be undefined.
+It's not: [`error: undefined variable 'system'`](git@github.com:pimutils/khal.git).
+
+`arch` isn't enough here, it also depends on what OS we're building for.
