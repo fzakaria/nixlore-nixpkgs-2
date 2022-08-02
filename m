@@ -1,19 +1,15 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foremost: unbreak on Darwin
-Date: Tue, 02 Aug 2022 13:24:39 +0000
-Message-ID: <184825.c1202554167@nixpkgs.nixlore.dev>
-In-Reply-To: <184825@nixpkgs.nixlore.dev>
-References: <184825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-pages: 1.59.0 -> 1.59.1
+Date: Tue, 02 Aug 2022 13:25:31 +0000
+Message-ID: <184817.c1202556247@nixpkgs.nixlore.dev>
+In-Reply-To: <184817@nixpkgs.nixlore.dev>
+References: <184817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184825#issuecomment-1202554167
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184817#issuecomment-1202556247
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 184825` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- foremost
+The latest release is [1.62.0](https://gitlab.com/gitlab-org/gitlab-pages/-/tags/v1.62.0).
