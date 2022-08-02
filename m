@@ -1,27 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwarfs: init at 0.6.1
-Date: Tue, 02 Aug 2022 03:53:03 +0000
-Message-ID: <181723.rc935089720@nixpkgs.nixlore.dev>
-In-Reply-To: <181723.rc933913962@nixpkgs.nixlore.dev>
-References: <181723@nixpkgs.nixlore.dev> <181723.rc933913962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dealii: init at 9.4.0
+Date: Tue, 02 Aug 2022 10:04:00 +0000
+Message-ID: <181948.rc935363239@nixpkgs.nixlore.dev>
+In-Reply-To: <181948.rc933809188@nixpkgs.nixlore.dev>
+References: <181948@nixpkgs.nixlore.dev> <181948.rc933809188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181723#discussion_r935089720
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181948#discussion_r935363239
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/dwarfs/default.nix b/pkgs/tools/filesystems/dwarfs/default.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +  '';
-> +
-> +  cmakeFlags = [
-> +    "-DPREFER_SYSTEM_ZSTD=ON"
-> +    "-DPREFER_SYSTEM_XXHASH=ON"
-> +    "-DPREFER_SYSTEM_GTEST=ON"
-> +
-> +    "-DWITH_LEGACY_FUSE=ON"
+> diff --git a/pkgs/development/libraries/science/math/dealii/default.nix b/pkgs/development/libraries/science/math/dealii/default.nix
+> @@ -0,0 +1,183 @@
+> +{ lib
+> +, stdenv
+> +, fetchzip
+> +, symlinkJoin
+> +, withDebug ? false
+> +, commonCxxFlags ? ""
+> +, debugCxxFlags ? ""
 
-Not sure, then. If other packages have it unconditionally, it may be good to follow their lead? /shrug
+We should turn that on by default if ``stdenv.hostPlatform.avxSupport`` is true.
+
+Also I think using overlays would be nicer and make the code less complex. Then we can also save that option entirely.
