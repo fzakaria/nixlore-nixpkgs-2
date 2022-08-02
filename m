@@ -1,41 +1,75 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "Jan Schmitt" <git@smittie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] luaPackages.serpent: init -> 0.30-2
-Date: Tue, 02 Aug 2022 20:30:51 +0000
-Message-ID: <184889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luaPackages.serpent: init -> 0.30-2
+Date: Tue, 02 Aug 2022 20:30:52 +0000
+Message-ID: <184889.patch.970abfbb7d6f@nixpkgs.nixlore.dev>
+In-Reply-To: <184889@nixpkgs.nixlore.dev>
+References: <184889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184889/commits/970abfbb7d6f59c2ea8d08aae654072d964df538
 X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-pretty printer for lua
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184889
-base-commit: 3b274c5fdb2fc06625ca66b539174aeb6b35c4e6
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 33 +++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index c7b1e405ebba..4272573b7205 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -86,6 +86,7 @@ plenary.nvim,https://github.com/nvim-lua/plenary.nvim.git,,,,lua5_1,
+ rapidjson,https://github.com/xpol/lua-rapidjson.git,,,,,
+ readline,,,,,,
+ say,https://github.com/Olivine-Labs/say.git,,,,,
++serpent,,,,,,
+ sqlite,,,,,,
+ std._debug,https://github.com/lua-stdlib/_debug.git,,,,,
+ std.normalize,https://github.com/lua-stdlib/normalize.git,,,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 22570d3fbb4b..60b273f4baec 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2546,6 +2546,39 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++serpent = callPackage({ buildLuarocksPackage, luaOlder, luaAtLeast
++, fetchgit, lua
++}:
++buildLuarocksPackage {
++  pname = "serpent";
++  version = "0.30-2";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/serpent-0.30-2.rockspec";
++    sha256 = "0v83lr9ars1n0djbh7np8jjqdhhaw0pdy2nkcqzqrhv27rzv494n";
++  }).outPath;
++  src = fetchgit ( removeAttrs (builtins.fromJSON ''{
++  "url": "https://github.com/pkulchenko/serpent",
++  "rev": "d78683597606c6e13a1fed039bc91d86eb8f600f",
++  "date": "2017-09-01T21:35:14-07:00",
++  "path": "/nix/store/z6df44n3p07n4bia7s514vgngbkbpnap-serpent",
++  "sha256": "0q80yfrgqgr01qprf0hrp284ngb7fbcq1v9rbzmdkhbm9lpgy8v8",
++  "fetchLFS": false,
++  "fetchSubmodules": true,
++  "deepClone": false,
++  "leaveDotGit": false
++}
++ '') ["date" "path"]) ;
++
++  disabled = with lua; (luaOlder "5.1") || (luaAtLeast "5.5");
++  propagatedBuildInputs = [ lua ];
++
++  meta = {
++    homepage = "https://github.com/pkulchenko/serpent";
++    description = "Lua serializer and pretty printer";
++    license.fullName = "MIT";
++  };
++}) {};
++
+ sqlite = callPackage({ buildLuarocksPackage, luaOlder, luaAtLeast
+ , fetchgit, luv
+ }:
