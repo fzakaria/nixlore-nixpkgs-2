@@ -1,36 +1,69 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux: enable PERSISTENT_KEYRINGS and KEYS_REQUEST_CACHE
-Date: Tue, 02 Aug 2022 08:11:37 +0000
-Message-ID: <184770.patch.8db1ad785085@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/stratis: add test for encryption support
+Date: Tue, 02 Aug 2022 08:11:38 +0000
+Message-ID: <184770.patch.732950b26b45@nixpkgs.nixlore.dev>
 In-Reply-To: <184770@nixpkgs.nixlore.dev>
 References: <184770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184770/commits/8db1ad7850854beff268deaebaafe4e5867d76dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184770/commits/732950b26b452cc6762df0d3a2998f010da76624
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PERSISTENT_KEYRINGS provides a register of persistent per-UID keyrings, useful for encrypting storage pools in stratis.
-KEYS_REQUEST_CACHE enable temporary caching of the last request_key() result.
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/tests/stratis/default.nix    |  1 +
+ nixos/tests/stratis/encryption.nix | 33 ++++++++++++++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 nixos/tests/stratis/encryption.nix
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 97bf388d46a6..a1fd6d755277 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -504,6 +504,11 @@ let
-       # Depends on MODULE_SIG and only really helps when you sign your modules
-       # and enforce signatures which we don't do by default.
-       SECURITY_LOCKDOWN_LSM = option no;
-+
-+      # provides a register of persistent per-UID keyrings, useful for encrypting storage pools in stratis
-+      PERSISTENT_KEYRINGS              = yes;
-+      # enable temporary caching of the last request_key() result
-+      KEYS_REQUEST_CACHE               = whenAtLeast "5.3" yes;
-     } // optionalAttrs (!stdenv.hostPlatform.isAarch32) {
+diff --git a/nixos/tests/stratis/default.nix b/nixos/tests/stratis/default.nix
+index 6964852e30a0..42daadd5fcaa 100644
+--- a/nixos/tests/stratis/default.nix
++++ b/nixos/tests/stratis/default.nix
+@@ -4,4 +4,5 @@
  
-       # Detect buffer overflows on the stack
+ {
+   simple = import ./simple.nix { inherit system pkgs; };
++  encryption = import ./encryption.nix { inherit system pkgs; };
+ }
+diff --git a/nixos/tests/stratis/encryption.nix b/nixos/tests/stratis/encryption.nix
+new file mode 100644
+index 000000000000..3faa3171843f
+--- /dev/null
++++ b/nixos/tests/stratis/encryption.nix
+@@ -0,0 +1,33 @@
++import ../make-test-python.nix ({ pkgs, ... }:
++  {
++    name = "stratis";
++
++    meta = with pkgs.lib.maintainers; {
++      maintainers = [ nickcao ];
++    };
++
++    nodes.machine = { pkgs, ... }: {
++      services.stratis.enable = true;
++      virtualisation.emptyDiskImages = [ 2048 ];
++    };
++
++    testScript =
++      let
++        testkey1 = pkgs.writeText "testkey1" "supersecret1";
++        testkey2 = pkgs.writeText "testkey2" "supersecret2";
++      in
++      ''
++        machine.wait_for_unit("stratisd")
++        # test creation of encrypted pool and filesystem
++        machine.succeed("stratis key  set    testkey1  --keyfile-path ${testkey1}")
++        machine.succeed("stratis key  set    testkey2  --keyfile-path ${testkey2}")
++        machine.succeed("stratis pool create testpool /dev/vdb --key-desc testkey1")
++        machine.succeed("stratis fs   create testpool testfs")
++        # test rebinding encrypted pool
++        machine.succeed("stratis pool rebind keyring  testpool testkey2")
++        # test restarting encrypted pool
++        uuid = machine.succeed("stratis pool list | grep -oE '[0-9a-fA-F-]{36}'").rstrip('\n')
++        machine.succeed(" stratis pool stop   testpool")
++        machine.succeed(f"stratis pool start  {uuid}   --unlock-method keyring")
++      '';
++  })
