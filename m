@@ -1,39 +1,43 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <b1000101@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages: trezor, shamir-mnemonic: remove _1000101 from maintainers
-Date: Tue, 02 Aug 2022 19:43:45 +0000
-Message-ID: <184885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trezor, shamir-mnemonic: remove myself from maintainers
+Date: Tue, 02 Aug 2022 19:43:46 +0000
+Message-ID: <184885.patch.933c41e67b50@nixpkgs.nixlore.dev>
+In-Reply-To: <184885@nixpkgs.nixlore.dev>
+References: <184885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184885/commits/933c41e67b504e1a48f21cca26f9ec71ad27a8b8
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184885
-base-commit: 99abca2c664d55b6a3945c8a4d2822eb07d59272
+ pkgs/development/python-modules/shamir-mnemonic/default.nix | 2 +-
+ pkgs/development/python-modules/trezor/default.nix          | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/shamir-mnemonic/default.nix b/pkgs/development/python-modules/shamir-mnemonic/default.nix
+index e6502a76524c..737156ad83fd 100644
+--- a/pkgs/development/python-modules/shamir-mnemonic/default.nix
++++ b/pkgs/development/python-modules/shamir-mnemonic/default.nix
+@@ -35,6 +35,6 @@ buildPythonPackage rec {
+     description = "Reference implementation of SLIP-0039";
+     homepage = "https://github.com/trezor/python-shamir-mnemonic";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ _1000101 prusnak ];
++    maintainers = with maintainers; [ prusnak ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
+index bc9c59754d4a..b4a2925a4155 100644
+--- a/pkgs/development/python-modules/trezor/default.nix
++++ b/pkgs/development/python-modules/trezor/default.nix
+@@ -80,6 +80,6 @@ buildPythonPackage rec {
+     description = "Python library for communicating with Trezor Hardware Wallet";
+     homepage = "https://github.com/trezor/trezor-firmware/tree/master/python";
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ np prusnak mmahut _1000101 ];
++    maintainers = with maintainers; [ np prusnak mmahut ];
+   };
+ }
