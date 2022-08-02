@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] languagetool: 5.7 -> 5.8
-Date: Tue, 02 Aug 2022 02:31:16 +0000
-Message-ID: <184274.c1201945231@nixpkgs.nixlore.dev>
-In-Reply-To: <184274@nixpkgs.nixlore.dev>
-References: <184274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap: 2.63 -> 2.65
+Date: Tue, 02 Aug 2022 02:36:24 +0000
+Message-ID: <184299.merged.1659407784@nixpkgs.nixlore.dev>
+In-Reply-To: <184299@nixpkgs.nixlore.dev>
+References: <184299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184274#issuecomment-1201945231
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184299
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this is a Java package that just copies its contents into the install tree, why does the ofborg eval results in 0 packages for Darwin?
+Merged into staging as 09c6160746029dece28cd3677bbb0fad4eb2a97d.
