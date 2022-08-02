@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.serpent: init -> 0.30-2
-Date: Tue, 02 Aug 2022 21:00:11 +0000
-Message-ID: <184889.merged.1659474011@nixpkgs.nixlore.dev>
-In-Reply-To: <184889@nixpkgs.nixlore.dev>
-References: <184889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.jupyter-repo2docker: add chardet dependency
+Date: Tue, 02 Aug 2022 21:05:05 +0000
+Message-ID: <184894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184889
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184894
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 200224cc83545dc73b4e709083643250a91ca256.
+python3Packages.jupyter-repo2docker: add chardet dependency
+
+This fix is necessary to avoid failed build at #177560
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184894
+base-commit: 200224cc83545dc73b4e709083643250a91ca256
