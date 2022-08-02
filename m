@@ -1,23 +1,24 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Make swraid optional
-Date: Tue, 02 Aug 2022 14:05:05 +0000
-Message-ID: <183314.rc935639849@nixpkgs.nixlore.dev>
-In-Reply-To: <183314.patch.7d2124f9e320@nixpkgs.nixlore.dev>
-References: <183314@nixpkgs.nixlore.dev> <183314.patch.7d2124f9e320@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 14:06:20 +0000
+Message-ID: <183314.rc935641214@nixpkgs.nixlore.dev>
+In-Reply-To: <183314.patch.c0f963a33805@nixpkgs.nixlore.dev>
+References: <183314@nixpkgs.nixlore.dev> <183314.patch.c0f963a33805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183314#discussion_r935639849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183314#discussion_r935641214
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/swraid.nix b/nixos/modules/tasks/swraid.nix
-> @@ -6,7 +6,7 @@ in {
->  
->    options.boot.initrd.services.swraid = {
->      enable = (lib.mkEnableOption "swraid support using mdadm") // {
-> -      visible = false; # only has effect when the new stage 1 is in place
-> +      default = lib.versionOlder config.system.stateVersion "22.11";
+> diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+> @@ -514,6 +514,13 @@ sub in {
+>                  }
+>              }
+>          }
+> +        if ($dmUuid =~ /^LVM-/)
+> +        {
+> +            push @attrs, "  boot.initrd.services.lvm.enable = true;";
 
-Maybe change defaultText as well? Just to make it clear.
+It was mentioned on matrix that this might result in the line being added to the config multiple times if there are multiple LVM/md devices. If that's the case, we definitely need to guard against it.
