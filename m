@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] obs-gstreamer: 0.3.3 -> 0.3.4
-Date: Tue, 02 Aug 2022 22:15:18 +0000
-Message-ID: <184651.rc936070005@nixpkgs.nixlore.dev>
-In-Reply-To: <184651.patch.cc26a157cabe@nixpkgs.nixlore.dev>
-References: <184651@nixpkgs.nixlore.dev> <184651.patch.cc26a157cabe@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 22:15:55 +0000
+Message-ID: <184651.rc936070311@nixpkgs.nixlore.dev>
+In-Reply-To: <184651.rc936070005@nixpkgs.nixlore.dev>
+References: <184651@nixpkgs.nixlore.dev> <184651.rc936070005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184651#discussion_r936070005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184651#discussion_r936070311
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        --set OBS_PLUGINS_PATH      "$out/lib/obs-plugins" \
 > +        --set OBS_PLUGINS_DATA_PATH "$out/share/obs/obs-plugins" \
 
-This looks kinda dangerous, what happens when `pluginArguments` is empty?
-
-Probably better to use `concatStringsSep " " [ "--set OBS_PLUGINS_PATH      "$out/lib/obs-plugins" ]` instead.
+Also, using `concatStringsSep` means you don't need to call `toString pluginArguments`, instead you can just concat it to the other list of arguments.
