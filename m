@@ -1,17 +1,27 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fclones: 0.26.0 -> 0.27.0
-Date: Tue, 02 Aug 2022 11:57:51 +0000
-Message-ID: <184802.r1058636325@nixpkgs.nixlore.dev>
-In-Reply-To: <184802@nixpkgs.nixlore.dev>
-References: <184802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.20.3 -> 1.20.4
+Date: Tue, 02 Aug 2022 11:58:49 +0000
+Message-ID: <184780.rc935487426@nixpkgs.nixlore.dev>
+In-Reply-To: <184780.patch.515d6cff4af6@nixpkgs.nixlore.dev>
+References: <184780@nixpkgs.nixlore.dev> <184780.patch.515d6cff4af6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184802#pullrequestreview-1058636325
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184780#discussion_r935487426
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+> @@ -4,13 +4,13 @@ let
+> [...]
+>          owner = "syncthing";
+>          repo = "syncthing";
+>          rev = "v${version}";
+> -        hash = "sha256-8sxCTPFdf5VDysANUYqic6zq5gipTL6wmPXstJc+6bA=";
+> +        hash = "sha256-umnlYvCtT+76Yer17T7ZvWJ5sUdXu+7kiRikrmWrIM8=";
+>        };
+>  
+>        vendorSha256 = "sha256-CJFKY69Iz8GrVpvUdDveMQQFj6RXApfgYjP7B1wfgfo=";
 
-Reviewed-by: msfjarvis <msfjarvis@users.noreply.github.com>
+No vendorSha256 changes needed?
