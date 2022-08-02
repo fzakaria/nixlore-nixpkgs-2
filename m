@@ -1,19 +1,15 @@
-From: "tomhoule" <tomhoule@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nodePackages.prisma: 4.0.0 -> 4.1.1
-Date: Tue, 02 Aug 2022 12:19:37 +0000
-Message-ID: <184806.c1202413661@nixpkgs.nixlore.dev>
-In-Reply-To: <184806@nixpkgs.nixlore.dev>
-References: <184806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueman: 2.3.1 -> 2.3.2
+Date: Tue, 02 Aug 2022 12:19:42 +0000
+Message-ID: <184794.merged.1659442782@nixpkgs.nixlore.dev>
+In-Reply-To: <184794@nixpkgs.nixlore.dev>
+References: <184794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184806#issuecomment-1202413661
-X-GitHub-Login: tomhoule
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184794
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Regarding commit message: prisma: add tomhoule maintainer
->
-> Name of package is prisma-engines and not prisma.
-
-Good catch, I changed the commit title and force pushed.
+Merged into master as 26fe161d9cdae89904ced65e3c45b7d2407feb05.
