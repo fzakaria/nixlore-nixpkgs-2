@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] freetube: 0.16.0 -> 0.17.0
-Date: Tue, 02 Aug 2022 12:16:13 +0000
-Message-ID: <184805.merged.1659442573@nixpkgs.nixlore.dev>
-In-Reply-To: <184805@nixpkgs.nixlore.dev>
-References: <184805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodePackages.prisma: 4.0.0 -> 4.1.1
+Date: Tue, 02 Aug 2022 12:17:36 +0000
+Message-ID: <184806.c1202411582@nixpkgs.nixlore.dev>
+In-Reply-To: <184806@nixpkgs.nixlore.dev>
+References: <184806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184805
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184806#issuecomment-1202411582
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 53303b908723bbe4139931123d09ef49967fb16f.
+Result of `nixpkgs-review pr 184806` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- prisma-engines
