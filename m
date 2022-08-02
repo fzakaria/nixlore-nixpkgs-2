@@ -1,15 +1,23 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rush: 2.2 -> 2.3
-Date: Tue, 02 Aug 2022 09:08:20 +0000
-Message-ID: <184676.merged.1659431300@nixpkgs.nixlore.dev>
-In-Reply-To: <184676@nixpkgs.nixlore.dev>
-References: <184676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-full: remove
+Date: Tue, 02 Aug 2022 09:08:41 +0000
+Message-ID: <184649.rc935307579@nixpkgs.nixlore.dev>
+In-Reply-To: <184649.patch.bc2976aa0511@nixpkgs.nixlore.dev>
+References: <184649@nixpkgs.nixlore.dev> <184649.patch.bc2976aa0511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184676
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184649#discussion_r935307579
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce7370d70c3693f07d8d5959d861879f19c4fe81.
+> diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
+> @@ -39,7 +39,7 @@ jobs:
+>  
+>              Check that all providers build with:
+>              ```
+> -            @ofborg build terraform-full
+> +            @ofborg build terraform.full
+
+How about `@ofborg build terraform-providers`, would that not work?
