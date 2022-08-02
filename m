@@ -1,17 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cudatoolkit_11_7: init at 11.7.0
-Date: Tue, 02 Aug 2022 01:24:29 +0000
-Message-ID: <179912.r1058008135@nixpkgs.nixlore.dev>
-In-Reply-To: <179912@nixpkgs.nixlore.dev>
-References: <179912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beauty-line-icon-theme: 0.0.1 -> 0.0.4
+Date: Tue, 02 Aug 2022 08:18:00 +0000
+Message-ID: <179812.r1058315712@nixpkgs.nixlore.dev>
+In-Reply-To: <179812@nixpkgs.nixlore.dev>
+References: <179812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179912#pullrequestreview-1058008135
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179812#pullrequestreview-1058315712
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Hi @dguibert, thanks for contributing this!
+Reviewed-by: gvolpe <gvolpe@users.noreply.github.com>
