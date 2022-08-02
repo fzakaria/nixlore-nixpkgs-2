@@ -1,15 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_legacy390.settings: fix build
-Date: Tue, 02 Aug 2022 12:33:42 +0000
-Message-ID: <184654.c1202431998@nixpkgs.nixlore.dev>
-In-Reply-To: <184654@nixpkgs.nixlore.dev>
-References: <184654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naabu: 2.0.9 -> 2.1.0
+Date: Tue, 02 Aug 2022 12:33:56 +0000
+Message-ID: <184613.c1202432563@nixpkgs.nixlore.dev>
+In-Reply-To: <184613@nixpkgs.nixlore.dev>
+References: <184613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184654#issuecomment-1202431998
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184613#issuecomment-1202432563
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you take the opportunity and organize this package by phases order? (there is a `postPatch` also)
+build went fine on NixOS 22.05 Linux x64
+```
+1 package built:
+naabu
+```
+upstream changes minimal, program runs fine
