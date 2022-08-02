@@ -1,17 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-pkcs11: add missing dependency
-Date: Tue, 02 Aug 2022 15:41:58 +0000
-Message-ID: <184690.r1058999019@nixpkgs.nixlore.dev>
-In-Reply-To: <184690@nixpkgs.nixlore.dev>
-References: <184690@nixpkgs.nixlore.dev>
+Subject: Re: opentabletdriver package crashes due to missing GSettings schema path
+Date: Tue, 02 Aug 2022 15:49:15 +0000
+Message-ID: <184652.c1202874550@nixpkgs.nixlore.dev>
+In-Reply-To: <184652@nixpkgs.nixlore.dev>
+References: <184652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184690#pullrequestreview-1058999019
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184652#issuecomment-1202874550
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I currently cannot test this, but the issue might be because `gtk3` is only in `runtimeDeps`, and not in `buildInputs`.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Is there any reason they should not be the same by default :thinking: ?
