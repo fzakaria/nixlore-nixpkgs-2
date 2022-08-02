@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] indi: update and fix dependencies
-Date: Tue, 02 Aug 2022 22:18:41 +0000
-Message-ID: <176839.rc936071828@nixpkgs.nixlore.dev>
-In-Reply-To: <176839.patch.31291f01a263@nixpkgs.nixlore.dev>
-References: <176839@nixpkgs.nixlore.dev> <176839.patch.31291f01a263@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 23:08:13 +0000
+Message-ID: <176839.rc936095568@nixpkgs.nixlore.dev>
+In-Reply-To: <176839.rc936071828@nixpkgs.nixlore.dev>
+References: <176839@nixpkgs.nixlore.dev> <176839.rc936071828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#discussion_r936071828
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#discussion_r936095568
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    for f in */CMakeLists.txt \
 > +             */*.rules;
 
-The udev rules don't need to be patched here, since we don't use them from this package.
+It seems they do; they are used from both packages apparently.
