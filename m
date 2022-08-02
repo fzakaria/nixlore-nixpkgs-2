@@ -1,19 +1,22 @@
-From: "sweber83" <sweber83@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.26.0 -> 1.27.0
-Date: Tue, 02 Aug 2022 20:44:37 +0000
-Message-ID: <184599.r1059406867@nixpkgs.nixlore.dev>
-In-Reply-To: <184599@nixpkgs.nixlore.dev>
-References: <184599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.protobuf: init at 0.4.0
+Date: Tue, 02 Aug 2022 20:45:47 +0000
+Message-ID: <184637.rc936011918@nixpkgs.nixlore.dev>
+In-Reply-To: <184637.patch.74b9a946d07b@nixpkgs.nixlore.dev>
+References: <184637@nixpkgs.nixlore.dev> <184637.patch.74b9a946d07b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184599#pullrequestreview-1059406867
-X-GitHub-Login: sweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184637#discussion_r936011918
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+> @@ -39,6 +39,7 @@ lua-cmsgpack,,,,,,
+>  lua-iconv,,,,,,
+>  lua-lsp,,,,,,
+>  lua-messagepack,,,,,,
+> +lua-protobuf,,,,,,
 
-Working fine (aarch64-linux).
-
-Reviewed-by: sweber83 <sweber83@users.noreply.github.com>
+here you should add yourself in the maintainer column
