@@ -1,29 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.firefox-devtools.vscode-firefox-debug: init at 2.9.8
-Date: Tue, 02 Aug 2022 13:44:50 +0000
-Message-ID: <183826.rc935615392@nixpkgs.nixlore.dev>
-In-Reply-To: <183826.patch.9701ad339948@nixpkgs.nixlore.dev>
-References: <183826@nixpkgs.nixlore.dev> <183826.patch.9701ad339948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biliass: 1.3.5 -> 1.3.4
+Date: Tue, 02 Aug 2022 14:39:05 +0000
+Message-ID: <184012.rc935680706@nixpkgs.nixlore.dev>
+In-Reply-To: <184012.rc933999486@nixpkgs.nixlore.dev>
+References: <184012@nixpkgs.nixlore.dev> <184012.rc933999486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183826#discussion_r935615392
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184012#discussion_r935680706
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -958,6 +958,23 @@ let
-> [...]
-> +          name = "vscode-firefox-debug";
-> +          publisher = "firefox-devtools";
-> +          version = "2.9.8";
-> +          sha256 = "sha256-MCL562FPgEfhUM1KH5LMl7BblbjIkQ4UEwB67RlO5Mk=";
-> +        };
-> +        meta = with lib; {
-> +          changelog = "https://marketplace.visualstudio.com/items/firefox-devtools.vscode-firefox-debug/changelog";
-> +          description = "Debug your web application or browser extension in Firefox";
+> diff --git a/pkgs/development/python-modules/biliass/default.nix b/pkgs/development/python-modules/biliass/default.nix
+> @@ -2,20 +2,20 @@
+>  , buildPythonPackage
+>  , fetchPypi
+>  , pythonOlder
+> -, protobuf
+> +, protobuf4_21
 
-```suggestion
-          description = "A Visual Studio Code extension for debugging web applications and browser extensions in Firefox";
-```
+Ideally if it would be only a CLI which it isn't. Sigh. I am not sure what the best approach is here.
