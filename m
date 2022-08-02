@@ -1,17 +1,20 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipx: fix build
-Date: Tue, 02 Aug 2022 12:53:06 +0000
-Message-ID: <184816.r1058712849@nixpkgs.nixlore.dev>
-In-Reply-To: <184816@nixpkgs.nixlore.dev>
-References: <184816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] syncthing: 1.20.3 -> 1.20.4
+Date: Tue, 02 Aug 2022 12:53:13 +0000
+Message-ID: <184818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184816#pullrequestreview-1058712849
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184818
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #184780.
 
-Reviewed-by: XYenon <XYenon@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184818
+base-commit: 0bee6c25c22571548fd7b7d63e2c9be50a07cdf2
