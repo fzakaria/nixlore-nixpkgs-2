@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node-problem-detector: 0.8.10 -> 0.8.11
-Date: Tue, 02 Aug 2022 19:24:49 +0000
-Message-ID: <184878.patch.dfbe09a1e310@nixpkgs.nixlore.dev>
-In-Reply-To: <184878@nixpkgs.nixlore.dev>
-References: <184878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] sakura: 3.8.4 -> 3.8.5
+Date: Tue, 02 Aug 2022 19:26:48 +0000
+Message-ID: <184879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184878/commits/dfbe09a1e3106243cc97da8960af3f2ffd61f223
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184879
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/node-problem-detector/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #184674.
 
-diff --git a/pkgs/applications/networking/cluster/node-problem-detector/default.nix b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-index a584fee3b4c7..60411f4d918a 100644
---- a/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-+++ b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "node-problem-detector";
--  version = "0.8.10";
-+  version = "0.8.11";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-phuXsioSLO/jl1l5dwV/emoirJfgGXQSmeQHSImxm2U=";
-+    sha256 = "sha256-dkOkHsQ1ZfB5rSFuFRlrKf605EIo/7IkyyYz3ZhMggQ=";
-   };
- 
-   vendorSha256 = null;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184879
+base-commit: 684db6b54465a519f5206ccc0f3e7032bfb6c931
