@@ -1,23 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pulseaudio: add darwin support
-Date: Tue, 02 Aug 2022 13:41:25 +0000
-Message-ID: <184329.rc935611520@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 13:41:39 +0000
+Message-ID: <184329.rc935611799@nixpkgs.nixlore.dev>
 In-Reply-To: <184329.patch.fd031c029969@nixpkgs.nixlore.dev>
 References: <184329@nixpkgs.nixlore.dev> <184329.patch.fd031c029969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184329#discussion_r935611520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184329#discussion_r935611799
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-> @@ -88,7 +95,7 @@ stdenv.mkDerivation rec {
->    );
->  
->    mesonFlags = [
-> -    "-Dalsa=${if !libOnly then "enabled" else "disabled"}"
-> +    "-Dalsa=${if !libOnly && stdenv.isLinux then "enabled" else "disabled"}"
+> @@ -144,6 +151,11 @@ stdenv.mkDerivation rec {
+>      wrapProgram $out/libexec/pulse/gsettings-helper \
+>       --prefix XDG_DATA_DIRS : "$out/share/gsettings-schemas/${pname}-${version}" \
+>       --prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules"
+> +  '' + lib.optionalString (stdenv.isDarwin) ''
 
-I think we should move that into an assert that libOnly does not work on darwin
+```suggestion
+  '' + lib.optionalString stdenv.isDarwin ''
+```
