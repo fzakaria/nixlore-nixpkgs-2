@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] lpairs2: 2.1 -> 2.2
-Date: Tue, 02 Aug 2022 21:31:54 +0000
-Message-ID: <184899.merged.1659475914@nixpkgs.nixlore.dev>
-In-Reply-To: <184899@nixpkgs.nixlore.dev>
-References: <184899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lscolors: 0.11.0 -> 0.11.1
+Date: Tue, 02 Aug 2022 21:33:06 +0000
+Message-ID: <184898.r1059453278@nixpkgs.nixlore.dev>
+In-Reply-To: <184898@nixpkgs.nixlore.dev>
+References: <184898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184899
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184898#pullrequestreview-1059453278
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as a5fe330b9efa6f602bd0e6d85d41055a7b418931.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
