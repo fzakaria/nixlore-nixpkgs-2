@@ -1,19 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 9.0.5 -> 9.0.6
-Date: Tue, 02 Aug 2022 22:39:10 +0000
-Message-ID: <184872.c1203281710@nixpkgs.nixlore.dev>
-In-Reply-To: <184872@nixpkgs.nixlore.dev>
-References: <184872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_3: mark broken on darwin
+Date: Tue, 02 Aug 2022 22:40:26 +0000
+Message-ID: <184903.merged.1659480026@nixpkgs.nixlore.dev>
+In-Reply-To: <184903@nixpkgs.nixlore.dev>
+References: <184903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184872#issuecomment-1203281710
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184903
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 184872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- grafana
+Merged into master as 601956706d88f53876f183787d1e460f6c812cb7.
