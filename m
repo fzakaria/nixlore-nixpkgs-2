@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] make-initrd-ng: use goblin instead of shelling out to patchelf and friends
-Date: Tue, 02 Aug 2022 14:46:26 +0000
-Message-ID: <183941.rc935689572@nixpkgs.nixlore.dev>
-In-Reply-To: <183941.rc935529129@nixpkgs.nixlore.dev>
-References: <183941@nixpkgs.nixlore.dev> <183941.rc935529129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] linux_xanmod, linux_xanmod_latest: update
+Date: Tue, 02 Aug 2022 14:47:46 +0000
+Message-ID: <183994.c1202731968@nixpkgs.nixlore.dev>
+In-Reply-To: <183994@nixpkgs.nixlore.dev>
+References: <183994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183941#discussion_r935689572
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183994#issuecomment-1202731968
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/kernel/make-initrd-ng-tool.nix b/pkgs/build-support/kernel/make-initrd-ng-tool.nix
-> @@ -7,10 +7,11 @@ rustPlatform.buildRustPackage {
->    src = ./make-initrd-ng;
->    cargoLock.lockFile = ./make-initrd-ng/Cargo.lock;
->  
-> -  nativeBuildInputs = [ makeWrapper ];
-> +  passthru.updateScript = ./make-initrd-ng/update.sh;
-
-Oh, really. Didn't know that.
+Does lttng-modules build on mainline 5.19?
