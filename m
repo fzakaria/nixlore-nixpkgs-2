@@ -1,27 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "cransom" <cransom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-cm-push: init at 0.10.3
-Date: Tue, 02 Aug 2022 19:56:41 +0000
-Message-ID: <183946.rc935974449@nixpkgs.nixlore.dev>
-In-Reply-To: <183946.rc934161518@nixpkgs.nixlore.dev>
-References: <183946@nixpkgs.nixlore.dev> <183946.rc934161518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blink1-tool: 2.2.0 -> 2.3.0
+Date: Tue, 02 Aug 2022 21:10:09 +0000
+Message-ID: <183589.c1203217423@nixpkgs.nixlore.dev>
+In-Reply-To: <183589@nixpkgs.nixlore.dev>
+References: <183589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183946#discussion_r935974449
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183589#issuecomment-1203217423
+X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-cm-push.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-cm-push.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-trTCDlwwru4wzFh4KW+sPqaU5ckcnmhG3wBZ4Ni1B8Y=";
-> +    leaveDotGit = true;
-> +    postFetch = ''
-> +      cd $out
-> +      git rev-parse HEAD > $out/COMMIT
-> +      find "$out" -name .git -print0 | xargs -0 rm -rf
-> +    '';
-
-Apparently, these flags are not even required because they are not used anywhere in the program.
+I fixed build failures (or rather, non-existence) under macos and incorporated the version bump into those fixes over in https://github.com/NixOS/nixpkgs/pull/184895 . I think this can be closed in favor of the other PR.
