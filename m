@@ -1,43 +1,68 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] websploit: init at 4.0.4
-Date: Tue, 02 Aug 2022 13:55:59 +0000
-Message-ID: <184832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] websploit: init at 4.0.4
+Date: Tue, 02 Aug 2022 13:56:00 +0000
+Message-ID: <184832.patch.e94399696299@nixpkgs.nixlore.dev>
+In-Reply-To: <184832@nixpkgs.nixlore.dev>
+References: <184832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184832/commits/e943996962994289694b8c31a50f9d92574ba1a8
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A high level MITM framework https://github.com/f4rih/websploit
-
-Request from #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184832
-base-commit: c2d4f0222017d28c5b22593c4ed7095c776b6a41
+ pkgs/tools/security/websploit/default.nix | 29 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/security/websploit/default.nix
+
+diff --git a/pkgs/tools/security/websploit/default.nix b/pkgs/tools/security/websploit/default.nix
+new file mode 100644
+index 000000000000..b8db06427f86
+--- /dev/null
++++ b/pkgs/tools/security/websploit/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildPythonApplication, fetchFromGitHub
++, requests, scapy }:
++
++buildPythonApplication rec {
++  pname = "websploit";
++  version = "4.0.4";
++
++  src = fetchFromGitHub {
++    owner = "f4rih";
++    repo = pname;
++    rev = version;
++    sha256 = "LpDfJmH2FbL37Fk86CAC/bxFqM035DBN6c6FPfGpaIw=";
++  };
++
++  propagatedBuildInputs = [
++    requests
++    scapy
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A high level MITM framework";
++    homepage = "https://github.com/f4rih/websploit";
++    license = licenses.mit;
++    maintainers = with maintainers; [ emilytrau ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab743a3ff934..6387bd624986 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31329,6 +31329,8 @@ with pkgs;
+ 
+   webmacs = libsForQt5.callPackage ../applications/networking/browsers/webmacs {};
+ 
++  websploit = python3Packages.callPackage ../tools/security/websploit {};
++
+   webssh = with python3Packages; toPythonApplication webssh;
+ 
+   webtorrent_desktop = callPackage ../applications/video/webtorrent_desktop {};
