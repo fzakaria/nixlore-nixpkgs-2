@@ -1,27 +1,27 @@
 From: "water-sucks" <water-sucks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lightdm-slick-greeter: init at 1.5.9
-Date: Tue, 02 Aug 2022 01:20:37 +0000
-Message-ID: <184409.rc935032420@nixpkgs.nixlore.dev>
-In-Reply-To: <184409.rc934920115@nixpkgs.nixlore.dev>
-References: <184409@nixpkgs.nixlore.dev> <184409.rc934920115@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 01:26:08 +0000
+Message-ID: <184409.rc935034483@nixpkgs.nixlore.dev>
+In-Reply-To: <184409.rc934917349@nixpkgs.nixlore.dev>
+References: <184409@nixpkgs.nixlore.dev> <184409.rc934917349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184409#discussion_r935032420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184409#discussion_r935034483
 X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix b/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/nixos/modules/services/x11/display-managers/lightdm-greeters/slick.nix b/nixos/modules/services/x11/display-managers/lightdm-greeters/slick.nix
+> @@ -0,0 +1,376 @@
 > [...]
-> +    sha256 = "sha256-UEzidH4ZWggcOWHHuAclHbbgATDBdogL99Ze0PlwRoc=";
-> +  };
 > +
-> +  nativeBuildInputs = [ pkg-config vala intltool autoreconfHook wrapGAppsHook ];
-> +  buildInputs = [ lightdm gtk3 pixman libcanberra libX11 libXext ];
+> +    environment.systemPackages = [
+> +      theme
+> +      icons
+> +      font
+> +    ];
 > +
-> +  postPatch = ''
-> +    mkdir m4
+> +    environment.etc."lightdm/slick-greeter.conf".text = ''
 
-Got it; the build was failing during the autoreconfPhase unless this directory was manually created.
+I think this is probably better, yeah, but I'm not quite sure which convention to follow, because I don't think the INI generator converts camel case to dashes?  I'll do some research and try to do this though.
