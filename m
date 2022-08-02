@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/xmonad: rename NIX_GHC env var to XMONAD_GHC
-Date: Tue, 02 Aug 2022 12:44:12 +0000
-Message-ID: <184784.c1202456760@nixpkgs.nixlore.dev>
-In-Reply-To: <184784@nixpkgs.nixlore.dev>
-References: <184784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: actually fix split BTFs
+Date: Tue, 02 Aug 2022 12:50:11 +0000
+Message-ID: <184812.c1202471017@nixpkgs.nixlore.dev>
+In-Reply-To: <184812@nixpkgs.nixlore.dev>
+References: <184812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184784#issuecomment-1202456760
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184812#issuecomment-1202471017
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test xmonad
+Thanks for your perseverance with this!  Could you explain in the commit message a little more about what this does that solves the problem?
