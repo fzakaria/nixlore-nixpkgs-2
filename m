@@ -1,12 +1,12 @@
 From: "JoshVanL" <JoshVanL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cmctl: 1.8.2 -> 1.9.1
-Date: Tue, 02 Aug 2022 11:04:02 +0000
-Message-ID: <183093.rc935427600@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 11:08:38 +0000
+Message-ID: <183093.rc935432402@nixpkgs.nixlore.dev>
 In-Reply-To: <183093.rc931021305@nixpkgs.nixlore.dev>
 References: <183093@nixpkgs.nixlore.dev> <183093.rc931021305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183093#discussion_r935427600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183093#discussion_r935432402
 X-GitHub-Login: JoshVanL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    $out/bin/cmctl completion fish > cmctl.fish
 > +    installShellCompletion cmctl.{bash,zsh,fish}
 
-So by "runtime completions" I mean CLI completions whereby suggestions are derived at runtime, rather than just the static sub-command suggestions. In `cmctl`s case, this is Kubernetes resources.
+Hmm, taking another look I understand your point now. I'm doing the same thing. 
 
-As an example, if I type the following command and press  `<TAB>`, I get suggestions for the current list of Namespaces:
-```terminal
-$ cmctl approve -n
-another-namespace   cert-manager        default             kube-node-lease     kube-public         kube-system         local-path-storage  my-namespace
-```
-This functionality was missing before this PR, and pressing `<TAB>` wouldn't show anything.
+I'll double check that it definitely wasn't working before again. I agree, your previous method is more concise.
