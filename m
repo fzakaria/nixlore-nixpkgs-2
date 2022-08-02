@@ -1,15 +1,20 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-44 -> 7.1.0-45
-Date: Tue, 02 Aug 2022 21:22:15 +0000
-Message-ID: <184861.merged.1659475335@nixpkgs.nixlore.dev>
-In-Reply-To: <184861@nixpkgs.nixlore.dev>
-References: <184861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] lpairs2: 2.1 -> 2.2
+Date: Tue, 02 Aug 2022 21:25:41 +0000
+Message-ID: <184899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184861
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184899
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15834a5105eeebc74f43596730f64254d34c56ea.
+Bot-based backport to `release-22.05`, triggered by a label in #184342.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184899
+base-commit: eff0460f141a2def4471c6438f3e368adb70df96
