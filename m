@@ -1,27 +1,19 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lightdm-slick-greeter: init at 1.5.9
-Date: Tue, 02 Aug 2022 01:26:08 +0000
-Message-ID: <184409.rc935034483@nixpkgs.nixlore.dev>
-In-Reply-To: <184409.rc934917349@nixpkgs.nixlore.dev>
-References: <184409@nixpkgs.nixlore.dev> <184409.rc934917349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixiewps: 1.2.2 -> 1.4.2
+Date: Tue, 02 Aug 2022 02:22:09 +0000
+Message-ID: <184201.c1201940559@nixpkgs.nixlore.dev>
+In-Reply-To: <184201@nixpkgs.nixlore.dev>
+References: <184201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184409#discussion_r935034483
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184201#issuecomment-1201940559
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/lightdm-greeters/slick.nix b/nixos/modules/services/x11/display-managers/lightdm-greeters/slick.nix
-> @@ -0,0 +1,376 @@
-> [...]
-> +
-> +    environment.systemPackages = [
-> +      theme
-> +      icons
-> +      font
-> +    ];
-> +
-> +    environment.etc."lightdm/slick-greeter.conf".text = ''
+Result of `nixpkgs-review pr 184201` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I think this is probably better, yeah, but I'm not quite sure which convention to follow, because I don't think the INI generator converts camel case to dashes?  I'll do some research and try to do this though.
+  1 package built:
+
+- pixiewps
