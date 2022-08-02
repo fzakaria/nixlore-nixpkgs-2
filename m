@@ -1,13 +1,13 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "water-sucks" <water-sucks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lightdm-slick-greeter: init at 1.5.9
-Date: Tue, 02 Aug 2022 00:58:55 +0000
-Message-ID: <184409.rc935024356@nixpkgs.nixlore.dev>
-In-Reply-To: <184409.patch.81e4c5cc151b@nixpkgs.nixlore.dev>
-References: <184409@nixpkgs.nixlore.dev> <184409.patch.81e4c5cc151b@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 01:01:48 +0000
+Message-ID: <184409.rc935025481@nixpkgs.nixlore.dev>
+In-Reply-To: <184409.rc935024356@nixpkgs.nixlore.dev>
+References: <184409@nixpkgs.nixlore.dev> <184409.rc935024356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184409#discussion_r935024356
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184409#discussion_r935025481
+X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  lightdm_slick_greeter = callPackage ../applications/display-managers/lightdm-slick-greeter {
 
-Not sure if `lightdm-slick-greeter` will be a better attribute name? (FYI I am renaming lightdm_gtk_greeter to lightdm-gtk-greeter in #184454)
+Yeah, I was a bit confused on whether or not I should use underscores or dashes. I'll change it to that.
