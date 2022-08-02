@@ -1,17 +1,28 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_kmymoney:_5.1.1_=E2=86=92_5.1.3?=
-Date: Tue, 02 Aug 2022 21:21:01 +0000
-Message-ID: <183973.c1203225836@nixpkgs.nixlore.dev>
-In-Reply-To: <183973@nixpkgs.nixlore.dev>
-References: <183973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plan9port: use built-in ./INSTALL
+Date: Tue, 02 Aug 2022 21:22:25 +0000
+Message-ID: <183949.rc936038073@nixpkgs.nixlore.dev>
+In-Reply-To: <183949.rc933878717@nixpkgs.nixlore.dev>
+References: <183949@nixpkgs.nixlore.dev> <183949.rc933878717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183973#issuecomment-1203225836
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183949#discussion_r936038073
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This package currently has no maintainers listed. Would you be willing to maintain it together with me, @aidalgol?
+> diff --git a/pkgs/tools/system/plan9port/default.nix b/pkgs/tools/system/plan9port/default.nix
+> @@ -19,26 +19,67 @@ stdenv.mkDerivation rec {
+> [...]
+> -    fontconfig
+> -    freetype # fontsrv wants ft2build.h
+> -    libX11
+> -    libXext
+> -    libXt
+> -    xorgproto
+> +  buildInputs = [ perl which ed ] ++ (if !stdenv.isDarwin then [
+> +    fontconfig freetype # fontsrv uses these
 
-Certainly.
+The first is understandable, the other is not.
+But OK, nihil obstat.
