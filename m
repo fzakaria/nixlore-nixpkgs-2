@@ -1,25 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dealii: init at 9.4.0
-Date: Tue, 02 Aug 2022 14:45:53 +0000
-Message-ID: <181948.rc935688900@nixpkgs.nixlore.dev>
-In-Reply-To: <181948.rc933809188@nixpkgs.nixlore.dev>
-References: <181948@nixpkgs.nixlore.dev> <181948.rc933809188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwarfs: init at 0.6.1
+Date: Tue, 02 Aug 2022 15:10:40 +0000
+Message-ID: <181723.r1058949346@nixpkgs.nixlore.dev>
+In-Reply-To: <181723@nixpkgs.nixlore.dev>
+References: <181723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181948#discussion_r935688900
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181723#pullrequestreview-1058949346
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/dealii/default.nix b/pkgs/development/libraries/science/math/dealii/default.nix
-> @@ -0,0 +1,183 @@
-> +{ lib
-> +, stdenv
-> +, fetchzip
-> +, symlinkJoin
-> +, withDebug ? false
-> +, commonCxxFlags ? ""
-> +, debugCxxFlags ? ""
+Approved.
 
-I am not super familiar with that. Best to ask on matrix or discourse.
+Yeah, let's land it. Worst case scenario we add the legacy FUSE driver later.
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
