@@ -1,27 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "JoshVanL" <JoshVanL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cmctl: 1.8.2 -> 1.9.1
-Date: Tue, 02 Aug 2022 10:49:11 +0000
-Message-ID: <183093.rc935411054@nixpkgs.nixlore.dev>
-In-Reply-To: <183093.rc931020774@nixpkgs.nixlore.dev>
-References: <183093@nixpkgs.nixlore.dev> <183093.rc931020774@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 10:49:29 +0000
+Message-ID: <183093.c1202324354@nixpkgs.nixlore.dev>
+In-Reply-To: <183093@nixpkgs.nixlore.dev>
+References: <183093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183093#discussion_r935411054
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183093#issuecomment-1202324354
+X-GitHub-Login: JoshVanL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/cmctl/default.nix b/pkgs/applications/networking/cluster/cmctl/default.nix
-> @@ -2,33 +2,49 @@
-> [...]
-> +    # See https://github.com/cert-manager/cert-manager/blob/4486c01f726f17d2790a8a563ae6bc6e98465505/make/cmctl.mk#L1
-> +    "-X" "github.com/cert-manager/cert-manager/cmd/ctl/pkg/build.name=cmctl"
-> +    "-X" "github.com/cert-manager/cert-manager/cmd/ctl/pkg/build/commands.registerCompletion=true"
-> +  ];
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
-> +  # Ensure we capture runtime completions by calling `completion` subcommand.
+> I gave you feedback 4 times. I haven't heard from you on any of them.
+For example, you are using Go style indentation instead of Nix indentation (nixpkgs-fmt).
+Or, shell completion is it really not working? I asked. No answer. Note, that you are changing code that I'm not sure is the problem you pointed out. So I want to confirm that.
+If you just do what I said (4 things), I think we are good to go.
 
-This comment is not necessary.
+Hi @superherointj, sorry- I can't see any of that review from my side. It might be a case that that the GitHub review is still pending and needs to be "submitted"?
