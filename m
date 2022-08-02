@@ -1,43 +1,35 @@
-From: "benjajaja" <benjajaja@users.noreply.github.com>
+From: =?utf-8?q?Benjamin_Gro=C3=9Fe?= <ste3ls@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pista: init at 0.1.5-unstable-2023-02-20
-Date: Tue, 02 Aug 2022 08:02:09 +0000
-Message-ID: <184768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add benjajaja
+Date: Tue, 02 Aug 2022 08:02:10 +0000
+Message-ID: <184768.patch.9784d3de4445@nixpkgs.nixlore.dev>
+In-Reply-To: <184768@nixpkgs.nixlore.dev>
+References: <184768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184768/commits/9784d3de44456c4e52eab95630cefe3304481dd3
 X-GitHub-Login: benjajaja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a simple {bash, zsh} prompt for programmers
-
-###### Description of changes
-
-https://github.com/nerdypepper/pista
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184768
-base-commit: 61d815a20bdb9fd827c379de088a345aa8adfc60
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 07ca0ab81436..09ca9070b3ce 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2474,6 +2474,12 @@
+     github = "benhiemer";
+     githubId = 16649926;
+   };
++  benjajaja = {
++    email = "ste3ls@gmail.com";
++    github = "benjajaja";
++    githubId = 310215;
++    name = "Benjamin Große";
++  };
+   benjaminedwardwebb = {
+     name = "Ben Webb";
+     email = "benjaminedwardwebb@gmail.com";
