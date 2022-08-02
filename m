@@ -1,22 +1,30 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cudatoolkit_11_7: init at 11.7.0
-Date: Tue, 02 Aug 2022 14:23:18 +0000
-Message-ID: <179912.rc935661753@nixpkgs.nixlore.dev>
-In-Reply-To: <179912.rc935031093@nixpkgs.nixlore.dev>
-References: <179912@nixpkgs.nixlore.dev> <179912.rc935031093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] spidermonkey: update to 102 and fix build under macOS
+Date: Tue, 02 Aug 2022 14:47:42 +0000
+Message-ID: <179822.rc935691129@nixpkgs.nixlore.dev>
+In-Reply-To: <179822.rc913254300@nixpkgs.nixlore.dev>
+References: <179822@nixpkgs.nixlore.dev> <179822.rc913254300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179912#discussion_r935661753
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179822#discussion_r935691129
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/cuda/cuda-samples/extension.nix b/pkgs/test/cuda/cuda-samples/extension.nix
-> @@ -11,6 +11,7 @@ final: prev: let
->      "11.4" = "082dkk5y34wyvjgj2p5j1d00rk8xaxb9z0mhvz16bd469r1bw2qk";
->      "11.5" = "sha256-AKRZbke0K59lakhTi8dX2cR2aBuWPZkiQxyKaZTvHrI=";
->      "11.6" = "sha256-AsLNmAplfuQbXg9zt09tXAuFJ524EtTYsQuUlV1tPkE=";
-> +    "11.7" = prev.lib.fakeSha256;
+> diff --git a/pkgs/development/interpreters/spidermonkey/common.nix b/pkgs/development/interpreters/spidermonkey/common.nix
+> @@ -51,16 +54,24 @@ stdenv.mkDerivation (finalAttrs: rec {
+>    ] ++ lib.optionals (lib.versionOlder version "91") [
+>      autoconf213
+>      yasm
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    xcbuild
+> +    libobjc
+> +    libiconv
 
-see https://github.com/NVIDIA/cuda-samples/pull/133
+I think this is the last open thread.
+
+```suggestion
+    libobjc
+```
+libiconv is already in buildInputs. Can we move libobjc, too?
