@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pulseaudio: add darwin support
-Date: Tue, 02 Aug 2022 21:11:32 +0000
-Message-ID: <184329.c1203218440@nixpkgs.nixlore.dev>
-In-Reply-To: <184329@nixpkgs.nixlore.dev>
-References: <184329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lpairs2: 2.1 -> 2.2
+Date: Tue, 02 Aug 2022 21:19:21 +0000
+Message-ID: <184342.merged.1659475161@nixpkgs.nixlore.dev>
+In-Reply-To: <184342@nixpkgs.nixlore.dev>
+References: <184342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184329#issuecomment-1203218440
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184342
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I will, just like what I'm doing for [Wayland](https://gitlab.freedesktop.org/wayland/wayland/-/merge_requests/254). Still, [the PR of the first patch](https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/merge_requests/654) seems to be stale.
+Merged into master as f4b6bcc8e3db92d9eb90ef1afc7b86805fb52e6b.
