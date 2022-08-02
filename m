@@ -1,27 +1,19 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/sftpgo: init, nixos/tests/sftpgo: init
-Date: Tue, 02 Aug 2022 07:33:02 +0000
-Message-ID: <184586.rc935212539@nixpkgs.nixlore.dev>
-In-Reply-To: <184586.rc934917286@nixpkgs.nixlore.dev>
-References: <184586@nixpkgs.nixlore.dev> <184586.rc934917286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidy-viewer: 1.4.6 -> 1.4.9
+Date: Tue, 02 Aug 2022 07:35:47 +0000
+Message-ID: <184740.r1058258982@nixpkgs.nixlore.dev>
+In-Reply-To: <184740@nixpkgs.nixlore.dev>
+References: <184740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184586#discussion_r935212539
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184740#pullrequestreview-1058258982
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/sftpgo.nix b/nixos/modules/services/web-apps/sftpgo.nix
-> @@ -0,0 +1,370 @@
-> [...]
-> +
-> +      environment =
-> +        recursiveUpdate (mapAttrs (name: mkDefault) {
-> +          SFTPGO_CONFIG_FILE = configFile;
-> +          SFTPGO_LOG_FILE_PATH = ""; # log to journal
-> +        }) (optionalAttrs (cfg.loadDataFile != null) {
-> +          SFTPGO_LOADDATA_FROM = cfg.loadDataFile;
-> +        });
+Changes requested.
 
-No complaints when running the test, seems fine.
+there is a bunch of tags with small workflow/doc updates up until 1.4.27, but the latest version in both Cargo.toml and the changelog is 1.4.6
+
+the 1.4.9 version might be from repology by a third-party aur package, while the homebrew package maintained by the author is still 1.4.6
