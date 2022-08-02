@@ -1,23 +1,20 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-full: remove
-Date: Tue, 02 Aug 2022 09:08:41 +0000
-Message-ID: <184649.rc935307579@nixpkgs.nixlore.dev>
-In-Reply-To: <184649.patch.bc2976aa0511@nixpkgs.nixlore.dev>
-References: <184649@nixpkgs.nixlore.dev> <184649.patch.bc2976aa0511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdcv: 0.5.3 -> 0.5.4
+Date: Tue, 02 Aug 2022 09:11:02 +0000
+Message-ID: <184672.c1202225097@nixpkgs.nixlore.dev>
+In-Reply-To: <184672@nixpkgs.nixlore.dev>
+References: <184672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184649#discussion_r935307579
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184672#issuecomment-1202225097
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
-> @@ -39,7 +39,7 @@ jobs:
->  
->              Check that all providers build with:
->              ```
-> -            @ofborg build terraform-full
-> +            @ofborg build terraform.full
-
-How about `@ofborg build terraform-providers`, would that not work?
+nixpkg-review went fine:
+```
+2 packages built:
+koreader sdcv
+```
+`koreader` which depends on `sdcv` is working well. `sdcv` version 0.5.4 looks like a minor bug fix release with some improvements. LGTM
