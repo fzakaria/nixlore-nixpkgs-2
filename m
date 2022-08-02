@@ -1,23 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/console: detect unicode properly
-Date: Tue, 02 Aug 2022 12:14:41 +0000
-Message-ID: <183904.rc935506674@nixpkgs.nixlore.dev>
-In-Reply-To: <183904.rc935502120@nixpkgs.nixlore.dev>
-References: <183904@nixpkgs.nixlore.dev> <183904.rc935502120@nixpkgs.nixlore.dev>
+Date: Tue, 02 Aug 2022 12:14:46 +0000
+Message-ID: <183904.rc935506789@nixpkgs.nixlore.dev>
+In-Reply-To: <183904.rc935501848@nixpkgs.nixlore.dev>
+References: <183904@nixpkgs.nixlore.dev> <183904.rc935501848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183904#discussion_r935506674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183904#discussion_r935506789
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
-> @@ -130,7 +138,7 @@ in
->      })
+> @@ -8,14 +8,22 @@ let
+> [...]
+> +    LOCALE_ARCHIVE=${config.i18n.glibcLocales}/lib/locale/locale-archive \
+> +    LANG=${config.i18n.defaultLocale} \
+> +    locale -k identification-codeset | grep -i UTF-8 \
+> +  '';
 >  
->      (mkIf setVconsole (mkMerge [
-> -      { environment.systemPackages = [ pkgs.kbd ];
-> +      { environment.systemPackages = [ pkgs.kbd pkgs.locale ];
+>    optimizedKeymap = pkgs.runCommand "keymap" {
+> -    nativeBuildInputs = [ pkgs.buildPackages.kbd ];
+> +    nativeBuildInputs = [ pkgs.buildPackages.kbd pkgs.buildPackages.locale ];
 
 Done.
