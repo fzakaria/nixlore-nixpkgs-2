@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.82.0.403 -> 8.86.0.407
-Date: Tue, 02 Aug 2022 11:47:22 +0000
-Message-ID: <184716.merged.1659440842@nixpkgs.nixlore.dev>
-In-Reply-To: <184716@nixpkgs.nixlore.dev>
-References: <184716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.protobuf: init at 0.4.0
+Date: Tue, 02 Aug 2022 11:54:29 +0000
+Message-ID: <184637.c1202386934@nixpkgs.nixlore.dev>
+In-Reply-To: <184637@nixpkgs.nixlore.dev>
+References: <184637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184716
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184637#issuecomment-1202386934
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 636ce83b6093ff259f9a1d7bee7e870377ea016c.
+> Does the update script accept parameters to only generate expressions for new packages?
+
+Unlike the vim updater, I dont think it's that smart yet. The way you did is my preferred one. I am bit surprised you didn't need any other dependencies ? other than that ok. Are there some tests you could run ?
