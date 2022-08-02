@@ -1,27 +1,19 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iaito: 5.7.0 -> 5.7.2
-Date: Tue, 02 Aug 2022 06:40:48 +0000
-Message-ID: <184625.rc935170557@nixpkgs.nixlore.dev>
-In-Reply-To: <184625.patch.cf885915b321@nixpkgs.nixlore.dev>
-References: <184625@nixpkgs.nixlore.dev> <184625.patch.cf885915b321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_18: 1.18.4 -> 1.18.5
+Date: Tue, 02 Aug 2022 06:42:02 +0000
+Message-ID: <184617.c1202081226@nixpkgs.nixlore.dev>
+In-Reply-To: <184617@nixpkgs.nixlore.dev>
+References: <184617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184625#discussion_r935170557
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184617#issuecomment-1202081226
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/iaito/default.nix b/pkgs/tools/security/iaito/default.nix
-> @@ -1,44 +1,52 @@
-> [...]
-> -    install -Dm755 build/iaito $out/bin/iaito
-> -    install -Dm644 $src/src/org.radare.iaito.appdata.xml $out/share/metainfo/org.radare.iaito.appdata.xml
-> -    install -Dm644 $src/src/org.radare.iaito.desktop $out/share/applications/org.radare.iaito.desktop
-> -    install -Dm644 $src/src/img/iaito-o.svg $out/share/pixmaps/iaito-o.svg
-> +    install -m755 -Dt $out/bin iaito
-> +    install -m644 -Dt $out/share/applications $src/src/org.radare.iaito.desktop
-> +    install -m644 -Dt $out/share/pixmaps $src/src/img/iaito-o.svg
-> +    install -m644 -Dt $out/share/metainfo $src/src/org.radare.iaito.appdata.xml
+@SuperSandro2000 really, please test your builds locally, against the branch it's targeting. This should have shown up quite early, as the patch removed in https://github.com/NixOS/nixpkgs/pull/184644 failed to apply in this version of the PR.
 
-Is there a reason the order of these invocations were changed? (Seems like it would be easier to just copy and paste the args on the same line they were on.) The diff *may* be cleaner if they were in the same order they were in, but I'm not sure. This *really* doesn't matter, just something I noticed and figured I'd mention it.
+Also, it wouldn't have hurt to leave this PR up for review for more than 3 hours, to actually give more people time to look at it.
+
+The nix code also had a comment stating this should be dropped with the next bump containing the patch.
