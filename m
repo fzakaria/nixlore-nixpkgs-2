@@ -1,41 +1,57 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tpm2-pytss: add missing pyyaml dependency
-Date: Tue, 02 Aug 2022 01:50:17 +0000
-Message-ID: <184684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tpm2-pytss: add missing pyyaml dependency
+Date: Tue, 02 Aug 2022 01:50:18 +0000
+Message-ID: <184684.patch.5d407ea92875@nixpkgs.nixlore.dev>
+In-Reply-To: <184684@nixpkgs.nixlore.dev>
+References: <184684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184684/commits/5d407ea928754b26a523d87ef79b0e4a4bd513c9
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix the build
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/184684
-base-commit: 48a6027d0862742ccbf06ba68009dee42c451eac
+ .../development/python-modules/tpm2-pytss/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tpm2-pytss/default.nix b/pkgs/development/python-modules/tpm2-pytss/default.nix
+index e3e76da73443..8f8d49d34f1a 100644
+--- a/pkgs/development/python-modules/tpm2-pytss/default.nix
++++ b/pkgs/development/python-modules/tpm2-pytss/default.nix
+@@ -6,11 +6,12 @@
+ , cffi
+ , cryptography
+ , ibm-sw-tpm2
+-, pkg-config
+-, pkgconfig
++, pkgconfig # see nativeBuildInputs
++, pkg-config # see nativeBuildInputs
+ , pycparser
+ , pytestCheckHook
+ , python
++, pyyaml
+ , setuptools-scm
+ , tpm2-tss
+ }:
+@@ -27,9 +28,8 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [
+     cffi
+-    pkgconfig
+-    # somehow propagating from pkgconfig does not work
+-    pkg-config
++    pkgconfig # this is the python module
++    pkg-config # this is the actual pkg-config tool
+     setuptools-scm
+   ];
+ 
+@@ -41,6 +41,7 @@ buildPythonPackage rec {
+     cffi
+     asn1crypto
+     cryptography
++    pyyaml
+   ];
+ 
+   # https://github.com/tpm2-software/tpm2-pytss/issues/341
