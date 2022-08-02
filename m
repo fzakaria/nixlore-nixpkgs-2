@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sptlrx: 0.2.0 -> 1.0.0
-Date: Tue, 02 Aug 2022 12:40:52 +0000
-Message-ID: <183942.merged.1659444052@nixpkgs.nixlore.dev>
-In-Reply-To: <183942@nixpkgs.nixlore.dev>
-References: <183942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 15.1.4 -> 15.2.2
+Date: Tue, 02 Aug 2022 12:54:02 +0000
+Message-ID: <183718.c1202480351@nixpkgs.nixlore.dev>
+In-Reply-To: <183718@nixpkgs.nixlore.dev>
+References: <183718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183942
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183718#issuecomment-1202480351
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a03bd844a74eea2d0bc6a42800932e9e378ec99.
+[Gitlab 15.2.2 is out](https://about.gitlab.com/releases/2022/08/01/gitlab-15-2-2-released/)
