@@ -1,138 +1,124 @@
 From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/module: add boot.initrd.osk-sdl
-Date: Tue, 02 Aug 2022 13:58:51 +0000
-Message-ID: <184833.patch.d8c928b42291@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests: init systemd-initrd-luks-osk-sdl
+Date: Tue, 02 Aug 2022 13:58:52 +0000
+Message-ID: <184833.patch.31e5449d2a17@nixpkgs.nixlore.dev>
 In-Reply-To: <184833@nixpkgs.nixlore.dev>
 References: <184833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184833/commits/d8c928b42291f5c52b142e4a4e80778847018181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184833/commits/31e5449d2a1715f8d9168a641e9223f681e6016f
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix         |  1 +
- nixos/modules/profiles/qemu-guest.nix |  2 +-
- nixos/modules/system/boot/osk-sdl.nix | 86 +++++++++++++++++++++++++++
- 3 files changed, 88 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/system/boot/osk-sdl.nix
+ nixos/tests/all-tests.nix                   |  1 +
+ nixos/tests/systemd-initrd-luks-osk-sdl.nix | 66 +++++++++++++++++++++
+ pkgs/tools/misc/osk-sdl/default.nix         |  3 +
+ 3 files changed, 70 insertions(+)
+ create mode 100644 nixos/tests/systemd-initrd-luks-osk-sdl.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 8dac67f0c308..7f0376311646 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1246,6 +1246,7 @@
-   ./system/boot/luksroot.nix
-   ./system/boot/modprobe.nix
-   ./system/boot/networkd.nix
-+  ./system/boot/osk-sdl.nix
-   ./system/boot/plymouth.nix
-   ./system/boot/resolved.nix
-   ./system/boot/shutdown.nix
-diff --git a/nixos/modules/profiles/qemu-guest.nix b/nixos/modules/profiles/qemu-guest.nix
-index 8b3df97ae0db..cf334c2cab8e 100644
---- a/nixos/modules/profiles/qemu-guest.nix
-+++ b/nixos/modules/profiles/qemu-guest.nix
-@@ -4,7 +4,7 @@
- { config, lib, ... }:
- 
- {
--  boot.initrd.availableKernelModules = [ "virtio_net" "virtio_pci" "virtio_mmio" "virtio_blk" "virtio_scsi" "9p" "9pnet_virtio" ];
-+  boot.initrd.availableKernelModules = [ "virtio_net" "virtio_pci" "virtio_mmio" "virtio_blk" "virtio_scsi" "virtio_gpu" "9p" "9pnet_virtio" ];
-   boot.initrd.kernelModules = [ "virtio_balloon" "virtio_console" "virtio_rng" ];
- 
-   boot.initrd.postDeviceCommands = lib.mkIf (!config.boot.initrd.systemd.enable)
-diff --git a/nixos/modules/system/boot/osk-sdl.nix b/nixos/modules/system/boot/osk-sdl.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 4fa102e3fd71..9bc9f4a12049 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -608,6 +608,7 @@ in {
+   systemd-initrd-btrfs-raid = handleTest ./systemd-initrd-btrfs-raid.nix {};
+   systemd-initrd-luks-fido2 = handleTest ./systemd-initrd-luks-fido2.nix {};
+   systemd-initrd-luks-keyfile = handleTest ./systemd-initrd-luks-keyfile.nix {};
++  systemd-initrd-luks-osk-sdl = handleTest ./systemd-initrd-luks-osk-sdl.nix {};
+   systemd-initrd-luks-password = handleTest ./systemd-initrd-luks-password.nix {};
+   systemd-initrd-luks-tpm2 = handleTest ./systemd-initrd-luks-tpm2.nix {};
+   systemd-initrd-modprobe = handleTest ./systemd-initrd-modprobe.nix {};
+diff --git a/nixos/tests/systemd-initrd-luks-osk-sdl.nix b/nixos/tests/systemd-initrd-luks-osk-sdl.nix
 new file mode 100644
-index 000000000000..346848ed73a4
+index 000000000000..cc3e23a3e63f
 --- /dev/null
-+++ b/nixos/modules/system/boot/osk-sdl.nix
-@@ -0,0 +1,86 @@
-+{ config, lib, pkgs, utils, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.boot.initrd.osk-sdl;
-+in
-+{
-+  options.boot.initrd.osk-sdl = {
-+    enable = mkEnableOption (lib.mdDoc "osk-sdl in initrd") // {
-+      description = lib.mdDoc ''
-+        Whether to enable the osk-sdl on-screen keyboard in initrd to unlock LUKS.
-+      '';
-+    };
++++ b/nixos/tests/systemd-initrd-luks-osk-sdl.nix
+@@ -0,0 +1,66 @@
++import ./make-test-python.nix ({ lib, pkgs, ... }: let
++  passphrase = "supersecret";
++in {
++  name = "systemd-initrd-luks-osk-sdl";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ tomfitzhenry ];
 +  };
 +
-+  config = mkIf cfg.enable {
-+    meta.maintainers = with maintainers; [ tomfitzhenry ];
-+    assertions = [
-+      {
-+        assertion = cfg.enable -> config.boot.initrd.systemd.enable;
-+        message = "boot.initrd.osk-sdl is only supported with boot.initrd.systemd.";
-+      }
-+    ];
-+    boot.initrd.availableKernelModules = [
-+      "evdev" # for entering pw
-+    ];
++  enableOCR = true;
 +
-+    boot.initrd.systemd = {
-+      storePaths = with pkgs; [
-+        dejavu_fonts
-+        gnugrep
-+        libGL
-+        mesa.drivers
-+        osk-sdl
-+        "${systemd}/lib/systemd/systemd-reply-password"
++  nodes.machine = { pkgs, ... }: {
++    virtualisation = {
++      # Make room for GL in the initrd.
++      bootPartitionSize = 250;
++      emptyDiskImages = [ 512 512 ];
++      useBootLoader = true;
++      useEFIBoot = true;
++      qemu.options = [
++        "-vga virtio"
 +      ];
-+      services = {
-+        osk-sdl-ask-password = {
-+          description = "Forward Password Requests to OSK-SDL";
-+          conflicts = [
-+            "shutdown.target"
-+            "emergency.service"
-+          ];
-+          unitConfig.DefaultDependencies = false;
-+          after = [
-+            "systemd-vconsole-setup.service"
-+          ];
-+          before = [
-+            "shutdown.target"
-+          ];
-+          script = ''
-+            mkdir -p /run/opengl-driver/
-+            cp -r ${pkgs.mesa.drivers}/* /run/opengl-driver/
++    };
++    boot.loader.systemd-boot.enable = true;
 +
-+            for file in `ls /run/systemd/ask-password/*`; do
-+              socket="$(cat "$file" | ${pkgs.gnugrep}/bin/grep "Socket=" | cut -d= -f2)"
-+              ${pkgs.osk-sdl}/bin/osk-sdl -c ${pkgs.osk-sdl}/etc/osk.conf -d x -n x -k -s | ${pkgs.systemd}/lib/systemd/systemd-reply-password 1 "$socket"
-+            done
-+          '';
-+        };
-+      };
++    environment.systemPackages = with pkgs; [ cryptsetup ];
++    boot.initrd = {
++      systemd.enable = true;
++      osk-sdl.enable = true;
++    };
 +
-+      paths = {
-+        osk-sdl-ask-password = {
-+          description = "Forward Password Requests to OSK-SDL";
-+          conflicts = [
-+            "shutdown.target"
-+            "emergency.service"
-+          ];
-+          unitConfig.DefaultDependencies = false;
-+          before = [
-+            "shutdown.target"
-+            "paths.target"
-+            "cryptsetup.target"
-+          ];
-+          wantedBy = [ "sysinit.target" ];
-+          pathConfig = {
-+            DirectoryNotEmpty = "/run/systemd/ask-password";
-+            MakeDirectory = true;
-+          };
-+        };
++    specialisation.boot-luks.configuration = {
++      boot.initrd.luks.devices = lib.mkVMOverride {
++        # We have two disks and only type one password - key reuse is in place
++        cryptroot.device = "/dev/vdc";
++        cryptroot2.device = "/dev/vdd";
 +      };
++      virtualisation.bootDevice = "/dev/mapper/cryptroot";
 +    };
 +  };
-+}
++
++  testScript = ''
++    # Create encrypted volume
++    machine.wait_for_unit("multi-user.target")
++    machine.succeed("echo -n ${passphrase} | cryptsetup luksFormat -q --iter-time=1 /dev/vdc -")
++    machine.succeed("echo -n ${passphrase} | cryptsetup luksFormat -q --iter-time=1 /dev/vdd -")
++
++    # Boot from the encrypted disk
++    machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-luks.conf")
++    machine.succeed("sync")
++    machine.crash()
++
++    # Boot and decrypt the disk
++    machine.start()
++    import time
++    machine.wait_for_text("Enter disk decryption passphrase")
++    machine.screenshot("prompt")
++    for c in "${passphrase}":
++        machine.send_chars(c)
++        time.sleep(1)
++    machine.screenshot("pw")
++    machine.send_chars("\n")
++    machine.wait_for_unit("multi-user.target")
++
++    assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount")
++
++  '';
++})
+diff --git a/pkgs/tools/misc/osk-sdl/default.nix b/pkgs/tools/misc/osk-sdl/default.nix
+index efb790c42d4e..78177ac6ecc6 100644
+--- a/pkgs/tools/misc/osk-sdl/default.nix
++++ b/pkgs/tools/misc/osk-sdl/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, nixosTests
+ , stdenv
+ , cryptsetup
+ , dejavu_fonts
+@@ -41,6 +42,8 @@ stdenv.mkDerivation rec {
+     SDL2_ttf
+   ];
+ 
++  passthru.tests = nixosTests.systemd-initrd-luks-osk-sdl;
++
+   meta = with lib; {
+     description = "SDL2 On-screen Keyboard";
+     homepage = "https://gitlab.com/postmarketOS/osk-sdl";
