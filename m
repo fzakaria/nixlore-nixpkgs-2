@@ -1,43 +1,48 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] mixxx: 2.3.2 -> 2.3.3
-Date: Wed, 03 Aug 2022 21:56:47 +0000
-Message-ID: <185066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mixxx: 2.3.2 -> 2.3.3
+Date: Wed, 03 Aug 2022 21:56:48 +0000
+Message-ID: <185066.patch.dd0dce34e973@nixpkgs.nixlore.dev>
+In-Reply-To: <185066@nixpkgs.nixlore.dev>
+References: <185066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185066/commits/dd0dce34e973b900478759cdaf849c2b84de4577
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.3.2 causes a weird glitch for me in the waveforms rendering on sway that makes the program practically unusable to me :(
-
-Would it be ok to backport this release? @cillianderoiste @bfortz
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 42a4a464414cef2f3ecf9cba7ba93c6981626882)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185066
-base-commit: a620cb32fefe5f833cc75e215900a5167a644e50
+ pkgs/applications/audio/mixxx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
+index 8b1acc9d0bcb..ce12b239e5ac 100644
+--- a/pkgs/applications/audio/mixxx/default.nix
++++ b/pkgs/applications/audio/mixxx/default.nix
+@@ -53,13 +53,13 @@
+ 
+ mkDerivation rec {
+   pname = "mixxx";
+-  version = "2.3.2";
++  version = "2.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "mixxxdj";
+     repo = "mixxx";
+     rev = version;
+-    sha256 = "sha256-EnOO5OGcaIITqfF9gpGktarzYOx128C1M2VmYNzdRsA=";
++    sha256 = "sha256-NRtrEobdJMFgDXrEeb2t1zeVN8pQP7+pda2DSU/yNX8=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+@@ -117,7 +117,7 @@ mkDerivation rec {
+ 
+   # mixxx installs udev rules to DATADIR instead of SYSCONFDIR
+   # let's disable this and install udev rules manually via postInstall
+-  # see https://github.com/mixxxdj/mixxx/blob/2.3.2/CMakeLists.txt#L1381-L1392
++  # see https://github.com/mixxxdj/mixxx/blob/2.3.3/CMakeLists.txt#L1381-L1392
+   cmakeFlags = [
+     "-DINSTALL_USER_UDEV_RULES=OFF"
+   ];
