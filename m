@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/22] python3Packages.bellows: 0.31.1 -> 0.31.2
-Date: Wed, 03 Aug 2022 16:58:16 +0000
-Message-ID: <185037.patch.1e98cfdb0a4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/22] python3Packages.bleak: 0.14.3 -> 0.15.0
+Date: Wed, 03 Aug 2022 16:58:17 +0000
+Message-ID: <185037.patch.d62812a9afeb@nixpkgs.nixlore.dev>
 In-Reply-To: <185037@nixpkgs.nixlore.dev>
 References: <185037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037/commits/1e98cfdb0a4b1031401fd8f42e1418c0efe1087d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037/commits/d62812a9afebea6243448c1dca979d9f80314bee
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bellows/default.nix | 4 ++--
+ pkgs/development/python-modules/bleak/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index f02dc42b5b13..f4414d4b93f8 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
+index a06b31b64a6d..4de005055df2 100644
+--- a/pkgs/development/python-modules/bleak/default.nix
++++ b/pkgs/development/python-modules/bleak/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "bellows";
--  version = "0.31.1";
-+  version = "0.31.2";
+   pname = "bleak";
+-  version = "0.14.3";
++  version = "0.15.0";
    format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "bellows";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-kjZL6N1VF3Rc26eB5fU1UEs9BEr4sfV4Hto6QdwqeqY=";
-+    sha256 = "sha256-CAah1Yu3gbHcqHbTM1nXAVFqGKatdUNYt881sjsCD2o=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-dg5bsegECH92JXa5uVY9Y7R9UhsWUpiOKMPLXmS2GZA=";
++    hash = "sha256-qth0iBPbY7tgSCD/0rU3CgbJwCckoN7Fb7g1EAdPzjk=";
    };
  
    propagatedBuildInputs = [
