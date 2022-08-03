@@ -1,70 +1,42 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] electron: add passthru.exec & remove bin/electron symlink on darwin
-Date: Wed, 03 Aug 2022 20:24:13 +0000
-Message-ID: <185050.patch.dcb8a8244349@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] deltachat-desktop: use electron.exec to run electron
+Date: Wed, 03 Aug 2022 20:24:14 +0000
+Message-ID: <185050.patch.caf01cfa9a4e@nixpkgs.nixlore.dev>
 In-Reply-To: <185050@nixpkgs.nixlore.dev>
 References: <185050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185050/commits/dcb8a8244349e10c29c29501584356733c24016d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185050/commits/caf01cfa9a4e7cf9a438fc067a0eb484eec43c45
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The symlink on Darwin is misleading, if you try to run electron
-through a symlink instead of the MacOS app, it will fail with:
-
-```
-GPU process isn't usable. Goodbye.
-```
-
-This change replaces the symlink with a passthru attribute that can be
-used by packages depending on electron.
 ---
- pkgs/development/tools/electron/generic.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ .../instant-messengers/deltachat-desktop/default.nix        | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/generic.nix b/pkgs/development/tools/electron/generic.nix
-index 6091fa902c77..7b3c326beb7f 100644
---- a/pkgs/development/tools/electron/generic.nix
-+++ b/pkgs/development/tools/electron/generic.nix
-@@ -72,7 +72,7 @@ let
-     ++ optionals (versionAtLeast version "17.0.0") [ libglvnd ]
-   );
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+index df97777409cd..b40b9bf5b352 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+@@ -32,10 +32,6 @@ let
+       hash = "sha256-4rpoDQ3o0WdWg/TmazTI+J0hL/MxwHcNMXWMq7GE7Tk=";
+     };
+   });
+-  electronExec = if stdenv.isDarwin then
+-    "${electron_18}/Applications/Electron.app/Contents/MacOS/Electron"
+-  else
+-    "${electron_18}/bin/electron";
+   esbuild' = esbuild.override {
+     buildGoModule = args: buildGoModule (args // rec {
+       version = "0.12.29";
+@@ -102,7 +98,7 @@ in nodePackages.deltachat-desktop.override rec {
+         $out/lib/node_modules/deltachat-desktop/html-dist/fonts
+     done
  
--  linux = {
-+  linux = finalAttrs: {
-     buildInputs = [ glib gtk3 ];
- 
-     nativeBuildInputs = [
-@@ -101,21 +101,23 @@ let
- 
-       wrapProgram $out/lib/electron/electron "''${gappsWrapperArgs[@]}"
-     '';
-+
-+    passthru.exec = "${finalAttrs.finalPackage}/bin/electron";
-   };
- 
--  darwin = {
-+  darwin = finalAttrs: {
-     nativeBuildInputs = [ unzip ];
- 
-     buildCommand = ''
-       mkdir -p $out/Applications
-       unzip $src
-       mv Electron.app $out/Applications
--      mkdir -p $out/bin
--      ln -s $out/Applications/Electron.app/Contents/MacOS/Electron $out/bin/electron
-     '';
-+
-+    passthru.exec = "${finalAttrs.finalPackage}/Applications/Electron.app/Contents/MacOS/Electron";
-   };
- in
--  stdenv.mkDerivation (
-+  stdenv.mkDerivation (finalAttrs: (
-     (common stdenv.hostPlatform) //
--    (if stdenv.isDarwin then darwin else linux)
--  )
-+    (if stdenv.isDarwin then darwin else linux) finalAttrs
-+  ))
+-    makeWrapper ${electronExec} $out/bin/deltachat \
++    makeWrapper ${electron_18.exec} $out/bin/deltachat \
+       --set LD_PRELOAD ${sqlcipher}/lib/libsqlcipher${stdenv.hostPlatform.extensions.sharedLibrary} \
+       --add-flags $out/lib/node_modules/deltachat-desktop
+   '';
