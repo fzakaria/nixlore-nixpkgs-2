@@ -1,15 +1,24 @@
 From: "matrss" <matrss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cdo: 1.9.10 -> 2.0.5 and add eccodes dependency for GRIB files
-Date: Wed, 03 Aug 2022 20:06:23 +0000
-Message-ID: <167743.c1204421398@nixpkgs.nixlore.dev>
-In-Reply-To: <167743@nixpkgs.nixlore.dev>
-References: <167743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getoptions: init at 3.3.0
+Date: Wed, 03 Aug 2022 20:14:45 +0000
+Message-ID: <167734.rc937092240@nixpkgs.nixlore.dev>
+In-Reply-To: <167734.rc928155849@nixpkgs.nixlore.dev>
+References: <167734@nixpkgs.nixlore.dev> <167734.rc928155849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167743#issuecomment-1204421398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167734#discussion_r937092240
 X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I applied the formatting suggestions. Should the default be to just run nixpkgs-fmt on it in the future? Because that would also reformat the function arguments at the top to be on separate lines.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7758,6 +7758,12 @@
+>      githubId = 1711539;
+>      name = "matklad";
+>    };
+> +  matrss = {
+> +    name = "Matthias Riße";
+> +    email = "matrss@users.noreply.github.com";
+
+Sure, I will put my primary mail address for github there for now. I might want to change that to an address on my own domain in the future though, just did not get around to setting that up yet. I assume I can just change it in the future, when I have a PR for something else anyway?
