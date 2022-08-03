@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 5.3.2679.68-1 -> 5.3.2679.70-1
-Date: Wed, 03 Aug 2022 08:17:54 +0000
-Message-ID: <182550.merged.1659514674@nixpkgs.nixlore.dev>
-In-Reply-To: <182550@nixpkgs.nixlore.dev>
-References: <182550@nixpkgs.nixlore.dev>
+Subject: Re: kmymoney fails to build
+Date: Wed, 03 Aug 2022 12:59:08 +0000
+Message-ID: <182499.closed.1659531548@nixpkgs.nixlore.dev>
+In-Reply-To: <182499@nixpkgs.nixlore.dev>
+References: <182499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182550
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182499
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68b71d9e91cf83c8b8ff6891ca284a10fb8ee832.
+Closed.
