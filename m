@@ -1,16 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PipeWire doesn't load correct default configuration
-Date: Wed, 03 Aug 2022 16:34:48 +0000
-Message-ID: <180983.c1204203696@nixpkgs.nixlore.dev>
-In-Reply-To: <180983@nixpkgs.nixlore.dev>
-References: <180983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tintin: restore, 2.02.12 -> 2.02.20, adopt
+Date: Wed, 03 Aug 2022 23:49:50 +0000
+Message-ID: <180741.merged.1659570590@nixpkgs.nixlore.dev>
+In-Reply-To: <180741@nixpkgs.nixlore.dev>
+References: <180741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180983#issuecomment-1204203696
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180741
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue on the latest `nixos-unstable`.
-cc @Kranzes
+Merged into master as 3e41e87e3103ff896b93cd8e4aad43809a10e699.
