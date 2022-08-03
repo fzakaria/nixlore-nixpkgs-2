@@ -1,29 +1,39 @@
-From: "Bill Ewanick" <bill@ewanick.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] git-blame-ignore-revs: add meteor format commit
-Date: Wed, 03 Aug 2022 01:02:14 +0000
-Message-ID: <184931.patch.eeb746fb40d5@nixpkgs.nixlore.dev>
-In-Reply-To: <184931@nixpkgs.nixlore.dev>
-References: <184931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] the-powder-toy: expand platforms to unix
+Date: Wed, 03 Aug 2022 01:20:49 +0000
+Message-ID: <184932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184931/commits/eeb746fb40d5a7a99ab4533385b84935a73f815e
-X-GitHub-Login: billewanick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184932
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .git-blame-ignore-revs | 3 +++
- 1 file changed, 3 insertions(+)
+###### Description of changes
 
-diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
-index 15be142ef036..9564ce907fee 100644
---- a/.git-blame-ignore-revs
-+++ b/.git-blame-ignore-revs
-@@ -36,3 +36,6 @@ d08ede042b74b8199dc748323768227b88efcf7c
- 
- # fix indentation in mk-python-derivation.nix
- d1c1a0c656ccd8bd3b25d3c4287f2d075faf3cf3
-+
-+# fix indentation in meteor default.nix
-+f76b359e4a55267ddd4e9e149e7cc13ae5cad98a
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184932
+base-commit: 12363fb6d89859a37cd7e27f85288599f13e49d9
