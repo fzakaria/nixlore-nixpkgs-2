@@ -1,104 +1,17 @@
-From: "joshvanl" <me@joshvanl.dev>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmctl: fix version encoded inside binary
-Date: Wed, 03 Aug 2022 09:13:44 +0000
-Message-ID: <184978.patch.2c2366f68134@nixpkgs.nixlore.dev>
-In-Reply-To: <184978@nixpkgs.nixlore.dev>
-References: <184978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Add anchor to Recursive attributes in `mkDerivation`
+Date: Wed, 03 Aug 2022 09:18:22 +0000
+Message-ID: <184848.r1059973240@nixpkgs.nixlore.dev>
+In-Reply-To: <184848@nixpkgs.nixlore.dev>
+References: <184848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184978/commits/2c2366f68134aa378acdd8dee7a2a18b5e01b5a1
-X-GitHub-Login: JoshVanL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184848#pullrequestreview-1059973240
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR includes the version and git revision as ld build flags to ensure
-correct version is output with the `cmctl version` command.
+Approved.
 
-Adds an `update.sh` script which can be used to update the version of
-cmctl. Will automatically fetch the latest semvar release of cmctl, and
-update hashes accordingly in `default.nix`.
-
-Signed-off-by: joshvanl <me@joshvanl.dev>
----
- .../networking/cluster/cmctl/default.nix      |  7 ++--
- .../networking/cluster/cmctl/update.sh        | 41 +++++++++++++++++++
- 2 files changed, 45 insertions(+), 3 deletions(-)
- create mode 100755 pkgs/applications/networking/cluster/cmctl/update.sh
-
-diff --git a/pkgs/applications/networking/cluster/cmctl/default.nix b/pkgs/applications/networking/cluster/cmctl/default.nix
-index 3cef6be03c46..4a990caf3b50 100644
---- a/pkgs/applications/networking/cluster/cmctl/default.nix
-+++ b/pkgs/applications/networking/cluster/cmctl/default.nix
-@@ -7,8 +7,8 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "cert-manager";
-     repo = "cert-manager";
--    rev = "v${version}";
--    hash = "sha256-Z1aJ18X4mfJPlCPBC7QgfdX5Tk4+PK8mYoJZhGwz9ec=";
-+    rev = "4486c01f726f17d2790a8a563ae6bc6e98465505";
-+    sha256 = "1rzm6dn88nc2c8kayg1y9r7gkmbx42s0ph93ji7z56gqqpbqjmk7";
-   };
- 
-   vendorSha256 = "sha256-45+tZZAEHaLdTN1NQCueJVTx5x2IanwDl+Y9MELqdBE=";
-@@ -19,6 +19,8 @@ buildGoModule rec {
-     "-s" "-w"
-     "-X github.com/cert-manager/cert-manager/cmd/ctl/pkg/build.name=cmctl"
-     "-X github.com/cert-manager/cert-manager/cmd/ctl/pkg/build/commands.registerCompletion=true"
-+    "-X github.com/cert-manager/cert-manager/pkg/util.AppVersion=v${version}"
-+    "-X github.com/cert-manager/cert-manager/pkg/util.AppGitCommit=${src.rev}"
-   ];
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -49,4 +51,3 @@ buildGoModule rec {
-     maintainers = with maintainers; [ joshvanl superherointj ];
-   };
- }
--
-diff --git a/pkgs/applications/networking/cluster/cmctl/update.sh b/pkgs/applications/networking/cluster/cmctl/update.sh
-new file mode 100755
-index 000000000000..70b088a6880a
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/cmctl/update.sh
-@@ -0,0 +1,41 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl gnugrep gnused jq
-+
-+set -x -eu -o pipefail
-+
-+NIXPKGS_PATH="$(git rev-parse --show-toplevel)"
-+CMCTL_PATH="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
-+
-+OLD_VERSION="$(nix-instantiate --eval -E "with import $NIXPKGS_PATH {}; cmctl.version or (builtins.parseDrvName cmctl.name).version" | tr -d '"')"
-+LATEST_TAG="$(curl -s ${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} "https://api.github.com/repos/cert-manager/cert-manager/releases" | jq '.[].tag_name' --raw-output | sed '/-/d' | sort --version-sort -r | head -n 1)"
-+LATEST_VERSION="${LATEST_TAG:1}"
-+
-+if [ ! "$OLD_VERSION" = "$LATEST_VERSION" ]; then
-+    SHA256=$(nix-prefetch-url --quiet --unpack https://github.com/cert-manager/cert-manager/archive/refs/tags/${LATEST_TAG}.tar.gz)
-+    TAG_SHA=$(curl -s ${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""}  "https://api.github.com/repos/cert-manager/cert-manager/git/ref/tags/${LATEST_TAG}" | jq -r '.object.sha')
-+    TAG_COMMIT_SHA=$(curl -s ${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} "https://api.github.com/repos/cert-manager/cert-manager/git/tags/${TAG_SHA}" | jq '.object.sha' --raw-output)
-+
-+    setKV () {
-+        sed -i "s|$1 = \".*\"|$1 = \"${2:-}\"|" "${CMCTL_PATH}/default.nix"
-+    }
-+
-+    setKV version ${LATEST_VERSION}
-+    setKV sha256 "${SHA256}"
-+    setKV rev ${TAG_COMMIT_SHA}
-+    setKV vendorSha256 "0000000000000000000000000000000000000000000000000000" # The same as lib.fakeSha256
-+
-+    set +e
-+    VENDOR_SHA256=$(nix-build --no-out-link -A cmctl $NIXPKGS_PATH 2>&1 >/dev/null | grep "got:" | cut -d':' -f2 | sed 's| ||g')
-+    set -e
-+
-+    if [ -n "${VENDOR_SHA256:-}" ]; then
-+        setKV vendorSha256 ${VENDOR_SHA256}
-+    else
-+        echo "Update failed. VENDOR_SHA256 is empty."
-+        exit 1
-+    fi
-+
-+    echo "updated cmctl to $LATEST_VERSION, please commit changes."
-+else
-+    echo "cmctl is already up-to-date at $OLD_VERSION"
-+fi
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
