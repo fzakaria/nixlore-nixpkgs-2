@@ -1,29 +1,41 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wasmedge: init at 0.10.1
-Date: Wed, 03 Aug 2022 14:26:32 +0000
-Message-ID: <184801.rc936734138@nixpkgs.nixlore.dev>
-In-Reply-To: <184801.rc935581005@nixpkgs.nixlore.dev>
-References: <184801@nixpkgs.nixlore.dev> <184801.rc935581005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] WIP: Try using bats for running lib/tests/modules.sh
+Date: Wed, 03 Aug 2022 14:33:20 +0000
+Message-ID: <185022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184801#discussion_r936734138
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185022
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/wasmedge/default.nix b/pkgs/development/tools/wasmedge/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [cmake lld boost gtest spdlog];
-> +
-> +  cmakeFlags = [
-> +    "-DCMAKE_BUILD_TYPE=Release"
-> +    "-DWASMEDGE_BUILD_TESTS=OFF" # Tests are downloaded using git
-> +    "-DWASMEDGE_BUILD_AOT_RUNTIME=OFF" # Fails otherwise
+###### Description of changes
 
-I just gave LLVM 11 a try and it worked! I did not think about it before since their manual has LLVM 12, so I tried 12,13, and 14.
+This is an initial attempt at using [bats](https://github.com/bats-core/bats-core) to run `lib/tests/modules.sh` (but hopefully more in the future). By using bats we don't have to hand-roll our testing setup, it can take care of things like capturing exit status, command output, counting and reporting test failures. It also allows easily restructuring tests into a directory structure instead of having them all in a single file. It can also give names to tests.
 
-Please squash the commit if everything looks fine.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185022
+base-commit: 2ed56501045e00827c377090a6dc7446b024ed98
