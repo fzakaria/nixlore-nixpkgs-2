@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustPlatform.importCargoLock fails with git dependencies of the same package and version
-Date: Wed, 03 Aug 2022 20:58:52 +0000
-Message-ID: <183344.c1204476861@nixpkgs.nixlore.dev>
-In-Reply-To: <183344@nixpkgs.nixlore.dev>
-References: <183344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixxx: 2.3.2 -> 2.3.3
+Date: Wed, 03 Aug 2022 21:18:37 +0000
+Message-ID: <183539.merged.1659561517@nixpkgs.nixlore.dev>
+In-Reply-To: <183539@nixpkgs.nixlore.dev>
+References: <183539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183344#issuecomment-1204476861
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183539
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran into the same issue.
+Merged into master as 42a4a464414cef2f3ecf9cba7ba93c6981626882.
