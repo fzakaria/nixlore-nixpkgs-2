@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/22] python3Packages.bleak: 0.14.3 -> 0.15.0
-Date: Wed, 03 Aug 2022 16:58:17 +0000
-Message-ID: <185037.patch.d62812a9afeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/22] python3Packages.meteoalertapi: 0.2.0 -> 0.3.0
+Date: Wed, 03 Aug 2022 16:58:18 +0000
+Message-ID: <185037.patch.7f30a40199d9@nixpkgs.nixlore.dev>
 In-Reply-To: <185037@nixpkgs.nixlore.dev>
 References: <185037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037/commits/d62812a9afebea6243448c1dca979d9f80314bee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037/commits/7f30a40199d9d51ee16c4cf8c248bc7ca7a14f42
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bleak/default.nix | 4 ++--
+ pkgs/development/python-modules/meteoalertapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
-index a06b31b64a6d..4de005055df2 100644
---- a/pkgs/development/python-modules/bleak/default.nix
-+++ b/pkgs/development/python-modules/bleak/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/meteoalertapi/default.nix b/pkgs/development/python-modules/meteoalertapi/default.nix
+index 555059f5683f..c6f39a4fb29d 100644
+--- a/pkgs/development/python-modules/meteoalertapi/default.nix
++++ b/pkgs/development/python-modules/meteoalertapi/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "bleak";
--  version = "0.14.3";
-+  version = "0.15.0";
-   format = "setuptools";
- 
+   pname = "meteoalertapi";
+-  version = "0.2.0";
++  version = "0.3.0";
    disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-dg5bsegECH92JXa5uVY9Y7R9UhsWUpiOKMPLXmS2GZA=";
-+    hash = "sha256-qth0iBPbY7tgSCD/0rU3CgbJwCckoN7Fb7g1EAdPzjk=";
+   src = fetchFromGitHub {
+     owner = "rolfberkenbosch";
+     repo = "meteoalert-api";
+     rev = "v${version}";
+-    sha256 = "sha256-EdHqWEkE/uUtz/xjV4k4NvNvtPPU4sJjHGwUM7J+HWs=";
++    sha256 = "sha256-uB2nza9fj7vOWixL4WEQX1N3i2Y80zQPM3x1+gRtg+w=";
    };
  
    propagatedBuildInputs = [
