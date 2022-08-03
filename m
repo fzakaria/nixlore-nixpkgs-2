@@ -1,17 +1,31 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: woodpecker-cli: fails to find certs
-Date: Wed, 03 Aug 2022 22:17:49 +0000
-Message-ID: <184875.c1204541373@nixpkgs.nixlore.dev>
-In-Reply-To: <184875@nixpkgs.nixlore.dev>
-References: <184875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wasmedge: init at 0.10.1
+Date: Wed, 03 Aug 2022 22:19:19 +0000
+Message-ID: <184801.rc937183417@nixpkgs.nixlore.dev>
+In-Reply-To: <184801.patch.05c3fc6793df@nixpkgs.nixlore.dev>
+References: <184801@nixpkgs.nixlore.dev> <184801.patch.05c3fc6793df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184875#issuecomment-1204541373
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184801#discussion_r937183417
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait, here's something I didn't notice:
+> diff --git a/pkgs/development/tools/wasmedge/default.nix b/pkgs/development/tools/wasmedge/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +, fetchFromGitHub
+> +, llvmPackages
+> +, boost
+> +, cmake
+> +, gtest
+> +, spdlog
+> +}:
+> +llvmPackages.stdenv.mkDerivation rec {
 
-@abeforgit @ambroisie Are the commands actually *failing*, or is it just logging the error? From my understanding of the code, the function they're unconditionally calling to log the error doesn't exit after doing so.
+```suggestion
+}:
+
+llvmPackages.stdenv.mkDerivation rec {
+```
