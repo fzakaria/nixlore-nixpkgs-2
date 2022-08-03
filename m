@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-watcom-*: bump v2, improve bin meta, passthru.prettyName for wrapper
-Date: Wed, 03 Aug 2022 21:58:52 +0000
-Message-ID: <185026.c1204528841@nixpkgs.nixlore.dev>
-In-Reply-To: <185026@nixpkgs.nixlore.dev>
-References: <185026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectx: unpin go 1.17
+Date: Wed, 03 Aug 2022 21:59:46 +0000
+Message-ID: <184919.rc937172802@nixpkgs.nixlore.dev>
+In-Reply-To: <184919.rc936112408@nixpkgs.nixlore.dev>
+References: <184919@nixpkgs.nixlore.dev> <184919.rc936112408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185026#issuecomment-1204528841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184919#discussion_r937172802
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks better now
+> diff --git a/pkgs/development/tools/kubectx/default.nix b/pkgs/development/tools/kubectx/default.nix
+> @@ -11,7 +11,11 @@ buildGoModule rec {
+>      sha256 = "sha256-WY0zFt76mvdzk/s2Rzqys8n+DVw6qg7V6Y8JncOUVCM=";
+>    };
+>  
+> -  vendorSha256 = "sha256-4sQaqC0BOsDfWH3cHy2EMQNMq6qiAcbV+RwxCdcSxsg=";
+> +  patches = [
+> +    ./bump-golang-x-sys.patch
+
+I don't know, I leave that to the maintainer
