@@ -1,15 +1,15 @@
 From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.NetMQTTSimple: init at 1.26
-Date: Wed, 03 Aug 2022 09:35:01 +0000
-Message-ID: <184033.merged.1659519301@nixpkgs.nixlore.dev>
-In-Reply-To: <184033@nixpkgs.nixlore.dev>
-References: <184033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tpm2-pytss: propagate setuptools-scm, fixes build of tpm2-pkcs11
+Date: Wed, 03 Aug 2022 10:02:10 +0000
+Message-ID: <183798.c1203742486@nixpkgs.nixlore.dev>
+In-Reply-To: <183798@nixpkgs.nixlore.dev>
+References: <183798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183798#issuecomment-1203742486
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac43c444780a80e789fd14fe2114acd4a3b5cf9d.
+The missing pyyaml dependency was fixed by https://github.com/NixOS/nixpkgs/pull/184684
