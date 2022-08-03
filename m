@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matrss" <matrss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchelfUnstable: unstable-2022-02-21 -> unstable-2022-03-26
-Date: Fri, 29 Jul 2022 15:07:38 +0000
-Message-ID: <167627.closed.1659107258@nixpkgs.nixlore.dev>
-In-Reply-To: <167627@nixpkgs.nixlore.dev>
-References: <167627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cdo: 1.9.10 -> 2.0.5 and add eccodes dependency for GRIB files
+Date: Wed, 03 Aug 2022 20:06:23 +0000
+Message-ID: <167743.c1204421398@nixpkgs.nixlore.dev>
+In-Reply-To: <167743@nixpkgs.nixlore.dev>
+References: <167743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167627
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167743#issuecomment-1204421398
+X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I applied the formatting suggestions. Should the default be to just run nixpkgs-fmt on it in the future? Because that would also reformat the function arguments at the top to be on separate lines.
