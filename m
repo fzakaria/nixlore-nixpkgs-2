@@ -1,24 +1,27 @@
 From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oddjob: init at 0.34.7
-Date: Wed, 03 Aug 2022 06:23:47 +0000
-Message-ID: <181366.rc936278974@nixpkgs.nixlore.dev>
-In-Reply-To: <181366.rc934035685@nixpkgs.nixlore.dev>
-References: <181366@nixpkgs.nixlore.dev> <181366.rc934035685@nixpkgs.nixlore.dev>
+Date: Wed, 03 Aug 2022 06:24:00 +0000
+Message-ID: <181366.rc936279109@nixpkgs.nixlore.dev>
+In-Reply-To: <181366.rc934035848@nixpkgs.nixlore.dev>
+References: <181366@nixpkgs.nixlore.dev> <181366.rc934035848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181366#discussion_r936278974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181366#discussion_r936279109
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/admin/oddjobd.nix b/nixos/modules/services/admin/oddjobd.nix
-> @@ -0,0 +1,36 @@
-> +{ config, pkgs, lib, ... }:
+> diff --git a/pkgs/os-specific/linux/oddjob/default.nix b/pkgs/os-specific/linux/oddjob/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  postConfigure = ''
+> +    substituteInPlace src/oddjobd.c --replace "globals.selinux_enabled" "FALSE"
+> +  '';
 > +
-> +with lib;
-> +
-> +let
-> +  pkg = pkgs.oddjob;
+> +  meta = with lib; {
+> +    description = "Odd Job Daemon";
+> +    homepage = "https://pagure.io/oddjob";
+> +    changelog = "https://pagure.io/oddjob/blob/master/f/ChangeLog";
 
-What other package would be used? Or do you mean for overrides?
+The changelog link?
