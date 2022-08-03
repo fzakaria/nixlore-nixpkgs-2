@@ -1,16 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_latest: 5.18.15 -> 5.19
-Date: Wed, 03 Aug 2022 05:57:13 +0000
-Message-ID: <184505.c1203516482@nixpkgs.nixlore.dev>
-In-Reply-To: <184505@nixpkgs.nixlore.dev>
-References: <184505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ytt: 0.41.1 -> 0.42.0
+Date: Wed, 03 Aug 2022 07:29:55 +0000
+Message-ID: <184154.c1203588772@nixpkgs.nixlore.dev>
+In-Reply-To: <184154@nixpkgs.nixlore.dev>
+References: <184154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184505#issuecomment-1203516482
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184154#issuecomment-1203588772
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] `linux-libre` is broken: https://hydra.nixos.org/build/186093689#tabs-summary
-(I see you co-maintain it explicitly)
+Result of `nixpkgs-review pr 184154` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ytt
