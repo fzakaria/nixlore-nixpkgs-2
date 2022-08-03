@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidd: 1.17.2 -> 1.18.1
-Date: Fri, 29 Jul 2022 15:17:33 +0000
-Message-ID: <174920.closed.1659107853@nixpkgs.nixlore.dev>
-In-Reply-To: <174920@nixpkgs.nixlore.dev>
-References: <174920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] mangohud: 0.6.5 -> 0.6.7-1
+Date: Wed, 03 Aug 2022 02:33:22 +0000
+Message-ID: <174822.c1203414559@nixpkgs.nixlore.dev>
+In-Reply-To: <174822@nixpkgs.nixlore.dev>
+References: <174822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174920
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174822#issuecomment-1203414559
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm good with merging this! The issue Atemu was running into wasn't related to MangoHud, but pressure-vessel.
