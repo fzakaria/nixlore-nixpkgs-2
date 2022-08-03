@@ -1,15 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plenary.nvim is outdated
-Date: Wed, 03 Aug 2022 00:58:31 +0000
-Message-ID: <183304.c1203364218@nixpkgs.nixlore.dev>
-In-Reply-To: <183304@nixpkgs.nixlore.dev>
-References: <183304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debootstrap: 1.0.126 -> 1.0.127
+Date: Wed, 03 Aug 2022 03:26:16 +0000
+Message-ID: <183217.merged.1659497176@nixpkgs.nixlore.dev>
+In-Reply-To: <183217@nixpkgs.nixlore.dev>
+References: <183217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183304#issuecomment-1203364218
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183217
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this can be closed once plenary is updated in nixpkgs.
+Merged into master as e13d40a81bdaf9302f853a8e8aabc46a8ad7bdd7.
