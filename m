@@ -1,44 +1,68 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-exploit-suggester: init at unstable-2022-04-01
-Date: Wed, 03 Aug 2022 16:19:20 +0000
-Message-ID: <185034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-exploit-suggester: init at unstable-2022-04-01
+Date: Wed, 03 Aug 2022 16:19:21 +0000
+Message-ID: <185034.patch.2e9e84cc2583@nixpkgs.nixlore.dev>
+In-Reply-To: <185034@nixpkgs.nixlore.dev>
+References: <185034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185034/commits/2e9e84cc2583ff45b0b0d5b1a65b0d8a765a11f7
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Tool designed to assist in detecting security deficiencies for given Linux kernel/Linux-based machine
-https://github.com/mzet-/linux-exploit-suggester
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185034
-base-commit: 81094ccd6a0aa13ed176c815a60c4e25b49f072d
+ .../linux-exploit-suggester/default.nix       | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/security/linux-exploit-suggester/default.nix
+
+diff --git a/pkgs/tools/security/linux-exploit-suggester/default.nix b/pkgs/tools/security/linux-exploit-suggester/default.nix
+new file mode 100644
+index 000000000000..9744c416bb74
+--- /dev/null
++++ b/pkgs/tools/security/linux-exploit-suggester/default.nix
+@@ -0,0 +1,29 @@
++{ lib, stdenvNoCC, fetchFromGitHub }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "linux-exploit-suggester";
++  version = "unstable-2022-04-01";
++
++  src = fetchFromGitHub {
++    owner = "mzet-";
++    repo = pname;
++    rev = "54a5c01497d6655be88f6262ccad5bc5a5e4f4ec";
++    sha256 = "v0Q8O+aaXEqwWAwGP/u5Nkm4DzM6nM11GI4XbK2PeWM=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 linux-exploit-suggester.sh $out/bin/${pname}
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Tool designed to assist in detecting security deficiencies for given Linux kernel/Linux-based machine";
++    homepage = "https://github.com/mzet-/linux-exploit-suggester";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ emilytrau ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b942c9368456..bcef1ade8756 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8430,6 +8430,8 @@ with pkgs;
+ 
+   limesurvey = callPackage ../servers/limesurvey { };
+ 
++  linux-exploit-suggester = callPackage ../tools/security/linux-exploit-suggester { };
++
+   linuxquota = callPackage ../tools/misc/linuxquota { };
+ 
+   liquidctl = with python3Packages; toPythonApplication liquidctl;
