@@ -1,1087 +1,1035 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] nixos/*: replace </para><para> with double linebreaks
-Date: Wed, 03 Aug 2022 21:04:31 +0000
-Message-ID: <185056.patch.694d5b19d30b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] nixos/*: replace <code> in option docs with <literal>
+Date: Wed, 03 Aug 2022 21:04:32 +0000
+Message-ID: <185056.patch.16102dce2fba@nixpkgs.nixlore.dev>
 In-Reply-To: <185056@nixpkgs.nixlore.dev>
 References: <185056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185056/commits/694d5b19d30bf66687b42fb77f43ea7cd1002a62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185056/commits/16102dce2fbad670bd47dd75c860a8daa5fe47ad
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-our xslt already replaces double line breaks with a paragraph close and
-reopen. not using explicit para tags lets nix-doc-munge convert more
-descriptions losslessly.
+markdown can't represent the difference without another extension and
+both the html manual and the manpage render them the same, so keeping the
+distinction is not very useful on its own. with the distinction removed
+we can automatically convert many options that use <code> tags to markdown.
 
-only whitespace changes to generated documents, except for two
-strongswan options gaining paragraph two breaks they arguably should've
-had anyway.
+the manpage remains unchanged, html manual does not render
+differently (but class names on code tags do change from "code" to "literal").
 ---
- nixos/modules/hardware/logitech.nix           |  3 +-
- nixos/modules/installer/cd-dvd/iso-image.nix  |  2 +-
- nixos/modules/programs/firejail.nix           |  3 +-
- nixos/modules/services/databases/neo4j.nix    | 45 ++++------
- nixos/modules/services/databases/pgmanage.nix |  4 +-
- nixos/modules/services/hardware/lcd.nix       |  9 +-
- .../services/matrix/appservice-discord.nix    |  6 --
- .../services/matrix/mautrix-facebook.nix      |  2 -
- .../services/matrix/mautrix-telegram.nix      |  2 -
- nixos/modules/services/misc/autorandr.nix     |  4 +-
- nixos/modules/services/misc/bees.nix          |  9 +-
- nixos/modules/services/misc/nix-daemon.nix    |  6 +-
- nixos/modules/services/misc/zoneminder.nix    |  4 +-
- nixos/modules/services/monitoring/netdata.nix |  4 +-
- .../services/networking/networkmanager.nix    |  5 +-
- .../modules/services/networking/ntp/ntpd.nix  |  9 +-
- .../modules/services/networking/ssh/sshd.nix  |  9 +-
- .../strongswan-swanctl/param-constructors.nix |  3 +-
- .../strongswan-swanctl/swanctl-params.nix     | 90 +++++++++----------
- .../services/networking/znc/default.nix       | 21 ++---
- .../services/networking/znc/options.nix       |  3 +-
- .../services/x11/desktop-managers/plasma5.nix |  3 +-
- nixos/modules/system/activation/top-level.nix |  2 +-
- .../modules/system/boot/loader/grub/grub.nix  | 12 +--
- nixos/modules/system/boot/systemd/logind.nix  |  2 -
- .../tasks/scsi-link-power-management.nix      |  2 +-
- 26 files changed, 105 insertions(+), 159 deletions(-)
+ nixos/modules/config/resolvconf.nix           |  4 +-
+ nixos/modules/config/shells-environment.nix   |  2 +-
+ nixos/modules/config/system-environment.nix   |  4 +-
+ nixos/modules/config/users-groups.nix         |  6 +--
+ nixos/modules/misc/nixpkgs.nix                | 44 +++++++++----------
+ nixos/modules/programs/adb.nix                |  2 +-
+ nixos/modules/programs/firejail.nix           |  2 +-
+ nixos/modules/programs/gphoto2.nix            |  2 +-
+ nixos/modules/programs/kdeconnect.nix         |  2 +-
+ nixos/modules/programs/ssh.nix                |  2 +-
+ nixos/modules/programs/turbovnc.nix           |  2 +-
+ nixos/modules/security/acme/default.nix       |  2 +-
+ nixos/modules/security/doas.nix               | 32 +++++++-------
+ nixos/modules/security/sudo.nix               | 14 +++---
+ nixos/modules/services/databases/firebird.nix |  4 +-
+ nixos/modules/services/databases/mysql.nix    |  2 +-
+ .../modules/services/databases/postgresql.nix |  2 +-
+ nixos/modules/services/mail/nullmailer.nix    |  8 ++--
+ nixos/modules/services/mail/public-inbox.nix  |  6 +--
+ nixos/modules/services/misc/autorandr.nix     |  2 +-
+ .../services/misc/sourcehut/default.nix       | 10 ++---
+ nixos/modules/services/networking/bird.nix    |  4 +-
+ .../services/networking/ghostunnel.nix        | 12 ++---
+ .../services/networking/nntp-proxy.nix        |  2 +-
+ nixos/modules/services/networking/nsd.nix     |  2 +-
+ .../services/networking/openconnect.nix       | 10 ++---
+ .../modules/services/networking/yggdrasil.nix |  8 ++--
+ .../modules/services/torrent/transmission.nix |  6 +--
+ nixos/modules/services/web-apps/bookstack.nix |  4 +-
+ nixos/modules/services/web-apps/mastodon.nix  | 26 +++++------
+ nixos/modules/services/web-apps/nextcloud.nix |  4 +-
+ nixos/modules/services/web-apps/snipe-it.nix  |  4 +-
+ .../modules/virtualisation/podman/default.nix |  2 +-
+ .../virtualisation/podman/network-socket.nix  |  2 +-
+ 34 files changed, 120 insertions(+), 120 deletions(-)
 
-diff --git a/nixos/modules/hardware/logitech.nix b/nixos/modules/hardware/logitech.nix
-index 2e3a71c04158..1c3556320e39 100644
---- a/nixos/modules/hardware/logitech.nix
-+++ b/nixos/modules/hardware/logitech.nix
-@@ -34,8 +34,7 @@ in
-         default = [ "0a07" "c222" "c225" "c227" "c251" ];
+diff --git a/nixos/modules/config/resolvconf.nix b/nixos/modules/config/resolvconf.nix
+index cdc40d2c810b..ef291ce5aaf1 100644
+--- a/nixos/modules/config/resolvconf.nix
++++ b/nixos/modules/config/resolvconf.nix
+@@ -84,8 +84,8 @@ in
+         type = types.bool;
+         default = true;
          description = ''
-           List of USB device ids supported by g15daemon.
--          </para>
--          <para>
-+
-           You most likely do not need to change this.
+-          Enable the <code>edns0</code> option in <filename>resolv.conf</filename>. With
+-          that option set, <code>glibc</code> supports use of the extension mechanisms for
++          Enable the <literal>edns0</literal> option in <filename>resolv.conf</filename>. With
++          that option set, <literal>glibc</literal> supports use of the extension mechanisms for
+           DNS (EDNS) specified in RFC 2671. The most popular user of that feature is DNSSEC,
+           which does not work without it.
          '';
-       };
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index 9309fe70a861..cefe252e2e9a 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -618,7 +618,7 @@ in
-         This will be directly appended (without whitespace) to the NixOS version
-         string, like for example if it is set to <literal>XXX</literal>:
- 
--        <para><literal>NixOS 99.99-pre666XXX</literal></para>
-+        <literal>NixOS 99.99-pre666XXX</literal>
+diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+index 660b2e1fa4bf..3dc202327c2d 100644
+--- a/nixos/modules/config/shells-environment.nix
++++ b/nixos/modules/config/shells-environment.nix
+@@ -113,7 +113,7 @@ in
+         An attribute set that maps aliases (the top level attribute names in
+         this option) to command strings or directly to build outputs. The
+         aliases are added to all users' shells.
+-        Aliases mapped to <code>null</code> are ignored.
++        Aliases mapped to <literal>null</literal> are ignored.
+       '';
+       type = with types; attrsOf (nullOr (either str path));
+     };
+diff --git a/nixos/modules/config/system-environment.nix b/nixos/modules/config/system-environment.nix
+index d2a66b8d932d..a299fdceaf1c 100644
+--- a/nixos/modules/config/system-environment.nix
++++ b/nixos/modules/config/system-environment.nix
+@@ -30,7 +30,7 @@ in
+         Also, these variables are merged into
+         <xref linkend="opt-environment.variables"/> and it is
+         therefore not possible to use PAM style variables such as
+-        <code>@{HOME}</code>.
++        <literal>@{HOME}</literal>.
+       '';
+       type = with types; attrsOf (either str (listOf str));
+       apply = mapAttrs (n: v: if isList v then concatStringsSep ":" v else v);
+@@ -58,7 +58,7 @@ in
+         Also, these variables are merged into
+         <xref linkend="opt-environment.profileRelativeEnvVars"/> and it is
+         therefore not possible to use PAM style variables such as
+-        <code>@{HOME}</code>.
++        <literal>@{HOME}</literal>.
        '';
      };
  
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index 466e3f6138a5..1b63dc52d6ef 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -154,8 +154,8 @@ let
+         description = ''
+           Attributes for user's entry in
+           <filename>pam_mount.conf.xml</filename>.
+-          Useful attributes might include <code>path</code>,
+-          <code>options</code>, <code>fstype</code>, and <code>server</code>.
++          Useful attributes might include <literal>path</literal>,
++          <literal>options</literal>, <literal>fstype</literal>, and <literal>server</literal>.
+           See <link
+           xlink:href="http://pam-mount.sourceforge.net/pam_mount.conf.5.html" />
+           for more information.
+@@ -172,7 +172,7 @@ let
+           like <literal>pkgs.bashInteractive</literal>. Don’t
+           forget to enable your shell in
+           <literal>programs</literal> if necessary,
+-          like <code>programs.zsh.enable = true;</code>.
++          like <literal>programs.zsh.enable = true;</literal>.
+         '';
+       };
+ 
+diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+index e991ff42028d..bb21e31ec979 100644
+--- a/nixos/modules/misc/nixpkgs.nix
++++ b/nixos/modules/misc/nixpkgs.nix
+@@ -119,11 +119,11 @@ in
+       example = literalExpression "import <nixpkgs> {}";
+       description = ''
+         If set, the pkgs argument to all NixOS modules is the value of
+-        this option, extended with <code>nixpkgs.overlays</code>, if
+-        that is also set. Either <code>nixpkgs.crossSystem</code> or
+-        <code>nixpkgs.localSystem</code> will be used in an assertion
++        this option, extended with <literal>nixpkgs.overlays</literal>, if
++        that is also set. Either <literal>nixpkgs.crossSystem</literal> or
++        <literal>nixpkgs.localSystem</literal> will be used in an assertion
+         to check that the NixOS and Nixpkgs architectures match. Any
+-        other options in <code>nixpkgs.*</code>, notably <code>config</code>,
++        other options in <literal>nixpkgs.*</literal>, notably <literal>config</literal>,
+         will be ignored.
+ 
+         If unset, the pkgs argument to all NixOS modules is determined
+@@ -132,18 +132,18 @@ in
+         The default value imports the Nixpkgs source files
+         relative to the location of this NixOS module, because
+         NixOS and Nixpkgs are distributed together for consistency,
+-        so the <code>nixos</code> in the default value is in fact a
+-        relative path. The <code>config</code>, <code>overlays</code>,
+-        <code>localSystem</code>, and <code>crossSystem</code> come
++        so the <literal>nixos</literal> in the default value is in fact a
++        relative path. The <literal>config</literal>, <literal>overlays</literal>,
++        <literal>localSystem</literal>, and <literal>crossSystem</literal> come
+         from this option's siblings.
+ 
+         This option can be used by applications like NixOps to increase
+         the performance of evaluation, or to create packages that depend
+         on a container that should be built with the exact same evaluation
+         of Nixpkgs, for example. Applications like this should set
+-        their default value using <code>lib.mkDefault</code>, so
++        their default value using <literal>lib.mkDefault</literal>, so
+         user-provided configuration can override it without using
+-        <code>lib</code>.
++        <literal>lib</literal>.
+ 
+         Note that using a distinct version of Nixpkgs with NixOS may
+         be an unexpected source of problems. Use this option with care.
+@@ -162,7 +162,7 @@ in
+         details, see the Nixpkgs documentation.)  It allows you to set
+         package configuration options.
+ 
+-        Ignored when <code>nixpkgs.pkgs</code> is set.
++        Ignored when <literal>nixpkgs.pkgs</literal> is set.
+       '';
+     };
+ 
+@@ -188,9 +188,9 @@ in
+         The first argument should be used for finding dependencies, and
+         the second should be used for overriding recipes.
+ 
+-        If <code>nixpkgs.pkgs</code> is set, overlays specified here
++        If <literal>nixpkgs.pkgs</literal> is set, overlays specified here
+         will be applied after the overlays that were already present
+-        in <code>nixpkgs.pkgs</code>.
++        in <literal>nixpkgs.pkgs</literal>.
+       '';
+     };
+ 
+@@ -205,9 +205,9 @@ in
+       description = ''
+         Specifies the platform where the NixOS configuration will run.
+ 
+-        To cross-compile, set also <code>nixpkgs.buildPlatform</code>.
++        To cross-compile, set also <literal>nixpkgs.buildPlatform</literal>.
+ 
+-        Ignored when <code>nixpkgs.pkgs</code> is set.
++        Ignored when <literal>nixpkgs.pkgs</literal> is set.
+       '';
+     };
+ 
+@@ -230,7 +230,7 @@ in
+         or if you're building machines, you can set this to match your
+         development system and/or build farm.
+ 
+-        Ignored when <code>nixpkgs.pkgs</code> is set.
++        Ignored when <literal>nixpkgs.pkgs</literal> is set.
+       '';
+     };
+ 
+@@ -253,7 +253,7 @@ in
+         use the old options.
+ 
+         Specifies the platform on which NixOS should be built. When
+-        <code>nixpkgs.crossSystem</code> is unset, it also specifies
++        <literal>nixpkgs.crossSystem</literal> is unset, it also specifies
+         the platform <emphasis>for</emphasis> which NixOS should be
+         built.  If this option is unset, it defaults to the platform
+         type of the machine where evaluation happens. Specifying this
+@@ -261,7 +261,7 @@ in
+         deployment, or when building virtual machines. See its
+         description in the Nixpkgs manual for more details.
+ 
+-        Ignored when <code>nixpkgs.pkgs</code> or <code>hostPlatform</code> is set.
++        Ignored when <literal>nixpkgs.pkgs</literal> or <literal>hostPlatform</literal> is set.
+       '';
+     };
+ 
+@@ -279,13 +279,13 @@ in
+ 
+         Specifies the platform for which NixOS should be
+         built. Specify this only if it is different from
+-        <code>nixpkgs.localSystem</code>, the platform
++        <literal>nixpkgs.localSystem</literal>, the platform
+         <emphasis>on</emphasis> which NixOS should be built. In other
+         words, specify this to cross-compile NixOS. Otherwise it
+         should be set as null, the default. See its description in the
+         Nixpkgs manual for more details.
+ 
+-        Ignored when <code>nixpkgs.pkgs</code> or <code>hostPlatform</code> is set.
++        Ignored when <literal>nixpkgs.pkgs</literal> or <literal>hostPlatform</literal> is set.
+       '';
+     };
+ 
+@@ -316,7 +316,7 @@ in
+         with a recently generated <literal>hardware-configuration.nix</literal>.
+ 
+         Specifies the Nix platform type on which NixOS should be built.
+-        It is better to specify <code>nixpkgs.localSystem</code> instead.
++        It is better to specify <literal>nixpkgs.localSystem</literal> instead.
+         <programlisting>
+         {
+           nixpkgs.system = ..;
+@@ -328,9 +328,9 @@ in
+           nixpkgs.localSystem.system = ..;
+         }
+         </programlisting>
+-        See <code>nixpkgs.localSystem</code> for more information.
++        See <literal>nixpkgs.localSystem</literal> for more information.
+ 
+-        Ignored when <code>nixpkgs.pkgs</code>, <code>nixpkgs.localSystem</code> or <code>nixpkgs.hostPlatform</code> is set.
++        Ignored when <literal>nixpkgs.pkgs</literal>, <literal>nixpkgs.localSystem</literal> or <literal>nixpkgs.hostPlatform</literal> is set.
+       '';
+     };
+   };
+diff --git a/nixos/modules/programs/adb.nix b/nixos/modules/programs/adb.nix
+index 9e9e37f92a87..634031939207 100644
+--- a/nixos/modules/programs/adb.nix
++++ b/nixos/modules/programs/adb.nix
+@@ -14,7 +14,7 @@ with lib;
+         description = ''
+           Whether to configure system to use Android Debug Bridge (adb).
+           To grant access to a user, it must be part of adbusers group:
+-          <code>users.users.alice.extraGroups = ["adbusers"];</code>
++          <literal>users.users.alice.extraGroups = ["adbusers"];</literal>
+         '';
+       };
+     };
 diff --git a/nixos/modules/programs/firejail.nix b/nixos/modules/programs/firejail.nix
-index 76b42168c198..e014aea626c7 100644
+index e014aea626c7..b9a0f9a69113 100644
 --- a/nixos/modules/programs/firejail.nix
 +++ b/nixos/modules/programs/firejail.nix
-@@ -71,8 +71,7 @@ in {
-       '';
-       description = ''
-         Wrap the binaries in firejail and place them in the global path.
--        </para>
--        <para>
-+
+@@ -74,7 +74,7 @@ in {
+ 
          You will get file collisions if you put the actual application binary in
          the global environment (such as by adding the application package to
-         <code>environment.systemPackages</code>), and applications started via
-diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
-index dbbb79f01ebb..ad659ccd82e8 100644
---- a/nixos/modules/services/databases/neo4j.nix
-+++ b/nixos/modules/services/databases/neo4j.nix
-@@ -145,8 +145,7 @@ in {
-         <option>directories.imports</option>. It restricts
-         access to only those files within that directory and its
-         subdirectories.
--        </para>
--        <para>
-+
-         Setting this option to <literal>false</literal> introduces
-         possible security problems.
+-        <code>environment.systemPackages</code>), and applications started via
++        <literal>environment.systemPackages</literal>), and applications started via
+         .desktop files are not wrapped if they specify the absolute path to the
+         binary.
        '';
-@@ -158,8 +157,7 @@ in {
-       description = ''
-         Default network interface to listen for incoming connections. To
-         listen for connections on all interfaces, use "0.0.0.0".
--        </para>
--        <para>
-+
-         Specifies the default IP address and address part of connector
-         specific <option>listenAddress</option> options. To bind specific
-         connectors to a specific network interfaces, specify the entire
-@@ -229,15 +227,13 @@ in {
-         default = "legacy";
-         description = ''
-           Neo4j SSL policy for BOLT traffic.
--          </para>
--          <para>
-+
-           The legacy policy is a special policy which is not defined in
-           the policy configuration section, but rather derives from
-           <option>directories.certificates</option> and
-           associated files (by default: <filename>neo4j.key</filename> and
-           <filename>neo4j.cert</filename>). Its use will be deprecated.
--          </para>
--          <para>
-+
-           Note: This connector must be configured to support/require
-           SSL/TLS for the legacy policy to actually be utilized. See
-           <option>bolt.tlsLevel</option>.
-@@ -261,13 +257,11 @@ in {
-         description = ''
-           Directory for storing certificates to be used by Neo4j for
-           TLS connections.
--          </para>
--          <para>
-+
-           When setting this directory to something other than its default,
-           ensure the directory's existence, and that read/write permissions are
-           given to the Neo4j daemon user <literal>neo4j</literal>.
--          </para>
--          <para>
-+
-           Note that changing this directory from its default will prevent
-           the directory structure required for each SSL policy from being
-           automatically generated. A policy's directory structure as defined by
-@@ -286,8 +280,7 @@ in {
-         description = ''
-           Path of the data directory. You must not configure more than one
-           Neo4j installation to use the same data directory.
--          </para>
--          <para>
-+
-           When setting this directory to something other than its default,
-           ensure the directory's existence, and that read/write permissions are
-           given to the Neo4j daemon user <literal>neo4j</literal>.
-@@ -314,8 +307,7 @@ in {
-           <literal>LOAD CSV</literal> clause. Only meaningful when
-           <option>constrainLoadCvs</option> is set to
-           <literal>true</literal>.
--          </para>
--          <para>
-+
-           When setting this directory to something other than its default,
-           ensure the directory's existence, and that read permission is
-           given to the Neo4j daemon user <literal>neo4j</literal>.
-@@ -330,8 +322,7 @@ in {
-           Path of the database plugin directory. Compiled Java JAR files that
-           contain database procedures will be loaded if they are placed in
-           this directory.
--          </para>
--          <para>
-+
-           When setting this directory to something other than its default,
-           ensure the directory's existence, and that read permission is
-           given to the Neo4j daemon user <literal>neo4j</literal>.
-@@ -388,8 +379,7 @@ in {
-         default = "legacy";
-         description = ''
-           Neo4j SSL policy for HTTPS traffic.
--          </para>
--          <para>
-+
-           The legacy policy is a special policy which is not defined in the
-           policy configuration section, but rather derives from
-           <option>directories.certificates</option> and
-@@ -422,13 +412,11 @@ in {
-               certificate. Only performed when both objects cannot be found for
-               this policy. It is recommended to turn this off again after keys
-               have been generated.
--              </para>
--              <para>
-+
-               The public certificate is required to be duplicated to the
-               directory holding trusted certificates as defined by the
-               <option>trustedDir</option> option.
--              </para>
--              <para>
-+
-               Keys should in general be generated and distributed offline by a
-               trusted certificate authority and not by utilizing this mode.
-             '';
-@@ -444,8 +432,7 @@ in {
-               option as well as <option>directories.certificates</option> are
-               left at their default. Ensure read/write permissions are given
-               to the Neo4j daemon user <literal>neo4j</literal>.
--              </para>
--              <para>
-+
-               It is also possible to override each individual
-               configuration with absolute paths. See the
-               <option>privateKey</option> and <option>publicCertificate</option>
-@@ -488,8 +475,7 @@ in {
-               for this policy to be found in the <option>baseDirectory</option>,
-               or the absolute path to the certificate file. It is mandatory
-               that a certificate can be found or generated.
--              </para>
--              <para>
-+
-               The public certificate is required to be duplicated to the
-               directory holding trusted certificates as defined by the
-               <option>trustedDir</option> option.
-@@ -545,8 +531,7 @@ in {
-               <option>directories.certificates</option> to something other than
-               their default. Ensure read/write permissions are given to the
-               Neo4j daemon user <literal>neo4j</literal>.
--              </para>
--              <para>
-+
-               The public certificate as defined by
-               <option>publicCertificate</option> is required to be duplicated
-               to this directory.
-diff --git a/nixos/modules/services/databases/pgmanage.nix b/nixos/modules/services/databases/pgmanage.nix
-index f50e7244ee11..79c958b246c7 100644
---- a/nixos/modules/services/databases/pgmanage.nix
-+++ b/nixos/modules/services/databases/pgmanage.nix
-@@ -64,10 +64,10 @@ in {
-       };
-       description = ''
-         pgmanage requires at least one PostgreSQL server be defined.
--        </para><para>
-+
-         Detailed information about PostgreSQL connection strings is available at:
-         <link xlink:href="http://www.postgresql.org/docs/current/static/libpq-connect.html"/>
--        </para><para>
-+
-         Note that you should not specify your user name or password. That
-         information will be entered on the login screen. If you specify a
-         username or password, it will be removed by pgmanage before attempting to
-diff --git a/nixos/modules/services/hardware/lcd.nix b/nixos/modules/services/hardware/lcd.nix
-index ec4b27bd8482..c817225c1f21 100644
---- a/nixos/modules/services/hardware/lcd.nix
-+++ b/nixos/modules/services/hardware/lcd.nix
-@@ -63,8 +63,7 @@ in with lib; {
-           default = false;
-           description = ''
-             Set group-write permissions on a USB device.
--            </para>
--            <para>
-+
-             A USB connected LCD panel will most likely require having its
-             permissions modified for lcdd to write to it. Enabling this option
-             sets group-write permissions on the device identified by
-@@ -72,13 +71,11 @@ in with lib; {
-             <option>services.hardware.lcd.usbPid</option>. In order to find the
-             values, you can run the <command>lsusb</command> command. Example
-             output:
--            </para>
--            <para>
-+
-             <literal>
-             Bus 005 Device 002: ID 0403:c630 Future Technology Devices International, Ltd lcd2usb interface
-             </literal>
--            </para>
--            <para>
-+
-             In this case the vendor id is 0403 and the product id is c630.
-           '';
-         };
-diff --git a/nixos/modules/services/matrix/appservice-discord.nix b/nixos/modules/services/matrix/appservice-discord.nix
-index fa55b3c5de70..65ad96a3af36 100644
---- a/nixos/modules/services/matrix/appservice-discord.nix
-+++ b/nixos/modules/services/matrix/appservice-discord.nix
-@@ -42,20 +42,14 @@ in {
-         '';
-         description = ''
-           <filename>config.yaml</filename> configuration as a Nix attribute set.
--          </para>
- 
--          <para>
-           Configuration options should match those described in
-           <link xlink:href="https://github.com/Half-Shot/matrix-appservice-discord/blob/master/config/config.sample.yaml">
-           config.sample.yaml</link>.
--          </para>
- 
--          <para>
-           <option>config.bridge.domain</option> and <option>config.bridge.homeserverUrl</option>
-           should be set to match the public host name of the Matrix homeserver for webhooks and avatars to work.
--          </para>
- 
--          <para>
-           Secret tokens should be specified using <option>environmentFile</option>
-           instead of this world-readable attribute set.
-         '';
-diff --git a/nixos/modules/services/matrix/mautrix-facebook.nix b/nixos/modules/services/matrix/mautrix-facebook.nix
-index 55067abaa52a..2f91e6e0e521 100644
---- a/nixos/modules/services/matrix/mautrix-facebook.nix
-+++ b/nixos/modules/services/matrix/mautrix-facebook.nix
-@@ -80,9 +80,7 @@ in {
-           Configuration options should match those described in
-           <link xlink:href="https://github.com/mautrix/facebook/blob/master/mautrix_facebook/example-config.yaml">
-           example-config.yaml</link>.
--          </para>
- 
--          <para>
-           Secret tokens should be specified using <option>environmentFile</option>
-           instead of this world-readable attribute set.
-         '';
-diff --git a/nixos/modules/services/matrix/mautrix-telegram.nix b/nixos/modules/services/matrix/mautrix-telegram.nix
-index c6527be5263c..1d4061b8a818 100644
---- a/nixos/modules/services/matrix/mautrix-telegram.nix
-+++ b/nixos/modules/services/matrix/mautrix-telegram.nix
-@@ -83,9 +83,7 @@ in {
-           Configuration options should match those described in
-           <link xlink:href="https://github.com/tulir/mautrix-telegram/blob/master/example-config.yaml">
-           example-config.yaml</link>.
--          </para>
- 
--          <para>
-           Secret tokens should be specified using <option>environmentFile</option>
-           instead of this world-readable attribute set.
-         '';
-diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
-index 11dc915c2afa..9a0530866b58 100644
---- a/nixos/modules/services/misc/autorandr.nix
-+++ b/nixos/modules/services/misc/autorandr.nix
-@@ -154,7 +154,7 @@ let
-         });
-         description = ''
-           Output scale configuration.
--          </para><para>
-+
-           Either configure by pixels or a scaling factor. When using pixel method the
-           <citerefentry>
-             <refentrytitle>xrandr</refentrytitle>
-@@ -165,7 +165,7 @@ let
-           will be used; when using factor method the option
-           <parameter class="command">--scale</parameter>
-           will be used.
--          </para><para>
-+
-           This option is a shortcut version of the transform option and they are mutually
-           exclusive.
-         '';
-diff --git a/nixos/modules/services/misc/bees.nix b/nixos/modules/services/misc/bees.nix
-index 1b4923150266..2adc9f2a1fa6 100644
---- a/nixos/modules/services/misc/bees.nix
-+++ b/nixos/modules/services/misc/bees.nix
-@@ -17,8 +17,7 @@ let
-         not configure multiple instances for subvolumes of the same filesystem
-         (or block devices which are part of the same filesystem), but only for
-         completely independent btrfs filesystems.
--        </para>
--        <para>
-+
-         This must be in a format usable by findmnt; that could be a key=value
-         pair, or a bare path to a mount point.
-         Using bare paths will allow systemd to start the beesd service only
-@@ -31,12 +30,10 @@ let
-       default = 1024; # 1GB; default from upstream beesd script
-       description = ''
-         Hash table size in MB; must be a multiple of 16.
--        </para>
--        <para>
-+
-         A larger ratio of index size to storage size means smaller blocks of
-         duplicate content are recognized.
--        </para>
--        <para>
-+
-         If you have 1TB of data, a 4GB hash table (which is to say, a value of
-         4096) will permit 4KB extents (the smallest possible size) to be
-         recognized, whereas a value of 1024 -- creating a 1GB hash table --
-diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index c76aaaa559bf..93ff5fcfb863 100644
---- a/nixos/modules/services/misc/nix-daemon.nix
-+++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -636,12 +636,10 @@ in
-             <manvolnum>5</manvolnum>
-           </citerefentry> for avalaible options.
-           The value declared here will be translated directly to the key-value pairs Nix expects.
--          </para>
--          <para>
-+
-           You can use <command>nix-instantiate --eval --strict '&lt;nixpkgs/nixos&gt;' -A config.nix.settings</command>
-           to view the current value. By default it is empty.
--          </para>
--          <para>
-+
-           Nix configurations defined under <option>nix.*</option> will be translated and applied to this
-           option. In addition, configuration specified in <option>nix.extraOptions</option> which will be appended
-           verbatim to the resulting config file.
-diff --git a/nixos/modules/services/misc/zoneminder.nix b/nixos/modules/services/misc/zoneminder.nix
-index ab24372037e6..ef3f6c1a0fd9 100644
---- a/nixos/modules/services/misc/zoneminder.nix
-+++ b/nixos/modules/services/misc/zoneminder.nix
-@@ -68,7 +68,7 @@ in {
-     services.zoneminder = with lib; {
-       enable = lib.mkEnableOption ''
-         ZoneMinder
--        </para><para>
-+
-         If you intend to run the database locally, you should set
-         `config.services.zoneminder.database.createLocally` to true. Otherwise,
-         when set to `false` (the default), you will have to create the database
-@@ -82,8 +82,6 @@ in {
-         default = "nginx";
-         description = ''
-           The webserver to configure for the PHP frontend.
--          </para>
--          <para>
- 
-           Set it to `none` if you want to configure it yourself. PRs are welcome
-           for support for other web servers.
-diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-index 4fd07a4ba143..661b38b4c5a2 100644
---- a/nixos/modules/services/monitoring/netdata.nix
-+++ b/nixos/modules/services/monitoring/netdata.nix
-@@ -118,10 +118,10 @@ in {
-           Extra paths to add to the netdata global "plugins directory"
-           option.  Useful for when you want to include your own
-           collection scripts.
--          </para><para>
-+
-           Details about writing a custom netdata plugin are available at:
-           <link xlink:href="https://docs.netdata.cloud/collectors/plugins.d/"/>
--          </para><para>
-+
-           Cannot be combined with configText.
+diff --git a/nixos/modules/programs/gphoto2.nix b/nixos/modules/programs/gphoto2.nix
+index 93923ff3133c..373b53495f75 100644
+--- a/nixos/modules/programs/gphoto2.nix
++++ b/nixos/modules/programs/gphoto2.nix
+@@ -15,7 +15,7 @@ with lib;
+           Whether to configure system to use gphoto2.
+           To grant digital camera access to a user, the user must
+           be part of the camera group:
+-          <code>users.users.alice.extraGroups = ["camera"];</code>
++          <literal>users.users.alice.extraGroups = ["camera"];</literal>
          '';
        };
-diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index 7abdf16b1534..563892cb3655 100644
---- a/nixos/modules/services/networking/networkmanager.nix
-+++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -329,8 +329,7 @@ in {
-         default = "default";
+     };
+diff --git a/nixos/modules/programs/kdeconnect.nix b/nixos/modules/programs/kdeconnect.nix
+index aa4302404ad4..1f326c9e9219 100644
+--- a/nixos/modules/programs/kdeconnect.nix
++++ b/nixos/modules/programs/kdeconnect.nix
+@@ -8,7 +8,7 @@ with lib;
+       Note that it will open the TCP and UDP port from
+       1714 to 1764 as they are needed for it to function properly.
+       You can use the <option>package</option> to use
+-      <code>gnomeExtensions.gsconnect</code> as an alternative
++      <literal>gnomeExtensions.gsconnect</literal> as an alternative
+       implementation if you use Gnome.
+     '';
+     package = mkOption {
+diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
+index e0da6ef3b3ad..9c4a95ef22c6 100644
+--- a/nixos/modules/programs/ssh.nix
++++ b/nixos/modules/programs/ssh.nix
+@@ -95,7 +95,7 @@ in
+         default = "";
          description = ''
-           Set the DNS (<literal>resolv.conf</literal>) processing mode.
--          </para>
--          <para>
-+
-           A description of these modes can be found in the main section of
-           <link xlink:href="https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html">
-             https://developer.gnome.org/NetworkManager/stable/NetworkManager.conf.html
-@@ -390,7 +389,7 @@ in {
-         default = false;
-         description = ''
-           Enable the StrongSwan plugin.
--          </para><para>
-+
-           If you enable this option the
-           <literal>networkmanager_strongswan</literal> plugin will be added to
-           the <option>networking.networkmanager.plugins</option> option
-diff --git a/nixos/modules/services/networking/ntp/ntpd.nix b/nixos/modules/services/networking/ntp/ntpd.nix
-index 47922f5e1499..490d1619f118 100644
---- a/nixos/modules/services/networking/ntp/ntpd.nix
-+++ b/nixos/modules/services/networking/ntp/ntpd.nix
-@@ -43,8 +43,7 @@ in
-         description = ''
-           Whether to synchronise your machine's time using ntpd, as a peer in
-           the NTP network.
--          </para>
--          <para>
-+
-           Disables <literal>systemd.timesyncd</literal> if enabled.
+           Extra configuration text prepended to <filename>ssh_config</filename>. Other generated
+-          options will be added after a <code>Host *</code> pattern.
++          options will be added after a <literal>Host *</literal> pattern.
+           See <citerefentry><refentrytitle>ssh_config</refentrytitle><manvolnum>5</manvolnum></citerefentry>
+           for help.
          '';
-       };
-@@ -53,8 +52,7 @@ in
+diff --git a/nixos/modules/programs/turbovnc.nix b/nixos/modules/programs/turbovnc.nix
+index e6f8836aa367..eb09c554290f 100644
+--- a/nixos/modules/programs/turbovnc.nix
++++ b/nixos/modules/programs/turbovnc.nix
+@@ -22,7 +22,7 @@ in
+           This will enable <option>hardware.opengl.enable</option> so that OpenGL
+           programs can find Mesa's llvmpipe drivers.
+ 
+-          Setting this option to <code>false</code> does not mean that software
++          Setting this option to <literal>false</literal> does not mean that software
+           OpenGL won't work; it may still work depending on your system
+           configuration.
+ 
+diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+index 54b44dcab62b..5f4344d451c8 100644
+--- a/nixos/modules/security/acme/default.nix
++++ b/nixos/modules/security/acme/default.nix
+@@ -505,7 +505,7 @@ let
          type = types.listOf types.str;
+         inherit (defaultAndText "reloadServices" []) default defaultText;
          description = ''
-           The restriction flags to be set by default.
--          </para>
--          <para>
-+
-           The default flags prevent external hosts from using ntpd as a DDoS
-           reflector, setting system time, and querying OS/ntpd version. As
-           recommended in section 6.5.1.1.3, answer "No" of
-@@ -67,8 +65,7 @@ in
-         type = types.listOf types.str;
-         description = ''
-           The restriction flags to be set on source.
--          </para>
--          <para>
-+
-           The default flags allow peers to be added by ntpd from configured
-           pool(s), but not by other means.
+-          The list of systemd services to call <code>systemctl try-reload-or-restart</code>
++          The list of systemd services to call <literal>systemctl try-reload-or-restart</literal>
+           on.
          '';
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index c6386ed6823d..e95fe19dede3 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -300,8 +300,7 @@ in
-         ];
-         description = ''
-           Allowed key exchange algorithms
--          </para>
--          <para>
-+
-           Uses the lower bound recommended in both
-           <link xlink:href="https://stribika.github.io/2015/01/04/secure-secure-shell.html" />
-           and
-@@ -321,8 +320,7 @@ in
-         ];
-         description = ''
-           Allowed ciphers
--          </para>
--          <para>
-+
-           Defaults to recommended settings from both
-           <link xlink:href="https://stribika.github.io/2015/01/04/secure-secure-shell.html" />
-           and
-@@ -342,8 +340,7 @@ in
-         ];
-         description = ''
-           Allowed MACs
--          </para>
--          <para>
-+
-           Defaults to recommended settings from both
-           <link xlink:href="https://stribika.github.io/2015/01/04/secure-secure-shell.html" />
-           and
-diff --git a/nixos/modules/services/networking/strongswan-swanctl/param-constructors.nix b/nixos/modules/services/networking/strongswan-swanctl/param-constructors.nix
-index dfdfc50d8ae2..d5a8daf98ec6 100644
---- a/nixos/modules/services/networking/strongswan-swanctl/param-constructors.nix
-+++ b/nixos/modules/services/networking/strongswan-swanctl/param-constructors.nix
-@@ -59,7 +59,8 @@ rec {
-     if strongswanDefault == null
-     then description
-     else description + ''
--      </para><para>
-+
-+
-       StrongSwan default: <literal><![CDATA[${builtins.toJSON strongswanDefault}]]></literal>
-     '';
- 
-diff --git a/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix b/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix
-index cca61b9ce930..737d0331f195 100644
---- a/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix
-+++ b/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix
-@@ -15,14 +15,14 @@ let
-     file = mkOptionalStrParam ''
-       Absolute path to the certificate to load. Passed as-is to the daemon, so
-       it must be readable by it.
--      </para><para>
-+
-       Configure either this or <option>handle</option>, but not both, in one section.
-     '';
- 
-     handle = mkOptionalHexParam ''
-       Hex-encoded CKA_ID or handle of the certificate on a token or TPM,
-       respectively.
--      </para><para>
-+
-       Configure either this or <option>file</option>, but not both, in one section.
-     '';
- 
-@@ -40,7 +40,7 @@ in {
-     cacert = mkOptionalStrParam ''
-       The certificates may use a relative path from the swanctl
-       <literal>x509ca</literal> directory or an absolute path.
--      </para><para>
-+
-       Configure one of <option>cacert</option>,
-       <option>file</option>, or
-       <option>handle</option> per section.
-@@ -82,11 +82,11 @@ in {
-     local_addrs	= mkCommaSepListParam [] ''
-       Local address(es) to use for IKE communication. Takes
-       single IPv4/IPv6 addresses, DNS names, CIDR subnets or IP address ranges.
--      </para><para>
-+
-       As initiator, the first non-range/non-subnet is used to initiate the
-       connection from. As responder, the local destination address must match at
-       least to one of the specified addresses, subnets or ranges.
--      </para><para>
-+
-       If FQDNs are assigned they are resolved every time a configuration lookup
-       is done. If DNS resolution times out, the lookup is delayed for that time.
-     '';
-@@ -94,11 +94,11 @@ in {
-     remote_addrs = mkCommaSepListParam [] ''
-       Remote address(es) to use for IKE communication. Takes
-       single IPv4/IPv6 addresses, DNS names, CIDR subnets or IP address ranges.
--      </para><para>
-+
-       As initiator, the first non-range/non-subnet is used to initiate the
-       connection to. As responder, the initiator source address must match at
-       least to one of the specified addresses, subnets or ranges.
--      </para><para>
-+
-       If FQDNs are assigned they are resolved every time a configuration lookup
-       is done. If DNS resolution times out, the lookup is delayed for that time.
-       To initiate a connection, at least one specific address or DNS name must
-@@ -110,7 +110,7 @@ in {
-       backend is used, which is usually <literal>500</literal>. If port
-       <literal>500</literal> is used, automatic IKE port floating to port
-       <literal>4500</literal> is used to work around NAT issues.
--      </para><para>
-+
-       Using a non-default local IKE port requires support from the socket
-       backend in use (socket-dynamic).
-     '';
-@@ -126,13 +126,13 @@ in {
-       for IKE an encryption algorithm, an integrity algorithm, a pseudo random
-       function and a Diffie-Hellman group. For AEAD algorithms, instead of
-       encryption and integrity algorithms, a combined algorithm is used.
--      </para><para>
-+
-       In IKEv2, multiple algorithms of the same kind can be specified in a
-       single proposal, from which one gets selected. In IKEv1, only one
-       algorithm per kind is allowed per proposal, more algorithms get implicitly
-       stripped. Use multiple proposals to offer different algorithms
-       combinations in IKEv1.
--      </para><para>
-+
-       Algorithm keywords get separated using dashes. Multiple proposals may be
-       specified in a list. The special value <literal>default</literal> forms a
-       default proposal of supported algorithms considered safe, and is usually a
-@@ -159,7 +159,7 @@ in {
-       If the default of yes is used, Mode Config works in pull mode, where the
-       initiator actively requests a virtual IP. With no, push mode is used,
-       where the responder pushes down a virtual IP to the initiating peer.
--      </para><para>
-+
-       Push mode is currently supported for IKEv1, but not in IKEv2. It is used
-       by a few implementations only, pull mode is recommended.
-     '';
-@@ -174,7 +174,7 @@ in {
-       To enforce UDP encapsulation of ESP packets, the IKE daemon can fake the
-       NAT detection payloads. This makes the peer believe that NAT takes place
-       on the path, forcing it to encapsulate ESP packets in UDP.
--      </para><para>
-+
-       Usually this is not required, but it can help to work around connectivity
-       issues with too restrictive intermediary firewalls.
-     '';
-@@ -183,7 +183,7 @@ in {
-       Enables MOBIKE on IKEv2 connections. MOBIKE is enabled by default on IKEv2
-       connections, and allows mobility of clients and multi-homing on servers by
-       migrating active IPsec tunnels.
--      </para><para>
-+
-       Usually keeping MOBIKE enabled is unproblematic, as it is not used if the
-       peer does not indicate support for it. However, due to the design of
-       MOBIKE, IKEv2 always floats to port 4500 starting from the second
-@@ -222,7 +222,7 @@ in {
-       <listitem><para>Finally, setting the option to <literal>no</literal> will disable announcing
-       support for this feature.</para></listitem>
-       </itemizedlist>
--      </para><para>
-+
-       Note that fragmented IKE messages sent by a peer are always processed
-       irrespective of the value of this option (even when set to no).
-     '';
-@@ -284,7 +284,7 @@ in {
-     unique = mkEnumParam ["no" "never" "keep" "replace"] "no" ''
-       Connection uniqueness policy to enforce. To avoid multiple connections
-       from the same user, a uniqueness policy can be enforced.
--      </para><para>
-+
-       <itemizedlist>
-       <listitem><para>
-       The value <literal>never</literal> does never enforce such a policy, even
-@@ -306,7 +306,7 @@ in {
-       To compare connections for uniqueness, the remote IKE identity is used. If
-       EAP or XAuth authentication is involved, the EAP-Identity or XAuth
-       username is used to enforce the uniqueness policy instead.
--      </para><para>
-+
-       On initiators this setting specifies whether an INITIAL_CONTACT notify is
-       sent during IKE_AUTH if no existing connection is found with the remote
-       peer (determined by the identities of the first authentication
-@@ -320,7 +320,7 @@ in {
-       possible to actively reauthenticate as responder. The IKEv2
-       reauthentication lifetime negotiation can instruct the client to perform
-       reauthentication.
--      </para><para>
-+
-       Reauthentication is disabled by default. Enabling it usually may lead to
-       small connection interruptions, as strongSwan uses a break-before-make
-       policy with IKEv2 to avoid any conflicts with associated tunnel resources.
-@@ -330,7 +330,7 @@ in {
-       IKE rekeying refreshes key material using a Diffie-Hellman exchange, but
-       does not re-check associated credentials. It is supported in IKEv2 only,
-       IKEv1 performs a reauthentication procedure instead.
--      </para><para>
-+
-       With the default value IKE rekeying is scheduled every 4 hours, minus the
-       configured rand_time. If a reauth_time is configured, rekey_time defaults
-       to zero, disabling rekeying; explicitly set both to enforce rekeying and
-@@ -343,10 +343,10 @@ in {
-       perpetually, a maximum hard lifetime may be specified. If the IKE_SA fails
-       to rekey or reauthenticate within the specified time, the IKE_SA gets
-       closed.
--      </para><para>
-+
-       In contrast to CHILD_SA rekeying, over_time is relative in time to the
-       rekey_time and reauth_time values, as it applies to both.
--      </para><para>
-+
-       The default is 10% of the longer of <option>rekey_time</option> and
-       <option>reauth_time</option>.
-     '';
-@@ -356,7 +356,7 @@ in {
-       rekey/reauth times. To avoid having both peers initiating the rekey/reauth
-       procedure simultaneously, a random time gets subtracted from the
-       rekey/reauth times.
--      </para><para>
-+
-       The default is equal to the configured <option>over_time</option>.
-     '';
- 
-@@ -410,7 +410,7 @@ in {
-         List of certificate candidates to use for
-         authentication. The certificates may use a relative path from the
-         swanctl <literal>x509</literal> directory or an absolute path.
--        </para><para>
-+
-         The certificate used for authentication is selected based on the
-         received certificate request payloads. If no appropriate CA can be
-         located, the first certificate is used.
-@@ -426,7 +426,7 @@ in {
-         List of raw public key candidates to use for
-         authentication. The public keys may use a relative path from the swanctl
-         <literal>pubkey</literal> directory or an absolute path.
--        </para><para>
-+
-         Even though multiple local public keys could be defined in principle,
-         only the first public key in the list is used for authentication.
+       };
+diff --git a/nixos/modules/security/doas.nix b/nixos/modules/security/doas.nix
+index d4b51b406e28..2641548221a9 100644
+--- a/nixos/modules/security/doas.nix
++++ b/nixos/modules/security/doas.nix
+@@ -63,7 +63,7 @@ in
+       type = with types; bool;
+       default = true;
+       description = ''
+-        Whether users of the <code>wheel</code> group must provide a password to
++        Whether users of the <literal>wheel</literal> group must provide a password to
+         run commands as super user via <command>doas</command>.
        '';
-@@ -504,7 +504,7 @@ in {
-         authentication. This identity may differ from the IKE identity,
-         especially when EAP authentication is delegated from the IKE responder
-         to an AAA backend.
--        </para><para>
-+
-         For EAP-(T)TLS, this defines the identity for which the server must
-         provide a certificate in the TLS exchange.
+     };
+@@ -74,7 +74,7 @@ in
+         Define specific rules to be set in the
+         <filename>/etc/doas.conf</filename> file. More specific rules should
+         come after more general ones in order to yield the expected behavior.
+-        You can use <code>mkBefore</code> and/or <code>mkAfter</code> to ensure
++        You can use <literal>mkBefore</literal> and/or <literal>mkAfter</literal> to ensure
+         this is the case when configuration options are merged.
        '';
-@@ -518,7 +518,7 @@ in {
-       defines the rules how authentication is performed for the local
-       peer. Multiple rounds may be defined to use IKEv2 RFC 4739 Multiple
-       Authentication or IKEv1 XAuth.
--      </para><para>
-+
-       Each round is defined in a section having <literal>local</literal> as
-       prefix, and an optional unique suffix. To define a single authentication
-       round, the suffix may be omitted.
-@@ -620,7 +620,7 @@ in {
-         Authentication to expect from remote. See the <option>local</option>
-         section's <option>auth</option> keyword description about the details of
-         supported mechanisms.
--        </para><para>
-+
-         Since 5.4.0, to require a trustchain public key strength for the remote
-         side, specify the key type followed by the minimum strength in bits (for
-         example <literal>ecdsa-384</literal> or
-@@ -641,7 +641,7 @@ in {
-         <literal>pubkey</literal> or <literal>rsa</literal> constraints are
-         configured RSASSA-PSS signatures will only be accepted if enabled in
-         <literal>strongswan.conf</literal>(5).
--        </para><para>
-+
-         To specify trust chain constraints for EAP-(T)TLS, append a colon to the
-         EAP method, followed by the key type/size and hash algorithm as
-         discussed above (e.g. <literal>eap-tls:ecdsa-384-sha384</literal>).
-@@ -652,7 +652,7 @@ in {
-       defines the constraints how the peers must authenticate to use this
-       connection. Multiple rounds may be defined to use IKEv2 RFC 4739 Multiple
-       Authentication or IKEv1 XAuth.
--      </para><para>
-+
-       Each round is defined in a section having <literal>remote</literal> as
-       prefix, and an optional unique suffix. To define a single authentication
-       round, the suffix may be omitted.
-@@ -665,13 +665,13 @@ in {
-         Diffie-Hellman group. If a DH group is specified, CHILD_SA/Quick Mode
-         rekeying and initial negotiation uses a separate Diffie-Hellman exchange
-         using the specified group (refer to esp_proposals for details).
--        </para><para>
-+
-         In IKEv2, multiple algorithms of the same kind can be specified in a
-         single proposal, from which one gets selected. In IKEv1, only one
-         algorithm per kind is allowed per proposal, more algorithms get
-         implicitly stripped. Use multiple proposals to offer different algorithms
-         combinations in IKEv1.
--        </para><para>
-+
-         Algorithm keywords get separated using dashes. Multiple proposals may be
-         specified in a list. The special value <literal>default</literal> forms
-         a default proposal of supported algorithms considered safe, and is
-@@ -686,7 +686,7 @@ in {
-         an optional Extended Sequence Number Mode indicator. For AEAD proposals,
-         a combined mode algorithm is used instead of the separate
-         encryption/integrity algorithms.
--        </para><para>
-+
-         If a DH group is specified, CHILD_SA/Quick Mode rekeying and initial
-         negotiation use a separate Diffie-Hellman exchange using the specified
-         group. However, for IKEv2, the keys of the CHILD_SA created implicitly
-@@ -695,18 +695,18 @@ in {
-         rekeyed or is created with a separate CREATE_CHILD_SA exchange. A
-         proposal mismatch might, therefore, not immediately be noticed when the
-         SA is established, but may later cause rekeying to fail.
--        </para><para>
-+
-         Extended Sequence Number support may be indicated with the
-         <literal>esn</literal> and <literal>noesn</literal> values, both may be
-         included to indicate support for both modes. If omitted,
-         <literal>noesn</literal> is assumed.
--        </para><para>
-+
-         In IKEv2, multiple algorithms of the same kind can be specified in a
-         single proposal, from which one gets selected. In IKEv1, only one
-         algorithm per kind is allowed per proposal, more algorithms get
-         implicitly stripped. Use multiple proposals to offer different algorithms
-         combinations in IKEv1.
--        </para><para>
-+
-         Algorithm keywords get separated using dashes. Multiple proposals may be
-         specified as a list. The special value <literal>default</literal> forms
-         a default proposal of supported algorithms considered safe, and is
-@@ -729,7 +729,7 @@ in {
-         selector. The special value <literal>dynamic</literal> may be used
-         instead of a subnet definition, which gets replaced by the tunnel outer
-         address or the virtual IP, if negotiated. This is the default.
--        </para><para>
-+
-         A protocol/port selector is surrounded by opening and closing square
-         brackets. Between these brackets, a numeric or getservent(3) protocol
-         name may be specified. After the optional protocol restriction, an
-@@ -738,7 +738,7 @@ in {
-         special value <literal>opaque</literal> for RFC 4301 OPAQUE
-         selectors. Port ranges may be specified as well, none of the kernel
-         backends currently support port ranges, though.
--        </para><para>
-+
-         When IKEv1 is used only the first selector is interpreted, except if the
-         Cisco Unity extension plugin is used. This is due to a limitation of the
-         IKEv1 protocol, which only allows a single pair of selectors per
-@@ -761,7 +761,7 @@ in {
-         specified in the proposal.  To avoid rekey collisions initiated by both
-         ends simultaneously, a value in the range of <option>rand_time</option>
-         gets subtracted to form the effective soft lifetime.
--        </para><para>
-+
-         By default CHILD_SA rekeying is scheduled every hour, minus
-         <option>rand_time</option>.
-       '';
-@@ -783,11 +783,11 @@ in {
-         Number of bytes processed before initiating CHILD_SA rekeying. CHILD_SA
-         rekeying refreshes key material, optionally using a Diffie-Hellman
-         exchange if a group is specified in the proposal.
--        </para><para>
-+
-         To avoid rekey collisions initiated by both ends simultaneously, a value
-         in the range of <option>rand_bytes</option> gets subtracted to form the
-         effective soft volume limit.
--        </para><para>
-+
-         Volume based CHILD_SA rekeying is disabled by default.
-       '';
+       example = literalExpression ''
+@@ -114,7 +114,7 @@ in
+               type = with types; bool;
+               default = false;
+               description = ''
+-                If <code>true</code>, the user is not required to enter a
++                If <literal>true</literal>, the user is not required to enter a
+                 password.
+               '';
+             };
+@@ -123,7 +123,7 @@ in
+               type = with types; bool;
+               default = false;
+               description = ''
+-                If <code>true</code>, successful executions will not be logged
++                If <literal>true</literal>, successful executions will not be logged
+                 to
+                 <citerefentry><refentrytitle>syslogd</refentrytitle><manvolnum>8</manvolnum></citerefentry>.
+               '';
+@@ -133,7 +133,7 @@ in
+               type = with types; bool;
+               default = false;
+               description = ''
+-                If <code>true</code>, do not ask for a password again for some
++                If <literal>true</literal>, do not ask for a password again for some
+                 time after the user successfully authenticates.
+               '';
+             };
+@@ -142,7 +142,7 @@ in
+               type = with types; bool;
+               default = false;
+               description = ''
+-                If <code>true</code>, environment variables other than those
++                If <literal>true</literal>, environment variables other than those
+                 listed in
+                 <citerefentry><refentrytitle>doas</refentrytitle><manvolnum>1</manvolnum></citerefentry>
+                 are kept when creating the environment for the new process.
+@@ -155,15 +155,15 @@ in
+               description = ''
+                 Keep or set the specified variables. Variables may also be
+                 removed with a leading '-' or set using
+-                <code>variable=value</code>. If the first character of
+-                <code>value</code> is a '$', the value to be set is taken from
++                <literal>variable=value</literal>. If the first character of
++                <literal>value</literal> is a '$', the value to be set is taken from
+                 the existing environment variable of the indicated name. This
+                 option is processed after the default environment has been
+                 created.
  
-@@ -808,11 +808,11 @@ in {
-         Number of packets processed before initiating CHILD_SA rekeying. CHILD_SA
-         rekeying refreshes key material, optionally using a Diffie-Hellman
-         exchange if a group is specified in the proposal.
--        </para><para>
-+
-         To avoid rekey collisions initiated by both ends simultaneously, a value
-         in the range of <option>rand_packets</option> gets subtracted to form
-         the effective soft packet count limit.
--        </para><para>
-+
-         Packet count based CHILD_SA rekeying is disabled by default.
-       '';
+-                NOTE: All rules have <code>setenv { SSH_AUTH_SOCK }</code> by
+-                default. To prevent <code>SSH_AUTH_SOCK</code> from being
+-                inherited, add <code>"-SSH_AUTH_SOCK"</code> anywhere in this
++                NOTE: All rules have <literal>setenv { SSH_AUTH_SOCK }</literal> by
++                default. To prevent <literal>SSH_AUTH_SOCK</literal> from being
++                inherited, add <literal>"-SSH_AUTH_SOCK"</literal> anywhere in this
+                 list.
+               '';
+             };
+@@ -185,12 +185,12 @@ in
+               default = null;
+               description = ''
+                 Which user or group the specified command is allowed to run as.
+-                When set to <code>null</code> (the default), all users are
++                When set to <literal>null</literal> (the default), all users are
+                 allowed.
  
-@@ -821,7 +821,7 @@ in {
-         this hard packets limit is never reached, because the CHILD_SA gets
-         rekeyed before. If that fails for whatever reason, this limit closes the
-         CHILD_SA.
--        </para><para>
-+
-         The default is 10% more than <option>rekey_bytes</option>.
-       '';
+                 A user can be specified using just the username:
+-                <code>"foo"</code>. It is also possible to only allow running as
+-                a specific group with <code>":bar"</code>.
++                <literal>"foo"</literal>. It is also possible to only allow running as
++                a specific group with <literal>":bar"</literal>.
+               '';
+             };
  
-@@ -936,7 +936,7 @@ in {
-         <literal>%unique</literal> sets a unique mark on each CHILD_SA instance,
-         beyond that the value <literal>%unique-dir</literal> assigns a different
-         unique mark for each
--        </para><para>
-+
-         An additional mask may be appended to the mark, separated by
-         <literal>/</literal>. The default mask if omitted is
-         <literal>0xffffffff</literal>.
-@@ -960,7 +960,7 @@ in {
-         value <literal>%unique</literal> sets a unique mark on each CHILD_SA
-         instance, beyond that the value <literal>%unique-dir</literal> assigns a
-         different unique mark for each CHILD_SA direction (in/out).
--        </para><para>
-+
-         An additional mask may be appended to the mark, separated by
-         <literal>/</literal>. The default mask if omitted is
-         <literal>0xffffffff</literal>.
-@@ -1102,7 +1102,7 @@ in {
-         <literal>start</literal> tries to re-create the CHILD_SA.
-         </para></listitem>
-         </itemizedlist>
--        </para><para>
-+
-         <option>close_action</option> does not provide any guarantee that the
-         CHILD_SA is kept alive. It acts on explicit close messages only, but not
-         on negotiation failures. Use trap policies to reliably re-create failed
-diff --git a/nixos/modules/services/networking/znc/default.nix b/nixos/modules/services/networking/znc/default.nix
-index a98f92d2d710..42a332d6bf03 100644
---- a/nixos/modules/services/networking/znc/default.nix
-+++ b/nixos/modules/services/networking/znc/default.nix
-@@ -156,22 +156,18 @@ in
-           format ZNC expects. This is much more flexible than the legacy options
-           under <option>services.znc.confOptions.*</option>, but also can't do
-           any type checking.
--          </para>
--          <para>
-+
-           You can use <command>nix-instantiate --eval --strict '&lt;nixpkgs/nixos&gt;' -A config.services.znc.config</command>
-           to view the current value. By default it contains a listener for port
-           5000 with SSL enabled.
--          </para>
--          <para>
-+
-           Nix attributes called <literal>extraConfig</literal> will be inserted
-           verbatim into the resulting config file.
--          </para>
--          <para>
-+
-           If <option>services.znc.useLegacyConfig</option> is turned on, the
-           option values in <option>services.znc.confOptions.*</option> will be
-           gracefully be applied to this option.
--          </para>
--          <para>
-+
-           If you intend to update the configuration through this option, be sure
-           to enable <option>services.znc.mutable</option>, otherwise none of the
-           changes here will be applied after the initial deploy.
-@@ -184,8 +180,7 @@ in
-         description = ''
-           Configuration file for ZNC. It is recommended to use the
-           <option>config</option> option instead.
--          </para>
--          <para>
-+
-           Setting this option will override any auto-generated config file
-           through the <option>confOptions</option> or <option>config</option>
-           options.
-@@ -208,13 +203,11 @@ in
-           Indicates whether to allow the contents of the
-           <literal>dataDir</literal> directory to be changed by the user at
-           run-time.
--          </para>
--          <para>
-+
-           If enabled, modifications to the ZNC configuration after its initial
-           creation are not overwritten by a NixOS rebuild. If disabled, the
-           ZNC configuration is rebuilt on every NixOS rebuild.
--          </para>
--          <para>
-+
-           If the user wants to manage the ZNC service using the web admin
-           interface, this option should be enabled.
+@@ -199,7 +199,7 @@ in
+               default = null;
+               description = ''
+                 The command the user is allowed to run. When set to
+-                <code>null</code> (the default), all commands are allowed.
++                <literal>null</literal> (the default), all commands are allowed.
+ 
+                 NOTE: It is best practice to specify absolute paths. If a
+                 relative path is specified, only a restricted PATH will be
+@@ -212,7 +212,7 @@ in
+               default = null;
+               description = ''
+                 Arguments that must be provided to the command. When set to
+-                <code>[]</code>, the command must be run without any arguments.
++                <literal>[]</literal>, the command must be run without any arguments.
+               '';
+             };
+           };
+diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
+index 2e30a8915d86..c1a69aedde45 100644
+--- a/nixos/modules/security/sudo.nix
++++ b/nixos/modules/security/sudo.nix
+@@ -56,7 +56,7 @@ in
+       default = true;
+       description =
+         ''
+-          Whether users of the <code>wheel</code> group must
++          Whether users of the <literal>wheel</literal> group must
+           provide a password to run commands as super user via <command>sudo</command>.
          '';
-diff --git a/nixos/modules/services/networking/znc/options.nix b/nixos/modules/services/networking/znc/options.nix
-index 830df809155a..021fea9819a7 100644
---- a/nixos/modules/services/networking/znc/options.nix
-+++ b/nixos/modules/services/networking/znc/options.nix
-@@ -106,8 +106,7 @@ in
-           <option>services.znc.confOptions.*</option> options.
-           You can use <command>nix-instantiate --eval --strict '&lt;nixpkgs/nixos&gt;' -A config.services.znc.config</command>
-           to view the current value of the config.
--          </para>
--          <para>
-+
-           In any case, if you need more flexibility,
-           <option>services.znc.config</option> can be used to override/add to
-           all of the legacy options.
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index 0a5999923169..fcc2976cd2c1 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -172,8 +172,7 @@ in
+       };
+@@ -65,9 +65,9 @@ in
+       type = types.bool;
        default = false;
        description = ''
-         Support setting monitor brightness via DDC.
--        </para>
--        <para>
-+
-         This is not needed for controlling brightness of the internal monitor
-         of a laptop and as it is considered experimental by upstream, it is
-         disabled by default.
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 84f560691fc4..87ff1d97d8fa 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -335,7 +335,7 @@ in
+-        Only allow members of the <code>wheel</code> group to execute sudo by
++        Only allow members of the <literal>wheel</literal> group to execute sudo by
+         setting the executable's permissions accordingly.
+-        This prevents users that are not members of <code>wheel</code> from
++        This prevents users that are not members of <literal>wheel</literal> from
+         exploiting vulnerabilities in sudo such as CVE-2021-3156.
        '';
-       description = ''
-         The name of the system used in the <option>system.build.toplevel</option> derivation.
--        </para><para>
-+
-         That derivation has the following name:
-         <literal>"nixos-system-''${config.system.name}-''${config.system.nixos.label}"</literal>
-       '';
-diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-index 00ec3d237d53..1ad7cd810948 100644
---- a/nixos/modules/system/boot/loader/grub/grub.nix
-+++ b/nixos/modules/system/boot/loader/grub/grub.nix
-@@ -624,9 +624,9 @@ in
-         type = types.bool;
+     };
+@@ -142,9 +142,9 @@ in
+             description = ''
+               Under which user/group the specified command is allowed to run.
+ 
+-              A user can be specified using just the username: <code>"foo"</code>.
+-              It is also possible to specify a user/group combination using <code>"foo:bar"</code>
+-              or to only allow running as a specific group with <code>":bar"</code>.
++              A user can be specified using just the username: <literal>"foo"</literal>.
++              It is also possible to specify a user/group combination using <literal>"foo:bar"</literal>
++              or to only allow running as a specific group with <literal>":bar"</literal>.
+             '';
+           };
+ 
+@@ -159,7 +159,7 @@ in
+                   type = with types; str;
+                   description = ''
+                     A command being either just a path to a binary to allow any arguments,
+-                    the full command with arguments pre-set or with <code>""</code> used as the argument,
++                    the full command with arguments pre-set or with <literal>""</literal> used as the argument,
+                     not allowing arguments to the command at all.
+                   '';
+                 };
+diff --git a/nixos/modules/services/databases/firebird.nix b/nixos/modules/services/databases/firebird.nix
+index 3a7ebd6bbd09..a26f1ff8258f 100644
+--- a/nixos/modules/services/databases/firebird.nix
++++ b/nixos/modules/services/databases/firebird.nix
+@@ -48,8 +48,8 @@ in
+         type = types.package;
+         example = literalExpression "pkgs.firebird_3";
          description = ''
-           Whether to invoke <literal>grub-install</literal> with
--          <literal>--removable</literal>.</para>
-+          <literal>--removable</literal>.
+-          Which Firebird package to be installed: <code>pkgs.firebird_3</code>
+-          For SuperServer use override: <code>pkgs.firebird_3.override { superServer = true; };</code>
++          Which Firebird package to be installed: <literal>pkgs.firebird_3</literal>
++          For SuperServer use override: <literal>pkgs.firebird_3.override { superServer = true; };</literal>
+         '';
+       };
  
--          <para>Unless you turn this on, GRUB will install itself somewhere in
-+          Unless you turn this on, GRUB will install itself somewhere in
-           <literal>boot.loader.efi.efiSysMountPoint</literal> (exactly where
-           depends on other config variables). If you've set
-           <literal>boot.loader.efi.canTouchEfiVariables</literal> *AND* you
-@@ -637,14 +637,14 @@ in
-           NVRAM will not be modified, and your system will not find GRUB at
-           boot time. However, GRUB will still return success so you may miss
-           the warning that gets printed ("<literal>efibootmgr: EFI variables
--          are not supported on this system.</literal>").</para>
-+          are not supported on this system.</literal>").
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index b7a55900c122..1e6a6b844a37 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -211,7 +211,7 @@ in
+                 For more information on how to specify the target
+                 and on which privileges exist, see the
+                 <link xlink:href="https://mariadb.com/kb/en/library/grant/">GRANT syntax</link>.
+-                The attributes are used as <code>GRANT ''${attrName} ON ''${attrValue}</code>.
++                The attributes are used as <literal>GRANT ''${attrName} ON ''${attrValue}</literal>.
+               '';
+               example = literalExpression ''
+                 {
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index e27f4518dfad..a054a6d7a12f 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -159,7 +159,7 @@ in
+                 For more information on how to specify the target
+                 and on which privileges exist, see the
+                 <link xlink:href="https://www.postgresql.org/docs/current/sql-grant.html">GRANT syntax</link>.
+-                The attributes are used as <code>GRANT ''${attrValue} ON ''${attrName}</code>.
++                The attributes are used as <literal>GRANT ''${attrValue} ON ''${attrName}</literal>.
+               '';
+               example = literalExpression ''
+                 {
+diff --git a/nixos/modules/services/mail/nullmailer.nix b/nixos/modules/services/mail/nullmailer.nix
+index 59329667f7ad..c37001e35bfa 100644
+--- a/nixos/modules/services/mail/nullmailer.nix
++++ b/nixos/modules/services/mail/nullmailer.nix
+@@ -39,10 +39,10 @@ with lib;
+         type = types.nullOr types.str;
+         default = null;
+         description = ''
+-          Path to the <code>remotes</code> control file. This file contains a
++          Path to the <literal>remotes</literal> control file. This file contains a
+           list of remote servers to which to send each message.
  
--          <para>If you turn this feature on, GRUB will install itself in a
-+          If you turn this feature on, GRUB will install itself in a
-           special location within <literal>efiSysMountPoint</literal> (namely
-           <literal>EFI/boot/boot$arch.efi</literal>) which the firmwares
--          are hardcoded to try first, regardless of NVRAM EFI variables.</para>
-+          are hardcoded to try first, regardless of NVRAM EFI variables.
+-          See <code>man 8 nullmailer-send</code> for syntax and available
++          See <literal>man 8 nullmailer-send</literal> for syntax and available
+           options.
+         '';
+       };
+@@ -158,12 +158,12 @@ with lib;
+             contains a remote host name or address followed by an optional
+             protocol string, separated by white space.
  
--          <para>To summarize, turn this on if:
-+          To summarize, turn this on if:
-           <itemizedlist>
-             <listitem><para>You are installing NixOS and want it to boot in UEFI mode,
-             but you are currently booted in legacy mode</para></listitem>
-diff --git a/nixos/modules/system/boot/systemd/logind.nix b/nixos/modules/system/boot/systemd/logind.nix
-index cb8fc448a9ef..0df03e976947 100644
---- a/nixos/modules/system/boot/systemd/logind.nix
-+++ b/nixos/modules/system/boot/systemd/logind.nix
-@@ -33,9 +33,7 @@ in
-         terminated.  If false, the scope is "abandoned" (see
-         <link xlink:href="https://www.freedesktop.org/software/systemd/man/systemd.scope.html#">
-         systemd.scope(5)</link>), and processes are not killed.
--        </para>
+-            See <code>man 8 nullmailer-send</code> for syntax and available
++            See <literal>man 8 nullmailer-send</literal> for syntax and available
+             options.
  
--        <para>
-         See <link xlink:href="https://www.freedesktop.org/software/systemd/man/logind.conf.html#KillUserProcesses=">logind.conf(5)</link>
-         for more details.
-       '';
-diff --git a/nixos/modules/tasks/scsi-link-power-management.nix b/nixos/modules/tasks/scsi-link-power-management.nix
-index a9d987780ee1..549c35fc5b8d 100644
---- a/nixos/modules/tasks/scsi-link-power-management.nix
-+++ b/nixos/modules/tasks/scsi-link-power-management.nix
-@@ -28,7 +28,7 @@ in
+             WARNING: This is stored world-readable in the nix store. If you need
+             to specify any secret credentials here, consider using the
+-            <code>remotesFile</code> option instead.
++            <literal>remotesFile</literal> option instead.
+           '';
+         };
+ 
+diff --git a/nixos/modules/services/mail/public-inbox.nix b/nixos/modules/services/mail/public-inbox.nix
+index bb835881ba0a..6f33283b548b 100644
+--- a/nixos/modules/services/mail/public-inbox.nix
++++ b/nixos/modules/services/mail/public-inbox.nix
+@@ -26,7 +26,7 @@ let
        description = ''
-         SCSI link power management policy. The kernel default is
-         "max_performance".
--        </para><para>
-+
-         "med_power_with_dipm" is supported by kernel versions
-         4.15 and newer.
+         Listening port.
+         Beware that public-inbox uses well-known ports number to decide whether to enable TLS or not.
+-        Set to null and use <code>systemd.sockets.public-inbox-${proto}d.listenStreams</code>
++        Set to null and use <literal>systemd.sockets.public-inbox-${proto}d.listenStreams</literal>
+         if you need a more advanced listening.
        '';
+     };
+@@ -242,8 +242,8 @@ in
+         description = ''
+           Listening port or systemd's ListenStream= entry
+           to be used as a reverse proxy, eg. in nginx:
+-          <code>locations."/inbox".proxyPass = "http://unix:''${config.services.public-inbox.http.port}:/inbox";</code>
+-          Set to null and use <code>systemd.sockets.public-inbox-httpd.listenStreams</code>
++          <literal>locations."/inbox".proxyPass = "http://unix:''${config.services.public-inbox.http.port}:/inbox";</literal>
++          Set to null and use <literal>systemd.sockets.public-inbox-httpd.listenStreams</literal>
+           if you need a more advanced listening.
+         '';
+       };
+diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
+index 9a0530866b58..a77535cca49e 100644
+--- a/nixos/modules/services/misc/autorandr.nix
++++ b/nixos/modules/services/misc/autorandr.nix
+@@ -29,7 +29,7 @@ let
+         type = types.attrsOf types.str;
+         description = ''
+           Output name to EDID mapping.
+-          Use <code>autorandr --fingerprint</code> to get current setup values.
++          Use <literal>autorandr --fingerprint</literal> to get current setup values.
+         '';
+         default = { };
+       };
+diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
+index 3ff2837900ec..de04797a800c 100644
+--- a/nixos/modules/services/misc/sourcehut/default.nix
++++ b/nixos/modules/services/misc/sourcehut/default.nix
+@@ -180,7 +180,7 @@ in
+           network-key = mkOption {
+             description = ''
+               An absolute file path (which should be outside the Nix-store)
+-              to a secret key to encrypt internal messages with. Use <code>srht-keygen network</code> to
++              to a secret key to encrypt internal messages with. Use <literal>srht-keygen network</literal> to
+               generate this key. It must be consistent between all services and nodes.
+             '';
+             type = types.path;
+@@ -209,7 +209,7 @@ in
+           service-key = mkOption {
+             description = ''
+               An absolute file path (which should be outside the Nix-store)
+-              to a key used for encrypting session cookies. Use <code>srht-keygen service</code> to
++              to a key used for encrypting session cookies. Use <literal>srht-keygen service</literal> to
+               generate the service key. This must be shared between each node of the same
+               service (e.g. git1.sr.ht and git2.sr.ht), but different services may use
+               different keys. If you configure all of your services with the same
+@@ -252,8 +252,8 @@ in
+ 
+               Your PGP key information (DO NOT mix up pub and priv here)
+               You must remove the password from your secret key, if present.
+-              You can do this with <code>gpg --edit-key [key-id]</code>,
+-              then use the <code>passwd</code> command and do not enter a new password.
++              You can do this with <literal>gpg --edit-key [key-id]</literal>,
++              then use the <literal>passwd</literal> command and do not enter a new password.
+             '';
+           };
+           pgp-pubkey = mkOption {
+@@ -294,7 +294,7 @@ in
+               This should be consistent for all *.sr.ht sites,
+               as this key will be used to verify signatures
+               from other sites in your network.
+-              Use the <code>srht-keygen webhook</code> command to generate a key.
++              Use the <literal>srht-keygen webhook</literal> command to generate a key.
+             '';
+             type = types.path;
+             apply = s: "<" + toString s;
+diff --git a/nixos/modules/services/networking/bird.nix b/nixos/modules/services/networking/bird.nix
+index d409f0602289..b166209fa969 100644
+--- a/nixos/modules/services/networking/bird.nix
++++ b/nixos/modules/services/networking/bird.nix
+@@ -24,7 +24,7 @@ in
+         description = ''
+           Whether the config should be checked at build time.
+           When the config can't be checked during build time, for example when it includes
+-          other files, either disable this option or use <code>preCheckConfig</code> to create
++          other files, either disable this option or use <literal>preCheckConfig</literal> to create
+           the included files before checking.
+         '';
+       };
+@@ -36,7 +36,7 @@ in
+         '';
+         description = ''
+           Commands to execute before the config file check. The file to be checked will be
+-          available as <code>bird2.conf</code> in the current directory.
++          available as <literal>bird2.conf</literal> in the current directory.
+ 
+           Files created with this option will not be available at service runtime, only during
+           build time checking.
+diff --git a/nixos/modules/services/networking/ghostunnel.nix b/nixos/modules/services/networking/ghostunnel.nix
+index 6cac6a69b067..ce5d386edc35 100644
+--- a/nixos/modules/services/networking/ghostunnel.nix
++++ b/nixos/modules/services/networking/ghostunnel.nix
+@@ -40,9 +40,9 @@ let
+           description = ''
+             Path to keystore (combined PEM with cert/key, or PKCS12 keystore).
+ 
+-            NB: storepass is not supported because it would expose credentials via <code>/proc/*/cmdline</code>.
++            NB: storepass is not supported because it would expose credentials via <literal>/proc/*/cmdline</literal>.
+ 
+-            Specify this or <code>cert</code> and <code>key</code>.
++            Specify this or <literal>cert</literal> and <literal>key</literal>.
+           '';
+           type = types.nullOr types.str;
+           default = null;
+@@ -52,7 +52,7 @@ let
+           description = ''
+             Path to certificate (PEM with certificate chain).
+ 
+-            Not required if <code>keystore</code> is set.
++            Not required if <literal>keystore</literal> is set.
+           '';
+           type = types.nullOr types.str;
+           default = null;
+@@ -62,7 +62,7 @@ let
+           description = ''
+             Path to certificate private key (PEM with private key).
+ 
+-            Not required if <code>keystore</code> is set.
++            Not required if <literal>keystore</literal> is set.
+           '';
+           type = types.nullOr types.str;
+           default = null;
+@@ -70,7 +70,7 @@ let
+ 
+         cacert = mkOption {
+           description = ''
+-            Path to CA bundle file (PEM/X509). Uses system trust store if <code>null</code>.
++            Path to CA bundle file (PEM/X509). Uses system trust store if <literal>null</literal>.
+           '';
+           type = types.nullOr types.str;
+         };
+@@ -124,7 +124,7 @@ let
+         };
+ 
+         extraArguments = mkOption {
+-          description = "Extra arguments to pass to <code>ghostunnel server</code>";
++          description = "Extra arguments to pass to <literal>ghostunnel server</literal>";
+           type = types.separatedString " ";
+           default = "";
+         };
+diff --git a/nixos/modules/services/networking/nntp-proxy.nix b/nixos/modules/services/networking/nntp-proxy.nix
+index 618ed0a93f1d..1a776aae617b 100644
+--- a/nixos/modules/services/networking/nntp-proxy.nix
++++ b/nixos/modules/services/networking/nntp-proxy.nix
+@@ -169,7 +169,7 @@ in
+               example = "$6$GtzE7FrpE$wwuVgFYU.TZH4Rz.Snjxk9XGua89IeVwPQ/fEUD8eujr40q5Y021yhn0aNcsQ2Ifw.BLclyzvzgegopgKcneL0";
+               description = ''
+                 SHA-512 password hash (can be generated by
+-                <code>mkpasswd -m sha-512 &lt;password&gt;</code>)
++                <literal>mkpasswd -m sha-512 &lt;password&gt;</literal>)
+               '';
+             };
+ 
+diff --git a/nixos/modules/services/networking/nsd.nix b/nixos/modules/services/networking/nsd.nix
+index 1102fc85d40a..a372d3b207c4 100644
+--- a/nixos/modules/services/networking/nsd.nix
++++ b/nixos/modules/services/networking/nsd.nix
+@@ -393,7 +393,7 @@ let
+         type = types.listOf types.str;
+         default = [];
+         description = ''
+-          Format: <code>[AXFR|UDP] &lt;ip-address&gt; &lt;key-name | NOKEY&gt;</code>
++          Format: <literal>[AXFR|UDP] &lt;ip-address&gt; &lt;key-name | NOKEY&gt;</literal>
+         '';
+       };
+ 
+diff --git a/nixos/modules/services/networking/openconnect.nix b/nixos/modules/services/networking/openconnect.nix
+index c5313bb305a2..c72941459750 100644
+--- a/nixos/modules/services/networking/openconnect.nix
++++ b/nixos/modules/services/networking/openconnect.nix
+@@ -40,8 +40,8 @@ let
+       passwordFile = mkOption {
+         description = ''
+           File containing the password to authenticate with. This
+-          is passed to <code>openconnect</code> via the
+-          <code>--passwd-on-stdin</code> option.
++          is passed to <literal>openconnect</literal> via the
++          <literal>--passwd-on-stdin</literal> option.
+         '';
+         default = null;
+         example = "/var/lib/secrets/openconnect-passwd";
+@@ -66,10 +66,10 @@ let
+         description = ''
+           Extra config to be appended to the interface config. It should
+           contain long-format options as would be accepted on the command
+-          line by <code>openconnect</code>
++          line by <literal>openconnect</literal>
+           (see https://www.infradead.org/openconnect/manual.html).
+-          Non-key-value options like <code>deflate</code> can be used by
+-          declaring them as booleans, i. e. <code>deflate = true;</code>.
++          Non-key-value options like <literal>deflate</literal> can be used by
++          declaring them as booleans, i. e. <literal>deflate = true;</literal>.
+         '';
+         default = { };
+         example = {
+diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
+index 07b2e2a2daf2..e99f31b0eaa4 100644
+--- a/nixos/modules/services/networking/yggdrasil.nix
++++ b/nixos/modules/services/networking/yggdrasil.nix
+@@ -44,8 +44,8 @@ in {
+           are supplied, they will be combined, with values from
+           <option>configFile</option> taking precedence.
+ 
+-          You can use the command <code>nix-shell -p yggdrasil --run
+-          "yggdrasil -genconf"</code> to generate default
++          You can use the command <literal>nix-shell -p yggdrasil --run
++          "yggdrasil -genconf"</literal> to generate default
+           configuration values with documentation.
+         '';
+       };
+@@ -64,7 +64,7 @@ in {
+         type = types.nullOr types.str;
+         default = null;
+         example = "wheel";
+-        description = "Group to grant access to the Yggdrasil control socket. If <code>null</code>, only root can access the socket.";
++        description = "Group to grant access to the Yggdrasil control socket. If <literal>null</literal>, only root can access the socket.";
+       };
+ 
+       openMulticastPort = mkOption {
+@@ -74,7 +74,7 @@ in {
+           Whether to open the UDP port used for multicast peer
+           discovery. The NixOS firewall blocks link-local
+           communication, so in order to make local peering work you
+-          will also need to set <code>LinkLocalTCPPort</code> in your
++          will also need to set <literal>LinkLocalTCPPort</literal> in your
+           yggdrasil configuration (<option>config</option> or
+           <option>configFile</option>) to a port number other than 0,
+           and then add that port to
+diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+index 9777964386c9..1641f1ad184e 100644
+--- a/nixos/modules/services/torrent/transmission.nix
++++ b/nixos/modules/services/torrent/transmission.nix
+@@ -175,7 +175,7 @@ in
+         default = null;
+         example = "770";
+         description = ''
+-          If not <code>null</code>, is used as the permissions
++          If not <literal>null</literal>, is used as the permissions
+           set by <literal>systemd.activationScripts.transmission-daemon</literal>
+           on the directories <xref linkend="opt-services.transmission.settings.download-dir"/>,
+           <xref linkend="opt-services.transmission.settings.incomplete-dir"/>.
+@@ -214,7 +214,7 @@ in
+         description = ''
+           Path to a JSON file to be merged with the settings.
+           Useful to merge a file which is better kept out of the Nix store
+-          to set secret config parameters like <code>rpc-password</code>.
++          to set secret config parameters like <literal>rpc-password</literal>.
+         '';
+         default = "/dev/null";
+         example = "/var/lib/secrets/transmission/settings.json";
+@@ -237,7 +237,7 @@ in
+         to open many more connections at the same time.
+ 
+         Note that you may also want to increase
+-        <code>peer-limit-global"</code>.
++        <literal>peer-limit-global"</literal>.
+         And be aware that these settings are quite aggressive
+         and might not suite your regular desktop use.
+         For instance, SSH sessions may time out more easily'';
+diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
+index 64a2767fab6e..5d22a3b9a8d6 100644
+--- a/nixos/modules/services/web-apps/bookstack.nix
++++ b/nixos/modules/services/web-apps/bookstack.nix
+@@ -52,7 +52,7 @@ in {
+       description = ''
+         A file containing the Laravel APP_KEY - a 32 character long,
+         base64 encoded key used for encryption where needed. Can be
+-        generated with <code>head -c 32 /dev/urandom | base64</code>.
++        generated with <literal>head -c 32 /dev/urandom | base64</literal>.
+       '';
+       example = "/run/keys/bookstack-appkey";
+       type = types.path;
+@@ -74,7 +74,7 @@ in {
+     appURL = mkOption {
+       description = ''
+         The root URL that you want to host BookStack on. All URLs in BookStack will be generated using this value.
+-        If you change this in the future you may need to run a command to update stored URLs in the database. Command example: <code>php artisan bookstack:update-url https://old.example.com https://new.example.com</code>
++        If you change this in the future you may need to run a command to update stored URLs in the database. Command example: <literal>php artisan bookstack:update-url https://old.example.com https://new.example.com</literal>
+       '';
+       default = "http${lib.optionalString tlsEnabled "s"}://${cfg.hostname}";
+       defaultText = ''http''${lib.optionalString tlsEnabled "s"}://''${cfg.hostname}'';
+diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+index f3f0fb7cb534..00c30d73bb6f 100644
+--- a/nixos/modules/services/web-apps/mastodon.nix
++++ b/nixos/modules/services/web-apps/mastodon.nix
+@@ -113,17 +113,17 @@ in {
+           affect other virtualHosts running on your nginx instance, if any.
+           Alternatively you can configure a reverse-proxy of your choice to serve these paths:
+ 
+-          <code>/ -> $(nix-instantiate --eval '&lt;nixpkgs&gt;' -A mastodon.outPath)/public</code>
++          <literal>/ -> $(nix-instantiate --eval '&lt;nixpkgs&gt;' -A mastodon.outPath)/public</literal>
+ 
+-          <code>/ -> 127.0.0.1:{{ webPort }} </code>(If there was no file in the directory above.)
++          <literal>/ -> 127.0.0.1:{{ webPort }} </literal>(If there was no file in the directory above.)
+ 
+-          <code>/system/ -> /var/lib/mastodon/public-system/</code>
++          <literal>/system/ -> /var/lib/mastodon/public-system/</literal>
+ 
+-          <code>/api/v1/streaming/ -> 127.0.0.1:{{ streamingPort }}</code>
++          <literal>/api/v1/streaming/ -> 127.0.0.1:{{ streamingPort }}</literal>
+ 
+           Make sure that websockets are forwarded properly. You might want to set up caching
+           of some requests. Take a look at mastodon's provided nginx configuration at
+-          <code>https://github.com/mastodon/mastodon/blob/master/dist/nginx.conf</code>.
++          <literal>https://github.com/mastodon/mastodon/blob/master/dist/nginx.conf</literal>.
+         '';
+         type = lib.types.bool;
+         default = false;
+@@ -135,13 +135,13 @@ in {
+           that user will be created, otherwise it should be set to the
+           name of a user created elsewhere.  In both cases,
+           <package>mastodon</package> and a package containing only
+-          the shell script <code>mastodon-env</code> will be added to
++          the shell script <literal>mastodon-env</literal> will be added to
+           the user's package set. To run a command from
+-          <package>mastodon</package> such as <code>tootctl</code>
++          <package>mastodon</package> such as <literal>tootctl</literal>
+           with the environment configured by this module use
+-          <code>mastodon-env</code>, as in:
++          <literal>mastodon-env</literal>, as in:
+ 
+-          <code>mastodon-env tootctl accounts create newuser --email newuser@example.com</code>
++          <literal>mastodon-env tootctl accounts create newuser --email newuser@example.com</literal>
+         '';
+         type = lib.types.str;
+         default = "mastodon";
+@@ -202,7 +202,7 @@ in {
+           Voluntary Application Server Identification.  A new keypair can
+           be generated by running:
+ 
+-          <code>nix build -f '&lt;nixpkgs&gt;' mastodon; cd result; bin/rake webpush:generate_keys</code>
++          <literal>nix build -f '&lt;nixpkgs&gt;' mastodon; cd result; bin/rake webpush:generate_keys</literal>
+ 
+           If <option>mastodon.vapidPrivateKeyFile</option>does not
+           exist, it and this file will be created with a new keypair.
+@@ -222,7 +222,7 @@ in {
+           Path to file containing the secret key base.
+           A new secret key base can be generated by running:
+ 
+-          <code>nix build -f '&lt;nixpkgs&gt;' mastodon; cd result; bin/rake secret</code>
++          <literal>nix build -f '&lt;nixpkgs&gt;' mastodon; cd result; bin/rake secret</literal>
+ 
+           If this file does not exist, it will be created with a new secret key base.
+         '';
+@@ -235,7 +235,7 @@ in {
+           Path to file containing the OTP secret.
+           A new OTP secret can be generated by running:
+ 
+-          <code>nix build -f '&lt;nixpkgs&gt;' mastodon; cd result; bin/rake secret</code>
++          <literal>nix build -f '&lt;nixpkgs&gt;' mastodon; cd result; bin/rake secret</literal>
+ 
+           If this file does not exist, it will be created with a new OTP secret.
+         '';
+@@ -249,7 +249,7 @@ in {
+           Voluntary Application Server Identification.  A new keypair can
+           be generated by running:
+ 
+-          <code>nix build -f '&lt;nixpkgs&gt;' mastodon; cd result; bin/rake webpush:generate_keys</code>
++          <literal>nix build -f '&lt;nixpkgs&gt;' mastodon; cd result; bin/rake webpush:generate_keys</literal>
+ 
+           If this file does not exist, it will be created with a new
+           private key.
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 618ad85b8605..08083b7a443f 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -586,8 +586,8 @@ in {
+         type = types.ints.positive;
+         default = 15552000;
+         description = ''
+-          Value for the <code>max-age</code> directive of the HTTP
+-          <code>Strict-Transport-Security</code> header.
++          Value for the <literal>max-age</literal> directive of the HTTP
++          <literal>Strict-Transport-Security</literal> header.
+ 
+           See section 6.1.1 of IETF RFC 6797 for detailed information on this
+           directive and header.
+diff --git a/nixos/modules/services/web-apps/snipe-it.nix b/nixos/modules/services/web-apps/snipe-it.nix
+index 842e0715c025..3059e67cb43b 100644
+--- a/nixos/modules/services/web-apps/snipe-it.nix
++++ b/nixos/modules/services/web-apps/snipe-it.nix
+@@ -46,7 +46,7 @@ in {
+       description = ''
+         A file containing the Laravel APP_KEY - a 32 character long,
+         base64 encoded key used for encryption where needed. Can be
+-        generated with <code>head -c 32 /dev/urandom | base64</code>.
++        generated with <literal>head -c 32 /dev/urandom | base64</literal>.
+       '';
+       example = "/run/keys/snipe-it/appkey";
+       type = types.path;
+@@ -69,7 +69,7 @@ in {
+       description = ''
+         The root URL that you want to host Snipe-IT on. All URLs in Snipe-IT will be generated using this value.
+         If you change this in the future you may need to run a command to update stored URLs in the database.
+-        Command example: <code>snipe-it snipe-it:update-url https://old.example.com https://new.example.com</code>
++        Command example: <literal>snipe-it snipe-it:update-url https://old.example.com https://new.example.com</literal>
+       '';
+       default = "http${lib.optionalString tlsEnabled "s"}://${cfg.hostName}";
+       defaultText = ''
+diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
+index 361caeff70be..1e2f8a7fae64 100644
+--- a/nixos/modules/virtualisation/podman/default.nix
++++ b/nixos/modules/virtualisation/podman/default.nix
+@@ -74,7 +74,7 @@ in
+ 
+         Podman implements the Docker API.
+ 
+-        Users must be in the <code>podman</code> group in order to connect. As
++        Users must be in the <literal>podman</literal> group in order to connect. As
+         with Docker, members of this group can gain root access.
+       '';
+     };
+diff --git a/nixos/modules/virtualisation/podman/network-socket.nix b/nixos/modules/virtualisation/podman/network-socket.nix
+index 94d8da9d2b61..5f6ce493558b 100644
+--- a/nixos/modules/virtualisation/podman/network-socket.nix
++++ b/nixos/modules/virtualisation/podman/network-socket.nix
+@@ -22,7 +22,7 @@ in
+         with TLS client certificate authentication.
+ 
+         This allows Docker clients to connect with the equivalents of the Docker
+-        CLI <code>-H</code> and <code>--tls*</code> family of options.
++        CLI <literal>-H</literal> and <literal>--tls*</literal> family of options.
+ 
+         For certificate setup, see https://docs.docker.com/engine/security/protect-access/
+ 
