@@ -1,77 +1,29 @@
-From: "Emily Trau" <me@angus.ws>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msfpc: init at 1.4.5
-Date: Wed, 03 Aug 2022 20:17:07 +0000
-Message-ID: <185047.patch.0fd69cf8de2c@nixpkgs.nixlore.dev>
-In-Reply-To: <185047@nixpkgs.nixlore.dev>
-References: <185047@nixpkgs.nixlore.dev>
+Subject: rstudio, rstudio-server: should they be able to knit markdown files out-of-the-box?
+Date: Wed, 03 Aug 2022 20:17:25 +0000
+Message-ID: <185048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185047/commits/0fd69cf8de2cc425142ba8577fff06dcbc64dd00
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185048
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/msfpc/default.nix | 38 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/tools/security/msfpc/default.nix
+### Describe the bug
 
-diff --git a/pkgs/tools/security/msfpc/default.nix b/pkgs/tools/security/msfpc/default.nix
-new file mode 100644
-index 000000000000..428611181410
---- /dev/null
-+++ b/pkgs/tools/security/msfpc/default.nix
-@@ -0,0 +1,38 @@
-+{ lib, stdenv, fetchFromGitHub, makeWrapper, metasploit, curl, inetutils, openssl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "msfpc";
-+  version = "1.4.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "g0tmi1k";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "UIdE0oSaNu16pf+M96x8AnNju88hdzokv86wm8uBYDQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 msfpc.sh $out/bin/msfpc
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/msfpc \
-+      --prefix PATH : "${lib.makeBinPath [ metasploit curl inetutils openssl ]}"
-+  '';
-+
-+  meta = with lib; {
-+    description = "MSFvenom Payload Creator";
-+    homepage = "https://github.com/g0tmi1k/msfpc";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ emilytrau ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b942c9368456..f567f2b32c82 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8769,6 +8769,8 @@ with pkgs;
- 
-   mscgen = callPackage ../tools/graphics/mscgen { };
- 
-+  msfpc = callPackage ../tools/security/msfpc { };
-+
-   melt = callPackage ../tools/security/melt { };
- 
-   metabigor = callPackage ../tools/security/metabigor { };
+Stock `rstudio{,-server}` can't knit Rmarkdown files due to missing Pandoc as well as various R packages (knitr, etc.).  Normally the user gets a dialog offering to install these (except Pandoc) but this of course installs in the user's home directory rather than using Nix-managed packages.  Should these be additional packages be available by default?
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -p rstudio`
+2. `rstudio`
+3. create a R markdown file
+4. click `knit`
+
+### Notify maintainers
+
+@cfhammill @ciil @jbedo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/185048
