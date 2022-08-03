@@ -1,39 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/22] python3Packages.pyrisco: 0.3.1 -> 0.5.1
-Date: Wed, 03 Aug 2022 16:58:21 +0000
-Message-ID: <185037.patch.bf3ac8e768f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/22] python3Packages.python-miio: 0.5.11 -> 0.5.12
+Date: Wed, 03 Aug 2022 16:58:22 +0000
+Message-ID: <185037.patch.3eb12f34ed83@nixpkgs.nixlore.dev>
 In-Reply-To: <185037@nixpkgs.nixlore.dev>
 References: <185037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037/commits/bf3ac8e768f8d7cdc9c368c7c2a18ec9ed0aab12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037/commits/3eb12f34ed83ff10cc66689108553bbab4bc4955
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyrisco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/python-miio/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyrisco/default.nix b/pkgs/development/python-modules/pyrisco/default.nix
-index b9df9d36d41d..35a3918d7578 100644
---- a/pkgs/development/python-modules/pyrisco/default.nix
-+++ b/pkgs/development/python-modules/pyrisco/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/python-miio/default.nix b/pkgs/development/python-modules/python-miio/default.nix
+index 3cbc48c3cd65..d1497c43bcb7 100644
+--- a/pkgs/development/python-modules/python-miio/default.nix
++++ b/pkgs/development/python-modules/python-miio/default.nix
+@@ -10,6 +10,7 @@
+ , defusedxml
+ , fetchPypi
+ , importlib-metadata
++, micloud
+ , netifaces
+ , poetry-core
+ , pytest-mock
+@@ -24,14 +25,14 @@
  
  buildPythonPackage rec {
-   pname = "pyrisco";
--  version = "0.3.1";
-+  version = "0.5.1";
+   pname = "python-miio";
+-  version = "0.5.11";
++  version = "0.5.12";
+   format = "pyproject";
+ 
    disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "OnFreund";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1im29h4rxnp98aqzgzjj5i8jv2h5zw9c5yx8xxzl4cmr3yila9zw";
-+    sha256 = "sha256-2v5fkawGy20vmKu/Fz29jnxmcpMl4HGNTNE9r2p6zDc=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-1hC7yE/hGLx9g3NXqU45yC/6dcW6/0oZwgYW5bj/37c=";
++    hash = "sha256-BJw1Gg3FO2R6WWKjkrpxDN4fTMTug5AIj0SNq1gEbBY=";
    };
  
-   propagatedBuildInputs = [ aiohttp ];
+   nativeBuildInputs = [
+@@ -47,6 +48,7 @@ buildPythonPackage rec {
+     croniter
+     cryptography
+     defusedxml
++    micloud
+     netifaces
+     pytz
+     pyyaml
