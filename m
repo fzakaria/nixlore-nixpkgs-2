@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGo{Module,Package}: move to build-support/go
-Date: Wed, 03 Aug 2022 12:37:49 +0000
-Message-ID: <184958.r1060226657@nixpkgs.nixlore.dev>
-In-Reply-To: <184958@nixpkgs.nixlore.dev>
-References: <184958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde/plasma: 5.25.3 -> 5.25.4
+Date: Wed, 03 Aug 2022 12:38:25 +0000
+Message-ID: <184934.c1203895375@nixpkgs.nixlore.dev>
+In-Reply-To: <184934@nixpkgs.nixlore.dev>
+References: <184934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184958#pullrequestreview-1060226657
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184934#issuecomment-1203895375
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-that annoyed me already multiple times
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@SuperSandro2000 already at it.. it may have been some hiccup on my build server; rebased and at least digikam built fine, running `nixpkgs-review` again now against the rebase
