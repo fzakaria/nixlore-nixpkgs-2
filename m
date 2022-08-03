@@ -1,296 +1,41 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde/plasma: 5.25.3 -> 5.25.4
-Date: Wed, 03 Aug 2022 10:40:54 +0000
-Message-ID: <184934.c1203779622@nixpkgs.nixlore.dev>
-In-Reply-To: <184934@nixpkgs.nixlore.dev>
-References: <184934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-tally: 1.0.8 -> 1.0.9
+Date: Wed, 03 Aug 2022 10:50:39 +0000
+Message-ID: <184991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184934#issuecomment-1203779622
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184991
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 184934` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  193 packages marked as broken and skipped:
+https://github.com/dtolnay/cargo-tally/compare/1.0.8...1.0.9
 
-- bluedevil
-- breeze-grub
-- breeze-gtk
-- breeze-plymouth
-- breeze-qt5
-- buho
-- clip
-- communicator
-- discover
-- kactivitymanagerd
-- kde-cli-tools
-- kde-gtk-config
-- kdenlive
-- kdeplasma-addons
-- kdev-php
-- kdev-python
-- kdevelop
-- kdevelop-unwrapped
-- kgamma5
-- kinfocenter
-- kmenuedit
-- krohnkite
-- kscreen
-- kscreenlocker
-- ksshaskpass
-- kwallet-pam
-- kwayland-integration
-- kwin
-- kwin-dynamic-workspaces
-- kwin-tiling
-- kwrited
-- libsForQt512.applet-window-buttons
-- libsForQt512.bismuth
-- libsForQt512.bluedevil
-- libsForQt512.breeze-grub
-- libsForQt512.breeze-gtk
-- libsForQt512.breeze-plymouth
-- libsForQt512.breeze-qt5
-- libsForQt512.buho
-- libsForQt512.clip
-- libsForQt512.communicator
-- libsForQt512.discover
-- libsForQt512.kactivitymanagerd
-- libsForQt512.kde-cli-tools
-- libsForQt512.kde-gtk-config
-- libsForQt512.kde2-decoration
-- libsForQt512.kdecoration
-- libsForQt512.kdenlive
-- libsForQt512.kdeplasma-addons
-- libsForQt512.kdev-php
-- libsForQt512.kdev-python
-- libsForQt512.kdevelop
-- libsForQt512.kdevelop-unwrapped
-- libsForQt512.kgamma5
-- libsForQt512.khotkeys
-- libsForQt512.kinfocenter
-- libsForQt512.kmenuedit
-- libsForQt512.krohnkite
-- libsForQt512.kscreen
-- libsForQt512.kscreenlocker
-- libsForQt512.ksshaskpass
-- libsForQt512.ksystemstats
-- libsForQt512.kwallet-pam
-- libsForQt512.kwayland-integration
-- libsForQt512.kwin
-- libsForQt512.kwin-dynamic-workspaces
-- libsForQt512.kwin-tiling
-- libsForQt512.kwrited
-- libsForQt512.layer-shell-qt
-- libsForQt512.libkscreen
-- libsForQt512.libksysguard
-- libsForQt512.lightly
-- libsForQt512.milou
-- libsForQt512.nota
-- libsForQt512.oxygen
-- libsForQt512.parachute
-- libsForQt512.pix
-- libsForQt512.plasma-browser-integration
-- libsForQt512.plasma-desktop
-- libsForQt512.plasma-disks
-- libsForQt512.plasma-integration
-- libsForQt512.plasma-mobile
-- libsForQt512.plasma-nano
-- libsForQt512.plasma-nm
-- libsForQt512.plasma-pa
-- libsForQt512.plasma-sdk
-- libsForQt512.plasma-systemmonitor
-- libsForQt512.plasma-thunderbolt
-- libsForQt512.plasma-vault
-- libsForQt512.plasma-workspace
-- libsForQt512.plasma-workspace-wallpapers
-- libsForQt512.polkit-kde-agent
-- libsForQt512.powerdevil
-- libsForQt512.qqc2-breeze-style
-- libsForQt512.sddm-kcm
-- libsForQt512.shelf
-- libsForQt512.spectacle
-- libsForQt512.systemsettings
-- libsForQt512.vvave
-- libsForQt512.xdg-desktop-portal-kde
-- libsForQt514.applet-window-buttons
-- libsForQt514.bismuth
-- libsForQt514.bluedevil
-- libsForQt514.breeze-grub
-- libsForQt514.breeze-gtk
-- libsForQt514.breeze-plymouth
-- libsForQt514.breeze-qt5
-- libsForQt514.buho
-- libsForQt514.clip
-- libsForQt514.communicator
-- libsForQt514.discover
-- libsForQt514.kactivitymanagerd
-- libsForQt514.kde-cli-tools
-- libsForQt514.kde-gtk-config
-- libsForQt514.kde2-decoration
-- libsForQt514.kdecoration
-- libsForQt514.kdenlive
-- libsForQt514.kdeplasma-addons
-- libsForQt514.kdev-php
-- libsForQt514.kdev-python
-- libsForQt514.kdevelop
-- libsForQt514.kdevelop-unwrapped
-- libsForQt514.kgamma5
-- libsForQt514.khotkeys
-- libsForQt514.kinfocenter
-- libsForQt514.kmenuedit
-- libsForQt514.krohnkite
-- libsForQt514.kscreen
-- libsForQt514.kscreenlocker
-- libsForQt514.ksshaskpass
-- libsForQt514.ksystemstats
-- libsForQt514.kwallet-pam
-- libsForQt514.kwayland-integration
-- libsForQt514.kwin
-- libsForQt514.kwin-dynamic-workspaces
-- libsForQt514.kwin-tiling
-- libsForQt514.kwrited
-- libsForQt514.layer-shell-qt
-- libsForQt514.libkscreen
-- libsForQt514.libksysguard
-- libsForQt514.lightly
-- libsForQt514.milou
-- libsForQt514.nota
-- libsForQt514.oxygen
-- libsForQt514.parachute
-- libsForQt514.pix
-- libsForQt514.plasma-browser-integration
-- libsForQt514.plasma-desktop
-- libsForQt514.plasma-disks
-- libsForQt514.plasma-integration
-- libsForQt514.plasma-mobile
-- libsForQt514.plasma-nano
-- libsForQt514.plasma-nm
-- libsForQt514.plasma-pa
-- libsForQt514.plasma-sdk
-- libsForQt514.plasma-systemmonitor
-- libsForQt514.plasma-thunderbolt
-- libsForQt514.plasma-vault
-- libsForQt514.plasma-workspace
-- libsForQt514.plasma-workspace-wallpapers
-- libsForQt514.polkit-kde-agent
-- libsForQt514.powerdevil
-- libsForQt514.qqc2-breeze-style
-- libsForQt514.sddm-kcm
-- libsForQt514.shelf
-- libsForQt514.spectacle
-- libsForQt514.systemsettings
-- libsForQt514.vvave
-- libsForQt514.xdg-desktop-portal-kde
-- maui-nota
-- milou
-- oxygen
-- plasma-browser-integration
-- plasma-desktop
-- plasma-integration
-- plasma-mobile
-- plasma-nano
-- plasma-nm
-- plasma-pa
-- plasma-systemmonitor
-- plasma-thunderbolt
-- plasma-vault
-- plasma-workspace
-- plasma-workspace-wallpapers
-- polkit-kde-agent
-- powerdevil
-- qqc2-breeze-style
-- sddm-kcm
-- shelf
-- spectacle
-- systemsettings
-- vvave
-- xdg-desktop-portal-kde
+###### Things done
 
-  3 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- digikam
-- haruna
-- libsForQt5.kdenlive
-
-  76 packages built:
-
-- goverlay
-- kde-rounded-corners
-- libsForQt5.applet-window-buttons
-- libsForQt5.bismuth
-- libsForQt5.bluedevil
-- libsForQt5.breeze-grub
-- libsForQt5.breeze-gtk
-- libsForQt5.breeze-plymouth
-- libsForQt5.breeze-qt5
-- libsForQt5.buho
-- libsForQt5.clip
-- libsForQt5.communicator
-- libsForQt5.discover
-- libsForQt5.kactivitymanagerd
-- libsForQt5.kde-cli-tools
-- libsForQt5.kde-gtk-config
-- libsForQt5.kde2-decoration
-- libsForQt5.kdecoration
-- libsForQt5.kdeplasma-addons
-- libsForQt5.kdev-php
-- libsForQt5.kdev-python
-- libsForQt5.kdevelop
-- libsForQt5.kdevelop-unwrapped
-- libsForQt5.kgamma5
-- libsForQt5.khotkeys
-- libsForQt5.kinfocenter
-- libsForQt5.kmenuedit
-- libsForQt5.krohnkite
-- libsForQt5.kscreen
-- libsForQt5.kscreenlocker
-- libsForQt5.ksshaskpass
-- libsForQt5.ksystemstats
-- libsForQt5.kwallet-pam
-- libsForQt5.kwayland-integration
-- libsForQt5.kwin
-- libsForQt5.kwin-dynamic-workspaces
-- libsForQt5.kwin-tiling
-- libsForQt5.kwrited
-- libsForQt5.layer-shell-qt
-- libsForQt5.libkscreen
-- libsForQt5.libksysguard
-- libsForQt5.lightly
-- libsForQt5.milou
-- libsForQt5.nota
-- libsForQt5.oxygen
-- libsForQt5.parachute
-- libsForQt5.pix
-- libsForQt5.plasma-browser-integration
-- libsForQt5.plasma-desktop
-- libsForQt5.plasma-disks
-- libsForQt5.plasma-integration
-- libsForQt5.plasma-mobile
-- libsForQt5.plasma-nano
-- libsForQt5.plasma-nm
-- libsForQt5.plasma-pa
-- libsForQt5.plasma-sdk
-- libsForQt5.plasma-systemmonitor
-- libsForQt5.plasma-thunderbolt
-- libsForQt5.plasma-vault
-- libsForQt5.plasma-workspace
-- libsForQt5.plasma-workspace-wallpapers
-- libsForQt5.polkit-kde-agent
-- libsForQt5.powerdevil
-- libsForQt5.qqc2-breeze-style
-- libsForQt5.sddm-kcm
-- libsForQt5.shelf
-- libsForQt5.spectacle
-- libsForQt5.systemsettings
-- libsForQt5.vvave
-- libsForQt5.xdg-desktop-portal-kde
-- lightly-qt
-- lxqt.lxqt-config
-- material-kwin-decoration
-- plasma-applet-volumewin7mixer
-- sierra-breeze-enhanced
-- wacomtablet
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184991
+base-commit: 168d1c578909dc143ba52dbed661c36e76b12b36
