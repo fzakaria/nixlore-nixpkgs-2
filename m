@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.26.0 -> 1.27.0
-Date: Wed, 03 Aug 2022 05:04:04 +0000
-Message-ID: <184599.merged.1659503044@nixpkgs.nixlore.dev>
-In-Reply-To: <184599@nixpkgs.nixlore.dev>
-References: <184599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.protobuf: init at 0.4.0
+Date: Wed, 03 Aug 2022 05:58:08 +0000
+Message-ID: <184637.rc936264282@nixpkgs.nixlore.dev>
+In-Reply-To: <184637.rc936011918@nixpkgs.nixlore.dev>
+References: <184637@nixpkgs.nixlore.dev> <184637.rc936011918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184599
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184637#discussion_r936264282
+X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9210a2a555e79b5884aec94324454bbba9b15366.
+> diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+> @@ -39,6 +39,7 @@ lua-cmsgpack,,,,,,
+>  lua-iconv,,,,,,
+>  lua-lsp,,,,,,
+>  lua-messagepack,,,,,,
+> +lua-protobuf,,,,,,
+
+Thanks for being patient. Makes total sense. It was just too late yesterday😄🙈
