@@ -1,44 +1,170 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] armitage: init at unstable-2022-12-05
-Date: Wed, 03 Aug 2022 18:39:03 +0000
-Message-ID: <185044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] armitage: init at unstable-2022-12-05
+Date: Wed, 03 Aug 2022 18:39:04 +0000
+Message-ID: <185044.patch.f53ec63c6a5c@nixpkgs.nixlore.dev>
+In-Reply-To: <185044@nixpkgs.nixlore.dev>
+References: <185044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185044/commits/f53ec63c6a5cf6cc184d929e460d992e8960040c
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Graphical cyber attack management tool for Metasploit
-https://github.com/redcanari/armitage
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185044
-base-commit: cba7a53a3d8c8e9175dcd9968cda9be41d11e7a8
+ pkgs/by-name/ar/armitage/package.nix | 145 +++++++++++++++++++++++++++
+ 1 file changed, 145 insertions(+)
+ create mode 100644 pkgs/by-name/ar/armitage/package.nix
+
+diff --git a/pkgs/by-name/ar/armitage/package.nix b/pkgs/by-name/ar/armitage/package.nix
+new file mode 100644
+index 000000000000..2d07d215d0f6
+--- /dev/null
++++ b/pkgs/by-name/ar/armitage/package.nix
+@@ -0,0 +1,145 @@
++{ lib
++, stdenv
++, fetchurl
++, fetchFromGitHub
++, jdk11
++, gradle_6
++, perl
++, metasploit
++, makeWrapper
++, makeDesktopItem
++, copyDesktopItems
++, writeDarwinBundle
++}:
++
++let
++  pname = "armitage";
++  version = "unstable-2022-12-05";
++
++  src = fetchFromGitHub {
++    owner = "r00t0v3rr1d3";
++    repo = "armitage";
++    rev = "991244e9a0c0fc9302e48c4e708347c315f78b13";
++    hash = "sha256-0ik20wzE0cf6cC/HY6RwMHqkvqPFpZmOUyZyb5H3SHg=";
++  };
++
++  patches = [
++    (fetchurl {
++      name = "Remove-mentions-of-old-metasploit-versions.patch";
++      url = "https://gitlab.com/kalilinux/packages/armitage/-/raw/042beb7494a10227761ecb3ddabf4019bbb78681/debian/patches/Remove-mentions-of-old-metasploit-versions.patch";
++      hash = "sha256-VUey/e8kcBWqAxYTfIXoyTAoDR/UKZKqBJAKmdabArY=";
++    })
++    (fetchurl {
++      name = "Update-postgresql-version-to-support-scram-sha-256.patch";
++      url = "https://gitlab.com/kalilinux/packages/armitage/-/raw/042beb7494a10227761ecb3ddabf4019bbb78681/debian/patches/Update-postgresql-version-to-support-scram-sha-256.patch";
++      hash = "sha256-ZPvcRoUCrq32g0Mw8+EhNl8DlI+jMYUlFyPW1VScgzc=";
++    })
++    (fetchurl {
++      name = "fix-launch-script.patch";
++      url = "https://gitlab.com/kalilinux/packages/armitage/-/raw/042beb7494a10227761ecb3ddabf4019bbb78681/debian/patches/fix-launch-script.patch";
++      hash = "sha256-I6T7iwShQLn+ZHuKa117VOlItXjY4/51RDbjvNJEW/4=";
++    })
++    (fetchurl {
++      name = "fix-meterpreter.patch";
++      url = "https://gitlab.com/kalilinux/packages/armitage/-/raw/042beb7494a10227761ecb3ddabf4019bbb78681/debian/patches/fix-meterpreter.patch";
++      hash = "sha256-p4fs5xFdC2apW0U8x8u9S4p5gq3Eiv+0E4CGccQZYKY=";
++    })
++  ];
++
++  deps = stdenv.mkDerivation {
++    pname = "${pname}-deps";
++    inherit version src patches;
++    nativeBuildInputs = [ gradle_6 perl ];
++    buildPhase = ''
++      export GRADLE_USER_HOME=$(mktemp -d)
++      gradle --no-daemon assemble
++    '';
++    # perl code mavenizes pathes (com.squareup.okio/okio/1.13.0/a9283170b7305c8d92d25aff02a6ab7e45d06cbe/okio-1.13.0.jar -> com/squareup/okio/okio/1.13.0/okio-1.13.0.jar)
++    installPhase = ''
++      find $GRADLE_USER_HOME -type f -regex '.*\.\(jar\|pom\)' \
++        | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
++        | sh
++      rm -rf $out/tmp
++    '';
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++    outputHash = "sha256-6o3HlBfmpjpmMeiRydOme6fJc8caq8EBRVf3nJq9vqo=";
++  };
++in
++stdenv.mkDerivation (finalAttrs: {
++  inherit pname version src patches;
++
++  __darwinAllowLocalNetworking = true;
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "armitage";
++      desktopName = "Armitage";
++      exec = "armitage";
++      icon = "armitage";
++      comment = finalAttrs.meta.description;
++      categories = [ "Network" "Security" ];
++      startupNotify = false;
++    })
++  ];
++
++  nativeBuildInputs = [
++    jdk11
++    gradle_6
++    makeWrapper
++    copyDesktopItems
++  ] ++ lib.optionals stdenv.isDarwin [
++    writeDarwinBundle
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    export GRADLE_USER_HOME=$(mktemp -d)
++    substituteInPlace armitage/build.gradle \
++      --replace 'mavenCentral()' 'mavenLocal(); maven { url uri("${deps}") }'
++    substituteInPlace cortana/build.gradle \
++      --replace 'mavenCentral()' 'mavenLocal(); maven { url uri("${deps}") }'
++    gradle --offline --no-daemon assemble
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    JAR="$out/share/armitage/armitage.jar"
++    install -Dm444 build/armitage.jar $JAR
++
++    install -Dm755 dist/unix/armitage $out/bin/armitage
++    substituteInPlace $out/bin/armitage \
++      --replace "armitage.jar" "$JAR"
++    wrapProgram $out/bin/armitage \
++      --prefix PATH : "${lib.makeBinPath [ jdk11 metasploit ]}"
++
++    install -Dm755 dist/unix/teamserver $out/bin/teamserver
++    substituteInPlace $out/bin/teamserver \
++      --replace "armitage.jar" "$JAR"
++    wrapProgram $out/bin/teamserver \
++      --prefix PATH : "${lib.makeBinPath [ jdk11 metasploit ]}"
++
++    install -Dm444 dist/unix/armitage-logo.png $out/share/pixmaps/armitage.png
++    ${lib.optionalString stdenv.isDarwin ''
++      mkdir -p "$out/Applications/Armitage.app/Contents/MacOS"
++      mkdir -p "$out/Applications/Armitage.app/Contents/Resources"
++      cp dist/mac/Armitage.app/Contents/Resources/macIcon.icns $out/Applications/Armitage.app/Contents/Resources
++      write-darwin-bundle $out Armitage armitage macIcon
++    ''}
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Graphical cyber attack management tool for Metasploit";
++    homepage = "https://github.com/r00t0v3rr1d3/armitage";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ emilytrau ];
++    platforms = platforms.unix;
++    mainProgram = "armitage";
++  };
++})
