@@ -1,23 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kanata: 1.0.5 -> 1.0.6
-Date: Wed, 03 Aug 2022 15:01:13 +0000
-Message-ID: <184522.rc936775241@nixpkgs.nixlore.dev>
-In-Reply-To: <184522.rc935336810@nixpkgs.nixlore.dev>
-References: <184522@nixpkgs.nixlore.dev> <184522.rc935336810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-statsd-exporter: 0.22.2 -> 0.22.7
+Date: Wed, 03 Aug 2022 15:40:32 +0000
+Message-ID: <184482.r1060533537@nixpkgs.nixlore.dev>
+In-Reply-To: <184482@nixpkgs.nixlore.dev>
+References: <184482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184522#discussion_r936775241
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184482#pullrequestreview-1060533537
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/kanata.nix b/nixos/modules/services/hardware/kanata.nix
-> @@ -10,7 +10,7 @@ let
->        device = mkOption {
->          type = types.str;
->          example = "/dev/input/by-id/usb-0000_0000-event-kbd";
-> -        description = "Path to the keyboard device.";
-> +        description = "Path(s) to the keyboard device.";
+Approved.
 
-it's reasonable to not support everything a piece of software supports outright in the module. in this case though it might still be possible if each path triggers the next, and the final path then triggers the service.
+Reviewed-by: benley <benley@users.noreply.github.com>
