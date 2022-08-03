@@ -1,35 +1,15 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/xpadneo: don't disable ertm on kernel 5.12 or later
-Date: Wed, 03 Aug 2022 22:22:01 +0000
-Message-ID: <185068.patch.bda6036d2e7d@nixpkgs.nixlore.dev>
-In-Reply-To: <185068@nixpkgs.nixlore.dev>
-References: <185068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers: drop go 1.17 overrides
+Date: Wed, 03 Aug 2022 22:22:21 +0000
+Message-ID: <185065.c1204544037@nixpkgs.nixlore.dev>
+In-Reply-To: <185065@nixpkgs.nixlore.dev>
+References: <185065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185068/commits/bda6036d2e7d6f9bd475727f861b3bede3c342ae
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185065#issuecomment-1204544037
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [v0.9.2 changelog](https://github.com/atar-axis/xpadneo/releases/tag/v0.9.2)
-mentions that ERTM should no longer be unconditionally disabled on
-kernels later than 5.12.
----
- nixos/modules/hardware/xpadneo.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/hardware/xpadneo.nix b/nixos/modules/hardware/xpadneo.nix
-index dbc4ba212560..092f36729b31 100644
---- a/nixos/modules/hardware/xpadneo.nix
-+++ b/nixos/modules/hardware/xpadneo.nix
-@@ -15,7 +15,8 @@ in
-       # https://wiki.archlinux.org/index.php/Gamepad#Connect_Xbox_Wireless_Controller_with_Bluetooth
-       extraModprobeConfig =
-         mkIf
--          config.hardware.bluetooth.enable
-+          (config.hardware.bluetooth.enable &&
-+           (lib.versionOlder config.boot.kernelPackages.kernel.version "5.12"))
-           "options bluetooth disable_ertm=1";
- 
-       extraModulePackages = with config.boot.kernelPackages; [ xpadneo ];
+@ofborg build terraform.full
