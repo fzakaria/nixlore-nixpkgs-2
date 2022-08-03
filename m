@@ -1,27 +1,19 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wasmedge: init at 0.10.1
-Date: Wed, 03 Aug 2022 15:56:33 +0000
-Message-ID: <184801.rc936837533@nixpkgs.nixlore.dev>
-In-Reply-To: <184801.rc935581005@nixpkgs.nixlore.dev>
-References: <184801@nixpkgs.nixlore.dev> <184801.rc935581005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airgeddon: 11.01 -> 11.02
+Date: Wed, 03 Aug 2022 15:59:55 +0000
+Message-ID: <185027.c1204150265@nixpkgs.nixlore.dev>
+In-Reply-To: <185027@nixpkgs.nixlore.dev>
+References: <185027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184801#discussion_r936837533
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185027#issuecomment-1204150265
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/wasmedge/default.nix b/pkgs/development/tools/wasmedge/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [cmake lld boost gtest spdlog];
-> +
-> +  cmakeFlags = [
-> +    "-DCMAKE_BUILD_TYPE=Release"
-> +    "-DWASMEDGE_BUILD_TESTS=OFF" # Tests are downloaded using git
-> +    "-DWASMEDGE_BUILD_AOT_RUNTIME=OFF" # Fails otherwise
+Result of `nixpkgs-review pr 185027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks! That was it. I have pushed the changes now.
+  1 package built:
+
+- airgeddon
