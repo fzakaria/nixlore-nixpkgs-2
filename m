@@ -1,27 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reason: fix build with OCaml < 4.07
-Date: Wed, 03 Aug 2022 17:20:03 +0000
-Message-ID: <184985.c1204254790@nixpkgs.nixlore.dev>
-In-Reply-To: <184985@nixpkgs.nixlore.dev>
-References: <184985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poke: fix aarch64-darwin build
+Date: Wed, 03 Aug 2022 17:21:06 +0000
+Message-ID: <185018.c1204255918@nixpkgs.nixlore.dev>
+In-Reply-To: <185018@nixpkgs.nixlore.dev>
+References: <185018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184985#issuecomment-1204254790
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185018#issuecomment-1204255918
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #184390 has been merged without review
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
 
-Untrue. I have reviewed it. Do you mean my review does not count?
-
-Notice: Reason has tests. Tests passed. This problem did not show in `nixpkgs-review`. Which I did [run](https://github.com/NixOS/nixpkgs/pull/184390#issuecomment-1202490314). And yes, I did not test some ancient version in an *ad-hoc* manner.
-
-> so `reason` (similarly to all dependent packages) is currently broken for OCaml versions below 4.07.
-
-Thanks for pointing out. I don't mind correcting any problem as long as I am aware of it.
-
-I think the underlying issue here is the method of testing older versions of OCaml.
-
-Still, if you think my contributions are unhelpful, being of low quality, I'd prefer to stop contributing instead of creating problems (which are far too many already). Just let me know. (I am fine either way.)
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-185018-to-release-22.05 origin/release-22.05
+cd .worktree/backport-185018-to-release-22.05
+git checkout -b backport-185018-to-release-22.05
+ancref=$(git merge-base 5adb10c1665db6054d243e817ed3506173a3a861 952c5269b39c31b47a5470c5db9b7fe6a1089675)
+git cherry-pick -x $ancref..952c5269b39c31b47a5470c5db9b7fe6a1089675
+```
