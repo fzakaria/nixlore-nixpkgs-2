@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] obs-gstreamer: 0.3.3 -> 0.3.4
-Date: Wed, 03 Aug 2022 15:09:49 +0000
-Message-ID: <184651.r1060480996@nixpkgs.nixlore.dev>
-In-Reply-To: <184651@nixpkgs.nixlore.dev>
-References: <184651@nixpkgs.nixlore.dev>
+Subject: Re: ValueError: Namespace Gtk not available - grapejuice 5.2.2 - NixosUnstable
+Date: Wed, 03 Aug 2022 15:44:09 +0000
+Message-ID: <184583.closed.1659541449@nixpkgs.nixlore.dev>
+In-Reply-To: <184583@nixpkgs.nixlore.dev>
+References: <184583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184651#pullrequestreview-1060480996
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184583
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Closed.
