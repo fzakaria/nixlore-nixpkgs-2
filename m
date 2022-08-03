@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mixxx: 2.3.2 -> 2.3.3
-Date: Wed, 03 Aug 2022 21:18:37 +0000
-Message-ID: <183539.merged.1659561517@nixpkgs.nixlore.dev>
-In-Reply-To: <183539@nixpkgs.nixlore.dev>
-References: <183539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquidprompt: 2.0.4 -> 2.1.2
+Date: Wed, 03 Aug 2022 21:49:59 +0000
+Message-ID: <183517.r1061051026@nixpkgs.nixlore.dev>
+In-Reply-To: <183517@nixpkgs.nixlore.dev>
+References: <183517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183539
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183517#pullrequestreview-1061051026
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42a4a464414cef2f3ecf9cba7ba93c6981626882.
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
