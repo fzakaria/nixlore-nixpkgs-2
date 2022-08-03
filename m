@@ -1,24 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubectx: unpin go 1.17
-Date: Wed, 03 Aug 2022 21:59:46 +0000
-Message-ID: <184919.rc937172802@nixpkgs.nixlore.dev>
-In-Reply-To: <184919.rc936112408@nixpkgs.nixlore.dev>
-References: <184919@nixpkgs.nixlore.dev> <184919.rc936112408@nixpkgs.nixlore.dev>
+Date: Wed, 03 Aug 2022 22:07:15 +0000
+Message-ID: <184919.c1204534317@nixpkgs.nixlore.dev>
+In-Reply-To: <184919@nixpkgs.nixlore.dev>
+References: <184919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184919#discussion_r937172802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184919#issuecomment-1204534317
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kubectx/default.nix b/pkgs/development/tools/kubectx/default.nix
-> @@ -11,7 +11,11 @@ buildGoModule rec {
->      sha256 = "sha256-WY0zFt76mvdzk/s2Rzqys8n+DVw6qg7V6Y8JncOUVCM=";
->    };
->  
-> -  vendorSha256 = "sha256-4sQaqC0BOsDfWH3cHy2EMQNMq6qiAcbV+RwxCdcSxsg=";
-> +  patches = [
-> +    ./bump-golang-x-sys.patch
+> The `0.9.4` release only guarantees Go compatibility up to `1.14`
 
-I don't know, I leave that to the maintainer
+That is not what this field is about. Please read up what it does on https://go.dev/doc/modules/gomod-ref#go . It is actually quite the opposite and means the module will (probably) only work on that go version or a newer one.
+
+> So really we should pin the build to go `1.14` in a perfect world.
+
+No, we would miss a massive amount of improvements, security fixes and platform support.
+
+> If we go the patch route, it should be upstreamed
+
+https://github.com/ahmetb/kubectx/pull/360
+
+> and then we can update the derivation to the new release.
+
+Upstream will probably not immediately release a new version and that is fine. The change is quite low level and super safe to merge.
