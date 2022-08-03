@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debootstrap: 1.0.126 -> 1.0.127
-Date: Wed, 03 Aug 2022 03:26:16 +0000
-Message-ID: <183217.merged.1659497176@nixpkgs.nixlore.dev>
-In-Reply-To: <183217@nixpkgs.nixlore.dev>
-References: <183217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspecbleach: 0.1.2 -> 0.1.6
+Date: Wed, 03 Aug 2022 07:53:37 +0000
+Message-ID: <183502.r1059855022@nixpkgs.nixlore.dev>
+In-Reply-To: <183502@nixpkgs.nixlore.dev>
+References: <183502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183217
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183502#pullrequestreview-1059855022
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e13d40a81bdaf9302f853a8e8aabc46a8ad7bdd7.
+Approved.
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
