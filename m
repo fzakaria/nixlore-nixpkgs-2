@@ -1,19 +1,19 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] czkawka: 4.1.0 -> 5.0.1
-Date: Wed, 03 Aug 2022 06:44:54 +0000
-Message-ID: <183607.c1203549612@nixpkgs.nixlore.dev>
-In-Reply-To: <183607@nixpkgs.nixlore.dev>
-References: <183607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkmm4: skip check on darwin
+Date: Wed, 03 Aug 2022 06:55:22 +0000
+Message-ID: <183983.c1203557718@nixpkgs.nixlore.dev>
+In-Reply-To: <183983@nixpkgs.nixlore.dev>
+References: <183983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183607#issuecomment-1203549612
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183983#issuecomment-1203557718
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 183607` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > What was the error? Is there no easy way to fix it?
+> 
+> It fails to build package `xvfb-run`, which seems to work only on X environment.
 
-  1 package built:
-
-- czkawka
+We don't need xvfb-run for the test to pass on Darwin. Could you try my fix in my comment above to see if it builds on Hydra?
