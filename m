@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vtm: 0.7.6 -> 0.8.0
-Date: Wed, 03 Aug 2022 00:19:36 +0000
-Message-ID: <184926.patch.fde348bb4adc@nixpkgs.nixlore.dev>
-In-Reply-To: <184926@nixpkgs.nixlore.dev>
-References: <184926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imagemagick: remove dev outputs from closure
+Date: Wed, 03 Aug 2022 00:28:48 +0000
+Message-ID: <184922.c1203347933@nixpkgs.nixlore.dev>
+In-Reply-To: <184922@nixpkgs.nixlore.dev>
+References: <184922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184926/commits/fde348bb4adc3b45299cadb59a94e725319ad462
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184922#issuecomment-1203347933
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vtm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/vtm/default.nix b/pkgs/tools/misc/vtm/default.nix
-index a2a52a260b60..982f383da304 100644
---- a/pkgs/tools/misc/vtm/default.nix
-+++ b/pkgs/tools/misc/vtm/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vtm";
--  version = "0.7.6";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "netxs-group";
-     repo = "vtm";
-     rev = "v${version}";
--    sha256 = "sha256-YAS/HcgtA4Ms8EB7RRCg6ElBL4aI/FqXjqymHy/voRs=";
-+    sha256 = "sha256-Ty7DC4ap2F+mPzr1xaL8XeLSjQaQQVX0oGAcPpkoag4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+libjxl’s pkg-config files contain a broken includedir but this is not a regression and will be fixed by https://github.com/NixOS/nixpkgs/pull/172150.
