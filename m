@@ -1,40 +1,32 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] open-watcom-v2-unwrapped: unstable-2022-05-04 -> unstable-2022-08-02
-Date: Wed, 03 Aug 2022 15:24:35 +0000
-Message-ID: <185026.patch.aa30734c179f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] open-watcom-bin-unwrapped: improve meta
+Date: Wed, 03 Aug 2022 15:24:36 +0000
+Message-ID: <185026.patch.cf6b5e162421@nixpkgs.nixlore.dev>
 In-Reply-To: <185026@nixpkgs.nixlore.dev>
 References: <185026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185026/commits/aa30734c179fdba2efebfad79524d2c685b364cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185026/commits/cf6b5e162421e8aa64ff2affd67e327a0187a318
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/open-watcom/v2.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/open-watcom/bin.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/open-watcom/v2.nix b/pkgs/development/compilers/open-watcom/v2.nix
-index 751afe8556c5..ea624ca70c20 100644
---- a/pkgs/development/compilers/open-watcom/v2.nix
-+++ b/pkgs/development/compilers/open-watcom/v2.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/compilers/open-watcom/bin.nix b/pkgs/development/compilers/open-watcom/bin.nix
+index 81d321c04620..4bf3d956224b 100644
+--- a/pkgs/development/compilers/open-watcom/bin.nix
++++ b/pkgs/development/compilers/open-watcom/bin.nix
+@@ -114,7 +114,8 @@ stdenvNoCC.mkDerivation rec {
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "open-watcom-v2";
--  version = "unstable-2022-05-04";
-+  version = "unstable-2022-08-02";
-   name = "${pname}-unwrapped-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "open-watcom";
-     repo = "open-watcom-v2";
--    rev = "01662ab4eb50c0757969fa53bd4270dbbba45dc5";
--    sha256 = "Nl5mcPDCr08XkVMWqkbbgTP/YjpfwMOo2GVu43FQQ3Y=";
-+    rev = "4bdb73995b871982dd106838296903701ded29c2";
-+    sha256 = "sha256-Ay/f+gnj8EklN8T/uP0a+Zji6HEHAoPLdkrSTQaC9Rs=";
-   };
- 
-   postPatch = ''
+   meta = with lib; {
+-    description = "A C/C++ Compiler (binary distribution)";
++    description = "A project to maintain and enhance the Watcom C, C++, and Fortran cross compilers and tools";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     homepage = "http://www.openwatcom.org/";
+     license = licenses.watcom;
+     platforms = [ "x86_64-linux" "i686-linux" ];
