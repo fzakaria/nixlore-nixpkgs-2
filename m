@@ -1,67 +1,49 @@
-From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ultima-xu4: init at 1.3
-Date: Wed, 03 Aug 2022 21:49:57 +0000
-Message-ID: <185063.patch.25f008029016@nixpkgs.nixlore.dev>
-In-Reply-To: <185063@nixpkgs.nixlore.dev>
-References: <185063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hydrus: 493 -> 495
+Date: Wed, 03 Aug 2022 21:49:58 +0000
+Message-ID: <185064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185063/commits/25f008029016c4fb7fd5f4f8c7a81f05fe591ae6
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185064
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ul/ultima-xu4/package.nix | 42 ++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/ul/ultima-xu4/package.nix
+###### Description of changes
 
-diff --git a/pkgs/by-name/ul/ultima-xu4/package.nix b/pkgs/by-name/ul/ultima-xu4/package.nix
-new file mode 100644
-index 000000000000..7171686ff5c9
---- /dev/null
-+++ b/pkgs/by-name/ul/ultima-xu4/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib
-+, writeShellScriptBin
-+, symlinkJoin
-+, xu4
-+}:
-+
-+let
-+  ultima4 = builtins.fetchurl {
-+    url = "https://archive.org/download/msdos_Ultima_IV_-_Quest_of_the_Avatar_1985/Ultima_IV_-_Quest_of_the_Avatar_1985.zip";
-+    sha256 = "sha256:162cafvayzb0zxs0j5ximvlzbdknahhvic5fk7mhmi1zcj0d5gkb";
-+  };
-+  upgrade = builtins.fetchurl {
-+    url = "https://bitbucket.org/mcmagi/ultima-exodus/downloads/u4upgrade-1.3.zip";
-+    sha256 = "sha256:0n6abhi82j0gbf38c98nym3b3lpan9hnb0ypnb0p9gpk25rw62j0";
-+  };
-+  launchScript = "ultima4";
-+  launch = writeShellScriptBin launchScript ''
-+    mkdir -p ~/.local/share/xu4
-+    ln -sf ${ultima4} ~/.local/share/xu4/ultima4.zip
-+    ln -sf ${upgrade} ~/.local/share/xu4/u4upgrad.zip
-+    ${xu4}/bin/xu4 $@
-+  '';
-+in
-+symlinkJoin rec {
-+  pname = "ultima-xu4";
-+  version = "1.3";
-+
-+  name = "${pname}-${version}";
-+
-+  paths = [ launch ];
-+
-+  meta = with lib; {
-+    description = "Role-playing video game";
-+    homepage = "https://en.wikipedia.org/wiki/Ultima_IV:_Quest_of_the_Avatar";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    license = licenses.unfree;
-+    platforms = xu4.meta.platforms;
-+    maintainers = with maintainers; [ mausch ];
-+    mainProgram = launchScript;
-+  };
-+}
+Weekly update of hydrus,
+Backported due to hydrus not supporting big leaps of upgrades and to maintain api compatability with the Public Tag Repository
+
+# 494
+This is the first release of hydrus with qt6 support, but I can't find pyside6 anywhere (even though according to #177530 we already have it)
+
+# 495
+https://github.com/hydrusnetwork/hydrus/releases/tag/v495
+hydrus qt6 support will be stabilized for all users next release it seems.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185064
+base-commit: 964d60ff2e6bc76c0618962da52859603784fa78
