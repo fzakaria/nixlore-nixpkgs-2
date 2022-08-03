@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/22] python3Packages.xknx: 0.21.5 -> 0.22.1
-Date: Wed, 03 Aug 2022 16:58:23 +0000
-Message-ID: <185037.patch.68be3cfc6766@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/22] python3Packages.zha-quirks: 0.0.77 -> 0.0.78
+Date: Wed, 03 Aug 2022 16:58:24 +0000
+Message-ID: <185037.patch.65aac0591f69@nixpkgs.nixlore.dev>
 In-Reply-To: <185037@nixpkgs.nixlore.dev>
 References: <185037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037/commits/68be3cfc67663f76c14331dee49fad75e43e569d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037/commits/65aac0591f699c2492651f1e30d7b358fc276fba
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xknx/default.nix | 4 ++--
+ pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
-index f5fb49daabd6..8a9ec6f0c56b 100644
---- a/pkgs/development/python-modules/xknx/default.nix
-+++ b/pkgs/development/python-modules/xknx/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index 033c9937fa14..487ff10adabc 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "xknx";
--  version = "0.21.5";
-+  version = "0.22.1";
+   pname = "zha-quirks";
+-  version = "0.0.77";
++  version = "0.0.78";
    format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "XKNX";
-     repo = pname;
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zha-device-handlers";
      rev = "refs/tags/${version}";
--    sha256 = "sha256-rtR77b4/cgDA6rf/Q+ecuKI5bl7N4YMim8TeQ7ovKhI=";
-+    sha256 = "sha256-CQX6dd/taVyqLKMzhFJxmYjbpZQIHYD+Nps1WyGqqnw=";
+-    hash = "sha256-z/DLMTN0VsKore4crzbyvMhyG7O4bicC9XPbeGNf74M=";
++    hash = "sha256-S54reJhzvDMOC5+N/WZ8bz8XNXH/91jAAy8gCq90MvQ=";
    };
  
    propagatedBuildInputs = [
