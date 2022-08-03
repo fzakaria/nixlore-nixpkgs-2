@@ -1,20 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: broaden explicit libc++abi linking for LLVM stdenv
-Date: Wed, 03 Aug 2022 06:09:33 +0000
-Message-ID: <181485.c1203524448@nixpkgs.nixlore.dev>
-In-Reply-To: <181485@nixpkgs.nixlore.dev>
-References: <181485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oddjob: init at 0.34.7
+Date: Wed, 03 Aug 2022 06:23:47 +0000
+Message-ID: <181366.rc936278974@nixpkgs.nixlore.dev>
+In-Reply-To: <181366.rc934035685@nixpkgs.nixlore.dev>
+References: <181366@nixpkgs.nixlore.dev> <181366.rc934035685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181485#issuecomment-1203524448
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181366#discussion_r936278974
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some breakages apparently caused by this:
-- [ ] https://hydra.nixos.org/build/185817635
-- [ ] https://hydra.nixos.org/build/185828228
-- [ ] https://hydra.nixos.org/build/185842200
+> diff --git a/nixos/modules/services/admin/oddjobd.nix b/nixos/modules/services/admin/oddjobd.nix
+> @@ -0,0 +1,36 @@
+> +{ config, pkgs, lib, ... }:
+> +
+> +with lib;
+> +
+> +let
+> +  pkg = pkgs.oddjob;
 
-(also the same packages on aarch64-darwin)
+What other package would be used? Or do you mean for overrides?
