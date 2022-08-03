@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] pynitrokey: 0.4.9 -> 0.4.26
-Date: Wed, 03 Aug 2022 21:36:01 +0000
-Message-ID: <183099.rc937158527@nixpkgs.nixlore.dev>
-In-Reply-To: <183099.patch.f06e9ce0364f@nixpkgs.nixlore.dev>
-References: <183099@nixpkgs.nixlore.dev> <183099.patch.f06e9ce0364f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-panel: 0.5.4 -> 0.7.2
+Date: Wed, 03 Aug 2022 21:44:19 +0000
+Message-ID: <183109.merged.1659563059@nixpkgs.nixlore.dev>
+In-Reply-To: <183109@nixpkgs.nixlore.dev>
+References: <183109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099#discussion_r937158527
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183109
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -649,6 +649,8 @@ in {
->  
->    argon2-cffi-bindings = callPackage ../development/python-modules/argon2-cffi-bindings { };
->  
-> +  argparse_addons = callPackage ../development/python-modules/argparse_addons { };
-
-```suggestion
-  argparse-addons = callPackage ../development/python-modules/argparse-addons { };
-```
+Merged into master as 45fefadd3d9866cec1f1a3c2bfd3fc112f47aa63.
