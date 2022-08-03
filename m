@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp3: 0.5.0 -> 0.6.0
-Date: Wed, 03 Aug 2022 06:48:49 +0000
-Message-ID: <184954.r1059778489@nixpkgs.nixlore.dev>
-In-Reply-To: <184954@nixpkgs.nixlore.dev>
-References: <184954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-vnc: add darwin support
+Date: Wed, 03 Aug 2022 06:50:51 +0000
+Message-ID: <184925.c1203554205@nixpkgs.nixlore.dev>
+In-Reply-To: <184925@nixpkgs.nixlore.dev>
+References: <184925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184954#pullrequestreview-1059778489
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184925#issuecomment-1203554205
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+@siraben I've tested against this: #184329
