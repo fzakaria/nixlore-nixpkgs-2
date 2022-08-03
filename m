@@ -1,41 +1,39 @@
-From: "phfroidmont" <phfroidmont@users.noreply.github.com>
+From: "Paul-Henri Froidmont" <git.contact-57n2p@froidmont.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/patroni: init
-Date: Wed, 03 Aug 2022 17:23:33 +0000
-Message-ID: <185039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add phfroidmont
+Date: Wed, 03 Aug 2022 17:23:34 +0000
+Message-ID: <185039.patch.12069dbecdd1@nixpkgs.nixlore.dev>
+In-Reply-To: <185039@nixpkgs.nixlore.dev>
+References: <185039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185039/commits/12069dbecdd16c1ef9d438c4df1526800b079c92
 X-GitHub-Login: phfroidmont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add a new module for the Patroni service.
-Uses a settings style configuration option.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185039
-base-commit: 83e2a08fa451ea9ab73fd8d3e9fa72c5f2b2f638
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b64ff7cc9013..b3422e2ac413 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10012,6 +10012,16 @@
+       fingerprint = "5D69 CF04 B7BC 2BC1 A567  9267 00BC F29B 3208 0700";
+     }];
+   };
++  phfroidmont = {
++    name = "Paul-Henri Froidmont";
++    email = "nix.contact-j9dw4d@froidmont.org";
++
++    github = "phfroidmont";
++    githubId = 8150907;
++    keys = [{
++      fingerprint = "3AC6 F170 F011 33CE 393B  CD94 BE94 8AFD 7E78 73BE";
++    }];
++  };
+   philandstuff = {
+     email = "philip.g.potter@gmail.com";
+     github = "philandstuff";
