@@ -1,15 +1,23 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd warns about `unmerged-usr` on NixOS
-Date: Wed, 03 Aug 2022 17:34:11 +0000
-Message-ID: <184826.c1204269594@nixpkgs.nixlore.dev>
-In-Reply-To: <184826@nixpkgs.nixlore.dev>
-References: <184826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/activation: merge `/bin` into `/usr`
+Date: Wed, 03 Aug 2022 17:35:22 +0000
+Message-ID: <185040.rc936963792@nixpkgs.nixlore.dev>
+In-Reply-To: <185040.patch.55391c6e9083@nixpkgs.nixlore.dev>
+References: <185040@nixpkgs.nixlore.dev> <185040.patch.55391c6e9083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184826#issuecomment-1204269594
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185040#discussion_r936963792
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I agree with Lennart I implemented solution 1: https://github.com/NixOS/nixpkgs/pull/185040
+> diff --git a/nixos/doc/manual/development/activation-script.section.md b/nixos/doc/manual/development/activation-script.section.md
+> @@ -57,7 +57,8 @@ There are some snippets NixOS enables by default because disabling them would
+>  most likely break your system. This section lists a few of them and what they
+>  do:
+>  
+> -- `binsh` creates `/bin/sh` which points to the runtime shell
+> +- `usrbin` creates `/usr/bin/env` and `/bin/sh` (which points to the runtime
+
+/usr/bin/sh then?
