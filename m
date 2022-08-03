@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "F0Xde" <F0Xde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lingua-franca: 0.2.0 -> 0.3.0
-Date: Wed, 03 Aug 2022 20:59:06 +0000
-Message-ID: <184259.merged.1659560346@nixpkgs.nixlore.dev>
-In-Reply-To: <184259@nixpkgs.nixlore.dev>
-References: <184259@nixpkgs.nixlore.dev>
+Subject: Re: PolyMC fails to launch Minecraft versions up to 1.12.2
+Date: Wed, 03 Aug 2022 21:11:14 +0000
+Message-ID: <184189.c1204487503@nixpkgs.nixlore.dev>
+In-Reply-To: <184189@nixpkgs.nixlore.dev>
+References: <184189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184259
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184189#issuecomment-1204487503
+X-GitHub-Login: F0Xde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de57e89da44239a6149d84b10a843273d3d9eaea.
+Fixed with #184604, thank you!
