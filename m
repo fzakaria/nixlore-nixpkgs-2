@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.ftp: enable FTPS support
-Date: Mon, 01 Aug 2022 07:22:20 +0000
-Message-ID: <105808.closed.1659338540@nixpkgs.nixlore.dev>
-In-Reply-To: <105808@nixpkgs.nixlore.dev>
-References: <105808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
+Date: Wed, 03 Aug 2022 09:57:37 +0000
+Message-ID: <105910.c1203737993@nixpkgs.nixlore.dev>
+In-Reply-To: <105910@nixpkgs.nixlore.dev>
+References: <105910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105808
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#issuecomment-1203737993
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ping @Mic92 - I know you are very busy with lots of important stuff (thanks a lot for your involvement!). How can I help with this review process?
