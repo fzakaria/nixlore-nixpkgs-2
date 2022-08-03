@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncmpc: 0.46 -> 0.47
-Date: Wed, 03 Aug 2022 06:27:06 +0000
-Message-ID: <184953.patch.6ff8b962fbab@nixpkgs.nixlore.dev>
-In-Reply-To: <184953@nixpkgs.nixlore.dev>
-References: <184953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luaunit: init at 3.4-1
+Date: Wed, 03 Aug 2022 06:32:41 +0000
+Message-ID: <184892.rc936284834@nixpkgs.nixlore.dev>
+In-Reply-To: <184892.rc936029629@nixpkgs.nixlore.dev>
+References: <184892@nixpkgs.nixlore.dev> <184892.rc936029629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184953/commits/6ff8b962fbabc279ffeb422b6e81c8bb2fa6f0e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184892#discussion_r936284834
+X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ncmpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+> @@ -2138,6 +2138,31 @@ buildLuarocksPackage {
+> [...]
+> +
+> +  disabled = with lua; (luaOlder "5.1") || (luaAtLeast "5.5");
+> +  propagatedBuildInputs = [ lua lua ];
+> +
+> +  meta = {
+> +    homepage = "http://github.com/bluebird75/luaunit";
+> +    description = "A unit testing framework for Lua";
+> +    license.fullName = "BSD";
 
-diff --git a/pkgs/applications/audio/ncmpc/default.nix b/pkgs/applications/audio/ncmpc/default.nix
-index 67c4efc04be3..739d0c3c499e 100644
---- a/pkgs/applications/audio/ncmpc/default.nix
-+++ b/pkgs/applications/audio/ncmpc/default.nix
-@@ -18,13 +18,13 @@ assert pcreSupport -> pcre != null;
- 
- stdenv.mkDerivation rec {
-   pname = "ncmpc";
--  version = "0.46";
-+  version = "0.47";
- 
-   src = fetchFromGitHub {
-     owner  = "MusicPlayerDaemon";
-     repo   = "ncmpc";
-     rev    = "v${version}";
--    sha256 = "sha256-FyuN0jkHaJLXqcVbW+OggHkNBjmqH7bS7W/QXUoDjJk=";
-+    sha256 = "sha256-7vywLMiIUfRx9/fCmUH1AGUB63bT8z7wabgm3CuLLUs=";
-   };
- 
-   buildInputs = [ glib ncurses libmpdclient boost ]
+done
