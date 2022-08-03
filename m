@@ -1,15 +1,22 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] electron: add passthru.exec & remove bin/electron symlink on darwin
-Date: Wed, 03 Aug 2022 22:24:44 +0000
-Message-ID: <185050.c1204545548@nixpkgs.nixlore.dev>
-In-Reply-To: <185050@nixpkgs.nixlore.dev>
-References: <185050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bumblebee: mark broken
+Date: Wed, 03 Aug 2022 22:25:03 +0000
+Message-ID: <185045.rc937186374@nixpkgs.nixlore.dev>
+In-Reply-To: <185045.rc937144768@nixpkgs.nixlore.dev>
+References: <185045@nixpkgs.nixlore.dev> <185045.rc937144768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185050#issuecomment-1204545548
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185045#discussion_r937186374
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only updated the packages that also support MacOS, because that's the only platform affected by this change. I was thinking of updating all the other packages, but I think that should be done in another PR.
+> diff --git a/pkgs/tools/X11/bumblebee/default.nix b/pkgs/tools/X11/bumblebee/default.nix
+> @@ -132,6 +132,7 @@ in stdenv.mkDerivation rec {
+>    '';
+>  
+>    meta = with lib; {
+> +    broken = true; # At 03-08-2022
+
+Done
