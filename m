@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.xknx: 0.21.5 -> 0.22.0
-Date: Wed, 03 Aug 2022 16:13:35 +0000
-Message-ID: <183080.closed.1659543215@nixpkgs.nixlore.dev>
-In-Reply-To: <183080@nixpkgs.nixlore.dev>
-References: <183080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] pynitrokey: 0.4.9 -> 0.4.26
+Date: Wed, 03 Aug 2022 18:07:54 +0000
+Message-ID: <183099.c1204306915@nixpkgs.nixlore.dev>
+In-Reply-To: <183099@nixpkgs.nixlore.dev>
+References: <183099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183080
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099#issuecomment-1204306915
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Works fine with my Nitrokey start.
