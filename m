@@ -1,21 +1,15 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "lvitaly" <lvitaly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rawtherapee: add darwin support
-Date: Wed, 03 Aug 2022 00:49:12 +0000
-Message-ID: <184921.r1059578099@nixpkgs.nixlore.dev>
-In-Reply-To: <184921@nixpkgs.nixlore.dev>
-References: <184921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.parcel: fix
+Date: Wed, 03 Aug 2022 00:55:19 +0000
+Message-ID: <184901.c1203362403@nixpkgs.nixlore.dev>
+In-Reply-To: <184901@nixpkgs.nixlore.dev>
+References: <184901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184921#pullrequestreview-1059578099
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184901#issuecomment-1203362403
+X-GitHub-Login: lvitaly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks! 
-
-Looks good to me.
-
-Reviewed-by: jcumming <jcumming@users.noreply.github.com>
+@darichey, you are right. I added `node-gyp-build-optional-packages` to `node-packages.json` as you suggested.
