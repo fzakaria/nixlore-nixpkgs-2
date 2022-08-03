@@ -1,15 +1,43 @@
-From: "lvitaly" <lvitaly@users.noreply.github.com>
+From: "billewanick" <billewanick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.parcel: fix
-Date: Wed, 03 Aug 2022 00:55:19 +0000
-Message-ID: <184901.c1203362403@nixpkgs.nixlore.dev>
-In-Reply-To: <184901@nixpkgs.nixlore.dev>
-References: <184901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] meteor: 1.12 -> 2.7.3
+Date: Wed, 03 Aug 2022 01:02:11 +0000
+Message-ID: <184931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184901#issuecomment-1203362403
-X-GitHub-Login: lvitaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184931
+X-GitHub-Login: billewanick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@darichey, you are right. I added `node-gyp-build-optional-packages` to `node-packages.json` as you suggested.
+###### Description of changes
+
+Updating the version to the latest released version, https://docs.meteor.com/changelog.html#27320220531
+I noticed that without this change the version downloaded was still `1.12`, so at least this puts the explicit version in line with what the user will get. This appears to be because meteor downloads a `meteor-tools` package if not up-to-date. This no longer happens.
+Updated the sha's.
+The darwin sha was gotten by downloading the file at https://static-meteor.netdna-ssl.com/packages-bootstrap/2.7.3/meteor-bootstrap-os.osx.x86_64.tar.gz and running `sha256sum` on it.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184931
+base-commit: 12e34e003f6bf50868740113b40806659a7b0dbe
