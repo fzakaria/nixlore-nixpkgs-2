@@ -1,17 +1,24 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime-merge: support aarch64-linux
-Date: Wed, 03 Aug 2022 18:15:08 +0000
-Message-ID: <184024.c1204314391@nixpkgs.nixlore.dev>
-In-Reply-To: <184024@nixpkgs.nixlore.dev>
-References: <184024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jameica: ensure gsetting schema is available
+Date: Wed, 03 Aug 2022 18:24:16 +0000
+Message-ID: <183969.rc937003482@nixpkgs.nixlore.dev>
+In-Reply-To: <183969.rc936044467@nixpkgs.nixlore.dev>
+References: <183969@nixpkgs.nixlore.dev> <183969.rc936044467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184024#issuecomment-1204314391
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183969#discussion_r937003482
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @povik.
+> diff --git a/pkgs/applications/office/jameica/default.nix b/pkgs/applications/office/jameica/default.nix
+> @@ -53,13 +55,16 @@ stdenv.mkDerivation rec {
+>      install -Dm644 plugin.xml $out/share/java/
+>      install -Dm644 build/jameica-icon.png $out/share/pixmaps/jameica.png
+>      cp ${desktopItem}/share/applications/* $out/share/applications/
+> +  '';
+>  
+> +  fixupPhase = ''
 
-@jtojnar Is there a specific reason you think the hash parameter per platform approach that Sublime Text takes is better than passing an attrset with keys based on the system? I personally don't see any advantages. (In fact, it may be better to switch Sublime Text to pass an attrset, IMO.)
+am i assuming right, that PRs that change this for other packages are then welcome? as i wrote there are others like that.
