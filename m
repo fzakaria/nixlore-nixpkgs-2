@@ -1,59 +1,41 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zrythm: crashes on startup
-Date: Wed, 03 Aug 2022 00:10:26 +0000
-Message-ID: <184839.c1203338117@nixpkgs.nixlore.dev>
-In-Reply-To: <184839@nixpkgs.nixlore.dev>
-References: <184839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk-vnc: add darwin support
+Date: Wed, 03 Aug 2022 00:15:09 +0000
+Message-ID: <184925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184839#issuecomment-1203338117
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184925
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some details when I run it on my 22.05 system.
+###### Description of changes
 
-Output:
-```console
-zrythm-Message: 02:07:52.973: (load_icon:777): Attempting to load an icon from the icon theme...
-zrythm-Message: 02:07:52.984: (load_icon:782): found: 1
-zrythm-Message: 02:07:52.984: (load_icon:813): Icon found.
-zrythm-Message: 02:07:52.984: (load_icon:777): Attempting to load an icon from the icon theme...
-zrythm-Message: 02:07:52.984: (load_icon:782): found: 0
+Except that we don't have libpulseaudio with aarch64-darwin support on master yet...
 
-(zrythm:185815): zrythm-WARNING **: 02:07:52.984: (load_icon:787): icon 'node-type-cusp' not found, falling back to zrythm-dark
-zrythm-Message: 02:07:52.985: (load_icon:796): found: 0
+###### Things done
 
-(zrythm:185815): zrythm-CRITICAL **: 02:07:52.985: (load_icon:806): Failed to load icon from icon theme. Please install zrythm and breeze-icons.
-Failed to load icon from icon theme. Please install zrythm and breeze-icons.
-Gtk-Message: 02:07:53.478: (gtk_dialog_map:636): GtkDialog mapped without a transient parent. This is discouraged.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-(zrythm:185815): zrythm-ERROR **: 02:07:53.480: (load_icon:811): Failed to load icon
-Trace/breakpoint trap (core dumped)
-```
-gdb:
-```console
-Thread 1 ".zrythm-wrapped" received signal SIGTRAP, Trace/breakpoint trap.
-0x0000000000513cbe in _log_abort (breakpoint=1) at ../src/utils/log.c:164
-164	../src/utils/log.c: No such file or directory.
-(gdb) bt
-#0  0x0000000000513cbe in _log_abort (breakpoint=1) at ../src/utils/log.c:164
-#1  log_writer_default_custom (user_data=<optimized out>, n_fields=<optimized out>, fields=0x7fffffffa330, log_level=<optimized out>)
-    at ../src/utils/log.c:929
-#2  log_writer (log_level=<optimized out>, fields=0x7fffffffa330, n_fields=<optimized out>, self=<optimized out>)
-    at ../src/utils/log.c:1041
-#3  0x00007ffff7145163 in g_log_structured_array () from /nix/store/4jv1hgn10vlqlq5scpd4fk47xdgjqz9m-glib-2.72.3/lib/libglib-2.0.so.0
-#4  0x00007ffff7145cb2 in g_log_structured_standard () from /nix/store/4jv1hgn10vlqlq5scpd4fk47xdgjqz9m-glib-2.72.3/lib/libglib-2.0.so.0
-#5  0x0000000000470132 in load_icon (default_settings=0x2bbd50c0, icon_theme=0x2bbe2030, icon_name=0x5c20c7 "node-type-cusp")
-    at ../src/zrythm_app.c:811
-#6  0x0000000000471cc8 in zrythm_app_startup (app=<optimized out>) at ../src/zrythm_app.c:1240
-#7  0x00007ffff7239849 in _g_closure_invoke_va () from /nix/store/4jv1hgn10vlqlq5scpd4fk47xdgjqz9m-glib-2.72.3/lib/libgobject-2.0.so.0
-#8  0x00007ffff7252153 in g_signal_emit_valist () from /nix/store/4jv1hgn10vlqlq5scpd4fk47xdgjqz9m-glib-2.72.3/lib/libgobject-2.0.so.0
-#9  0x00007ffff725241f in g_signal_emit () from /nix/store/4jv1hgn10vlqlq5scpd4fk47xdgjqz9m-glib-2.72.3/lib/libgobject-2.0.so.0
-#10 0x00007ffff7363f92 in g_application_register () from /nix/store/4jv1hgn10vlqlq5scpd4fk47xdgjqz9m-glib-2.72.3/lib/libgio-2.0.so.0
-#11 0x00007ffff736436a in g_application_real_local_command_line ()
-   from /nix/store/4jv1hgn10vlqlq5scpd4fk47xdgjqz9m-glib-2.72.3/lib/libgio-2.0.so.0
-#12 0x00007ffff73646ae in g_application_run () from /nix/store/4jv1hgn10vlqlq5scpd4fk47xdgjqz9m-glib-2.72.3/lib/libgio-2.0.so.0
-#13 0x000000000046472c in main (argc=1, argv=0x7fffffffb0f8) at ../src/main.c:42
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/184925
+base-commit: d54aec3d9af70f1ba585628cdef7d158ec7df139
