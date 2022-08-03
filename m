@@ -1,27 +1,22 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luaunit: init at 3.4-1
-Date: Wed, 03 Aug 2022 06:32:41 +0000
-Message-ID: <184892.rc936284834@nixpkgs.nixlore.dev>
-In-Reply-To: <184892.rc936029629@nixpkgs.nixlore.dev>
-References: <184892@nixpkgs.nixlore.dev> <184892.rc936029629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beets: fix pygobject issues
+Date: Wed, 03 Aug 2022 06:33:39 +0000
+Message-ID: <184871.rc936285487@nixpkgs.nixlore.dev>
+In-Reply-To: <184871.patch.bd0a5ce380fe@nixpkgs.nixlore.dev>
+References: <184871@nixpkgs.nixlore.dev> <184871.patch.bd0a5ce380fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184892#discussion_r936284834
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184871#discussion_r936285487
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-> @@ -2138,6 +2138,31 @@ buildLuarocksPackage {
-> [...]
-> +
-> +  disabled = with lua; (luaOlder "5.1") || (luaAtLeast "5.5");
-> +  propagatedBuildInputs = [ lua lua ];
-> +
-> +  meta = {
-> +    homepage = "http://github.com/bluebird75/luaunit";
-> +    description = "A unit testing framework for Lua";
-> +    license.fullName = "BSD";
+> diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
+> @@ -63,6 +63,10 @@ python3Packages.buildPythonApplication rec {
+>      unidecode
+>    ] ++ (concatMap (p: p.propagatedBuildInputs) (attrValues enabledPlugins));
+>  
+> +  propagatedNativeBuildInputs = [
 
-done
+Did you also try `nativeBuildInputs`? Did you try also this and/or `propagatedNativeBuildInputs` with and without `gobject-introspection` in `propagatedBuildInputs`?
