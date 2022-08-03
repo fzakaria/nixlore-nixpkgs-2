@@ -1,27 +1,27 @@
-From: "Rotaerk" <Rotaerk@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
-Date: Tue, 02 Aug 2022 22:39:59 +0000
-Message-ID: <177578.rc936082468@nixpkgs.nixlore.dev>
-In-Reply-To: <177578.rc935028457@nixpkgs.nixlore.dev>
-References: <177578@nixpkgs.nixlore.dev> <177578.rc935028457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perccli, storcli: init proprietary HW RAID configuration tools
+Date: Wed, 03 Aug 2022 12:38:00 +0000
+Message-ID: <177896.rc936611341@nixpkgs.nixlore.dev>
+In-Reply-To: <177896.rc935801308@nixpkgs.nixlore.dev>
+References: <177896@nixpkgs.nixlore.dev> <177896.rc935801308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#discussion_r936082468
-X-GitHub-Login: Rotaerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177896#discussion_r936611341
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
-> @@ -1,103 +1,146 @@
+> diff --git a/pkgs/tools/misc/storcli/default.nix b/pkgs/tools/misc/storcli/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    runHook postInstall
->    '';
->  
->    meta = with lib; {
->      homepage = "https://godotengine.org";
-> -    description = "Free and Open Source 2D and 3D game engine";
-> +    description =
-> +      "Free and Open Source 2D and 3D game engine" +
+> +    #eval fixupPhase
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Storage Command Line Tool";
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> +    license = licenses.unfree;
+> +    maintainers = with maintainers; [ ];
 
-You're right, it's too much code because a just as good description format would allow for simpler code.  Simplifying.
+I added myself as maintainer and rebased the branch.
