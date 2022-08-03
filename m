@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/22] python3Packages.pyatv: 0.10.2 -> 0.10.3
-Date: Wed, 03 Aug 2022 16:58:19 +0000
-Message-ID: <185037.patch.a950ff6a8804@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/22] python3Packages.pydeconz: 100 -> 101
+Date: Wed, 03 Aug 2022 16:58:20 +0000
+Message-ID: <185037.patch.74e181eaf34f@nixpkgs.nixlore.dev>
 In-Reply-To: <185037@nixpkgs.nixlore.dev>
 References: <185037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037/commits/a950ff6a8804c91081975b75c89c148bb41db1d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037/commits/74e181eaf34f58591a4be61ca2872c98c9396c8c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyatv/default.nix | 4 ++--
+ pkgs/development/python-modules/pydeconz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
-index 7439362e894c..644c346e4b0c 100644
---- a/pkgs/development/python-modules/pyatv/default.nix
-+++ b/pkgs/development/python-modules/pyatv/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/development/python-modules/pydeconz/default.nix b/pkgs/development/python-modules/pydeconz/default.nix
+index 4133346c39ba..bb457af2f4de 100644
+--- a/pkgs/development/python-modules/pydeconz/default.nix
++++ b/pkgs/development/python-modules/pydeconz/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "pyatv";
--  version = "0.10.2";
-+  version = "0.10.3";
+   pname = "pydeconz";
+-  version = "100";
++  version = "101";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "postlund";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-70bimFWsby2x8wBRH5CZgg9Xjw8n+xfhW07rOG9Pk0s=";
-+    sha256 = "sha256-ng5KfW93p2/N2a6lnGbRJC6aWOQgTl0imBLdUIUlDic=";
+   disabled = pythonOlder "3.9";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "Kane610";
+     repo = "deconz";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-8wgvwYSGijxHB+CABHr+jnW87EnJE/67wrJqZgJk0mA=";
++    hash = "sha256-U9jdKKT6RtvdJlWTwuUby0q7Qxa3mWUds8HQvsME9R4=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
