@@ -1,32 +1,19 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchgit: remove "security" from comment about "security risk"
-Date: Wed, 03 Aug 2022 12:06:34 +0000
-Message-ID: <185005.patch.c8a1838d30fc@nixpkgs.nixlore.dev>
-In-Reply-To: <185005@nixpkgs.nixlore.dev>
-References: <185005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patdiff: Restore top-level pkgs attribute
+Date: Wed, 03 Aug 2022 12:06:59 +0000
+Message-ID: <185003.r1060186633@nixpkgs.nixlore.dev>
+In-Reply-To: <185003@nixpkgs.nixlore.dev>
+References: <185003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185005/commits/c8a1838d30fc1f7606b74ada544c73e8a868c0eb
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185003#pullrequestreview-1060186633
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #178410
----
- pkgs/build-support/fetchgit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index 84f2278db299..3bc93ce263f9 100644
---- a/pkgs/build-support/fetchgit/default.nix
-+++ b/pkgs/build-support/fetchgit/default.nix
-@@ -33,7 +33,7 @@ in
- 
- /* NOTE:
-    fetchgit has one problem: git fetch only works for refs.
--   This is because fetching arbitrary (maybe dangling) commits may be a security risk
-+   This is because fetching arbitrary (maybe dangling) commits creates garbage collection risks
-    and checking whether a commit belongs to a ref is expensive. This may
-    change in the future when some caching is added to git (?)
-    Usually refs are either tags (refs/tags/*) or branches (refs/heads/*)
+Possible improvement: split into multiple outputs and expose at top-level only the `bin` one.
+
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>
