@@ -1,46 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/22] home-assistant: pin plugwise at 0.20.1
-Date: Wed, 03 Aug 2022 16:58:28 +0000
-Message-ID: <185037.patch.55fa39903e7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/22] python3Packages.pyswitchbot: 0.15.2 -> 0.17.3
+Date: Wed, 03 Aug 2022 16:58:29 +0000
+Message-ID: <185037.patch.8f85662df085@nixpkgs.nixlore.dev>
 In-Reply-To: <185037@nixpkgs.nixlore.dev>
 References: <185037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037/commits/55fa39903e7ca4d56ffdcb261a234ad214c5f1ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037/commits/8f85662df0854336d48998f2855b71067ca8a214
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With 0.21.0 the home-assistant test is missing a Mock object:
-
-```
-AttributeError: Mock object has no attribute 'set_max_boiler_temperature'
-```
 ---
- pkgs/servers/home-assistant/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/development/python-modules/pyswitchbot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index e12ac064b17c..bc3976c7ad99 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -132,6 +132,18 @@ let
-       });
-     })
+diff --git a/pkgs/development/python-modules/pyswitchbot/default.nix b/pkgs/development/python-modules/pyswitchbot/default.nix
+index 0ee613b67f17..141b0e486327 100644
+--- a/pkgs/development/python-modules/pyswitchbot/default.nix
++++ b/pkgs/development/python-modules/pyswitchbot/default.nix
+@@ -8,7 +8,7 @@
  
-+    (self: super: {
-+      plugwise = super.plugwise.overridePythonAttrs (oldAttrs: rec {
-+        version = "0.20.1";
-+        src = fetchFromGitHub {
-+          owner = "plugwise";
-+          repo = "python-plugwise";
-+          rev = "refs/tags/v${version}";
-+          hash = "sha256-Sk7L0JPwn7IXVl5GeERxrG/vrHXeNwUjW1mgm4g40Ng=";
-+        };
-+      });
-+    })
-+
-     # Pinned due to API changes in 0.1.0
-     (mkOverride "poolsense" "0.0.8" "sha256-17MHrYRmqkH+1QLtgq2d6zaRtqvb9ju9dvPt9gB2xCc=")
+ buildPythonPackage rec {
+   pname = "pyswitchbot";
+-  version = "0.15.2";
++  version = "0.17.3";
+   format = "setuptools";
  
+   disabled = pythonOlder "3.7";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "Danielhiversen";
+     repo = "pySwitchbot";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-JoHFDFJcltgNrP3faFfyTV7D15h8YTyojWEUcrREeGU=";
++    hash = "sha256-vyfIt9Tkl6jpO//xizraqBwwwGmuJjkFGU3TzN3dqhQ=";
+   };
+ 
+   propagatedBuildInputs = [
