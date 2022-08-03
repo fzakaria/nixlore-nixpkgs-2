@@ -1,60 +1,65 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/22] python3Packages.bleak-retry-connector: 1.1.0 -> 1.2.0
-Date: Wed, 03 Aug 2022 16:58:14 +0000
-Message-ID: <185037.patch.4d106d57ccec@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/22] python3Packages.aiohomekit: 1.1.0 -> 1.2.3
+Date: Wed, 03 Aug 2022 16:58:15 +0000
+Message-ID: <185037.patch.ef2202e42188@nixpkgs.nixlore.dev>
 In-Reply-To: <185037@nixpkgs.nixlore.dev>
 References: <185037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037/commits/4d106d57ccec5d90955c65a67601cdf16d149d6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037/commits/ef2202e42188ca113df53bb4117bd33cf26b7ce0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bleak-retry-connector/default.nix               | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aiohomekit/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak-retry-connector/default.nix b/pkgs/development/python-modules/bleak-retry-connector/default.nix
-index eea5b8b44777..d40ce396cd45 100644
---- a/pkgs/development/python-modules/bleak-retry-connector/default.nix
-+++ b/pkgs/development/python-modules/bleak-retry-connector/default.nix
-@@ -1,7 +1,9 @@
- { lib
-+, async-timeout
- , bleak
+diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
+index cff17a065efe..210cc250cfa1 100644
+--- a/pkgs/development/python-modules/aiohomekit/default.nix
++++ b/pkgs/development/python-modules/aiohomekit/default.nix
+@@ -2,10 +2,12 @@
  , buildPythonPackage
+ , aiocoap
+ , bleak
++, bleak-retry-connector
+ , chacha20poly1305-reuseable
+ , commentjson
+ , cryptography
  , fetchFromGitHub
-+, poetry-core
++, orjson
+ , poetry-core
+ , pytest-aiohttp
  , pytestCheckHook
- , pythonOlder
- , pytest-asyncio
-@@ -9,8 +11,8 @@
+@@ -15,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "bleak-retry-connector";
+   pname = "aiohomekit";
 -  version = "1.1.0";
--  format = "setuptools";
-+  version = "1.2.0";
-+  format = "pyproject";
++  version = "1.2.3";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.7";
- 
-@@ -18,10 +20,15 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
+   disabled = pythonOlder "3.9";
+@@ -24,7 +26,7 @@ buildPythonPackage rec {
+     owner = "Jc2k";
      repo = pname;
-     rev = "v${version}";
--    hash = "sha256-3d66Kp4bz+ZhiC4ZVJscI5nE+qJdsIaefrC4SM0wGP4=";
-+    hash = "sha256-nFlh+/6aDHNntHDxdkE2413ZLM7Z84lcn7xFKWdJ/U8=";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-tHCkWNWcEsxoznaB8nysEMSx8g6cceNFP+gVB2jqG9g=";
++    hash = "sha256-cO+XHdHyz6W6PAoLNgazA4CifBfpLqCQoz1KtpcEAmg=";
    };
  
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
+   nativeBuildInputs = [
+@@ -34,9 +36,11 @@ buildPythonPackage rec {
    propagatedBuildInputs = [
-+    async-timeout
+     aiocoap
      bleak
++    bleak-retry-connector
+     chacha20poly1305-reuseable
+     commentjson
+     cryptography
++    orjson
+     zeroconf
    ];
  
