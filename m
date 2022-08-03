@@ -1,23 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/activation: merge `/bin` into `/usr`
-Date: Wed, 03 Aug 2022 17:38:45 +0000
-Message-ID: <185040.rc936966399@nixpkgs.nixlore.dev>
-In-Reply-To: <185040.rc936963792@nixpkgs.nixlore.dev>
-References: <185040@nixpkgs.nixlore.dev> <185040.rc936963792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] poke: mark aarch64-darwin as broken instead of a bad platform
+Date: Wed, 03 Aug 2022 17:39:58 +0000
+Message-ID: <185041.merged.1659548398@nixpkgs.nixlore.dev>
+In-Reply-To: <185041@nixpkgs.nixlore.dev>
+References: <185041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185040#discussion_r936966399
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185041
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/activation-script.section.md b/nixos/doc/manual/development/activation-script.section.md
-> @@ -57,7 +57,8 @@ There are some snippets NixOS enables by default because disabling them would
->  most likely break your system. This section lists a few of them and what they
->  do:
->  
-> -- `binsh` creates `/bin/sh` which points to the runtime shell
-> +- `usrbin` creates `/usr/bin/env` and `/bin/sh` (which points to the runtime
-
-I'm not too sure, it just doesn't read cleanly to me.
+Merged into release-22.05 as 75d58329974469a9d7aa1eb9fd408f631d191509.
