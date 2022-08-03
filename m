@@ -1,44 +1,104 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paros: init at 3.2.13
-Date: Wed, 03 Aug 2022 16:00:54 +0000
-Message-ID: <185031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paros: init at 3.2.13
+Date: Wed, 03 Aug 2022 16:00:55 +0000
+Message-ID: <185031.patch.bc1984636c8e@nixpkgs.nixlore.dev>
+In-Reply-To: <185031@nixpkgs.nixlore.dev>
+References: <185031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185031/commits/bc1984636c8e47e2367409a5ffe036d9b25a0e4e
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-HTTP/HTTPS proxy for assessing web application vulnerabilities
-https://sourceforge.net/projects/paros/
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185031
-base-commit: a571db98d2afc3411119ad1f3ce0594409ecfe40
+ pkgs/tools/security/paros/default.nix | 62 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  5 +++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/tools/security/paros/default.nix
+
+diff --git a/pkgs/tools/security/paros/default.nix b/pkgs/tools/security/paros/default.nix
+new file mode 100644
+index 000000000000..c12c6fe3866a
+--- /dev/null
++++ b/pkgs/tools/security/paros/default.nix
+@@ -0,0 +1,62 @@
++{ lib, stdenv, fetchzip, jdk, jre, ant, makeWrapper }:
++
++stdenv.mkDerivation rec {
++  pname = "paros";
++  version = "3.2.13";
++
++  src = fetchzip {
++    url = "mirror://sourceforge/paros/Paros/Version%20${version}/paros-${version}-src.zip";
++    sha256 = "073zqn6a1ms9wcf29sssjzfvcx9f5lfwzj3gck6p0pc2ay1f9f66";
++  };
++
++  postPatch = ''
++    # Set javac encoding option
++    substituteInPlace build/build.xml \
++      --replace "<javac" '<javac encoding="ISO-8859-1"'
++  '';
++
++  nativeBuildInputs = [
++    jdk
++    ant
++    makeWrapper
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    cd build/
++    ant
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share
++    cp -r paros $out/share/paros
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    makeWrapper ${jre}/bin/java $out/bin/paros \
++      --chdir "$out/share/paros" \
++      --add-flags "-jar $out/share/paros/paros.jar"
++  '';
++
++  meta = with lib; {
++    description = "HTTP/HTTPS proxy for assessing web application vulnerabilities";
++    longDescription = ''
++      A Java based HTTP/HTTPS proxy for assessing web application vulnerability.
++      It supports editing/viewing HTTP messages on-the-fly. Other featuers include
++      spiders, client certificate, proxy-chaining, intelligent scanning for XSS
++      and SQL injections etc.
++    '';
++    homepage = "https://sourceforge.net/projects/paros/";
++    license = with licenses; [ clArtistic asl20 bsd3 lgpl21Only ];
++    sourceProvenance = with sourceTypes; [ fromSource binaryBytecode ];
++    maintainers = with maintainers; [ emilytrau ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6e2c1fd01cc6..75f0c1b19bf6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20573,6 +20573,11 @@ with pkgs;
+ 
+   paperkey = callPackage ../tools/security/paperkey { };
+ 
++  paros = callPackage ../tools/security/paros {
++    jdk = jdk8;
++    jre = jre8;
++  };
++
+   parsero = callPackage ../tools/security/parsero { };
+ 
+   pcaudiolib = callPackage ../development/libraries/pcaudiolib { };
