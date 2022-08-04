@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] pynitrokey: 0.4.9 -> 0.4.26
-Date: Thu, 04 Aug 2022 14:06:06 +0000
-Message-ID: <183099.rc937828109@nixpkgs.nixlore.dev>
+Date: Thu, 04 Aug 2022 15:20:47 +0000
+Message-ID: <183099.rc937924275@nixpkgs.nixlore.dev>
 In-Reply-To: <183099.rc937157649@nixpkgs.nixlore.dev>
 References: <183099@nixpkgs.nixlore.dev> <183099.rc937157649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099#discussion_r937828109
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099#discussion_r937924275
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    bincopy
 > +    binutils.bintools # required for ctypes to find libcrypto (https://github.com/dbt-labs/dbt-core/issues/3366#issuecomment-849764321)
 
-binutils (objdump) is indeed one of the methods for ctypes to find dependencies.
-
-Still, in Nixpkgs we patch out ctypes calls in the calling code. This is not for the interpreter.
+I patched the calls in the `oscrypto` library, from where they originate. This should also fix #176917.
