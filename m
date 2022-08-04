@@ -1,19 +1,19 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poedit: 3.1 -> 3.1.1
-Date: Thu, 04 Aug 2022 16:47:15 +0000
-Message-ID: <184451.r1062280950@nixpkgs.nixlore.dev>
-In-Reply-To: <184451@nixpkgs.nixlore.dev>
-References: <184451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imhex: init at 1.19.3
+Date: Thu, 04 Aug 2022 16:55:27 +0000
+Message-ID: <184488.c1205523058@nixpkgs.nixlore.dev>
+In-Reply-To: <184488@nixpkgs.nixlore.dev>
+References: <184488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184451#pullrequestreview-1062280950
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184488#issuecomment-1205523058
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Awesome! I was just looking for ImHex in Nixpkgs and found this PR. Thank you!
 
-Just tested building and running this. It works fine.
+I tried this on my NixOS machine. I haven't used ImHex before. The core functionality seems to be working nicely, but the file dialogs are not working. For example clicking File -> Open File... doesn't show anything. In addition, it seems the patterns are not automatically loaded, for instance, opening an ELF file using command-line didn't show anything in the "pattern data" panel.
 
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+I just couldn't figure out how to debug these issues properly and wasn't sure this was related to this Nix package in particular.
