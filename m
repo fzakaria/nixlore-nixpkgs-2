@@ -1,41 +1,322 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samuela packages: add mandatory PR notice
-Date: Thu, 04 Aug 2022 00:30:10 +0000
-Message-ID: <185079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samuela packages: add mandatory PR notice
+Date: Thu, 04 Aug 2022 00:30:11 +0000
+Message-ID: <185079.patch.0e75f96100cc@nixpkgs.nixlore.dev>
+In-Reply-To: <185079@nixpkgs.nixlore.dev>
+References: <185079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185079/commits/0e75f96100cc0eff61b7a6b6308cb2074baee327
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I frequently find that changes are made to packages that I maintain without my notice or consent. This behavior is intrusive and disruptive to maintenance, esp. considering that these changes are often poorly conceived. This PR simply adds a comment to the beginning of the files of packages that I maintain notifying contributors that changes made to these packages are expected to go through the usual PR process.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185079
-base-commit: 1b49fed45c2ed6bcb38d0958957e8bda974f5fdd
+ pkgs/development/python-modules/adjusttext/default.nix    | 7 +++++++
+ pkgs/development/python-modules/augmax/default.nix        | 7 +++++++
+ pkgs/development/python-modules/dm-tree/default.nix       | 7 +++++++
+ pkgs/development/python-modules/fastavro/default.nix      | 7 +++++++
+ pkgs/development/python-modules/ffcv/default.nix          | 7 +++++++
+ pkgs/development/python-modules/functorch/default.nix     | 7 +++++++
+ pkgs/development/python-modules/hdfs/default.nix          | 7 +++++++
+ pkgs/development/python-modules/in-place/default.nix      | 7 +++++++
+ pkgs/development/python-modules/invocations/default.nix   | 7 +++++++
+ pkgs/development/python-modules/jax/default.nix           | 7 +++++++
+ pkgs/development/python-modules/jaxlib/bin.nix            | 8 ++++++++
+ pkgs/development/python-modules/mizani/default.nix        | 7 +++++++
+ .../development/python-modules/ml-collections/default.nix | 7 +++++++
+ .../python-modules/pytorch-pfn-extras/default.nix         | 7 +++++++
+ pkgs/development/python-modules/releases/default.nix      | 7 +++++++
+ pkgs/development/python-modules/servefile/default.nix     | 7 +++++++
+ .../python-modules/torch-tb-profiler/default.nix          | 7 +++++++
+ pkgs/development/python-modules/wandb/default.nix         | 7 +++++++
+ pkgs/development/python-modules/yaspin/default.nix        | 7 +++++++
+ 19 files changed, 134 insertions(+)
+
+diff --git a/pkgs/development/python-modules/adjusttext/default.nix b/pkgs/development/python-modules/adjusttext/default.nix
+index fd4fb79a5999..d42523efdbe6 100644
+--- a/pkgs/development/python-modules/adjusttext/default.nix
++++ b/pkgs/development/python-modules/adjusttext/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+diff --git a/pkgs/development/python-modules/augmax/default.nix b/pkgs/development/python-modules/augmax/default.nix
+index cda3ff5fbcd2..9734798eb308 100644
+--- a/pkgs/development/python-modules/augmax/default.nix
++++ b/pkgs/development/python-modules/augmax/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { buildPythonPackage
+ , einops
+ , fetchFromGitHub
+diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
+index 04feb7de93f3..5cbfd19dcd48 100644
+--- a/pkgs/development/python-modules/dm-tree/default.nix
++++ b/pkgs/development/python-modules/dm-tree/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { stdenv
+ , abseil-cpp
+ , absl-py
+diff --git a/pkgs/development/python-modules/fastavro/default.nix b/pkgs/development/python-modules/fastavro/default.nix
+index 883acef11b92..300a40666f8c 100644
+--- a/pkgs/development/python-modules/fastavro/default.nix
++++ b/pkgs/development/python-modules/fastavro/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { buildPythonPackage
+ , cython
+ , fetchFromGitHub
+diff --git a/pkgs/development/python-modules/ffcv/default.nix b/pkgs/development/python-modules/ffcv/default.nix
+index 08f80d198e4e..def8b2841931 100644
+--- a/pkgs/development/python-modules/ffcv/default.nix
++++ b/pkgs/development/python-modules/ffcv/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { buildPythonPackage
+ , fetchFromGitHub
+ , lib
+diff --git a/pkgs/development/python-modules/functorch/default.nix b/pkgs/development/python-modules/functorch/default.nix
+index 53860d2c2b49..c34b400b7c66 100644
+--- a/pkgs/development/python-modules/functorch/default.nix
++++ b/pkgs/development/python-modules/functorch/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { buildPythonPackage
+ , expecttest
+ , fetchFromGitHub
+diff --git a/pkgs/development/python-modules/hdfs/default.nix b/pkgs/development/python-modules/hdfs/default.nix
+index 05faf08bc5e4..379c591ca241 100644
+--- a/pkgs/development/python-modules/hdfs/default.nix
++++ b/pkgs/development/python-modules/hdfs/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { buildPythonPackage
+ , docopt
+ , fastavro
+diff --git a/pkgs/development/python-modules/in-place/default.nix b/pkgs/development/python-modules/in-place/default.nix
+index 6490aea35983..368a6754ccc0 100644
+--- a/pkgs/development/python-modules/in-place/default.nix
++++ b/pkgs/development/python-modules/in-place/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { buildPythonPackage
+ , fetchFromGitHub
+ , lib
+diff --git a/pkgs/development/python-modules/invocations/default.nix b/pkgs/development/python-modules/invocations/default.nix
+index fef497739cbf..de999d3850c4 100644
+--- a/pkgs/development/python-modules/invocations/default.nix
++++ b/pkgs/development/python-modules/invocations/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { lib
+ , buildPythonPackage
+ , blessings
+diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+index e4e9139216e1..97bfe56219a3 100644
+--- a/pkgs/development/python-modules/jax/default.nix
++++ b/pkgs/development/python-modules/jax/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { lib
+ , absl-py
+ , blas
+diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
+index a041edbd2cc6..eeef57222bea 100644
+--- a/pkgs/development/python-modules/jaxlib/bin.nix
++++ b/pkgs/development/python-modules/jaxlib/bin.nix
+@@ -1,3 +1,11 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
++
+ # For the moment we only support the CPU and GPU backends of jaxlib. The TPU
+ # backend will require some additional work. Those wheels are located here:
+ # https://storage.googleapis.com/jax-releases/libtpu_releases.html.
+diff --git a/pkgs/development/python-modules/mizani/default.nix b/pkgs/development/python-modules/mizani/default.nix
+index 8cd4eb98330b..ba4c64b01a5c 100644
+--- a/pkgs/development/python-modules/mizani/default.nix
++++ b/pkgs/development/python-modules/mizani/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+diff --git a/pkgs/development/python-modules/ml-collections/default.nix b/pkgs/development/python-modules/ml-collections/default.nix
+index ffa3a6ade32e..879bcb0fbc20 100644
+--- a/pkgs/development/python-modules/ml-collections/default.nix
++++ b/pkgs/development/python-modules/ml-collections/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { absl-py
+ , buildPythonPackage
+ , contextlib2
+diff --git a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
+index 2da1536a6f64..29dedebf4559 100644
+--- a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
++++ b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { buildPythonPackage
+ , fetchFromGitHub
+ , lib
+diff --git a/pkgs/development/python-modules/releases/default.nix b/pkgs/development/python-modules/releases/default.nix
+index 9c1fc34cae46..756f9a010034 100644
+--- a/pkgs/development/python-modules/releases/default.nix
++++ b/pkgs/development/python-modules/releases/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { buildPythonPackage
+ , fetchFromGitHub
+ , lib
+diff --git a/pkgs/development/python-modules/servefile/default.nix b/pkgs/development/python-modules/servefile/default.nix
+index 8fdd294b506f..daf1c0d1b8e2 100644
+--- a/pkgs/development/python-modules/servefile/default.nix
++++ b/pkgs/development/python-modules/servefile/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
+diff --git a/pkgs/development/python-modules/torch-tb-profiler/default.nix b/pkgs/development/python-modules/torch-tb-profiler/default.nix
+index 284391061367..5b71315c8a90 100644
+--- a/pkgs/development/python-modules/torch-tb-profiler/default.nix
++++ b/pkgs/development/python-modules/torch-tb-profiler/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { buildPythonPackage
+ , fetchFromGitHub
+ , lib
+diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+index fc6dbadaecb6..82432c55d587 100644
+--- a/pkgs/development/python-modules/wandb/default.nix
++++ b/pkgs/development/python-modules/wandb/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { lib
+ , stdenv
+ , azure-core
+diff --git a/pkgs/development/python-modules/yaspin/default.nix b/pkgs/development/python-modules/yaspin/default.nix
+index 012ee677ae0e..1ceff32b2ee2 100644
+--- a/pkgs/development/python-modules/yaspin/default.nix
++++ b/pkgs/development/python-modules/yaspin/default.nix
+@@ -1,3 +1,10 @@
++################################################################################
++# WARNING: Changes made to this file MUST go through the usual PR review process
++#          and MUST be approved by a member of `meta.maintainers` before
++#          merging. Commits attempting to circumvent the PR review process -- as
++#          part of python-updates or otheriwse -- will be reverted without
++#          notice.
++################################################################################
+ { buildPythonPackage
+ , fetchFromGitHub
+ , lib
