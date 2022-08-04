@@ -1,19 +1,23 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild should enable flakes automatically when /etc/nixos/flake.nix is found
-Date: Thu, 04 Aug 2022 05:33:32 +0000
-Message-ID: <181471.c1204780855@nixpkgs.nixlore.dev>
-In-Reply-To: <181471@nixpkgs.nixlore.dev>
-References: <181471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/aesmd: add qcnl config
+Date: Thu, 04 Aug 2022 14:34:39 +0000
+Message-ID: <181347.c1205343377@nixpkgs.nixlore.dev>
+In-Reply-To: <181347@nixpkgs.nixlore.dev>
+References: <181347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181471#issuecomment-1204780855
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181347#issuecomment-1205343377
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if I explained myself fine...
+Looks good to me, thanks! However, you have to convert the `description = ` fields to Markdown to resolve the conflicts.
 
-The problem is that, if your *current* system doesn't have flakes enabled, you cannot use it to build your *next* system if it requires flakes. You have to go through an _intermediate_ system that is like the *current* one but with flakes, and then from there build the *next* system.
+We should definitely add an alias through `mkRenamedOptionModule`. We have Kernel support for SGX since https://github.com/NixOS/nixpkgs/pull/153525:
 
-Also the error message is unclear. It tells you to add `--extra-experimental-features nix-command` but when you do it, it tells you that it doesn't know anything about that flag.
+```console
+# zcat /proc/config.gz | grep "SGX"
+CONFIG_X86_SGX=y
+CONFIG_X86_SGX_KVM=y
+```
