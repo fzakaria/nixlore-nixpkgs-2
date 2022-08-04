@@ -1,43 +1,69 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Mostly Void" <7rat13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atsi: init at 0.0.11
-Date: Thu, 04 Aug 2022 08:02:38 +0000
-Message-ID: <185105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atsi: init at 0.0.11
+Date: Thu, 04 Aug 2022 08:02:39 +0000
+Message-ID: <185105.patch.7d0f35d71e74@nixpkgs.nixlore.dev>
+In-Reply-To: <185105@nixpkgs.nixlore.dev>
+References: <185105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185105/commits/7d0f35d71e7465b55813c10f245fd65ec321d021
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-@ (atsi, "at-sign") is a tool for instantly provisioning interactive rootless Alpine containers. Think of it a little like nix-shell for Alpine.
-
-https://github.com/queer/atsi
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185105
-base-commit: 69dd5ac12f6995b701523ccc5c82439e61a38e0f
+ pkgs/tools/misc/atsi/default.nix | 30 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/tools/misc/atsi/default.nix
+
+diff --git a/pkgs/tools/misc/atsi/default.nix b/pkgs/tools/misc/atsi/default.nix
+new file mode 100644
+index 000000000000..73133be36e33
+--- /dev/null
++++ b/pkgs/tools/misc/atsi/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, fetchFromGitHub
++, rustPlatform
++, pkg-config
++, openssl
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "atsi";
++  version = "0.0.11";
++
++  src = fetchFromGitHub {
++    owner = "queer";
++    repo = pname;
++    rev = "0baf045c4de4862943e10d9a7bc28881f4706c71";
++    sha256 = "sha256-k0kD98MHN6AuX+W8VeiX6ExyaLTTZlE4/+5nQQF/x/g=";
++  };
++
++  cargoSha256 = "sha256-Wsiyq57gwO6aZIzIj3YVJ5d/FFcqn1D5xGAIz+ZFh7w=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
++
++  meta = with lib; {
++    description = "Instant rootless Alpine shells";
++    homepage = "https://github.com/queer/atsi";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ dit7ya ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 97690ce0b1f3..d3c2b10c7d1d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -244,6 +244,8 @@ with pkgs;
+ 
+   _0x =  callPackage ../tools/misc/0x { };
+ 
++  atsi = callPackage ../tools/misc/atsi { };
++
+   atuin = callPackage ../tools/misc/atuin {
+     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+   };
