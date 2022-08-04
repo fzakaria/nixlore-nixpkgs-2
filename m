@@ -1,45 +1,96 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nerd-dictation: init at unstable-2022-07-12
-Date: Thu, 04 Aug 2022 18:36:16 +0000
-Message-ID: <185148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] kaldi: Fix build
+Date: Thu, 04 Aug 2022 18:36:17 +0000
+Message-ID: <185148.patch.34711ba5cfbe@nixpkgs.nixlore.dev>
+In-Reply-To: <185148@nixpkgs.nixlore.dev>
+References: <185148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185148/commits/34711ba5cfbe6eb28bef5f53aca02d622880ba59
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+It looks like after a bump, CMake started passing `--git-dir=.git` as the first argument of `git rev-parse`.
+But we do not really need to spoof `git` program now that Kaldi uses CMake’s `FetchContent` module.
+We can just pass the path using configure flag directly:
 
-Depends on https://github.com/NixOS/nixpkgs/pull/236313
+https://cmake.org/cmake/help/latest/module/FetchContent.html#variable:FETCHCONTENT_SOURCE_DIR_%3CuppercaseName%3E
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/176121
+Git was also inadvertently used for generating `KALDI_PATCH_NUMBER`
+in `VersionHelper`, to be potentially appended to `KALDI_VERSION`
+but it was not actually being done by default.
+We can set the variable directly to skip `VersionHelper`.
 
-cc @guy-who-googles
+Also remove redundant `enableParallelBuild` since CMake enables it.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+And drop separate `dev` output since Kaldi currently hardcodes
+the `include/` directory so consumers would not be able to find them.
+Splitting it out only removes 7 out of 303 MB.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185148
-base-commit: 7efb781c3a9d96f1c0a69f3b0507b74f0632151e
+ pkgs/tools/audio/kaldi/default.nix | 42 ++++++++----------------------
+ 1 file changed, 11 insertions(+), 31 deletions(-)
+
+diff --git a/pkgs/tools/audio/kaldi/default.nix b/pkgs/tools/audio/kaldi/default.nix
+index 79da94f72435..6c67924f9eea 100644
+--- a/pkgs/tools/audio/kaldi/default.nix
++++ b/pkgs/tools/audio/kaldi/default.nix
+@@ -39,39 +39,9 @@ stdenv.mkDerivation {
+     "-DBUILD_SHARED_LIBS=on"
+     "-DBLAS_LIBRARIES=-lblas"
+     "-DLAPACK_LIBRARIES=-llapack"
++    "-DFETCHCONTENT_SOURCE_DIR_OPENFST:PATH=${openfst}"
+   ];
+ 
+-  enableParallelBuilding = true;
+-
+-  preConfigure = ''
+-    mkdir bin
+-    cat > bin/git <<'EOF'
+-    #!${stdenv.shell}
+-    if [[ "$1" == "--version" ]]; then
+-      # cmake checks this
+-      ${git}/bin/git --version
+-    elif [[ "$1" == "clone" ]]; then
+-      # mock this call:
+-
+-      # https://github.com/kaldi-asr/kaldi/blob/c9d8b9ad3fef89237ba5517617d977b7d70a7ed5/cmake/third_party/openfst.cmake#L5
+-      cp -r ${openfst} ''${@: -1}
+-      chmod -R +w ''${@: -1}
+-    elif [[ "$1" == "rev-list" ]]; then
+-      # fix up this call:
+-      # https://github.com/kaldi-asr/kaldi/blob/c9d8b9ad3fef89237ba5517617d977b7d70a7ed5/cmake/VersionHelper.cmake#L8
+-      echo 0
+-    elif [[ "$1" == "rev-parse" ]]; then
+-      echo ${openfst.rev}
+-      echo 0
+-    fi
+-    true
+-    EOF
+-    chmod +x bin/git
+-    export PATH=$(pwd)/bin:$PATH
+-  '';
+-
+-  outputs = [ "out" "dev" ];
+-
+   buildInputs = [
+     openblas
+     openfst
+@@ -86,6 +56,16 @@ stdenv.mkDerivation {
+     python3
+   ];
+ 
++  preConfigure = ''
++    cmakeFlagsArray+=(
++      # Extract version without the need for git.
++      # https://github.com/kaldi-asr/kaldi/blob/71f38e62cad01c3078555bfe78d0f3a527422d75/cmake/VersionHelper.cmake
++      # Patch number is not actually used by default so we can just ignore it.
++      # https://github.com/kaldi-asr/kaldi/blob/71f38e62cad01c3078555bfe78d0f3a527422d75/CMakeLists.txt#L214
++      "-DKALDI_VERSION=$(cat src/.version)"
++    )
++  '';
++
+   postInstall = ''
+     mkdir -p $out/share/kaldi
+     cp -r ../egs $out/share/kaldi
