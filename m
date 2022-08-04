@@ -1,71 +1,25 @@
-From: "Wesley Nelson" <wgn@wesnel.dev>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.roundrobin: init at 0.0.4
-Date: Thu, 04 Aug 2022 01:31:22 +0000
-Message-ID: <185087.patch.e5c9af7d1164@nixpkgs.nixlore.dev>
-In-Reply-To: <185087@nixpkgs.nixlore.dev>
-References: <185087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samuela packages: add mandatory PR notice
+Date: Thu, 04 Aug 2022 01:51:32 +0000
+Message-ID: <185079.c1204666827@nixpkgs.nixlore.dev>
+In-Reply-To: <185079@nixpkgs.nixlore.dev>
+References: <185079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185087/commits/e5c9af7d11649198b97143feac4f241a43af4c2b
-X-GitHub-Login: wesnel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185079#issuecomment-1204666827
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/roundrobin/default.nix     | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/roundrobin/default.nix
+This has no support at all in the tooling used by the python ecosystem maintainers which gets used in python-updates runs. We could probably add support for it or just manually skip those packages. Nothing unsolvable.
 
-diff --git a/pkgs/development/python-modules/roundrobin/default.nix b/pkgs/development/python-modules/roundrobin/default.nix
-new file mode 100644
-index 000000000000..9cc92b70ec60
---- /dev/null
-+++ b/pkgs/development/python-modules/roundrobin/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, python
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "roundrobin";
-+  version = "0.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "linnik";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-eedE4PE43sbJE/Ktrc31KjVdfqe2ChKCYUNIl7fir0E=";
-+  };
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    ${python.interpreter} -m unittest discover
-+    runHook postCheck
-+  '';
-+
-+  pythonImportsCheck = [ pname ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/linnik/roundrobin";
-+    description = "Collection of roundrobin utilities";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ wesnel ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e5b65cc2e962..03757fe0338c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9607,6 +9607,8 @@ in {
- 
-   ropper = callPackage ../development/python-modules/ropper { };
- 
-+  roundrobin = callPackage ../development/python-modules/roundrobin { };
-+
-   routes = callPackage ../development/python-modules/routes { };
- 
-   rova = callPackage ../development/python-modules/rova { };
+But more importantly depending on how strict those packages pin their requirements this could make your maintainer situation (far) worse. Dependencies will still get updates and your packages will then just stay broken regardless if it would be easily fixable or not.
+
+Also please keep in mind that you have really high standards for the unstable channel of a distributon. On Debian unstable and sometimes even on testing the dependencies of packages haven't been promoted yet, making it impossible to update/install some packages.
+
+I suggested you already multiple ways how to collaborate more closely in the python-updates runs where you can always chime in and check if packages  would break and suggest ways how to fix them (which can be reverts of update) ahead of them breaking on staging. So far I couldn't get you excited about that.
+
+The only suggestions I got from your posts where that pythonPackages moves a lot slower or python-updates runs would stop. With the current maintainer participation in pythonPackages that won't work. Also I suspect that would move the maintenance burden more onto staging people. If you are looking for a slower moving channel I highly recommend you to consider switching to stable where breaking changes are rare. Or you could manage your python packages in a local project with poetry2nix where you can update entirely on our speed.
+
+Finally I don't think this will make collaboration easier or better and currently I am against merging this as is.
