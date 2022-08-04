@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.weconnect: 0.45.1 -> 0.46.0
-Date: Thu, 04 Aug 2022 08:35:31 +0000
-Message-ID: <185112.patch.05f695c2e761@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.weconnect-mqtt: 0.38.2 -> 0.38.3
+Date: Thu, 04 Aug 2022 08:35:32 +0000
+Message-ID: <185112.patch.0efcd5f16d61@nixpkgs.nixlore.dev>
 In-Reply-To: <185112@nixpkgs.nixlore.dev>
 References: <185112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185112/commits/05f695c2e761d3ae42311467dd100701428a1fb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185112/commits/0efcd5f16d61f38d0596a4b17e1e2278596463e0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/weconnect/default.nix | 4 ++--
+ pkgs/development/python-modules/weconnect-mqtt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/weconnect/default.nix b/pkgs/development/python-modules/weconnect/default.nix
-index 167a9f8cea58..d83ca0ac4028 100644
---- a/pkgs/development/python-modules/weconnect/default.nix
-+++ b/pkgs/development/python-modules/weconnect/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/weconnect-mqtt/default.nix b/pkgs/development/python-modules/weconnect-mqtt/default.nix
+index 916a62c29e92..4a060f9aa725 100644
+--- a/pkgs/development/python-modules/weconnect-mqtt/default.nix
++++ b/pkgs/development/python-modules/weconnect-mqtt/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "weconnect";
--  version = "0.45.1";
-+  version = "0.46.0";
+   pname = "weconnect-mqtt";
+-  version = "0.38.2";
++  version = "0.38.3";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
      owner = "tillsteinbach";
-     repo = "WeConnect-python";
+     repo = "WeConnect-mqtt";
      rev = "refs/tags/v${version}";
--    hash = "sha256-uvo5fwP2VWW+wTV26M604axcpYrtl7Atq2jB7m0VVsM=";
-+    hash = "sha256-FnTHL3CUBxuHWr90MSQD4nwUFJQwP2nblQP1bo/olrc=";
+-    hash = "sha256-oDf/W8EiU9vg64/FDryp8NEMyDT7lI5nlkxiCAg88pY=";
++    hash = "sha256-9Vdm9C+2HNoUucY66dZkmDIhylgXMQ2ul/644JQtu5o=";
    };
  
    propagatedBuildInputs = [
