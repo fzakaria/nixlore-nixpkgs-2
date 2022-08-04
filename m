@@ -1,50 +1,50 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smartmontools: always set scriptpath
-Date: Thu, 04 Aug 2022 05:16:46 +0000
-Message-ID: <185094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smartmontools: always set scriptpath
+Date: Thu, 04 Aug 2022 05:16:47 +0000
+Message-ID: <185094.patch.ebccf7902f4a@nixpkgs.nixlore.dev>
+In-Reply-To: <185094@nixpkgs.nixlore.dev>
+References: <185094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185094/commits/ebccf7902f4aff7a3a7953f24380903150caea9e
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 configure.ac in smartmontools defines a PATH override for scripts to
-use. [This defaults to /usr/local/bin:/usr/bin:/bin](https://github.com/smartmontools/smartmontools/blob/34653e284d6c18a7cc214a35104902c09ea34364/smartmontools/configure.ac#L259-L265) if no path is
-specified using `--with-scriptpath`. `--with-scriptpath=no` disables the
+use. This defaults to /usr/local/bin:/usr/bin:/bin if no path is
+specified using --with-scriptpath. --with-scriptpath=no disables the
 PATH override.
 
-configureFlags doesn't include `--with-scriptpath` if enableMail is set to
+configureFlags doesn't include --with-scriptpath if enableMail is set to
 false. This causes smartd_notify.sh to break when it tries to execute
 sed.
 
-Fix this by specifying `--with-scriptpath=no` when enableMail is false.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fix this by specifying --with-scriptpath=no when enableMail is false.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185094
-base-commit: 35e26e2fea230ec7325e1811faa86b6072133927
+ pkgs/tools/system/smartmontools/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/system/smartmontools/default.nix b/pkgs/tools/system/smartmontools/default.nix
+index 18dc89a86804..de908386153f 100644
+--- a/pkgs/tools/system/smartmontools/default.nix
++++ b/pkgs/tools/system/smartmontools/default.nix
+@@ -36,7 +36,16 @@ stdenv.mkDerivation rec {
+     cp -v ${driverdb} drivedb.h
+   '';
+ 
+-  configureFlags = lib.optional enableMail "--with-scriptpath=${lib.makeBinPath [ inetutils mailutils ]}";
++  configureFlags =
++    let
++      scriptPath =
++        if enableMail then
++          "${lib.makeBinPath [ inetutils mailutils ]}"
++        else
++          "no";
++    in [
++      "--with-scriptpath=${scriptPath}"
++    ];
+ 
+   nativeBuildInputs = [ autoreconfHook ];
+   buildInputs = lib.optionals stdenv.isDarwin [ IOKit ApplicationServices ];
