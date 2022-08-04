@@ -1,23 +1,25 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foremost: unbreak on Darwin
-Date: Thu, 04 Aug 2022 00:16:10 +0000
-Message-ID: <184825.rc937243516@nixpkgs.nixlore.dev>
-In-Reply-To: <184825.rc937154582@nixpkgs.nixlore.dev>
-References: <184825@nixpkgs.nixlore.dev> <184825.rc937154582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arm-trusted-firmware: remove version parameter
+Date: Thu, 04 Aug 2022 00:20:06 +0000
+Message-ID: <185004.rc937245020@nixpkgs.nixlore.dev>
+In-Reply-To: <185004.rc936600013@nixpkgs.nixlore.dev>
+References: <185004@nixpkgs.nixlore.dev> <185004.rc936600013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184825#discussion_r937243516
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185004#discussion_r937245020
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/foremost/default.nix b/pkgs/tools/system/foremost/default.nix
-> @@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
->    #   ld: api.o:(.bss+0xbdba0): multiple definition of `wildcard'; main.o:(.bss+0xbd760): first defined here
->    NIX_CFLAGS_COMPILE = "-fcommon";
->  
-> -  makeFlags = [ "PREFIX=$(out)" ];
-> +  makeFlags = [ "PREFIX=$(out)" ] ++ lib.optional stdenv.isDarwin [ "mac" ];
+> diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
+> @@ -33,7 +33,9 @@ let
+>        owner = "ARM-software";
+>        repo = "arm-trusted-firmware";
+>        rev = "v${version}";
+> -      sha256 = "sha256-WDJMMIWZHNqxxAKeHiZDxtPjfsfQAWsbYv+0o0PiJQs=";
+> +      sha256 = {
+> +        "2.7" = "sha256-WDJMMIWZHNqxxAKeHiZDxtPjfsfQAWsbYv+0o0PiJQs=";
+> +      }.${version};
 
-Done
+Okay, I guess that's another way of fixing it.
