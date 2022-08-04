@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: 1.2022.5 -> 1.2022.6
-Date: Thu, 04 Aug 2022 21:03:10 +0000
-Message-ID: <183729.merged.1659646990@nixpkgs.nixlore.dev>
-In-Reply-To: <183729@nixpkgs.nixlore.dev>
-References: <183729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyunifiprotect: Enable more tests
+Date: Thu, 04 Aug 2022 21:48:36 +0000
+Message-ID: <183939.c1205803429@nixpkgs.nixlore.dev>
+In-Reply-To: <183939@nixpkgs.nixlore.dev>
+References: <183939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183729
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183939#issuecomment-1205803429
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 121b537fba4d3ed3ef1405faccc45d459ca9f0f8.
+@onny Hey - trying to build your changes but you're missing ffprobe-python from your repo.
+
+I see the reference to it but not the actual package directory itself - maybe a .gitignore slipped in or something?
