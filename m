@@ -1,25 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arm-trusted-firmware: remove version parameter
-Date: Thu, 04 Aug 2022 00:21:42 +0000
-Message-ID: <185004.rc937245530@nixpkgs.nixlore.dev>
-In-Reply-To: <185004.rc936600013@nixpkgs.nixlore.dev>
-References: <185004@nixpkgs.nixlore.dev> <185004.rc936600013@nixpkgs.nixlore.dev>
+Subject: Re: systemd warns about `unmerged-usr` on NixOS
+Date: Thu, 04 Aug 2022 01:47:45 +0000
+Message-ID: <184826.c1204665043@nixpkgs.nixlore.dev>
+In-Reply-To: <184826@nixpkgs.nixlore.dev>
+References: <184826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185004#discussion_r937245530
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184826#issuecomment-1204665043
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
-> @@ -33,7 +33,9 @@ let
->        owner = "ARM-software";
->        repo = "arm-trusted-firmware";
->        rev = "v${version}";
-> -      sha256 = "sha256-WDJMMIWZHNqxxAKeHiZDxtPjfsfQAWsbYv+0o0PiJQs=";
-> +      sha256 = {
-> +        "2.7" = "sha256-WDJMMIWZHNqxxAKeHiZDxtPjfsfQAWsbYv+0o0PiJQs=";
-> +      }.${version};
+> I don't think we _actually_ care, the taint flag has been there for a while, they're just making it louder.
 
-I just hope some future improvement to ca-derivations doesn't unfix it.  That hash is computed over only the file contents, not including `${version}`.
+@K900 How are they making it louder other than the initial addition of the flag?
+
+> I didn't check it but I would assume that nothing for us changes.
+
+@SuperSandro2000 The thing is, I can't find anything on the systemd side as to what exactly "dropping support" for this in systemd will mean. Like, will systemd things start breaking? Or will the maintainers just stop officially supporting our setup? (I've asked this question in the systemd issue.)
