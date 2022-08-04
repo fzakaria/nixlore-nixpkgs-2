@@ -1,93 +1,19 @@
-From: "Wesley Nelson" <wgn@wesnel.dev>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flask-basicauth: init at 0.2.0
-Date: Thu, 04 Aug 2022 02:29:55 +0000
-Message-ID: <185090.patch.5094590ad5d9@nixpkgs.nixlore.dev>
-In-Reply-To: <185090@nixpkgs.nixlore.dev>
-References: <185090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1-systemd: fix initrd-fstab generation for bind mounts
+Date: Thu, 04 Aug 2022 02:40:11 +0000
+Message-ID: <185089.c1204690165@nixpkgs.nixlore.dev>
+In-Reply-To: <185089@nixpkgs.nixlore.dev>
+References: <185089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185090/commits/5094590ad5d97581c4b0c283250d4b2863fd0182
-X-GitHub-Login: wesnel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185089#issuecomment-1204690165
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../flask-basicauth/default.nix               | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-basicauth/default.nix
+Interesting. For reference, here's how the scripted initrd does it: 
 
-diff --git a/pkgs/development/python-modules/flask-basicauth/default.nix b/pkgs/development/python-modules/flask-basicauth/default.nix
-new file mode 100644
-index 000000000000..7554c4cdca9c
---- /dev/null
-+++ b/pkgs/development/python-modules/flask-basicauth/default.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, fetchpatch
-+, flask
-+, python
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "flask-basicauth";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "jpvanhal";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-han0OjMI1XmuWKHGVpk+xZB+/+cpV1I+659zOG3hcPY=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      # The unit tests fail due to an invalid import:
-+      #   from flask.ext.basicauth import BasicAuth
-+      #
-+      # This patch replaces it with the correct import:
-+      #   from flask_basicauth import BasicAuth
-+      #
-+      # The patch uses the changes from this pull request,
-+      # and therefore can be removed once this pull request
-+      # has been merged:
-+      #   https://github.com/jpvanhal/flask-basicauth/pull/29
-+      name = "fix-test-flask-ext-imports.patch";
-+      url = "https://github.com/jpvanhal/flask-basicauth/commit/23f57dc1c3d85ea6fc7f468e8d8c6f19348a0a81.patch";
-+      sha256 = "sha256-njUYjO0TRe3vr5D0XjIfCNcsFlShbGxtFV/DJerAKDE=";
-+    })
-+  ];
-+
-+  propagatedBuildInputs = [ flask ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    ${python.interpreter} -m unittest discover
-+    runHook postCheck
-+  '';
-+
-+  pythonImportsCheck = [ "flask_basicauth" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/jpvanhal/flask-basicauth";
-+    description = "HTTP basic access authentication for Flask";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ wesnel ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e5b65cc2e962..12ab441b919d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3280,6 +3280,8 @@ in {
- 
-   flask-babelex = callPackage ../development/python-modules/flask-babelex { };
- 
-+  flask-basicauth = callPackage ../development/python-modules/flask-basicauth { };
-+
-   flask-bcrypt = callPackage ../development/python-modules/flask-bcrypt { };
- 
-   flask-bootstrap = callPackage ../development/python-modules/flask-bootstrap { };
+https://github.com/NixOS/nixpkgs/blob/d3fc75cb6c45d8a2fd41873dab367490824843c7/nixos/modules/system/boot/stage-1-init.sh#L512-L532
+
+The way it's done in this PR is probably better, right?
