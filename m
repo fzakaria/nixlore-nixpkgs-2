@@ -1,68 +1,41 @@
-From: "retrry" <retrry@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: git-town fails to build on Darwin
-Date: Thu, 04 Aug 2022 05:46:20 +0000
-Message-ID: <185096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gobject-introspection: fix non-meson cross builds
+Date: Thu, 04 Aug 2022 05:53:26 +0000
+Message-ID: <185097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185096
-X-GitHub-Login: retrry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185097
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build git-town on MacOS
+TODO write msg
 
-### Build log
-```
-testing: warning: no tests to run
-PASS
-ok      github.com/git-town/git-town/v7 0.231s [no tests to run]
-# github.com/git-town/git-town/v7/src/cli
-src/cli/dryrun.go:13:3: fmt.Println arg list ends with redundant newline
-FAIL    github.com/git-town/git-town/v7/src/cli [build failed]
-FAIL
-error: builder for '/nix/store/3f6kkm3yhh3ba4a0vnanm97as6cm6265-git-town-7.7.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > github.com/git-town/git-town/v7/test
-       > Building subPackage ./test/helpers
-       > running tests
-       > testing: warning: no tests to run
-       > PASS
-       > ok    github.com/git-town/git-town/v7 0.231s [no tests to run]
-       > # github.com/git-town/git-town/v7/src/cli
-       > src/cli/dryrun.go:13:3: fmt.Println arg list ends with redundant newline
-       > FAIL     github.com/git-town/git-town/v7/src/cli [build failed]
-       > FAIL
-       For full logs, run 'nix log /nix/store/3f6kkm3yhh3ba4a0vnanm97as6cm6265-git-town-7.7.0.drv'.
-error: 1 dependencies of derivation '/nix/store/c1xc57p8q83b7is4qjavgbl0rqb1cg99-system-applications.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/ph2dzhdqm8gp1w0azq1h99gjhifw9ncm-darwin-system-22.11pre397212.8c7576622ae+darwin4.0000000.drv' failed to build
-```
+###### Description of changes
 
-### Notify maintainers
-@allonsy @blaggacao
+###### Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"                                                                                                                                                                     1 ↵
-these 2 paths will be fetched (0.34 MiB download, 2.06 MiB unpacked):
-  /nix/store/w8dik2n00dg8rgqiyjw300xwby01qjzr-bash-interactive-5.1-p16-doc
-  /nix/store/z4w3syjmjwzkfvwnq5lgd780ggps2ijg-bash-interactive-5.1-p16-dev
-copying path '/nix/store/w8dik2n00dg8rgqiyjw300xwby01qjzr-bash-interactive-5.1-p16-doc' from 'https://cache.nixos.org'...
-copying path '/nix/store/z4w3syjmjwzkfvwnq5lgd780ggps2ijg-bash-interactive-5.1-p16-dev' from 'https://cache.nixos.org'...
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.6.0, macOS 12.5`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.10.3`
- - channels(retrry): `"darwin, home-manager, nixpkgs"`
- - channels(root): `"darwin, home-manager, nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/185096
+GitHub: https://github.com/NixOS/nixpkgs/pull/185097
+base-commit: 118b5d13a16bc6067063a1620613470b354c32b0
