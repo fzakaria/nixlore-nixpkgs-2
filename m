@@ -1,42 +1,36 @@
-From: "0xnook" <0xnook@users.noreply.github.com>
+From: "nook" <0xnook@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] framesh: 0.5.0-beta.21 -> 0.5.0-beta.22
-Date: Thu, 04 Aug 2022 14:04:06 +0000
-Message-ID: <185139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] framesh: 0.5.0-beta.21 -> 0.5.0-beta.22
+Date: Thu, 04 Aug 2022 14:04:07 +0000
+Message-ID: <185139.patch.27351bd320f0@nixpkgs.nixlore.dev>
+In-Reply-To: <185139@nixpkgs.nixlore.dev>
+References: <185139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185139/commits/27351bd320f0274ecc406e7b63590e4a7d99b51c
 X-GitHub-Login: 0xnook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/floating/frame/releases/tag/v0.5.0-beta.22
-
-###### Description of changes
-Bump version
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185139
-base-commit: 03eb7c5bff54029f53a2c6f0c71739810e08e14b
+ pkgs/applications/blockchains/framesh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/framesh/default.nix b/pkgs/applications/blockchains/framesh/default.nix
+index 098d56ec4a71..a1ded4cc7cce 100644
+--- a/pkgs/applications/blockchains/framesh/default.nix
++++ b/pkgs/applications/blockchains/framesh/default.nix
+@@ -2,10 +2,10 @@
+ 
+ let
+   pname = "framesh";
+-  version = "0.5.0-beta.21";
++  version = "0.5.0-beta.22";
+   src = fetchurl {
+     url = "https://github.com/floating/frame/releases/download/v${version}/Frame-${version}.AppImage";
+-    sha256 = "sha256-rWZ7oC74qrylNPIfBzHnNMcsYjccGL2zeXFab9OwBNA=";
++    sha256 = "sha256-/y7Pf1ADtz0CBeKKCHtSPOYvU7HCpq7hM/J4Ddq1XiA=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
