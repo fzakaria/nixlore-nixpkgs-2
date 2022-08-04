@@ -1,12 +1,12 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] vosk-python: init 0.3.45
-Date: Thu, 04 Aug 2022 18:36:22 +0000
-Message-ID: <185148.patch.809e8885400b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nerd-dictation: init at unstable-2023-04-19
+Date: Thu, 04 Aug 2022 18:36:23 +0000
+Message-ID: <185148.patch.9367ac0d4ed8@nixpkgs.nixlore.dev>
 In-Reply-To: <185148@nixpkgs.nixlore.dev>
 References: <185148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185148/commits/809e8885400b76e0f0eff668fcaa3b21e71e77ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185148/commits/9367ac0d4ed8305ec2cb8f0d8ec26181438f3036
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,123 +14,122 @@ Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: Reuben Steenekamp <reuben.steenekamp@gmail.com>
 ---
- .../python-modules/vosk-python/default.nix    | 49 +++++++++++++++++++
- .../vosk-python/fix-paths.patch               | 39 +++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 90 insertions(+)
- create mode 100644 pkgs/development/python-modules/vosk-python/default.nix
- create mode 100644 pkgs/development/python-modules/vosk-python/fix-paths.patch
+ .../accessibility/nerd-dictation/default.nix  | 56 +++++++++++++++++++
+ .../nerd-dictation/fix-paths.patch            | 31 ++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 89 insertions(+)
+ create mode 100644 pkgs/applications/accessibility/nerd-dictation/default.nix
+ create mode 100644 pkgs/applications/accessibility/nerd-dictation/fix-paths.patch
 
-diff --git a/pkgs/development/python-modules/vosk-python/default.nix b/pkgs/development/python-modules/vosk-python/default.nix
+diff --git a/pkgs/applications/accessibility/nerd-dictation/default.nix b/pkgs/applications/accessibility/nerd-dictation/default.nix
 new file mode 100644
-index 000000000000..86a996c12711
+index 000000000000..dc708a21d3bf
 --- /dev/null
-+++ b/pkgs/development/python-modules/vosk-python/default.nix
-@@ -0,0 +1,49 @@
-+{ buildPythonPackage
-+, cffi
-+, srt
-+, tqdm
-+, requests
-+, websockets
++++ b/pkgs/applications/accessibility/nerd-dictation/default.nix
+@@ -0,0 +1,56 @@
++{ fetchFromGitHub
 +, substituteAll
-+, vosk-api
 +, lib
++, stdenv
++, python3
++, pulseaudio
++, xdotool
++, ydotool
++, unstableGitUpdater
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "python-vosk";
-+  inherit (vosk-api) src version;
++python3.pkgs.buildPythonApplication rec {
++  pname = "nerd-dictation";
++  version = "unstable-2023-04-19";
++
++  src = fetchFromGitHub {
++    owner = "ideasman42";
++    repo = "nerd-dictation";
++    rev = "96ef5ce64d37c7ebe9a704315665096ac4a697d4";
++    hash = "sha256-w8EG6x0ieb9PwetNHkRHDE1FjVEH7QvjxPasaQwOAkg=";
++  };
 +
 +  patches = [
 +    (substituteAll {
 +      src = ./fix-paths.patch;
-+      vosk_api = vosk-api;
++      parec = "${pulseaudio}/bin/parec";
++      xdotool = "${xdotool}/bin/xdotool";
++      ydotool = "${ydotool}/bin/ydotool";
 +    })
 +  ];
 +
-+  propagatedBuildInputs = [
-+    cffi
-+    srt
-+    tqdm
-+    requests
-+    websockets
++  propagatedBuildInputs = with python3.pkgs; [
++    vosk-python
 +  ];
++
++  postPatch = ''
++    cd package/python
++  '';
 +
 +  # No tests.
 +  doCheck = false;
 +
-+  pythonImportsCheck = [
-+    "vosk"
-+  ];
++  # Broken for some reason.
++  dontUsePythonCatchConflicts = true;
 +
-+  postPatch = ''
-+    cd python
-+  '';
++  passthru = {
++    updateScript = unstableGitUpdater { };
++  };
 +
 +  meta = with lib; {
-+    description = "Python bindings for VOSK API";
-+    homepage = "https://github.com/alphacep/vosk-api";
-+    license = licenses.asl20;
++    description = "Simple, hackable offline speech to text";
++    homepage = "https://github.com/ideasman42/nerd-dictation";
++    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ ];
-+    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/vosk-python/fix-paths.patch b/pkgs/development/python-modules/vosk-python/fix-paths.patch
+diff --git a/pkgs/applications/accessibility/nerd-dictation/fix-paths.patch b/pkgs/applications/accessibility/nerd-dictation/fix-paths.patch
 new file mode 100644
-index 000000000000..4bf5c8fc75c9
+index 000000000000..a0c5088d617d
 --- /dev/null
-+++ b/pkgs/development/python-modules/vosk-python/fix-paths.patch
-@@ -0,0 +1,39 @@
-+diff --git a/python/setup.py b/python/setup.py
-+index dcfa5de..245f54e 100644
-+--- a/python/setup.py
-++++ b/python/setup.py
-+@@ -53,7 +53,6 @@ setuptools.setup(
-+     long_description_content_type="text/markdown",
-+     url="https://github.com/alphacep/vosk-api",
-+     packages=setuptools.find_packages(),
-+-    package_data = {'vosk': ['*.so', '*.dll', '*.dyld']},
-+     entry_points = {
-+         'console_scripts': ['vosk-transcriber=vosk.transcriber.cli:main'],
-+     },
-+diff --git a/python/vosk/__init__.py b/python/vosk/__init__.py
-+index 87cccad..d1c73b1 100644
-+--- a/python/vosk/__init__.py
-++++ b/python/vosk/__init__.py
-+@@ -19,7 +19,7 @@ MODEL_DIRS = [os.getenv("VOSK_MODEL_PATH"), Path("/usr/share/vosk"),
-+         Path.home() / "AppData/Local/vosk", Path.home() / ".cache/vosk"]
++++ b/pkgs/applications/accessibility/nerd-dictation/fix-paths.patch
+@@ -0,0 +1,31 @@
++diff --git a/nerd-dictation b/nerd-dictation
++index 9f4d1ad..f972c4f 100755
++--- a/nerd-dictation
+++++ b/nerd-dictation
++@@ -138,7 +138,7 @@ def execfile(filepath: str, mod: Optional[ModuleType] = None) -> Optional[Module
++ # Simulate Input: XDOTOOL
++ #
++ def simulate_typing_with_xdotool(delete_prev_chars: int, text: str) -> None:
++-    cmd = "xdotool"
+++    cmd = "@xdotool@"
 + 
-+ def open_dll():
-+-    dlldir = os.path.abspath(os.path.dirname(__file__))
-++    dlldir = "@vosk_api@/lib"
-+     if sys.platform == "win32":
-+         # We want to load dependencies too
-+         os.environ["PATH"] = dlldir + os.pathsep + os.environ["PATH"]
-+diff --git a/python/vosk_builder.py b/python/vosk_builder.py
-+index 902910d..88bcac8 100644
-+--- a/python/vosk_builder.py
-++++ b/python/vosk_builder.py
-+@@ -3,8 +3,7 @@
-+ import os
-+ from cffi import FFI
++     # No setup/tear-down.
++     if delete_prev_chars == SIMULATE_INPUT_CODE_COMMAND:
++@@ -169,7 +169,7 @@ def simulate_typing_with_xdotool(delete_prev_chars: int, text: str) -> None:
++ # Simulate Input: YDOTOOL
++ #
++ def simulate_typing_with_ydotool(delete_prev_chars: int, text: str) -> None:
++-    cmd = "ydotool"
+++    cmd = "@ydotool@"
 + 
-+-vosk_root=os.environ.get("VOSK_SOURCE", "..")
-+-cpp_command = "cpp " + vosk_root + "/src/vosk_api.h"
-++cpp_command = "cpp @vosk_api@/include/vosk_api.h"
-+ 
-+ ffibuilder = FFI()
-+ ffibuilder.set_source("vosk.vosk_cffi", None)
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7fef6b0d2445..c725b2a4bd6f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12802,6 +12802,8 @@ self: super: with self; {
++     # No setup/tear-down.
++     if delete_prev_chars == SIMULATE_INPUT_CODE_COMMAND:
++@@ -873,7 +873,7 @@ def recording_proc_with_non_blocking_stdout(
++ ) -> "Tuple[subprocess.Popen[bytes], IO[bytes]]":
++     if input_method == "PAREC":
++         cmd = (
++-            "parec",
+++            "@parec@",
++             "--record",
++             "--rate=%d" % sample_rate,
++             "--channels=1",
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e208c2fff8a9..c38d0c3e62cc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10365,6 +10365,8 @@ with pkgs;
  
-   volvooncall = callPackage ../development/python-modules/volvooncall { };
+   nerdfonts = callPackage ../data/fonts/nerdfonts { };
  
-+  vosk-python = callPackage ../development/python-modules/vosk-python { };
++  nerd-dictation = callPackage ../applications/accessibility/nerd-dictation { };
 +
-   vowpalwabbit = callPackage ../development/python-modules/vowpalwabbit { };
+   netatalk = callPackage ../tools/filesystems/netatalk { };
  
-   vpk = callPackage ../development/python-modules/vpk { };
+   netavark = callPackage ../tools/networking/netavark { };
