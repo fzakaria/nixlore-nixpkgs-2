@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Address sanitizer is missing a library on Darwin arm64
-Date: Thu, 04 Aug 2022 18:58:30 +0000
-Message-ID: <185141.c1205656106@nixpkgs.nixlore.dev>
-In-Reply-To: <185141@nixpkgs.nixlore.dev>
-References: <185141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapJavaJar: init
+Date: Thu, 04 Aug 2022 19:10:40 +0000
+Message-ID: <185147.rc938163830@nixpkgs.nixlore.dev>
+In-Reply-To: <185147.patch.eca7f5a1dc2e@nixpkgs.nixlore.dev>
+References: <185147@nixpkgs.nixlore.dev> <185147.patch.eca7f5a1dc2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185141#issuecomment-1205656106
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185147#discussion_r938163830
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/doc/languages-frameworks/java.section.md b/doc/languages-frameworks/java.section.md
+> @@ -36,7 +36,23 @@ Private JARs should be installed in a location like
+> [...]
+>  
+>  If your Java package provides a program, you need to generate a wrapper
+> -script to run it using a JRE. You can use `makeWrapper` for this:
+> +script to run it using a JRE. A function named `wrapJavaJar` can be used
+> +to do this automatically. Any attributes given will be passed to
+> +`mkDerivation`. It also accepts the following optional attributes:
+> +
+> +* `javaExecutable`. This refers to the path of the java executable to
 
-https://discourse.nixos.org/t/what-package-do-i-have-to-install-to-get-address-sanitizer/20746/8
+Please use definition lists for things like these.
+
+```
+Term
+: Definition
+```
