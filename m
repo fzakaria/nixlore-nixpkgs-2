@@ -1,15 +1,27 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Conflicting versions of nixos-container
-Date: Thu, 04 Aug 2022 11:28:43 +0000
-Message-ID: <185126.c1205129713@nixpkgs.nixlore.dev>
-In-Reply-To: <185126@nixpkgs.nixlore.dev>
-References: <185126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] arrow-cpp: 8.0.0 -> 9.0.0
+Date: Thu, 04 Aug 2022 11:30:53 +0000
+Message-ID: <185124.rc937672365@nixpkgs.nixlore.dev>
+In-Reply-To: <185124.patch.bf3489173acb@nixpkgs.nixlore.dev>
+References: <185124@nixpkgs.nixlore.dev> <185124.patch.bf3489173acb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185126#issuecomment-1205129713
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185124#discussion_r937672365
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm guessing it has to do with [this line](https://github.com/NixOS/nixpkgs/blob/6b13dd0e9e7e0097bf796394386f0e88c33b172e/nixos/modules/virtualisation/nixos-containers.nix#L7) and f535d6f45ef9556d392de76c2dd1c26b436c4ea8. My NixOS is using `system.stateVersion = "19.09"`, which (I think) would explain why the xr0ng-version uses /etc/containers and not /etc/nixos-containers. Could the reload-container-script somehow use a newer stateVersion?
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -56,60 +56,62 @@ let
+> [...]
+>    # https://github.com/apache/arrow/blob/apache-arrow-8.0.0/cpp/thirdparty/versions.txt
+>  
+>    ${if enableJemalloc then "ARROW_JEMALLOC_URL" else null} = fetchurl {
+> -    url = "https://github.com/jemalloc/jemalloc/releases/download/5.2.1/jemalloc-5.2.1.tar.bz2";
+> -    hash = "sha256-NDMOXOJ2CZ4uiVDZM121qHVomkxqVnUe87HYxTf4h/Y=";
+> +    url = "https://github.com/jemalloc/jemalloc/releases/download/5.3.0/jemalloc-5.3.0.tar.bz2";
+> +    hash = "sha256-LbgtHnEZ3z5xt2QCGbbf6EeJvAU3mDw7esT3GJrs/qo=";
+>    };
+
+Can you give me a reminder why we are not using the system jemalloc?
