@@ -1,27 +1,27 @@
-From: "wesnel" <wesnel@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.roundrobin: init at 0.0.4
-Date: Thu, 04 Aug 2022 17:44:18 +0000
-Message-ID: <185087.rc938081879@nixpkgs.nixlore.dev>
-In-Reply-To: <185087.rc937336216@nixpkgs.nixlore.dev>
-References: <185087@nixpkgs.nixlore.dev> <185087.rc937336216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobject-introspection: fix non-meson cross builds
+Date: Thu, 04 Aug 2022 18:16:24 +0000
+Message-ID: <185097.rc938113280@nixpkgs.nixlore.dev>
+In-Reply-To: <185097.patch.267ef1f2dee1@nixpkgs.nixlore.dev>
+References: <185097@nixpkgs.nixlore.dev> <185097.patch.267ef1f2dee1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185087#discussion_r938081879
-X-GitHub-Login: wesnel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185097#discussion_r938113280
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/roundrobin/default.nix b/pkgs/development/python-modules/roundrobin/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/development/libraries/gobject-introspection/wrappers/g-ir-scanner-qemuwrapper.sh b/pkgs/development/libraries/gobject-introspection/wrappers/g-ir-scanner-qemuwrapper.sh
+> @@ -0,0 +1,27 @@
 > [...]
+> +# in non-meson builds
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "linnik";
-> +    repo = pname;
-> +    rev = "5a5b34f2cd3ab8aa6d4135b31ab512b2d9338c19";
-> +    sha256 = "sha256-h+GcsHM0D4uBMcOng6mioC5o5AWbegiGqGYtuPoduM4=";
-> +  };
-> +
+> +# see: https://github.com/void-linux/void-packages/blob/master/srcpkgs/gobject-introspection/files/g-ir-scanner-qemuwrapper
+> +# https://github.com/openembedded/openembedded-core/blob/c5a14f39a6717a99b510cb97aa2fb403d4b98d99/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.72.0.bb#L74
+> +findfunc() {
+> +    while read -r d; do \
+> +        # some meson projects may have subprojects which use makefiles for docs(e.g. gi-docgen), ignore those as they will never be needed
+> +        if [[ -f "$d/Makefile" && "$d" != *"subproject"* ]]; then
 
-sure, good idea. i've added that now.
+What's with the *subproject*? I don't understand why it's matching on that here...
