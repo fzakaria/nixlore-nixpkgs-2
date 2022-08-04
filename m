@@ -1,15 +1,24 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-panel: 0.5.4 -> 0.7.2
-Date: Wed, 03 Aug 2022 21:44:19 +0000
-Message-ID: <183109.merged.1659563059@nixpkgs.nixlore.dev>
-In-Reply-To: <183109@nixpkgs.nixlore.dev>
-References: <183109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] pynitrokey: 0.4.9 -> 0.4.26
+Date: Thu, 04 Aug 2022 08:30:29 +0000
+Message-ID: <183099.rc937501107@nixpkgs.nixlore.dev>
+In-Reply-To: <183099.rc937150555@nixpkgs.nixlore.dev>
+References: <183099@nixpkgs.nixlore.dev> <183099.rc937150555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183109
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099#discussion_r937501107
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45fefadd3d9866cec1f1a3c2bfd3fc112f47aa63.
+> diff --git a/pkgs/development/libraries/libusbsio/default.nix b/pkgs/development/libraries/libusbsio/default.nix
+> @@ -0,0 +1,38 @@
+> +{ lib, stdenv, fetchzip, pkg-config, libusb, systemdMinimal, ... }:
+> +let
+> +  libSuffix = if stdenv.isDarwin then "dylib" else "so";
+> +  binDirPrefix = if stdenv.isDarwin then "osx_" else "linux_";
+> +in
+> +stdenv.mkDerivation {
+
+Why is this needed here?
