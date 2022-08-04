@@ -1,34 +1,27 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixVersions.nix_2_10: init at 2.10.0
-Date: Thu, 04 Aug 2022 16:08:19 +0000
-Message-ID: <181180.c1205459646@nixpkgs.nixlore.dev>
-In-Reply-To: <181180@nixpkgs.nixlore.dev>
-References: <181180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dotnet-sdk: 6.0.301 -> 6.0.400, refactor to streamline dotnet updates
+Date: Thu, 04 Aug 2022 16:09:02 +0000
+Message-ID: <181512.rc937989754@nixpkgs.nixlore.dev>
+In-Reply-To: <181512.patch.c3c0fa05fbfa@nixpkgs.nixlore.dev>
+References: <181512@nixpkgs.nixlore.dev> <181512.patch.c3c0fa05fbfa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181180#issuecomment-1205459646
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181512#discussion_r937989754
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should remove Nix 2.9 since we decided that we shouldn't keep old versions around unless there is a compelling reason to do so.
+> diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+> @@ -8,9 +8,16 @@ https://dotnet.microsoft.com/download/dotnet
+> [...]
+> -  buildNetSdk = attrs: buildDotnet (attrs // { type = "sdk"; });
+> +  buildAttrs = {
+> +    buildAspNetCore = attrs: buildDotnet (attrs // { type = "aspnetcore"; });
+> +    buildNetRuntime = attrs: buildDotnet (attrs // { type = "runtime"; });
+> +    buildNetSdk = attrs: buildDotnet (attrs // { type = "sdk"; });
+> +  };
+> +
+> +  ## Files in versions/ are generated automatically by print-hashes.sh ##
 
-i need nix 2.7 as workaround for https://github.com/NixOS/nix/issues/6572 (milestone: nix 2.11)
-
-b2eea05b06baa2886039d61485d37c338ad3d578 removes nix 2.7. workaround:
-
-```nix
-# /etc/nixos/flake.nix
-{
-nix.package =
-  let
-    pkgs = import (builtins.fetchTarball {
-        # nix 2.7 @ https://lazamar.co.uk/nix-versions/
-        #url = "https://github.com/NixOS/nixpkgs/archive/bf972dc380f36a3bf83db052380e55f0eaa7dcb6.tar.gz";
-        # 1 commit before b2eea05b06baa2886039d61485d37c338ad3d578 (nixVersions: remove 2.4 to 2.7)
-        url = "https://github.com/NixOS/nixpkgs/archive/3faccf8814488deb8c4226455426c0fcac81ac7b.tar.gz";
-    }) {};
-  in
-  pkgs.nixVersions.nix_2_7;
-```
+I think `print-hashes.sh` should be renamed to something along the lines of `update.sh`, now that its completely automatic. It doesn't just print the hashes anymore.
