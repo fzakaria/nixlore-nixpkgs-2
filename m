@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tintin: restore, 2.02.12 -> 2.02.20, adopt
-Date: Wed, 03 Aug 2022 23:49:50 +0000
-Message-ID: <180741.merged.1659570590@nixpkgs.nixlore.dev>
-In-Reply-To: <180741@nixpkgs.nixlore.dev>
-References: <180741@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_source-highlight:_fix_lazy_bash-completion_load?= =?utf-8?q?ing_when_loaded_throug=E2=80=A6?=
+Date: Thu, 04 Aug 2022 00:23:39 +0000
+Message-ID: <180995.c1204619180@nixpkgs.nixlore.dev>
+In-Reply-To: <180995@nixpkgs.nixlore.dev>
+References: <180995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180741
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180995#issuecomment-1204619180
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e41e87e3103ff896b93cd8e4aad43809a10e699.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixpkgss-current-development-workflow-is-not-sustainable/18741/110
