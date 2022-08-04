@@ -1,42 +1,34 @@
-From: "Daniel Thwaites" <danthwaites30@btinternet.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dendrite: 0.8.9 -> 0.9.1
-Date: Thu, 04 Aug 2022 09:48:58 +0000
-Message-ID: <185120.patch.4f04f5312043@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dendrite: unpin go version
+Date: Thu, 04 Aug 2022 09:48:59 +0000
+Message-ID: <185120.patch.d08254b9dd43@nixpkgs.nixlore.dev>
 In-Reply-To: <185120@nixpkgs.nixlore.dev>
 References: <185120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185120/commits/4f04f5312043990ff22411d7c76f40a9f6419754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185120/commits/d08254b9dd43962ae5ea94255d4cd9b233cc63ca
 X-GitHub-Login: danth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/dendrite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
-index eaf4c9ed1bb0..d26b89dd9e58 100644
---- a/pkgs/servers/dendrite/default.nix
-+++ b/pkgs/servers/dendrite/default.nix
-@@ -3,16 +3,16 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 16995579c690..377fd8acdc21 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22241,10 +22241,7 @@ with pkgs;
  
- buildGoModule rec {
-   pname = "matrix-dendrite";
--  version = "0.8.9";
-+  version = "0.9.1";
+   dcnnt = python3Packages.callPackage ../servers/dcnnt { };
  
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "dendrite";
-     rev = "v${version}";
--    sha256 = "sha256-+B7+hstJfkRnzu/u3afRImhzeFrFkth1MMGdAiV3vN8=";
-+    sha256 = "Fg7yfP5cM/mNAsIZAI/WGNLuz8l3vxyY8bb1NjuZELc=";
-   };
+-  dendrite = callPackage ../servers/dendrite {
+-    # pinned due to build failure or vendoring problems. When unpinning double check with: nix-build -A $name.go-modules --rebuild
+-    buildGoModule = buildGo117Module;
+-  };
++  dendrite = callPackage ../servers/dendrite { };
  
--  vendorSha256 = "sha256-tKvXM+pnhoysucBRLMSbm1bR2SIQmTZjVZbJ0lnLaMw=";
-+  vendorSha256 = "+9mjg8avOHPQTzBnfgim10Lfgpsu8nTQf1qYB0SLFys=";
+   dex-oidc = callPackage ../servers/dex { };
  
-   checkInputs = [
-     postgresqlTestHook
