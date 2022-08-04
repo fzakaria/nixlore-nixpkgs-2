@@ -1,41 +1,30 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [DRAFT] md-to-pdf: init at 5.1.0
-Date: Thu, 04 Aug 2022 09:11:55 +0000
-Message-ID: <185117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] md-to-pdf: init at 5.1.0
+Date: Thu, 04 Aug 2022 09:11:56 +0000
+Message-ID: <185117.patch.257fdf819078@nixpkgs.nixlore.dev>
+In-Reply-To: <185117@nixpkgs.nixlore.dev>
+References: <185117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185117/commits/257fdf8190783d5e8591179cbe51e59d26139edc
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/182815
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185117
-base-commit: b75bff6f6b009f7286a66422df07665341af0e72
+ pkgs/development/node-packages/node-packages.json | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index 0be9b1a27f42..e8976188ba25 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -154,6 +154,7 @@
+ , "graphqurl"
+ , "grunt-cli"
+ , "makam"
++, "md-to-pdf"
+ , "meshcommander"
+ , "gqlint"
+ , "gtop"
