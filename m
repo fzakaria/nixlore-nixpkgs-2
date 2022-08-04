@@ -1,63 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] home-assistant: 2022.8.0 -> 2022.8.1
-Date: Thu, 04 Aug 2022 22:02:47 +0000
-Message-ID: <185158.patch.11c219a3ff9a@nixpkgs.nixlore.dev>
-In-Reply-To: <185158@nixpkgs.nixlore.dev>
-References: <185158@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/5]_zynaddsubfx:_3.0.5_=E2=86=92_3.0.6?=
+Date: Thu, 04 Aug 2022 22:05:24 +0000
+Message-ID: <185159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185158/commits/11c219a3ff9afd62da7b6cba8274ecb53db9a764
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185159
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2022.8.1
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- pkgs/servers/home-assistant/default.nix            | 4 ++--
- 2 files changed, 4 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 5e78cd2f602f..c1482c3463c4 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
- 
- {
--  version = "2022.8.0";
-+  version = "2022.8.1";
-   components = {
-     "abode" = ps: with ps; [
-       abodepy
-@@ -867,6 +867,7 @@
-       pyflume
-     ];
-     "flunearyou" = ps: with ps; [
-+      aiohttp-cors
-       pyflunearyou
-     ];
-     "flux" = ps: with ps; [
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index bc3976c7ad99..8cbc601b5a9a 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -296,7 +296,7 @@ let
-   extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
- 
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2022.8.0";
-+  hassVersion = "2022.8.1";
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -314,7 +314,7 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = version;
--    hash = "sha256-nxSOl4K8XZWesv6o6O+YuJFrza0sEz9atiw+ZP9A5ww=";
-+    hash = "sha256-0QhWusJ7vSiudigJTo4KiXqO0OWgIlvqkSpiK5FFI+g=";
-   };
- 
-   # leave this in, so users don't have to constantly update their downstream patch handling
+Update to the latest version: https://github.com/zynaddsubfx/zynaddsubfx/releases/tag/3.0.6
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185159
+base-commit: 45ece7b52aca1eb95d4eb06ad2f8277ad2323923
