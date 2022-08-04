@@ -1,36 +1,52 @@
-From: "nook" <0xnook@protonmail.com>
+From: "derjohn" <derjohn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] framesh: 0.5.0-beta.21 -> 0.5.0-beta.22
-Date: Thu, 04 Aug 2022 14:04:07 +0000
-Message-ID: <185139.patch.27351bd320f0@nixpkgs.nixlore.dev>
-In-Reply-To: <185139@nixpkgs.nixlore.dev>
-References: <185139@nixpkgs.nixlore.dev>
+Subject: Jameica crashes when trying to print / render a page
+Date: Thu, 04 Aug 2022 14:11:01 +0000
+Message-ID: <185140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185139/commits/27351bd320f0274ecc406e7b63590e4a7d99b51c
-X-GitHub-Login: 0xnook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185140
+X-GitHub-Login: derjohn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/floating/frame/releases/tag/v0.5.0-beta.22
----
- pkgs/applications/blockchains/framesh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+I use Jameica with the Hibiscus homebanking plugin. When I try to print/render a printable page, jameica crashes with
 
-diff --git a/pkgs/applications/blockchains/framesh/default.nix b/pkgs/applications/blockchains/framesh/default.nix
-index 098d56ec4a71..a1ded4cc7cce 100644
---- a/pkgs/applications/blockchains/framesh/default.nix
-+++ b/pkgs/applications/blockchains/framesh/default.nix
-@@ -2,10 +2,10 @@
- 
- let
-   pname = "framesh";
--  version = "0.5.0-beta.21";
-+  version = "0.5.0-beta.22";
-   src = fetchurl {
-     url = "https://github.com/floating/frame/releases/download/v${version}/Frame-${version}.AppImage";
--    sha256 = "sha256-rWZ7oC74qrylNPIfBzHnNMcsYjccGL2zeXFab9OwBNA=";
-+    sha256 = "sha256-/y7Pf1ADtz0CBeKKCHtSPOYvU7HCpq7hM/J4Ddq1XiA=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+[Thu Aug 04 16:04:45 CEST 2022][INFO][main][de.willuhn.jameica.hbci.io.VelocityExporter.getIOFormats]   found template: /home/aj/projekte/linuxconfigs/shared/.jameica/plugins/hibiscus/lib/velocity/de.willuhn.jameica.hbci.rmi.Umsatz.html.vm
+
+(Jameica 2.10.2:471465): GLib-GIO-ERROR **: 16:04:58.211: No GSettings schemas are installed on the system
+Trace/breakpoint trap (core dumped)
+
+### Steps To Reproduce
+1. Start jameica with installed hibiscus plugin
+2. Go to e.g. Menuitem Umsaetze , click export
+
+
+### Expected behavior
+It shows a rendered page
+
+### Additional context
+Workaround: 
+export GSETTINGS_SCHEMA_DIR=/nix/store/34gizkg2d1p27ym1rfcihxncpdi5vham-gtk+3-3.24.34/share/gsettings-schemas/gtk+3-3.24.34/glib-2.0/schemas
+
+### Notify maintainers
+@flokli 
+@r3dl3g 
+
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.13, NixOS, 22.05 (Quokka), 22.05.2019.d9536b9b1e3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(aj): `"nixos-unstable"`
+ - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Java 15
+
+Hint: "I would guess it needs to use wrapGAppsHook as nativeBuildInputs but I have no idea how/where to add that." ( Taken from https://bytemeta.vip/repo/NixOS/nixpkgs/issues/181500 )
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/185140
