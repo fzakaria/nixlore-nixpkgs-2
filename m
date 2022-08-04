@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] home-assistant: 2022.7.7 -> 2022.8.0
-Date: Thu, 04 Aug 2022 09:40:42 +0000
-Message-ID: <185037.merged.1659606042@nixpkgs.nixlore.dev>
-In-Reply-To: <185037@nixpkgs.nixlore.dev>
-References: <185037@nixpkgs.nixlore.dev>
+Subject: Re: woodpecker-cli: fails to find certs
+Date: Thu, 04 Aug 2022 09:45:43 +0000
+Message-ID: <184875.c1205019354@nixpkgs.nixlore.dev>
+In-Reply-To: <184875@nixpkgs.nixlore.dev>
+References: <184875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185037
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184875#issuecomment-1205019354
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f9b871b72b24f066b1a1e189efd0669f2888c49.
+@winterqt I have not run the command, but to me this is a warning on stderr.
