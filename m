@@ -1,30 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracker: add darwin support
-Date: Thu, 04 Aug 2022 01:32:27 +0000
-Message-ID: <184293.rc937271048@nixpkgs.nixlore.dev>
-In-Reply-To: <184293.rc937214189@nixpkgs.nixlore.dev>
-References: <184293@nixpkgs.nixlore.dev> <184293.rc937214189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaxlib: fix darwin build
+Date: Thu, 04 Aug 2022 02:04:15 +0000
+Message-ID: <184395.rc937283137@nixpkgs.nixlore.dev>
+In-Reply-To: <184395.rc937240348@nixpkgs.nixlore.dev>
+References: <184395@nixpkgs.nixlore.dev> <184395.rc937240348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184293#discussion_r937271048
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184395#discussion_r937283137
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
-> @@ -90,21 +91,29 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+> @@ -236,13 +238,25 @@ let
 > [...]
-> +      extension = stdenv.hostPlatform.extensions.sharedLibrary;
-> +    in
-> +    ''
-> +      # (tracker-store:6194): Tracker-CRITICAL **: 09:34:07.722: Cannot initialize database: Could not open sqlite3 database:'/homeless-shelter/.cache/tracker/meta.db': unable to open database file
-> +      export HOME=$(mktemp -d)
-> +
-> +      # Our gobject-introspection patches make the shared library paths absolute
-> +      # in the GIR files. When running functional tests, the library is not yet installed,
+> +        substituteInPlace ../output/external/rules_cc/cc/private/toolchain/osx_cc_wrapper.sh.tpl \
+> +          --replace "/usr/bin/install_name_tool" "${cctools}/bin/install_name_tool"
+> +      '' + (if stdenv.cc.isGNU then ''
+> +        sed -i 's@-lprotobuf@-l:libprotobuf.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
+> +        sed -i 's@-lprotoc@-l:libprotoc.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
+> +      '' else if stdenv.cc.isClang then ''
+> +        sed -i 's@-lprotobuf@${pkgs.protobuf}/lib/libprotobuf.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
+> +        sed -i 's@-lprotoc@${pkgs.protobuf}/lib/libprotoc.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
 
-Nope, that is only for `buildPythonPackage`, which uses the `checkPhase` name for `installCheckPhase`:
+Both are using `pkgs.protobuf`, we pass `com_google_protobuf` in `TF_SYSTEM_LIBS` to configure the build to use protobuf libraries and headers from the system (https://github.com/tensorflow/tensorflow/blob/144d3dc0929569224728c7634ccd93c8a1bd3da9/third_party/repo.bzl#L66), by stubbing out the vendored build targets with targets that only set compiler and linker flags (https://github.com/tensorflow/tensorflow/blob/144d3dc0929569224728c7634ccd93c8a1bd3da9/third_party/systemlibs/protobuf.BUILD#L62-L78).
 
-https://github.com/NixOS/nixpkgs/blob/23e0738cf3fafb70443e415c689be3501b43658d/pkgs/stdenv/generic/setup.sh#L1361-L1362
-https://github.com/NixOS/nixpkgs/blob/23e0738cf3fafb70443e415c689be3501b43658d/pkgs/development/interpreters/python/mk-python-derivation.nix#L188
+It's true that by hardcoding the path here it makes it impossible for hooks to affect it, compared to what we do for gcc, but hopefully it's ok.
