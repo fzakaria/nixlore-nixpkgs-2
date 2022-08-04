@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentabletdriver: add buildInputs
-Date: Thu, 04 Aug 2022 12:39:35 +0000
-Message-ID: <184846.c1205201836@nixpkgs.nixlore.dev>
-In-Reply-To: <184846@nixpkgs.nixlore.dev>
-References: <184846@nixpkgs.nixlore.dev>
+Subject: Re: node-packages cannot be generated
+Date: Thu, 04 Aug 2022 12:57:36 +0000
+Message-ID: <184913.closed.1659617856@nixpkgs.nixlore.dev>
+In-Reply-To: <184913@nixpkgs.nixlore.dev>
+References: <184913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184846#issuecomment-1205201836
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184913
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #185135 for `release-22.05`.
+Closed.
