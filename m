@@ -1,41 +1,69 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pyarr: init at 4.1.0
-Date: Thu, 04 Aug 2022 07:11:27 +0000
-Message-ID: <185102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pyarr: init at 4.1.0
+Date: Thu, 04 Aug 2022 07:11:28 +0000
+Message-ID: <185102.patch.2e6e7db0d7ad@nixpkgs.nixlore.dev>
+In-Reply-To: <185102@nixpkgs.nixlore.dev>
+References: <185102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185102/commits/2e6e7db0d7adb670a97a6738e91d34bad0a6abcc
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/182229
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185102
-base-commit: e057d3d04214e7ca21a342ed9310eafcf0940032
+ .../python-modules/pyarr/default.nix          | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyarr/default.nix
+
+diff --git a/pkgs/development/python-modules/pyarr/default.nix b/pkgs/development/python-modules/pyarr/default.nix
+new file mode 100644
+index 000000000000..0150e0cc9b85
+--- /dev/null
++++ b/pkgs/development/python-modules/pyarr/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, types-requests
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "pyarr";
++  version = "4.1.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-3DX02V3Srpx6hqimWbesxfkDqslVH4+8uXY7XYDmjX0=";
++  };
++
++  propagatedBuildInputs = [
++    requests
++    types-requests
++  ];
++
++  pythonImportsCheck = [ "pyarr" ];
++
++  meta = with lib; {
++    description = "Python client for Servarr API's (Sonarr, Radarr, Readarr, Lidarr)";
++    homepage = "https://github.com/totaldebug/pyarr";
++    license = licenses.mit;
++    maintainers = with maintainers; [ onny ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 66212123d5cf..1312889e27ac 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7151,6 +7151,8 @@ in {
+ 
+   pyarlo = callPackage ../development/python-modules/pyarlo { };
+ 
++  pyarr = callPackage ../development/python-modules/pyarr { };
++
+   pyarrow = callPackage ../development/python-modules/pyarrow {
+     inherit (pkgs) arrow-cpp cmake;
+   };
