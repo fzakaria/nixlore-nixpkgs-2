@@ -1,19 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: drop go 1.17 overrides
-Date: Thu, 04 Aug 2022 15:59:06 +0000
-Message-ID: <185065.r1062204878@nixpkgs.nixlore.dev>
-In-Reply-To: <185065@nixpkgs.nixlore.dev>
-References: <185065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] arrow-cpp: 8.0.0 -> 9.0.0
+Date: Thu, 04 Aug 2022 16:01:36 +0000
+Message-ID: <185124.rc937980140@nixpkgs.nixlore.dev>
+In-Reply-To: <185124.rc937645654@nixpkgs.nixlore.dev>
+References: <185124@nixpkgs.nixlore.dev> <185124.rc937645654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185065#pullrequestreview-1062204878
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185124#discussion_r937980140
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/arrow-cpp/thrift.patch b/pkgs/development/libraries/arrow-cpp/thrift.patch
+> @@ -0,0 +1,16 @@
+> [...]
+> +   HANDLE_COMPONENTS)
+> + 
+> + if(Thrift_FOUND)
+> +-  if(ARROW_THRIFT_USE_SHARED)
+> +-    add_library(thrift::thrift SHARED IMPORTED)
+> +-  else()
+> +-    add_library(thrift::thrift STATIC IMPORTED)
+> +-  endif()
 
-Sounds good
-
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+Maybe, try looking at output with `cmakeFlags = [ "--trace"`
