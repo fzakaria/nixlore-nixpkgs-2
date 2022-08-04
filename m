@@ -1,19 +1,17 @@
-From: "dguenther" <dguenther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvscode-server: 1.66.0 -> 1.69.2
-Date: Thu, 04 Aug 2022 16:08:00 +0000
-Message-ID: <184843.r1062218943@nixpkgs.nixlore.dev>
-In-Reply-To: <184843@nixpkgs.nixlore.dev>
-References: <184843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termusic: 0.6.15 -> 0.7.1
+Date: Thu, 04 Aug 2022 17:03:43 +0000
+Message-ID: <185010.r1062304766@nixpkgs.nixlore.dev>
+In-Reply-To: <185010@nixpkgs.nixlore.dev>
+References: <185010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184843#pullrequestreview-1062218943
-X-GitHub-Login: dguenther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185010#pullrequestreview-1062304766
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Built with `nix-build ../nixpkgs -A openvscode-server --pure` on x86_64-darwin, seems to work as expected, thanks!
-
-Reviewed-by: dguenther <dguenther@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
