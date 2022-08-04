@@ -1,27 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] arrow-cpp: 8.0.0 -> 9.0.0
-Date: Thu, 04 Aug 2022 11:47:16 +0000
-Message-ID: <185124.rc937685793@nixpkgs.nixlore.dev>
-In-Reply-To: <185124.rc937672365@nixpkgs.nixlore.dev>
-References: <185124@nixpkgs.nixlore.dev> <185124.rc937672365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2022-08-02 -> 2022-08-04
+Date: Thu, 04 Aug 2022 11:47:34 +0000
+Message-ID: <185104.merged.1659613654@nixpkgs.nixlore.dev>
+In-Reply-To: <185104@nixpkgs.nixlore.dev>
+References: <185104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185124#discussion_r937685793
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185104
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -56,60 +56,62 @@ let
-> [...]
->    # https://github.com/apache/arrow/blob/apache-arrow-8.0.0/cpp/thirdparty/versions.txt
->  
->    ${if enableJemalloc then "ARROW_JEMALLOC_URL" else null} = fetchurl {
-> -    url = "https://github.com/jemalloc/jemalloc/releases/download/5.2.1/jemalloc-5.2.1.tar.bz2";
-> -    hash = "sha256-NDMOXOJ2CZ4uiVDZM121qHVomkxqVnUe87HYxTf4h/Y=";
-> +    url = "https://github.com/jemalloc/jemalloc/releases/download/5.3.0/jemalloc-5.3.0.tar.bz2";
-> +    hash = "sha256-LbgtHnEZ3z5xt2QCGbbf6EeJvAU3mDw7esT3GJrs/qo=";
->    };
-
-We might be able to now that arrow works with 5.3.0. In the past I believe it was because nixpkgs had a later version of jemalloc and arrow still required 5.2.x.
+Merged into master as 5a6c551a2b1214bd32bd5f56f8d94f70d811e58c.
