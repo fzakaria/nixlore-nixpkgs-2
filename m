@@ -1,29 +1,25 @@
-From: "phfroidmont" <phfroidmont@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/patroni: init
-Date: Thu, 04 Aug 2022 05:25:02 +0000
-Message-ID: <185039.rc937359126@nixpkgs.nixlore.dev>
-In-Reply-To: <185039.rc937090571@nixpkgs.nixlore.dev>
-References: <185039@nixpkgs.nixlore.dev> <185039.rc937090571@nixpkgs.nixlore.dev>
+Subject: Re: Automatically mark packages broken
+Date: Thu, 04 Aug 2022 05:28:53 +0000
+Message-ID: <185049.c1204777976@nixpkgs.nixlore.dev>
+In-Reply-To: <185049@nixpkgs.nixlore.dev>
+References: <185049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185039#discussion_r937359126
-X-GitHub-Login: phfroidmont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185049#issuecomment-1204777976
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/patroni/default.nix b/nixos/modules/services/cluster/patroni/default.nix
-> @@ -0,0 +1,249 @@
-> [...]
-> +          (mkIf (cfg.postgresqlDataDir == "/var/lib/postgresql/${postgresql.psqlSchema}" && cfg.dataDir == "/var/lib/patroni") {
-> +            StateDirectory = "patroni patroni/raft postgresql postgresql/${postgresql.psqlSchema}";
-> +            StateDirectoryMode = "0750";
-> +          })
-> +          (mkIf (cfg.watchdog) {
-> +            ExecStartPre = "+" + pkgs.writeShellScript "configure-watchdog.sh" ''
-> +              ${pkgs.kmod}/bin/modprobe softdog
-> +              ${pkgs.coreutils}/bin/chown postgres /dev/watchdog
+Not that I think it will be that helpful for the general case, but we have an elaborate system to automatically mark Haskell packages as broken based on the build results from Hydra.
 
-I dont know how you would configure a pre-existing watchdog, Patroni [documentation](https://patroni.readthedocs.io/en/latest/watchdog.html#setting-up-software-watchdog-on-linux) doesn't explain that.
-The documentation also states that *"watchdogs are only supported using Linux watchdog device interface"* so a single option to either use it or not seems fine.
-It is also the first time I'm exposed to the concept of a watchdog so I'm not really qualified to give advice here.
+- This is the script that pulls the build status for each package from Hydra: https://github.com/NixOS/nixpkgs/blob/35e26e2fea230ec7325e1811faa86b6072133927/maintainers/scripts/haskell/hydra-report.hs
+- This is the script that uses the build status to automatically (semi-automatically?) mark failing packages as broken: 
+https://github.com/NixOS/nixpkgs/blob/35e26e2fea230ec7325e1811faa86b6072133927/maintainers/scripts/haskell/mark-broken.sh
+
+We have a document describing how we maintain the Haskell stuff in Nixpkgs (although only part of it is about marking things as broken): https://github.com/NixOS/nixpkgs/blob/35e26e2fea230ec7325e1811faa86b6072133927/pkgs/development/haskell-modules/HACKING.md
+
+Here's an example build status report where you can see some Haskell packages (that have maintainers) have failed to build, so they need to either be fixed or marked broken: https://github.com/NixOS/nixpkgs/pull/180512#issuecomment-1178522352
+
+After using this system for about a year or so, the biggest pain point is that Hydra is quite flaky, especially for darwin and aarch64-linux builds.  It is very common for us to see build failures on darwin and aarch64-linux that are fixed just by restarting the build on Hydra.  It is very frustrating (especially as someone who doesn't use other of those systems).
