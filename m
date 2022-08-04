@@ -1,39 +1,49 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Arcan updates
-Date: Thu, 04 Aug 2022 00:58:07 +0000
-Message-ID: <185083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] arcanPackages.xarcan: 2021-08-26 -> 2022-06-14
+Date: Thu, 04 Aug 2022 00:58:08 +0000
+Message-ID: <185083.patch.1465e096ec84@nixpkgs.nixlore.dev>
+In-Reply-To: <185083@nixpkgs.nixlore.dev>
+References: <185083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185083/commits/1465e096ec84e6e07b4758b55dde7eab83edf9c0
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185083
-base-commit: 23e0738cf3fafb70443e415c689be3501b43658d
+ pkgs/desktops/arcan/xarcan/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/desktops/arcan/xarcan/default.nix b/pkgs/desktops/arcan/xarcan/default.nix
+index 0668754d6aa4..b979b64a06c5 100644
+--- a/pkgs/desktops/arcan/xarcan/default.nix
++++ b/pkgs/desktops/arcan/xarcan/default.nix
+@@ -36,15 +36,15 @@
+ , xtrans
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalPackages: {
+   pname = "xarcan";
+-  version = "0.6.0+date=2021-08-26";
++  version = "unstable-2022-06-14";
+ 
+   src = fetchFromGitHub {
+     owner = "letoram";
+-    repo = pname;
+-    rev = "e40f0176e495ffdad6e7405c58378df6532eb70d";
+-    hash = "sha256-T+1oL7P5MTDkeSfW6OXc1OgfZ8E6e/4YRonf1eXcfIA=";
++    repo = "xarcan";
++    rev = "02111f4925453c0c545e9193c6a5e22c0d4e98c3";
++    hash = "sha256-rp2sNRbv0OZdfyqZfsv/v3TGQY5uyXWqbvlmUDd7iBk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -116,4 +116,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
+   };
+-}
++})
