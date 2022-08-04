@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reason: fix build with OCaml < 4.07
-Date: Thu, 04 Aug 2022 07:17:57 +0000
-Message-ID: <184985.c1204862878@nixpkgs.nixlore.dev>
-In-Reply-To: <184985@nixpkgs.nixlore.dev>
-References: <184985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vgo2nix: mark as not broken as it builds correctly
+Date: Thu, 04 Aug 2022 07:48:44 +0000
+Message-ID: <184916.merged.1659599324@nixpkgs.nixlore.dev>
+In-Reply-To: <184916@nixpkgs.nixlore.dev>
+References: <184916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184985#issuecomment-1204862878
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184916
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My apologies for the rude comment. Thanks for your work.
+Merged into master as e83d414364a3665e2256539af722aa91a4380c91.
