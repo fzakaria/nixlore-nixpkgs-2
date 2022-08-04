@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "fleimgruber" <fleimgruber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.parcel: fix
-Date: Thu, 04 Aug 2022 04:02:57 +0000
-Message-ID: <184901.c1204729284@nixpkgs.nixlore.dev>
-In-Reply-To: <184901@nixpkgs.nixlore.dev>
-References: <184901@nixpkgs.nixlore.dev>
+Subject: Re: jabref: File open dialog results in crash due to missing GSettings schema path
+Date: Thu, 04 Aug 2022 05:00:23 +0000
+Message-ID: <184857.c1204761163@nixpkgs.nixlore.dev>
+In-Reply-To: <184857@nixpkgs.nixlore.dev>
+References: <184857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184901#issuecomment-1204729284
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184857#issuecomment-1204761163
+X-GitHub-Login: fleimgruber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/184913
+Thanks for the quick fix, https://github.com/NixOS/nixpkgs/pull/185019 works for me.
