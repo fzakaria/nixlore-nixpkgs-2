@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fritzing: unstable-2021-09-22 -> unstable-2022-07-01
-Date: Wed, 03 Aug 2022 22:16:58 +0000
-Message-ID: <182348.merged.1659565018@nixpkgs.nixlore.dev>
-In-Reply-To: <182348@nixpkgs.nixlore.dev>
-References: <182348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libva: 2.14.0 -> 2.15.0
+Date: Thu, 04 Aug 2022 00:23:38 +0000
+Message-ID: <182469.c1204619171@nixpkgs.nixlore.dev>
+In-Reply-To: <182469@nixpkgs.nixlore.dev>
+References: <182469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182348
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182469#issuecomment-1204619171
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9cb4fcace026bc8e04569142912de15256135a0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixpkgss-current-development-workflow-is-not-sustainable/18741/110
