@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stratisd: init at 3.2.2
-Date: Thu, 04 Aug 2022 15:01:31 +0000
-Message-ID: <184675.c1205378633@nixpkgs.nixlore.dev>
-In-Reply-To: <184675@nixpkgs.nixlore.dev>
-References: <184675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotags: reinit at 1.4.1
+Date: Thu, 04 Aug 2022 16:58:26 +0000
+Message-ID: <184562.c1205526029@nixpkgs.nixlore.dev>
+In-Reply-To: <184562@nixpkgs.nixlore.dev>
+References: <184562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184675#issuecomment-1205378633
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184562#issuecomment-1205526029
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we bush that back until it is figured out how to do that? Right now it is really vague and nothing concrete. Maybe this gets so big that we get a treewide change and convert everything? We don't know yet and I would like to avoid compatibility code for something that might come eventually.
+Nit: it's preferred/cleaner to add yourself to the central maintainer list in a separate commit, and then start referencing that entry in subsequent commits.
