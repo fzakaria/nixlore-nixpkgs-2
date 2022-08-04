@@ -1,19 +1,17 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opentabletdriver: add buildInputs
-Date: Thu, 04 Aug 2022 12:16:48 +0000
-Message-ID: <184846.c1205176487@nixpkgs.nixlore.dev>
+Date: Thu, 04 Aug 2022 12:17:23 +0000
+Message-ID: <184846.r1061792987@nixpkgs.nixlore.dev>
 In-Reply-To: <184846@nixpkgs.nixlore.dev>
 References: <184846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184846#issuecomment-1205176487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184846#pullrequestreview-1061792987
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 184846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- opentabletdriver
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
