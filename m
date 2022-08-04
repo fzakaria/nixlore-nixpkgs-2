@@ -1,35 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arrow-cpp build failure
-Date: Thu, 04 Aug 2022 12:52:10 +0000
-Message-ID: <185082.c1205215291@nixpkgs.nixlore.dev>
-In-Reply-To: <185082@nixpkgs.nixlore.dev>
-References: <185082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/*: more option docs conversions
+Date: Thu, 04 Aug 2022 12:52:13 +0000
+Message-ID: <185056.rc937743383@nixpkgs.nixlore.dev>
+In-Reply-To: <185056.patch.61e93df18919@nixpkgs.nixlore.dev>
+References: <185056@nixpkgs.nixlore.dev> <185056.patch.61e93df18919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185082#issuecomment-1205215291
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185056#discussion_r937743383
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please include meaningful information when creating issues like relevant log parts. Just linking a failed hydra build is not enough.
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -1904,11 +1904,11 @@ in
+> [...]
+> -        description = ''
+> +        description = lib.mdDoc ''
+>            Extra command-line arguments to pass to systemd-networkd-wait-online.
+> -          These also affect per-interface <literal>systemd-network-wait-online@</literal> services.
+> +          These also affect per-interface `systemd-network-wait-online@` services.
+> 
+> -          See <link xlink:href="https://www.freedesktop.org/software/systemd/man/systemd-networkd-wait-online.service.html"><citerefentry><refentrytitle>systemd-networkd-wait-online.service</refentrytitle><manvolnum>8</manvolnum></citerefentry></link> for all available options.
+> +          See [{manpage}`systemd-networkd-wait-online.service(8)`](https://www.freedesktop.org/software/systemd/man/systemd-networkd-wait-online.service.html) for all available options.
 
-----
-```
-Running arrow-flight-test, redirecting output into /build/apache-arrow-8.0.0/cpp/build/build/test-logs/arrow-flight-test.txt (attempt 1/1)
-Traceback (most recent call last):
-  File "/build/apache-arrow-8.0.0/cpp/build-support/asan_symbolize.py", line 368, in <module>
-Running main() from /build/source/googletest/src/gtest_main.cc
-Note: Google Test filter = -S3OptionsTest.FromUri:S3RegionResolutionTest.NonExistentBucket:S3RegionResolutionTest.PublicBucket:S3RegionResolutionTest.RestrictedBucket:TestMinioServer.Connect:TestS3FS.*:TestS3FSGeneric.*
-```
-```
-[----------] 7 tests from GrpcDoPutTest
-[ RUN      ] GrpcDoPutTest.TestInts
-/build/apache-arrow-8.0.0/cpp/src/arrow/flight/test_definitions.cc:690: Failure
-Failed
-    loop.process_stdin()
-  File "/build/apache-arrow-8.0.0/cpp/build-support/asan_symbolize.py", line 348, in process_stdin
-    print(self.current_line)
-UnicodeEncodeError: 'utf-8' codec can't encode characters in position 83-89: surrogates not allowed
-/build/apache-arrow-8.0.0/cpp/build/src/arrow/flight
-```
+We will want to add this to man link map instead later.
