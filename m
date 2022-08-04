@@ -1,15 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bumblebee: mark broken
-Date: Thu, 04 Aug 2022 00:10:31 +0000
-Message-ID: <185045.merged.1659571831@nixpkgs.nixlore.dev>
-In-Reply-To: <185045@nixpkgs.nixlore.dev>
-References: <185045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foremost: unbreak on Darwin
+Date: Thu, 04 Aug 2022 00:16:10 +0000
+Message-ID: <184825.rc937243516@nixpkgs.nixlore.dev>
+In-Reply-To: <184825.rc937154582@nixpkgs.nixlore.dev>
+References: <184825@nixpkgs.nixlore.dev> <184825.rc937154582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185045
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184825#discussion_r937243516
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b5ac19d7b5f6e029001b101cab7b73b7a45ed71.
+> diff --git a/pkgs/tools/system/foremost/default.nix b/pkgs/tools/system/foremost/default.nix
+> @@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+>    #   ld: api.o:(.bss+0xbdba0): multiple definition of `wildcard'; main.o:(.bss+0xbd760): first defined here
+>    NIX_CFLAGS_COMPILE = "-fcommon";
+>  
+> -  makeFlags = [ "PREFIX=$(out)" ];
+> +  makeFlags = [ "PREFIX=$(out)" ] ++ lib.optional stdenv.isDarwin [ "mac" ];
+
+Done
