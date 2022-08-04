@@ -1,41 +1,47 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "Timothy DeHerrera" <tim@nrdxp.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos.sway: add a package option
-Date: Thu, 04 Aug 2022 21:52:24 +0000
-Message-ID: <185157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos.sway: add a package option
+Date: Thu, 04 Aug 2022 21:52:25 +0000
+Message-ID: <185157.patch.22763b28dc42@nixpkgs.nixlore.dev>
+In-Reply-To: <185157@nixpkgs.nixlore.dev>
+References: <185157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185157/commits/22763b28dc42083fc8580244ba1cbc0aa3840af6
 X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This should be a starting point to allow for home-manager configured sway to interact with NixOS. More work may be needed
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185157
-base-commit: 54804bb8451609556cfd93b6cdd0ad09375b2773
+ nixos/modules/programs/sway.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+index decae1b4d2da..1f5c9ed59993 100644
+--- a/nixos/modules/programs/sway.nix
++++ b/nixos/modules/programs/sway.nix
+@@ -26,7 +26,7 @@ let
+     };
+   };
+ 
+-  swayPackage = pkgs.sway.override {
++  swayPackage = cfg.package.override {
+     extraSessionCommands = cfg.extraSessionCommands;
+     extraOptions = cfg.extraOptions;
+     withBaseWrapper = cfg.wrapperFeatures.base;
+@@ -42,6 +42,15 @@ in {
+       <link xlink:href="https://github.com/swaywm/sway/wiki" /> and
+       "man 5 sway" for more information'';
+ 
++    package = mkOption {
++      type = types.package;
++      defaultText = literalExpression "pkgs.sway";
++      default = pkgs.sway;
++      description = lib.mdDoc ''
++        Package to use for Sway.
++      '';
++    };
++
+     wrapperFeatures = mkOption {
+       type = wrapperOptions;
+       default = { };
