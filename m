@@ -1,54 +1,27 @@
-From: "Philip Munksgaard" <philip@munksgaard.me>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-containers: Make sure same version of nixos-container is used
-Date: Thu, 04 Aug 2022 11:52:01 +0000
-Message-ID: <185129.patch.3daea5fa9be6@nixpkgs.nixlore.dev>
-In-Reply-To: <185129@nixpkgs.nixlore.dev>
-References: <185129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] arrow-cpp: 8.0.0 -> 9.0.0
+Date: Thu, 04 Aug 2022 11:54:25 +0000
+Message-ID: <185124.rc937691610@nixpkgs.nixlore.dev>
+In-Reply-To: <185124.rc937672365@nixpkgs.nixlore.dev>
+References: <185124@nixpkgs.nixlore.dev> <185124.rc937672365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185129/commits/3daea5fa9be672031f97fe3b2c360257821165e5
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185124#discussion_r937691610
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #185126 (I hope)
----
- nixos/modules/virtualisation/nixos-containers.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -56,60 +56,62 @@ let
+> [...]
+>    # https://github.com/apache/arrow/blob/apache-arrow-8.0.0/cpp/thirdparty/versions.txt
+>  
+>    ${if enableJemalloc then "ARROW_JEMALLOC_URL" else null} = fetchurl {
+> -    url = "https://github.com/jemalloc/jemalloc/releases/download/5.2.1/jemalloc-5.2.1.tar.bz2";
+> -    hash = "sha256-NDMOXOJ2CZ4uiVDZM121qHVomkxqVnUe87HYxTf4h/Y=";
+> +    url = "https://github.com/jemalloc/jemalloc/releases/download/5.3.0/jemalloc-5.3.0.tar.bz2";
+> +    hash = "sha256-LbgtHnEZ3z5xt2QCGbbf6EeJvAU3mDw7esT3GJrs/qo=";
+>    };
 
-diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-index e2fb28ed6332..f3324b3fe79c 100644
---- a/nixos/modules/virtualisation/nixos-containers.nix
-+++ b/nixos/modules/virtualisation/nixos-containers.nix
-@@ -9,6 +9,10 @@ let
-   configurationDirectory = "/etc/${configurationDirectoryName}";
-   stateDirectory = "/var/lib/${configurationPrefix}containers";
- 
-+  nixos-container = pkgs.nixos-container.override {
-+    inherit stateDirectory configurationDirectory;
-+  };
-+
-   # The container's init script, a small wrapper around the regular
-   # NixOS stage-2 init script.
-   containerInit = (cfg:
-@@ -248,7 +252,7 @@ let
-     ExecReload = pkgs.writeScript "reload-container"
-       ''
-         #! ${pkgs.runtimeShell} -e
--        ${pkgs.nixos-container}/bin/nixos-container run "$INSTANCE" -- \
-+        ${nixos-container}/bin/nixos-container run "$INSTANCE" -- \
-           bash --login -c "''${SYSTEM_PATH:-/nix/var/nix/profiles/system}/bin/switch-to-configuration test"
-       '';
- 
-@@ -866,9 +870,7 @@ in
-     '';
- 
-     environment.systemPackages = [
--      (pkgs.nixos-container.override {
--        inherit stateDirectory configurationDirectory;
--      })
-+      nixos-container
-     ];
- 
-     boot.kernelModules = [
+Ah it looks like arrow use custom flags and a custom prefix for jemalloc and custom flags for mimalloc, so we can't use the system versions even if they match.
