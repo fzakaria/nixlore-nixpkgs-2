@@ -1,20 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fetchgit: allow disabling cone mode for sparse checkouts
-Date: Thu, 04 Aug 2022 19:56:17 +0000
-Message-ID: <185150.rc938196867@nixpkgs.nixlore.dev>
-In-Reply-To: <185150.rc938183219@nixpkgs.nixlore.dev>
-References: <185150@nixpkgs.nixlore.dev> <185150.rc938183219@nixpkgs.nixlore.dev>
+Date: Thu, 04 Aug 2022 20:00:11 +0000
+Message-ID: <185150.c1205710125@nixpkgs.nixlore.dev>
+In-Reply-To: <185150@nixpkgs.nixlore.dev>
+References: <185150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185150#discussion_r938196867
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185150#issuecomment-1205710125
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-> @@ -77,7 +78,7 @@ stdenvNoCC.mkDerivation {
->    else
->      lib.fakeSha256;
+> Thanks a lot for doing this and also giving the release notes and docs love while you're at it! ✨
 
-oops, I thought about that the wrong way around :) you're right
+For what it's worth, I've only touched the release notes. Let me see what I can do with the current `fetchgit` sparse checkout documentation.
