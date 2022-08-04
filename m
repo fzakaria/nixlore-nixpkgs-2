@@ -1,47 +1,41 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.systemd-initrd-luks-password: test mounting device unlocked in initrd after switching root
-Date: Thu, 04 Aug 2022 09:10:28 +0000
-Message-ID: <185116.patch.46328f5596bc@nixpkgs.nixlore.dev>
-In-Reply-To: <185116@nixpkgs.nixlore.dev>
-References: <185116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [DRAFT] md-to-pdf: init at 5.1.0
+Date: Thu, 04 Aug 2022 09:11:55 +0000
+Message-ID: <185117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185116/commits/46328f5596bcc2743f727e3ab884dea362c627d8
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185117
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/systemd-initrd-luks-password.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/tests/systemd-initrd-luks-password.nix b/nixos/tests/systemd-initrd-luks-password.nix
-index e8e651f7b35f..55d0b4324b40 100644
---- a/nixos/tests/systemd-initrd-luks-password.nix
-+++ b/nixos/tests/systemd-initrd-luks-password.nix
-@@ -23,6 +23,8 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
-         cryptroot2.device = "/dev/vdd";
-       };
-       virtualisation.bootDevice = "/dev/mapper/cryptroot";
-+      # test mounting device unlocked in initrd after switching root
-+      virtualisation.fileSystems."/cryptroot2".device = "/dev/mapper/cryptroot2";
-     };
-   };
- 
-@@ -31,6 +33,8 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
-     machine.wait_for_unit("multi-user.target")
-     machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdc -")
-     machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdd -")
-+    machine.succeed("echo -n supersecret | cryptsetup luksOpen   -q               /dev/vdd cryptroot2")
-+    machine.succeed("mkfs.ext4 /dev/mapper/cryptroot2")
- 
-     # Boot from the encrypted disk
-     machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-luks.conf")
-@@ -44,5 +48,6 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
-     machine.wait_for_unit("multi-user.target")
- 
-     assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount")
-+    assert "/dev/mapper/cryptroot2 on /cryptroot2 type ext4" in machine.succeed("mount")
-   '';
- })
+Fixes https://github.com/NixOS/nixpkgs/issues/182815
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185117
+base-commit: b75bff6f6b009f7286a66422df07665341af0e72
