@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] thunderbird-91: 91.11.0 -> 91.12.0
-Date: Thu, 04 Aug 2022 07:53:08 +0000
-Message-ID: <184611.merged.1659599588@nixpkgs.nixlore.dev>
-In-Reply-To: <184611@nixpkgs.nixlore.dev>
-References: <184611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: add option to set fastcgi timeout
+Date: Thu, 04 Aug 2022 08:55:15 +0000
+Message-ID: <184643.c1204964517@nixpkgs.nixlore.dev>
+In-Reply-To: <184643@nixpkgs.nixlore.dev>
+References: <184643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184611
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184643#issuecomment-1204964517
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as c00ab01bd410184e22993236bda4b57b25a93c82.
+> Please use `nixos/nextcloud: ...` commit prefix for when modifying nixos modules. (I took the liberty to change the PR title but didn't touch the commit.)
+
+Alright, has been done :)
