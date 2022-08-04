@@ -1,20 +1,25 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pgcli: fix dependencies, add me as maintainer
-Date: Thu, 04 Aug 2022 15:38:51 +0000
-Message-ID: <184533.c1205424935@nixpkgs.nixlore.dev>
-In-Reply-To: <184533@nixpkgs.nixlore.dev>
-References: <184533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scarab: init at 1.19.0.0
+Date: Thu, 04 Aug 2022 16:12:54 +0000
+Message-ID: <184413.r1057467501@nixpkgs.nixlore.dev>
+In-Reply-To: <184413@nixpkgs.nixlore.dev>
+References: <184413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184533#issuecomment-1205424935
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184413#pullrequestreview-1057467501
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 184533` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Thanks for the PR! This looks good to me :)
 
-- pgcli (python310Packages.pgcli)
-- python39Packages.pgcli
+Result of `nixpkgs-review pr 184413` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- scarab
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
