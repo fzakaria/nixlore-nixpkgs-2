@@ -1,21 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd warns about `unmerged-usr` on NixOS
-Date: Thu, 04 Aug 2022 01:47:45 +0000
-Message-ID: <184826.c1204665043@nixpkgs.nixlore.dev>
-In-Reply-To: <184826@nixpkgs.nixlore.dev>
-References: <184826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnbd: 1.12.2 -> 1.14.0
+Date: Thu, 04 Aug 2022 02:04:34 +0000
+Message-ID: <184945.merged.1659578674@nixpkgs.nixlore.dev>
+In-Reply-To: <184945@nixpkgs.nixlore.dev>
+References: <184945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184826#issuecomment-1204665043
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184945
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think we _actually_ care, the taint flag has been there for a while, they're just making it louder.
-
-@K900 How are they making it louder other than the initial addition of the flag?
-
-> I didn't check it but I would assume that nothing for us changes.
-
-@SuperSandro2000 The thing is, I can't find anything on the systemd side as to what exactly "dropping support" for this in systemd will mean. Like, will systemd things start breaking? Or will the maintainers just stop officially supporting our setup? (I've asked this question in the systemd issue.)
+Merged into master as d3fc75cb6c45d8a2fd41873dab367490824843c7.
