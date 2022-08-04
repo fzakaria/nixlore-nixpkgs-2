@@ -1,17 +1,17 @@
-From: "Shinyzenith" <Shinyzenith@users.noreply.github.com>
+From: "Creator54" <Creator54@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wayout
-Date: Thu, 04 Aug 2022 15:34:54 +0000
-Message-ID: <180946.c1205419868@nixpkgs.nixlore.dev>
-In-Reply-To: <180946@nixpkgs.nixlore.dev>
-References: <180946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] instaloader: init at 4.9.2
+Date: Thu, 04 Aug 2022 15:42:36 +0000
+Message-ID: <180851.c1205429729@nixpkgs.nixlore.dev>
+In-Reply-To: <180851@nixpkgs.nixlore.dev>
+References: <180851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180946#issuecomment-1205419868
-X-GitHub-Login: Shinyzenith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180851#issuecomment-1205429729
+X-GitHub-Login: Creator54
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@onny @Jedsek Thank you for the interest in the project :D
+> This looks like a script which should then live outside of python-modules.
 
-I have updated Cargo.lock and tagged a release accordingly (`1.1.3`).
+Could you suggest a better location ?
