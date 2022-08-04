@@ -1,39 +1,27 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] offpunk: Add passthru.tests.version
-Date: Thu, 04 Aug 2022 11:46:36 +0000
-Message-ID: <185128.patch.ff6a0037d96b@nixpkgs.nixlore.dev>
-In-Reply-To: <185128@nixpkgs.nixlore.dev>
-References: <185128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] arrow-cpp: 8.0.0 -> 9.0.0
+Date: Thu, 04 Aug 2022 11:47:16 +0000
+Message-ID: <185124.rc937685793@nixpkgs.nixlore.dev>
+In-Reply-To: <185124.rc937672365@nixpkgs.nixlore.dev>
+References: <185124@nixpkgs.nixlore.dev> <185124.rc937672365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185128/commits/ff6a0037d96b3f3cf864aeac8422bea6bb603f5a
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185124#discussion_r937685793
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/offpunk/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -56,60 +56,62 @@ let
+> [...]
+>    # https://github.com/apache/arrow/blob/apache-arrow-8.0.0/cpp/thirdparty/versions.txt
+>  
+>    ${if enableJemalloc then "ARROW_JEMALLOC_URL" else null} = fetchurl {
+> -    url = "https://github.com/jemalloc/jemalloc/releases/download/5.2.1/jemalloc-5.2.1.tar.bz2";
+> -    hash = "sha256-NDMOXOJ2CZ4uiVDZM121qHVomkxqVnUe87HYxTf4h/Y=";
+> +    url = "https://github.com/jemalloc/jemalloc/releases/download/5.3.0/jemalloc-5.3.0.tar.bz2";
+> +    hash = "sha256-LbgtHnEZ3z5xt2QCGbbf6EeJvAU3mDw7esT3GJrs/qo=";
+>    };
 
-diff --git a/pkgs/applications/networking/browsers/offpunk/default.nix b/pkgs/applications/networking/browsers/offpunk/default.nix
-index c06e2f5e12ac..c3a44a6dbbe3 100644
---- a/pkgs/applications/networking/browsers/offpunk/default.nix
-+++ b/pkgs/applications/networking/browsers/offpunk/default.nix
-@@ -6,6 +6,7 @@
-   offpunk,
-   python3,
-   stdenv,
-+  testVersion,
-   timg,
-   xdg-utils,
-   xsel,
-@@ -54,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
-    runHook postInstall
-   '';
- 
-+  passthru.tests.version = testVersion { package = offpunk; };
-+
-   meta = with lib; {
-     description = "An Offline-First browser for the smolnet ";
-     homepage = "https://notabug.org/ploum/offpunk";
+We might be able to now that arrow works with 5.3.0. In the past I believe it was because nixpkgs had a later version of jemalloc and arrow still required 5.2.x.
