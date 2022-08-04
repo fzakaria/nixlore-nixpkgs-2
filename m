@@ -1,23 +1,15 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] czkawka: 4.1.0 -> 5.0.1
-Date: Thu, 04 Aug 2022 08:32:12 +0000
-Message-ID: <183607.c1204938999@nixpkgs.nixlore.dev>
-In-Reply-To: <183607@nixpkgs.nixlore.dev>
-References: <183607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] echoip: unstable-2019-07-12 -> unstable-2021-08-03
+Date: Thu, 04 Aug 2022 09:56:37 +0000
+Message-ID: <184031.merged.1659606997@nixpkgs.nixlore.dev>
+In-Reply-To: <184031@nixpkgs.nixlore.dev>
+References: <184031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183607#issuecomment-1204938999
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184031
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't experiece these issues and can launch it fine. All the icons are loaded properly.
-![image](https://user-images.githubusercontent.com/39650930/182801545-8a6838cb-c28e-4fd8-b2dd-0367a150b674.png)
-
-However, the GTK4 FileChooser cannot be launched from the application.
-
-```
-(czkawka_gui:211505): GLib-GIO-ERROR **: 10:31:14.641: Settings schema 'org.gtk.gtk4.Settings.FileChooser' is not installed
-[1]    211505 trace trap (core dumped)  RUST_BACKTRACE=1 czkawka_gui
-```
+Merged into master as 15c79e4568d12f4579d6974e9481ac83de7b022f.
