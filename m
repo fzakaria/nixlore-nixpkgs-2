@@ -1,24 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libportal: add darwin support
-Date: Thu, 04 Aug 2022 13:26:07 +0000
-Message-ID: <184309.rc937779053@nixpkgs.nixlore.dev>
-In-Reply-To: <184309.rc937764169@nixpkgs.nixlore.dev>
-References: <184309@nixpkgs.nixlore.dev> <184309.rc937764169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] haskellPackages: update hackage and stackage; GHC 9.2.4
+Date: Thu, 04 Aug 2022 14:37:18 +0000
+Message-ID: <184194.merged.1659623838@nixpkgs.nixlore.dev>
+In-Reply-To: <184194@nixpkgs.nixlore.dev>
+References: <184194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184309#discussion_r937779053
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184194
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libportal/default.nix b/pkgs/development/libraries/libportal/default.nix
-> @@ -29,6 +29,11 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-wDDE43UC6FBgPYLS+WWExeheURCH/3fCKu5oJg7GM+A=";
->    };
->  
-> +  patches = [
-> +    # https://github.com/flatpak/libportal/pull/106
-> +    ./fix-build-on-darwin.patch
-
-It has not been merged yet.
+Merged into master as 214c9d5cef449e986c5fb3df7867c93b85b5890b.
