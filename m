@@ -1,26 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] arrow-cpp: 8.0.0 -> 9.0.0
-Date: Thu, 04 Aug 2022 21:45:40 +0000
-Message-ID: <185124.rc938271773@nixpkgs.nixlore.dev>
-In-Reply-To: <185124.rc937730360@nixpkgs.nixlore.dev>
-References: <185124@nixpkgs.nixlore.dev> <185124.rc937730360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] credential-detector: 1.7.0 -> 1.11.0
+Date: Thu, 04 Aug 2022 21:51:11 +0000
+Message-ID: <185119.c1205805262@nixpkgs.nixlore.dev>
+In-Reply-To: <185119@nixpkgs.nixlore.dev>
+References: <185119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185124#discussion_r938271773
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185119#issuecomment-1205805262
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
-> @@ -83,6 +83,10 @@ buildPythonPackage rec {
->      export PYARROW_PARALLEL=$NIX_BUILD_CORES
->    '';
->  
-> +  # Builds the package twice: once for build_ext and once for bdist_wheel. This
-> +  # seems to be the only way to run the tests
-> +  setupPyBuildFlags = [ "--inplace" ];
+Result of `nixpkgs-review pr 185119` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Did you try manually manipulating the `PYTHONPATH` before the check phase?
+  1 package built:
 
-(assume you realize the `rm -r pyarrow/!(tests)` that you removed below was originally to prevent the tests running against the source dir)
+- credential-detector
+
+---
+
+Hello!
+
+Looks like `credential-detector` is running perfectly on my x86_64-linux laptop.
+
+Thanks for the update :)
