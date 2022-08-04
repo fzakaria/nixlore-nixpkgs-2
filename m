@@ -1,48 +1,62 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shutdown: Protect system from make-initrd-ng
-Date: Thu, 04 Aug 2022 01:00:07 +0000
-Message-ID: <185085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shutdown: Protect system from make-initrd-ng
+Date: Thu, 04 Aug 2022 01:00:08 +0000
+Message-ID: <185085.patch.a454a706b584@nixpkgs.nixlore.dev>
+In-Reply-To: <185085@nixpkgs.nixlore.dev>
+References: <185085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185085/commits/a454a706b584fa5c6583ecd8071b662caaedd9ca
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-We had been talking a while ago on matrix about the potential for `make-initrd-ng` to run rampant and destroy things if it ever got buggy. At the time we considered pre-running it in a nix build, where it would be sandboxed, and copying its output from the store at shutdown. In my view, this has two problems.
-
-1. It adds the shutdown ramfs to the store, which takes up unnecessary space.
-2. We have to copy anyway. Whether it's `rsync` or `make-initrd-ng`, something has the potential to go break things.
-
-Instead, I figure we should just enable `ProtectSystem=strict` on the systemd service. That way it *can't* screw anything up, short of malicious code. Plus, with #185036, `make-initrd-ng` is even faster now, so the noticeable second-long delay is virtually gone now.
-
-In order to ensure the existence of `/run/initramfs`, I added a `systemd.mounts = ...` definition for it. I suppose this could have been a definition in `fileSystems` with `noauto`, but NixOS doesn't have any other implicit `fileSystems` definitions, so that seemed odd to me. I dunno if this is weirder or not.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185085
-base-commit: d3fc75cb6c45d8a2fd41873dab367490824843c7
+ .../modules/system/boot/systemd/shutdown.nix  | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd/shutdown.nix b/nixos/modules/system/boot/systemd/shutdown.nix
+index cb257dce6f04..5b190700c5d5 100644
+--- a/nixos/modules/system/boot/systemd/shutdown.nix
++++ b/nixos/modules/system/boot/systemd/shutdown.nix
+@@ -33,26 +33,30 @@ in {
+     systemd.shutdownRamfs.contents."/shutdown".source = "${config.systemd.package}/lib/systemd/systemd-shutdown";
+     systemd.shutdownRamfs.storePaths = [pkgs.runtimeShell "${pkgs.coreutils}/bin"];
+ 
++    systemd.mounts = [{
++      what = "tmpfs";
++      where = "/run/initramfs";
++      type = "tmpfs";
++    }];
++
+     systemd.services.generate-shutdown-ramfs = {
+       description = "Generate shutdown ramfs";
+       wantedBy = [ "shutdown.target" ];
+       before = [ "shutdown.target" ];
+       unitConfig = {
+         DefaultDependencies = false;
++        RequiresMountsFor = "/run/initramfs";
+         ConditionFileIsExecutable = [
+           "!/run/initramfs/shutdown"
+         ];
+       };
+ 
+-      path = [pkgs.util-linux pkgs.makeInitrdNGTool];
+-      serviceConfig.Type = "oneshot";
+-      script = ''
+-        mkdir -p /run/initramfs
+-        if ! mountpoint -q /run/initramfs; then
+-          mount -t tmpfs tmpfs /run/initramfs
+-        fi
+-        make-initrd-ng ${ramfsContents} /run/initramfs
+-      '';
++      serviceConfig = {
++        Type = "oneshot";
++        ProtectSystem = "strict";
++        ReadWritePaths = "/run/initramfs";
++        ExecStart = "${pkgs.makeInitrdNGTool}/bin/make-initrd-ng ${ramfsContents} /run/initramfs";
++      };
+     };
+   };
+ }
