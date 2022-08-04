@@ -1,25 +1,23 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "AnatolyPopov" <AnatolyPopov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noisetorch: Add noisetorch to systemPackages with programs.noisetorch enable
-Date: Thu, 04 Aug 2022 06:17:54 +0000
-Message-ID: <184027.c1204809184@nixpkgs.nixlore.dev>
-In-Reply-To: <184027@nixpkgs.nixlore.dev>
-References: <184027@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_jetbrains.jdk:_openjdk11_(11.0.13-b1751.25)_?= =?utf-8?q?=E2=86=92_openjdk17_(17.0.3-b469.37)?=
+Date: Thu, 04 Aug 2022 07:28:30 +0000
+Message-ID: <183763.c1204873021@nixpkgs.nixlore.dev>
+In-Reply-To: <183763@nixpkgs.nixlore.dev>
+References: <183763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184027#issuecomment-1204809184
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183763#issuecomment-1204873021
+X-GitHub-Login: AnatolyPopov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Havent thought about it yet, and as i neither had issues with it on my own system and as other modules also do this. i hadnt thought that it could result in a problem (hadnt thought about).
-One example which does exactly the same is the [iftop](https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/nixos/modules/programs/iftop.nix) package.
+@fabianhjr I did take a look into these things and for some reason I still managed to build JBR17 locally. 
+It depends on openjdk17 that I believe is bootstrapped via openjdk17-bootstrap that is defined as https://github.com/NixOS/nixpkgs/blob/511e56d76cf528afcbff2e5c7930a791e5484eee/pkgs/top-level/java-packages.nix#L126
 
-How would be the right approach here? As the desktop item is from the package (currently still missing, there is another pr open to fix that), and i dont see any option to properly override that, so that the wrapper gets picked up.
-Do you have an example where its done the right way?
+So when I'm trying to build JBR17 I'm getting an error with wrong bootstrap version complaining about openjdk16 and asking for JDK 11.
 
-the wrapper does not have any output which can be linked sadly.
-```
-nix-repl> nixosConfigurations.pointalpha.config.security.wrappers.noisetorch         
-{ capabilities = "cap_sys_resource=+ep"; group = "root"; owner = "root"; permissions = "u+rx,g+x,o+x"; program = "noisetorch"; setgid = false; setuid = false; source = "/nix/store/am70cik576cvxx04fa3zggy14pzns0gk-NoiseTorch-0.12.2/bin/noisetorch"; }
-```
+I also looked into the sources of JBR 17 and there required bootstrap versions are 17,18,19 AFAIR. 
+So I believe something goes wrong somewhere and seems the build for JBR17 needs to be changed.
+
+Or can I you say what am I doing wrong?
