@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] arm-trusted-firmware: remove version parameter
-Date: Thu, 04 Aug 2022 00:20:06 +0000
-Message-ID: <185004.rc937245020@nixpkgs.nixlore.dev>
+Date: Thu, 04 Aug 2022 00:21:42 +0000
+Message-ID: <185004.rc937245530@nixpkgs.nixlore.dev>
 In-Reply-To: <185004.rc936600013@nixpkgs.nixlore.dev>
 References: <185004@nixpkgs.nixlore.dev> <185004.rc936600013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185004#discussion_r937245020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185004#discussion_r937245530
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        "2.7" = "sha256-WDJMMIWZHNqxxAKeHiZDxtPjfsfQAWsbYv+0o0PiJQs=";
 > +      }.${version};
 
-Okay, I guess that's another way of fixing it.
+I just hope some future improvement to ca-derivations doesn't unfix it.  That hash is computed over only the file contents, not including `${version}`.
