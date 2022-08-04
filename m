@@ -1,39 +1,81 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [DRAFT] marksman: init at 2022-07-31
-Date: Thu, 04 Aug 2022 06:40:13 +0000
-Message-ID: <185100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marksman: init at 2022-07-31
+Date: Thu, 04 Aug 2022 06:40:14 +0000
+Message-ID: <185100.patch.d73814e3d8d2@nixpkgs.nixlore.dev>
+In-Reply-To: <185100@nixpkgs.nixlore.dev>
+References: <185100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185100/commits/d73814e3d8d27a7e12d93662beae4d52ce1dfd40
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185100
-base-commit: 0db8a06b90973dff7427cf165666cfb9c16c95d5
+ pkgs/servers/marksman/default.nix | 42 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/servers/marksman/default.nix
+
+diff --git a/pkgs/servers/marksman/default.nix b/pkgs/servers/marksman/default.nix
+new file mode 100644
+index 000000000000..964579130152
+--- /dev/null
++++ b/pkgs/servers/marksman/default.nix
+@@ -0,0 +1,42 @@
++{ stdenv
++, lib
++, fetchurl
++, autoPatchelfHook
++, zlib
++}:
++
++stdenv.mkDerivation rec {
++  pname = "marksman";
++  version = "2022-07-31";
++
++  src = fetchurl {
++    url = "https://github.com/artempyanykh/marksman/releases/download/2022-07-31/marksman-linux";
++    sha256 = "sha256-f7p6cRDnJ+0Bvq6ACdXDZt4rVmFVLSHVITmU5/ChUYA=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    makeWrapper
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc.lib
++    zlib
++  ];
++
++  dontUnpack = true;
++  dontBuild = true;
++  dontStrip = true;
++
++  installPhase = ''
++    install -Dm755 ${src} $out/bin/marksman
++  '';
++
++  meta = with lib; {
++    description = "Markdown LSP server providing completion, cross-references, diagnostics, and more";
++    homepage = "https://github.com/artempyanykh/marksman";
++    license = licenses.mit;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ onny ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74576c8f7b8e..aa16f16a0340 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22519,6 +22519,8 @@ with pkgs;
+ 
+   maker-panel = callPackage ../tools/misc/maker-panel { };
+ 
++  marksman = callPackage ../servers/marksman { };
++
+   mastodon = callPackage ../servers/mastodon { };
+ 
+   materialize = callPackage ../servers/sql/materialize {
