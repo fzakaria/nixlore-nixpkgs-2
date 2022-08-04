@@ -1,41 +1,80 @@
-From: "ethindp" <ethindp@users.noreply.github.com>
+From: "Ethin Probst" <harlydavidsen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] langkit_support: init at 22.0.0
-Date: Thu, 04 Aug 2022 01:08:26 +0000
-Message-ID: <185086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] langkit_support: init at 22.0.0
+Date: Thu, 04 Aug 2022 01:08:27 +0000
+Message-ID: <185086.patch.e948cbf34679@nixpkgs.nixlore.dev>
+In-Reply-To: <185086@nixpkgs.nixlore.dev>
+References: <185086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185086/commits/e948cbf34679cdf239b1a259cdb5fc9d9802c4ee
 X-GitHub-Login: ethindp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-langkit_support is a language creation framework.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185086
-base-commit: 7b5ac19d7b5f6e029001b101cab7b73b7a45ed71
+ .../libraries/ada/langkit_support/default.nix | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/libraries/ada/langkit_support/default.nix
+
+diff --git a/pkgs/development/libraries/ada/langkit_support/default.nix b/pkgs/development/libraries/ada/langkit_support/default.nix
+new file mode 100644
+index 000000000000..85c9010bdcd8
+--- /dev/null
++++ b/pkgs/development/libraries/ada/langkit_support/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, lib, fetchzip, gnat, gprbuild, gnatcoll-core, gnatcoll-iconv, gnatcoll-gmp, xmlada }:
++
++stdenv.mkDerivation rec {
++  pname = "langkit_support";
++  version = "22.0.0";
++  src = fetchzip {
++    url = "https://github.com/AdaCore/langkit/releases/download/v${version}/langkit_support-${version}.tar.gz";
++    hash = "sha256-WSDLpPinTXu8IyOZI8FlB72Bqe/IvhvbHGoEGjVSzeE=";
++  };
++
++  nativeBuildInputs = [
++    gnat
++    gnatcoll-core
++    gnatcoll-gmp
++    gnatcoll-iconv
++    gprbuild
++    xmlada
++  ];
++
++  LANGKIT_SUPPORT_BUILD_MODE = "prod";
++
++
++  buildPhase = ''
++    runHook preBuild
++    gprbuild -j0 -P langkit_support
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    gprinstall --mode=dev -P langkit_support -p -r --prefix=$out -a
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/AdaCore/langkit";
++    description = "Language creation framework";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ethindp ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1d56e7dc220e..64d87006085f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18170,6 +18170,8 @@ with pkgs;
+ 
+   gom = callPackage ../development/libraries/gom { };
+ 
++  langkit_support = callPackage ../development/libraries/ada/langkit_support { };
++
+   ace = callPackage ../development/libraries/ace { };
+ 
+   atk = callPackage ../development/libraries/atk { };
