@@ -1,19 +1,17 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termusic: 0.6.15 -> 0.7.1
-Date: Thu, 04 Aug 2022 22:34:29 +0000
-Message-ID: <185010.r1062654787@nixpkgs.nixlore.dev>
-In-Reply-To: <185010@nixpkgs.nixlore.dev>
-References: <185010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add some dependencies to steam FHS
+Date: Thu, 04 Aug 2022 23:19:50 +0000
+Message-ID: <184887.r1062690380@nixpkgs.nixlore.dev>
+In-Reply-To: <184887@nixpkgs.nixlore.dev>
+References: <184887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185010#pullrequestreview-1062654787
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184887#pullrequestreview-1062690380
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, thank you very much!
-
-Reviewed-by: devhell <devhell@users.noreply.github.com>
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
