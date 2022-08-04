@@ -1,40 +1,35 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] arrow-cpp: add commentary for vendored `jemalloc` and `mimalloc`
-Date: Thu, 04 Aug 2022 10:56:23 +0000
-Message-ID: <185124.patch.56e9e52cc2b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] python3Packages.pyarrow: get tests working with arrow-cpp 9.0.0
+Date: Thu, 04 Aug 2022 10:56:24 +0000
+Message-ID: <185124.patch.829e7c904dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <185124@nixpkgs.nixlore.dev>
 References: <185124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185124/commits/56e9e52cc2b4cd0ac8512f69218c54069ec3fcdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185124/commits/829e7c904dcca618c3ea4a385dd5a77eb0242f0f
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/arrow-cpp/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pyarrow/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-index 1bdf1a411e77..12fa9ffb9a90 100644
---- a/pkgs/development/libraries/arrow-cpp/default.nix
-+++ b/pkgs/development/libraries/arrow-cpp/default.nix
-@@ -78,13 +78,16 @@ stdenv.mkDerivation rec {
-   sourceRoot = "apache-arrow-${version}/cpp";
+diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+index 53dde0cd0f61..83d8a19007da 100644
+--- a/pkgs/development/python-modules/pyarrow/default.nix
++++ b/pkgs/development/python-modules/pyarrow/default.nix
+@@ -111,8 +111,10 @@ buildPythonPackage rec {
  
-   # versions are all taken from
--  # https://github.com/apache/arrow/blob/apache-arrow-8.0.0/cpp/thirdparty/versions.txt
-+  # https://github.com/apache/arrow/blob/apache-arrow-${version}/cpp/thirdparty/versions.txt
- 
-+  # jemalloc: arrow uses a custom prefix to prevent default allocator symbol
-+  # collisions as well as custom build flags
-   ${if enableJemalloc then "ARROW_JEMALLOC_URL" else null} = fetchurl {
-     url = "https://github.com/jemalloc/jemalloc/releases/download/5.3.0/jemalloc-5.3.0.tar.bz2";
-     hash = "sha256-LbgtHnEZ3z5xt2QCGbbf6EeJvAU3mDw7esT3GJrs/qo=";
-   };
- 
-+  # mimalloc: arrow uses custom build flags for mimalloc
-   ARROW_MIMALLOC_URL = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "mimalloc";
+   preCheck = ''
+     shopt -s extglob
+-    rm -r pyarrow/!(tests)
+-  '' + lib.optionalString stdenv.isDarwin  ''
++    rm -r pyarrow/!(conftest.py|tests)
++    mv pyarrow/conftest.py pyarrow/tests/parent_conftest.py
++    substituteInPlace pyarrow/tests/conftest.py --replace ..conftest .parent_conftest
++  '' + lib.optionalString stdenv.isDarwin ''
+     # OSError: [Errno 24] Too many open files
+     ulimit -n 1024
+   '';
