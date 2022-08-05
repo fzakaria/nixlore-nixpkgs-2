@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python39Packages.apache-beam` build failure on x86_64-linux as of `7554374d`
-Date: Fri, 05 Aug 2022 17:44:10 +0000
-Message-ID: <183172.c1206695753@nixpkgs.nixlore.dev>
-In-Reply-To: <183172@nixpkgs.nixlore.dev>
-References: <183172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.attrs: 21.4.0 -> 22.1.0
+Date: Fri, 05 Aug 2022 21:10:55 +0000
+Message-ID: <183375.c1206866415@nixpkgs.nixlore.dev>
+In-Reply-To: <183375@nixpkgs.nixlore.dev>
+References: <183375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183172#issuecomment-1206695753
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183375#issuecomment-1206866415
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#185273
+Needs to go via staging.
