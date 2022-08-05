@@ -1,15 +1,23 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mautrix-facebook: fixes
-Date: Fri, 05 Aug 2022 18:03:15 +0000
-Message-ID: <185280.c1206711952@nixpkgs.nixlore.dev>
-In-Reply-To: <185280@nixpkgs.nixlore.dev>
-References: <185280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] arrow-cpp: 8.0.0 -> 9.0.0
+Date: Fri, 05 Aug 2022 18:05:34 +0000
+Message-ID: <185124.rc939052034@nixpkgs.nixlore.dev>
+In-Reply-To: <185124.rc938636143@nixpkgs.nixlore.dev>
+References: <185124@nixpkgs.nixlore.dev> <185124.rc938636143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185280#issuecomment-1206711952
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185124#discussion_r939052034
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You reviewed mautrix-facebook stuff in the past. If you don't feel comfortable or have the time feel free to unassigned yourself.
+> diff --git a/pkgs/development/python-modules/db-dtypes/default.nix b/pkgs/development/python-modules/db-dtypes/default.nix
+> @@ -23,6 +23,10 @@ buildPythonPackage rec {
+>      hash = "sha256-LLKhYLzGUQRx4ciWv1TilYvTOO0sj6rdkPlJLPZ8VXA=";
+>    };
+> 
+> +  postPatch = ''
+> +    substituteInPlace setup.py --replace '<9.0dev' '<10.0dev'
+
+This got reverted along the way
