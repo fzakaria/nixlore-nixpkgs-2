@@ -1,36 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grails: 5.2.1 -> 5.2.2
-Date: Fri, 05 Aug 2022 11:14:47 +0000
-Message-ID: <185233.patch.862dd377fa69@nixpkgs.nixlore.dev>
-In-Reply-To: <185233@nixpkgs.nixlore.dev>
-References: <185233@nixpkgs.nixlore.dev>
+Subject: "Option definition" is confusing
+Date: Fri, 05 Aug 2022 11:22:39 +0000
+Message-ID: <185234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185233/commits/862dd377fa69bb005ad0539a5ebd5b6b00978fa6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185234
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/grails/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+# Goal of this issue
 
-diff --git a/pkgs/development/web/grails/default.nix b/pkgs/development/web/grails/default.nix
-index 15fc3f1a9ccc..da72db16437f 100644
---- a/pkgs/development/web/grails/default.nix
-+++ b/pkgs/development/web/grails/default.nix
-@@ -11,11 +11,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "grails";
--  version = "5.2.1";
-+  version = "5.2.2";
- 
-   src = fetchurl {
-     url = "https://github.com/grails/grails-core/releases/download/v${version}/grails-${version}.zip";
--    sha256 = "sha256-vpElkOK1ZcUBDDP68+PQCMgKglJ2SoYb55Cog23AUhg=";
-+    sha256 = "sha256-ghWWoAySJsiYmpdoFZIQrHSV7kOQe0kDQrONwgqFMzY=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+Discuss terminology, trying to find an accurate vocabulary for the module system with the goal of improving the documentation and hopefully renaming some terms so that we don't have to rely on the words definition and declaration, which are too close in natural language.
+
+### Describe the problem
+
+The module system uses two very similar terms to describe very different concepts:
+ - declaration, for the things in `options`
+ - definition, for the things in `config` (and `default` and `example`).
+
+Outside the context of the module system, `definition` is defined by Merriam-Webster as, among similar meanings:
+ - a statement expressing the essential nature of something
+ - an act of determining
+
+The first meaning only applies to `options`, whereas only the second one applies to both.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Be a novice
+2. Use the module system
+3. Be confused by the documentation
+
+### Expected behavior
+
+Use clear non-overlapping terminology that doesn't stretch the meaning of non-technical words.
+
+I suggest changing the documentation and error messages to use the term "value" or "option value" where possible. This refers in a correct manner to the relation between types and values.
+
+It is unfortunate that options are declared using _Nix language values_, specifically those returned by `mkOption`. However, the term is seems consistent with the `options` _module argument_, which contains representations of options that include a `value` attribute.
+Though here, the `value` refers to the final, merged value, as opposed to the individual "config values" that constitute the final "option value".
+
+### Additional context
+
+The module system does not have dedicated user documentation. It has not been exclusively a NixOS component for a long time, and arguably never, by being in `lib` rather than in `nixos`.
+Do we have an issue for that?
+Closest issue I've found:
+ - https://github.com/NixOS/nixpkgs/issues/132419
+
+### Notify maintainers
+
+@fricklerhandwerk @infinisil
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/185234
