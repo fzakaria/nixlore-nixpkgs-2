@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zine: init at 0.6.0
-Date: Fri, 05 Aug 2022 18:44:46 +0000
-Message-ID: <185229.merged.1659725086@nixpkgs.nixlore.dev>
-In-Reply-To: <185229@nixpkgs.nixlore.dev>
-References: <185229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usql: 0.11.12 -> 0.12.0
+Date: Fri, 05 Aug 2022 18:47:01 +0000
+Message-ID: <185279.c1206753110@nixpkgs.nixlore.dev>
+In-Reply-To: <185279@nixpkgs.nixlore.dev>
+References: <185279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185229
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185279#issuecomment-1206753110
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22c6ebf3f4b954f68b8212ec6c8f0e824b3308b0.
+Result of `nixpkgs-review pr 185279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- usql
+
+---
+
+0.12 is working fine on my laptop with x86_64-linux.
