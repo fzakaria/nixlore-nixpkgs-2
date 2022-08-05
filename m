@@ -1,23 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "olafklingt" <olafklingt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audacious: migrate to meson build system, refactor
-Date: Fri, 05 Aug 2022 12:37:48 +0000
-Message-ID: <185165.rc938770038@nixpkgs.nixlore.dev>
-In-Reply-To: <185165.rc938762068@nixpkgs.nixlore.dev>
-References: <185165@nixpkgs.nixlore.dev> <185165.rc938762068@nixpkgs.nixlore.dev>
+Subject: Re: Document branches and tags
+Date: Fri, 05 Aug 2022 13:01:05 +0000
+Message-ID: <185168.c1206434542@nixpkgs.nixlore.dev>
+In-Reply-To: <185168@nixpkgs.nixlore.dev>
+References: <185168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185165#discussion_r938770038
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185168#issuecomment-1206434542
+X-GitHub-Login: olafklingt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -25959,6 +25959,8 @@ with pkgs;
->    aucatctl = callPackage ../applications/audio/aucatctl { };
->  
->    audacious = libsForQt5.callPackage ../applications/audio/audacious { };
-> +  audacious-bare = libsForQt5.callPackage ../applications/audio/audacious/player.nix { };
-> +  audacious-plugins = libsForQt5.callPackage ../applications/audio/audacious/plugins.nix { };
+> More information
 
-However, exposing the `audacious-bare` will be useful for the folks that want to run customized `audacious-plugins`, for example.
+https://nix.dev/reference/pinning-nixpkgs
