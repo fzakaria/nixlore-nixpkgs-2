@@ -1,41 +1,41 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] listmonk: init at 2.2.0
-Date: Fri, 05 Aug 2022 22:43:35 +0000
-Message-ID: <185320.patch.b6fcfe826ce8@nixpkgs.nixlore.dev>
-In-Reply-To: <185320@nixpkgs.nixlore.dev>
-References: <185320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsForQt5.qtstyleplugin-kvantum: add me as maintainer
+Date: Fri, 05 Aug 2022 22:43:40 +0000
+Message-ID: <185321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185320/commits/b6fcfe826ce875696066b68649b88d8e9467686c
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185321
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Description of changes
+
+Add me as maintainer.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/mail/listmonk/default.nix  |    55 +
- pkgs/servers/mail/listmonk/frontend.nix |    32 +
- pkgs/servers/mail/listmonk/package.json |    46 +
- pkgs/servers/mail/listmonk/stuffbin.nix |    25 +
- pkgs/servers/mail/listmonk/yarn.lock    | 10337 ++++++++++++++++++++
- pkgs/servers/mail/listmonk/yarn.nix     | 11085 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |     2 +
- 7 files changed, 21582 insertions(+)
- create mode 100644 pkgs/servers/mail/listmonk/default.nix
- create mode 100644 pkgs/servers/mail/listmonk/frontend.nix
- create mode 100644 pkgs/servers/mail/listmonk/package.json
- create mode 100644 pkgs/servers/mail/listmonk/stuffbin.nix
- create mode 100644 pkgs/servers/mail/listmonk/yarn.lock
- create mode 100644 pkgs/servers/mail/listmonk/yarn.nix
-
-[nixlore: this patch is 957389 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/mail/listmonk/default.nix b/pkgs/servers/mail/listmonk/default.nix
-diff --git a/pkgs/servers/mail/listmonk/frontend.nix b/pkgs/servers/mail/listmonk/frontend.nix
-diff --git a/pkgs/servers/mail/listmonk/package.json b/pkgs/servers/mail/listmonk/package.json
-diff --git a/pkgs/servers/mail/listmonk/stuffbin.nix b/pkgs/servers/mail/listmonk/stuffbin.nix
-diff --git a/pkgs/servers/mail/listmonk/yarn.lock b/pkgs/servers/mail/listmonk/yarn.lock
-diff --git a/pkgs/servers/mail/listmonk/yarn.nix b/pkgs/servers/mail/listmonk/yarn.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/b6fcfe826ce875696066b68649b88d8e9467686c.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/185321
+base-commit: 5b51b715027ae711abb9542cdd7662c6e840fccd
