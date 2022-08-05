@@ -1,43 +1,32 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/mautrix-facebook: fixes
-Date: Fri, 05 Aug 2022 17:08:22 +0000
-Message-ID: <185280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/mautrix-facebook: create group
+Date: Fri, 05 Aug 2022 17:08:23 +0000
+Message-ID: <185280.patch.454fc0a585cd@nixpkgs.nixlore.dev>
+In-Reply-To: <185280@nixpkgs.nixlore.dev>
+References: <185280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185280/commits/454fc0a585cd37d9eb80ee563d18038d5618dde2
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-See the two commits to details.
-
-The second is the most important as it fixes a crash on startup with the default config.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Otherwise we get a warning when applying the config.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185280
-base-commit: 520040da1eeb8558cd79bd4f0555866fcff2cced
+ nixos/modules/services/matrix/mautrix-facebook.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/matrix/mautrix-facebook.nix b/nixos/modules/services/matrix/mautrix-facebook.nix
+index dfdf6e250215..6094e0e7413b 100644
+--- a/nixos/modules/services/matrix/mautrix-facebook.nix
++++ b/nixos/modules/services/matrix/mautrix-facebook.nix
+@@ -116,6 +116,8 @@ in {
+   };
+ 
+   config = mkIf cfg.enable {
++    users.groups.mautrix-facebook = {};
++
+     users.users.mautrix-facebook = {
+       group = "mautrix-facebook";
+       isSystemUser = true;
