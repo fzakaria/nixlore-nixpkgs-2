@@ -1,54 +1,101 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/4]_kaldi:_2021-12-03_=E2=86=92_2022-07-20?=
-Date: Fri, 05 Aug 2022 13:10:27 +0000
-Message-ID: <185255.patch.eea0304e4ede@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vosk-api: init at 0.3.43
+Date: Fri, 05 Aug 2022 13:10:28 +0000
+Message-ID: <185255.patch.303c9a46c1f0@nixpkgs.nixlore.dev>
 In-Reply-To: <185255@nixpkgs.nixlore.dev>
 References: <185255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185255/commits/eea0304e4edeabe212360ea4a54d8a2356ce4342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185255/commits/303c9a46c1f0aea83f3cb571fb0b8b9343767107
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kaldi-asr/kaldi/compare/2b016ab8cb018e031ab3bf01ec36cc2950c7e509..9af2c5c16389e141f527ebde7ee432a0c1df9fb9
-
-- CMake builds in parallel by default.
-- Auto-detection of blas link flags was removed by https://github.com/kaldi-asr/kaldi/commit/5a37217e107bc9cb5e4e1ad2b290cecbdedfa799
+Co-Authored-By: Reuben Steenekamp <reuben.steenekamp@gmail.com>
 ---
- pkgs/tools/audio/kaldi/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/audio/vosk-api/default.nix | 61 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/tools/audio/vosk-api/default.nix
 
-diff --git a/pkgs/tools/audio/kaldi/default.nix b/pkgs/tools/audio/kaldi/default.nix
-index 662a6f2b5348..0b0d4268fcf1 100644
---- a/pkgs/tools/audio/kaldi/default.nix
-+++ b/pkgs/tools/audio/kaldi/default.nix
-@@ -23,22 +23,22 @@ let
- in
- stdenv.mkDerivation {
-   pname = "kaldi";
--  version = "2021-12-03";
-+  version = "2022-07-20";
+diff --git a/pkgs/tools/audio/vosk-api/default.nix b/pkgs/tools/audio/vosk-api/default.nix
+new file mode 100644
+index 000000000000..33cb60b73f49
+--- /dev/null
++++ b/pkgs/tools/audio/vosk-api/default.nix
+@@ -0,0 +1,61 @@
++{ stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++, kaldi
++, openblas
++, python3
++, lib
++}:
++
++stdenv.mkDerivation rec {
++  name = "vosk-api";
++  version = "0.3.43";
++
++  src = fetchFromGitHub {
++    owner = "alphacep";
++    repo = "vosk-api";
++    rev = "v${version}";
++    sha256 = "SbCZx+G5q/W7CBVbmGZYf2ubhUJXtSTzaFAwQEJEt3Y=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    (kaldi.overrideAttrs (attrs: {
++      patches = attrs.patches or [ ] ++ [
++        # Vosk patches: https://github.com/kaldi-asr/kaldi/compare/master...alphacep:kaldi:vosk
++        # https://github.com/alphacep/vosk-api/issues/1082
++        (fetchpatch {
++          url = "https://github.com/kaldi-asr/kaldi/commit/1612ee9afa41e141061e53615fffa2a7cfdf94ac.patch";
++          sha256 = "owqmOIhh4ylR2mOBc9fxV0yrMVYtV4bobnvl2Quis2A=";
++        })
++        (fetchpatch {
++          url = "https://github.com/kaldi-asr/kaldi/commit/8f96991720beb0685fba15ffcea9ac89d33b8d23.patch";
++          sha256 = "IyFwezIdpfvvSRThJacb4spy9EZVDsRzvJlmglB/caw=";
++        })
++      ];
++    }))
++    openblas
++  ];
++
++  cmakeFlags = [
++    "-DBUILD_SHARED_LIBS:BOOL=on"
++  ];
++
++  passthru = {
++    tests = {
++      python = python3.pkgs.vosk-python;
++    };
++  };
++
++  meta = with lib; {
++    description = "Offline speech recognition API";
++    homepage = "https://github.com/alphacep/vosk-api";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jtojnar ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b942c9368456..b0306bf5d7d2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1319,6 +1319,8 @@ with pkgs;
  
-   src = fetchFromGitHub {
-     owner = "kaldi-asr";
-     repo = "kaldi";
--    rev = "2b016ab8cb018e031ab3bf01ec36cc2950c7e509";
--    sha256 = "sha256-R8CrY7cwU5XfeGEgeFuZ0ApsEcEmWN/lrZaCjz85tyk=";
-+    rev = "9af2c5c16389e141f527ebde7ee432a0c1df9fb9";
-+    sha256 = "sha256-+gX9cm5iUmeuufofxB6VZpjDjPp7+Lr/bhCSRypB0cU=";
-   };
+   vopono = callPackage ../tools/networking/vopono { };
  
-   cmakeFlags = [
-     "-DKALDI_BUILD_TEST=off"
-     "-DBUILD_SHARED_LIBS=on"
-+    "-DLAPACK_LIBRARIES=-llapack"
-+    "-DBLAS_LIBRARIES=-lblas"
-   ];
- 
--  enableParallelBuilding = true;
--
-   preConfigure = ''
-     mkdir bin
-     cat > bin/git <<'EOF'
++  vosk-api = callPackage ../tools/audio/vosk-api { };
++
+   winbox = callPackage ../tools/admin/winbox {
+     wine = wineWowPackages.staging;
+     use64 = true;
