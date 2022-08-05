@@ -1,41 +1,63 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solaar: fix g-i and double wrapping
-Date: Fri, 05 Aug 2022 21:31:42 +0000
-Message-ID: <185310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solaar: fix g-i and double wrapping
+Date: Fri, 05 Aug 2022 21:31:43 +0000
+Message-ID: <185310.patch.c0bf3e53b16f@nixpkgs.nixlore.dev>
+In-Reply-To: <185310@nixpkgs.nixlore.dev>
+References: <185310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185310/commits/c0bf3e53b16fafb71f1aea11a6c63813b723ccde
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #185291
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185310
-base-commit: 5b3a9a815d4acb6c309360cce1ff9cd03e8b583f
+ pkgs/applications/misc/solaar/default.nix | 24 ++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/solaar/default.nix b/pkgs/applications/misc/solaar/default.nix
+index 7f2e4207d0be..3d750d8b0fd6 100644
+--- a/pkgs/applications/misc/solaar/default.nix
++++ b/pkgs/applications/misc/solaar/default.nix
+@@ -25,12 +25,19 @@ python3Packages.buildPythonApplication rec {
+ 
+   outputs = [ "out" "udev" ];
+ 
+-  nativeBuildInputs = [ wrapGAppsHook gdk-pixbuf ];
+-  buildInputs = [ libappindicator librsvg ];
++  nativeBuildInputs = [
++    gdk-pixbuf
++    gobject-introspection
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    libappindicator
++    librsvg
++  ];
+ 
+   propagatedBuildInputs = with python3Packages; [
+     evdev
+-    gobject-introspection
+     gtk3
+     psutil
+     pygobject3
+@@ -47,6 +54,17 @@ python3Packages.buildPythonApplication rec {
+     install -Dm444 -t $udev/etc/udev/rules.d rules.d-uinput/*.rules
+   '';
+ 
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  # no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "solaar" ];
++
+   meta = with lib; {
+     description = "Linux devices manager for the Logitech Unifying Receiver";
+     longDescription = ''
