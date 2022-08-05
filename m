@@ -1,12 +1,12 @@
 From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openjdk18: init at 18+37
-Date: Fri, 05 Aug 2022 03:03:18 +0000
-Message-ID: <165354.rc938403769@nixpkgs.nixlore.dev>
+Date: Fri, 05 Aug 2022 03:08:40 +0000
+Message-ID: <165354.rc938405567@nixpkgs.nixlore.dev>
 In-Reply-To: <165354.rc864739531@nixpkgs.nixlore.dev>
 References: <165354@nixpkgs.nixlore.dev> <165354.rc864739531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165354#discussion_r938403769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165354#discussion_r938405567
 X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  }."${stdenv.hostPlatform.system}";
 
-Wouldn't you set the `system` anyway when testing evaluation for another platform, then `stdenv.hostPlatform` would show that?
+> I don't think we put too many expectations on the evaluation of packages if they're not checked on hydra / ofborg
 
-Anyway I don't think we put too many expectations on the evaluation of packages if they're not checked on hydra / ofborg, and all the ofborg builds on the PR are green, so I think it's ok.
+Especially important to:
+1. Help reviewers be more effective, since they can rely on ofborg builds and focus on other aspects of the PR.
+2. Help contributors get faster signal on their PRs, and have a higher confidence that their code is good if the build is green.
