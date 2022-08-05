@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rstudio, rstudio-server: should they be able to knit markdown files out-of-the-box?
-Date: Fri, 05 Aug 2022 00:02:21 +0000
-Message-ID: <185048.c1205894565@nixpkgs.nixlore.dev>
-In-Reply-To: <185048@nixpkgs.nixlore.dev>
-References: <185048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arm-trusted-firmware: remove version parameter
+Date: Fri, 05 Aug 2022 04:27:44 +0000
+Message-ID: <185004.c1206029002@nixpkgs.nixlore.dev>
+In-Reply-To: <185004@nixpkgs.nixlore.dev>
+References: <185004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185048#issuecomment-1205894565
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185004#issuecomment-1206029002
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bit ambivalent about this one, lots of people are knitting but pandoc isn't something I'd generally want to bundle by default. The NixOS module could have a configuration option.
+@SuperSandro2000, I found an even simpler way to enforce this that doesn't depend on nix's FOD resolver being less smart than it could be.  Please see latest force-push at 7945f67b7e24a01ab0b57854e11c26524ea6ff2c.  If you really want the squashed version of what you approved it is at 808f543.
