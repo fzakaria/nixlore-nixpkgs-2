@@ -1,113 +1,43 @@
-From: "Emil \"AngryAnt\" Johansen" <git@eej.dk>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] review fixes
-Date: Fri, 05 Aug 2022 14:40:34 +0000
-Message-ID: <185263.patch.79736fde014e@nixpkgs.nixlore.dev>
-In-Reply-To: <185263@nixpkgs.nixlore.dev>
-References: <185263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.05] clhep: init at 2.4.5.3
+Date: Fri, 05 Aug 2022 14:43:41 +0000
+Message-ID: <185264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185263/commits/79736fde014ea9e37415c5969e584b3a08940e99
-X-GitHub-Login: AngryAnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185264
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/rusty-psn/default.nix | 30 ++++++++++----------
- pkgs/top-level/all-packages.nix              |  2 +-
- 2 files changed, 16 insertions(+), 16 deletions(-)
+(cherry picked from commit 8d10015d3a99f1978805a8e4f6848a8ebbe16176)
 
-diff --git a/pkgs/applications/misc/rusty-psn/default.nix b/pkgs/applications/misc/rusty-psn/default.nix
-index a3e93b871a51..bc0fd96730b5 100644
---- a/pkgs/applications/misc/rusty-psn/default.nix
-+++ b/pkgs/applications/misc/rusty-psn/default.nix
-@@ -1,4 +1,4 @@
--{ lib 
-+{ lib
- , stdenv
- , rustPlatform
- , fetchFromGitHub
-@@ -8,13 +8,13 @@
- , openssl
- , xorg
- , libGL
--, gui ? false # build GUI version
-+, withGui ? false # build GUI version
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rusty-psn";
-   version = "0.1.2";
--  
-+
-   src = fetchFromGitHub {
-     owner = "RainbowCookie32";
-     repo = "rusty-psn";
-@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage rec {
-     copyDesktopItems
-   ];
- 
--  dependencies = if gui then [
-+  buildInputs = if withGui then [
-     openssl
-     xorg.libxcb
-     xorg.libX11
-@@ -40,19 +40,19 @@ rustPlatform.buildRustPackage rec {
-     libGL
-     libGL.dev
-   ] else [
--  	openssl
-+    openssl
-   ];
--  buildInputs = dependencies;
- 
-   buildNoDefaultFeatures = true;
--  buildFeatures = [ (if gui then "egui" else "cli") ];
-+  buildFeatures = [ (if withGui then "egui" else "cli") ];
- 
-   postFixup = ''
--    patchelf --set-rpath "${lib.makeLibraryPath dependencies}" $out/bin/rusty-psn
--    ${if gui then "mv $out/bin/rusty-psn $out/bin/rusty-psn-gui" else ""}
-+    patchelf --set-rpath "${lib.makeLibraryPath buildInputs}" $out/bin/rusty-psn
-+  '' + lib.optionalString withGui ''
-+    mv $out/bin/rusty-psn $out/bin/rusty-psn-gui
-   '';
- 
--  desktopItem = if gui then makeDesktopItem {
-+  desktopItem = lib.optionalString withGui (makeDesktopItem {
-     name = "rusty-psn";
-     desktopName = "rusty-psn";
-     exec = "rusty-psn-gui";
-@@ -67,14 +67,14 @@ rustPlatform.buildRustPackage rec {
-       "playstation"
-       "update"
-     ];
--  } else "";
--  desktopItems = if gui then [ desktopItem ] else [];
-+  });
-+  desktopItems = lib.optionals withGui [ desktopItem ];
- 
-   meta = with lib; {
--    description = "A simple tool to grab updates for PS3 games, directly from Sony's servers using their updates API";
--    homepage = "";
-+    description = "Simple tool to grab updates for PS3 games, directly from Sony's servers using their updates API";
-+    homepage = "https://github.com/RainbowCookie32/rusty-psn/";
-     license = licenses.mit;
-     platforms = [ "x86_64-linux" ];
--    maintainers = with lib.maintainers; [ AngryAnt ];
-+    maintainers = with maintainers; [ AngryAnt ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f557900c8a4f..afcd9b05b166 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30214,7 +30214,7 @@ with pkgs;
- 
-   rusty-psn = callPackage ../applications/misc/rusty-psn {};
- 
--  rusty-psn-gui = rusty-psn.override { gui = true; };
-+  rusty-psn-gui = rusty-psn.override { withGui = true; };
- 
-   rymcast = callPackage ../applications/audio/rymcast {
-     inherit (gnome) zenity;
+###### Description of changes
+
+backport of #181777
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185264
+base-commit: 2ed5b6b0f5d8a06c9db95c2c6b7bd559507e1c24
