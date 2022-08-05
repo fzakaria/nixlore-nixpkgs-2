@@ -1,17 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xkbvalidate doesn't really validate model/layout very well
-Date: Fri, 05 Aug 2022 15:07:37 +0000
-Message-ID: <182408.c1206562914@nixpkgs.nixlore.dev>
-In-Reply-To: <182408@nixpkgs.nixlore.dev>
-References: <182408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grpc: 1.47.0 -> 1.48.0
+Date: Fri, 05 Aug 2022 16:20:42 +0000
+Message-ID: <182157.c1206629584@nixpkgs.nixlore.dev>
+In-Reply-To: <182157@nixpkgs.nixlore.dev>
+References: <182157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182408#issuecomment-1206562914
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182157#issuecomment-1206629584
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig I don't seem to be getting any error in my X log. I think I'm only running X when using GDM.
+> First of all we should consider adding arrow-cpp to passthru tests of grpc if it easily breaks by updates and is an important consumer.
 
-I also tried changing the NixOS test to use my old/busted configuration, but it doesn't appear to cause the test to break, somehow.
+I think that's the right path moving forward.
