@@ -1,27 +1,15 @@
-From: "bezmuth" <bezmuth@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dino: add tests
-Date: Fri, 05 Aug 2022 05:47:57 +0000
-Message-ID: <185173.rc938463714@nixpkgs.nixlore.dev>
-In-Reply-To: <185173.rc938458433@nixpkgs.nixlore.dev>
-References: <185173@nixpkgs.nixlore.dev> <185173.rc938458433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] criu: 3.15 -> 3.17.1
+Date: Fri, 05 Aug 2022 05:50:15 +0000
+Message-ID: <185177.c1206069511@nixpkgs.nixlore.dev>
+In-Reply-To: <185177@nixpkgs.nixlore.dev>
+References: <185177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185173#discussion_r938463714
-X-GitHub-Login: bezmuth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185177#issuecomment-1206069511
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
-> @@ -73,6 +73,26 @@ stdenv.mkDerivation rec {
-> [...]
-> +  echo "================= Running built tests ================="
-> +  set -x
-> +  ./xmpp-vala-test
-> +  TEST1=$?
-> +  ./signal-protocol-vala-test
-> +  TEST2=$?
-> +  set +x
-> +  if [ $TEST1 != 0 ] && [ $TEST2 != 0 ]; then
-
-Yep, nice catch. Im pretty inexperinced with bash so this entire bit might be broken in various ways.
+Also removed prefixing PATH since iptables can be passed with the CR_IPTABLES environment variable: https://github.com/checkpoint-restore/criu/blob/7d7d25f946e10b00c522dc44eb9c60d9eba2e7a0/criu/net.c#L1974
