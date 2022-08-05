@@ -1,27 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatbuffers: 2.0.0 -> 2.0.6
-Date: Fri, 05 Aug 2022 17:14:01 +0000
-Message-ID: <182917.rc939010160@nixpkgs.nixlore.dev>
-In-Reply-To: <182917.rc938640890@nixpkgs.nixlore.dev>
-References: <182917@nixpkgs.nixlore.dev> <182917.rc938640890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mobile-broadband-provider-info: 20220511 -> 20220725
+Date: Fri, 05 Aug 2022 20:06:59 +0000
+Message-ID: <182925.c1206815425@nixpkgs.nixlore.dev>
+In-Reply-To: <182925@nixpkgs.nixlore.dev>
+References: <182925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182917#discussion_r939010160
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182925#issuecomment-1206815425
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/flatbuffers/default.nix b/pkgs/development/libraries/flatbuffers/default.nix
-> @@ -3,33 +3,30 @@
-> [...]
-> -    sha256 = "1zbf6bdpps8369r1ql00irxrp58jnalycc8jcapb8iqg654vlfz8";
-> +    sha256 = "sha256-0bJ0n/5yzj6lHXLKJzHUS0Bnlmys+X7pY/3LGapVh6k=";
->    };
->  
-> -  patches = [
-> -    # Pull patch pending upstream inclustion for gcc-12 support:
-> -    # https://github.com/google/flatbuffers/pull/6946
-> -    (fetchpatch {
-
-Good catch! Proposed removal as https://github.com/NixOS/nixpkgs/pull/185281
+Resolved in https://github.com/NixOS/nixpkgs/pull/172742.
