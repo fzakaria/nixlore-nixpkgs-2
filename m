@@ -1,15 +1,15 @@
-From: "max-wittig" <max-wittig@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 15.2.0 -> 15.2.1
-Date: Fri, 05 Aug 2022 12:00:06 +0000
-Message-ID: <183282.c1206366920@nixpkgs.nixlore.dev>
-In-Reply-To: <183282@nixpkgs.nixlore.dev>
-References: <183282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] use consistently user alice for examples
+Date: Fri, 05 Aug 2022 13:28:03 +0000
+Message-ID: <183361.merged.1659706083@nixpkgs.nixlore.dev>
+In-Reply-To: <183361@nixpkgs.nixlore.dev>
+References: <183361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183282#issuecomment-1206366920
-X-GitHub-Login: max-wittig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183361
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bachp @yayayayaka
+Merged into master as c5abcd4270136bdd55a71963441df6373b9e54c3.
