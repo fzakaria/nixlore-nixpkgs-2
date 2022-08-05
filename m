@@ -1,42 +1,17 @@
-From: "Pauan" <Pauan@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: quodlibet build failure on NixOS unstable
-Date: Fri, 05 Aug 2022 05:26:54 +0000
-Message-ID: <185179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] arrow-cpp: 8.0.0 -> 9.0.0
+Date: Fri, 05 Aug 2022 05:29:16 +0000
+Message-ID: <185124.c1206058329@nixpkgs.nixlore.dev>
+In-Reply-To: <185124@nixpkgs.nixlore.dev>
+References: <185124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185179
-X-GitHub-Login: Pauan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185124#issuecomment-1206058329
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build quodlibet
+Restored to b95fb46dfa718f904789178bbf307dc895782e33.
 
-### Build log
-
-https://gist.github.com/Pauan/d728892e1da12b1af26c5f95474eda20
-
-### Additional context
-
-I have `quodlibet` added to my `environment.systemPackages`, but instead of using the pre-compiled cache it is recompiling it from scratch.
-
-### Notify maintainers
-
-@coroa @pbogdan @mweinelt
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.46, NixOS, 22.11 (Raccoon), 22.11pre385289.6616de389ed`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.9.1`
- - channels(root): `"nixos, nixos-21.05-21.05, nixos-21.11-21.11, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/185179
+But the fix to pyarrow is here: https://github.com/NixOS/nixpkgs/commit/9d569d9095e2b4b619c8cc3feb1fd018ed013845 (it replaces 3f4b5cf959bcc954311586c50fa28f1d15940cca).
