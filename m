@@ -1,27 +1,21 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fbc: init at 1.09.0 & 1.06-darwin-wip20160505
-Date: Thu, 04 Aug 2022 12:33:04 +0000
-Message-ID: <178442.rc937724751@nixpkgs.nixlore.dev>
-In-Reply-To: <178442.rc937203325@nixpkgs.nixlore.dev>
-References: <178442@nixpkgs.nixlore.dev> <178442.rc937203325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add TensorRT packages
+Date: Fri, 05 Aug 2022 01:47:12 +0000
+Message-ID: <178397.r1062755847@nixpkgs.nixlore.dev>
+In-Reply-To: <178397@nixpkgs.nixlore.dev>
+References: <178397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178442#discussion_r937724751
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178397#pullrequestreview-1062755847
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/fbc/default.nix b/pkgs/development/compilers/fbc/default.nix
-> @@ -0,0 +1,152 @@
-> [...]
-> +    libXext
-> +    libXpm
-> +    libXrandr
-> +  ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  # Some tests seem to fail with too much (~64?) parallelism
+Approved.
 
-Okay, seems to work.
+I'm not part of the NVIDIA dev program, so I don't have a means to test building this but the changes LGTM. 
+
+Any remaining hold ups on merging this?
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
