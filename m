@@ -1,40 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] firefox-esr-{91,102}-unwrapped: set proper pname
-Date: Fri, 05 Aug 2022 22:50:26 +0000
-Message-ID: <185323.patch.46d5c7389fae@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/firefox: use pname to identify tested package
+Date: Fri, 05 Aug 2022 22:50:27 +0000
+Message-ID: <185323.patch.a65e6b08c53f@nixpkgs.nixlore.dev>
 In-Reply-To: <185323@nixpkgs.nixlore.dev>
 References: <185323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185323/commits/46d5c7389fae716ecd22c2e912ed703cc9fa568e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185323/commits/a65e6b08c53f2c2c6c8e6c1af9feea31197dd750
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/firefox.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 6ea82d80853e..7f9e1c27f5d5 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -27,7 +27,7 @@ rec {
-   };
+diff --git a/nixos/tests/firefox.nix b/nixos/tests/firefox.nix
+index 9bb78a97f36d..3f9cea6662fb 100644
+--- a/nixos/tests/firefox.nix
++++ b/nixos/tests/firefox.nix
+@@ -8,7 +8,7 @@ let firefoxPackage' = firefoxPackage.override (args: {
  
-   firefox-esr-102 = buildMozillaMach rec {
--    pname = "firefox-esr";
-+    pname = "firefox-esr-102";
-     version = "102.1.0esr";
-     applicationName = "Mozilla Firefox ESR";
-     src = fetchurl {
-@@ -54,7 +54,7 @@ rec {
+ in
+ {
+-  name = firefoxPackage'.unwrapped.binaryName;
++  name = firefoxPackage'.unwrapped.pname;
+   meta = with pkgs.lib.maintainers; {
+     maintainers = [ eelco shlevy ];
    };
- 
-   firefox-esr-91 = buildMozillaMach rec {
--    pname = "firefox-esr";
-+    pname = "firefox-esr-91";
-     version = "91.12.0esr";
-     applicationName = "Mozilla Firefox ESR";
-     src = fetchurl {
