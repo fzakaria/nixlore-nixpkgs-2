@@ -1,17 +1,25 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwarfs: init at 0.6.1
-Date: Thu, 04 Aug 2022 16:57:49 +0000
-Message-ID: <181723.c1205525442@nixpkgs.nixlore.dev>
-In-Reply-To: <181723@nixpkgs.nixlore.dev>
-References: <181723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clhep: init at 2.4.5.3
+Date: Fri, 05 Aug 2022 03:07:46 +0000
+Message-ID: <181777.c1205993655@nixpkgs.nixlore.dev>
+In-Reply-To: <181777@nixpkgs.nixlore.dev>
+References: <181777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181723#issuecomment-1205525442
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181777#issuecomment-1205993655
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I did some experiments and saw ratios of 3-3.5x (that is, compressed size * ratio = original size) for my machines with stores >10 gigs. I didn't try actually booting a machine from it though or otherwise using nix tooling on it, but it should be possible with overlayfs and some cleverness in the initrd I think.
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
 
-The biggest disadvantage is that there's no way yet to incrementally build a dwarfs image, so you'd have to periodically re-compress the whole thing, including stuff you'd compressed previously, as you modified the store over time.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-181777-to-release-22.05 origin/release-22.05
+cd .worktree/backport-181777-to-release-22.05
+git checkout -b backport-181777-to-release-22.05
+ancref=$(git merge-base 1715c13faa2632c0157435babda955fbc3e27cd7 8d10015d3a99f1978805a8e4f6848a8ebbe16176)
+git cherry-pick -x $ancref..8d10015d3a99f1978805a8e4f6848a8ebbe16176
+```
