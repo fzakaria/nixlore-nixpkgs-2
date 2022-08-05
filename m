@@ -1,314 +1,41 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go*: cleanup
-Date: Fri, 05 Aug 2022 21:46:55 +0000
-Message-ID: <185312.patch.06aa7bea5392@nixpkgs.nixlore.dev>
-In-Reply-To: <185312@nixpkgs.nixlore.dev>
-References: <185312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cupy: mark as broken
+Date: Fri, 05 Aug 2022 21:49:32 +0000
+Message-ID: <185313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185312/commits/06aa7bea5392b3d52f7ac460406352b73ffd86cc
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185313
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.18.nix | 189 ++++---------------------
- 1 file changed, 30 insertions(+), 159 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/go/1.18.nix b/pkgs/development/compilers/go/1.18.nix
-index f21ee87ad4c4..74ab54dbddfe 100644
---- a/pkgs/development/compilers/go/1.18.nix
-+++ b/pkgs/development/compilers/go/1.18.nix
-@@ -1,55 +1,44 @@
- { lib
--, stdenv
--, fetchpatch
-+, buildPackages
-+, cacert
- , fetchurl
--, tzdata
-+, Foundation
- , iana-etc
-+, mailcap
-+, pkgsBuildTarget
- , runCommand
--, perl
--, which
--, pkg-config
--, procps
--, pcre
--, cacert
- , Security
--, Foundation
-+, stdenv
-+, threadsCross
-+, tzdata
- , xcbuild
--, mailcap
--, runtimeShell
--, buildPackages
--, pkgsBuildTarget
--, callPackage
--, threadsCross ? null # for MinGW
- }:
- 
--# threadsCross is just for MinGW
--assert threadsCross != null -> stdenv.targetPlatform.isWindows;
--
- let
--  go_bootstrap = buildPackages.callPackage ./bootstrap.nix { };
-+  bootstrap = buildPackages.callPackage ./bootstrap.nix { };
- 
-   goBootstrap = runCommand "go-bootstrap" { } ''
-     mkdir $out
--    cp -rf ${go_bootstrap}/* $out/
-+    cp -rf ${bootstrap}/* $out/
-     chmod -R u+w $out
-     find $out -name "*.c" -delete
-     cp -rf $out/bin/* $out/share/go/bin/
-   '';
- 
-   goarch = platform: {
--    "i686" = "386";
--    "x86_64" = "amd64";
-     "aarch64" = "arm64";
-     "arm" = "arm";
-     "armv5tel" = "arm";
-     "armv6l" = "arm";
-     "armv7l" = "arm";
-+    "i686" = "386";
-     "mips" = "mips";
-+    "mips64el" = "mips64le";
-     "mipsel" = "mipsle";
-+    "powerpc64le" = "ppc64le";
-     "riscv64" = "riscv64";
-     "s390x" = "s390x";
--    "powerpc64le" = "ppc64le";
--    "mips64el" = "mips64le";
-+    "x86_64" = "amd64";
-   }.${platform.parsed.cpu.name} or (throw "Unsupported system: ${platform.parsed.cpu.name}");
- 
-   # We need a target compiler which is still runnable at build time,
-@@ -58,7 +47,6 @@ let
- 
-   isCross = stdenv.buildPlatform != stdenv.targetPlatform;
- in
--
- stdenv.mkDerivation rec {
-   pname = "go";
-   version = "1.18.4";
-@@ -69,136 +57,33 @@ stdenv.mkDerivation rec {
-   };
- 
-   strictDeps = true;
--  # perl is used for testing go vet
--  nativeBuildInputs = [ perl which pkg-config procps ];
--  buildInputs = [ cacert pcre ]
--    ++ lib.optionals stdenv.isLinux [ stdenv.cc.libc.out ]
--    ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
- 
--  propagatedBuildInputs = lib.optionals stdenv.isDarwin [ xcbuild ];
--
--  depsTargetTargetPropagated = lib.optionals stdenv.isDarwin [ Security Foundation ];
-+  depsTargetTargetPropagated = [ cacert ] ++ lib.optionals stdenv.isDarwin [ Foundation Security xcbuild ];
- 
-   depsBuildTarget = lib.optional isCross targetCC;
- 
--  depsTargetTarget = lib.optional (threadsCross != null) threadsCross;
--
--  hardeningDisable = [ "all" ];
--
--  prePatch = ''
--    patchShebangs ./ # replace /bin/bash
-+  depsTargetTarget = lib.optional stdenv.targetPlatform.isWindows threadsCross;
- 
--    # This source produces shell script at run time,
--    # and thus it is not corrected by patchShebangs.
--    substituteInPlace misc/cgo/testcarchive/carchive_test.go \
--      --replace '#!/usr/bin/env bash' '#!${runtimeShell}'
-+  postPatch = ''
-+    patchShebangs .
- 
-     # Patch the mimetype database location which is missing on NixOS.
-     # but also allow static binaries built with NixOS to run outside nix
-     sed -i 's,\"/etc/mime.types,"${mailcap}/etc/mime.types\"\,\n\t&,' src/mime/type_unix.go
- 
--    # Disabling the 'os/http/net' tests (they want files not available in
--    # chroot builds)
--    rm src/net/{listen,parse}_test.go
--    rm src/syscall/exec_linux_test.go
--
--    # !!! substituteInPlace does not seems to be effective.
--    # The os test wants to read files in an existing path. Just don't let it be /usr/bin.
--    sed -i 's,/usr/bin,'"`pwd`", src/os/os_test.go
--    sed -i 's,/bin/pwd,'"`type -P pwd`", src/os/os_test.go
--    # Fails on aarch64
--    sed -i '/TestFallocate/aif true \{ return\; \}' src/cmd/link/internal/ld/fallocate_test.go
--    # Skip this test since ssl patches mess it up.
--    sed -i '/TestLoadSystemCertsLoadColonSeparatedDirs/aif true \{ return\; \}' src/crypto/x509/root_unix_test.go
--    # Disable another PIE test which breaks.
--    sed -i '/TestTrivialPIE/aif true \{ return\; \}' misc/cgo/testshared/shared_test.go
--    # Disable the BuildModePie test
--    sed -i '/TestBuildmodePIE/aif true \{ return\; \}' src/cmd/go/go_test.go
--    # Disable the unix socket test
--    sed -i '/TestShutdownUnix/aif true \{ return\; \}' src/net/net_test.go
--    # Disable the hostname test
--    sed -i '/TestHostname/aif true \{ return\; \}' src/os/os_test.go
--    # ParseInLocation fails the test
--    sed -i '/TestParseInSydney/aif true \{ return\; \}' src/time/format_test.go
--    # Remove the api check as it never worked
--    sed -i '/src\/cmd\/api\/run.go/ireturn nil' src/cmd/dist/test.go
--    # Remove the coverage test as we have removed this utility
--    sed -i '/TestCoverageWithCgo/aif true \{ return\; \}' src/cmd/go/go_test.go
--    # Remove the timezone naming test
--    sed -i '/TestLoadFixed/aif true \{ return\; \}' src/time/time_test.go
--    # Remove disable setgid test
--    sed -i '/TestRespectSetgidDir/aif true \{ return\; \}' src/cmd/go/internal/work/build_test.go
--    # Remove cert tests that conflict with NixOS's cert resolution
--    sed -i '/TestEnvVars/aif true \{ return\; \}' src/crypto/x509/root_unix_test.go
--    # TestWritevError hangs sometimes
--    sed -i '/TestWritevError/aif true \{ return\; \}' src/net/writev_test.go
--    # TestVariousDeadlines fails sometimes
--    sed -i '/TestVariousDeadlines/aif true \{ return\; \}' src/net/timeout_test.go
--
-     sed -i 's,/etc/protocols,${iana-etc}/etc/protocols,' src/net/lookup_unix.go
-     sed -i 's,/etc/services,${iana-etc}/etc/services,' src/net/port_unix.go
- 
--    # Disable cgo lookup tests not works, they depend on resolver
--    rm src/net/cgo_unix_test.go
--
-     # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
-     # that run outside a nix server
-     sed -i 's,\"/usr/share/zoneinfo/,"${tzdata}/share/zoneinfo/\"\,\n\t&,' src/time/zoneinfo_unix.go
--
--  '' + lib.optionalString stdenv.isAarch32 ''
--    echo '#!${runtimeShell}' > misc/cgo/testplugin/test.bash
--  '' + lib.optionalString stdenv.isDarwin ''
--    substituteInPlace src/race.bash --replace \
--      "sysctl machdep.cpu.extfeatures | grep -qv EM64T" true
--    sed -i 's,strings.Contains(.*sysctl.*,true {,' src/cmd/dist/util.go
--    sed -i 's,"/etc","'"$TMPDIR"'",' src/os/os_test.go
--    sed -i 's,/_go_os_test,'"$TMPDIR"'/_go_os_test,' src/os/path_test.go
--
--    sed -i '/TestChdirAndGetwd/aif true \{ return\; \}' src/os/os_test.go
--    sed -i '/TestCredentialNoSetGroups/aif true \{ return\; \}' src/os/exec/exec_posix_test.go
--    sed -i '/TestRead0/aif true \{ return\; \}' src/os/os_test.go
--    sed -i '/TestSystemRoots/aif true \{ return\; \}' src/crypto/x509/root_darwin_test.go
--
--    sed -i '/TestGoInstallRebuildsStalePackagesInOtherGOPATH/aif true \{ return\; \}' src/cmd/go/go_test.go
--    sed -i '/TestBuildDashIInstallsDependencies/aif true \{ return\; \}' src/cmd/go/go_test.go
--
--    sed -i '/TestDisasmExtld/aif true \{ return\; \}' src/cmd/objdump/objdump_test.go
--
--    sed -i 's/unrecognized/unknown/' src/cmd/link/internal/ld/lib.go
--
--    # TestCurrent fails because Current is not implemented on Darwin
--    sed -i 's/TestCurrent/testCurrent/g' src/os/user/user_test.go
--    sed -i 's/TestLookup/testLookup/g' src/os/user/user_test.go
--
--    touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
-   '';
- 
--  patches = let
--    fetchBase64Patch = args: (fetchpatch args).overrideAttrs (o: {
--      postFetch = "mv $out p; base64 -d p > $out; " + o.postFetch;
--    });
--  in [
-+  patches = [
-     ./remove-tools-1.11.patch
--    ./ssl-cert-file-1.16.patch
--    ./remove-test-pie-1.15.patch
--    ./creds-test.patch
--    ./skip-chown-tests-1.16.patch
--    ./skip-external-network-tests-1.16.patch
--    ./skip-nohup-tests.patch
--    ./skip-cgo-tests-1.15.patch
-     ./go_no_vendor_checks-1.16.patch
--
--    # https://go-review.googlesource.com/c/go/+/417615/
--    (fetchBase64Patch {
--      url = "https://go-review.googlesource.com/changes/go~417615/revisions/3/patch";
--      sha256 = "sha256-Gu5eZUwGGch7et75A/BNynbs4VlQUBClVUxjxPkdjOs=";
--    })
-   ];
- 
--  postPatch = ''
--    find . -name '*.orig' -exec rm {} ';'
--  '';
--
-   GOOS = stdenv.targetPlatform.parsed.kernel.name;
-   GOARCH = goarch stdenv.targetPlatform;
-   # GOHOSTOS/GOHOSTARCH must match the building system, not the host system.
-@@ -223,16 +108,11 @@ stdenv.mkDerivation rec {
-   GOARM = toString (lib.intersectLists [ (stdenv.hostPlatform.parsed.cpu.version or "") ] [ "5" "6" "7" ]);
-   GO386 = "softfloat"; # from Arch: don't assume sse2 on i686
-   CGO_ENABLED = 1;
--  # Hopefully avoids test timeouts on Hydra
--  GO_TEST_TIMEOUT_SCALE = 3;
--
--  # Indicate that we are running on build infrastructure
--  # Some tests assume things like home directories and users exists
--  GO_BUILDER_NAME = "nix";
- 
-   GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
- 
--  postConfigure = ''
-+  buildPhase = ''
-+    runHook preBuild
-     export GOCACHE=$TMPDIR/go-cache
-     # this is compiled into the binary
-     export GOROOT_FINAL=$out/share/go
-@@ -245,21 +125,15 @@ stdenv.mkDerivation rec {
-     export CC=${buildPackages.stdenv.cc}/bin/cc
-     ''}
-     ulimit -a
--  '';
- 
--  postBuild = ''
--    (cd src && ./make.bash)
-+    pushd src
-+    ./make.bash
-+    popd
-+    runHook postBuild
-   '';
- 
--  doCheck = stdenv.hostPlatform == stdenv.targetPlatform && !stdenv.isDarwin;
--
--  checkPhase = ''
--    runHook preCheck
--    (cd src && HOME=$TMPDIR GOCACHE=$TMPDIR/go-cache ./run.bash --no-rebuild)
--    runHook postCheck
--  '';
--
--  preInstall = ''
-+  installPhase = ''
-+    runHook preInstall
-     rm -r pkg/obj
-     # Contains the wrong perl shebang when cross compiling,
-     # since it is not used for anything we can deleted as well.
-@@ -275,10 +149,7 @@ stdenv.mkDerivation rec {
-     ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
-       rm -rf pkg/${GOOS}_${GOARCH} pkg/tool/${GOOS}_${GOARCH}
-     ''}
--  '' else "");
--
--  installPhase = ''
--    runHook preInstall
-+  '' else "") + ''
-     mkdir -p $GOROOT_FINAL
-     cp -a bin pkg src lib misc api doc $GOROOT_FINAL
-     ln -s $GOROOT_FINAL/bin $out/bin
-@@ -288,10 +159,10 @@ stdenv.mkDerivation rec {
-   disallowedReferences = [ goBootstrap ];
- 
-   meta = with lib; {
--    homepage = "https://go.dev/";
-     description = "The Go Programming language";
-+    homepage = "https://go.dev/";
-     license = licenses.bsd3;
-     maintainers = teams.golang.members;
--    platforms = platforms.linux ++ platforms.darwin;
-+    platforms = platforms.darwin ++ platforms.linux;
-   };
- }
+See https://github.com/NixOS/nixpkgs/pull/179912#issuecomment-1206265922. Cupy has been broken for a minute. This PR just marks it as such for the sake of CI/nixpkgs-review.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185313
+base-commit: 006298e99ee7d49a4e85f935ba1b5ca26c106460
