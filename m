@@ -1,22 +1,25 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rsskey: init at 0.2.0
-Date: Fri, 05 Aug 2022 23:39:04 +0000
-Message-ID: <185118.c1207089785@nixpkgs.nixlore.dev>
-In-Reply-To: <185118@nixpkgs.nixlore.dev>
-References: <185118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mautrix-facebook: fixes
+Date: Fri, 05 Aug 2022 23:49:52 +0000
+Message-ID: <185280.rc939449261@nixpkgs.nixlore.dev>
+In-Reply-To: <185280.rc939430588@nixpkgs.nixlore.dev>
+References: <185280@nixpkgs.nixlore.dev> <185280.rc939430588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185118#issuecomment-1207089785
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185280#discussion_r939449261
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185118` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/matrix/mautrix-facebook.nix b/nixos/modules/services/matrix/mautrix-facebook.nix
+> @@ -116,6 +122,8 @@ in {
+>    };
+>  
+>    config = mkIf cfg.enable {
+> +    users.groups.mautrix-facebook = {};
+> +
+>      users.users.mautrix-facebook = {
+>        group = "mautrix-facebook";
 
-  4 packages built:
-
-- python310Packages.markdownify
-- python310Packages.rsskey
-- python39Packages.markdownify
-- python39Packages.rsskey
+I think it works anyways, just emits a warning. So this basically squashes the warning.
