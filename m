@@ -1,27 +1,23 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vrising-server: init
-Date: Fri, 05 Aug 2022 19:36:52 +0000
-Message-ID: <182206.rc939168983@nixpkgs.nixlore.dev>
-In-Reply-To: <182206.rc939110549@nixpkgs.nixlore.dev>
-References: <182206@nixpkgs.nixlore.dev> <182206.rc939110549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grpc: 1.47.0 -> 1.48.0
+Date: Fri, 05 Aug 2022 22:18:05 +0000
+Message-ID: <182157.c1207019560@nixpkgs.nixlore.dev>
+In-Reply-To: <182157@nixpkgs.nixlore.dev>
+References: <182157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182206#discussion_r939168983
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182157#issuecomment-1207019560
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/vrising-server.nix b/nixos/modules/services/games/vrising-server.nix
-> @@ -0,0 +1,176 @@
-> [...]
-> +
-> +      serviceConfig = {
-> +        ExecStartPre = ''
-> +          ${pkgs.steamcmd}/bin/steamcmd \
-> +          +force_install_dir ${varLibStateDir} \
-> +          +login anonymous \
-> +          +app_update 1829350 \
-> +          +quit
+> because of single downstream failures
 
-Unfortunately no, at least none that I know of.
+`arrow-cpp` has around 500 reverse dependencies of its own, so a "single failure" isn't really a single failure.
+
+> But it is not your responsibility to fix all (last percent(s)) downstream packages. Otherwise no one could or would want to maintain core packages because it also draws in partly maintenance of 100 or sometimes 1000 downstream packages.
+
+Core packages with this number of rebuilds should be merged to staging, not master. The lack of complete testing is compensated for by the opportunity to make fixes before breakage affects development of the >90% of PRs that target master.
+
+(packages with ~500 rebuilds live in an uncomfortable hinterland of course)
