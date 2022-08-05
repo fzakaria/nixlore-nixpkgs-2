@@ -1,34 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nerd-dictation: init at unstable-2022-07-12
-Date: Fri, 05 Aug 2022 19:46:44 +0000
-Message-ID: <185148.rc939174365@nixpkgs.nixlore.dev>
-In-Reply-To: <185148.rc939054785@nixpkgs.nixlore.dev>
-References: <185148@nixpkgs.nixlore.dev> <185148.rc939054785@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_[Backport_release-22.05]_minetest:_5.5.0_=E2=86=92_?= =?utf-8?q?5.5.1?=
+Date: Fri, 05 Aug 2022 19:48:12 +0000
+Message-ID: <185292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185148#discussion_r939174365
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185292
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/accessibility/nerd-dictation/default.nix b/pkgs/applications/accessibility/nerd-dictation/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  postPatch = ''
-> +    cd package/python
-> +  '';
-> +
-> +  # No tests.
-> +  doCheck = false;
-> +
-> +  # Broken for some reason.
+Bot-based backport to `release-22.05`, triggered by a label in #184348.
 
-```
-pythonCatchConflictsPhase
-Found duplicated packages in closure for dependency 'nerd-dictation': 
-  nerd-dictation 0.0.0 (/nix/store/3dc8q0l76p27nnyv8b8aijfhs6ssifk7-nerd-dictation-unstable-2022-07-12/lib/python3.10/site-packages)
-  nerd-dictation 0.0.0 (/nix/store/3dc8q0l76p27nnyv8b8aijfhs6ssifk7-nerd-dictation-unstable-2022-07-12/lib/python3.10/site-packages)
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Package duplicates found in closure, see above. Usually this happens if two packages depend on different version of the same dependency.
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185292
+base-commit: 14f649478990e1e5b0d68e7b385436cfd079e989
