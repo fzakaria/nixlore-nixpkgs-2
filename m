@@ -1,23 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audacious: migrate to meson build system, refactor
-Date: Fri, 05 Aug 2022 13:12:31 +0000
-Message-ID: <185165.rc938798937@nixpkgs.nixlore.dev>
-In-Reply-To: <185165.rc938762068@nixpkgs.nixlore.dev>
-References: <185165@nixpkgs.nixlore.dev> <185165.rc938762068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghorg: 1.8.0 -> 1.8.1
+Date: Fri, 05 Aug 2022 13:17:51 +0000
+Message-ID: <185230.c1206450153@nixpkgs.nixlore.dev>
+In-Reply-To: <185230@nixpkgs.nixlore.dev>
+References: <185230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185165#discussion_r938798937
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185230#issuecomment-1206450153
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -25959,6 +25959,8 @@ with pkgs;
->    aucatctl = callPackage ../applications/audio/aucatctl { };
->  
->    audacious = libsForQt5.callPackage ../applications/audio/audacious { };
-> +  audacious-bare = libsForQt5.callPackage ../applications/audio/audacious/player.nix { };
-> +  audacious-plugins = libsForQt5.callPackage ../applications/audio/audacious/plugins.nix { };
+Result of `nixpkgs-review pr 185230` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Decided to do one more refactor and add a `withPlugins` flag instead to `audacious`. This made the code more clear.
+  1 package built:
+
+- ghorg
