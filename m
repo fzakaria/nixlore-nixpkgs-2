@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 0.38.0 -> 0.39.1
-Date: Fri, 05 Aug 2022 17:38:44 +0000
-Message-ID: <185277.r1063674307@nixpkgs.nixlore.dev>
-In-Reply-To: <185277@nixpkgs.nixlore.dev>
-References: <185277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcoro: 0.4.0 -> 0.6.0
+Date: Fri, 05 Aug 2022 17:41:43 +0000
+Message-ID: <185191.rc939033533@nixpkgs.nixlore.dev>
+In-Reply-To: <185191.patch.04f2d84e11a8@nixpkgs.nixlore.dev>
+References: <185191@nixpkgs.nixlore.dev> <185191.patch.04f2d84e11a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185277#pullrequestreview-1063674307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185191#discussion_r939033533
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/qcoro/default.nix b/pkgs/development/libraries/qcoro/default.nix
+> @@ -2,29 +2,33 @@
+> [...]
+> +    sha256 = "sha256-6kRWBzspwsO0Q6/8gQUr69DJjmkPa3lWrKTmSgVn6V4=";
+>    };
+>  
+>    outputs = [ "out" "dev" ];
+>  
+>    nativeBuildInputs = [
+>      cmake
+> +    gcc11
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Please use gcc11Stdenv
