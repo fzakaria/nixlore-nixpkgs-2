@@ -1,43 +1,45 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zeroad: apply patch to fix build with gcc 11 and glibc 2.35
-Date: Fri, 05 Aug 2022 11:38:53 +0000
-Message-ID: <185239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zeroad: apply patch to fix build with gcc 11 and glibc 2.35
+Date: Fri, 05 Aug 2022 11:38:54 +0000
+Message-ID: <185239.patch.70c49766aff9@nixpkgs.nixlore.dev>
+In-Reply-To: <185239@nixpkgs.nixlore.dev>
+References: <185239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185239/commits/70c49766aff96c3c2957bb44a3e16fe84019f5c1
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-0ad defines a variable `M_PIf`, which is also included in math.h since gcc 11. This leads to the following build failure: https://hydra.nixos.org/build/186330284
-
-###### Things done
-
-Played the game for a minute, still works as expected.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+0ad defines a variabel M_PIf, which is also included in math.h since gcc 11. This leads to the following build failure: https://hydra.nixos.org/build/186330284
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185239
-base-commit: 93e95ec82f13ee248696661dca25c8a3f387883f
+ pkgs/games/0ad/game.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/0ad/game.nix b/pkgs/games/0ad/game.nix
+index 34a2cdddac82..e51aab519a49 100644
+--- a/pkgs/games/0ad/game.nix
++++ b/pkgs/games/0ad/game.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, perl, fetchurl, python3, fmt, libidn
++{ stdenv, lib, fetchpatch, perl, fetchurl, python3, fmt, libidn
+ , pkg-config, spidermonkey_78, boost, icu, libxml2, libpng, libsodium
+ , libjpeg, zlib, curl, libogg, libvorbis, enet, miniupnpc
+ , openal, libGLU, libGL, xorgproto, libX11, libXcursor, nspr, SDL2
+@@ -50,7 +50,14 @@ stdenv.mkDerivation rec {
+     "-I${fmt.dev}/include"
+   ];
+ 
+-  patches = [ ./rootdir_env.patch ];
++  patches = [
++    ./rootdir_env.patch
++    (fetchpatch {
++      # fix build with gcc11 and glibc 2.35
++      url = "https://github.com/0ad/0ad/commit/7df614338cbd41f5e254ce75f649490b2637e1d0.patch";
++      hash = "sha256-QZvcNm8Zni3aJnMPueft0OITf8zeMDXWBjOLYoirJs0=";
++    })
++  ];
+ 
+   configurePhase = ''
+     # Delete shipped libraries which we don't need.
