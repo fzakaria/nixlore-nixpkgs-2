@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seer: init at 1.7
-Date: Fri, 05 Aug 2022 17:47:11 +0000
-Message-ID: <181470.merged.1659721631@nixpkgs.nixlore.dev>
-In-Reply-To: <181470@nixpkgs.nixlore.dev>
-References: <181470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boost: if isMips use the "cross compile" codepath unconditionally
+Date: Fri, 05 Aug 2022 20:36:26 +0000
+Message-ID: <181160.c1206845198@nixpkgs.nixlore.dev>
+In-Reply-To: <181160@nixpkgs.nixlore.dev>
+References: <181160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181470
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181160#issuecomment-1206845198
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e1888fb91c40dc7988584ef4b12ad528faca24a.
+Ping...
