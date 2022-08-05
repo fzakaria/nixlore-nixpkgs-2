@@ -1,29 +1,151 @@
 From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] modules/dolibarr: init at 15.0.3
-Date: Fri, 05 Aug 2022 13:40:30 +0000
-Message-ID: <185258.patch.2f7aa11e634d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests/dolibarr: init at 15.0.3
+Date: Fri, 05 Aug 2022 13:40:31 +0000
+Message-ID: <185258.patch.d3a8f120f509@nixpkgs.nixlore.dev>
 In-Reply-To: <185258@nixpkgs.nixlore.dev>
 References: <185258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185258/commits/2f7aa11e634d64839d3f360aead8607885008ff6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185258/commits/d3a8f120f509788fb291e0bdcf83f3f5acb99878
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |     1 +
- .../services/web-apps/dolibarr/default.nix    |   237 +
- .../web-apps/dolibarr/preinstalled-db.sql     | 12228 ++++++++++++++++
- 3 files changed, 12466 insertions(+)
- create mode 100755 nixos/modules/services/web-apps/dolibarr/default.nix
- create mode 100644 nixos/modules/services/web-apps/dolibarr/preinstalled-db.sql
+ nixos/tests/all-tests.nix |   1 +
+ nixos/tests/dolibarr.nix  | 113 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 114 insertions(+)
+ create mode 100644 nixos/tests/dolibarr.nix
 
-[nixlore: this patch is 696043 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-diff --git a/nixos/modules/services/web-apps/dolibarr/default.nix b/nixos/modules/services/web-apps/dolibarr/default.nix
-diff --git a/nixos/modules/services/web-apps/dolibarr/preinstalled-db.sql b/nixos/modules/services/web-apps/dolibarr/preinstalled-db.sql
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/2f7aa11e634d64839d3f360aead8607885008ff6.patch
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 06210095cfce..3e595fb8a21e 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -129,6 +129,7 @@ in {
+   documize = handleTest ./documize.nix {};
+   doh-proxy-rust = handleTest ./doh-proxy-rust.nix {};
+   dokuwiki = handleTest ./dokuwiki.nix {};
++  dolibarr = handleTest ./dolibarr.nix {};
+   domination = handleTest ./domination.nix {};
+   dovecot = handleTest ./dovecot.nix {};
+   drbd = handleTest ./drbd.nix {};
+diff --git a/nixos/tests/dolibarr.nix b/nixos/tests/dolibarr.nix
+new file mode 100644
+index 000000000000..7482d67bfba8
+--- /dev/null
++++ b/nixos/tests/dolibarr.nix
+@@ -0,0 +1,113 @@
++import ./make-test-python.nix ({ pkgs, ... }: let
++  dbPassword = "secretdbpassword";
++  passwordFile = toString (pkgs.writeText "dolibarr-db-pass-file" dbPassword);
++in {
++  name = "dolibarr";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ shamilton ];
++  };
++
++  nodes.machine = { ... }: {
++    environment.systemPackages = let
++      auto-install-dolibarr = pkgs.writers.writePython3Bin "auto-install-dolibarr" {
++        libraries = [ pkgs.python3Packages.selenium ];
++      } ''
++        from selenium.webdriver import Firefox
++        from selenium.webdriver.firefox.options import Options
++        from selenium.webdriver.support.wait import WebDriverWait
++        from selenium.webdriver.support import expected_conditions as EC
++        from selenium.webdriver.common.by import By
++
++        options = Options()
++        options.add_argument('--headless')
++        print("Starting...")
++        driver = Firefox(options=options)
++
++        print("Opening http://localhost/install...")
++        driver.get('http://localhost/install/')
++        print("Starting sequence...")
++        driver.find_element(
++          'xpath',
++          '/html/body/form/table/tbody/tr/td/table/tbody/' +
++          'tr/td/table/tbody/tr[22]/td[3]/a'
++        ).click()
++        tmp = driver.find_element('xpath', '//*[@id="main_data_dir"]')
++        tmp.clear()
++        tmp.send_keys("/var/lib/dolibarr/documents")
++
++        tmp = driver.find_element('xpath', '//*[@id="db_pass"]')
++        tmp.clear()
++        tmp.send_keys('${dbPassword}')
++
++        driver.find_element('xpath', '/html/body/form/div/input').click()
++        driver.find_element('xpath', '/html/body/form/div[1]/input').click()
++
++        print("Waiting for installation to complete...")
++        WebDriverWait(driver, 60).until(
++          EC.element_to_be_clickable((By.XPATH, "/html/body/form/div/input"))
++        )
++
++        print("Configuring the admin credentials...")
++        driver.find_element('xpath', '/html/body/form/div/input').click()
++
++        driver.find_element('xpath', '/html/body/form/div/input').click()
++
++        tmp = driver.find_element('xpath', '//*[@id="login"]')
++        tmp.clear()
++        tmp.send_keys('admin')
++
++        tmp = driver.find_element('xpath', '//*[@id="pass"]')
++        tmp.clear()
++        tmp.send_keys('password')
++
++        tmp = driver.find_element('xpath', '//*[@id="pass_verif"]')
++        tmp.clear()
++        tmp.send_keys('password')
++
++        driver.find_element('xpath', '/html/body/form/div/input').click()
++
++        driver.find_element(
++          'xpath',
++          '/html/body/form/table/tbody/tr/td/table/tbody/tr/td/div[2]/a'
++        ).click()
++
++        print("Done")
++      '';
++    in [ pkgs.firefox-unwrapped pkgs.geckodriver auto-install-dolibarr ];
++
++    services.dolibarr = {
++      enable = true;
++      domain = "localhost";
++      preInstalled = false;
++      initialDbPasswordFile = passwordFile;
++    };
++  };
++
++  testScript = let
++    mysqlCreds = pkgs.writeText "mysql-creds" ''
++      [client]
++      user=dolibarr
++      password=${dbPassword}
++    '';
++  in ''
++    start_all()
++
++    machine.wait_for_unit("multi-user.target")
++    machine.wait_for_unit("nginx.service")
++    machine.wait_for_unit("mysql.service")
++    machine.wait_for_unit("phpfpm-dolibarr.service")
++    machine.succeed("echo passwordfile is='${passwordFile}' >&2")
++    machine.succeed("cat ${passwordFile} >&2")
++    machine.succeed("cat ${mysqlCreds} >&2")
++    machine.succeed(
++      "echo 'SELECT User,Host,Password FROM mysql.user;' | mysql -u root >&2"
++    )
++    machine.succeed(
++      "echo 'SHOW DATABASES;' | mysql --defaults-extra-file=${mysqlCreds} -u dolibarr -N >&2"
++    )
++    machine.succeed("cat /etc/dolibarr/conf.php >&2")
++    machine.succeed("auto-install-dolibarr >&2")
++    machine.succeed("${pkgs.mariadb}/bin/mysqldump -u root dolibarr > /tmp/dolibarr-db.sql")
++    machine.copy_from_vm("/tmp/dolibarr-db.sql")
++  '';
++})
