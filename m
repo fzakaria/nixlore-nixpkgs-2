@@ -1,27 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "genofire" <genofire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-call-stack: Init at 0.1.6
-Date: Fri, 29 Jul 2022 13:58:48 +0000
-Message-ID: <163463.rc933303097@nixpkgs.nixlore.dev>
-In-Reply-To: <163463.rc823700800@nixpkgs.nixlore.dev>
-References: <163463@nixpkgs.nixlore.dev> <163463.rc823700800@nixpkgs.nixlore.dev>
+Subject: Re: fluffychat: 1.11.1
+Date: Fri, 05 Aug 2022 17:07:33 +0000
+Message-ID: <163515.c1206667961@nixpkgs.nixlore.dev>
+In-Reply-To: <163515@nixpkgs.nixlore.dev>
+References: <163515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163463#discussion_r933303097
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163515#issuecomment-1206667961
+X-GitHub-Login: genofire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-call-stack/default.nix b/pkgs/development/tools/rust/cargo-call-stack/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "japaric";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "00ka0yx3114wmpngs44fv2j3r6jxh1v1w9kzzmbklynpi3wmb65b";
-> +  };
-> +
-> +  cargoPatches = [ ./add-Cargo-lock.patch ];
-
-there is also a new release that has a Cargo.lock
+1.5.0 released on 2022-06-04
