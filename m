@@ -1,19 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferdi: Note CVE-2022-32320 in knownVulnerabilities
-Date: Fri, 05 Aug 2022 21:06:11 +0000
-Message-ID: <185195.c1206863498@nixpkgs.nixlore.dev>
-In-Reply-To: <185195@nixpkgs.nixlore.dev>
-References: <185195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dendrite: 0.8.9 -> 0.9.1
+Date: Fri, 05 Aug 2022 21:06:41 +0000
+Message-ID: <185120.c1206863826@nixpkgs.nixlore.dev>
+In-Reply-To: <185120@nixpkgs.nixlore.dev>
+References: <185120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185195#issuecomment-1206863498
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185120#issuecomment-1206863826
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > There is no upstream binary release yet, but there is a commit that claims to fix the issue: [getferdi/ferdi@c3eead6](https://github.com/getferdi/ferdi/commit/c3eead6)
-> 
-> Anything that prevents us from applying that?
+> `internal/caching/impl_ristretto.go:75:48: syntax error: unexpected comma, expecting :`
 
-Yeah forgot to mention, we're using the .deb package. And the contributors seem to have moved over to the `ferdium` project.
+I think OfBorg is being weird again...
