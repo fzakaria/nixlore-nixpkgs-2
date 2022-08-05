@@ -1,42 +1,39 @@
-From: "Kevin Cox" <kevincox@kevincox.ca>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/mautrix-facebook: set verification levels
-Date: Fri, 05 Aug 2022 17:08:24 +0000
-Message-ID: <185280.patch.6a270bd214e1@nixpkgs.nixlore.dev>
-In-Reply-To: <185280@nixpkgs.nixlore.dev>
-References: <185280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flatbuffers: drop unused fetchpatch
+Date: Fri, 05 Aug 2022 17:13:27 +0000
+Message-ID: <185281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185280/commits/6a270bd214e1e935f21e939353c9adcbde648fe7
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185281
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are now required otherwise startup fails with:
+###### Description of changes
 
-> TypeError: 'NoneType' object is not subscriptable
+###### Things done
 
-The chosen levels are stricter than default but don't require unsupported signing or DB editing so seem like a reasonable high bar for now. It is easy for users to lower the levels so it is better to be stricter by default.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Default levels: https://github.com/mautrix/facebook/blob/0ce0588725f86719b3c83cd6f08dc18d06276938/mautrix_facebook/example-config.yaml#L247-L263
 ---
- nixos/modules/services/matrix/mautrix-facebook.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/nixos/modules/services/matrix/mautrix-facebook.nix b/nixos/modules/services/matrix/mautrix-facebook.nix
-index 6094e0e7413b..8153c9d7c0bc 100644
---- a/nixos/modules/services/matrix/mautrix-facebook.nix
-+++ b/nixos/modules/services/matrix/mautrix-facebook.nix
-@@ -44,6 +44,12 @@ in {
-             encryption = {
-               allow = true;
-               default = true;
-+
-+              verification_levels = {
-+                receive = "cross-signed-tofu";
-+                send = "cross-signed-tofu";
-+                share = "cross-signed-tofu";
-+              };
-             };
-             username_template = "facebook_{userid}";
-           };
+GitHub: https://github.com/NixOS/nixpkgs/pull/185281
+base-commit: cd6e5884c74d6dd6394d5a8697929621f7220552
