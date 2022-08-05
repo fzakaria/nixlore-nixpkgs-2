@@ -1,17 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatbuffers: 2.0.0 -> 2.0.6
-Date: Fri, 05 Aug 2022 22:19:25 +0000
-Message-ID: <182917.c1207025121@nixpkgs.nixlore.dev>
-In-Reply-To: <182917@nixpkgs.nixlore.dev>
-References: <182917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.univers: init at 30.7.0
+Date: Fri, 05 Aug 2022 23:42:14 +0000
+Message-ID: <182562.rc939447627@nixpkgs.nixlore.dev>
+In-Reply-To: <182562.patch.6f67f8505181@nixpkgs.nixlore.dev>
+References: <182562@nixpkgs.nixlore.dev> <182562.patch.6f67f8505181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182917#issuecomment-1207025121
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182562#discussion_r939447627
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, I should have ran nix-review. Is tensorflow a reasonable test depend for flatbuffers to ease catching it via ofborg next time? Or is it too heavyweight?
+> diff --git a/pkgs/development/python-modules/univers/default.nix b/pkgs/development/python-modules/univers/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +, pyparsing
+> +, semantic-version
+> +, semver
+> +, black
+> +, commoncode
+> +, pytestCheckHook
+> +, saneyaml
+> +}: buildPythonPackage rec {
 
-Tensorflow is fairly heavyweight, but I'm not sure what the ofborg build limits are exactly... IIRC tensorflow should be ~6hrs on a 4 vCPU machine
+Please separate `}:` and `buildPythonPackage` with two newlines
