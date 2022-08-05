@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "max-wittig" <max-wittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] use consistently user alice for examples
-Date: Fri, 05 Aug 2022 11:57:12 +0000
-Message-ID: <183361.c1206364730@nixpkgs.nixlore.dev>
-In-Reply-To: <183361@nixpkgs.nixlore.dev>
-References: <183361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 15.2.0 -> 15.2.1
+Date: Fri, 05 Aug 2022 12:00:06 +0000
+Message-ID: <183282.c1206366920@nixpkgs.nixlore.dev>
+In-Reply-To: <183282@nixpkgs.nixlore.dev>
+References: <183282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183361#issuecomment-1206364730
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183282#issuecomment-1206366920
+X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test docker-tools nginx-auth sympa systemd-nspawn documize
+@bachp @yayayayaka
