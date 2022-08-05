@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caffeine-ng: Fix startup
-Date: Thu, 04 Aug 2022 23:55:23 +0000
-Message-ID: <184840.merged.1659657323@nixpkgs.nixlore.dev>
-In-Reply-To: <184840@nixpkgs.nixlore.dev>
-References: <184840@nixpkgs.nixlore.dev>
+Subject: Re: rstudio, rstudio-server: should they be able to knit markdown files out-of-the-box?
+Date: Fri, 05 Aug 2022 00:02:21 +0000
+Message-ID: <185048.c1205894565@nixpkgs.nixlore.dev>
+In-Reply-To: <185048@nixpkgs.nixlore.dev>
+References: <185048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184840
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185048#issuecomment-1205894565
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab6546d51171a359f45cb9749ecb45abc3dbcd46.
+Bit ambivalent about this one, lots of people are knitting but pandoc isn't something I'd generally want to bundle by default. The NixOS module could have a configuration option.
