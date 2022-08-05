@@ -1,17 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Wed, 03 Aug 2022 11:41:11 +0000
-Message-ID: <169116.c1203839545@nixpkgs.nixlore.dev>
-In-Reply-To: <169116@nixpkgs.nixlore.dev>
-References: <169116@nixpkgs.nixlore.dev>
+Subject: Re: Package request: curl-impersonate
+Date: Fri, 05 Aug 2022 09:24:04 +0000
+Message-ID: <169150.c1206239384@nixpkgs.nixlore.dev>
+In-Reply-To: <169150@nixpkgs.nixlore.dev>
+References: <169150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#issuecomment-1203839545
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169150#issuecomment-1206239384
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added a warning if no networks are configured, since we don't automatically configure anything like the scripted initrd does.
-
-I've also decided not to mangle `sshd.nix` to have it serve both stage 1 and 2. Instead I've made a much simpler patch to implement effectively what the scripted initrd does with a simple service.
+I started packaging the firefox variant of curl-impersonate in https://github.com/ivan/nixpkgs/commits/curl-impersonate, but it has unresolved issues, including: missing the curl-impersonate `curl_ff*` wrapper scripts; PATH conflicts with `curl`; disabled tests; missing shell completions; possible issues with getting an HTTP response from some sites including archive.org. But it does sort of work and may be useful as a starting point. (Note that I have not checked the TLS fingerprint.)
