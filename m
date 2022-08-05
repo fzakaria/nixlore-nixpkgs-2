@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] use consistently user alice for examples
-Date: Fri, 05 Aug 2022 13:28:22 +0000
-Message-ID: <183361.c1206459846@nixpkgs.nixlore.dev>
-In-Reply-To: <183361@nixpkgs.nixlore.dev>
-References: <183361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: automatically md-convert option descriptions
+Date: Fri, 05 Aug 2022 14:09:40 +0000
+Message-ID: <183491.c1206500290@nixpkgs.nixlore.dev>
+In-Reply-To: <183491@nixpkgs.nixlore.dev>
+References: <183491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183361#issuecomment-1206459846
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183491#issuecomment-1206500290
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @olafklingt!
+https://github.com/NixOS/nixpkgs/commit/52b0ad17e3727fe0c3ca028787128ede5fb86352 causes some duplicated prefixes in option declaration locations, see https://github.com/NixOS/nixos-search/issues/513
