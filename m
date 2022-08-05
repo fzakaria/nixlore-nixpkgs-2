@@ -1,15 +1,15 @@
 From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] heroic: 2.2.6 -> 2.4.0
-Date: Fri, 05 Aug 2022 08:54:17 +0000
-Message-ID: <179608.c1206210489@nixpkgs.nixlore.dev>
+Date: Fri, 05 Aug 2022 08:56:18 +0000
+Message-ID: <179608.c1206212333@nixpkgs.nixlore.dev>
 In-Reply-To: <179608@nixpkgs.nixlore.dev>
 References: <179608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179608#issuecomment-1206210489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179608#issuecomment-1206212333
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should close https://github.com/NixOS/nixpkgs/pull/179608
+@Birdthatcantfly could you upgrade to the latest version?
