@@ -1,46 +1,27 @@
-From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.69.2 -> 1.70.0
-Date: Fri, 05 Aug 2022 00:23:18 +0000
-Message-ID: <185166.patch.2c6b87b861e1@nixpkgs.nixlore.dev>
-In-Reply-To: <185166@nixpkgs.nixlore.dev>
-References: <185166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobject-introspection: fix non-meson cross builds
+Date: Fri, 05 Aug 2022 00:28:26 +0000
+Message-ID: <185097.rc938350406@nixpkgs.nixlore.dev>
+In-Reply-To: <185097.rc938113280@nixpkgs.nixlore.dev>
+References: <185097@nixpkgs.nixlore.dev> <185097.rc938113280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185166/commits/2c6b87b861e18b5492a3c00dce0cc0a612abb4ba
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185097#discussion_r938350406
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscode.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/libraries/gobject-introspection/wrappers/g-ir-scanner-qemuwrapper.sh b/pkgs/development/libraries/gobject-introspection/wrappers/g-ir-scanner-qemuwrapper.sh
+> @@ -0,0 +1,27 @@
+> [...]
+> +# in non-meson builds
+> +
+> +# see: https://github.com/void-linux/void-packages/blob/master/srcpkgs/gobject-introspection/files/g-ir-scanner-qemuwrapper
+> +# https://github.com/openembedded/openembedded-core/blob/c5a14f39a6717a99b510cb97aa2fb403d4b98d99/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.72.0.bb#L74
+> +findfunc() {
+> +    while read -r d; do \
+> +        # some meson projects may have subprojects which use makefiles for docs(e.g. gi-docgen), ignore those as they will never be needed
+> +        if [[ -f "$d/Makefile" && "$d" != *"subproject"* ]]; then
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index ae5847569509..210761a5c4da 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -15,17 +15,17 @@ let
-   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "0djz1gi605f0xwrn2b5f0cvvcdmhh1n00rfcqxp1j1fa4y69lyzq";
--    x86_64-darwin = "1n51f0fb6h8kpsn8g0bcp4nav0ilin26c5xp1qhs63hnnif045pn";
--    aarch64-linux = "1zjg18f38h682mibws6n4hwa01jkv5dpj45jw17dmk7wgw4gylww";
--    aarch64-darwin = "10crlbcpn90498nszillryvr0w2w46ra6g7nbkqkkgzav692nfys";
--    armv7l-linux = "1iwp0fax56l23dllfd4p7p4k28bk6msfknq9dagxqhg4i9p2yrq2";
-+    x86_64-linux = "1ldn2m7mi3sfkcv417a2ci68p8r178kfr9bf1wx6j0r09sn5r4i0";
-+    x86_64-darwin = "1pkxcj6dz5lcvf0ivzafvwvcyw2098ylxrqqzj9dfgfad29kyszd";
-+    aarch64-linux = "1q1l7vrf4ifv6y46b4zz9km83wrsq80wx6rb4rnqkgijpbx02f7z";
-+    aarch64-darwin = "1zhvbn6kmp99a5p0299256fm08y67rfzz03zygif7y20zrmr27ka";
-+    armv7l-linux = "0jn2li0j1cmk5m61ha6m4lskc80q1j7mfmgidc3x9x9yiv6yacr7";
-   }.${system} or throwSystem;
- in
-   callPackage ./generic.nix rec {
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.69.2";
-+    version = "1.70.0";
-     pname = "vscode";
- 
-     executableName = "code" + lib.optionalString isInsiders "-insiders";
+check the comment
