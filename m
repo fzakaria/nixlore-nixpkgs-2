@@ -1,23 +1,19 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usql: 0.11.12 -> 0.12.0
-Date: Fri, 05 Aug 2022 18:47:01 +0000
-Message-ID: <185279.c1206753110@nixpkgs.nixlore.dev>
-In-Reply-To: <185279@nixpkgs.nixlore.dev>
-References: <185279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvc: remove setuptools_scm_git_archive pin, mark broken
+Date: Fri, 05 Aug 2022 18:47:25 +0000
+Message-ID: <185127.c1206753454@nixpkgs.nixlore.dev>
+In-Reply-To: <185127@nixpkgs.nixlore.dev>
+References: <185127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185279#issuecomment-1206753110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185127#issuecomment-1206753454
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I am going to mark it broken since it is obviously not working right now. The update requires a new package which I don't want to package right now since I am not even using the package. If someone wants to fix it feel tree to do that.
 
-  1 package built:
+@SuperSandro2000 Hello!
 
-- usql
-
----
-
-0.12 is working fine on my laptop with x86_64-linux.
+No problem, I use `dvc` regularly so I will try to fix that issue and upgrade `dvc` in the next few days :)
