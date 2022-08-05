@@ -1,36 +1,61 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gcc: fix Hydra builds for bootstrapTools.mips64el-linux-gnuabin32
-Date: Fri, 05 Aug 2022 18:10:06 +0000
-Message-ID: <185284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gcc: add linkLib32toLib to create lib32->lib links
+Date: Fri, 05 Aug 2022 18:10:07 +0000
+Message-ID: <185284.patch.cbc80ff32b7c@nixpkgs.nixlore.dev>
+In-Reply-To: <185284@nixpkgs.nixlore.dev>
+References: <185284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185284/commits/cbc80ff32b7c827f6a780688f251a6d592a873d5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Our gcc builder creates lib64->lib links to ensure that the "primary"
+libraries for the targetPlatform wind up in $PREFIX/lib.  This is
+required in order for make-bootstrap-files.nix to work correctly.
 
-The Hydra builds for `bootstrapTools.mips64el-linux-gnuabin32.build` are [currently failing](https://hydra.nixos.org/build/185312308/log/tail) due to `make-bootstrap-files.nix` expecting to find libraries in `$PREFIX/lib`, whereas on mips gcc uses the slightly awkward IRIX convention:
-
-```
-$PREFIX/lib   = mips32
-$PREFIX/lib32 = mips64n32
-$PREFIX/lib64 = mips64n64
-```
-
-We already work around a similar problem on x86_64 by creating symlinks from `lib64` to `lib`.  This PR disables that workaround if `isMips64n32` and enables an analogous workaround to link `lib32` to `lib`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] powerpc64le-linux (cross to mips64n32)
-  - [x] mips64n32-linux (bootstrap from newly-built bootstrap-files, up to `hello`)
-- [X] Tested compilation of many packages that depend on this change
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+On mips, gcc follows the somewhat awkward IRIX convention of putting
+mips32 binaries in `lib` and mips64n32 binaries in `lib32`.  So we
+need similar symlinks there.  This may come up on other ILP32
+platforms as well, so a general-purpose variable name is provided.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185284
-base-commit: b02b965b0d4dab6668c80319371c442798bad733
+ pkgs/development/compilers/gcc/builder.sh              |  5 +++++
+ .../development/compilers/gcc/common/pre-configure.nix | 10 ++++++++++
+ 2 files changed, 15 insertions(+)
+
+diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+index a9b33d9a3e4f..be0e97dac6cb 100644
+--- a/pkgs/development/compilers/gcc/builder.sh
++++ b/pkgs/development/compilers/gcc/builder.sh
+@@ -197,6 +197,11 @@ preInstall() {
+         ln -s lib "$out/${targetConfig}/lib64"
+         ln -s lib "${!outputLib}/${targetConfig}/lib64"
+     fi
++    # Make ‘lib32’ symlinks to ‘lib’.
++    if [ -n "$linkLib32toLib" ]; then
++        ln -s lib "$out/${targetConfig}/lib32"
++        ln -s lib "${!outputLib}/${targetConfig}/lib32"
++    fi
+ }
+ 
+ 
+diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
+index 180d5f16e91f..01835b9fc107 100644
+--- a/pkgs/development/compilers/gcc/common/pre-configure.nix
++++ b/pkgs/development/compilers/gcc/common/pre-configure.nix
+@@ -78,3 +78,13 @@ in lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
+ + lib.optionalString (targetPlatform != hostPlatform && crossStageStatic) ''
+   export inhibit_libc=true
+ ''
++
++# On mips platforms, gcc follows the IRIX naming convention:
++#
++#  $PREFIX/lib   = mips32
++#  $PREFIX/lib32 = mips64n32
++#  $PREFIX/lib64 = mips64
++#
+++ lib.optionalString (targetPlatform.isMips64n32) ''
++  export linkLib32toLib=1
++''
