@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.bbswitch: 0.8 -> unstable-2021-11-29
-Date: Fri, 05 Aug 2022 13:38:27 +0000
-Message-ID: <179644.c1206469887@nixpkgs.nixlore.dev>
-In-Reply-To: <179644@nixpkgs.nixlore.dev>
-References: <179644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cudatoolkit_11_7: init at 11.7.0
+Date: Fri, 05 Aug 2022 21:45:08 +0000
+Message-ID: <179912.c1206911716@nixpkgs.nixlore.dev>
+In-Reply-To: <179912@nixpkgs.nixlore.dev>
+References: <179912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179644#issuecomment-1206469887
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179912#issuecomment-1206911716
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+ah gotcha, looks like the same is true for ethminer... in that case I guess we're good to merge
