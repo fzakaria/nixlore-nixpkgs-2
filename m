@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.apfs: unstable-2022-02-03 -> unstable-2022-07-24
-Date: Thu, 04 Aug 2022 21:13:22 +0000
-Message-ID: <183369.c1205773317@nixpkgs.nixlore.dev>
-In-Reply-To: <183369@nixpkgs.nixlore.dev>
-References: <183369@nixpkgs.nixlore.dev>
+Subject: Re: `python310Packages.jax` build failure on x86_64-linux as of `7554374d`
+Date: Fri, 05 Aug 2022 01:02:53 +0000
+Message-ID: <183173.closed.1659661373@nixpkgs.nixlore.dev>
+In-Reply-To: <183173@nixpkgs.nixlore.dev>
+References: <183173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183369#issuecomment-1205773317
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183173
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #185155 for `release-22.05`.
+Closed.
