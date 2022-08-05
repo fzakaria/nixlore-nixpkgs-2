@@ -1,25 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixops fails to build.
-Date: Fri, 05 Aug 2022 10:29:16 +0000
-Message-ID: <147034.c1206295627@nixpkgs.nixlore.dev>
+Date: Fri, 05 Aug 2022 12:39:59 +0000
+Message-ID: <147034.c1206399983@nixpkgs.nixlore.dev>
 In-Reply-To: <147034@nixpkgs.nixlore.dev>
 References: <147034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147034#issuecomment-1206295627
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147034#issuecomment-1206399983
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOps 1 is effectively end-of-life.
+@roberth Is there a current way to get oneself an overview of what's working in NixOps 2 master, and what isn't?
 
-> about NixOps 2.0 with all checkboxes ticked
+Is it https://github.com/NixOS/nixops/projects/4?
 
-That issue does not include critical usability problems present in master.
+I would like to contribute testing it, but need to know:
 
-To quote my response to another issue:
-
-All maintenance to the NixOps core currently happens on NixOps 2 (master / pre-release), because of the project's limited resources.
-NixOps 1 relies on python 2.7, so maintaining it is not feasible with the NixOps project's limited resources.
-Please consider helping with maintenance and testing, or donate to https://opencollective.com/nix-deployments. This fund currently supports reviews and fixes on master. Donations greatly increase our ability to get things merged and work towards a functional NixOps 2 release.
+* what the migration path from nixops 1 is (can I continue to use my existing state files?)
+* whether there are dangerous unaddressed issues (will it wipe my infrastructure?)
+* if there are key unsupported parts that nixops 1 has (Hetzner support, EC2 support, Route53 support)
