@@ -1,19 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qtstyleplugin-kvantum: 1.0.3 -> 1.0.4
-Date: Fri, 05 Aug 2022 22:45:07 +0000
-Message-ID: <184302.c1207072238@nixpkgs.nixlore.dev>
-In-Reply-To: <184302@nixpkgs.nixlore.dev>
-References: <184302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.rcssmin: 1.1.0 -> 1.1.1
+Date: Fri, 05 Aug 2022 23:02:04 +0000
+Message-ID: <184530.merged.1659740524@nixpkgs.nixlore.dev>
+In-Reply-To: <184530@nixpkgs.nixlore.dev>
+References: <184530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184302#issuecomment-1207072238
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184530
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Since the github of that person is very inactive in the last year I would just replace it.
-> 
-> Agreed. If they happen to respond in the PR removing them, then keep them, but I think the chances of that are slim based on their profile.
-
-Done in https://github.com/NixOS/nixpkgs/pull/185321
+Merged into master as 23af41d6d52cad5ba0d46d14444d37b171785aee.
