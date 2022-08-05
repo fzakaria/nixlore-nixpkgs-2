@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] civo: 1.0.30 -> 1.0.31
-Date: Fri, 05 Aug 2022 08:06:51 +0000
-Message-ID: <185202.patch.a101b20b2a0d@nixpkgs.nixlore.dev>
-In-Reply-To: <185202@nixpkgs.nixlore.dev>
-References: <185202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.12.0 -> 0.12.1
+Date: Fri, 05 Aug 2022 08:26:05 +0000
+Message-ID: <185201.r1063022863@nixpkgs.nixlore.dev>
+In-Reply-To: <185201@nixpkgs.nixlore.dev>
+References: <185201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185202/commits/a101b20b2a0da160bff5460e7cafb8207ca9e745
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185201#pullrequestreview-1063022863
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/civo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/civo/default.nix b/pkgs/applications/networking/cluster/civo/default.nix
-index 64f5e57d8da0..4aa795636a55 100644
---- a/pkgs/applications/networking/cluster/civo/default.nix
-+++ b/pkgs/applications/networking/cluster/civo/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "civo";
--  version = "1.0.30";
-+  version = "1.0.31";
- 
-   src = fetchFromGitHub {
-     owner  = "civo";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "sha256-7UEnp42IHW7CyfnUr+j8HP9qV1vtIk9j5mDOXOTi4LY=";
-+    sha256 = "sha256-QyGsO8rvc+noAbG2IN4uvTaX1PGW5zHv3YRbYGm2Iq4=";
-   };
- 
--  vendorSha256 = "sha256-2vbjYki+i7DfegvdTFo7XNf9droNeLDzAP2skpLDjDU=";
-+  vendorSha256 = "sha256-2D+MJK8vf0AlLUHjR2elaHlIcvmrVovYsBfy0ax0aXg=";
- 
-   CGO_ENABLED = 0;
- 
+Did not test, but diff and ofborg LGTM.
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
