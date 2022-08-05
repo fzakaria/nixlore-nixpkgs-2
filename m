@@ -1,43 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nss: test individual firefox versions in passthru
-Date: Fri, 05 Aug 2022 22:50:25 +0000
-Message-ID: <185323.patch.24ae5203be1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] firefox-esr-{91,102}-unwrapped: set proper pname
+Date: Fri, 05 Aug 2022 22:50:26 +0000
+Message-ID: <185323.patch.46d5c7389fae@nixpkgs.nixlore.dev>
 In-Reply-To: <185323@nixpkgs.nixlore.dev>
 References: <185323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185323/commits/24ae5203be1ad3d6664f54c28a8fc1c8035858c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185323/commits/46d5c7389fae716ecd22c2e912ed703cc9fa568e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nss/generic.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
-index 9a3d7bdfe270..febc2423388e 100644
---- a/pkgs/development/libraries/nss/generic.nix
-+++ b/pkgs/development/libraries/nss/generic.nix
-@@ -15,6 +15,7 @@
- , # allow FIPS mode. Note that this makes the output non-reproducible.
-   # https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_Tech_Notes/nss_tech_note6
-   enableFIPS ? false
-+, nixosTests
- }:
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 6ea82d80853e..7f9e1c27f5d5 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -27,7 +27,7 @@ rec {
+   };
  
- let
-@@ -186,6 +187,12 @@ stdenv.mkDerivation rec {
+   firefox-esr-102 = buildMozillaMach rec {
+-    pname = "firefox-esr";
++    pname = "firefox-esr-102";
+     version = "102.1.0esr";
+     applicationName = "Mozilla Firefox ESR";
+     src = fetchurl {
+@@ -54,7 +54,7 @@ rec {
+   };
  
-   passthru.updateScript = ./update.sh;
- 
-+  passthru.tests = lib.optionalAttrs (lib.versionOlder version "3.69") {
-+    inherit (nixosTests) firefox-esr-91;
-+  } // lib.optionalAttrs (lib.versionAtLeast version "3.69") {
-+    inherit (nixosTests) firefox firefox-esr-102;
-+  };
-+
-   meta = with lib; {
-     homepage = "https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS";
-     description = "A set of libraries for development of security-enabled client and server applications";
+   firefox-esr-91 = buildMozillaMach rec {
+-    pname = "firefox-esr";
++    pname = "firefox-esr-91";
+     version = "91.12.0esr";
+     applicationName = "Mozilla Firefox ESR";
+     src = fetchurl {
