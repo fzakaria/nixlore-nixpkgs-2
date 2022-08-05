@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nerd-dictation: init at unstable-2022-07-12
-Date: Fri, 05 Aug 2022 18:11:17 +0000
-Message-ID: <185148.rc939055816@nixpkgs.nixlore.dev>
-In-Reply-To: <185148.patch.56b73e0c8b64@nixpkgs.nixlore.dev>
-References: <185148@nixpkgs.nixlore.dev> <185148.patch.56b73e0c8b64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 103.0.5060.134 -> 104.0.5112.81
+Date: Fri, 05 Aug 2022 18:19:13 +0000
+Message-ID: <185192.merged.1659723553@nixpkgs.nixlore.dev>
+In-Reply-To: <185192@nixpkgs.nixlore.dev>
+References: <185192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185148#discussion_r939055816
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185192
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/vosk-api/default.nix b/pkgs/tools/audio/vosk-api/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +  ];
-> +
-> +  buildInputs = [
-> +    (kaldi.overrideAttrs (attrs: {
-
-Please move this to top-level (preferred) or in a let in
+Merged into master as 5640eb271c30f67797125bc00b138fb8e5407ee1.
