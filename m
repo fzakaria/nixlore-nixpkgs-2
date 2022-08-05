@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.etils: init at 0.6.0
-Date: Fri, 05 Aug 2022 01:04:17 +0000
-Message-ID: <183052.c1205928886@nixpkgs.nixlore.dev>
-In-Reply-To: <183052@nixpkgs.nixlore.dev>
-References: <183052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: fix darwin build, version numbering, and tests
+Date: Fri, 05 Aug 2022 02:32:30 +0000
+Message-ID: <182647.c1205974443@nixpkgs.nixlore.dev>
+In-Reply-To: <182647@nixpkgs.nixlore.dev>
+References: <182647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183052#issuecomment-1205928886
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182647#issuecomment-1205974443
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just merged https://github.com/NixOS/nixpkgs/pull/185078 to fix jax. If you rebase on top of that I think you should be good to go now!
+Pinging this, now that https://github.com/NixOS/nixpkgs/pull/182665 has hit master.
