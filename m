@@ -1,31 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-basicauth: init at 0.2.0
-Date: Fri, 05 Aug 2022 00:07:09 +0000
-Message-ID: <185090.rc938343082@nixpkgs.nixlore.dev>
-In-Reply-To: <185090.rc937346482@nixpkgs.nixlore.dev>
-References: <185090@nixpkgs.nixlore.dev> <185090.rc937346482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samuela packages: add mandatory PR notice
+Date: Fri, 05 Aug 2022 00:18:49 +0000
+Message-ID: <185079.c1205903753@nixpkgs.nixlore.dev>
+In-Reply-To: <185079@nixpkgs.nixlore.dev>
+References: <185079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185090#discussion_r938343082
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185079#issuecomment-1205903753
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-basicauth/default.nix b/pkgs/development/python-modules/flask-basicauth/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +, fetchFromGitHub
-> +, fetchpatch
-> +, flask
-> +, lib
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "Flask-BasicAuth";
+> If anything, you do need to clarify that by "maintainer" in the warning you mean somebody listed in the meta.maintainers attribute. I initially read it as thinking that e.g. one of the Python package set maintainers would be a suitable "maintainer" to approve changes, but I'm pretty sure now this is not your intention.
 
-Names should adhere to what is described in PEP503, see https://peps.python.org/pep-0503/#normalized-names.
-
-> This PEP references the concept of a “normalized” project name. As per PEP 426 the only valid characters in a name are the ASCII alphabet, ASCII numbers, ., -, and _. **The name should be lowercased with all runs of the characters ., -, or _ replaced with a single - character.**
-
-(Emphasis mine)
+Good point! Fixed in https://github.com/NixOS/nixpkgs/pull/185079/commits/0e75f96100cc0eff61b7a6b6308cb2074baee327.
