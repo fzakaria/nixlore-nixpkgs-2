@@ -1,27 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "bezmuth" <bezmuth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: replace Net::DBus with busctl
-Date: Fri, 05 Aug 2022 05:47:13 +0000
-Message-ID: <185067.rc938463347@nixpkgs.nixlore.dev>
-In-Reply-To: <185067.rc938120736@nixpkgs.nixlore.dev>
-References: <185067@nixpkgs.nixlore.dev> <185067.rc938120736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dino: add tests
+Date: Fri, 05 Aug 2022 05:47:57 +0000
+Message-ID: <185173.rc938463714@nixpkgs.nixlore.dev>
+In-Reply-To: <185173.rc938458433@nixpkgs.nixlore.dev>
+References: <185173@nixpkgs.nixlore.dev> <185173.rc938458433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185067#discussion_r938463347
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185173#discussion_r938463714
+X-GitHub-Login: bezmuth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-> @@ -124,12 +125,29 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+> @@ -73,6 +73,26 @@ stdenv.mkDerivation rec {
 > [...]
-> +
->  # Asks the currently running systemd instance via dbus which units are active.
->  # Returns a hash where the key is the name of each unit and the value a hash
->  # of load, state, substate.
->  sub get_active_units {
-> -    my $mgr = Net::DBus->system->get_service("org.freedesktop.systemd1")->get_object("/org/freedesktop/systemd1");
-> -    my $units = $mgr->ListUnitsByPatterns([], []);
-> +    my $units = busctl_call_systemd1_mgr("ListUnitsByPatterns", "asas", 0, 0)->{data}->[0];
+> +  echo "================= Running built tests ================="
+> +  set -x
+> +  ./xmpp-vala-test
+> +  TEST1=$?
+> +  ./signal-protocol-vala-test
+> +  TEST2=$?
+> +  set +x
+> +  if [ $TEST1 != 0 ] && [ $TEST2 != 0 ]; then
 
-Ah! Thanks for linking the docs.
+Yep, nice catch. Im pretty inexperinced with bash so this entire bit might be broken in various ways.
