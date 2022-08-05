@@ -1,38 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mold: 1.3.1 -> 1.4.0
-Date: Fri, 05 Aug 2022 13:07:03 +0000
-Message-ID: <185254.patch.2fe88023bcb5@nixpkgs.nixlore.dev>
-In-Reply-To: <185254@nixpkgs.nixlore.dev>
-References: <185254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-llvm-cov: init at 0.4.13
+Date: Fri, 05 Aug 2022 13:08:10 +0000
+Message-ID: <185183.rc938795208@nixpkgs.nixlore.dev>
+In-Reply-To: <185183.patch.9caa413254bc@nixpkgs.nixlore.dev>
+References: <185183@nixpkgs.nixlore.dev> <185183.patch.9caa413254bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185254/commits/2fe88023bcb56f89614fe63706df5218f29d0818
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185183#discussion_r938795208
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/mold/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "sha256-x1M1rvQXiNX1HUgBtCLJy2Pdkes8I0ucGpNSweT5Tfs=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-IOngZiyONbxPzpNdKE6UM9hlZcV4ZfKZdVPX9+vgqjI=";
+> +
+> +  meta = with lib; {
+> +    description = "Cargo llvm cov generates code coverage via llvm.";
 
-diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
-index 00079c82c39c..63a2fd581269 100644
---- a/pkgs/development/tools/mold/default.nix
-+++ b/pkgs/development/tools/mold/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mold";
--  version = "1.3.1";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "rui314";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-KSIbMKaLcVUM2k+WQ5V+kU/TUQQFWpsCBVs8TQW+3g4=";
-+    sha256 = "sha256-d1rSmDPiVHpYbDPWQKkDhcJJklKlM1+vGdzvjICTT14=";
-   };
- 
-   buildInputs = [ zlib openssl ];
+To fix running the tests and to fix running `cargo llvm-cov` without a rustup toolchain installation:
+```suggestion
+{ lib, rustPlatform, fetchCrate, fetchFromGitHub, libllvm, makeBinaryWrapper }:
+
+rustPlatform.buildRustPackage rec {
+  pname = "cargo-llvm-cov";
+  version = "0.4.13";
+
+  # required because upstream does not keep a Cargo.lock file in their repository
+  # (and some of the files required for running the tests are not published to crates.io)
+  src = fetchFromGitHub {
+    owner = "taiki-e";
+    repo = "cargo-llvm-cov";
+    rev = "v${version}";
+    sha256 = "sha256-DfkBBPlJhxKeH6LZPAm3AQfqwNWTTSlxANUxMTGha28=";
+  };
+  srcCrate = fetchCrate {
+    inherit pname version;
+    sha256 = "sha256-x1M1rvQXiNX1HUgBtCLJy2Pdkes8I0ucGpNSweT5Tfs=";
+  };
+  prePatch = ''
+    cp ${srcCrate}/Cargo.lock .
+  '';
+
+  nativeBuildInputs = [ makeBinaryWrapper ];
+  buildInputs = [ libllvm ];
+
+  LLVM_COV = "${rustPlatform.rust.rustc.llvmPackages.llvm}/bin/llvm-cov";
+  LLVM_PROFDATA = "${rustPlatform.rust.rustc.llvmPackages.llvm}/bin/llvm-profdata"; 
+
+  postInstall = ''
+    wrapProgram $out/bin/cargo-llvm-cov \
+      --set LLVM_COV "${rustPlatform.rust.rustc.llvmPackages.llvm}/bin/llvm-cov" \
+      --set LLVM_PROFDATA "${rustPlatform.rust.rustc.llvmPackages.llvm}/bin/llvm-profdata"
+  '';
+
+  cargoSha256 = "sha256-IOngZiyONbxPzpNdKE6UM9hlZcV4ZfKZdVPX9+vgqjI=";
+
+  meta = with lib; {
+    description = "Cargo subcommand to gather source-based code coverage using LLVM";
+```
+(may not be the most elegant solution)
