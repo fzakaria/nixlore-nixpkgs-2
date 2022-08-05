@@ -1,24 +1,22 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] arrow-cpp: 8.0.0 -> 9.0.0
-Date: Fri, 05 Aug 2022 05:18:12 +0000
-Message-ID: <185124.rc938449489@nixpkgs.nixlore.dev>
-In-Reply-To: <185124.rc937730360@nixpkgs.nixlore.dev>
-References: <185124@nixpkgs.nixlore.dev> <185124.rc937730360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] criu: 3.15 -> 3.17.1
+Date: Fri, 05 Aug 2022 05:19:00 +0000
+Message-ID: <185177.rc938449812@nixpkgs.nixlore.dev>
+In-Reply-To: <185177@nixpkgs.nixlore.dev>
+References: <185177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185124#discussion_r938449489
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185177#discussion_r938449812
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
-> @@ -83,6 +83,10 @@ buildPythonPackage rec {
->      export PYARROW_PARALLEL=$NIX_BUILD_CORES
->    '';
->  
-> +  # Builds the package twice: once for build_ext and once for bdist_wheel. This
-> +  # seems to be the only way to run the tests
-> +  setupPyBuildFlags = [ "--inplace" ];
+> diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
+> @@ -11,6 +11,7 @@
+>  , yajl
+>  , nixosTests
+>  , criu
+> +, protobufc
 
-The tests pass if I disable the darwin sandbox.
+Please move the crun changes to a separate commit.
