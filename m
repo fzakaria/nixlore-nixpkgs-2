@@ -1,60 +1,41 @@
-From: "Panadestein" <Panadestein@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot launch Nyxt 2.2.4 web browser
-Date: Fri, 05 Aug 2022 10:05:13 +0000
-Message-ID: <185219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.dddvb: 0.9.38-pre.4 -> 0.9.38-pre.6
+Date: Fri, 05 Aug 2022 10:08:46 +0000
+Message-ID: <185220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185219
-X-GitHub-Login: Panadestein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185220
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A fresh installation of Nyxt 2.2.4 crashes at startup, and throws a Lisp debugger.
+Update and apply patch to unbreak on 5.18+.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add nyxt to `environment.systemPackages`
-2. Launch nyxt from the command line
-3. The following error is thrown:
-    ```
-     $ nyxt --verbose
-    Arguments parsed: (VERBOSE T URLS NIL) and NIL
-    <INFO> [11:48:36] nyxt start.lisp (listen-or-query-socket) -
-    Listening to socket "/run/user/1000/nyxt/nyxt.socket".
-    Nyxt version 2.2.4
-    <DEBUG> [11:48:36] nyxt start.lisp (load-lisp unsafe-load) -
-    Lisp file "/home/loren/.config/nyxt/auto-config.lisp" does not exist.
-    <DEBUG> [11:48:36] nyxt start.lisp (load-lisp unsafe-load) -
-    Lisp file "/home/loren/.config/nyxt/init.lisp" does not exist.
-    <DEBUG> [11:48:36] nyxt gtk.lisp (ffi-initialize gtk-browser) -
-    Initializing GTK Interface
-    fatal error encountered in SBCL pid 794764 tid 794875:
-    SIGABRT received.
+###### Description of changes
 
-    Welcome to LDB, a low-level debugger for the Lisp runtime environment.
-    ldb>
-    ```
-### Expected behavior
-I expect Nyxt to open normally.
+###### Things done
 
-### Notify maintainers
-@nlewo
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.0, NixOS, 22.11 (Raccoon), 22.11pre397509.168d1c57890`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(loren): `""`
- - channels(root): `"nixos, nixos-unstable, unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/185219
+GitHub: https://github.com/NixOS/nixpkgs/pull/185220
+base-commit: ded4e0b5d01d93d5bef830f81992b3e2025c2868
