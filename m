@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_jetbrains.jdk:_openjdk11_(11.0.13-b1751.25)_?= =?utf-8?q?=E2=86=92_openjdk17_(17.0.3-b469.37)?=
-Date: Fri, 05 Aug 2022 14:36:47 +0000
-Message-ID: <183763.c1206528928@nixpkgs.nixlore.dev>
-In-Reply-To: <183763@nixpkgs.nixlore.dev>
-References: <183763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] czkawka: 4.1.0 -> 5.0.1
+Date: Fri, 05 Aug 2022 14:49:13 +0000
+Message-ID: <183607.r1063477415@nixpkgs.nixlore.dev>
+In-Reply-To: <183607@nixpkgs.nixlore.dev>
+References: <183607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183763#issuecomment-1206528928
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183607#pullrequestreview-1063477415
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done so, cherry-picked the "apdoptopenjdk: add 17.0.2" commit and change of bootstrap
+Approved.
+
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
