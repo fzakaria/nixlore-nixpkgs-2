@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] ferdi: Note CVE-2022-32320 in knownVulnerabilities
-Date: Fri, 05 Aug 2022 21:14:11 +0000
-Message-ID: <185304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ferdi: Note CVE-2022-32320 in knownVulnerabilities
+Date: Fri, 05 Aug 2022 21:14:12 +0000
+Message-ID: <185304.patch.60b88134af82@nixpkgs.nixlore.dev>
+In-Reply-To: <185304@nixpkgs.nixlore.dev>
+References: <185304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185304/commits/60b88134af8277fdfa01605ea853e76938f86a28
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #185195.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit ae36fbe7f946b2cef58c5b26ef602242c80ee654)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185304
-base-commit: 1e0fb22489c07287bf1e0ced80fa5a0bb5f9d446
+ .../networking/instant-messengers/ferdi/default.nix            | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/ferdi/default.nix b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
+index 90ab331426a0..ca2f82d186eb 100644
+--- a/pkgs/applications/networking/instant-messengers/ferdi/default.nix
++++ b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
+@@ -30,5 +30,8 @@ mkFranzDerivation' rec {
+     maintainers = with maintainers; [ davidtwco ma27 ];
+     platforms = [ "x86_64-linux" ];
+     hydraPlatforms = [ ];
++    knownVulnerabilities = [
++      "CVE-2022-32320"
++    ];
+   };
+ }
