@@ -1,36 +1,27 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [staging] cmake: 3.23.3 -> 3.24.0
-Date: Fri, 05 Aug 2022 18:33:32 +0000
-Message-ID: <185287.patch.b34a4df85742@nixpkgs.nixlore.dev>
-In-Reply-To: <185287@nixpkgs.nixlore.dev>
-References: <185287@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_zynaddsubfx:_3.0.5_=E2=86=92_3.0.6?=
+Date: Fri, 05 Aug 2022 18:33:58 +0000
+Message-ID: <185159.rc939096497@nixpkgs.nixlore.dev>
+In-Reply-To: <185159.patch.1c395dbabe0b@nixpkgs.nixlore.dev>
+References: <185159@nixpkgs.nixlore.dev> <185159.patch.1c395dbabe0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185287/commits/b34a4df857420eb045cde051d1d3e248bf8b02a6
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185159#discussion_r939096497
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/cmake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/zynaddsubfx/default.nix b/pkgs/applications/audio/zynaddsubfx/default.nix
+> @@ -50,20 +53,24 @@ let
+> [...]
+>      fetchSubmodules = true;
+> +    sha256 = "sha256-0siAx141DZx39facXWmKbsi0rHBNpobApTdey07EcXg=";
+>    };
+>  
+> +  outputs = [ "out" "doc" ];
+> +
+>    postPatch = ''
+> +    patchShebangs .
 
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index 7755bc996dfa..0bdc6514cf7e 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -37,11 +37,11 @@ stdenv.mkDerivation rec {
-     + lib.optionalString isBootstrap "-boot"
-     + lib.optionalString cursesUI "-cursesUI"
-     + lib.optionalString qt5UI "-qt5UI";
--  version = "3.23.3";
-+  version = "3.24.0";
- 
-   src = fetchurl {
-     url = "https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
--    sha256 = "sha256-Bv768K2UmJcktW9zMJPCYj9vhDVuW+uVWVf5zj7iiAk=";
-+    sha256 = "sha256-wrYffN7LFXbK0l+Rio9CuGhdiKgy/UtiueD6MukVplg=";
-   };
- 
-   patches = [
+Please be more specific
