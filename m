@@ -1,15 +1,25 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfs-ganesha: 4.0 -> 4.0.7
-Date: Fri, 05 Aug 2022 22:34:41 +0000
-Message-ID: <185311.c1207068200@nixpkgs.nixlore.dev>
-In-Reply-To: <185311@nixpkgs.nixlore.dev>
-References: <185311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mautrix-facebook: fixes
+Date: Fri, 05 Aug 2022 22:39:30 +0000
+Message-ID: <185280.rc939430588@nixpkgs.nixlore.dev>
+In-Reply-To: <185280.patch.6a270bd214e1@nixpkgs.nixlore.dev>
+References: <185280@nixpkgs.nixlore.dev> <185280.patch.6a270bd214e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185311#issuecomment-1207068200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185280#discussion_r939430588
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/nixos/modules/services/matrix/mautrix-facebook.nix b/nixos/modules/services/matrix/mautrix-facebook.nix
+> @@ -116,6 +122,8 @@ in {
+>    };
+>  
+>    config = mkIf cfg.enable {
+> +    users.groups.mautrix-facebook = {};
+> +
+>      users.users.mautrix-facebook = {
+>        group = "mautrix-facebook";
+
+How did this ever work, if the group was never added? It looks like the group has been set for a while, unless I'm missing something? (Or is it as simple as it just never worked?)
