@@ -1,45 +1,41 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "liketechnik" <liketechnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: streamline HA setup
-Date: Sat, 06 Aug 2022 13:48:40 +0000
-Message-ID: <185231.c1207218230@nixpkgs.nixlore.dev>
-In-Reply-To: <185231@nixpkgs.nixlore.dev>
-References: <185231@nixpkgs.nixlore.dev>
+Subject: [Question] enable additional/optional udisks modules
+Date: Sat, 06 Aug 2022 13:53:04 +0000
+Message-ID: <185414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185231#issuecomment-1207218230
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185414
+X-GitHub-Login: liketechnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notice CI errors on docs.
+### Describe the bug
 
-$ nix-shell
-$ nix-build nixos/release.nix -A manual.x86_64-linux
+udisks provides optional modules that allow additional filesystem specific functionality, such as [managing btrfs snapshots](http://storaged.org/doc/udisks2-api/latest/gdbus-org.freedesktop.UDisks2.Filesystem.BTRFS.html#gdbus-method-org-freedesktop-UDisks2-Filesystem-BTRFS.CreateSubvolume).
 
-![image](https://user-images.githubusercontent.com/5861043/183251899-26076994-a99d-4ed3-85bb-065fa30cc97f.png)
+Those modules need to be enabled [at build-time in via configure flags](https://github.com/storaged-project/udisks#autotools), which [currently is not the case](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/os-specific/linux/udisks/2-default.nix#L65-L72).
 
-> Usually this means that an option attribute that ends up in documentation (eg `default` or `description`) depends on the restricted module arguments `config` or `pkgs`.
+I'd wanted to try out the btrfs module for a personal toy project, but found out they were not enabled. I'm not sure if that is intended, i. e. if there are good reasons to leave the modules disabled, or if simply nobody cared so far.
 
-> Remove the references to restricted arguments (eg by escaping their antiquotations or adding a `defaultText`)
+### Steps To Reproduce
+*not applicable*
 
-By adding a `defaultText` attribute you can solve this problem.
+### Expected behavior
+*not applicable*
 
-Docs reference:
-* https://nixos.org/manual/nixos/unstable/#sec-writing-documentation
-* https://nixos.org/manual/nixpkgs/unstable/#chap-contributing
+### Screenshots
+If applicable, add screenshots to help explain your problem.
 
-By running: `./nixos/doc/manual/md-to-db.sh`
+### Additional context
+Add any other context about the problem here.
 
-It will update the file: `from_md/release-notes/rl-2211.section.xml`.
+### Notify maintainers
 
-With content:
-```
-      <listitem>
-        <para>
-          <literal>k3s</literal> supports <literal>clusterInit</literal>
-          option, and it is enabled by default, for servers.
-        </para>
-      </listitem>
-```
-The file `from_md/release-notes/rl-2211.section.xml` should be included in this PR.
+@JohnAZoidberg @jtojnar
+
+### Metadata
+*not relevant*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/185414
