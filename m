@@ -1,21 +1,27 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flatbuffers: 2.0.0 -> 2.0.6
-Date: Sat, 06 Aug 2022 05:55:49 +0000
-Message-ID: <182917.c1207154781@nixpkgs.nixlore.dev>
-In-Reply-To: <182917@nixpkgs.nixlore.dev>
-References: <182917@nixpkgs.nixlore.dev>
+Date: Sat, 06 Aug 2022 05:59:37 +0000
+Message-ID: <182917.rc939488815@nixpkgs.nixlore.dev>
+In-Reply-To: <182917.rc938640890@nixpkgs.nixlore.dev>
+References: <182917@nixpkgs.nixlore.dev> <182917.rc938640890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182917#issuecomment-1207154781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182917#discussion_r939488815
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it's bad that `tensorflow` is broken, but that has nothing to do with the contributor/maintainer that happens to update `flatbuffers`. It's completely unreasonable to ask PR authors or reviewers to build hundreds of packages on their personal machine just to make sure downstream derivations are not broken, and even more unreasonable to ask them to do maintenance of those derivations if something is broken.
+> diff --git a/pkgs/development/libraries/flatbuffers/default.nix b/pkgs/development/libraries/flatbuffers/default.nix
+> @@ -3,33 +3,30 @@
+> [...]
+> -    sha256 = "1zbf6bdpps8369r1ql00irxrp58jnalycc8jcapb8iqg654vlfz8";
+> +    sha256 = "sha256-0bJ0n/5yzj6lHXLKJzHUS0Bnlmys+X7pY/3LGapVh6k=";
+>    };
+>  
+> -  patches = [
+> -    # Pull patch pending upstream inclustion for gcc-12 support:
+> -    # https://github.com/google/flatbuffers/pull/6946
+> -    (fetchpatch {
 
-This didn't break any policy, neither. It can target master given the number of dependencies, as it is documented; and there is no requirement to always run `nipkgs-review` before merging, it's just a suggestion to help reviews when it is reasonable to run it on personal machines.
-
-The `master` branch is unstable, with the best effort to minimize breakage, but temporary breakage can and will occur sometimes.
-
-And it's completely ridiculous that a _patch_ release of `flatbuffers` can break `tensorflow`. That's on the Google devs, not nixpkgs contributors.
+Damn it, I keep forgetting to check for those unused inputs because the linter doesn't show any warnings (The ALE plugin in Vim runs `nix`). There should be some kind of tool support for this.
