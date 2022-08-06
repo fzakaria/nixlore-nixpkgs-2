@@ -1,12 +1,12 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] dotnet-sdk: 6.0.301 -> 6.0.400, refactor to streamline dotnet updates
-Date: Sat, 06 Aug 2022 21:23:11 +0000
-Message-ID: <181512.rc939576749@nixpkgs.nixlore.dev>
-In-Reply-To: <181512.rc937981213@nixpkgs.nixlore.dev>
-References: <181512@nixpkgs.nixlore.dev> <181512.rc937981213@nixpkgs.nixlore.dev>
+Date: Sat, 06 Aug 2022 21:26:11 +0000
+Message-ID: <181512.rc939576997@nixpkgs.nixlore.dev>
+In-Reply-To: <181512.rc937984458@nixpkgs.nixlore.dev>
+References: <181512@nixpkgs.nixlore.dev> <181512.rc937984458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181512#discussion_r939576749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181512#discussion_r939576997
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/compilers/dotnet/print-hashes.sh b/pkgs/development/compilers/dotnet/print-hashes.sh
 > @@ -46,11 +46,117 @@ platform_sources () {
 > [...]
-> +      };"
->      done
->      echo "    };"
->  }
->  
-> +sdk_packages () {
-> +    local version=$1
-> +    local pkgs=( \
+> +
+> +    local nuget_url="$(curl -f "https://api.nuget.org/v3/index.json" | jq --raw-output '.resources[] | select(."@type" == "PackageBaseAddress/3.0.0")."@id"')"
+> +
+> +    for pkg in "${pkgs[@]}"; do
+> +        local url hash
+> +        url="${nuget_url}${pkg,,}/${version,,}/${pkg,,}.${version,,}.nupkg"
+> +        hash="$(nix-prefetch-url "$url")"
+> +        echo "      (fetchNuGet { pname = \"${pkg}\"; version = \"${version}\"; sha256 = \"${hash}\"; })"
 
-> Unfortunately, I didn't find any canonical source of those internal packages. It would propably require delving deeply into the .NET source code to find a list of all the packages that can be added like that.
+I just brought it up for avoiding code repetition, and in case someone may use a custom version of the SDK, with the dependency packages being in a private nuget repo. This script would break, but `nuget-to-nix` can handle that just fine.
 
-Ah, alright. Considering we couldn't automatically generate it anyway this should be fine than.
-
-> I added some comments with explanations, let me know if its enough
-
-Definitely! I really appreciate the extensive documentation of this :)
+I don't think that's a blocking issue though, since we only package the official SDK.
