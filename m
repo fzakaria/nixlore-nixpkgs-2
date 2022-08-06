@@ -1,26 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-gvm: 22.6.1 -> 22.7.0
-Date: Sat, 06 Aug 2022 18:06:35 +0000
-Message-ID: <185445.c1207257220@nixpkgs.nixlore.dev>
-In-Reply-To: <185445@nixpkgs.nixlore.dev>
-References: <185445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] listmonk: init at 2.2.0
+Date: Sat, 06 Aug 2022 18:06:53 +0000
+Message-ID: <185320.rc939557306@nixpkgs.nixlore.dev>
+In-Reply-To: <185320.rc939554841@nixpkgs.nixlore.dev>
+References: <185320@nixpkgs.nixlore.dev> <185320.rc939554841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185445#issuecomment-1207257220
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185320#discussion_r939557306
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185445` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/mail/listmonk/frontend.nix b/pkgs/servers/mail/listmonk/frontend.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "knadh";
+> +    repo = "listmonk";
+> +    rev = "v${version}";
+> +    sha256 = import ./source-hash.nix;
+> +  };
+> +}
 
-  1 package failed to build:
-
-- faraday-agent-dispatcher
-
-  4 packages built:
-
-- gvm-tools (python310Packages.gvm-tools)
-- python310Packages.python-gvm
-- python39Packages.gvm-tools
-- python39Packages.python-gvm
+Done.
