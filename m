@@ -1,15 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] kitty: 0.25.1 -> 0.25.2
-Date: Thu, 04 Aug 2022 20:28:12 +0000
-Message-ID: <178590.merged.1659644892@nixpkgs.nixlore.dev>
-In-Reply-To: <178590@nixpkgs.nixlore.dev>
-References: <178590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] vsketch: init at 1.0.0-alpha.0
+Date: Sat, 06 Aug 2022 00:32:13 +0000
+Message-ID: <178901.rc939456910@nixpkgs.nixlore.dev>
+In-Reply-To: <178901.patch.24d624f6feb9@nixpkgs.nixlore.dev>
+References: <178901@nixpkgs.nixlore.dev> <178901.patch.24d624f6feb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178590
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178901#discussion_r939456910
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 2bba1180a1208fb1037f5bf7237622f7b64dd16a.
+> diff --git a/pkgs/applications/graphics/vpype/default.nix b/pkgs/applications/graphics/vpype/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    matplotlib glcontext moderngl pillow pyside2
+> +
+> +    poetry-core
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml --replace 'pnoise = "^0.1.0"' 'pnoise = "^0.2.0"'
+> +    substituteInPlace pyproject.toml --replace 'setuptools = "^51.0.0"' 'setuptools = "^61.0.0"'
+
+This dependency seems too constrained. Could it be loosened?
