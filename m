@@ -1,24 +1,17 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jax: 0.3.6 -> 0.3.16
-Date: Sat, 06 Aug 2022 17:45:12 +0000
-Message-ID: <183051.rc939555411@nixpkgs.nixlore.dev>
-In-Reply-To: <183051.rc930583779@nixpkgs.nixlore.dev>
-References: <183051@nixpkgs.nixlore.dev> <183051.rc930583779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatbuffers: 2.0.0 -> 2.0.6
+Date: Sat, 06 Aug 2022 20:26:21 +0000
+Message-ID: <182917.c1207278034@nixpkgs.nixlore.dev>
+In-Reply-To: <182917@nixpkgs.nixlore.dev>
+References: <182917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183051#discussion_r939555411
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182917#issuecomment-1207278034
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -165,14 +172,14 @@ let
->        # "com_github_googleapis_googleapis"
->        # "com_github_googlecloudplatform_google_cloud_cpp"
->        "com_github_grpc_grpc"
-> -      "com_google_protobuf"
-> +      # Fails with the error: /build/output/external/com_google_protobuf/BUILD.bazel:50:8: in cmd attribute of genrule rule @com_google_protobuf//:link_proto_files: $(PROTOBUF_INCLUDE_PATH) not defined
-> +      # "com_google_protobuf"
+> Well, it's bad that tensorflow is broken, but that has nothing to do with the contributor/maintainer that happens to update flatbuffers. It's completely unreasonable to ask PR authors or reviewers to build hundreds of packages on their personal machine just to make sure downstream derivations are not broken, and even more unreasonable to ask them to do maintenance of those derivations if something is broken.
 
-Thanks for the tips @uri-canva ! I'm not sure what changed, but after rebasing I was able to revert this diff (i.e. go back to using nixpkgs protobuf) without the above error.
+For a package with as many reverse transitive dependencies as flatbuffers it is reckless to target `master` without running nixpkgs-review. If running nixpkgs-review is too onerous, then one should target `staging` instead.
