@@ -1,41 +1,64 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: use apple_sdk_11_0
-Date: Sat, 06 Aug 2022 11:40:38 +0000
-Message-ID: <185408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: use apple_sdk_11_0
+Date: Sat, 06 Aug 2022 11:40:39 +0000
+Message-ID: <185408.patch.fb19fac60d48@nixpkgs.nixlore.dev>
+In-Reply-To: <185408@nixpkgs.nixlore.dev>
+References: <185408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185408/commits/fb19fac60d4865476b7578f8ca10e6f2bcebe528
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-use `apple_sdk_11_0` for both x86_64 and aarch64, removing the need to check for the existence of UserNotifications
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185408
-base-commit: 484d681ddd65aa615a84036ded0324c6ef2a9168
+ pkgs/applications/terminal-emulators/kitty/default.nix | 5 ++---
+ pkgs/top-level/all-packages.nix                        | 4 ++--
+ 2 files changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+index e818f4a71faa..157b2e9b58b7 100644
+--- a/pkgs/applications/terminal-emulators/kitty/default.nix
++++ b/pkgs/applications/terminal-emulators/kitty/default.nix
+@@ -6,13 +6,13 @@
+ , librsync
+ , installShellFiles
+ , dbus
+-, darwin
+ , Cocoa
+ , CoreGraphics
+ , Foundation
+ , IOKit
+ , Kernel
+ , OpenGL
++, UserNotifications
+ , libcanberra
+ , libicns
+ , libpng
+@@ -52,8 +52,7 @@ buildPythonApplication rec {
+     libpng
+     python3
+     zlib
+-  ] ++ lib.optionals (stdenv.isDarwin && (builtins.hasAttr "UserNotifications" darwin.apple_sdk.frameworks)) [
+-    darwin.apple_sdk.frameworks.UserNotifications
++    UserNotifications
+   ] ++ lib.optionals stdenv.isLinux [
+     fontconfig libunistring libcanberra libX11
+     libXrandr libXinerama libXcursor libxkbcommon libXi libXext
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 46efeea98205..ecefeb875e13 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1716,9 +1716,9 @@ with pkgs;
+ 
+   kermit-terminal = callPackage ../applications/terminal-emulators/kermit-terminal { };
+ 
+-  kitty = callPackage ../applications/terminal-emulators/kitty {
++  kitty = darwin.apple_sdk_11_0.callPackage ../applications/terminal-emulators/kitty {
+     harfbuzz = harfbuzz.override { withCoreText = stdenv.isDarwin; };
+-    inherit (darwin.apple_sdk.frameworks) Cocoa CoreGraphics Foundation IOKit Kernel OpenGL;
++    inherit (darwin.apple_sdk_11_0.frameworks) Cocoa CoreGraphics Foundation IOKit Kernel OpenGL UserNotifications;
+   };
+ 
+   kitty-themes  = callPackage ../misc/kitty-themes {};
