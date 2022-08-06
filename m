@@ -1,15 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gcc: fix Hydra builds for bootstrapTools.mips64el-linux-gnuabin32
-Date: Sat, 06 Aug 2022 20:44:45 +0000
-Message-ID: <185284.c1207280234@nixpkgs.nixlore.dev>
-In-Reply-To: <185284@nixpkgs.nixlore.dev>
-References: <185284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.zadnegoale: init at 0.6.5
+Date: Sat, 06 Aug 2022 20:49:09 +0000
+Message-ID: <185475.c1207280725@nixpkgs.nixlore.dev>
+In-Reply-To: <185475@nixpkgs.nixlore.dev>
+References: <185475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185284#issuecomment-1207280234
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185475#issuecomment-1207280725
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the `nix` binary in the example above needs to be built with https://github.com/NixOS/nix/pull/6456 (or else use `--disable-syscall-filters`).
+Result of `nixpkgs-review pr 185475` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.zadnegoale
+- python39Packages.zadnegoale
