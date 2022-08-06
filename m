@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracker-miners: add darwin support
-Date: Sat, 06 Aug 2022 22:09:59 +0000
-Message-ID: <185453.rc939580176@nixpkgs.nixlore.dev>
-In-Reply-To: <185453.rc939572408@nixpkgs.nixlore.dev>
-References: <185453@nixpkgs.nixlore.dev> <185453.rc939572408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.asyncwhois: 1.0.0 -> 1.0.1
+Date: Sat, 06 Aug 2022 22:14:05 +0000
+Message-ID: <185451.merged.1659824045@nixpkgs.nixlore.dev>
+In-Reply-To: <185451@nixpkgs.nixlore.dev>
+References: <185451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185453#discussion_r939580176
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185451
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/totem-pl-parser/default.nix b/pkgs/development/libraries/totem-pl-parser/default.nix
-> @@ -25,11 +25,15 @@ stdenv.mkDerivation rec {
->      "-Dintrospection=false"
->    ];
->  
-> +  postPatch = lib.optionalString stdenv.isDarwin ''
-> +    sed -i "s/,--version-script,.*$/'/" plparse/meson.build
-
-Could you please put the comment just above the `sed` line so that if we add more replacements, it is clear what it belongs to?
+Merged into master as 7b889b640815855f4dc5dcae24eeed177c784ec6.
