@@ -1,17 +1,15 @@
-From: "mpapamanz" <mpapamanz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FR: oci-containers.nix should fetch latest version of a container when :latest tag is selected
-Date: Fri, 05 Aug 2022 19:13:10 +0000
-Message-ID: <172765.c1206780199@nixpkgs.nixlore.dev>
-In-Reply-To: <172765@nixpkgs.nixlore.dev>
-References: <172765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatbuffers: remove version 1.12
+Date: Sat, 06 Aug 2022 11:31:22 +0000
+Message-ID: <172654.c1207198695@nixpkgs.nixlore.dev>
+In-Reply-To: <172654@nixpkgs.nixlore.dev>
+References: <172654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172765#issuecomment-1206780199
-X-GitHub-Login: mpapamanz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172654#issuecomment-1207198695
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed it seems it does the trick! Thank you Nick!
-
-Should this be added to the documentation? (Happy to take care of it in case)
+@samuela we could revive/revert this PR for tensorflow.
