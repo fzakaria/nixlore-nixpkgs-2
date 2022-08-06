@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.14.51 -> 0.14.53
-Date: Sat, 06 Aug 2022 16:03:52 +0000
-Message-ID: <185227.merged.1659801832@nixpkgs.nixlore.dev>
-In-Reply-To: <185227@nixpkgs.nixlore.dev>
-References: <185227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-setuptools: 63.2.2 -> 63.4.0
+Date: Sat, 06 Aug 2022 16:22:46 +0000
+Message-ID: <185367.r1064323086@nixpkgs.nixlore.dev>
+In-Reply-To: <185367@nixpkgs.nixlore.dev>
+References: <185367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185227
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185367#pullrequestreview-1064323086
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 872580ae90cbae539676cb26dd3fc9035ba14f21.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
