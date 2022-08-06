@@ -1,20 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyskyqremote: 0.3.12 -> 0.3.14
-Date: Sat, 06 Aug 2022 17:34:04 +0000
-Message-ID: <185436.c1207252388@nixpkgs.nixlore.dev>
-In-Reply-To: <185436@nixpkgs.nixlore.dev>
-References: <185436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpanel: init at 1.0.alpha1
+Date: Sat, 06 Aug 2022 17:35:27 +0000
+Message-ID: <185416.rc939554460@nixpkgs.nixlore.dev>
+In-Reply-To: <185416.patch.9d0fd85b52d5@nixpkgs.nixlore.dev>
+References: <185416@nixpkgs.nixlore.dev> <185416.patch.9d0fd85b52d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185436#issuecomment-1207252388
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185416#discussion_r939554460
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185436` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libpanel/default.nix b/pkgs/development/libraries/libpanel/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    owner = "GNOME";
+> +    repo = pname;
+> +    rev = version;
+> +    hash = "sha256-jN+NIJxvrAtuH8DN/pdWEmy+/BfXR7Cw2X/MBbLlT/s=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    # cmake
 
-  2 packages built:
-
-- python310Packages.pyskyqremote
-- python39Packages.pyskyqremote
+```suggestion
+```
