@@ -1,13 +1,13 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gotags: reinit at 1.4.1
-Date: Sat, 06 Aug 2022 00:26:35 +0000
-Message-ID: <184562.rc939456008@nixpkgs.nixlore.dev>
+Date: Sat, 06 Aug 2022 12:38:39 +0000
+Message-ID: <184562.rc939524222@nixpkgs.nixlore.dev>
 In-Reply-To: <184562.rc939106197@nixpkgs.nixlore.dev>
 References: <184562@nixpkgs.nixlore.dev> <184562.rc939106197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184562#discussion_r939456008
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184562#discussion_r939524222
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "ctags-compatible tag generator for Go";
 > +    homepage = "https://${goPackagePath}";
 
-happy to move `goPackagePath` down, but is it critical that we repeat ourselves?
+Yes, meta.homepage should be clickable to make reviewer lives easier.
