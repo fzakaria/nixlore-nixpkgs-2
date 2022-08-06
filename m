@@ -1,15 +1,15 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_sile:_0.13.3_=E2=86=92_0.14.1?=
-Date: Sat, 06 Aug 2022 18:34:40 +0000
-Message-ID: <185330.c1207261360@nixpkgs.nixlore.dev>
-In-Reply-To: <185330@nixpkgs.nixlore.dev>
-References: <185330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.05] nixos/proxmox-image: fix broken build
+Date: Sat, 06 Aug 2022 18:34:54 +0000
+Message-ID: <185440.c1207261394@nixpkgs.nixlore.dev>
+In-Reply-To: <185440@nixpkgs.nixlore.dev>
+References: <185440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185330#issuecomment-1207261360
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185440#issuecomment-1207261394
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Several other bits and bobs have cropped up, a patch release won't be far off.
+I wasn't sure if anyone would take issue with that. So I went with the most pedantic interpretation of the "backporting changes" section of CONTRIBUTING.md and picked only the commit that fixed the issue, and nothing more. If adding that commit is fine, I'll do it. Would be nice to have proxmox images for 22.05 available on Hydra.
