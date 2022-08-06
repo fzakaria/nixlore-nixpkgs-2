@@ -1,37 +1,45 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/filesystems: skip fsck for more filesystems
-Date: Sat, 06 Aug 2022 13:29:00 +0000
-Message-ID: <185413.patch.dd80fa1e9bed@nixpkgs.nixlore.dev>
-In-Reply-To: <185413@nixpkgs.nixlore.dev>
-References: <185413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: streamline HA setup
+Date: Sat, 06 Aug 2022 13:48:40 +0000
+Message-ID: <185231.c1207218230@nixpkgs.nixlore.dev>
+In-Reply-To: <185231@nixpkgs.nixlore.dev>
+References: <185231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185413/commits/dd80fa1e9bed5af95fe2a02109f1852d447c9471
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185231#issuecomment-1207218230
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit prevents warning messages like
-```
-systemd-fstab-generator: Checking was requested for "/path/to/device", but it is not a device.
-```
-in `dmesg` when one of the filesystems 9p, cifs, prl_fs or vmhgfs is added to the list of `fileSystems`.
-This happens because the generated /etc/fstab entry contains a non-zero fsck pass number, which doesn't make sense for these filesystems.
----
- nixos/modules/tasks/filesystems.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Notice CI errors on docs.
 
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index c1e96e7aede7..318740a44f4a 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -279,7 +279,7 @@ in
- 
-     environment.etc.fstab.text =
-       let
--        fsToSkipCheck = [ "none" "bindfs" "btrfs" "zfs" "tmpfs" "nfs" "vboxsf" "glusterfs" "apfs" ];
-+        fsToSkipCheck = [ "none" "bindfs" "btrfs" "zfs" "tmpfs" "nfs" "vboxsf" "glusterfs" "apfs" "9p" "cifs" "prl_fs" "vmhgfs" ];
-         isBindMount = fs: builtins.elem "bind" fs.options;
-         skipCheck = fs: fs.noCheck || fs.device == "none" || builtins.elem fs.fsType fsToSkipCheck || isBindMount fs;
-         # https://wiki.archlinux.org/index.php/fstab#Filepath_spaces
+$ nix-shell
+$ nix-build nixos/release.nix -A manual.x86_64-linux
+
+![image](https://user-images.githubusercontent.com/5861043/183251899-26076994-a99d-4ed3-85bb-065fa30cc97f.png)
+
+> Usually this means that an option attribute that ends up in documentation (eg `default` or `description`) depends on the restricted module arguments `config` or `pkgs`.
+
+> Remove the references to restricted arguments (eg by escaping their antiquotations or adding a `defaultText`)
+
+By adding a `defaultText` attribute you can solve this problem.
+
+Docs reference:
+* https://nixos.org/manual/nixos/unstable/#sec-writing-documentation
+* https://nixos.org/manual/nixpkgs/unstable/#chap-contributing
+
+By running: `./nixos/doc/manual/md-to-db.sh`
+
+It will update the file: `from_md/release-notes/rl-2211.section.xml`.
+
+With content:
+```
+      <listitem>
+        <para>
+          <literal>k3s</literal> supports <literal>clusterInit</literal>
+          option, and it is enabled by default, for servers.
+        </para>
+      </listitem>
+```
+The file `from_md/release-notes/rl-2211.section.xml` should be included in this PR.
