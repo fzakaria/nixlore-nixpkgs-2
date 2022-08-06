@@ -1,15 +1,19 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2021-44228 (Apache log4j) tracking issue
-Date: Wed, 27 Jul 2022 19:13:05 +0000
-Message-ID: <150288.closed.1658949185@nixpkgs.nixlore.dev>
-In-Reply-To: <150288@nixpkgs.nixlore.dev>
-References: <150288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/81] treewide: Default openssl version to 3.0
+Date: Sat, 06 Aug 2022 22:25:55 +0000
+Message-ID: <150093.r1064353281@nixpkgs.nixlore.dev>
+In-Reply-To: <150093@nixpkgs.nixlore.dev>
+References: <150093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150288
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150093#pullrequestreview-1064353281
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+perlPackages changes LGTM
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
