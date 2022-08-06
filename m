@@ -1,43 +1,62 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wezterm: use apple_sdk_11_0
-Date: Sat, 06 Aug 2022 10:24:02 +0000
-Message-ID: <185403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wezterm: use apple_sdk_11_0
+Date: Sat, 06 Aug 2022 10:24:03 +0000
+Message-ID: <185403.patch.08ccdcbc9c6c@nixpkgs.nixlore.dev>
+In-Reply-To: <185403@nixpkgs.nixlore.dev>
+References: <185403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185403/commits/08ccdcbc9c6cbfa5b88ddb65d0a3c51a627a54b2
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-supersedes #180311
-
-fix build on darwin by using a newer apple sdk
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185403
-base-commit: 87de89e23b7ba5210ab27ecbbdf706b6a3967b21
+ pkgs/applications/terminal-emulators/wezterm/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                          | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+index 4fed03db0dd0..7a39a487e5f8 100644
+--- a/pkgs/applications/terminal-emulators/wezterm/default.nix
++++ b/pkgs/applications/terminal-emulators/wezterm/default.nix
+@@ -22,6 +22,7 @@
+ , Cocoa
+ , Foundation
+ , libiconv
++, UserNotifications
+ , nixosTests
+ , runCommand
+ }:
+@@ -71,6 +72,7 @@ rustPlatform.buildRustPackage rec {
+     CoreGraphics
+     Foundation
+     libiconv
++    UserNotifications
+   ];
+ 
+   postInstall = ''
+@@ -119,7 +121,5 @@ rustPlatform.buildRustPackage rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ SuperSandro2000 ];
+     platforms = platforms.unix;
+-    # Fails on missing UserNotifications framework while linking
+-    broken = stdenv.isDarwin;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a8d8fec0b5f8..46efeea98205 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1788,8 +1788,8 @@ with pkgs;
+ 
+   wayst = callPackage ../applications/terminal-emulators/wayst { };
+ 
+-  wezterm = callPackage ../applications/terminal-emulators/wezterm {
+-    inherit (darwin.apple_sdk.frameworks) Cocoa CoreGraphics Foundation;
++  wezterm = darwin.apple_sdk_11_0.callPackage ../applications/terminal-emulators/wezterm {
++    inherit (darwin.apple_sdk_11_0.frameworks) Cocoa CoreGraphics Foundation UserNotifications;
+   };
+ 
+   x3270 = callPackage ../applications/terminal-emulators/x3270 { };
