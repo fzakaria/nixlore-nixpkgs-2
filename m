@@ -1,36 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] listmonk: init at 2.2.0
-Date: Sat, 06 Aug 2022 17:37:21 +0000
-Message-ID: <185320.rc939554683@nixpkgs.nixlore.dev>
+Date: Sat, 06 Aug 2022 17:37:50 +0000
+Message-ID: <185320.rc939554714@nixpkgs.nixlore.dev>
 In-Reply-To: <185320.patch.b6fcfe826ce8@nixpkgs.nixlore.dev>
 References: <185320@nixpkgs.nixlore.dev> <185320.patch.b6fcfe826ce8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185320#discussion_r939554683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185320#discussion_r939554714
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/listmonk/stuffbin.nix b/pkgs/servers/mail/listmonk/stuffbin.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/servers/mail/listmonk/frontend.nix b/pkgs/servers/mail/listmonk/frontend.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
+> +  doDist = false;
 > +
 > +  src = fetchFromGitHub {
 > +    owner = "knadh";
-> +    repo = "stuffbin";
+> +    repo = "listmonk";
 > +    rev = "v${version}";
-> +    sha256 = "sha256-M72xNh7bKUMLzA+M8bJB++kJ5KCrkboQm1v8BasP3Yo=";
+> +    sha256 = import ./source-hash.nix;
 > +  };
 
 ```suggestion
-  src = fetchFromGitHub {
-    owner = "knadh";
-    repo = "stuffbin";
-    rev = "v${version}";
-    sha256 = "sha256-M72xNh7bKUMLzA+M8bJB++kJ5KCrkboQm1v8BasP3Yo=";
-  };
-
-  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
 ```
