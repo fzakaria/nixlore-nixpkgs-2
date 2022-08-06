@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "phfroidmont" <phfroidmont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.h5netcdf: 1.0.1 -> 1.0.2
-Date: Sat, 06 Aug 2022 21:34:11 +0000
-Message-ID: <184970.merged.1659821651@nixpkgs.nixlore.dev>
-In-Reply-To: <184970@nixpkgs.nixlore.dev>
-References: <184970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/patroni: init
+Date: Sat, 06 Aug 2022 22:33:21 +0000
+Message-ID: <185039.c1207292467@nixpkgs.nixlore.dev>
+In-Reply-To: <185039@nixpkgs.nixlore.dev>
+References: <185039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184970
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185039#issuecomment-1207292467
+X-GitHub-Login: phfroidmont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0431301f249a27cdd2f895d446f3395b7789c941.
+I added myself as maintainer if that's alright.
+Since I'm going to use this in production I have to do the work anyway.
