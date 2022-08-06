@@ -1,32 +1,22 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pythonefl: does not install egg
-Date: Sat, 06 Aug 2022 19:14:07 +0000
-Message-ID: <185458.patch.31e72785ec9c@nixpkgs.nixlore.dev>
-In-Reply-To: <185458@nixpkgs.nixlore.dev>
-References: <185458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{cryptolyzer,cryptoparser}: init at {0.8.1,0.8.0}
+Date: Sat, 06 Aug 2022 19:14:49 +0000
+Message-ID: <185456.c1207267494@nixpkgs.nixlore.dev>
+In-Reply-To: <185456@nixpkgs.nixlore.dev>
+References: <185456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185458/commits/31e72785ec9cda74c5c0d926cf274c2c58693841
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185456#issuecomment-1207267494
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the egg, econnman does not find the modules efl and elementary
----
- pkgs/development/python-modules/python-efl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 185456` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/python-efl/default.nix b/pkgs/development/python-modules/python-efl/default.nix
-index 01ce4bc1260c..beca9b848944 100644
---- a/pkgs/development/python-modules/python-efl/default.nix
-+++ b/pkgs/development/python-modules/python-efl/default.nix
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-   '';
- 
-   installPhase = ''
--    ${python.interpreter} setup.py install --prefix=$out
-+    ${python.interpreter} setup.py install --prefix=$out --single-version-externally-managed
-   '';
- 
-   doCheck = false;
+  4 packages built:
+
+- python310Packages.cryptolyzer
+- python310Packages.cryptoparser
+- python39Packages.cryptolyzer
+- python39Packages.cryptoparser
