@@ -1,15 +1,15 @@
-From: "cigrainger" <cigrainger@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zenbones.nvim
-Date: Sat, 06 Aug 2022 07:16:38 +0000
-Message-ID: <185380.c1207165089@nixpkgs.nixlore.dev>
-In-Reply-To: <185380@nixpkgs.nixlore.dev>
-References: <185380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinegrow: don't auto update
+Date: Sat, 06 Aug 2022 07:20:56 +0000
+Message-ID: <185378.merged.1659770456@nixpkgs.nixlore.dev>
+In-Reply-To: <185378@nixpkgs.nixlore.dev>
+References: <185378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185380#issuecomment-1207165089
-X-GitHub-Login: cigrainger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185378
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay appears I just needed to add `buildInputs = [ pkgs.neovim ];`. 🤦  I'll open a PR.
+Merged into master as 6205cd64ddcc771f317cd3f400b31d1964041ac2.
