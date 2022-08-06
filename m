@@ -1,41 +1,73 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.{cryptolyzer,cryptoparser}: init at {0.8.1,0.8.0}
-Date: Sat, 06 Aug 2022 19:10:19 +0000
-Message-ID: <185456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cryptoparser: init at 0.8.0
+Date: Sat, 06 Aug 2022 19:10:20 +0000
+Message-ID: <185456.patch.31bf0a452313@nixpkgs.nixlore.dev>
+In-Reply-To: <185456@nixpkgs.nixlore.dev>
+References: <185456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185456/commits/31bf0a4523132b5f55edb2cfb2a22237bdac3480
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-- [python3Packages.cryptoparser: init at 0.8.0](https://github.com/NixOS/nixpkgs/commit/4e94825dd2c12e4e47f210d6885f2d47d6a8fe21)
-- [python3Packages.cryptolyzer: init at 0.8.1](https://github.com/NixOS/nixpkgs/commit/b8e47201f8b3d2a35858f9af72de7d8e515a1557)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185456
-base-commit: a5c16df3617f7dbf214abf1fd7838f0c744fcc65
+ .../python-modules/cryptoparser/default.nix   | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cryptoparser/default.nix
+
+diff --git a/pkgs/development/python-modules/cryptoparser/default.nix b/pkgs/development/python-modules/cryptoparser/default.nix
+new file mode 100644
+index 000000000000..cfac7f20376e
+--- /dev/null
++++ b/pkgs/development/python-modules/cryptoparser/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, attrs
++, six
++, asn1crypto
++, python-dateutil
++}:
++
++buildPythonPackage rec {
++  pname = "cryptoparser";
++  version = "0.8.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-kJg8d1PoGIC0feefbJM8oyXcRyMGdg1wWkQUl/nSNCo=";
++  };
++
++  propagatedBuildInputs = [
++    attrs
++    six
++    asn1crypto
++    python-dateutil
++  ];
++
++  pythonImportsCheck = [ "cryptoparser" ];
++
++  meta = with lib; {
++    description = "Fast and flexible security protocol parser and generator";
++    homepage = "https://gitlab.com/coroner/cryptoparser";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ kranzes ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 850006795bca..c74039731bfb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2027,6 +2027,8 @@ in {
+     inherit (pkgs.darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  cryptoparser = callPackage ../development/python-modules/cryptoparser { };
++
+   crytic-compile = callPackage ../development/python-modules/crytic-compile { };
+ 
+   csrmesh  = callPackage ../development/python-modules/csrmesh { };
