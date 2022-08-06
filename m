@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: 22.06.0 -> 22.08.0
-Date: Sat, 06 Aug 2022 12:47:25 +0000
-Message-ID: <184461.merged.1659790045@nixpkgs.nixlore.dev>
-In-Reply-To: <184461@nixpkgs.nixlore.dev>
-References: <184461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanata: 1.0.5 -> 1.0.6
+Date: Sat, 06 Aug 2022 13:07:44 +0000
+Message-ID: <184522.merged.1659791264@nixpkgs.nixlore.dev>
+In-Reply-To: <184522@nixpkgs.nixlore.dev>
+References: <184522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184461
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184522
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8c7c5d43f2780465f560e6722edc10884eab9f5.
+Merged into master as b6d45f1448793e937a81c5d72967b83a23a088e0.
