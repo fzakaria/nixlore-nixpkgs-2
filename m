@@ -1,25 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] instaloader: init at 4.9.2
-Date: Fri, 05 Aug 2022 17:52:04 +0000
-Message-ID: <180851.rc939042183@nixpkgs.nixlore.dev>
-In-Reply-To: <180851.patch.52642acac01c@nixpkgs.nixlore.dev>
-References: <180851@nixpkgs.nixlore.dev> <180851.patch.52642acac01c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] streamlink: 3.2.0 -> 5.0.1; pythonPackages.versioningit: init at 2.0.1
+Date: Sat, 06 Aug 2022 00:10:51 +0000
+Message-ID: <180910.r1064239534@nixpkgs.nixlore.dev>
+In-Reply-To: <180910@nixpkgs.nixlore.dev>
+References: <180910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180851#discussion_r939042183
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180910#pullrequestreview-1064239534
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -32273,6 +32273,8 @@ with pkgs;
->  
->    ideogram = callPackage ../applications/graphics/ideogram { };
->  
-> +  instaloader = with python3Packages; toPythonApplication instaloader;
+Approved.
 
-```suggestion
-  instaloader = python3Packages.toPythonApplication (callPackage ../tools/misc/instaloader { });
-;
-```
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
