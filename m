@@ -1,15 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gimp needs a more recent cairo or green fringe will appear on text
-Date: Sat, 06 Aug 2022 08:58:26 +0000
-Message-ID: <185385.c1207178075@nixpkgs.nixlore.dev>
-In-Reply-To: <185385@nixpkgs.nixlore.dev>
-References: <185385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vyper: 0.3.3 -> 0.3.5
+Date: Sat, 06 Aug 2022 08:59:40 +0000
+Message-ID: <185390.c1207178211@nixpkgs.nixlore.dev>
+In-Reply-To: <185390@nixpkgs.nixlore.dev>
+References: <185390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185385#issuecomment-1207178075
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185390#issuecomment-1207178211
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at https://repology.org/project/cairo/versions no distributions ship 1.18 yet. I wonder why. Is it an API-breaking release?
+Result of `nixpkgs-review pr 185390` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- vyper (python310Packages.vyper)
+- python39Packages.vyper
