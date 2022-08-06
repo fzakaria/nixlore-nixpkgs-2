@@ -1,44 +1,54 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cloudcompare: 2.12.1 -> 2.12.4
-Date: Sat, 06 Aug 2022 19:36:45 +0000
-Message-ID: <185461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cloudcompare: 2.12.1 -> 2.12.4
+Date: Sat, 06 Aug 2022 19:36:46 +0000
+Message-ID: <185461.patch.940adc38beab@nixpkgs.nixlore.dev>
+In-Reply-To: <185461@nixpkgs.nixlore.dev>
+References: <185461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185461/commits/940adc38beabf73fc166720f83b124701da52706
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update CloudCompare to the latest version.
-
-This also removes PDAL 2.3, which was kept specifically to open LAS files in previous versions. New CloudCompare versions are compatible with new PDAL versions and LAS file reading still works properly, so the old PDAL is no longer necessary.
-
-Obsoletes #174874
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185461
-base-commit: b7ec30b4335d1cc0df7edcbfd3ccc441b8799554
+ pkgs/applications/graphics/cloudcompare/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                     | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/graphics/cloudcompare/default.nix b/pkgs/applications/graphics/cloudcompare/default.nix
+index acbf572cb41d..9b3a22f8b4e6 100644
+--- a/pkgs/applications/graphics/cloudcompare/default.nix
++++ b/pkgs/applications/graphics/cloudcompare/default.nix
+@@ -23,13 +23,13 @@
+ 
+ mkDerivation rec {
+   pname = "cloudcompare";
+-  version = "2.12.1";
++  version = "2.12.4";
+ 
+   src = fetchFromGitHub {
+     owner = "CloudCompare";
+     repo = "CloudCompare";
+     rev = "v${version}";
+-    sha256 = "sha256-gX07Km+DNnsz5eDAC2RueMHjmIfQvgGnNOujZ/yM/vE=";
++    sha256 = "sha256-rQ9/vS/fyRWGBL4UGPNSeeNsDtnRHEp9NCViBtu/QEs=";
+     fetchSubmodules = true;
+   };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6e2c1fd01cc6..6e9b94d4f5c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15660,9 +15660,7 @@ with pkgs;
+ 
+   cloud-nuke = callPackage ../development/tools/cloud-nuke { };
+ 
+-  cloudcompare = libsForQt5.callPackage ../applications/graphics/cloudcompare {
+-    pdal = pdal_2_3;
+-  };
++  cloudcompare = libsForQt5.callPackage ../applications/graphics/cloudcompare { };
+ 
+   cloudflare-warp = callPackage ../tools/networking/cloudflare-warp { };
+ 
