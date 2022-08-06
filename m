@@ -1,43 +1,27 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update default.nix
-Date: Sat, 06 Aug 2022 03:13:06 +0000
-Message-ID: <185348.patch.9355d277a55f@nixpkgs.nixlore.dev>
-In-Reply-To: <185348@nixpkgs.nixlore.dev>
-References: <185348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-basicauth: init at 0.2.0
+Date: Sat, 06 Aug 2022 03:15:15 +0000
+Message-ID: <185090.rc939473380@nixpkgs.nixlore.dev>
+In-Reply-To: <185090.patch.5094590ad5d9@nixpkgs.nixlore.dev>
+References: <185090@nixpkgs.nixlore.dev> <185090.patch.5094590ad5d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185348/commits/9355d277a55f6ef3b802deecb010befa9592b581
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185090#discussion_r939473380
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ptex/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/development/python-modules/flask-basicauth/default.nix b/pkgs/development/python-modules/flask-basicauth/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    owner = "jpvanhal";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-han0OjMI1XmuWKHGVpk+xZB+/+cpV1I+659zOG3hcPY=";
+> +  };
+> +
+> +  patches = [
+> +    (fetchpatch {
 
-diff --git a/pkgs/development/libraries/ptex/default.nix b/pkgs/development/libraries/ptex/default.nix
-index 3d608c76fabd..a5827fe188c5 100644
---- a/pkgs/development/libraries/ptex/default.nix
-+++ b/pkgs/development/libraries/ptex/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, zlib, cmake, pkg-config }:
-+{ lib, stdenv, fetchFromGitHub, zlib, cmake }:
- 
- stdenv.mkDerivation rec
- {
-@@ -15,13 +15,7 @@ stdenv.mkDerivation rec
-   outputs = [ "bin" "dev" "out" "lib" ];
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ zlib pkg-config ];
--
--  # Can be removed in the next release
--  # https://github.com/wdas/ptex/pull/42
--  patchPhase = ''
--    echo v${version} >version
--  '';
-+  buildInputs = [ zlib ];
- 
-   meta = with lib; {
-     description = "Per-Face Texture Mapping for Production Rendering";
+For future maintenance, do you mind adding a quick comment why the patch is necessary, when it may be removed?
