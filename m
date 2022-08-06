@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] portunus: init at 1.1.0-beta.2, nixos/portunus: init
-Date: Sat, 06 Aug 2022 16:49:42 +0000
-Message-ID: <182382.r1064324202@nixpkgs.nixlore.dev>
-In-Reply-To: <182382@nixpkgs.nixlore.dev>
-References: <182382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grpc: 1.47.0 -> 1.48.0
+Date: Sat, 06 Aug 2022 20:29:35 +0000
+Message-ID: <182157.c1207278399@nixpkgs.nixlore.dev>
+In-Reply-To: <182157@nixpkgs.nixlore.dev>
+References: <182157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182382#pullrequestreview-1064324202
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182157#issuecomment-1207278399
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This looks like really cool software. I hope I can find some time to play with it.
-
-From a quick glance everything looks fine except one little nitpick, if you don't mind.
+@marsam Thanks for all the work that you do! I'm sorry to hear about your health, and best wishes for a swift recovery!
