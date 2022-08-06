@@ -1,30 +1,27 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pyvips: add anthonyroussel as maintainer
-Date: Sat, 06 Aug 2022 12:23:47 +0000
-Message-ID: <185411.patch.db47ade9dad7@nixpkgs.nixlore.dev>
-In-Reply-To: <185411@nixpkgs.nixlore.dev>
-References: <185411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcoro: 0.4.0 -> 0.6.0
+Date: Sat, 06 Aug 2022 12:31:23 +0000
+Message-ID: <185191.rc939523543@nixpkgs.nixlore.dev>
+In-Reply-To: <185191.rc939033533@nixpkgs.nixlore.dev>
+References: <185191@nixpkgs.nixlore.dev> <185191.rc939033533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185411/commits/db47ade9dad76279c093c9ca1277d61b0027531a
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185191#discussion_r939523543
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvips/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/qcoro/default.nix b/pkgs/development/libraries/qcoro/default.nix
+> @@ -2,29 +2,33 @@
+> [...]
+> +    sha256 = "sha256-6kRWBzspwsO0Q6/8gQUr69DJjmkPa3lWrKTmSgVn6V4=";
+>    };
+>  
+>    outputs = [ "out" "dev" ];
+>  
+>    nativeBuildInputs = [
+>      cmake
+> +    gcc11
 
-diff --git a/pkgs/development/python-modules/pyvips/default.nix b/pkgs/development/python-modules/pyvips/default.nix
-index 08ddb90b4494..b9101e9888b3 100644
---- a/pkgs/development/python-modules/pyvips/default.nix
-+++ b/pkgs/development/python-modules/pyvips/default.nix
-@@ -42,6 +42,6 @@ buildPythonPackage rec {
-     description = "A python wrapper for libvips";
-     homepage = "https://github.com/libvips/pyvips";
-     license = licenses.mit;
--    maintainers = with maintainers; [ ccellado ];
-+    maintainers = with maintainers; [ ccellado anthonyroussel ];
-   };
- }
+qt5 now works with stdenv.mkDerivation and should be used all the time. I am not sure if it works with gcc11Stdenv. Can you please try it?
