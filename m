@@ -1,24 +1,31 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jax: 0.3.6 -> 0.3.16
-Date: Sat, 06 Aug 2022 01:09:08 +0000
-Message-ID: <183051.rc939461567@nixpkgs.nixlore.dev>
-In-Reply-To: <183051.rc930583779@nixpkgs.nixlore.dev>
-References: <183051@nixpkgs.nixlore.dev> <183051.rc930583779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymoo: init at 0.6.0
+Date: Sat, 06 Aug 2022 01:14:40 +0000
+Message-ID: <183018.c1207115346@nixpkgs.nixlore.dev>
+In-Reply-To: <183018@nixpkgs.nixlore.dev>
+References: <183018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183051#discussion_r939461567
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183018#issuecomment-1207115346
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -165,14 +172,14 @@ let
->        # "com_github_googleapis_googleapis"
->        # "com_github_googlecloudplatform_google_cloud_cpp"
->        "com_github_grpc_grpc"
-> -      "com_google_protobuf"
-> +      # Fails with the error: /build/output/external/com_google_protobuf/BUILD.bazel:50:8: in cmd attribute of genrule rule @com_google_protobuf//:link_proto_files: $(PROTOBUF_INCLUDE_PATH) not defined
-> +      # "com_google_protobuf"
+```shell
+ nix-build . -A python39Packages.pymoo
+these 2 derivations will be built:
+  /nix/store/gnsablq2bf54v1mdgg1ikiqi48vz5n54-source.drv
+  /nix/store/65f0vzlff0x90yn6036r7qpl3rwkhq2f-python3.9-pymoo-0.5.0.drv
+building '/nix/store/gnsablq2bf54v1mdgg1ikiqi48vz5n54-source.drv'...
 
-How `--define` plays into this is a bit poorly documented because its used is discouraged, having been replaced by build settings and toolchains, but make variables in general are documented here: https://bazel.build/reference/be/make-variables, and build variables assigned with `--define` is made available as a make variable.
+trying https://github.com/anyoptimization/pymoo/archive/0.5.0.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 8186k    0 8186k    0     0  1820k      0 --:--:--  0:00:04 --:--:-- 2125k
+unpacking source archive /build/0.5.0.tar.gz
+error: hash mismatch in fixed-output derivation '/nix/store/gnsablq2bf54v1mdgg1ikiqi48vz5n54-source.drv':
+         specified: sha256-uS/gRHI8JrXspkms2hlIQNtMiF6N/pMkVmtBzZTMJ2Q=
+            got:    sha256-tklnoiWOE5J67Y9DTIbUgUZgLbhDPp6mMfZ1XKhWFPw=
+```
