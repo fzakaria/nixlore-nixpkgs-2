@@ -1,41 +1,38 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinegrow: don't auto update
-Date: Sat, 06 Aug 2022 07:00:05 +0000
-Message-ID: <185378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinegrow: don't auto update
+Date: Sat, 06 Aug 2022 07:00:06 +0000
+Message-ID: <185378.patch.7dc0bf857ad5@nixpkgs.nixlore.dev>
+In-Reply-To: <185378@nixpkgs.nixlore.dev>
+References: <185378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185378/commits/7dc0bf857ad589d50713dab4345a9d92bcff59d9
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+there is an old version of pinegrow (6.21) on
+https://repology.org which didn't follow semantic
+versioning.
 
-there is an old version of pinegrow (6.21) on https://repology.org which didn't follow semantic versioning.
-This prohibits erroneous auto-updates like #184460 or #185347
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185378
-base-commit: 907febfc5648206033abc92bcb6f14d291f20089
+ pkgs/applications/editors/pinegrow/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/pinegrow/default.nix b/pkgs/applications/editors/pinegrow/default.nix
+index a3454180b0e0..eca556fa86a8 100644
+--- a/pkgs/applications/editors/pinegrow/default.nix
++++ b/pkgs/applications/editors/pinegrow/default.nix
+@@ -14,7 +14,9 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pinegrow";
+-  version = "6.6";
++  # deactivate auto update, because an old 6.21 version is getting mixed up
++  # see e.g. https://github.com/NixOS/nixpkgs/pull/184460
++  version = "6.6"; # nixpkgs-update: no auto update
+ 
+   src = fetchurl {
+     url = "https://download.pinegrow.com/PinegrowLinux64.${version}.zip";
