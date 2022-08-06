@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librealsense: add enableGUI switch
-Date: Wed, 03 Aug 2022 22:31:16 +0000
-Message-ID: <175048.rc937189365@nixpkgs.nixlore.dev>
-In-Reply-To: <175048.patch.6a5f7b66ca60@nixpkgs.nixlore.dev>
-References: <175048@nixpkgs.nixlore.dev> <175048.patch.6a5f7b66ca60@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.typer: disable completion tests on all platforms
+Date: Sat, 06 Aug 2022 22:39:37 +0000
+Message-ID: <175034.c1207293004@nixpkgs.nixlore.dev>
+In-Reply-To: <175034@nixpkgs.nixlore.dev>
+References: <175034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175048#discussion_r937189365
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175034#issuecomment-1207293004
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
-> @@ -32,7 +38,8 @@ stdenv.mkDerivation rec {
->      libusb1
->      gcc.cc.lib
->    ] ++ lib.optional cudaSupport cudaPackages.cudatoolkit
-> -    ++ lib.optionals enablePython (with pythonPackages; [python pybind11 ]);
-> +    ++ lib.optionals enablePython (with pythonPackages; [python pybind11 ])
+This PR fails to evaluate once merged on top of master:
 
-```suggestion
-    ++ lib.optionals enablePython (with pythonPackages; [ python pybind11 ])
 ```
+error: undefined variable 'stdenv'
+
+       at /home/pbsds/.cache/nixpkgs-review/pr-175034/nixpkgs/pkgs/development/python-modules/typer/default.nix:53:23:
+
+           52|     "test_install_completion"
+           53|   ] ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
+             |                       ^
+           54|     "test_install_completion"
+```
+Please rebase it
