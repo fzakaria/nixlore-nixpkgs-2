@@ -1,15 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.etils: init at 0.6.0
-Date: Sat, 06 Aug 2022 04:54:19 +0000
-Message-ID: <183052.c1207146645@nixpkgs.nixlore.dev>
-In-Reply-To: <183052@nixpkgs.nixlore.dev>
-References: <183052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jax: 0.3.6 -> 0.3.16
+Date: Sat, 06 Aug 2022 05:33:56 +0000
+Message-ID: <183051.rc939486813@nixpkgs.nixlore.dev>
+In-Reply-To: <183051.rc939341636@nixpkgs.nixlore.dev>
+References: <183051@nixpkgs.nixlore.dev> <183051.rc939341636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183052#issuecomment-1207146645
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183051#discussion_r939486813
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @mcwitt ! This should help unblock us with the JAX upgrade and then we can come back and re-enable tests once that becomes possible
+> diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+> @@ -29,31 +30,23 @@ buildPythonPackage rec {
+> [...]
+> +      doInstallCheck = false; # needed to break dependency cycle
+> +    }))
+>      numpy
+>      opt-einsum
+>      scipy
+>      typing-extensions
+> -  ];
+> +  ] ++ etils.optional-dependencies.epath;
+
+This is because jax includes `etils[epath]` in `install_requires`: https://github.com/google/jax/blob/jax-v0.3.15/setup.py#L52
