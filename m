@@ -1,24 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.nextdns: init at 1.0.2
-Date: Sat, 06 Aug 2022 21:03:20 +0000
-Message-ID: <185478.c1207282404@nixpkgs.nixlore.dev>
-In-Reply-To: <185478@nixpkgs.nixlore.dev>
-References: <185478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracker-miners: add darwin support
+Date: Sat, 06 Aug 2022 21:04:31 +0000
+Message-ID: <185453.rc939575333@nixpkgs.nixlore.dev>
+In-Reply-To: <185453.rc939572408@nixpkgs.nixlore.dev>
+References: <185453@nixpkgs.nixlore.dev> <185453.rc939572408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185478#issuecomment-1207282404
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185453#discussion_r939575333
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185478` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/totem-pl-parser/default.nix b/pkgs/development/libraries/totem-pl-parser/default.nix
+> @@ -25,11 +25,15 @@ stdenv.mkDerivation rec {
+>      "-Dintrospection=false"
+>    ];
+>  
+> +  postPatch = lib.optionalString stdenv.isDarwin ''
+> +    sed -i "s/,--version-script,.*$/'/" plparse/meson.build
 
-  1 package failed to build:
-
-- home-assistant-component-tests.nextdns
-
-  2 packages built:
-
-- python310Packages.nextdns
-- python39Packages.nextdns
+Or I can just remove the dependency by disabling playlist in tracker-miners, if that's preferable.
