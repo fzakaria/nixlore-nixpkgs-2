@@ -1,15 +1,25 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pydeconz: 101 -> 103
-Date: Sat, 06 Aug 2022 21:28:15 +0000
-Message-ID: <185464.merged.1659821295@nixpkgs.nixlore.dev>
-In-Reply-To: <185464@nixpkgs.nixlore.dev>
-References: <185464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-manager: fix build on darwin
+Date: Sat, 06 Aug 2022 21:28:30 +0000
+Message-ID: <185415.rc939577194@nixpkgs.nixlore.dev>
+In-Reply-To: <185415.rc939561218@nixpkgs.nixlore.dev>
+References: <185415@nixpkgs.nixlore.dev> <185415.rc939561218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185464
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185415#discussion_r939577194
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47a06c0b2f7e8f76e32fe31bd357bdd68aeda2cc.
+> diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
+> @@ -64,6 +64,10 @@ python3.pkgs.buildPythonApplication rec {
+>      gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ cpio e2fsprogs file findutils gzip ]}")
+>  
+>      makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+> +
+> +    # Fixes testCLI0051virt_install_initrd_inject on Darwin: "cpio: root:root: invalid group"
+> +    substituteInPlace virtinst/install/installerinject.py \
+> +      --replace "'--owner=root:root'" "'--owner=0:0'"
+
+@wegank: Thank you!
