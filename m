@@ -1,17 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crow-translate: 2.9.8 -> 2.9.9
-Date: Sat, 06 Aug 2022 21:40:57 +0000
-Message-ID: <185481.r1064350881@nixpkgs.nixlore.dev>
-In-Reply-To: <185481@nixpkgs.nixlore.dev>
-References: <185481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dvclive: 0.9.0 -> 0.10.0
+Date: Sat, 06 Aug 2022 21:42:23 +0000
+Message-ID: <185446.merged.1659822143@nixpkgs.nixlore.dev>
+In-Reply-To: <185446@nixpkgs.nixlore.dev>
+References: <185446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185481#pullrequestreview-1064350881
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185446
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+Merged into master as 867acc91fc94d2dae4249df5193b4a50233bbf4a.
