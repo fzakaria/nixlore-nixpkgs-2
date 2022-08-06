@@ -1,28 +1,20 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bottles: 2022.5.28-trento-3 -> 2022.7.28-brescia-2
-Date: Fri, 05 Aug 2022 04:52:24 +0000
-Message-ID: <181819.c1206040861@nixpkgs.nixlore.dev>
-In-Reply-To: <181819@nixpkgs.nixlore.dev>
-References: <181819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rdkit: 2022.03.3 -> 2022.03.4
+Date: Sat, 06 Aug 2022 20:48:31 +0000
+Message-ID: <181851.c1207280669@nixpkgs.nixlore.dev>
+In-Reply-To: <181851@nixpkgs.nixlore.dev>
+References: <181851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181819#issuecomment-1206040861
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181851#issuecomment-1207280669
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Vulkan applications don't work:
-> 
-> ```
-> 0118:err:vulkan:__wine_create_vk_instance_with_callback Failed to create instance, res=-9
-> Cannot create Vulkan instance.
-> This problem is often caused by a faulty installation of the Vulkan driver or attempting to use a GPU that does not support V
-> ulkan.
-> ERROR at c:\j\msdk\build\khronos-tools\repo\vulkaninfo\vulkaninfo.h:665:vkCreateInstance failed with ERROR_INCOMPATIBLE_DRIVE
-> R
-> ```
+Result of `nixpkgs-review pr 181851` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It works in early versions ?
+  2 packages built:
 
-Probably related to https://github.com/NixOS/nixpkgs/issues/182539
+- python310Packages.rdkit
+- python39Packages.rdkit
