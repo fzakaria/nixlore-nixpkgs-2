@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virt-manager: fix build on darwin
-Date: Sat, 06 Aug 2022 15:06:11 +0000
-Message-ID: <185415.r1064317346@nixpkgs.nixlore.dev>
-In-Reply-To: <185415@nixpkgs.nixlore.dev>
-References: <185415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php80: 8.0.21 -> 8.0.22 & php81: 8.1.8 -> 8.1.9
+Date: Sat, 06 Aug 2022 15:18:48 +0000
+Message-ID: <185160.merged.1659799128@nixpkgs.nixlore.dev>
+In-Reply-To: <185160@nixpkgs.nixlore.dev>
+References: <185160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185415#pullrequestreview-1064317346
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185160
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as f44841f33d033dda9d50bbc4ba041d9fdb62fc98.
