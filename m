@@ -1,17 +1,22 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add cabal-paths patch for ghc 9.2.x
-Date: Sat, 06 Aug 2022 22:41:45 +0000
-Message-ID: <184041.c1207293212@nixpkgs.nixlore.dev>
-In-Reply-To: <184041@nixpkgs.nixlore.dev>
-References: <184041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 15.1.4 -> 15.2.2
+Date: Sat, 06 Aug 2022 23:11:23 +0000
+Message-ID: <183718.rc939584583@nixpkgs.nixlore.dev>
+In-Reply-To: <183718.rc939546427@nixpkgs.nixlore.dev>
+References: <183718@nixpkgs.nixlore.dev> <183718.rc939546427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184041#issuecomment-1207293212
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183718#discussion_r939584583
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> regex-rure is _generally_ marked as broken in hackage-packages.nix
+> diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
+> @@ -21,6 +21,7 @@
+>  , groups ? null
+>  , ignoreCollisions ? false
+>  , buildInputs ? []
+> +, additionalConfPaths ? []
 
-Ah, right I remember now. The problem is that `regex-rure` only builds with GHC 9.2 and above, so you can only expect `haskell.packages.ghc924.regex-rure` to work and it is marked as broken by default (since that follows the state in the *default* package set). Leaving the override as is is okay (albeit a bit ugly), there doesn't seem to be a better solution due to the overlay chaining.
+I believe that the `extra` prefix is more common in nixpkgs
