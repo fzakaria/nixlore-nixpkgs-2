@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] authelia: init at 4.37.5
-Date: Thu, 04 Aug 2022 03:35:47 +0000
-Message-ID: <180469.c1204717341@nixpkgs.nixlore.dev>
-In-Reply-To: <180469@nixpkgs.nixlore.dev>
-References: <180469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: fix build for darwin
+Date: Sat, 06 Aug 2022 11:30:09 +0000
+Message-ID: <180311.closed.1659785409@nixpkgs.nixlore.dev>
+In-Reply-To: <180311@nixpkgs.nixlore.dev>
+References: <180311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#issuecomment-1204717341
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180311
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @AndersonTorres The requested changes seem to have been applied. What is the state on this? I'd like to use authelia on nixos
-
-As 06kellyjac is working on it, I will not interfere. Besides it, looks good enough.
+Closed without merging.
