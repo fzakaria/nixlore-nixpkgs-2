@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 109: tensorflow-2.4.2: 32 advisories [7.8]
-Date: Fri, 05 Aug 2022 17:59:39 +0000
-Message-ID: <150701.c1206709306@nixpkgs.nixlore.dev>
-In-Reply-To: <150701@nixpkgs.nixlore.dev>
-References: <150701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Init pypemicro and pyocd-pemicro
+Date: Sat, 06 Aug 2022 22:35:17 +0000
+Message-ID: <150586.c1207292651@nixpkgs.nixlore.dev>
+In-Reply-To: <150586@nixpkgs.nixlore.dev>
+References: <150586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150701#issuecomment-1206709306
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150586#issuecomment-1207292651
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-21.11 is EOL
+Please rebase this PR on top of the master branch
+
+```shell
+Auto-merging maintainers/maintainer-list.nix
+Auto-merging pkgs/top-level/python-packages.nix
+CONFLICT (content): Merge conflict in pkgs/top-level/python-packages.nix
+Automatic merge failed; fix conflicts and then commit the result.
+```
