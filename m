@@ -1,41 +1,39 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cairo: pull upstream fix for grayscale aliasing bug
-Date: Sat, 06 Aug 2022 09:09:31 +0000
-Message-ID: <185394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cairo: pull upstream fix for grayscale aliasing bug
+Date: Sat, 06 Aug 2022 09:09:32 +0000
+Message-ID: <185394.patch.b55345f13146@nixpkgs.nixlore.dev>
+In-Reply-To: <185394@nixpkgs.nixlore.dev>
+References: <185394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185394/commits/b55345f13146e097f4564a71e0ef66a4987d9c66
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 It's a cairo part of the fix for issue #185385 reported by @tobiasBora.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185394
-base-commit: 6f8fdc5b87b3887d17c8207149bc11acd3ef1b3e
+ pkgs/development/libraries/cairo/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
+index 9a18d173f1d3..f922a7ed2e9f 100644
+--- a/pkgs/development/libraries/cairo/default.nix
++++ b/pkgs/development/libraries/cairo/default.nix
+@@ -62,6 +62,15 @@ in stdenv.mkDerivation rec {
+       url = "https://gitlab.freedesktop.org/cairo/cairo/-/commit/e22d7212acb454daccc088619ee147af03883974.diff";
+       sha256 = "sha256-8G98nsPz3MLEWPDX9F0jKgXC4hC4NNdFQLSpmW3ay2s=";
+     })
++
++    # Fix unexpected color addition on grayscale images (usually text).
++    # Upstream fix: https://gitlab.freedesktop.org/cairo/cairo/-/merge_requests/114
++    # Can be removed after 1.18 release
++    (fetchpatch {
++      name = "fix-grayscale-anialias.patch";
++      url = "https://gitlab.freedesktop.org/cairo/cairo/-/commit/4f4d89506f58a64b4829b1bb239bab9e46d63727.diff";
++      sha256 = "sha256-mbTg67e7APfdELsuMAgXdY3xokWbGtHF7VDD5UyYqKM=";
++    })
+   ];
+ 
+   outputs = [ "out" "dev" "devdoc" ];
