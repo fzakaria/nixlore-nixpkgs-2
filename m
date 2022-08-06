@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.netutils: 1.2.0 -> 1.2.0
-Date: Sat, 06 Aug 2022 17:53:58 +0000
-Message-ID: <185443.c1207255328@nixpkgs.nixlore.dev>
-In-Reply-To: <185443@nixpkgs.nixlore.dev>
-References: <185443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.svglib: 1.3.0 -> 1.4.1
+Date: Sat, 06 Aug 2022 17:54:04 +0000
+Message-ID: <185369.r1064330145@nixpkgs.nixlore.dev>
+In-Reply-To: <185369@nixpkgs.nixlore.dev>
+References: <185369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185443#issuecomment-1207255328
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185369#pullrequestreview-1064330145
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+`nixpkgs-review` reveals no new failures, macos 10.15, nixos x86_64 & aarch64.
 
-- python310Packages.netutils
-- python39Packages.netutils
+Reviewed-by: risicle <risicle@users.noreply.github.com>
