@@ -1,17 +1,15 @@
 From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stripe-cli: 1.9.0 -> 1.10.3
-Date: Sat, 06 Aug 2022 05:26:27 +0000
-Message-ID: <184058.r1064272546@nixpkgs.nixlore.dev>
+Date: Sat, 06 Aug 2022 05:26:33 +0000
+Message-ID: <184058.merged.1659763593@nixpkgs.nixlore.dev>
 In-Reply-To: <184058@nixpkgs.nixlore.dev>
 References: <184058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184058#pullrequestreview-1064272546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184058
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RaghavSood <RaghavSood@users.noreply.github.com>
+Merged into master as 2fe0976d97998751dcfffecd96a88057822cb486.
