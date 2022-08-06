@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cdo: 1.9.10 -> 2.0.5 and add eccodes dependency for GRIB files
-Date: Wed, 03 Aug 2022 22:33:49 +0000
-Message-ID: <167743.merged.1659566029@nixpkgs.nixlore.dev>
-In-Reply-To: <167743@nixpkgs.nixlore.dev>
-References: <167743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.typish: init at 1.9.3
+Date: Sat, 06 Aug 2022 01:16:53 +0000
+Message-ID: <167795.rc939462443@nixpkgs.nixlore.dev>
+In-Reply-To: <167795.patch.ce8d6722f98d@nixpkgs.nixlore.dev>
+References: <167795@nixpkgs.nixlore.dev> <167795.patch.ce8d6722f98d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167743
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167795#discussion_r939462443
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0f5be951d07729dddbbcf8988c24d0d60c95865.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4199,6 +4199,12 @@
+> [...]
+>      name = "Florian Pester";
+>    };
+> +  fmoda3 = {
+> +    email = "fmoda3@mac.com";
+> +    github = "fmoda3";
+> +    githubId = 1746471;
+> +    name = "Frank Moda III";
+> +  };
+
+Please separate this into a separate commit, titled `maintainers: add fmoda3`.
