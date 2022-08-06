@@ -1,13 +1,13 @@
-From: "Creator54" <Creator54@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] instaloader: init at 4.9.2
-Date: Sat, 06 Aug 2022 14:01:26 +0000
-Message-ID: <180851.rc939532072@nixpkgs.nixlore.dev>
+Date: Sat, 06 Aug 2022 15:08:03 +0000
+Message-ID: <180851.rc939540378@nixpkgs.nixlore.dev>
 In-Reply-To: <180851.rc939042183@nixpkgs.nixlore.dev>
 References: <180851@nixpkgs.nixlore.dev> <180851.rc939042183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180851#discussion_r939532072
-X-GitHub-Login: Creator54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180851#discussion_r939540378
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,10 +19,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  instaloader = with python3Packages; toPythonApplication instaloader;
 
-getting this if I apply both changes.
-```bash
-$ nix-shell -I nixpkgs=/home/creator54/nixpkgs -p instaloader
+I didn't test before if that works but the following should:
 
-error: Function called without required argument "buildPythonPackage" at /home/creator54/nixpkgs/pkgs/tools/misc/instaloader/default.nix:2
-(use '--show-trace' to show detailed location information)
+```suggestion
+  instaloader = python3Packages.callPackage ../tools/misc/instaloader { };
 ```
