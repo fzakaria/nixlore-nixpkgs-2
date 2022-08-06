@@ -1,23 +1,19 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond-unstable: init at 2.23.11
-Date: Sat, 06 Aug 2022 16:59:42 +0000
-Message-ID: <184327.rc939550921@nixpkgs.nixlore.dev>
-In-Reply-To: <184327.rc939545688@nixpkgs.nixlore.dev>
-References: <184327@nixpkgs.nixlore.dev> <184327.rc939545688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: 2.5.2 -> 2.5.8
+Date: Sat, 06 Aug 2022 17:02:36 +0000
+Message-ID: <184381.c1207247630@nixpkgs.nixlore.dev>
+In-Reply-To: <184381@nixpkgs.nixlore.dev>
+References: <184381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184327#discussion_r939550921
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184381#issuecomment-1207247630
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -34952,6 +34952,8 @@ with pkgs;
->  
->    lilypond = callPackage ../misc/lilypond { guile = guile_1_8; };
->  
-> +  lilypond-unstable = callPackage ../misc/lilypond/unstable.nix { };
-> +
+Result of `nixpkgs-review pr 184381` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-hmm.. but the fonts show up in the 2.22.2 dir
+  1 package built:
+
+- morgen
