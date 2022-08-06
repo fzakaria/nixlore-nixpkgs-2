@@ -1,41 +1,35 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/make-options-doc: fix on darwin
-Date: Sat, 06 Aug 2022 03:32:54 +0000
-Message-ID: <185351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/make-options-doc: fix JSON generation on Darwin
+Date: Sat, 06 Aug 2022 03:32:55 +0000
+Message-ID: <185351.patch.fe624ee785da@nixpkgs.nixlore.dev>
+In-Reply-To: <185351@nixpkgs.nixlore.dev>
+References: <185351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185351/commits/fe624ee785da1ef94ed03e0b78605751266e3b08
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The `withPackages` override causes Python to try to use a module that doesn't exist in python3Minimal, `scproxy`. Adding this module to it would be lots of effort for minimal gain (closure size), so this change switches to using `python3` on Darwin.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185351
-base-commit: 0614d5d969ad00573a6bc51498a8af0047b93d6a
+ nixos/lib/make-options-doc/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index 9a75956b0d69..dde3cac1c1ba 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -125,7 +125,11 @@ in rec {
+       nativeBuildInputs = [
+         pkgs.brotli
+         (let
+-          self = (pkgs.python3Minimal.override {
++          # python3Minimal can't be overridden with packages on Darwin, due to a missing framework.
++          # Instead of modifying stdenv, we take the easy way out, since most people on Darwin will
++          # just be hacking on the Nixpkgs manual (which also uses make-options-doc).
++          python = if pkgs.stdenv.isDarwin then pkgs.python3 else pkgs.python3Minimal;
++          self = (python.override {
+             inherit self;
+             includeSiteCustomize = true;
+            });
