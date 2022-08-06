@@ -1,15 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gimp needs a more recent cairo or green fringe will appear on text
-Date: Sat, 06 Aug 2022 09:10:01 +0000
-Message-ID: <185385.c1207179788@nixpkgs.nixlore.dev>
-In-Reply-To: <185385@nixpkgs.nixlore.dev>
-References: <185385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo: pull upstream fix for grayscale aliasing bug
+Date: Sat, 06 Aug 2022 09:13:02 +0000
+Message-ID: <185394.r1064288950@nixpkgs.nixlore.dev>
+In-Reply-To: <185394@nixpkgs.nixlore.dev>
+References: <185394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185385#issuecomment-1207179788
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185394#pullrequestreview-1064288950
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed cairo one-liner backport as https://github.com/NixOS/nixpkgs/pull/185394
+Approved.
+
+Looks reasonable, did not test.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
