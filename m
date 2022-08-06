@@ -1,36 +1,37 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.fe25519: 1.2.0 -> 1.3.0
-Date: Sat, 06 Aug 2022 21:24:35 +0000
-Message-ID: <185483.patch.49e5fbba0bc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.ge25519: 1.2.0 -> 1.3.0
+Date: Sat, 06 Aug 2022 21:24:36 +0000
+Message-ID: <185483.patch.9a195f05ffdd@nixpkgs.nixlore.dev>
 In-Reply-To: <185483@nixpkgs.nixlore.dev>
 References: <185483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185483/commits/49e5fbba0bc7faee9a15540a1be4b314f687ed8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185483/commits/9a195f05ffdd637315d5618302357c2f6d8de68e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fe25519/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/ge25519/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fe25519/default.nix b/pkgs/development/python-modules/fe25519/default.nix
-index 216a84b9ec6a..4c2d10278e0c 100644
---- a/pkgs/development/python-modules/fe25519/default.nix
-+++ b/pkgs/development/python-modules/fe25519/default.nix
-@@ -4,21 +4,20 @@
+diff --git a/pkgs/development/python-modules/ge25519/default.nix b/pkgs/development/python-modules/ge25519/default.nix
+index 22c96920be6c..f82e2878086a 100644
+--- a/pkgs/development/python-modules/ge25519/default.nix
++++ b/pkgs/development/python-modules/ge25519/default.nix
+@@ -4,7 +4,6 @@
+ , fe25519
  , fetchPypi
  , fountains
- , parts
 -, nose
+ , parts
  , pytestCheckHook
  , pythonOlder
- }:
+@@ -12,14 +11,14 @@
  
  buildPythonPackage rec {
-   pname = "fe25519";
+   pname = "ge25519";
 -  version = "1.2.0";
 -  format = "setuptools";
 +  version = "1.3.0";
@@ -40,12 +41,12 @@ index 216a84b9ec6a..4c2d10278e0c 100644
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-Hzdt8932WonJAaQPtL346JFPqxFXkNW4XQvbQlSoJJE=";
-+    hash = "sha256-/grXAiWERDeTCWgFnNC1Ok8D5I9MBlwd1501TW0yK5c=";
+-    hash = "sha256-8GsNY62SusUmQcaqlhKOPHbd0jvZulCaxMxeob37JJM=";
++    hash = "sha256-y9Nv59pLWk1kRjZG3EmalT34Mjx7RLZ4WkvJlRrK5LI=";
    };
  
    propagatedBuildInputs = [
-@@ -28,13 +27,12 @@ buildPythonPackage rec {
+@@ -30,16 +29,14 @@ buildPythonPackage rec {
    ];
  
    checkInputs = [
@@ -55,9 +56,12 @@ index 216a84b9ec6a..4c2d10278e0c 100644
  
    postPatch = ''
 -    substituteInPlace setup.cfg \
--      --replace " --cov=fe25519 --cov-report term-missing" ""
+-      --replace " --cov=ge25519 --cov-report term-missing" ""
 +    substituteInPlace pyproject.toml \
-+      --replace "--doctest-modules --ignore=docs --cov=fe25519 --cov-report term-missing" ""
++      --replace "--doctest-modules --ignore=docs --cov=ge25519 --cov-report term-missing" ""
    '';
  
+-
    pythonImportsCheck = [
+     "ge25519"
+   ];
