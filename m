@@ -1,16 +1,27 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: If `environment.sessionVariables`'s string has multiple lines, and Fish is the default shell, only the first line is set
-Date: Sat, 06 Aug 2022 19:49:43 +0000
-Message-ID: <183162.c1207273465@nixpkgs.nixlore.dev>
-In-Reply-To: <183162@nixpkgs.nixlore.dev>
-References: <183162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mailchecker: 4.1.18 -> 4.1.19
+Date: Sat, 06 Aug 2022 20:49:35 +0000
+Message-ID: <183428.c1207280791@nixpkgs.nixlore.dev>
+In-Reply-To: <183428@nixpkgs.nixlore.dev>
+References: <183428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183162#issuecomment-1207273465
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183428#issuecomment-1207280791
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A simple configuration to test this.
-[configuration.zip](https://github.com/NixOS/nixpkgs/files/9275688/configuration.zip)
+Result of `nixpkgs-review pr 183428` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- dvc
+- dvc-with-remotes
+
+  4 packages built:
+
+- python310Packages.mailchecker
+- python310Packages.python-benedict
+- python39Packages.mailchecker
+- python39Packages.python-benedict
