@@ -1,73 +1,48 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Nukiloco" <Nukiloco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Question] enable additional/optional udisks modules
-Date: Sat, 06 Aug 2022 14:51:41 +0000
-Message-ID: <185414.c1207228146@nixpkgs.nixlore.dev>
-In-Reply-To: <185414@nixpkgs.nixlore.dev>
-References: <185414@nixpkgs.nixlore.dev>
+Subject: Installing NixOS with the Live CD to VirtualBox freezes
+Date: Sat, 06 Aug 2022 14:52:21 +0000
+Message-ID: <185422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185414#issuecomment-1207228146
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185422
+X-GitHub-Login: Nukiloco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We try to use the default upstream configuration since that is usually the most tested one.
+### Describe the bug
+When installing NixOS using any of the ISO files, aka the plasma, gnome, or minimal isos. The installation will always freeze at ``unpacking the NixOS/Nixpkgs sources...`` or on ``setting up /etc...``
 
-The reason for certain feature being disabled upstream vary:
+My host machine is Windows 10 with Hyper-V enabled.
+Note all my other linux vms I have with VirtualBox work 100% completely fine expect the NixOS live cd.
 
-- It can be experimental or cause instability – we do not want to enable those.
-- It can just require less common dependencies and upstream disabled it to avoid bothering people who do not have those dependencies available – we usually want to enable such features, unless the dependency bloats the closure too much.
-- …
+### Steps To Reproduce
+Setting up the VirtualBox VM:
+![ed9r5Vc1Ok](https://user-images.githubusercontent.com/16618467/183253750-924ea509-0f9d-4693-a3ff-c9c8e62b0df6.png)
+![RVfrAB0KSa](https://user-images.githubusercontent.com/16618467/183253757-ab3e4593-120a-47d8-9915-8c12fbbd2c2a.png)
+![3UO2J9tjy0](https://user-images.githubusercontent.com/16618467/183253783-65fc08cb-fa97-4e7f-8add-84a2c73b65d8.png)
+![T9ZvA6aOf3](https://user-images.githubusercontent.com/16618467/183253797-63d11da4-7b02-4fcb-b96c-f0390e622c31.png)
 
-Try checking the repo for any documentation describing the status of the features, look if other distros enable them (and check their commit histories and changelogs for details), or ask upstream for explanation.
+### Expected behavior
+I expect the OS to boot up.
 
------
+### Screenshots
+![rjuEoUwXme](https://user-images.githubusercontent.com/16618467/183253898-c23ab4bb-5186-483b-9209-7751c1849023.png)
+![udQUSCm7Es](https://user-images.githubusercontent.com/16618467/183253908-af56e005-d6c9-4e3b-b89f-db280cfed1dc.png)
+![pF4bwZJqgB](https://user-images.githubusercontent.com/16618467/183253914-331b675b-1ba7-44ce-a24b-88196797ec2c.png)
 
-Current configure report:
+### Additional context
+I tried out ``copytoram`` and ``debug`` options as well from the normal install though both of those produce the same results.
 
+### Notify maintainers
 
-```
-               udisks 2.9.4
-             ================
+@ericson2314
+@infinisil
+@qyliss
+@roberth
 
-        prefix:                     /nix/store/61bbmj2n9rrz7pj49q1r8zh3hmyv0kdb-udisks-2.9.4
-        libdir:                     /nix/store/61bbmj2n9rrz7pj49q1r8zh3hmyv0kdb-udisks-2.9.4/lib
-        libexecdir:                 /nix/store/61bbmj2n9rrz7pj49q1r8zh3hmyv0kdb-udisks-2.9.4/libexec
-        bindir:                     /nix/store/61bbmj2n9rrz7pj49q1r8zh3hmyv0kdb-udisks-2.9.4/bin
-        sbindir:                    /nix/store/61bbmj2n9rrz7pj49q1r8zh3hmyv0kdb-udisks-2.9.4/sbin
-        datadir:                    ${datarootdir}
-        sysconfdir:                 /etc
-        localstatedir:              /var
-        docdir:                     /nix/store/61bbmj2n9rrz7pj49q1r8zh3hmyv0kdb-udisks-2.9.4/share/doc/udisks
-        introspection:              yes
+### Metadata
+Can't get the meta data since this is a live CD and the live CD doesn't finish installing.
 
-        udevdir:                    $(out)/lib/udev
-        systemdsystemunitdir:       $(out)/etc/systemd/system
-        tmpfilesdir:                
-        using libsystemd-login:     yes
-        using libelogind:           no
-        use /media for mounting:    no
-        acl support:                yes
-        using libmount/utab:        yes
-
-        compiler:                   gcc
-        cflags:                      -Wall -W -Wextra -Wcast-align -Wdeclaration-after-statement -Wendif-labels -Werror=format-security -Werror=implicit-function-declaration -Werror=overflow -Wformat-nonliteral -Wformat=2 -Wimplicit -Winit-self -Wmissing-declarations -Wmissing-format-attribute -Wmissing-include-dirs -Wmissing-noreturn -Wmissing-prototypes -Wnested-externs -Wno-inline -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-switch-enum -Wno-unused-parameter -Wno-unused-result -Wold-style-definition -Wpacked -Wpointer-arith -Wshadow -Wsign-compare -Wstrict-aliasing=2 -Wstrict-prototypes -Wundef -Wuninitialized -Wvla -Wwrite-strings -fdata-sections -fdiagnostics-show-option -ffast-math -ffunction-sections -fno-common -fno-strict-aliasing -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64
-        cppflags:                   
-
-        Maintainer mode:            no
-        Building api docs:          yes
-        Building man pages:         yes
-
-        Enable daemon:              yes
-        Enable modules:             no
-
-        BTRFS module:               no
-        iSCSI module:               no
-        LVM2  module:               no
-        LVMCache:                   no
-        Zram module:                no
-        LibStorageMgmt module:      no
-        Bcache module:              no
-        VDO module (deprecated):    no
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/185422
