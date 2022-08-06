@@ -1,19 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rsactftool: init at unstable-2022-07-28
-Date: Sat, 06 Aug 2022 18:40:30 +0000
-Message-ID: <184550.rc939560289@nixpkgs.nixlore.dev>
-In-Reply-To: <184550.patch.5a16270c23e9@nixpkgs.nixlore.dev>
-References: <184550@nixpkgs.nixlore.dev> <184550.patch.5a16270c23e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond-unstable: init at 2.23.11
+Date: Sat, 06 Aug 2022 19:17:50 +0000
+Message-ID: <184327.rc939563857@nixpkgs.nixlore.dev>
+In-Reply-To: <184327.rc939545688@nixpkgs.nixlore.dev>
+References: <184327@nixpkgs.nixlore.dev> <184327.rc939545688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184550#discussion_r939560289
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184327#discussion_r939563857
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rsactftool/default.nix b/pkgs/tools/security/rsactftool/default.nix
-> @@ -0,0 +1,52 @@
-> +{ lib, stdenvNoCC, fetchFromGitHub, python3, sage, yafu, makeWrapper }:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -34952,6 +34952,8 @@ with pkgs;
+>  
+>    lilypond = callPackage ../misc/lilypond { guile = guile_1_8; };
+>  
+> +  lilypond-unstable = callPackage ../misc/lilypond/unstable.nix { };
+> +
 
-Could you split these over multiple lines?
+Can't seem to directly commit this so I manually squashed this change into one commit. Nice work regardless!
