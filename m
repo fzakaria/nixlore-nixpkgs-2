@@ -1,40 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.python-gvm: 22.6.1 -> 22.7.0
-Date: Sat, 06 Aug 2022 17:55:38 +0000
-Message-ID: <185445.patch.409e17a9b5ff@nixpkgs.nixlore.dev>
-In-Reply-To: <185445@nixpkgs.nixlore.dev>
-References: <185445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] listmonk: init at 2.2.0
+Date: Sat, 06 Aug 2022 17:58:52 +0000
+Message-ID: <185320.rc939556636@nixpkgs.nixlore.dev>
+In-Reply-To: <185320.rc939554572@nixpkgs.nixlore.dev>
+References: <185320@nixpkgs.nixlore.dev> <185320.rc939554572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185445/commits/409e17a9b5ff2de3ac5158cd6bb49ab0539a3744
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185320#discussion_r939556636
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-gvm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/mail/listmonk/vendor-hash.nix b/pkgs/servers/mail/listmonk/vendor-hash.nix
+> @@ -0,0 +1 @@
+> +"sha256-qeBuDM3REUxgu3ty02d7qsULH04USE0JUvBrtVnW8vg="
 
-diff --git a/pkgs/development/python-modules/python-gvm/default.nix b/pkgs/development/python-modules/python-gvm/default.nix
-index 09678f34b244..cc3d8667073c 100644
---- a/pkgs/development/python-modules/python-gvm/default.nix
-+++ b/pkgs/development/python-modules/python-gvm/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-gvm";
--  version = "22.6.1";
-+  version = "22.7.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "greenbone";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-MMVrq0Tbgl1rxPwsXs3BW9Gy+LFv8blxzmefje1qwSo=";
-+    sha256 = "sha256-0dshBFcZ0DLa6SXxzWyfzmgPPxTIiKq00OKCJfk0vKY=";
-   };
- 
-   nativeBuildInputs = [
+I inspired myself from MailHog, which uses the same mechanism. But I can refactor this into their own files, it was just easier to share them with the `frontend.nix` file sometimes.
