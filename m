@@ -1,47 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] system76-firmware: 1.0.39 -> 1.0.42
-Date: Sat, 06 Aug 2022 07:47:27 +0000
-Message-ID: <185384.patch.b109491732c7@nixpkgs.nixlore.dev>
-In-Reply-To: <185384@nixpkgs.nixlore.dev>
-References: <185384@nixpkgs.nixlore.dev>
+Subject: Gimp needs a more recent cairo or green fringe will appear on text
+Date: Sat, 06 Aug 2022 08:01:43 +0000
+Message-ID: <185385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185384/commits/b109491732c7f35c1a81bf244795be6076b7b0ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185385
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/firmware/system76-firmware/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/os-specific/linux/firmware/system76-firmware/default.nix b/pkgs/os-specific/linux/firmware/system76-firmware/default.nix
-index a019a6f79321..9e3a8209a4d7 100644
---- a/pkgs/os-specific/linux/firmware/system76-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/system76-firmware/default.nix
-@@ -2,13 +2,13 @@
- rustPlatform.buildRustPackage rec {
-   pname = "system76-firmware";
-   # Check Makefile when updating, make sure postInstall matches make install
--  version = "1.0.39";
-+  version = "1.0.42";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-nPHBL73hmvW9z5SQjmfu+ozMXxUEajNQxNtE/V9QwZ0=";
-+    sha256 = "sha256-8raRfmNAvgxBVsFeOu/XPs5YU1wPpRBo3Cog/UpE5/o=";
-   };
- 
-   nativeBuildInputs = [ pkg-config makeWrapper ];
-@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoBuildFlags = [ "--workspace" ];
- 
--  cargoSha256 = "sha256-BrzicLj7FbUqRG1BgQIRqh801tRQpRZkHSiX3ekAYqc=";
-+  cargoSha256 = "sha256-aKyLAISZlQz5e8MvOoydAZ4bwCEZ1K3FldyoG6R9FJU=";
- 
-   # Purposefully don't install systemd unit file, that's for NixOS
-   postInstall = ''
+When adding a text in Gimp, a green border is visible:
+
+![image](https://user-images.githubusercontent.com/2164118/183240016-c531d542-c119-46f1-937c-ddc1830c89d7.png)
+
+However, I would expect something like that:
+
+![image](https://user-images.githubusercontent.com/2164118/183240026-63fb4425-bdff-492c-aff3-605c8eedb9a1.png)
+
+After [some investigations](https://gitlab.gnome.org/GNOME/gimp/-/issues/8455), a [fix has been applied upstream](https://gitlab.gnome.org/GNOME/gimp/-/issues/6210) on both Gimp (need 3.10.30) and [Cairo](https://gitlab.freedesktop.org/cairo/cairo/-/merge_requests/114) (need 1.18 apparently). However, in NixOs Cairo 1.16 is used instead, so I guess it is necessary to upgrade cairo.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add some text on gimp, say white text on black background
+
+### Expected behavior
+
+I expect 
+
+### Notify maintainers
+
+Cairo does not have maintainers so I'm pinging random people that contributed:
+
+@jtojnar @vcunat @jiegec @alyssais @EggBaconAndSpam @dtzWill @trofi @samuelgrf 
+
+### Metadata
+
+Running NixOs 1ffba9f2f68 with KDE Plasma.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/185385
