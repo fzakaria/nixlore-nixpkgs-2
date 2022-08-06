@@ -1,15 +1,23 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_bintools-wrapper,_cc-wrapper:_avoid_invalid_exp?= =?utf-8?q?ort_of_'expand-respons=E2=80=A6?=
-Date: Sat, 06 Aug 2022 16:16:12 +0000
-Message-ID: <184251.merged.1659802572@nixpkgs.nixlore.dev>
-In-Reply-To: <184251@nixpkgs.nixlore.dev>
-References: <184251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond-unstable: init at 2.23.11
+Date: Sat, 06 Aug 2022 16:59:42 +0000
+Message-ID: <184327.rc939550921@nixpkgs.nixlore.dev>
+In-Reply-To: <184327.rc939545688@nixpkgs.nixlore.dev>
+References: <184327@nixpkgs.nixlore.dev> <184327.rc939545688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184251
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184327#discussion_r939550921
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e58a10f3c99ef8398a9cec72e0b1ba13a096c2f6.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -34952,6 +34952,8 @@ with pkgs;
+>  
+>    lilypond = callPackage ../misc/lilypond { guile = guile_1_8; };
+>  
+> +  lilypond-unstable = callPackage ../misc/lilypond/unstable.nix { };
+> +
+
+hmm.. but the fonts show up in the 2.22.2 dir
