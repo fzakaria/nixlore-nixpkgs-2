@@ -1,28 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] listmonk: init at 2.2.0
-Date: Sat, 06 Aug 2022 17:37:50 +0000
-Message-ID: <185320.rc939554714@nixpkgs.nixlore.dev>
-In-Reply-To: <185320.patch.b6fcfe826ce8@nixpkgs.nixlore.dev>
-References: <185320@nixpkgs.nixlore.dev> <185320.patch.b6fcfe826ce8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpanel: init at 1.0.alpha1
+Date: Sat, 06 Aug 2022 17:37:53 +0000
+Message-ID: <185416.rc939554717@nixpkgs.nixlore.dev>
+In-Reply-To: <185416.patch.9d0fd85b52d5@nixpkgs.nixlore.dev>
+References: <185416@nixpkgs.nixlore.dev> <185416.patch.9d0fd85b52d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185320#discussion_r939554714
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185416#discussion_r939554717
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/listmonk/frontend.nix b/pkgs/servers/mail/listmonk/frontend.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/development/libraries/libpanel/default.nix b/pkgs/development/libraries/libpanel/default.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> +  doDist = false;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "knadh";
-> +    repo = "listmonk";
-> +    rev = "v${version}";
-> +    sha256 = import ./source-hash.nix;
-> +  };
+> +stdenv.mkDerivation rec {
+> +  pname = "libpanel";
+> +  version = "1.0.alpha1";
+> +
+> +  # outputs = [ "out" "dev" "devdoc" ];
+> +  # outputBin = "devdoc"; # demo app
+> +
 
 ```suggestion
 ```
