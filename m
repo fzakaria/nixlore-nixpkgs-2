@@ -1,41 +1,66 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Pontus Stenetorp" <pontus@stenetorp.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] om4: init at 6.7
-Date: Sat, 06 Aug 2022 05:10:03 +0000
-Message-ID: <185366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] om4: init at 6.7
+Date: Sat, 06 Aug 2022 05:10:04 +0000
+Message-ID: <185366.patch.fcadb8a5dadd@nixpkgs.nixlore.dev>
+In-Reply-To: <185366@nixpkgs.nixlore.dev>
+References: <185366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185366/commits/fcadb8a5dadd8e6dc067d64285a09ecaa5d70b47
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-OpenBSD’s m4 implementation with portability patches: https://github.com/ibara/m4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185366
-base-commit: 05616c76742eb90cb6e6f0fd3fc39be0757fa4e8
+ pkgs/development/tools/misc/om4/default.nix | 27 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/om4/default.nix
+
+diff --git a/pkgs/development/tools/misc/om4/default.nix b/pkgs/development/tools/misc/om4/default.nix
+new file mode 100644
+index 000000000000..30f1bb273fd3
+--- /dev/null
++++ b/pkgs/development/tools/misc/om4/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, bison, flex, lib }:
++
++stdenv.mkDerivation rec {
++  pname = "om4";
++  version = "6.7";
++
++  src = fetchFromGitHub {
++    owner = "ibara";
++    repo = "m4";
++    rev = "${pname}-${version}";
++    sha256 = "04h76hxwb5rs3ylkw1dv8k0kmkzl84ccqlwdwxb6i0x57rrqbgzx";
++  };
++
++  strictDeps = true;
++  nativeBuildInputs = [ bison flex ];
++
++  configureFlags = [ "--enable-m4" ];
++
++  meta = with lib; {
++    description = "Portable OpenBSD m4 macro processor";
++    homepage = "https://github.com/ibara/m4";
++    license = with licenses; [ bsd2 bsd3 isc publicDomain ];
++    mainProgram = "m4";
++    platforms = platforms.unix;
++    maintainers = [ maintainers.ninjin ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 925de57a0f21..cea0fd514050 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16193,6 +16193,8 @@ with pkgs;
+   gnum4 = callPackage ../development/tools/misc/gnum4 { };
+   m4 = gnum4;
+ 
++  om4 = callPackage ../development/tools/misc/om4 { };
++
+   gnumake = callPackage ../development/tools/build-managers/gnumake { };
+   gnumake42 = callPackage ../development/tools/build-managers/gnumake/4.2 { };
+ 
