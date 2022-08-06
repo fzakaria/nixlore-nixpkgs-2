@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "cigrainger" <cigrainger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinegrow: 6.6 -> 6.21 (don't merge)
-Date: Sat, 06 Aug 2022 07:01:01 +0000
-Message-ID: <185347.closed.1659769261@nixpkgs.nixlore.dev>
-In-Reply-To: <185347@nixpkgs.nixlore.dev>
-References: <185347@nixpkgs.nixlore.dev>
+Subject: zenbones.nvim
+Date: Sat, 06 Aug 2022 07:09:35 +0000
+Message-ID: <185380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185347
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185380
+X-GitHub-Login: cigrainger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+**Project description**
+A collection of Vim/Neovim colorschemes designed to highlight code using contrasts and font variations. Colors are tasked only for other roles such as diagnostics, diffs, search matches.
+
+**Metadata**
+
+* homepage URL: https://github.com/mcchrish/zenbones.nvim
+* source URL: https://github.com/mcchrish/zenbones.nvim
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/185380
