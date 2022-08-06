@@ -1,17 +1,25 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 19.0.3 -> 20.2.3
-Date: Sat, 06 Aug 2022 00:05:13 +0000
-Message-ID: <185298.r1064238430@nixpkgs.nixlore.dev>
-In-Reply-To: <185298@nixpkgs.nixlore.dev>
-References: <185298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mautrix-facebook: fixes
+Date: Sat, 06 Aug 2022 00:06:45 +0000
+Message-ID: <185280.rc939452525@nixpkgs.nixlore.dev>
+In-Reply-To: <185280.rc939430588@nixpkgs.nixlore.dev>
+References: <185280@nixpkgs.nixlore.dev> <185280.rc939430588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185298#pullrequestreview-1064238430
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185280#discussion_r939452525
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/matrix/mautrix-facebook.nix b/nixos/modules/services/matrix/mautrix-facebook.nix
+> @@ -116,6 +122,8 @@ in {
+>    };
+>  
+>    config = mkIf cfg.enable {
+> +    users.groups.mautrix-facebook = {};
+> +
+>      users.users.mautrix-facebook = {
+>        group = "mautrix-facebook";
 
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+Ah it probably is. I was thinking about when the default `users.users.*.group` was `nobody`. But this isn't applicable here since we explicitly have a group.
