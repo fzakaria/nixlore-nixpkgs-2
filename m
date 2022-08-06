@@ -1,43 +1,41 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] haskellPackages.reflex-libtelnet: restrict to platforms.linux
-Date: Sat, 06 Aug 2022 12:07:56 +0000
-Message-ID: <185409.patch.21b675e30bf7@nixpkgs.nixlore.dev>
-In-Reply-To: <185409@nixpkgs.nixlore.dev>
-References: <185409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.Appcpm: 0.997006 -> 0.997011
+Date: Sat, 06 Aug 2022 12:17:26 +0000
+Message-ID: <185410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185409/commits/21b675e30bf72784764f90a9d01fedd9232dffe5
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185410
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
- pkgs/development/haskell-modules/hackage-packages.nix            | 1 +
- 2 files changed, 2 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 4cd5ac4fc361..ba0b7e8090d5 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -554,6 +554,7 @@ supported-platforms:
-   password:                                     [ platforms.x86 ] # uses scrypt, which requries x86
-   password-instances:                           [ platforms.x86 ] # uses scrypt, which requries x86
-   reactivity:                                   [ platforms.windows ]
-+  reflex-libtelnet:                             [ platforms.linux ] # pkgs.libtelnet only supports linux
-   scat:                                         [ platforms.x86 ] # uses scrypt, which requries x86
-   scrypt:                                       [ platforms.x86 ] # https://github.com/informatikr/scrypt/issues/8
-   seqalign:                                     [ platforms.x86 ] # x86 intrinsics
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 667752e65983..833c8eaba091 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -236228,6 +236228,7 @@ self: {
-        ];
-        description = "Reflex bindings for libtelnet";
-        license = lib.licenses.gpl3Plus;
-+       platforms = lib.platforms.linux;
-      }) {};
- 
-   "reflex-localize" = callPackage
+https://metacpan.org/release/SKAJI/App-cpm-0.997011/source/Changes#L1-15
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185410
+base-commit: 484d681ddd65aa615a84036ded0324c6ef2a9168
