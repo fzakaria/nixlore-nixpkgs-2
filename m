@@ -1,39 +1,160 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libadwaita: add 1.2.beta
-Date: Sat, 06 Aug 2022 14:25:41 +0000
-Message-ID: <185417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libadwaita: add 1.2.beta
+Date: Sat, 06 Aug 2022 14:25:42 +0000
+Message-ID: <185417.patch.08ac42839b98@nixpkgs.nixlore.dev>
+In-Reply-To: <185417@nixpkgs.nixlore.dev>
+References: <185417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185417/commits/08ac42839b98ea38021959a1edd38237691f4a01
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185417
-base-commit: 9f43cb37527eb00792cddbf6348f8eb0f364d642
+ .../development/libraries/libadwaita/beta.nix | 119 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   4 +
+ 2 files changed, 123 insertions(+)
+ create mode 100644 pkgs/development/libraries/libadwaita/beta.nix
+
+diff --git a/pkgs/development/libraries/libadwaita/beta.nix b/pkgs/development/libraries/libadwaita/beta.nix
+new file mode 100644
+index 000000000000..a8c511b6f890
+--- /dev/null
++++ b/pkgs/development/libraries/libadwaita/beta.nix
+@@ -0,0 +1,119 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, docbook-xsl-nons
++, gi-docgen
++, gtk-doc
++, libxml2
++, meson
++, ninja
++, pkg-config
++, sassc
++, vala
++, gobject-introspection
++, fribidi
++, glib
++, gtk4
++, gnome
++, gsettings-desktop-schemas
++, xvfb-run
++, AppKit
++, Foundation
++}:
++
++stdenv.mkDerivation rec {
++  pname = "libadwaita";
++  version = "1.2.beta";
++
++  outputs = [ "out" "dev" "devdoc" ];
++  outputBin = "devdoc"; # demo app
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "GNOME";
++    repo = "libadwaita";
++    rev = version;
++    hash = "sha256-QBblkeNAgfHi5YQxaV9ceqNDyDIGu8d6pvLcT6apm6o=";
++  };
++
++  nativeBuildInputs = [
++    docbook-xsl-nons
++    gi-docgen
++    gtk-doc
++    libxml2 # for xmllint
++    meson
++    ninja
++    pkg-config
++    sassc
++    vala
++  ];
++
++  mesonFlags = [
++    "-Dgtk_doc=true"
++  ] ++ lib.optionals (!doCheck) [
++    "-Dtests=false"
++  ];
++
++  buildInputs = [
++    fribidi
++    gobject-introspection
++  ] ++ lib.optionals stdenv.isDarwin [
++    AppKit
++    Foundation
++  ];
++
++  propagatedBuildInputs = [
++    gtk4
++  ];
++
++  checkInputs = [
++    gnome.adwaita-icon-theme
++  ] ++ lib.optionals (!stdenv.isDarwin) [
++    xvfb-run
++  ];
++
++  # Tests had to be disabled on Darwin because they fail with the same error as https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=264947 on Hydra:
++  #
++  # In file included from ../tests/test-style-manager.c:10:
++  # ../src/adw-settings-private.h:16:10: fatal error: 'adw-enums-private.h' file not found
++  doCheck = !stdenv.isDarwin;
++
++  checkPhase = ''
++    runHook preCheck
++
++    testEnvironment=(
++      # Disable portal since we cannot run it in tests.
++      ADW_DISABLE_PORTAL=1
++
++      # AdwSettings needs to be initialized from “org.gnome.desktop.interface” GSettings schema when portal is not used for color scheme.
++      # It will not actually be used since the “color-scheme” key will only have been introduced in GNOME 42, falling back to detecting theme name.
++      # See adw_settings_constructed function in https://gitlab.gnome.org/GNOME/libadwaita/commit/60ec69f0a5d49cad8a6d79e4ecefd06dc6e3db12
++      "XDG_DATA_DIRS=${glib.getSchemaDataDirPath gsettings-desktop-schemas}"
++
++      # Tests need a cache directory
++      "HOME=$TMPDIR"
++    )
++    env "''${testEnvironment[@]}" ${lib.optionalString (!stdenv.isDarwin) "xvfb-run"} \
++      meson test --print-errorlogs
++
++    runHook postCheck
++  '';
++
++  postInstall = ''
++    mv $out/share/{doc,gtk-doc}
++  '';
++
++  passthru = {
++    updateScript = gnome.updateScript {
++      packageName = pname;
++    };
++  };
++
++  meta = with lib; {
++    description = "Library to help with developing UI for mobile devices using GTK/GNOME";
++    homepage = "https://gitlab.gnome.org/GNOME/libadwaita";
++    license = licenses.lgpl21Plus;
++    maintainers = teams.gnome.members ++ (with maintainers; [ dotlambda ]);
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aac309c23b2c..19bf9c54a6f2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18692,6 +18692,10 @@ with pkgs;
+     inherit (pkgs.darwin.apple_sdk.frameworks) AppKit Foundation;
+   };
+ 
++  libadwaita-beta = callPackage ../development/libraries/libadwaita/beta.nix {
++    inherit (pkgs.darwin.apple_sdk.frameworks) AppKit Foundation;
++  };
++
+   libaec = callPackage ../development/libraries/libaec { };
+ 
+   libagar = callPackage ../development/libraries/libagar { };
