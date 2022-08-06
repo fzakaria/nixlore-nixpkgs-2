@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.dvc-task: init at 0.1.2
-Date: Sat, 06 Aug 2022 12:52:11 +0000
-Message-ID: <185317.rc939525280@nixpkgs.nixlore.dev>
+Date: Sat, 06 Aug 2022 12:52:25 +0000
+Message-ID: <185317.rc939525294@nixpkgs.nixlore.dev>
 In-Reply-To: <185317.patch.1a6018b45aa0@nixpkgs.nixlore.dev>
 References: <185317@nixpkgs.nixlore.dev> <185317.patch.1a6018b45aa0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185317#discussion_r939525280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185317#discussion_r939525294
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/dvc-task/default.nix b/pkgs/development/python-modules/dvc-task/default.nix
 > @@ -0,0 +1,67 @@
 > [...]
-> +    shortuuid
 > +    celery
 > +    funcy
 > +  ];
@@ -23,5 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    substituteInPlace setup.cfg \
 > +      --replace "kombu>=5.3.0a1" "kombu~=5.2"
+> +    substituteInPlace setup.cfg \
 
-that is already like this https://github.com/iterative/dvc-task/blob/main/setup.cfg#L27
+```suggestion
+      --replace "kombu>=5.3.0a1" "kombu~=5.2" \
+```
