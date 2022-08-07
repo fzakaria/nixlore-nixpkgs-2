@@ -1,17 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cinny-desktop: init at 2.1.1
-Date: Sun, 07 Aug 2022 11:10:53 +0000
-Message-ID: <185427.r1064406722@nixpkgs.nixlore.dev>
-In-Reply-To: <185427@nixpkgs.nixlore.dev>
-References: <185427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: unbreak on darwin
+Date: Sun, 07 Aug 2022 11:13:40 +0000
+Message-ID: <185502.rc939649629@nixpkgs.nixlore.dev>
+In-Reply-To: <185502.patch.fc497efb7808@nixpkgs.nixlore.dev>
+References: <185502@nixpkgs.nixlore.dev> <185502.patch.fc497efb7808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185427#pullrequestreview-1064406722
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185502#discussion_r939649629
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/sioyek/default.nix b/pkgs/applications/misc/sioyek/default.nix
+> @@ -25,29 +26,44 @@ stdenv.mkDerivation rec {
+> [...]
+> +      --replace "-lmupdf-threads" "-lgumbo -lharfbuzz -lfreetype -ljbig2dec -ljpeg -lopenjp2"
+>      substituteInPlace pdf_viewer/main.cpp \
+>        --replace "/usr/share/sioyek" "$out/share" \
+>        --replace "/etc/sioyek" "$out/etc"
+>    '';
+>  
+> -  postInstall = ''
+> +  postInstall = if stdenv.isLinux then ''
 
-Almost perfect. Just a couple of tiny nitpicks left.
+This assumes that anything that's not `isLinux` is darwin and goes ahead and installs macos-specific stuff. I don't think we can make that assumption and it's much better to activate the macos-specific stuff when we explicitly detect darwin.
