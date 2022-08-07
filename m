@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] [staging] fetchFromGitHub: name source with content intristic to the value
-Date: Sun, 24 Jul 2022 18:15:46 +0000
-Message-ID: <153386.c1193368778@nixpkgs.nixlore.dev>
-In-Reply-To: <153386@nixpkgs.nixlore.dev>
-References: <153386@nixpkgs.nixlore.dev>
+Subject: Re: Kavita comics/manga reader
+Date: Sun, 07 Aug 2022 15:51:55 +0000
+Message-ID: <153429.c1207435878@nixpkgs.nixlore.dev>
+In-Reply-To: <153429@nixpkgs.nixlore.dev>
+References: <153429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153386#issuecomment-1193368778
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153429#issuecomment-1207435878
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/why-is-the-r-ryantm-bot-using-refs-tags-in-the-version/20519/7
+Duplicate of https://github.com/NixOS/nixpkgs/issues/147923. Closing in favor of that one.
