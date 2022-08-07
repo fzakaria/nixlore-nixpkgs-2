@@ -1,40 +1,92 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.zigpy: 0.48.0 -> 0.49.0
-Date: Sun, 07 Aug 2022 22:33:29 +0000
-Message-ID: <185609.patch.ffbeb99b896d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.colorzero: init at 2.0
+Date: Sun, 07 Aug 2022 22:33:30 +0000
+Message-ID: <185609.patch.76e7ca2cfc17@nixpkgs.nixlore.dev>
 In-Reply-To: <185609@nixpkgs.nixlore.dev>
 References: <185609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185609/commits/ffbeb99b896d3a5557fecb8422a8f1c6193fa356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185609/commits/76e7ca2cfc1737582623564cd6a886db52f0c7b2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zigpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/colorzero/default.nix      | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/colorzero/default.nix
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index 65532ed23c4b..43cf5d59f81f 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/colorzero/default.nix b/pkgs/development/python-modules/colorzero/default.nix
+new file mode 100644
+index 000000000000..4e74d9592a9b
+--- /dev/null
++++ b/pkgs/development/python-modules/colorzero/default.nix
+@@ -0,0 +1,53 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pkginfo
++, sphinxHook
++, sphinx-rtd-theme
++, pytestCheckHook
++}:
++
++
++buildPythonPackage rec {
++  pname = "colorzero";
++  version = "2.0";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "waveform80";
++    repo = pname;
++    rev = "refs/tags/release-${version}";
++    hash = "sha256-0NoQsy86OHQNLZsTEuF5s2MlRUoacF28jNeHgFKAH14=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "--cov" ""
++  '';
++
++  outputs = [
++    "out"
++    "doc"
++  ];
++
++  nativeBuildInputs = [
++    pkginfo
++    sphinx-rtd-theme
++    sphinxHook
++  ];
++
++  pythonImportsCheck = [
++    "colorzero"
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "Yet another Python color library";
++    homepage = "https://github.com/waveform80/colorzero";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 497940bfaa33..3cb877bc6220 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1894,6 +1894,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.48.0";
-+  version = "0.49.0";
-   format = "setuptools";
+   colorthief = callPackage ../development/python-modules/colorthief { };
  
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zigpy";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-usO5d2JLZ7tochQXmxEfRgxaW1KJew3RVbfWnew+bP4=";
-+    sha256 = "sha256-mCqRqi7AUsrvfSOHyfK+WVj/4D7/4RDOYFWveS+tS/A=";
-   };
++  colorzero = callPackage ../development/python-modules/colorzero { };
++
+   colour = callPackage ../development/python-modules/colour { };
  
-   propagatedBuildInputs = [
+   cometblue-lite = callPackage ../development/python-modules/cometblue-lite { };
