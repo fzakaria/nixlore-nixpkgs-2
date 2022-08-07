@@ -1,38 +1,38 @@
 From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] dolphin: build with user feedback support
-Date: Sun, 07 Aug 2022 10:13:47 +0000
-Message-ID: <185529.patch.fc6ff6930257@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] kate: build with user feedback support
+Date: Sun, 07 Aug 2022 10:13:48 +0000
+Message-ID: <185529.patch.19582cb3329d@nixpkgs.nixlore.dev>
 In-Reply-To: <185529@nixpkgs.nixlore.dev>
 References: <185529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185529/commits/fc6ff6930257a261081436f47607c52fd34329ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185529/commits/19582cb3329d9f461ade07214396456fdb3ed3df
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/dolphin.nix | 2 ++
+ pkgs/applications/kde/kate.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/kde/dolphin.nix b/pkgs/applications/kde/dolphin.nix
-index 91ab0f8f57b1..b15c6fea4a0e 100644
---- a/pkgs/applications/kde/dolphin.nix
-+++ b/pkgs/applications/kde/dolphin.nix
-@@ -5,6 +5,7 @@
-   kcompletion, kconfig, kcoreaddons, kdbusaddons,
-   kfilemetadata, ki18n, kiconthemes, kinit, kio, knewstuff, knotifications,
-   kparts, ktexteditor, kwindowsystem, phonon, solid,
+diff --git a/pkgs/applications/kde/kate.nix b/pkgs/applications/kde/kate.nix
+index c2ce303e3b5f..de76a476df06 100644
+--- a/pkgs/applications/kde/kate.nix
++++ b/pkgs/applications/kde/kate.nix
+@@ -4,6 +4,7 @@
+   kactivities, kconfig, kcrash, kdbusaddons, kguiaddons, kiconthemes, ki18n,
+   kinit, kio, kitemmodels, kjobwidgets, knewstuff, knotifications, konsole,
+   kparts, ktexteditor, kwindowsystem, kwallet, kxmlgui, libgit2,
 +  kuserfeedback,
-   wayland, qtwayland
+   plasma-framework, qtscript, threadweaver
  }:
  
-@@ -23,6 +24,7 @@ mkDerivation {
-     kcoreaddons kdbusaddons kfilemetadata ki18n kiconthemes
-     kinit kio knewstuff knotifications kparts ktexteditor kwindowsystem
-     phonon solid
+@@ -33,6 +34,7 @@ mkDerivation {
+     qtscript kconfig kcrash kguiaddons kiconthemes kinit kjobwidgets kparts
+     kxmlgui kdbusaddons kwallet kitemmodels knotifications threadweaver
+     knewstuff
 +    kuserfeedback
-     wayland qtwayland
    ];
-   outputs = [ "out" "dev" ];
+   propagatedUserEnvPkgs = [ konsole ];
+ }
