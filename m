@@ -1,31 +1,41 @@
 From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] cuda-samples: throw an error for tag 11.7
-Date: Sun, 07 Aug 2022 14:12:01 +0000
-Message-ID: <185557.patch.4f43356eb7b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cudatoolkit: use if instead of versionOlder+versionAtLeast
+Date: Sun, 07 Aug 2022 14:12:02 +0000
+Message-ID: <185557.patch.a0e9973e64ba@nixpkgs.nixlore.dev>
 In-Reply-To: <185557@nixpkgs.nixlore.dev>
 References: <185557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185557/commits/4f43356eb7b2c867ba21d94b550dbc124564b70e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185557/commits/a0e9973e64ba3f1277fb10c9ae3ecedf6b0af16a
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/cuda/cuda-samples/extension.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../compilers/cudatoolkit/redist/overrides.nix       | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/test/cuda/cuda-samples/extension.nix b/pkgs/test/cuda/cuda-samples/extension.nix
-index 167b6483bb78..9ffca188cb25 100644
---- a/pkgs/test/cuda/cuda-samples/extension.nix
-+++ b/pkgs/test/cuda/cuda-samples/extension.nix
-@@ -13,7 +13,7 @@ final: prev: let
-     "11.6" = "sha256-AsLNmAplfuQbXg9zt09tXAuFJ524EtTYsQuUlV1tPkE=";
-     # the tag 11.7 does not exists: see https://github.com/NVIDIA/cuda-samples/issues/128
-     # maybe fixed by https://github.com/NVIDIA/cuda-samples/pull/133
--    "11.7" = prev.lib.fakeSha256;
-+    "11.7" = throw "The tag 11.7 of cuda-samples does not exists (see see https://github.com/NVIDIA/cuda-samples/issues/128)";
-   }.${prev.cudaVersion};
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/overrides.nix b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
+index 2f0a8c1f0227..bcf16db6e12e 100644
+--- a/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
++++ b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
+@@ -38,11 +38,13 @@ in (lib.filterAttrs (attr: _: (prev ? "${attr}")) {
  
- in {
+   nsight_compute = prev.nsight_compute.overrideAttrs (oldAttrs: {
+     nativeBuildInputs = oldAttrs.nativeBuildInputs
+-      ++ lib.optionals (lib.versionOlder   prev.nsight_compute.version "2022.2.0") [ pkgs.qt5.wrapQtAppsHook ]
+-      ++ lib.optionals (lib.versionAtLeast prev.nsight_compute.version "2022.2.0") [ pkgs.qt6.wrapQtAppsHook ];
+-      buildInputs = oldAttrs.buildInputs
+-      ++ lib.optionals (lib.versionOlder   prev.nsight_compute.version "2022.2.0") [ pkgs.qt5.qtwebview ]
+-      ++ lib.optionals (lib.versionAtLeast prev.nsight_compute.version "2022.2.0") [ pkgs.qt6.qtwebview ];
++    ++ (if (lib.versionOlder prev.nsight_compute.version "2022.2.0")
++       then [ pkgs.qt5.wrapQtAppsHook ]
++       else [ pkgs.qt6.wrapQtAppsHook ]);
++    buildInputs = oldAttrs.buildInputs
++    ++ (if (lib.versionOlder prev.nsight_compute.version "2022.2.0")
++       then [ pkgs.qt5.qtwebview ]
++       else [ pkgs.qt6.qtwebview ]);
+   });
+ 
+   nsight_systems = prev.nsight_systems.overrideAttrs (oldAttrs: {
