@@ -1,57 +1,55 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sgtpuzzles-mobile: init
-Date: Sun, 07 Aug 2022 07:33:48 +0000
-Message-ID: <185517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sgtpuzzles-mobile: init
+Date: Sun, 07 Aug 2022 07:33:49 +0000
+Message-ID: <185517.patch.5d5859df9b66@nixpkgs.nixlore.dev>
+In-Reply-To: <185517@nixpkgs.nixlore.dev>
+References: <185517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185517/commits/5d5859df9b66978da74277df904338b231481bd2
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This introduces sgtpuzzles-mobile, a sgtpuzzles variant that is mobile/touch friendly.
-
-This involves:
-* not relying on right-click
-* providing buttons for undo/redo, as we can see in the before/after screenshots below.
-
-Tested on:
-* desktop
-* Pinephone (make sure squeekboard is raised, otherwise the touches don't register)
-
-Before:
-
-![image](https://user-images.githubusercontent.com/61303/183280289-69a7bca9-2001-44ca-a8a8-5b634fe1b892.png)
-
-After:
-
-![image](https://user-images.githubusercontent.com/61303/183280329-22e8d2de-892d-4b74-a71b-23ca2895b291.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185517
-base-commit: 4f60e485091bb8d2132025295220565100afa806
+ pkgs/games/sgt-puzzles/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix    | 4 ++++
+ 2 files changed, 7 insertions(+)
+
+diff --git a/pkgs/games/sgt-puzzles/default.nix b/pkgs/games/sgt-puzzles/default.nix
+index f765961266ed..4c537d4dd372 100644
+--- a/pkgs/games/sgt-puzzles/default.nix
++++ b/pkgs/games/sgt-puzzles/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv, fetchurl, desktop-file-utils
+ , gtk3, libX11, cmake, imagemagick
+ , pkg-config, perl, wrapGAppsHook
++, isMobile ? false
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -26,6 +27,8 @@ stdenv.mkDerivation rec {
+     wrapGAppsHook
+   ];
+ 
++  NIX_CFLAGS_COMPILE = if isMobile then "-DSTYLUS_BASED" else "";
++
+   buildInputs = [ gtk3 libX11 ];
+ 
+   postInstall = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac9dd2071bda..f1fe41d9f607 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33068,6 +33068,10 @@ with pkgs;
+ 
+   sgtpuzzles = callPackage ../games/sgt-puzzles { };
+ 
++  sgtpuzzles-mobile = callPackage ../games/sgt-puzzles {
++    isMobile = true;
++  };
++
+   shattered-pixel-dungeon = callPackage ../games/shattered-pixel-dungeon { };
+ 
+   shticker-book-unwritten = callPackage ../games/shticker-book-unwritten { };
