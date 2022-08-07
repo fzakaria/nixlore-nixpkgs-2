@@ -1,132 +1,47 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vladimir.cunat@nic.cz>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] xdp-tools: various improvements
-Date: Sun, 07 Aug 2022 14:20:16 +0000
-Message-ID: <185559.patch.797d7c7b9e66@nixpkgs.nixlore.dev>
-In-Reply-To: <185559@nixpkgs.nixlore.dev>
-References: <185559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lean-language-server: init at 3.4.0
+Date: Sun, 07 Aug 2022 14:26:12 +0000
+Message-ID: <185560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185559/commits/797d7c7b9e66698d9f0cd188be92733cda7b4b17
-X-GitHub-Login: RealTirex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185560
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/xdp-tools/default.nix | 49 +++++++++++++--------
- pkgs/top-level/all-packages.nix             |  4 +-
- 2 files changed, 34 insertions(+), 19 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/xdp-tools/default.nix b/pkgs/tools/networking/xdp-tools/default.nix
-index 188b28f63b52..4861347e38fe 100644
---- a/pkgs/tools/networking/xdp-tools/default.nix
-+++ b/pkgs/tools/networking/xdp-tools/default.nix
-@@ -1,19 +1,17 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , libbpf
- , elfutils
--, libelf
- , zlib
- , libpcap
--, clang
--, llvm
--, gnumake
--, gcc
--, pkgconfig
-+, llvmPackages
-+, pkg-config
- , m4
- , emacs-nox
- , wireshark-cli
-+, nukeReferences
- }:
- stdenv.mkDerivation rec {
-   pname = "xdp-tools";
-@@ -26,42 +24,57 @@ stdenv.mkDerivation rec {
-     sha256 = "xKxR20Jz+pGKzazFoZe0i0pv7AuaxdL8Yt3IE4JAje8=";
-   };
- 
-+  outputs = [ "out" "lib" ];
-+
-+  patches = [
-+    (fetchpatch {
-+      # Compat with libbpf 1.0: https://github.com/xdp-project/xdp-tools/pull/221
-+      url = "https://github.com/xdp-project/xdp-tools/commit/f8592d0609807f5b2b73d27eb3bd623da4bd1997.diff";
-+      sha256 = "+NpR0d5YE1TMFeyidBuXCDkcBTa2W0094nqYiEWKpY4=";
-+    })
-+  ];
-+
-   buildInputs = [
-     libbpf
-     elfutils
--    libelf
-     libpcap
-     zlib
-   ];
- 
-   nativeBuildInputs = [
--    clang
--    llvm
--    gnumake
--    gcc
--    pkgconfig
-+    llvmPackages.clang
-+    llvmPackages.llvm
-+    pkg-config
-     m4
--    emacs-nox
--    wireshark-cli
-+    emacs-nox # to generate man pages from .org
-+    nukeReferences
-+  ];
-+  checkInputs = [
-+    wireshark-cli # for tshark
-   ];
- 
-+  # When building BPF, the default CC wrapper is interfering a bit too much.
-   BPF_CFLAGS = "-fno-stack-protector -Wno-error=unused-command-line-argument";
-+
-   PRODUCTION = 1;
-   DYNAMIC_LIBXDP = 1;
-   FORCE_SYSTEM_LIBBPF = 1;
-   FORCE_EMACS = 1;
- 
--  installPhase = ''
--    export PREFIX=$out
-+  makeFlags = [ "PREFIX=$(out)" "LIBDIR=$(lib)/lib" ];
- 
--    make install
-+  postInstall = ''
-+    # Note that even the static libxdp would refer to BPF_OBJECT_DIR ?=$(LIBDIR)/bpf
-+    rm "$lib"/lib/*.a
-+    # Drop unfortunate references to glibc.dev/include at least from $lib
-+    nuke-refs "$lib"/lib/bpf/*.o
-   '';
- 
-   meta = with lib; {
-     homepage = "https://github.com/xdp-project/xdp-tools";
-     description = "Library and utilities for use with XDP";
-     license = with licenses; [ gpl2 lgpl21 bsd2 ];
--    maintainers = with maintainers; [ tirex ];
-+    maintainers = with maintainers; [ tirex vcunat ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1e4de5d69fc1..f908f12d105c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11987,7 +11987,9 @@ with pkgs;
- 
-   xdg-launch = callPackage ../applications/misc/xdg-launch { };
- 
--  xdp-tools = callPackage ../tools/networking/xdp-tools { };
-+  xdp-tools = callPackage ../tools/networking/xdp-tools {
-+    llvmPackages = llvmPackages_14;
-+  };
- 
-   xkbvalidate = callPackage ../tools/X11/xkbvalidate { };
- 
+Add `lean-language-server` to the node packages list. Note this is my first time packaging a node package. As described [here](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/javascript.section.md#adding-and-updating-javascript-packages-in-nixpkgs), I simply added to `node-packages.json` and ran the generate script. This is where most of the large diff stems from.
+
+I've tested this on my local system within neovim. Example usage:
+```
+nix run github:DieracDelta/vimconfig -- $SOME_LEAN_FILE
+```
+Works great AFAICT
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185560
+base-commit: 643419f02b5762a811c9da82011380390e18ae94
