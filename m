@@ -1,18 +1,16 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cc-wrapper, clang-tools: move libcxx before cflags
-Date: Sun, 07 Aug 2022 15:55:17 +0000
-Message-ID: <185569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cc-wrapper, clang-tools: move libcxx before cflags
+Date: Sun, 07 Aug 2022 15:55:18 +0000
+Message-ID: <185569.patch.31e631a4e507@nixpkgs.nixlore.dev>
+In-Reply-To: <185569@nixpkgs.nixlore.dev>
+References: <185569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185569/commits/31e631a4e507e4429116557acb87d58030ab8e44
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-**This is #169962 rebased against the `staging` branch.**
-
----
 
 This fixes #163052, where the xcbuild build fails on Darwin after
 libSystem is added as a dependency of IOSurface.
@@ -31,31 +29,40 @@ itself. However:
 
 2. If NIX_CFLAGS_COMPILE does have "-isystem libSystem" added to it
    somehow, it _should_ probably come after the C++ standard library.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185569
-base-commit: f0eb20ae862586a44d6473c2a5bcff82badf2dfe
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh | 4 ++--
+ pkgs/development/tools/clang-tools/wrapper  | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index 83b6817798f2..be128044df7c 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -122,10 +122,10 @@ fi
+ 
+ if [[ "$isCxx" = 1 ]]; then
+     if [[ "$cxxInclude" = 1 ]]; then
+-        NIX_CFLAGS_COMPILE_@suffixSalt@+=" $NIX_CXXSTDLIB_COMPILE_@suffixSalt@"
++        NIX_CFLAGS_COMPILE_@suffixSalt@="$NIX_CXXSTDLIB_COMPILE_@suffixSalt@ $NIX_CFLAGS_COMPILE_@suffixSalt@"
+     fi
+     if [[ "$cxxLibrary" = 1 ]]; then
+-        NIX_CFLAGS_LINK_@suffixSalt@+=" $NIX_CXXSTDLIB_LINK_@suffixSalt@"
++        NIX_CFLAGS_LINK_@suffixSalt@="$NIX_CXXSTDLIB_LINK_@suffixSalt@ $NIX_CFLAGS_LINK_@suffixSalt@"
+     fi
+ fi
+ 
+diff --git a/pkgs/development/tools/clang-tools/wrapper b/pkgs/development/tools/clang-tools/wrapper
+index 1008023fdc0d..178cd59ac05f 100755
+--- a/pkgs/development/tools/clang-tools/wrapper
++++ b/pkgs/development/tools/clang-tools/wrapper
+@@ -20,8 +20,8 @@ buildcpath() {
+ 
+ export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
+                                                $(<@clang@/nix-support/libc-cflags)):@clang@/resource-root/include
+-export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
+-                                                                                      $(<@clang@/nix-support/libcxx-cxxflags) \
++export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcpath $(<@clang@/nix-support/libcxx-cxxflags) \
++                                                                                      ${NIX_CFLAGS_COMPILE} \
+                                                                                       $(<@clang@/nix-support/libc-cflags)):@clang@/resource-root/include
+ 
+ exec -a "$0" @unwrapped@/bin/$(basename $0) "$@"
