@@ -1,27 +1,41 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sioyek: unbreak on darwin
-Date: Sun, 07 Aug 2022 11:13:40 +0000
-Message-ID: <185502.rc939649629@nixpkgs.nixlore.dev>
-In-Reply-To: <185502.patch.fc497efb7808@nixpkgs.nixlore.dev>
-References: <185502@nixpkgs.nixlore.dev> <185502.patch.fc497efb7808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.IOAsync: 0.78 -> 0.801
+Date: Sun, 07 Aug 2022 11:15:56 +0000
+Message-ID: <185534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185502#discussion_r939649629
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185534
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/sioyek/default.nix b/pkgs/applications/misc/sioyek/default.nix
-> @@ -25,29 +26,44 @@ stdenv.mkDerivation rec {
-> [...]
-> +      --replace "-lmupdf-threads" "-lgumbo -lharfbuzz -lfreetype -ljbig2dec -ljpeg -lopenjp2"
->      substituteInPlace pdf_viewer/main.cpp \
->        --replace "/usr/share/sioyek" "$out/share" \
->        --replace "/etc/sioyek" "$out/etc"
->    '';
->  
-> -  postInstall = ''
-> +  postInstall = if stdenv.isLinux then ''
+###### Description of changes
 
-This assumes that anything that's not `isLinux` is darwin and goes ahead and installs macos-specific stuff. I don't think we can make that assumption and it's much better to activate the macos-specific stuff when we explicitly detect darwin.
+https://metacpan.org/release/PEVANS/IO-Async-0.801/source/Changes#L1-26
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185534
+base-commit: 80fc83ad314fe701766ee66ac8286307d65b39e3
