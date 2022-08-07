@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.regenmaschine: 2022.07.3 -> 2022.08.0
-Date: Sun, 07 Aug 2022 20:10:38 +0000
-Message-ID: <185590.patch.b76e46ccee3b@nixpkgs.nixlore.dev>
-In-Reply-To: <185590@nixpkgs.nixlore.dev>
-References: <185590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libiptcdata: 1.0.4 -> 1.0.5
+Date: Sun, 07 Aug 2022 20:10:52 +0000
+Message-ID: <185583.merged.1659903052@nixpkgs.nixlore.dev>
+In-Reply-To: <185583@nixpkgs.nixlore.dev>
+References: <185583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185590/commits/b76e46ccee3b3f72902c05a3358563fe09ec1715
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185583
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/regenmaschine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/regenmaschine/default.nix b/pkgs/development/python-modules/regenmaschine/default.nix
-index 71b8ecad8eb1..e9d504f5bc29 100644
---- a/pkgs/development/python-modules/regenmaschine/default.nix
-+++ b/pkgs/development/python-modules/regenmaschine/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "regenmaschine";
--  version = "2022.07.3";
-+  version = "2022.08.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "bachya";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-z7FrVnGQjpTjdIX/gatP/ZjzOLaj2D8XsQ+UTYBOHgE=";
-+    sha256 = "sha256-JPJ+8h3r1C2fHxVPsQgk0ZuG7VqKfBb4qthAG+GCvcE=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 342f07bcda5f2ddf3ece957ffea81767c8028249.
