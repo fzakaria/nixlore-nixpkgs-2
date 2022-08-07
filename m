@@ -1,41 +1,77 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libiptcdata: 1.0.4 -> 1.0.5
-Date: Sun, 07 Aug 2022 18:31:27 +0000
-Message-ID: <185583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libiptcdata: 1.0.4 -> 1.0.5
+Date: Sun, 07 Aug 2022 18:31:28 +0000
+Message-ID: <185583.patch.538f6f8eae3f@nixpkgs.nixlore.dev>
+In-Reply-To: <185583@nixpkgs.nixlore.dev>
+References: <185583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185583/commits/538f6f8eae3f1d78d83b2d028fcc7c76c5954079
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://repology.org/project/libiptcdata/versions
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185583
-base-commit: 14266081f11b6ac4e6d41dfc5b8bfb131f93da4e
+ .../libraries/libiptcdata/default.nix         | 43 +++++++++++++------
+ 1 file changed, 31 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/libiptcdata/default.nix b/pkgs/development/libraries/libiptcdata/default.nix
+index 1c5acd2a1401..6bf670a40382 100644
+--- a/pkgs/development/libraries/libiptcdata/default.nix
++++ b/pkgs/development/libraries/libiptcdata/default.nix
+@@ -1,23 +1,42 @@
+-{ lib, stdenv, fetchurl, libiconv }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, libiconv
++, libintl
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libiptcdata";
+-  version = "1.0.4";
++  version = "1.0.5";
++
++  src = fetchFromGitHub {
++    owner = "ianw";
++    repo = pname;
++    rev = "release_${builtins.replaceStrings ["."] ["_"] version}";
++    sha256 = "sha256-ZjokepDAHiSEwXrkvM9qUAPcpIiRQoOsv7REle7roPU=";
++  };
++
++  postPatch = ''
++    # gtk-doc doesn't build without network access
++    sed -i '/GTK_DOC_CHECK/d;/docs/d' configure.ac
++    sed -i 's/docs//' Makefile.am
++  '';
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+     libiconv
++    libintl
+   ];
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/libiptcdata/${pname}-${version}.tar.gz";
+-    sha256 = "03pfvkmmx762iydq0q207x2028d275pbdysfsgpmrr0ywy63pxkr";
+-  };
+-
+-  meta = {
++  meta = with lib; {
+     description = "Library for reading and writing the IPTC metadata in images and other files";
+-    homepage = "http://libiptcdata.sourceforge.net/";
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ wegank ];
++    homepage = "https://github.com/ianw/libiptcdata";
++    license = licenses.gpl2Plus;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ wegank ];
+   };
+ }
