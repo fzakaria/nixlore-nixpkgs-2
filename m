@@ -1,41 +1,41 @@
 From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] akregator: build with user feedback support
-Date: Sun, 07 Aug 2022 10:13:50 +0000
-Message-ID: <185529.patch.b8b8cfeab4c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] kaddressbook: build with user feedback support
+Date: Sun, 07 Aug 2022 10:13:51 +0000
+Message-ID: <185529.patch.1872ad4bf8ce@nixpkgs.nixlore.dev>
 In-Reply-To: <185529@nixpkgs.nixlore.dev>
 References: <185529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185529/commits/b8b8cfeab4c5006b0b049e60aee401f3c4645b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185529/commits/1872ad4bf8ce3df137197bcf042b035902eecb64
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/akregator.nix | 5 ++++-
+ pkgs/applications/kde/kaddressbook.nix | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/kde/akregator.nix b/pkgs/applications/kde/akregator.nix
-index 714f636341da..684049d5f0b2 100644
---- a/pkgs/applications/kde/akregator.nix
-+++ b/pkgs/applications/kde/akregator.nix
-@@ -4,6 +4,7 @@
-   qtwebengine,
-   grantlee,
-   kcmutils, kcrash, kiconthemes, knotifyconfig, kparts, ktexteditor,
+diff --git a/pkgs/applications/kde/kaddressbook.nix b/pkgs/applications/kde/kaddressbook.nix
+index 441a150ee170..6e3201837fd0 100644
+--- a/pkgs/applications/kde/kaddressbook.nix
++++ b/pkgs/applications/kde/kaddressbook.nix
+@@ -3,7 +3,9 @@
+   extra-cmake-modules, kdoctools,
+   akonadi, akonadi-search, grantlee, grantleetheme, kcmutils, kcompletion,
+   kcrash, kdbusaddons, ki18n, kontactinterface, kparts,
+-  kpimtextedit, kxmlgui, libkdepim, libkleo, mailcommon, pimcommon, prison,
++  kpimtextedit,
 +  kuserfeedback,
-   kwindowsystem,
-   akonadi, akonadi-mime, grantleetheme, kontactinterface, libkdepim, libkleo,
-   messagelib, syndication
-@@ -23,7 +24,9 @@ mkDerivation {
++  kxmlgui, libkdepim, libkleo, mailcommon, pimcommon, prison,
+   qgpgme, qtbase,
+ }:
  
-     grantlee
- 
--    kcmutils kcrash kiconthemes knotifyconfig kparts ktexteditor kwindowsystem
-+    kcmutils kcrash kiconthemes knotifyconfig kparts ktexteditor
+@@ -19,6 +21,7 @@ mkDerivation {
+   buildInputs = [
+     akonadi akonadi-search grantlee grantleetheme kcmutils kcompletion kcrash
+     kdbusaddons ki18n kontactinterface kparts kpimtextedit
 +    kuserfeedback
-+    kwindowsystem
- 
-     akonadi akonadi-mime grantleetheme kontactinterface libkdepim libkleo
-     messagelib syndication
+     kxmlgui libkdepim libkleo mailcommon pimcommon prison qgpgme qtbase
+   ];
+   postInstall = ''
