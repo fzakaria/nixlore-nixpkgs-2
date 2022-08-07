@@ -1,41 +1,38 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "zseri" <zseri.devel@ytrizja.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.*-nbclassic: fix build failure
-Date: Sun, 07 Aug 2022 20:28:36 +0000
-Message-ID: <185594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.*-nbclassic: fix build failure
+Date: Sun, 07 Aug 2022 20:28:37 +0000
+Message-ID: <185594.patch.f68ea1838cb1@nixpkgs.nixlore.dev>
+In-Reply-To: <185594@nixpkgs.nixlore.dev>
+References: <185594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185594/commits/f68ea1838cb1de9337ca572a55716fc12f001ab5
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes #185028.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185594
-base-commit: 74f63828c6da110b5d98039b650c900b58708de2
+ pkgs/development/python-modules/nbclassic/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/nbclassic/default.nix b/pkgs/development/python-modules/nbclassic/default.nix
+index fc311125c1d0..7d8513620fca 100644
+--- a/pkgs/development/python-modules/nbclassic/default.nix
++++ b/pkgs/development/python-modules/nbclassic/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , python
++, nodejs
+ , notebook
+ , pythonOlder
+ , jupyter_server
+@@ -22,6 +23,7 @@ buildPythonPackage rec {
+     sha256 = "sha256-5sof5EOqzK7kNHSXp7eJl3ZagZRWF74e08ahqJId2Z8=";
+   };
+ 
++  nativeBuildInputs = [ nodejs ];
+   propagatedBuildInputs = [ jupyter_server notebook ];
+ 
+   preCheck = ''
