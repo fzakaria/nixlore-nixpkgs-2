@@ -1,44 +1,38 @@
 From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] pim-data-exporter: enable user feedback support
-Date: Sun, 07 Aug 2022 10:13:55 +0000
-Message-ID: <185529.patch.b4c450422e8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] kmail: enable user feedback support
+Date: Sun, 07 Aug 2022 10:13:56 +0000
+Message-ID: <185529.patch.f3f0a132fb82@nixpkgs.nixlore.dev>
 In-Reply-To: <185529@nixpkgs.nixlore.dev>
 References: <185529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185529/commits/b4c450422e8fbe35a2147ea6e9e774233d48969f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185529/commits/f3f0a132fb82d2daa2a0133e8e679f689f92693e
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/pim-data-exporter.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/applications/kde/kmail.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/kde/pim-data-exporter.nix b/pkgs/applications/kde/pim-data-exporter.nix
-index c1a2270641bd..1bc54cac3e14 100644
---- a/pkgs/applications/kde/pim-data-exporter.nix
-+++ b/pkgs/applications/kde/pim-data-exporter.nix
-@@ -3,7 +3,9 @@
-   extra-cmake-modules, kdoctools,
-   akonadi, akonadi-notes, kcalendarcore, kcmutils, kcrash, kdbusaddons,
-   kidentitymanagement, kldap, kmailtransport, knewstuff, knotifications,
--  knotifyconfig, kparts, kross, ktexteditor, kwallet, libkdepim, libkleo,
-+  knotifyconfig, kparts, kross, ktexteditor,
-+  kuserfeedback,
-+  kwallet, libkdepim, libkleo,
-   pimcommon, qttools, karchive, mailcommon, messagelib
- }:
- 
-@@ -19,7 +21,9 @@ mkDerivation {
-   buildInputs = [
-     akonadi akonadi-notes kcalendarcore kcmutils kcrash kdbusaddons
-     kidentitymanagement kldap kmailtransport knewstuff knotifications
--    knotifyconfig kparts kross ktexteditor kwallet libkdepim libkleo pimcommon
-+    knotifyconfig kparts kross ktexteditor
+diff --git a/pkgs/applications/kde/kmail.nix b/pkgs/applications/kde/kmail.nix
+index 6a71529eb0f1..29a60880f127 100644
+--- a/pkgs/applications/kde/kmail.nix
++++ b/pkgs/applications/kde/kmail.nix
+@@ -33,6 +33,7 @@
+ , kservice
+ , ktextwidgets
+ , ktnef
++, kuserfeedback
+ , kwallet
+ , kwidgetsaddons
+ , kwindowsystem
+@@ -85,6 +86,7 @@ mkDerivation {
+     kservice
+     ktextwidgets
+     ktnef
 +    kuserfeedback
-+    kwallet libkdepim libkleo pimcommon
-     qttools karchive mailcommon messagelib
-   ];
- }
+     kwidgetsaddons
+     kwindowsystem
+     kxmlgui
