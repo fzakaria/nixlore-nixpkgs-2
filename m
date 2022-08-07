@@ -1,74 +1,39 @@
-From: =?utf-8?q?fn_=E2=8C=83_=E2=8C=A5?= <70830482+FnControlOption@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: install SVG icon
-Date: Sun, 07 Aug 2022 16:44:49 +0000
-Message-ID: <185572.patch.b5da87b45542@nixpkgs.nixlore.dev>
-In-Reply-To: <185572@nixpkgs.nixlore.dev>
-References: <185572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quakespasm: fix darwin build
+Date: Sun, 07 Aug 2022 16:52:58 +0000
+Message-ID: <185573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185572/commits/b5da87b45542edbc0ca0cace330c081931a6f91e
-X-GitHub-Login: FnControlOption
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185573
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/generic.nix |  4 ++--
- pkgs/applications/editors/vscode/vscode.nix  | 11 ++++++++++-
- 2 files changed, 12 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index b4731b5701c9..2a4339d6407a 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -11,7 +11,7 @@
- , nodePackages, bash
- 
- # Attributes inherit from specific versions
--, version, src, meta, sourceRoot
-+, version, src, meta, sourceRoot, postInstall
- , executableName, longName, shortName, pname, updateScript
- # sourceExecutableName is the name of the binary in the source archive, over
- # which we have no control
-@@ -135,7 +135,7 @@ let
-       chmod +x resources/app/node_modules/@vscode/ripgrep/bin/rg
-     '';
- 
--    inherit meta;
-+    inherit postInstall meta;
-   };
- 
-   # Vscode and variants allow for users to download and use extensions
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 210761a5c4da..67fc8ea6f508 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, callPackage, fetchurl, isInsiders ? false }:
-+{ stdenv, lib, callPackage, fetchurl, fetchzip, isInsiders ? false }:
- 
- let
-   inherit (stdenv.hostPlatform) system;
-@@ -21,6 +21,11 @@ let
-     aarch64-darwin = "1zhvbn6kmp99a5p0299256fm08y67rfzz03zygif7y20zrmr27ka";
-     armv7l-linux = "0jn2li0j1cmk5m61ha6m4lskc80q1j7mfmgidc3x9x9yiv6yacr7";
-   }.${system} or throwSystem;
-+
-+  icons = fetchzip {
-+    url = "https://vscodeassets.azureedge.net/public/visual-studio-code-icons.zip";
-+    sha256 = "sha256-ePUcc/ePGJeMw1U3LVuPDx0XDgb4PIkfCJM3zSO9gsk=";
-+  };
- in
-   callPackage ./generic.nix rec {
-     # Please backport all compatible updates to the stable release.
-@@ -42,6 +47,10 @@ in
- 
-     updateScript = ./update-vscode.sh;
- 
-+    postInstall = lib.optionalString (!stdenv.isDarwin && !isInsiders) ''
-+      install -Dm644 ${icons}/vscode.svg $out/share/icons/hicolor/scalable/apps/code.svg
-+    '';
-+
-     meta = with lib; {
-       description = ''
-         Open source source code editor developed by Microsoft for Windows,
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185573
+base-commit: 4bdf4169ad2896236895ca607a843f30c9680345
