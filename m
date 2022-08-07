@@ -1,15 +1,19 @@
-From: "booklearner" <booklearner@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zee: init at `0.3.2`
-Date: Sun, 07 Aug 2022 16:20:38 +0000
-Message-ID: <185449.c1207440798@nixpkgs.nixlore.dev>
-In-Reply-To: <185449@nixpkgs.nixlore.dev>
-References: <185449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svt-av1: 1.0.0 -> 1.2.0
+Date: Sun, 07 Aug 2022 16:21:09 +0000
+Message-ID: <185382.r1064444197@nixpkgs.nixlore.dev>
+In-Reply-To: <185382@nixpkgs.nixlore.dev>
+References: <185382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185449#issuecomment-1207440798
-X-GitHub-Login: booklearner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185382#pullrequestreview-1064444197
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gotcha, thank you @figsoda! I'll push the requested changes up shortly.
+Approved.
+
+`nixpkgs-review` reveals no new failures, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
