@@ -1,232 +1,257 @@
-From: "Thomas Watson" <twatson52@icloud.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qgis, qgis-ltr: fix build
-Date: Sun, 07 Aug 2022 01:43:35 +0000
-Message-ID: <185496.patch.c3aff2b7d798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgis, qgis-ltr: fix build
+Date: Sun, 07 Aug 2022 01:44:02 +0000
+Message-ID: <185496.c1207312793@nixpkgs.nixlore.dev>
 In-Reply-To: <185496@nixpkgs.nixlore.dev>
 References: <185496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185496/commits/c3aff2b7d798925ee9f0598c5627e9bd09dd5a51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185496#issuecomment-1207312793
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A recent upgrade to PyQt5 broke the build due to incompatibilities
-with SIP < 5. Upstream QGIS has supported SIP >= 5 for a while now
-so this patch corrects the issue by using the latest SIP and adding
-the necessary dependencies.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The logic to find the PyQt5 libraries and SIP files is different
-for SIP >= 5, so a patch is included to correctly supply them.
+  6 packages marked as broken and skipped:
 
-This also adds wrapGAppsHook to prevent opening file dialogs from
-crashing on non-NixOS distributions.
----
- .../gis/qgis/set-pyqt-package-dirs.patch      | 59 +++++++++++++++++++
- pkgs/applications/gis/qgis/unwrapped-ltr.nix  | 32 ++++++----
- pkgs/applications/gis/qgis/unwrapped.nix      | 32 ++++++----
- 3 files changed, 97 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/applications/gis/qgis/set-pyqt-package-dirs.patch
+- gmic_krita_qt
+- jack2Full
+- krita-beta
+- pulseeffects-pw
+- python310Packages.pymc3
+- python39Packages.pymc3
 
-diff --git a/pkgs/applications/gis/qgis/set-pyqt-package-dirs.patch b/pkgs/applications/gis/qgis/set-pyqt-package-dirs.patch
-new file mode 100644
-index 000000000000..5553f80fbc5b
---- /dev/null
-+++ b/pkgs/applications/gis/qgis/set-pyqt-package-dirs.patch
-@@ -0,0 +1,59 @@
-+diff --git a/cmake/FindPyQt5.cmake b/cmake/FindPyQt5.cmake
-+index b51fd0075e..87ee317e05 100644
-+--- a/cmake/FindPyQt5.cmake
-++++ b/cmake/FindPyQt5.cmake
-+@@ -25,7 +25,7 @@ ELSE(EXISTS PYQT5_VERSION_STR)
-+   IF(SIP_BUILD_EXECUTABLE)
-+     # SIP >= 5.0 path
-+ 
-+-    FILE(GLOB _pyqt5_metadata "${Python_SITEARCH}/PyQt5-*.dist-info/METADATA")
-++    FILE(GLOB _pyqt5_metadata "@pyQt5PackageDir@/PyQt5-*.dist-info/METADATA")
-+     IF(_pyqt5_metadata)
-+       FILE(READ ${_pyqt5_metadata} _pyqt5_metadata_contents)
-+       STRING(REGEX REPLACE ".*\nVersion: ([^\n]+).*$" "\\1" PYQT5_VERSION_STR ${_pyqt5_metadata_contents})
-+@@ -34,8 +34,8 @@ ELSE(EXISTS PYQT5_VERSION_STR)
-+     ENDIF(_pyqt5_metadata)
-+ 
-+     IF(PYQT5_VERSION_STR)
-+-      SET(PYQT5_MOD_DIR "${Python_SITEARCH}/PyQt5")
-+-      SET(PYQT5_SIP_DIR "${Python_SITEARCH}/PyQt5/bindings")
-++      SET(PYQT5_MOD_DIR "@pyQt5PackageDir@/PyQt5")
-++      SET(PYQT5_SIP_DIR "@pyQt5PackageDir@/PyQt5/bindings")
-+       FIND_PROGRAM(__pyuic5 "pyuic5")
-+       GET_FILENAME_COMPONENT(PYQT5_BIN_DIR ${__pyuic5} DIRECTORY)
-+ 
-+diff --git a/cmake/FindQsci.cmake b/cmake/FindQsci.cmake
-+index 69e41c1fe9..5456c3d59b 100644
-+--- a/cmake/FindQsci.cmake
-++++ b/cmake/FindQsci.cmake
-+@@ -24,7 +24,7 @@ ELSE(QSCI_MOD_VERSION_STR)
-+   IF(SIP_BUILD_EXECUTABLE)
-+     # SIP >= 5.0 path
-+ 
-+-    FILE(GLOB _qsci_metadata "${Python_SITEARCH}/QScintilla*.dist-info/METADATA")
-++    FILE(GLOB _qsci_metadata "@qsciPackageDir@/QScintilla*.dist-info/METADATA")
-+     IF(_qsci_metadata)
-+       FILE(READ ${_qsci_metadata} _qsci_metadata_contents)
-+       STRING(REGEX REPLACE ".*\nVersion: ([^\n]+).*$" "\\1" QSCI_MOD_VERSION_STR ${_qsci_metadata_contents})
-+@@ -33,7 +33,7 @@ ELSE(QSCI_MOD_VERSION_STR)
-+     ENDIF(_qsci_metadata)
-+ 
-+     IF(QSCI_MOD_VERSION_STR)
-+-      SET(QSCI_SIP_DIR "${PYQT5_SIP_DIR}")
-++      SET(QSCI_SIP_DIR "@qsciPackageDir@/PyQt5/bindings")
-+       SET(QSCI_FOUND TRUE)
-+     ENDIF(QSCI_MOD_VERSION_STR)
-+ 
-+diff --git a/python/CMakeLists.txt b/python/CMakeLists.txt
-+index 4cd19c3af4..668cc6a5e6 100644
-+--- a/python/CMakeLists.txt
-++++ b/python/CMakeLists.txt
-+@@ -206,7 +206,7 @@ if (WITH_GUI)
-+     install(FILES ${QGIS_PYTHON_OUTPUT_DIRECTORY}/_gui.pyi DESTINATION ${QGIS_PYTHON_DIR})
-+   endif()
-+   if(QSCI_SIP_DIR)
-+-    set(SIP_EXTRA_OPTIONS ${SIP_EXTRA_OPTIONS} -I ${QSCI_SIP_DIR})
-++    set(SIP_BUILD_EXTRA_OPTIONS ${SIP_BUILD_EXTRA_OPTIONS} --include-dir=${QSCI_SIP_DIR})
-+   else()
-+     message(STATUS "Qsci sip file not found - disabling bindings for derived classes")
-+     set(SIP_DISABLE_FEATURES ${SIP_DISABLE_FEATURES} HAVE_QSCI_SIP)
-diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-index e079d347181c..b5a407ef5335 100644
---- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-@@ -38,6 +38,8 @@
- , pdal
- , zstd
- , makeWrapper
-+, wrapGAppsHook
-+, substituteAll
- }:
- 
- let
-@@ -64,7 +66,9 @@ let
-     urllib3
-     pygments
-     pyqt5
--    sip_4
-+    pyqt-builder
-+    sip
-+    setuptools
-     owslib
-     six
-   ];
-@@ -116,29 +120,31 @@ in mkDerivation rec {
-     ++ lib.optional withWebKit qtwebkit
-     ++ pythonBuildInputs;
- 
--  nativeBuildInputs = [ makeWrapper cmake flex bison ninja ];
-+  nativeBuildInputs = [ makeWrapper wrapGAppsHook cmake flex bison ninja ];
- 
--  # Force this pyqt_sip_dir variable to point to the sip dir in PyQt5
--  #
--  # TODO: Correct PyQt5 to provide the expected directory and fix
--  # build to use PYQT5_SIP_DIR consistently.
--  postPatch = ''
--    substituteInPlace cmake/FindPyQt5.py \
--      --replace 'sip_dir = cfg.default_sip_dir' 'sip_dir = "${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}/PyQt5/bindings"'
--  '';
-+  patches = [
-+    (substituteAll {
-+      src = ./set-pyqt-package-dirs.patch;
-+      pyQt5PackageDir = "${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}";
-+      qsciPackageDir = "${py.pkgs.qscintilla-qt5}/${py.pkgs.python.sitePackages}";
-+    })
-+  ];
- 
-   cmakeFlags = [
-     "-DWITH_3D=True"
-     "-DWITH_PDAL=TRUE"
--    "-DPYQT5_SIP_DIR=${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}/PyQt5/bindings"
--    "-DQSCI_SIP_DIR=${py.pkgs.qscintilla-qt5}/${py.pkgs.python.sitePackages}/PyQt5/bindings"
-   ] ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"
-     ++ lib.optional withGrass "-DGRASS_PREFIX7=${grass}/grass78";
- 
-+  dontWrapGApps = true; # wrapper params passed below
-+
-   postFixup = lib.optionalString withGrass ''
-     # grass has to be availble on the command line even though we baked in
--    # the path at build time using GRASS_PREFIX
-+    # the path at build time using GRASS_PREFIX.
-+    # using wrapGAppsHook also prevents file dialogs from crashing the program
-+    # on non-NixOS
-     wrapProgram $out/bin/qgis \
-+      "''${gappsWrapperArgs[@]}" \
-       --prefix PATH : ${lib.makeBinPath [ grass ]}
-   '';
- 
-diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index fe53f0726b4e..ae35fb2ec269 100644
---- a/pkgs/applications/gis/qgis/unwrapped.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -38,6 +38,8 @@
- , pdal
- , zstd
- , makeWrapper
-+, wrapGAppsHook
-+, substituteAll
- }:
- 
- let
-@@ -64,7 +66,9 @@ let
-     urllib3
-     pygments
-     pyqt5
--    sip_4
-+    pyqt-builder
-+    sip
-+    setuptools
-     owslib
-     six
-   ];
-@@ -116,29 +120,31 @@ in mkDerivation rec {
-     ++ lib.optional withWebKit qtwebkit
-     ++ pythonBuildInputs;
- 
--  nativeBuildInputs = [ makeWrapper cmake flex bison ninja ];
-+  nativeBuildInputs = [ makeWrapper wrapGAppsHook cmake flex bison ninja ];
- 
--  # Force this pyqt_sip_dir variable to point to the sip dir in PyQt5
--  #
--  # TODO: Correct PyQt5 to provide the expected directory and fix
--  # build to use PYQT5_SIP_DIR consistently.
--  postPatch = ''
--    substituteInPlace cmake/FindPyQt5.py \
--      --replace 'sip_dir = cfg.default_sip_dir' 'sip_dir = "${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}/PyQt5/bindings"'
--  '';
-+  patches = [
-+    (substituteAll {
-+      src = ./set-pyqt-package-dirs.patch;
-+      pyQt5PackageDir = "${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}";
-+      qsciPackageDir = "${py.pkgs.qscintilla-qt5}/${py.pkgs.python.sitePackages}";
-+    })
-+  ];
- 
-   cmakeFlags = [
-     "-DWITH_3D=True"
-     "-DWITH_PDAL=TRUE"
--    "-DPYQT5_SIP_DIR=${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}/PyQt5/bindings"
--    "-DQSCI_SIP_DIR=${py.pkgs.qscintilla-qt5}/${py.pkgs.python.sitePackages}/PyQt5/bindings"
-   ] ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"
-     ++ lib.optional withGrass "-DGRASS_PREFIX7=${grass}/grass78";
- 
-+  dontWrapGApps = true; # wrapper params passed below
-+
-   postFixup = lib.optionalString withGrass ''
-     # grass has to be availble on the command line even though we baked in
--    # the path at build time using GRASS_PREFIX
-+    # the path at build time using GRASS_PREFIX.
-+    # using wrapGAppsHook also prevents file dialogs from crashing the program
-+    # on non-NixOS
-     wrapProgram $out/bin/qgis \
-+      "''${gappsWrapperArgs[@]}" \
-       --prefix PATH : ${lib.makeBinPath [ grass ]}
-   '';
- 
+  27 packages failed to build:
+
+- electrum-grs
+- faustStk
+- koboredux
+- magnetophonDSP.ConstantDetuneChorus
+- nanovna-saver
+- napari (python310Packages.napari)
+- python310Packages.arviz
+- python310Packages.dalle-mini
+- python310Packages.elegy
+- python310Packages.napari-console
+- python310Packages.pymc
+- spyder (python310Packages.spyder)
+- python310Packages.stytra
+- python310Packages.superqt
+- python310Packages.treex
+- python39Packages.arviz
+- python39Packages.dalle-mini
+- python39Packages.elegy
+- python39Packages.napari
+- python39Packages.napari-console
+- python39Packages.pymc
+- python39Packages.spyder
+- python39Packages.stytra
+- python39Packages.superqt
+- python39Packages.treex
+- sasview
+- veusz
+
+  200 packages built:
+
+- adl
+- aj-snapshot
+- anime-downloader
+- anki
+- ankisyncd
+- asymptote
+- audiality2
+- backintime
+- cadence
+- calibre
+- carla
+- convertall
+- corrscope
+- cura
+- dupeguru
+- easyeffects
+- eddy
+- electron-cash
+- electrum
+- electrum-ltc
+- faust2jack
+- faust2jaqt
+- faustPhysicalModeling
+- ffado
+- firewalld-gui
+- flent
+- flowblade
+- frescobaldi
+- friture
+- fsuae-launcher
+- giada
+- git-annex-metadata-gui
+- git-cola
+- gmic-qt-krita
+- gns3-gui
+- gnss-sdr
+- gnuradio
+- gnuradio3_8
+- gnuradio3_8Packages.ais
+- gnuradio3_8Packages.gnuradio
+- gnuradio3_8Packages.grnet
+- gnuradio3_8Packages.limesdr
+- gnuradio3_8Packages.osmosdr
+- gnuradio3_8Packages.rds
+- gnuradio3_9
+- gnuradioMinimal (gnuradio3_9Minimal)
+- gnuradio3_9Packages.gnuradio
+- hplip
+- hplipWithPlugin
+- ihaskell
+- inkcut
+- inkscape-extensions.inkcut
+- jack1
+- jack2
+- jackmix_jack1
+- jellyfin-mpv-shim
+- kcc
+- kmymoney
+- knockpy
+- koboredux-free
+- krita
+- krop
+- labelImg
+- leo-editor
+- littlegptracker
+- lsp-plugins
+- ltc-tools
+- luppp
+- maestral-gui
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- manuskript
+- midimonster
+- mkchromecast
+- mlt
+- mnemosyne
+- mooSpace
+- octavePackages.audio
+- onionshare-gui
+- openlp
+- openlpFull
+- openshot-qt
+- opensnitch-ui
+- persepolis
+- picard
+- plover.dev
+- polychromatic
+- puddletag
+- pulseeffects-legacy
+- pyspread
+- python310Packages.ansible-kernel
+- python310Packages.augmax
+- python310Packages.binwalk-full
+- python310Packages.einops
+- python310Packages.enamlx
+- python310Packages.jupyter
+- python310Packages.lightparam
+- python310Packages.mayavi
+- python310Packages.mlt
+- python310Packages.phik
+- python310Packages.poppler-qt5
+- python310Packages.pyls-flake8
+- python310Packages.pyls-isort
+- python310Packages.pyls-spyder
+- python310Packages.pylsp-mypy
+- python310Packages.pyqt-builder
+- python310Packages.pyqt5
+- python310Packages.pyqt5_with_qtmultimedia
+- python310Packages.pyqt5_with_qtwebkit
+- python310Packages.pyqtgraph
+- python310Packages.pyqtwebengine
+- python310Packages.python-lsp-black
+- python310Packages.python-lsp-server
+- python310Packages.pywebview
+- python310Packages.qimage2ndarray
+- python310Packages.qreactor
+- python310Packages.qscintilla
+- python310Packages.qt5reactor
+- python310Packages.qtconsole
+- python310Packages.quamash
+- python310Packages.sip
+- python310Packages.uranium
+- python310Packages.vega
+- python310Packages.weboob
+- python310Packages.woob
+- python310Packages.xarray-einstats
+- python39Packages.ansible-kernel
+- python39Packages.augmax
+- python39Packages.binwalk-full
+- python39Packages.einops
+- python39Packages.enamlx
+- python39Packages.jupyter
+- python39Packages.lightparam
+- python39Packages.mayavi
+- python39Packages.mlt
+- python39Packages.phik
+- python39Packages.poppler-qt5
+- python39Packages.pyls-flake8
+- python39Packages.pyls-isort
+- python39Packages.pyls-spyder
+- python39Packages.pylsp-mypy
+- python39Packages.pyqt-builder
+- python39Packages.pyqt5
+- python39Packages.pyqt5_with_qtmultimedia
+- python39Packages.pyqt5_with_qtwebkit
+- python39Packages.pyqtgraph
+- python39Packages.pyqtwebengine
+- python39Packages.python-lsp-black
+- python39Packages.python-lsp-server
+- python39Packages.pywebview
+- python39Packages.qimage2ndarray
+- python39Packages.qreactor
+- python39Packages.qscintilla
+- python39Packages.qt5reactor
+- python39Packages.qtconsole
+- python39Packages.quamash
+- python39Packages.sip
+- python39Packages.uranium
+- python39Packages.vega
+- python39Packages.weboob
+- python39Packages.woob
+- python39Packages.xarray-einstats
+- qarte
+- qgis
+- qgis-ltr
+- qnotero
+- qpaeq
+- qradiolink
+- qutebrowser
+- rapid-photo-downloader
+- rare
+- retext
+- rmview
+- scudcloud
+- shotcut
+- sonic-pi
+- soundtracker
+- sumorobot-manager
+- synfigstudio
+- tambura
+- tetraproc
+- tortoisehg
+- trackma-qt
+- tribler
+- tuxguitar
+- urh
+- vimiv-qt
+- virtscreen
+- vivisect
+- vorta
+- webcamoid
+- webmacs
+- zrythm
