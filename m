@@ -1,88 +1,61 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python310Packages.pysigma-backend-qradar: init at 0.1.9
-Date: Sun, 07 Aug 2022 17:41:15 +0000
-Message-ID: <185580.patch.fa2dcbcc772a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] sigma-cli: 0.4.3 -> 0.5.0
+Date: Sun, 07 Aug 2022 17:41:16 +0000
+Message-ID: <185580.patch.934b565dd7f7@nixpkgs.nixlore.dev>
 In-Reply-To: <185580@nixpkgs.nixlore.dev>
 References: <185580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185580/commits/fa2dcbcc772a2dd484989156982e8f35bbe38601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185580/commits/934b565dd7f7b90ac3b996c64f1270dc0eb13896
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pysigma-backend-qradar/default.nix        | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysigma-backend-qradar/default.nix
+ pkgs/tools/security/sigma-cli/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-qradar/default.nix b/pkgs/development/python-modules/pysigma-backend-qradar/default.nix
-new file mode 100644
-index 000000000000..348dd6991a5b
---- /dev/null
-+++ b/pkgs/development/python-modules/pysigma-backend-qradar/default.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, pysigma
-+, pysigma-pipeline-sysmon
-+, pytestCheckHook
-+, pythonOlder
-+, requests
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pysigma-backend-qradar";
-+  version = "0.1.9";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "nNipsx-Sec";
-+    repo = "pySigma-backend-qradar";
-+    rev = "v${version}";
-+    hash = "sha256-b3e8cVrVFZgihhEk6QlUnRZigglczHUa/XeMvMzNYLk=";
-+  };
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    pysigma
-+  ];
-+
-+  checkInputs = [
-+    pysigma-pipeline-sysmon
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "sigma.backends.qradar"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library to support Qradar for pySigma";
-+    homepage = "https://github.com/nNipsx-Sec/pySigma-backend-qradar";
-+    license = with licenses; [ lgpl21Only ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 76ab4a8a7470..17ebd0e5e74e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8200,6 +8200,8 @@ in {
+diff --git a/pkgs/tools/security/sigma-cli/default.nix b/pkgs/tools/security/sigma-cli/default.nix
+index 5a3ed90a4182..8b10d6412d1c 100644
+--- a/pkgs/tools/security/sigma-cli/default.nix
++++ b/pkgs/tools/security/sigma-cli/default.nix
+@@ -5,14 +5,14 @@
  
-   pysigma-backend-opensearch = callPackage ../development/python-modules/pysigma-backend-opensearch { };
+ python3.pkgs.buildPythonApplication rec {
+   pname = "sigma-cli";
+-  version = "0.4.3";
++  version = "0.5.0";
+   format = "pyproject";
  
-+  pysigma-backend-qradar = callPackage ../development/python-modules/pysigma-backend-qradar { };
-+
-   pysigma-backend-splunk = callPackage ../development/python-modules/pysigma-backend-splunk { };
+   src = fetchFromGitHub {
+     owner = "SigmaHQ";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-3LFakeS3aQaacm7HqeAJPMJhi3Wf8zbJc//SEWUA1Rg=";
++    hash = "sha256-i0rin4TLoqo+F2nWG4kcFp3x/cRtkMzAo5Ldyo0Si5w=";
+   };
  
-   pysigma-backend-insightidr = callPackage ../development/python-modules/pysigma-backend-insightidr { };
+   nativeBuildInputs = with python3.pkgs; [
+@@ -23,8 +23,11 @@ python3.pkgs.buildPythonApplication rec {
+     click
+     prettytable
+     pysigma
+-    pysigma-backend-splunk
++    pysigma-backend-elasticsearch
+     pysigma-backend-insightidr
++    pysigma-backend-opensearch
++    pysigma-backend-qradar
++    pysigma-backend-splunk
+     pysigma-pipeline-crowdstrike
+     pysigma-pipeline-sysmon
+     pysigma-pipeline-windows
+@@ -37,7 +40,7 @@ python3.pkgs.buildPythonApplication rec {
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace 'prettytable = "^3.1.1"' 'prettytable = "*"' \
+-      --replace 'pysigma = "^0.5.0"' 'pysigma = "*"'
++      --replace 'pysigma = "^0.7.2"' 'pysigma = "*"'
+   '';
+ 
+   pythonImportsCheck = [
