@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: add patch for CVE-2022-37434
-Date: Sun, 07 Aug 2022 21:42:00 +0000
-Message-ID: <185554.c1207490612@nixpkgs.nixlore.dev>
-In-Reply-To: <185554@nixpkgs.nixlore.dev>
-References: <185554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: Make zpool available for zpool-expand-pools
+Date: Sun, 07 Aug 2022 21:46:13 +0000
+Message-ID: <185463.r1064471710@nixpkgs.nixlore.dev>
+In-Reply-To: <185463@nixpkgs.nixlore.dev>
+References: <185463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185554#issuecomment-1207490612
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185463#pullrequestreview-1064471710
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Considering reverting this due to issues found in #185578
+Approved.
+
+Reviewed-by: Baughn <Baughn@users.noreply.github.com>
