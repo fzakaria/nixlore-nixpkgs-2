@@ -1,17 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intelmetool: 4.14 -> 4.19
-Date: Sun, 07 Aug 2022 08:27:12 +0000
-Message-ID: <185513.r1064387769@nixpkgs.nixlore.dev>
-In-Reply-To: <185513@nixpkgs.nixlore.dev>
-References: <185513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: 1.19.1 -> 1.19.2
+Date: Sun, 07 Aug 2022 08:28:11 +0000
+Message-ID: <185283.merged.1659860891@nixpkgs.nixlore.dev>
+In-Reply-To: <185283@nixpkgs.nixlore.dev>
+References: <185283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185513#pullrequestreview-1064387769
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185283
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Replace "intelmetool" with "coreboot-utils" in the commit title and Github pull request title.
+Merged into master as 8e29b180b8a86d0ccbb141b6662fbe88657ea80b.
