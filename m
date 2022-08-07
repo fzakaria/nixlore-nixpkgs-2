@@ -1,37 +1,25 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/stage-1: srestore striping of bin/ and lib/
-Date: Sun, 07 Aug 2022 10:17:47 +0000
-Message-ID: <185530.patch.fb324910bfb9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1: srestore striping of bin/ and lib/
+Date: Sun, 07 Aug 2022 10:36:43 +0000
+Message-ID: <185530.c1207378395@nixpkgs.nixlore.dev>
 In-Reply-To: <185530@nixpkgs.nixlore.dev>
 References: <185530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185530/commits/fb324910bfb9bc9e870ee8341d88bb6449b3eb27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185530#issuecomment-1207378395
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit 05077250615fa33 ("setup-hooks/strip.sh: run RANLIB on static
-archives after stripping") added an extra argument to `stripDirs()`
-helper.
+Result of `nixpkgs-review pr 185530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I did not realize it's used outside the strip hook itself. Restore
-stripping by passing $RANLIB as a new argument.
----
- nixos/modules/system/boot/stage-1.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  2 packages blacklisted:
 
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index ec2f3d18c685..37adcc531d3d 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -219,7 +219,7 @@ let
- 
-       # Strip binaries further than normal.
-       chmod -R u+w $out
--      stripDirs "$STRIP" "lib bin" "-s"
-+      stripDirs "$STRIP" "$RANLIB" "lib bin" "-s"
- 
-       # Run patchelf to make the programs refer to the copied libraries.
-       find $out/bin $out/lib -type f | while read i; do
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  2 packages built:
+
+- tests.testers.nixosTest-example
+- tests.trivial-builders.references
