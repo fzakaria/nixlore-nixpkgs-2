@@ -1,39 +1,101 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nsxiv:_29_=E2=86=92_30,_fix_build_on_darwin?=
-Date: Sun, 07 Aug 2022 06:50:16 +0000
-Message-ID: <185514@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_nsxiv:_29_=E2=86=92_30?=
+Date: Sun, 07 Aug 2022 06:50:17 +0000
+Message-ID: <185514.patch.3da0342d6dab@nixpkgs.nixlore.dev>
+In-Reply-To: <185514@nixpkgs.nixlore.dev>
+References: <185514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185514/commits/3da0342d6dab31c61be5c3dbe92765875d8e0e84
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[Changelog](https://codeberg.org/nsxiv/nsxiv/src/tag/v30/CHANGELOG.md)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross)
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185514
-base-commit: 850b199d31dc5d222621e29251a862d84a848809
+ pkgs/applications/graphics/nsxiv/default.nix | 38 +++++++++++++-------
+ 1 file changed, 26 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/graphics/nsxiv/default.nix b/pkgs/applications/graphics/nsxiv/default.nix
+index c1ebbd57c0d6..019aaf86dc3b 100644
+--- a/pkgs/applications/graphics/nsxiv/default.nix
++++ b/pkgs/applications/graphics/nsxiv/default.nix
+@@ -1,43 +1,58 @@
+ { lib
+ , stdenv
+-, fetchFromGitHub
++, fetchFromGitea
++, fetchpatch
+ , giflib
+ , imlib2
+ , libXft
+ , libexif
+ , libwebp
++, libinotify-kqueue
+ , conf ? null
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "nsxiv";
+-  version = "29";
++  version = "30";
+ 
+-  src = fetchFromGitHub {
++  src = fetchFromGitea {
++    domain = "codeberg.org";
+     owner = "nsxiv";
+-    repo = pname;
++    repo = "nsxiv";
+     rev = "v${version}";
+-    hash = "sha256-JUF2cF6QeAXk6G76uMu3reaMgxp2RcqHDbamkNufwqE=";
++    hash = "sha256-swzTdQ6ow1At4bKRORqz6fb0Ej92yU9rlI/OgcinPu4=";
+   };
+ 
++  patches = [
++    # Fix build failure when _SC_PHYS_PAGES is not defined
++    (fetchpatch {
++      url = "https://codeberg.org/nsxiv/nsxiv/commit/1a50bff9f300f84e93a6e7035657e6029e7e8183.patch";
++      hash = "sha256-PpUqGVWaJ06EVu3tBKVzOh8HYvT6wAG3bvY6wUD+dTM=";
++    })
++  ];
++
+   buildInputs = [
+     giflib
+     imlib2
+     libXft
+     libexif
+     libwebp
+-  ];
++  ] ++ lib.optional stdenv.isDarwin libinotify-kqueue;
+ 
+   preBuild = lib.optionalString (conf!=null) ''
+     cp ${(builtins.toFile "config.def.h" conf)} config.def.h
+   '';
+ 
+-  makeFlags = [
+-    "PREFIX=${placeholder "out"}"
+-  ];
++  NIX_LDFLAGS = lib.optionalString stdenv.isDarwin "-linotify";
++
++  makeFlags = [ "CC:=$(CC)" ];
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  installTargets = [ "install-all" ];
+ 
+   meta = with lib; {
+-    homepage = "https://nsxiv.github.io/nsxiv/";
++    homepage = "https://nsxiv.codeberg.page/";
+     description = "New Suckless X Image Viewer";
+     longDescription = ''
+       nsxiv is a fork of now unmaintained sxiv with the purpose of being a
+@@ -54,8 +69,7 @@ stdenv.mkDerivation rec {
+       - Display image name/path in X title
+     '';
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ AndersonTorres ];
++    maintainers = with maintainers; [ AndersonTorres sikmir ];
+     platforms = platforms.unix;
+-    broken = stdenv.isDarwin;
+   };
+ }
