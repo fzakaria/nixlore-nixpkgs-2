@@ -1,19 +1,15 @@
-From: "dermetfan" <dermetfan@users.noreply.github.com>
+From: "ylh" <ylh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nomad: fix multi-plugin-dir path
-Date: Tue, 19 Jul 2022 16:23:41 +0000
-Message-ID: <147670.r1043732037@nixpkgs.nixlore.dev>
-In-Reply-To: <147670@nixpkgs.nixlore.dev>
-References: <147670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmake: make tests work with libSystem
+Date: Sun, 07 Aug 2022 02:09:40 +0000
+Message-ID: <147647.closed.1659838180@nixpkgs.nixlore.dev>
+In-Reply-To: <147647@nixpkgs.nixlore.dev>
+References: <147647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147670#pullrequestreview-1043732037
-X-GitHub-Login: dermetfan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147647
+X-GitHub-Login: ylh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I've been running this for over a month now without issue.
-
-Reviewed-by: dermetfan <dermetfan@users.noreply.github.com>
+Closed without merging.
