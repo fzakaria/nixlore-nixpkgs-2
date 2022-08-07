@@ -1,43 +1,79 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.domeneshop: init at 0.4.2
-Date: Sun, 07 Aug 2022 01:22:40 +0000
-Message-ID: <185494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.domeneshop: init at 0.4.2
+Date: Sun, 07 Aug 2022 01:22:41 +0000
+Message-ID: <185494.patch.0acdbd8c6b61@nixpkgs.nixlore.dev>
+In-Reply-To: <185494@nixpkgs.nixlore.dev>
+References: <185494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185494/commits/0acdbd8c6b617d8c6f65dece034f5633920d0331
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Python bindings for the [domene.shop](https://domene.shop/) REST [API](https://api.domeneshop.no/docs/)
-
-###### Things done
-
-I currently use this package in my nixos config to perform dyndns.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185494
-base-commit: 055fc94e8126ecbedf1baef9dd044ccfd6e13eb4
+ .../python-modules/domeneshop/default.nix     | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/domeneshop/default.nix
+
+diff --git a/pkgs/development/python-modules/domeneshop/default.nix b/pkgs/development/python-modules/domeneshop/default.nix
+new file mode 100644
+index 000000000000..5c55f5adfc38
+--- /dev/null
++++ b/pkgs/development/python-modules/domeneshop/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, urllib3
++, pyopenssl
++, cryptography
++, idna
++, certifi
++}:
++
++buildPythonPackage rec {
++  pname = "domeneshop";
++  version = "0.4.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "tr3wsrscIU66kTz3nlvDHj2EXoEHCH3grD0yD7BU3Fc=";
++  };
++
++  propagatedBuildInputs = [
++    certifi
++    urllib3
++  ] ++ urllib3.optional-dependencies.secure;
++
++  # There are none
++  doCheck = false;
++
++  pythonImportsCheck = [ "domeneshop" ];
++
++  meta = with lib; {
++    description = "Python library for working with the Domeneshop API";
++    homepage = "https://api.domeneshop.no/docs/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ pbsds ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index adff64a1fb4d..e7bde46a41e5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2667,6 +2667,8 @@ in {
+ 
+   doit-py = callPackage ../development/python-modules/doit-py { };
+ 
++  domeneshop = callPackage ../development/python-modules/domeneshop { };
++
+   dominate = callPackage ../development/python-modules/dominate { };
+ 
+   doorbirdpy = callPackage ../development/python-modules/doorbirdpy { };
