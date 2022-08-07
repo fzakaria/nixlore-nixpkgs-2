@@ -1,39 +1,63 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "4825764518" <4825764518@purelymail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qalculate-qt: init at 4.2.0
-Date: Sun, 07 Aug 2022 22:06:04 +0000
-Message-ID: <185606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qalculate-qt: init at 4.2.0
+Date: Sun, 07 Aug 2022 22:06:05 +0000
+Message-ID: <185606.patch.eeefb876afbc@nixpkgs.nixlore.dev>
+In-Reply-To: <185606@nixpkgs.nixlore.dev>
+References: <185606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185606/commits/eeefb876afbc45a158c9dfd9b2bcc08aab5f37e5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185606
-base-commit: 1f709c16104f43d0e67a14a5243ae94f1e03bcaf
+ .../science/math/qalculate-qt/default.nix     | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/science/math/qalculate-qt/default.nix
+
+diff --git a/pkgs/applications/science/math/qalculate-qt/default.nix b/pkgs/applications/science/math/qalculate-qt/default.nix
+new file mode 100644
+index 000000000000..b504cc67cd4b
+--- /dev/null
++++ b/pkgs/applications/science/math/qalculate-qt/default.nix
+@@ -0,0 +1,24 @@
++{ lib, stdenv, fetchFromGitHub, intltool, pkg-config, qmake, wrapQtAppsHook, libqalculate, qtbase, qttools }:
++
++stdenv.mkDerivation rec {
++  pname = "qalculate-qt";
++  version = "4.2.0";
++
++  src = fetchFromGitHub {
++    owner = "qalculate";
++    repo = "qalculate-qt";
++    rev = "v${version}";
++    sha256 = "sha256-7H1nQLJBiuTj/GwojfOPpRbDseOHvLa94LK+bXvLhws=";
++  };
++
++  nativeBuildInputs = [ qmake intltool pkg-config wrapQtAppsHook ];
++  buildInputs = [ libqalculate qtbase qttools ];
++
++  meta = with lib; {
++    description = "The ultimate desktop calculator";
++    homepage = "http://qalculate.github.io";
++    maintainers = with maintainers; [ _4825764518 ];
++    license = licenses.gpl2Plus;
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f241e01fbaf4..4d644b73d59b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10264,6 +10264,8 @@ with pkgs;
+ 
+   qalculate-gtk = callPackage ../applications/science/math/qalculate-gtk { };
+ 
++  qalculate-qt = libsForQt5.callPackage ../applications/science/math/qalculate-qt { };
++
+   qastools = libsForQt5.callPackage ../tools/audio/qastools { };
+ 
+   qdigidoc = libsForQt5.callPackage ../tools/security/qdigidoc { } ;
