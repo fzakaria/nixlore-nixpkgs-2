@@ -1,76 +1,56 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coin3d: 2020-12-07 -> 2022-97-27
-Date: Sun, 07 Aug 2022 03:13:53 +0000
-Message-ID: <185506.patch.fe91f1a64a80@nixpkgs.nixlore.dev>
-In-Reply-To: <185506@nixpkgs.nixlore.dev>
-References: <185506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ldc: bump; dmd: bump, fix on Darwin, cleanup
+Date: Sun, 07 Aug 2022 03:19:27 +0000
+Message-ID: <185507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185506/commits/fe91f1a64a80671e34ee9f4b9ec8ad7c5254af62
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185507
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/coin3d/default.nix | 37 ++++++++++++-------
- 1 file changed, 24 insertions(+), 13 deletions(-)
+Closes #170910
+Closes #170903
+Closes #163989
 
-diff --git a/pkgs/development/libraries/coin3d/default.nix b/pkgs/development/libraries/coin3d/default.nix
-index 3fe78e6d02e9..7675ddae378e 100644
---- a/pkgs/development/libraries/coin3d/default.nix
-+++ b/pkgs/development/libraries/coin3d/default.nix
-@@ -1,29 +1,40 @@
--{ fetchFromGitHub, lib, stdenv, boost, cmake, libX11, libGL, libGLU }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, boost
-+, cmake
-+, libGL
-+, libGLU
-+, libX11
-+}:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "coin";
--  version = "2020-12-07-unstable";
-+  version = "unstable-2022-07-27";
- 
-   src = fetchFromGitHub {
-     owner = "coin3d";
-     repo = "coin";
--    # rev = "Coin-${version}";
--    rev = "d5539998aff272b349590fe74d068659682ecd0d";
--    sha256 = "11jaz8p9nn8jpd6dsgwgkldwr7z829gyf64g014qyyh8l6p7jzzd";
-+    rev = "4c67945a58d2a6e5adb4d2332ab08007769130ef";
-+    hash = "sha256-lXS7GxtoPsZe2SJfr0uY99Q0ZtYG0KFlauY1PBuFleo=";
-   };
- 
--  postPatch = ''
--    sed -i /cpack.d/d CMakeLists.txt
--  '';
--
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ boost libX11 libGL libGLU ];
-+
-+  buildInputs = [
-+    boost
-+    libGL
-+    libGLU
-+    libX11
-+  ];
-+
-+  cmakeFlags = [ "-DCOIN_USE_CPACK=OFF" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/coin3d/coin";
--    license = licenses.bsd3;
-     description = "High-level, retained-mode toolkit for effective 3D graphics development";
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ gebner viric ];
-     platforms = platforms.linux;
-   };
--}
-+})
+###### Description of changes
+
+ldc:
+- 1.27.1 -> 1.30.0 (latest version)
+
+dmd:
+- 2.097.2 -> 2.100.2 (latest version)
+- cleanups to {build,check,install}Phase
+- fix thread usage on dmd tests
+- fix on Darwin (at least on my machine)
+
+And some other stylistic changes here and there like moving stuff into `let`s. The whole DMD `patchPhase` and the way version & sha256s are handled is too daunting of a thing for me to mess with on my own though.
+
+Haven't run a `nixpkgs-review` yet, just `nix-build . -A ldc -A dmd`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185507
+base-commit: 30f6859a3ab126d943c23f92d2b158fe850f78f9
