@@ -1,41 +1,44 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] EBTKS: create patch to fix build on Darwin aarch64
-Date: Sun, 07 Aug 2022 20:25:52 +0000
-Message-ID: <185593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] EBTKS: create patch to fix build on Darwin aarch64
+Date: Sun, 07 Aug 2022 20:25:53 +0000
+Message-ID: <185593.patch.a2f3aa4bab5a@nixpkgs.nixlore.dev>
+In-Reply-To: <185593@nixpkgs.nixlore.dev>
+References: <185593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185593/commits/a2f3aa4bab5a43aa8e5515a42dcce91335c0f6bc
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on Hydra:
-
-https://hydra.nixos.org/build/186305620
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185593
-base-commit: 74f63828c6da110b5d98039b650c900b58708de2
+ .../libraries/science/biology/EBTKS/default.nix       | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/science/biology/EBTKS/default.nix b/pkgs/development/libraries/science/biology/EBTKS/default.nix
+index 2a832fc7c37a..5c56656c4e5f 100644
+--- a/pkgs/development/libraries/science/biology/EBTKS/default.nix
++++ b/pkgs/development/libraries/science/biology/EBTKS/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, libminc }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, libminc }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "EBTKS";
+@@ -11,6 +11,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1a1qw6i47fs1izx60l1ysabpmyx9j5sjnbdv8b47wi2xcc9i3hpq";
+   };
+ 
++  patches = [
++    # Fixes compilation for Darwin aarch64 by using the isfinite macro instead
++    # of the finite function, which has been removed from libSystem.
++    (fetchpatch {
++      url = "https://github.com/BIC-MNI/EBTKS/pull/7/commits/03a0ef93ae274314e31c029ebb9dcaf06d19fc1e.patch";
++      sha256 = "IeNCUGn0VrAh4Z32ShjGDwWCYmwhXiP1+0VcyiGg8t8=";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ libminc ];
+ 
