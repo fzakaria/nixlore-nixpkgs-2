@@ -1,97 +1,86 @@
-From: "Mostly Void" <7rat13@gmail.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: init at 0.8.6
-Date: Sun, 07 Aug 2022 20:46:44 +0000
-Message-ID: <185596.patch.026e049f69a3@nixpkgs.nixlore.dev>
-In-Reply-To: <185596@nixpkgs.nixlore.dev>
-References: <185596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.*-nbclassic: fix build failure
+Date: Sun, 07 Aug 2022 20:51:57 +0000
+Message-ID: <185594.c1207483388@nixpkgs.nixlore.dev>
+In-Reply-To: <185594@nixpkgs.nixlore.dev>
+References: <185594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185596/commits/026e049f69a39cb7d433dc53af8216a4d336a8a5
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185594#issuecomment-1207483388
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netbird/default.nix | 58 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/tools/networking/netbird/default.nix
+also, `setupbase.py` (`class Bower(Command)`) would need to be patched, or at least the to-be-created directories copied around, to prevent the bower+npm invocations. the codepath is probably invoked via `css_js_prerelease`, defined in `setupbase.py`
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-new file mode 100644
-index 000000000000..8371a8992da3
---- /dev/null
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -0,0 +1,58 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, pkg-config
-+, xorg
-+, gtk3
-+, libayatana-appindicator-gtk3
-+}:
-+buildGoModule rec {
-+  pname = "netbird";
-+  version = "0.8.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "netbirdio";
-+    repo = "netbird";
-+    rev = "v${version}";
-+    sha256 = "sha256-O/RfaDHiyzY3h4ubIFRgb6Tgge+bnZSfUb3X0wKGAnA";
-+  };
-+
-+  buildInputs = [
-+    xorg.libX11
-+    xorg.libXcursor
-+    xorg.libXrandr
-+    xorg.libXxf86vm
-+    xorg.libXinerama
-+    gtk3
-+    libayatana-appindicator-gtk3
-+  ];
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  vendorSha256 = "sha256-KtRQwrCBsOX7Jk9mKdDNOD7zfssADfBXCO1RPZbp5Aw=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/netbirdio/netbird/client/system.version=${version}"
-+    "-X main.commit=${src.rev}"
-+  ];
-+
-+  doCheck = false;
-+
-+  postInstall = ''
-+    mv $out/bin/client $out/bin/netbird
-+    mv $out/bin/management $out/bin/netbird-mgmt
-+    mv $out/bin/migration $out/bin/netbird-migration
-+    mv $out/bin/signal $out/bin/netbird-signal
-+    mv $out/bin/ui $out/bin/netbird-ui
-+  '';
-+
-+  meta = with lib; {
-+    description = "Connect your devices into a single secure private WireGuard®-based mesh network";
-+    homepage = "https://netbird.io/";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ dit7ya ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1b3a99113651..1c2e56bac9a0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24077,6 +24077,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) AppKit Security;
-   };
- 
-+  netbird = callPackage ../tools/networking/netbird { };
-+
-   nettools = if stdenv.isLinux
-     then callPackage ../os-specific/linux/net-tools { }
-     else unixtools.nettools;
+package.json:
+```json
+{
+  "name": "jupyter-nbclassic-deps",
+  "private": true,
+  "version": "4.0.0",
+  "description": "Jupyter NbClassic nodejs dependencies",
+  "author": "Jupyter Developers",
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jupyter/nbclassic.git"
+  },
+  "scripts": {
+    "bower": "bower install",
+    "build": "python setup.py js css",
+    "build:webpack": "webpack --mode production",
+    "build:watch": "npm run watch",
+    "watch": "onchange 'nbclassic/static/**/!(*.min).js' 'nbclassic/static/**/*.less' 'bower.json' -- npm run build"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.15.0",
+    "@babel/preset-env": "^7.15.0",
+    "@jupyterlab/apputils": "^3.1.3",
+    "babel-loader": "^8.2.2",
+    "babel-polyfill": "^6.26.0",
+    "bower": "^1.8.8",
+    "less": "~2",
+    "onchange": "^6.0.0",
+    "po2json": "^0.4.5",
+    "requirejs": "^2.3.6",
+    "webpack": "^5.46.0",
+    "webpack-cli": "^4.7.2"
+  }
+}
+```
+
+`bower.json`:
+```json
+{
+  "name": "jupyter-notebook-deps",
+  "version": "0.0.1",
+  "dependencies": {
+    "backbone": "components/backbone#~1.2",
+    "bootstrap": "bootstrap#~3.4",
+    "bootstrap-tour": "0.9.0",
+    "codemirror": "components/codemirror#5.56.0+components1",
+    "create-react-class": "https://cdn.jsdelivr.net/npm/create-react-class@15.6.3/create-react-class.min.js",
+    "es6-promise": "~1.0",
+    "font-awesome": "components/font-awesome#~4.7.0",
+    "google-caja": "5669",
+    "jed": "~1.1.1",
+    "jquery": "components/jquery#~3.5.0",
+    "jquery-typeahead": "~2.10.6",
+    "jquery-ui": "components/jqueryui#~1.12",
+    "marked": "~0.7",
+    "MathJax": "^2.7.4",
+    "moment": "~2.19.3",
+    "react": "~16.0.0",
+    "requirejs": "~2.2",
+    "requirejs-text": "~2.0.15",
+    "requirejs-plugins": "~1.0.3",
+    "text-encoding": "~0.1",
+    "underscore": "components/underscore#~1.8.3",
+    "xterm.js": "https://unpkg.com/xterm@~3.1.0/dist/xterm.js",
+    "xterm.js-css": "https://unpkg.com/xterm@~3.1.0/dist/xterm.css",
+    "xterm.js-fit": "https://unpkg.com/xterm@~3.1.0/dist/addons/fit/fit.js"
+  }
+}
+```
