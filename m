@@ -1,19 +1,15 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lighthouse: init at 2.5.1
-Date: Sun, 07 Aug 2022 09:00:37 +0000
-Message-ID: <185503.rc939633119@nixpkgs.nixlore.dev>
-In-Reply-To: <185503.rc939632561@nixpkgs.nixlore.dev>
-References: <185503@nixpkgs.nixlore.dev> <185503.rc939632561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin4: 6.11 -> 6.12
+Date: Sun, 07 Aug 2022 09:07:40 +0000
+Message-ID: <185412.merged.1659863260@nixpkgs.nixlore.dev>
+In-Reply-To: <185412@nixpkgs.nixlore.dev>
+References: <185412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185503#discussion_r939633119
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185412
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/lighthouse/default.nix b/pkgs/applications/blockchains/lighthouse/default.nix
-> @@ -0,0 +1,86 @@
-> +{ lib,
-
-Sorry, I misremembered this. :/
+Merged into master as a82bf7f3380043d3aab08787b06f7c52a8d7079f.
