@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/k3s: streamline HA setup
-Date: Sun, 07 Aug 2022 13:40:14 +0000
-Message-ID: <185231.rc939669912@nixpkgs.nixlore.dev>
-In-Reply-To: <185231.patch.60e0d3d73670@nixpkgs.nixlore.dev>
-References: <185231@nixpkgs.nixlore.dev> <185231.patch.60e0d3d73670@nixpkgs.nixlore.dev>
+Date: Sun, 07 Aug 2022 13:42:40 +0000
+Message-ID: <185231.rc939670233@nixpkgs.nixlore.dev>
+In-Reply-To: <185231.rc939669912@nixpkgs.nixlore.dev>
+References: <185231@nixpkgs.nixlore.dev> <185231.rc939669912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185231#discussion_r939669912
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185231#discussion_r939670233
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        [1]: https://rancher.com/docs/k3s/latest/en/installation/installation-requirements/#networking
 
-individual descriptions are not independent markdown instances, using references like this could lead to problems. (this is the first one to appear at all)
+Maybe there should exist an option to open firewall ports for K3s.
