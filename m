@@ -1,25 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.sphinxcontrib-log-cabinet: init at 1.0.1
-Date: Sat, 06 Aug 2022 23:07:30 +0000
-Message-ID: <172735.c1207295710@nixpkgs.nixlore.dev>
-In-Reply-To: <172735@nixpkgs.nixlore.dev>
-References: <172735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dbus-broker: 29 -> 31, use external c-util dependencies
+Date: Sun, 07 Aug 2022 14:42:26 +0000
+Message-ID: <173007.rc939678763@nixpkgs.nixlore.dev>
+In-Reply-To: <173007.rc900042967@nixpkgs.nixlore.dev>
+References: <173007@nixpkgs.nixlore.dev> <173007.rc900042967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172735#issuecomment-1207295710
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173007#discussion_r939678763
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pr seems to also include the changes in #172731.
-I suggest you either rebase this pr to not include the other PR, or to close the other PR.
+> diff --git a/pkgs/os-specific/linux/dbus-broker/default.nix b/pkgs/os-specific/linux/dbus-broker/default.nix
+> @@ -1,19 +1,22 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "1v904wcf4wsysagbg02177slwaqh1ps1qqa2ayab8ljxdv0bbnvx";
+>    };
+>  
+> -  nativeBuildInputs = [ docutils meson ninja pkg-config ];
+> +  nativeBuildInputs = [
+> +    docutils meson ninja pkg-config
+> +    c-stdaux c-list c-utf8 c-rbtree c-shquote c-ini c-dvar
 
-Result of `nixpkgs-review pr 172735` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.sphinx-pallets-theme
-- python310Packages.sphinxcontrib-log-cabinet
-- python39Packages.sphinx-pallets-theme
-- python39Packages.sphinxcontrib-log-cabinet
+They are definitely buildInputs. I'm so sorry, I didn't see this PR before I made #185562. Do you want to update this PR or should we just go ahead and use mine?
