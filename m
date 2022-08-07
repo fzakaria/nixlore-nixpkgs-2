@@ -1,22 +1,15 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lighthouse: init at 2.5.1
-Date: Sun, 07 Aug 2022 08:36:44 +0000
-Message-ID: <185503.rc939629925@nixpkgs.nixlore.dev>
-In-Reply-To: <185503.patch.1a90e4391d84@nixpkgs.nixlore.dev>
-References: <185503@nixpkgs.nixlore.dev> <185503.patch.1a90e4391d84@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godns: 2.8.7 -> 2.8.8
+Date: Sun, 07 Aug 2022 08:37:33 +0000
+Message-ID: <185488.merged.1659861453@nixpkgs.nixlore.dev>
+In-Reply-To: <185488@nixpkgs.nixlore.dev>
+References: <185488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185503#discussion_r939629925
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185488
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10298,6 +10298,16 @@
->      githubId = 178496;
->      name = "Philipp Middendorf";
->    };
-> +  pmw = {
-
-Please extract this change to a separate commit, see #182036 for an example.
+Merged into master as 20f7409f9b030b58ca9c92eb5b27e96fc16515a2.
