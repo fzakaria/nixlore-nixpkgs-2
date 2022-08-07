@@ -1,93 +1,28 @@
-From: "HHR2020" <76608828+HHR2020@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geogebra: 5-0-706-0 -> 5-0-723-0; geogebra6: 6-0-676-0 -> 6-0-723-0
-Date: Sun, 07 Aug 2022 09:30:45 +0000
-Message-ID: <185526.patch.8bf518b9fb30@nixpkgs.nixlore.dev>
-In-Reply-To: <185526@nixpkgs.nixlore.dev>
-References: <185526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracker-miners: add darwin support
+Date: Sun, 07 Aug 2022 09:42:29 +0000
+Message-ID: <185453.c1207369277@nixpkgs.nixlore.dev>
+In-Reply-To: <185453@nixpkgs.nixlore.dev>
+References: <185453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185526/commits/8bf518b9fb30ad8c1d205cfc1aee6600cdedd303
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185453#issuecomment-1207369277
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/geogebra/default.nix   | 10 +++++-----
- pkgs/applications/science/math/geogebra/geogebra6.nix | 10 +++++-----
- 2 files changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/applications/science/math/geogebra/default.nix b/pkgs/applications/science/math/geogebra/default.nix
-index 43d1a3e2068b..fef154f03e94 100644
---- a/pkgs/applications/science/math/geogebra/default.nix
-+++ b/pkgs/applications/science/math/geogebra/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, jre, makeDesktopItem, makeWrapper, unzip, language ? "en_US" }:
- let
-   pname = "geogebra";
--  version = "5-0-706-0";
-+  version = "5-0-723-0";
- 
-   srcIcon = fetchurl {
-     url = "http://static.geogebra.org/images/geogebra-logo.svg";
-@@ -45,9 +45,9 @@ let
-     src = fetchurl {
-       urls = [
-         "https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
--        "https://web.archive.org/web/20220516130744/https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
-+        "https://web.archive.org/web/20220807021654/https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
-       ];
--      sha256 = "d18f3d20baff693606331f035fa4bf73e7418d28090f038054da98444b06f69b";
-+      sha256 = "fc05e2ae35b91f2d30650df08da0c20e060f559ef1fac1375cb70093c1d20507";
-     };
- 
-     nativeBuildInputs = [ makeWrapper ];
-@@ -76,9 +76,9 @@ let
-     src = fetchurl {
-       urls = [
-         "https://download.geogebra.org/installers/5.0/GeoGebra-MacOS-Installer-withJava-${version}.zip"
--        "https://web.archive.org/web/20220516132502/https://download.geogebra.org/installers/5.0/GeoGebra-MacOS-Installer-withJava-${version}.zip"
-+        "https://web.archive.org/web/20220807021931/https://download.geogebra.org/installers/5.0/GeoGebra-MacOS-Installer-withJava-${version}.zip"
-       ];
--      sha256 = "0070ec8d8d5f79c921b5d7433048c2c114ec4b812d839bb04e67848fce24ee0a";
-+      sha256 = "83aa702625c88be00ee005b40bdac0822af37dc1bba7dbf0ba6c4f547d7387d7";
-     };
- 
-     dontUnpack = true;
-diff --git a/pkgs/applications/science/math/geogebra/geogebra6.nix b/pkgs/applications/science/math/geogebra/geogebra6.nix
-index e1b5bbaedc2b..de75e558dc67 100644
---- a/pkgs/applications/science/math/geogebra/geogebra6.nix
-+++ b/pkgs/applications/science/math/geogebra/geogebra6.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, unzip, fetchurl, electron, makeWrapper, geogebra }:
- let
-   pname = "geogebra";
--  version = "6-0-676-0";
-+  version = "6-0-723-0";
- 
-   srcIcon = geogebra.srcIcon;
-   desktopItem = geogebra.desktopItem;
-@@ -18,9 +18,9 @@ let
-     src = fetchurl {
-       urls = [
-         "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
--        "https://web.archive.org/web/20211123222708/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
-+        "https://web.archive.org/web/20220807022226/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
-       ];
--      sha256 = "0wn90n2nd476rkf83gk9vvcpbjflkrvyri50pnmv52j76n023hmm";
-+      sha256 = "f0b8a5bdadd3599489872ffe8e0bfd9e42ce3d28b1f6072001cc74f7d3e9e647";
-     };
- 
-     dontConfigure = true;
-@@ -53,9 +53,9 @@ let
-     src = fetchurl {
-       urls = [
-         "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
--        "https://web.archive.org/web/20211124143625/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
-+        "https://web.archive.org/web/20220807022337/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
-       ];
--      sha256 = "1dwv2f94a1c2y10lmy0i66cafynalp7dkqgnpk4f0mk6pir2fdgj";
-+      sha256 = "463ca067c5187e0b639b72bef577b2f1bf73c394c9a1a88071c547e3e1c1888c";
-     };
- 
-     dontUnpack = true;
+Investigating the error on OfBorg:
+```
+[91/310] Compiling C object src/tracker-control/tracker-miner-fs-control-3.p/tracker-miner-files-index.c.o
+FAILED: src/tracker-control/tracker-miner-fs-control-3.p/tracker-miner-files-index.c.o 
+clang -Isrc/tracker-control/tracker-miner-fs-control-3.p -Isrc/tracker-control -I../src/tracker-control -I. -I.. -Isrc -I../src -Isrc/libtracker-miners-common -I../src/libtracker-miners-common -I/nix/store/0nsjhsdc5wsr0h2s5mnfr91h5bwxbmv1-glib-2.72.3-dev/include/glib-2.0 -I/nix/store/qxa8a3fxbw2l3qs0zhrvy3462cn31kx4-glib-2.72.3/lib/glib-2.0/include -I/nix/store/0nsjhsdc5wsr0h2s5mnfr91h5bwxbmv1-glib-2.72.3-dev/include -I/nix/store/0nsjhsdc5wsr0h2s5mnfr91h5bwxbmv1-glib-2.72.3-dev/include/gio-unix-2.0 -I/nix/store/nrin3fyjzkmcla564fyz3h34g6whiyda-icu4c-71.1-dev/include -I/nix/store/g2yxqh2yx4vqlqdcyz9zdxgfn1hy2syn-tracker-3.3.2-dev/include/tracker-3.0 -I/nix/store/g2yxqh2yx4vqlqdcyz9zdxgfn1hy2syn-tracker-3.3.2-dev/include/tracker-3.0/libtracker-sparql -I/nix/store/qhcixaf41cvqjhyrwm5257drhqwwnxqb-exempi-2.5.1/include/exempi-2.0 -I/nix/store/qhcixaf41cvqjhyrwm5257drhqwwnxqb-exempi-2.5.1/include -I/nix/store/www7399mx6d14daivd9z9jlpi4zx2ld8-libexif-0.6.24/include -I/nix/store/2a1j2r9l86s90mlldwn88v8zwpmc1wjj-libiptcdata-1.0.4/include/libiptcdata -I/nix/store/2a1j2r9l86s90mlldwn88v8zwpmc1wjj-libiptcdata-1.0.4/include -fcolor-diagnostics -Wall -Winvalid-pch -O0 -Wformat -Wformat-security -Wno-pointer-sign -DTRACKER_COMPILATION '-DG_LOG_DOMAIN="Tracker"' -DG_LOG_STRUCTURED=1 -DG_ENABLE_DEBUG -DG_ENABLE_CONSISTENCY_CHECKS -D_GNU_SOURCE -D_LARGEFILE64_SOURCE -MD -MQ src/tracker-control/tracker-miner-fs-control-3.p/tracker-miner-files-index.c.o -MF src/tracker-control/tracker-miner-fs-control-3.p/tracker-miner-files-index.c.o.d -o src/tracker-control/tracker-miner-fs-control-3.p/tracker-miner-files-index.c.o -c ../src/tracker-control/tracker-miner-files-index.c
+In file included from ../src/tracker-control/tracker-miner-files-index.c:26:
+../src/libtracker-miner/tracker-miner.h:35:10: fatal error: 'libtracker-miner/tracker-miner-enum-types.h' file not found
+#include <libtracker-miner/tracker-miner-enum-types.h>
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+ninja: build stopped: subcommand failed.
+error: builder for '/nix/store/c7k67l3a9vvr5k4aadsihmziyxzhgcjq-tracker-miners-3.3.1.drv' failed with exit code 1;
+```
+I thought I've seen a similar error before, in libadwaita (#184297).
