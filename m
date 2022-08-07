@@ -1,19 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foot: 1.12.1 -> 1.13.0
-Date: Sun, 07 Aug 2022 09:57:51 +0000
-Message-ID: <185518.r1064398482@nixpkgs.nixlore.dev>
-In-Reply-To: <185518@nixpkgs.nixlore.dev>
-References: <185518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumBeta: 104.0.5112.79 -> 105.0.5195.19
+Date: Sun, 07 Aug 2022 09:58:16 +0000
+Message-ID: <185290.merged.1659866296@nixpkgs.nixlore.dev>
+In-Reply-To: <185290@nixpkgs.nixlore.dev>
+References: <185290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185518#pullrequestreview-1064398482
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185290
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on x86_64-linux
-
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+Merged into master as ab1fc2195af74bb02acb65a2f12f3ce144c95c75.
