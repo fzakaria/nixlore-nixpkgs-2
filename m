@@ -1,39 +1,91 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pueue: 2.0.0 -> 2.1.0
-Date: Sun, 07 Aug 2022 03:13:39 +0000
-Message-ID: <185505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pueue: 2.0.0 -> 2.1.0
+Date: Sun, 07 Aug 2022 03:13:40 +0000
+Message-ID: <185505.patch.76595601ad2d@nixpkgs.nixlore.dev>
+In-Reply-To: <185505@nixpkgs.nixlore.dev>
+References: <185505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185505/commits/76595601ad2dbc91d9d7b40194f72a0cbf314c92
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185505
-base-commit: 9c16fe5b873a2919ad324aeb75fa5aa8f5da0c2c
+ pkgs/applications/misc/pueue/default.nix | 43 +++++++++++++++++++-----
+ 1 file changed, 34 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/misc/pueue/default.nix b/pkgs/applications/misc/pueue/default.nix
+index 0a7b4bc7933c..27f4afb435f8 100644
+--- a/pkgs/applications/misc/pueue/default.nix
++++ b/pkgs/applications/misc/pueue/default.nix
+@@ -1,23 +1,37 @@
+-{ stdenv, lib, rustPlatform, fetchFromGitHub, installShellFiles, SystemConfiguration, libiconv }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, SystemConfiguration
++, installShellFiles
++, libiconv
++, rustPlatform
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "pueue";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Nukesor";
+-    repo = pname;
++    repo = "pueue";
+     rev = "v${version}";
+-    sha256 = "sha256-eFO9v+CZ3sFJJ0Ksa2sV5snjBz9lUkElGSj4DfEUebs=";
++    hash = "sha256-xUTkjj/PdlgDEp2VMwBuRtF/9iGGiN4FZizdOdcbTag=";
+   };
+ 
+-  cargoSha256 = "sha256-cyuDXMmVrVx3kluumR6WleMzuoV+261f47rpkVYHzZA=";
++  cargoSha256 = "sha256-7VdPu+9RYoj4Xfb3J6GLOji7Fqxkk+Fswi4C4q33+jk=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ SystemConfiguration libiconv ];
++  buildInputs = lib.optionals stdenv.isDarwin [
++    SystemConfiguration
++    libiconv
++  ];
+ 
+-  checkFlags = [ "--skip=test_single_huge_payload" "--skip=test_create_unix_socket" ];
++  checkFlags = [
++    "--test client_tests"
++    "--skip=test_single_huge_payload"
++    "--skip=test_create_unix_socket"
++  ];
+ 
+   postInstall = ''
+     for shell in bash fish zsh; do
+@@ -27,10 +41,21 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "A daemon for managing long running shell commands";
+     homepage = "https://github.com/Nukesor/pueue";
++    description = "A daemon for managing long running shell commands";
++    longDescription = ''
++      Pueue is a command-line task management tool for sequential and parallel
++      execution of long-running tasks.
++
++      Simply put, it's a tool that processes a queue of shell commands. On top
++      of that, there are a lot of convenient features and abstractions.
++
++      Since Pueue is not bound to any terminal, you can control your tasks from
++      any terminal on the same machine. The queue will be continuously
++      processed, even if you no longer have any active ssh sessions.
++    '';
+     changelog = "https://github.com/Nukesor/pueue/raw/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+-    maintainers = [ maintainers.marsam ];
++    maintainers = with maintainers; [ marsam ];
+   };
+ }
