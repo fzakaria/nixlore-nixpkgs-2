@@ -1,55 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.colorzero: init at 2.0
-Date: Sun, 07 Aug 2022 22:33:30 +0000
-Message-ID: <185609.patch.76e7ca2cfc17@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.gpiozero: init at 1.6.2
+Date: Sun, 07 Aug 2022 22:33:31 +0000
+Message-ID: <185609.patch.3a8f3937a3a2@nixpkgs.nixlore.dev>
 In-Reply-To: <185609@nixpkgs.nixlore.dev>
 References: <185609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185609/commits/76e7ca2cfc1737582623564cd6a886db52f0c7b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185609/commits/3a8f3937a3a21eb5644acaf4f139eee6927d5677
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/colorzero/default.nix      | 53 +++++++++++++++++++
+ .../python-modules/gpiozero/default.nix       | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/colorzero/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gpiozero/default.nix
 
-diff --git a/pkgs/development/python-modules/colorzero/default.nix b/pkgs/development/python-modules/colorzero/default.nix
+diff --git a/pkgs/development/python-modules/gpiozero/default.nix b/pkgs/development/python-modules/gpiozero/default.nix
 new file mode 100644
-index 000000000000..4e74d9592a9b
+index 000000000000..639c5f0f69b2
 --- /dev/null
-+++ b/pkgs/development/python-modules/colorzero/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/gpiozero/default.nix
+@@ -0,0 +1,54 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pkginfo
-+, sphinxHook
 +, sphinx-rtd-theme
++, sphinxHook
++, colorzero
++, mock
 +, pytestCheckHook
 +}:
 +
-+
 +buildPythonPackage rec {
-+  pname = "colorzero";
-+  version = "2.0";
++  pname = "gpiozero";
++  version = "1.6.2";
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "waveform80";
++    owner = "gpiozero";
 +    repo = pname;
-+    rev = "refs/tags/release-${version}";
-+    hash = "sha256-0NoQsy86OHQNLZsTEuF5s2MlRUoacF28jNeHgFKAH14=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-dmFc3DNTlEajYQ5e8QK2WfehwYwAsWyG2cxKg5ykEaI=";
 +  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "--cov" ""
-+  '';
 +
 +  outputs = [
 +    "out"
@@ -57,36 +52,42 @@ index 000000000000..4e74d9592a9b
 +  ];
 +
 +  nativeBuildInputs = [
-+    pkginfo
 +    sphinx-rtd-theme
 +    sphinxHook
 +  ];
 +
++  propagatedBuildInputs = [
++    colorzero
++  ];
++
 +  pythonImportsCheck = [
-+    "colorzero"
++    "gpiozero"
++    "gpiozero.tools"
 +  ];
 +
 +  checkInputs = [
++    mock
 +    pytestCheckHook
 +  ];
 +
++
 +  meta = with lib; {
-+    description = "Yet another Python color library";
-+    homepage = "https://github.com/waveform80/colorzero";
++    description = "A simple interface to GPIO devices with Raspberry Pi";
++    homepage = "https://github.com/gpiozero/gpiozero";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 497940bfaa33..3cb877bc6220 100644
+index 3cb877bc6220..8b2cef38e390 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1894,6 +1894,8 @@ in {
+@@ -3774,6 +3774,8 @@ in {
  
-   colorthief = callPackage ../development/python-modules/colorthief { };
+   gpapi = callPackage ../development/python-modules/gpapi { };
  
-+  colorzero = callPackage ../development/python-modules/colorzero { };
++  gpiozero = callPackage ../development/python-modules/gpiozero { };
 +
-   colour = callPackage ../development/python-modules/colour { };
+   gplaycli = callPackage ../development/python-modules/gplaycli { };
  
-   cometblue-lite = callPackage ../development/python-modules/cometblue-lite { };
+   gpgme = toPythonModule (pkgs.gpgme.override {
