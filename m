@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.django_4: 4.0.7 -> 4.1
-Date: Sun, 07 Aug 2022 11:21:10 +0000
-Message-ID: <185536.patch.aee8c3600bef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.django-js-asset: 2021-06-07 -> 2.0
+Date: Sun, 07 Aug 2022 11:21:11 +0000
+Message-ID: <185536.patch.a2e33c3a53d0@nixpkgs.nixlore.dev>
 In-Reply-To: <185536@nixpkgs.nixlore.dev>
 References: <185536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185536/commits/aee8c3600bef00dbfd91bd6969c608a49f6923f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185536/commits/a2e33c3a53d06509238647ce044b3f8203ac9968
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/django-js-asset/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index 1ab14001351e..ca9baa69eaf7 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -39,14 +39,14 @@
+diff --git a/pkgs/development/python-modules/django-js-asset/default.nix b/pkgs/development/python-modules/django-js-asset/default.nix
+index e7001d15a9a4..f921077934fd 100644
+--- a/pkgs/development/python-modules/django-js-asset/default.nix
++++ b/pkgs/development/python-modules/django-js-asset/default.nix
+@@ -7,14 +7,14 @@
  
  buildPythonPackage rec {
-   pname = "Django";
--  version = "4.0.7";
-+  version = "4.1";
-   format = "pyproject";
+   pname = "django-js-asset";
+-  version = "unstable-2021-06-07";
++  version = "2.0";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-nG1a02vnmOVi3cqmsXscP/LTxPUppHQytp+5ow+EdGE=";
-+    hash = "sha256-Ay+Kb8fPBczRIU5KLiHfzWojudV1xlc8rMjGeCjb5kI=";
+   src = fetchFromGitHub {
+     owner = "matthiask";
+     repo = pname;
+-    rev = "a186aa0b5721ca95da6cc032a2fb780a152f581b";
+-    sha256 = "141zxng0wwxalsi905cs8pdppy3ad717y3g4fkdxw4n3pd0fjp8r";
++    rev = "refs/tags/${version}";
++    hash = "sha256-YDOmbqB0xDBAlOSO1UBYJ8VfRjJ8Z6Hw1i24DNSrnjw=";
    };
  
-   patches = lib.optional withGdal
+   propagatedBuildInputs = [
