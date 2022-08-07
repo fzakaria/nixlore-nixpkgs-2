@@ -1,66 +1,41 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dbus-broker: search in /etc/dbus-1
-Date: Sun, 07 Aug 2022 14:33:03 +0000
-Message-ID: <185562.patch.a2a133a6d581@nixpkgs.nixlore.dev>
-In-Reply-To: <185562@nixpkgs.nixlore.dev>
-References: <185562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openasar: 2022-06-27 -> 2022-08-07
+Date: Sun, 07 Aug 2022 14:39:43 +0000
+Message-ID: <185563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185562/commits/a2a133a6d581bc802487b9e6a8ffb1554fe71c00
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185563
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../os-specific/linux/dbus-broker/default.nix |  2 ++
- .../os-specific/linux/dbus-broker/paths.patch | 27 +++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/os-specific/linux/dbus-broker/paths.patch
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/dbus-broker/default.nix b/pkgs/os-specific/linux/dbus-broker/default.nix
-index 7ed715c076f9..91ebee703121 100644
---- a/pkgs/os-specific/linux/dbus-broker/default.nix
-+++ b/pkgs/os-specific/linux/dbus-broker/default.nix
-@@ -48,6 +48,8 @@ stdenv.mkDerivation rec {
-     hash = "sha256-PVdRyg/t6D3HjSHeap5L8AiEm39iSO5qXohLw2UAUYY=";
-   };
- 
-+  patches = [ ./paths.patch ];
-+
-   nativeBuildInputs = [ docutils meson ninja pkg-config ];
- 
-   buildInputs = [
-diff --git a/pkgs/os-specific/linux/dbus-broker/paths.patch b/pkgs/os-specific/linux/dbus-broker/paths.patch
-new file mode 100644
-index 000000000000..577270d30dce
---- /dev/null
-+++ b/pkgs/os-specific/linux/dbus-broker/paths.patch
-@@ -0,0 +1,27 @@
-+diff --git a/src/launch/launcher.c b/src/launch/launcher.c
-+index 5bf5cf5..06ce7f4 100644
-+--- a/src/launch/launcher.c
-++++ b/src/launch/launcher.c
-+@@ -924,9 +924,7 @@ static int launcher_load_standard_session_services(Launcher *launcher, NSSCache
-+ 
-+ static int launcher_load_standard_system_services(Launcher *launcher, NSSCache *nss_cache) {
-+         static const char *default_data_dirs[] = {
-+-                "/usr/local/share",
-+-                "/usr/share",
-+-                "/lib",
-++                "/run/current-system/sw/share",
-+                 NULL,
-+         };
-+         const char *suffix = "dbus-1/system-services";
-+@@ -1012,9 +1010,9 @@ static int launcher_parse_config(Launcher *launcher, ConfigRoot **rootp, NSSCach
-+         if (launcher->configfile)
-+                 configfile = launcher->configfile;
-+         else if (launcher->user_scope)
-+-                configfile = "/usr/share/dbus-1/session.conf";
-++                configfile = "/etc/dbus-1/session.conf";
-+         else
-+-                configfile = "/usr/share/dbus-1/system.conf";
-++                configfile = "/etc/dbus-1/system.conf";
-+ 
-+         config_parser_init(&parser);
-+ 
+Changes: https://github.com/GooseMod/OpenAsar/compare/6f7505fb91a07035d3661a3a7bf68b3018ddfd82...nightly
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185563
+base-commit: d5134b73b77a7118bf99414dbc58d4986f0b0324
