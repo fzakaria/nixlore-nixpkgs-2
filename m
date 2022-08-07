@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dvc-render: 0.0.8 -> 0.0.9
-Date: Sun, 07 Aug 2022 22:43:52 +0000
-Message-ID: <185476.merged.1659912232@nixpkgs.nixlore.dev>
-In-Reply-To: <185476@nixpkgs.nixlore.dev>
-References: <185476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmake: unmark as broken on (aarch64-)darwin
+Date: Sun, 07 Aug 2022 23:08:01 +0000
+Message-ID: <185498.merged.1659913681@nixpkgs.nixlore.dev>
+In-Reply-To: <185498@nixpkgs.nixlore.dev>
+References: <185498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185476
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185498
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0854b70fb379af3428535b20a4f81ecd19075465.
+Merged into master as d7ccbab0c55ccbcab68baafd5dbf1255802f81d5.
