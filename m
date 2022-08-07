@@ -1,15 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/hadoop: init HBase submodule
-Date: Sun, 07 Aug 2022 18:12:25 +0000
-Message-ID: <171949.r1064453014@nixpkgs.nixlore.dev>
-In-Reply-To: <171949@nixpkgs.nixlore.dev>
-References: <171949@nixpkgs.nixlore.dev>
+Date: Sun, 07 Aug 2022 18:20:26 +0000
+Message-ID: <171949.rc939704806@nixpkgs.nixlore.dev>
+In-Reply-To: <171949.rc939701907@nixpkgs.nixlore.dev>
+References: <171949@nixpkgs.nixlore.dev> <171949.rc939701907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171949#pullrequestreview-1064453014
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171949#discussion_r939704806
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not knowing a whole bunch about hadoop at all, here's just a few nitpicks and compatibility things
+> diff --git a/nixos/modules/services/cluster/hadoop/hbase.nix b/nixos/modules/services/cluster/hadoop/hbase.nix
+> @@ -0,0 +1,200 @@
+> [...]
+> +{
+> +  options.services.hadoop = {
+> +
+> +    gatewayRole.enableHbaseCli = mkOption {
+> +      description = "Whether to enable HBase CLI tools";
+> +      default = false;
+> +      type = types.bool;
+> +    };
+
+Surprised I missed that... Fixing.
