@@ -1,56 +1,68 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ldc: bump; dmd: bump, fix on Darwin, cleanup
-Date: Sun, 07 Aug 2022 03:19:27 +0000
-Message-ID: <185507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ldc: 1.27.1 -> 1.30.0, change hashes to SRI format
+Date: Sun, 07 Aug 2022 03:19:28 +0000
+Message-ID: <185507.patch.808f2ab87b07@nixpkgs.nixlore.dev>
+In-Reply-To: <185507@nixpkgs.nixlore.dev>
+References: <185507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185507/commits/808f2ab87b075b56200858e24633436d2b4eacb4
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #170910
-Closes #170903
-Closes #163989
-
-###### Description of changes
-
-ldc:
-- 1.27.1 -> 1.30.0 (latest version)
-
-dmd:
-- 2.097.2 -> 2.100.2 (latest version)
-- cleanups to {build,check,install}Phase
-- fix thread usage on dmd tests
-- fix on Darwin (at least on my machine)
-
-And some other stylistic changes here and there like moving stuff into `let`s. The whole DMD `patchPhase` and the way version & sha256s are handled is too daunting of a thing for me to mess with on my own though.
-
-Haven't run a `nixpkgs-review` yet, just `nix-build . -A ldc -A dmd`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185507
-base-commit: 30f6859a3ab126d943c23f92d2b158fe850f78f9
+ pkgs/development/compilers/ldc/bootstrap.nix | 8 ++++----
+ pkgs/development/compilers/ldc/default.nix   | 4 ++--
+ pkgs/development/compilers/ldc/generic.nix   | 4 ++--
+ 3 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/compilers/ldc/bootstrap.nix b/pkgs/development/compilers/ldc/bootstrap.nix
+index 18c656b27f2f..7724cbccd037 100644
+--- a/pkgs/development/compilers/ldc/bootstrap.nix
++++ b/pkgs/development/compilers/ldc/bootstrap.nix
+@@ -3,9 +3,9 @@ callPackage ./binary.nix {
+   version = "1.25.0";
+   hashes = {
+     # Get these from `nix-prefetch-url https://github.com/ldc-developers/ldc/releases/download/v1.19.0/ldc2-1.19.0-osx-x86_64.tar.xz` etc..
+-    osx-x86_64 = "1xaqxf1lz8kdb0n5iycfpxpvabf1zy0akg14kg554sm85xnsf8pa";
+-    linux-x86_64 = "1shzdq564jg3ga1hwrvpx30lpszc6pqndqndr5mqmc352znkiy5i";
+-    linux-aarch64  = "04i4xxwhq02d98r3qrrnv5dbd4xr4d7ph3zv94z2m58z3vgphdjh";
+-    osx-arm64  = "0b0cpgzn23clggx0cvdaja29q7w7ihkmjbnf1md03h9h5nzp9z1v";
++    osx-x86_64 = "sha256-6iKnbS+oalLKmyS8qYD/wS21b7+O+VgsWG2iT4PrWPU=";
++    linux-x86_64 = "sha256-sfg47RdlsIpryc3iZvE17OtLweh3Zw6DeuNJYgpuH+o=";
++    linux-aarch64  = "sha256-UDZ43x4flSo+SfsPeE8juZO2Wtk2ZzwySk0ADHnvJBI=";
++    osx-arm64  = "sha256-O/x0vy0wwQFaDc4uWSeMhx+chJKqbQb6e5QNYf+7DCw=";
+   };
+ }
+diff --git a/pkgs/development/compilers/ldc/default.nix b/pkgs/development/compilers/ldc/default.nix
+index 317fbdba8bb3..5badb07e0d35 100644
+--- a/pkgs/development/compilers/ldc/default.nix
++++ b/pkgs/development/compilers/ldc/default.nix
+@@ -1,4 +1,4 @@
+ import ./generic.nix {
+-  version = "1.27.1";
+-  ldcSha256 = "1775001ba6n8w46ln530kb5r66vs935ingnppgddq8wqnc0gbj4k";
++  version = "1.30.0";
++  sha256 = "sha256-/bs3bwgkLZF5IqaiKnc5gCF/r6MQBG/F1kWUkK8j2s0=";
+ }
+diff --git a/pkgs/development/compilers/ldc/generic.nix b/pkgs/development/compilers/ldc/generic.nix
+index 93423d5a1b29..482ebb5571f8 100644
+--- a/pkgs/development/compilers/ldc/generic.nix
++++ b/pkgs/development/compilers/ldc/generic.nix
+@@ -1,4 +1,4 @@
+-{ version, ldcSha256 }:
++{ version, sha256 }:
+ { lib, stdenv, fetchurl, cmake, ninja, llvm_11, curl, tzdata
+ , libconfig, lit, gdb, unzip, darwin, bash
+ , callPackage, makeWrapper, runCommand, targetPackages
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/ldc-developers/ldc/releases/download/v${version}/ldc-${version}-src.tar.gz";
+-    sha256 = ldcSha256;
++    inherit sha256;
+   };
+ 
+   # https://issues.dlang.org/show_bug.cgi?id=19553
