@@ -1,15 +1,17 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvimpager: unbreak darwin
-Date: Sun, 07 Aug 2022 19:05:45 +0000
-Message-ID: <185500.r1064458951@nixpkgs.nixlore.dev>
-In-Reply-To: <185500@nixpkgs.nixlore.dev>
-References: <185500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reredirect: 0.2 -> 0.3
+Date: Sun, 07 Aug 2022 19:12:52 +0000
+Message-ID: <185549.r1064459573@nixpkgs.nixlore.dev>
+In-Reply-To: <185549@nixpkgs.nixlore.dev>
+References: <185549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185500#pullrequestreview-1064458951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185549#pullrequestreview-1064459573
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
