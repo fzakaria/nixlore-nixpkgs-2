@@ -1,31 +1,27 @@
-From: "Yestin L. Harrison" <yestin@ylh.io>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bmake: unmark as broken on (aarch64-)darwin
-Date: Sun, 07 Aug 2022 02:11:39 +0000
-Message-ID: <185498.patch.58490e244ea6@nixpkgs.nixlore.dev>
-In-Reply-To: <185498@nixpkgs.nixlore.dev>
-References: <185498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mautrix: 0.17.3 -> 0.17.4
+Date: Sun, 07 Aug 2022 02:14:54 +0000
+Message-ID: <185497.c1207316151@nixpkgs.nixlore.dev>
+In-Reply-To: <185497@nixpkgs.nixlore.dev>
+References: <185497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185498/commits/58490e244ea66acdee5d22d7b760aac4581106f9
-X-GitHub-Login: ylh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185497#issuecomment-1207316151
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/bmake/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 185497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/build-managers/bmake/default.nix b/pkgs/development/tools/build-managers/bmake/default.nix
-index d577b62a193a..5afbf979700f 100644
---- a/pkgs/development/tools/build-managers/bmake/default.nix
-+++ b/pkgs/development/tools/build-managers/bmake/default.nix
-@@ -105,7 +105,7 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ thoughtpolice AndersonTorres ];
-     platforms = platforms.unix;
--    broken = stdenv.isAarch64; # ofborg complains
-+    broken = with stdenv; isAarch64 && !isDarwin; # ofborg complains
-   };
- 
-   passthru.tests.bmakeMusl = pkgsMusl.bmake;
+  1 package failed to build:
+
+- mautrix-signal
+
+  3 packages built:
+
+- mautrix-facebook
+- python310Packages.mautrix
+- python39Packages.mautrix
+
+`mautrix-signal` fails to build due to `asyncpg`
