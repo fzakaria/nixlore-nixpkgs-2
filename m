@@ -1,22 +1,22 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 15.1.4 -> 15.2.2
-Date: Sun, 07 Aug 2022 01:47:19 +0000
-Message-ID: <183718.rc939594535@nixpkgs.nixlore.dev>
-In-Reply-To: <183718.rc939546427@nixpkgs.nixlore.dev>
-References: <183718@nixpkgs.nixlore.dev> <183718.rc939546427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.glyphslib: 6.0.6 -> 6.0.7
+Date: Sun, 07 Aug 2022 02:04:36 +0000
+Message-ID: <183947.c1207314789@nixpkgs.nixlore.dev>
+In-Reply-To: <183947@nixpkgs.nixlore.dev>
+References: <183947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183718#discussion_r939594535
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183947#issuecomment-1207314789
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
-> @@ -21,6 +21,7 @@
->  , groups ? null
->  , ignoreCollisions ? false
->  , buildInputs ? []
-> +, additionalConfPaths ? []
+Result of `nixpkgs-review pr 183947` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Do you think `conf` is appropriate here (due to the derivation and variable name), or should it be `config`? I think `conf` is fine but maybe we should just rename both to `config`? (Am I just being overly pedantic?)
+  4 packages built:
+
+- python310Packages.fontmake
+- python310Packages.glyphslib
+- python39Packages.fontmake
+- python39Packages.glyphslib
