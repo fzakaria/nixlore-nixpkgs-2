@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql11Packages.repmgr: 5.3.1 -> 5.3.2
-Date: Sat, 06 Aug 2022 23:12:50 +0000
-Message-ID: <184666.merged.1659827570@nixpkgs.nixlore.dev>
-In-Reply-To: <184666@nixpkgs.nixlore.dev>
-References: <184666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.xapps: 2.2.8 -> 2.2.14
+Date: Sun, 07 Aug 2022 02:07:05 +0000
+Message-ID: <184754.closed.1659838025@nixpkgs.nixlore.dev>
+In-Reply-To: <184754@nixpkgs.nixlore.dev>
+References: <184754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184666
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184754
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94eb38f25b1660321109d5b65127aa8b469cc359.
+Closed without merging.
