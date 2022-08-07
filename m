@@ -1,41 +1,47 @@
-From: "kilianar" <mail@kilianar.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igv: 2.8.13 -> 2.13.2
-Date: Sun, 07 Aug 2022 15:57:49 +0000
-Message-ID: <185570.patch.0442ab82e0be@nixpkgs.nixlore.dev>
-In-Reply-To: <185570@nixpkgs.nixlore.dev>
-References: <185570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter: strip only debug info by default
+Date: Sun, 07 Aug 2022 16:37:18 +0000
+Message-ID: <185571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185570/commits/0442ab82e0be6a1b577a58125d731d65de2f5d68
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185571
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://software.broadinstitute.org/software/igv/2.9.x
-- https://software.broadinstitute.org/software/igv/2.10.x
-- https://software.broadinstitute.org/software/igv/2.11.x
-- https://software.broadinstitute.org/software/igv/2.12.x
-- https://software.broadinstitute.org/software/igv/2.13.x
----
- pkgs/applications/science/biology/igv/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Noticed use of $STRIP when passed through various uses of $STRIP
+in `nixpkgs`. This looked unusual in a way that it strips not just
+debugging symbols but also all the rest.
 
-diff --git a/pkgs/applications/science/biology/igv/default.nix b/pkgs/applications/science/biology/igv/default.nix
-index ff05ef4b8df6..29b61db76f22 100644
---- a/pkgs/applications/science/biology/igv/default.nix
-+++ b/pkgs/applications/science/biology/igv/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "igv";
--  version = "2.8.13";
-+  version = "2.13.2";
-   src = fetchzip {
--    url = "https://data.broadinstitute.org/igv/projects/downloads/2.8/IGV_${version}.zip";
--    sha256 = "0sab478jq96iw3fv0560hrrj8qbh40r8m4ncypdb7991j9haxl09";
-+    url = "https://data.broadinstitute.org/igv/projects/downloads/${lib.versions.majorMinor version}/IGV_${version}.zip";
-+    sha256 = "sha256-S0EoZAqjElrM/bp1p69jLuclXeUzSIuH8VsgCO6F04U=";
-   };
- 
-   installPhase = ''
+The change switch to debug-only stripping.
+
+While at it switched to expliict use of `-fPIC` for shared library.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185571
+base-commit: f0eb20ae862586a44d6473c2a5bcff82badf2dfe
