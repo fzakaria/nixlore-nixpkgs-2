@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: add patch for CVE-2022-37434
-Date: Sun, 07 Aug 2022 15:19:12 +0000
-Message-ID: <185554.r1064437949@nixpkgs.nixlore.dev>
-In-Reply-To: <185554@nixpkgs.nixlore.dev>
-References: <185554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: unbreak on darwin
+Date: Sun, 07 Aug 2022 15:20:11 +0000
+Message-ID: <185502.rc939683839@nixpkgs.nixlore.dev>
+In-Reply-To: <185502.rc939649629@nixpkgs.nixlore.dev>
+References: <185502@nixpkgs.nixlore.dev> <185502.rc939649629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185554#pullrequestreview-1064437949
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185502#discussion_r939683839
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/sioyek/default.nix b/pkgs/applications/misc/sioyek/default.nix
+> @@ -25,29 +26,44 @@ stdenv.mkDerivation rec {
+> [...]
+> +      --replace "-lmupdf-threads" "-lgumbo -lharfbuzz -lfreetype -ljbig2dec -ljpeg -lopenjp2"
+>      substituteInPlace pdf_viewer/main.cpp \
+>        --replace "/usr/share/sioyek" "$out/share" \
+>        --replace "/etc/sioyek" "$out/etc"
+>    '';
+>  
+> -  postInstall = ''
+> +  postInstall = if stdenv.isLinux then ''
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Done
