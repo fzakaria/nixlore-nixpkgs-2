@@ -1,40 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.aiohttp-jinja2: disable tests
-Date: Sun, 07 Aug 2022 22:20:04 +0000
-Message-ID: <185607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.aiohttp-jinja2: disable tests
+Date: Sun, 07 Aug 2022 22:20:05 +0000
+Message-ID: <185607.patch.2dd1fdecfe2f@nixpkgs.nixlore.dev>
+In-Reply-To: <185607@nixpkgs.nixlore.dev>
+References: <185607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185607/commits/2dd1fdecfe2fb6a577fd1f375af3ac167d2904db
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/186172238)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185607
-base-commit: 4f60e485091bb8d2132025295220565100afa806
+ .../python-modules/aiohttp-jinja2/default.nix | 43 ++++++++++++++++---
+ 1 file changed, 37 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohttp-jinja2/default.nix b/pkgs/development/python-modules/aiohttp-jinja2/default.nix
+index 890a37e24dd3..3e3148fce7c2 100644
+--- a/pkgs/development/python-modules/aiohttp-jinja2/default.nix
++++ b/pkgs/development/python-modules/aiohttp-jinja2/default.nix
+@@ -1,22 +1,53 @@
+-{ lib, buildPythonPackage, fetchPypi, aiohttp, jinja2, pytest, pytest-aiohttp, pytest-cov }:
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchPypi
++, jinja2
++, pytest-aiohttp
++, pytestCheckHook
++, pythonOlder
++}:
+ 
+ buildPythonPackage rec {
+   pname = "aiohttp-jinja2";
+   version = "1.5";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "7c3ba5eac060b691f4e50534af2d79fca2a75712ebd2b25e6fcb1295859f910b";
++    hash = "sha256-fDul6sBgtpH05QU0ry15/KKnVxLr0rJeb8sSlYWfkQs=";
+   };
+ 
+-  propagatedBuildInputs = [ aiohttp jinja2 ];
++  propagatedBuildInputs = [
++    aiohttp
++    jinja2
++  ];
+ 
+-  checkInputs = [ pytest pytest-aiohttp pytest-cov ];
++  checkInputs = [
++    pytest-aiohttp
++    pytestCheckHook
++  ];
+ 
+-  checkPhase = ''
+-    pytest -W ignore::DeprecationWarning
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace " --cov=aiohttp_jinja2 --cov-report xml --cov-report html --cov-report term" ""
+   '';
+ 
++  pytestFlagsArray = [
++    "-W"
++    "ignore::DeprecationWarning"
++  ];
++
++  pythonImportsCheck = [
++    "aiohttp_jinja2"
++  ];
++
++  # Tests are outdated (1.5)
++  # pytest.PytestUnhandledCoroutineWarning: async def functions...
++  doCheck = false;
++
+   meta = with lib; {
+     description = "Jinja2 support for aiohttp";
+     homepage = "https://github.com/aio-libs/aiohttp_jinja2";
