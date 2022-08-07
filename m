@@ -1,27 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.dvc-render: 0.0.8 -> 0.0.9
-Date: Sun, 07 Aug 2022 22:43:23 +0000
-Message-ID: <185476.c1207499270@nixpkgs.nixlore.dev>
+Date: Sun, 07 Aug 2022 22:43:46 +0000
+Message-ID: <185476.r1064476742@nixpkgs.nixlore.dev>
 In-Reply-To: <185476@nixpkgs.nixlore.dev>
 References: <185476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185476#issuecomment-1207499270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185476#pullrequestreview-1064476742
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185476` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages marked as broken and skipped:
+Change looks good to me.
 
-- dvc
-- dvc-with-remotes
-
-  4 packages built:
-
-- python310Packages.dvc-render
-- python310Packages.dvclive
-- python39Packages.dvc-render
-- python39Packages.dvclive
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
