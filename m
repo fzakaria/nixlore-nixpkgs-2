@@ -1,60 +1,31 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] haskellPackages.text-format: fix GHC 9.2 build
-Date: Mon, 08 Aug 2022 03:46:28 +0000
-Message-ID: <185622.patch.2056075fdba1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] haskellPackages.text-format: add comment about patch
+Date: Mon, 08 Aug 2022 03:46:29 +0000
+Message-ID: <185622.patch.585671427ea3@nixpkgs.nixlore.dev>
 In-Reply-To: <185622@nixpkgs.nixlore.dev>
 References: <185622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185622/commits/2056075fdba17f66fefe456526418d36c48e3519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185622/commits/585671427ea3dec2ecf2e6030495a9b208ebfbe4
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pulls in a patch that appears to fix this.
 ---
- pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix        | 2 --
- 3 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index cf78bd1be670..ec704fc2766f 100644
+index ec704fc2766f..72e29cd1a365 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2622,4 +2622,9 @@ in {
-   purescript-ast = purescriptStOverride super.purescript-ast;
+@@ -2623,6 +2623,8 @@ in {
  
    purenix = purescriptStOverride super.purenix;
-+
-+  text-format = appendPatch (fetchpatch {
-+    url = "https://github.com/hackage-trustees/text-format/pull/4/commits/949383aa053497b8c251219c10506136c29b4d32.patch";
-+    sha256 = "QzpZ7lDedsz1mZcq6DL4x7LBnn58rx70+ZVvPh9shRo=";
-+  }) super.text-format;
- })
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index c45f2f7a6847..8f12c8051ac0 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5033,7 +5033,6 @@ broken-packages:
-   - text-ascii
-   - text-builder-linear
-   - text-containers
--  - text-format
-   - text-format-heavy
-   - text-generic-pretty
-   - text-icu-normalized
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 833c8eaba091..75c6f16b3325 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -278948,8 +278948,6 @@ self: {
-        ];
-        description = "Text formatting";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
  
-   "text-format-heavy" = callPackage
++  # Needs update for ghc-9:
++  # https://github.com/haskell/text-format/issues/27
+   text-format = appendPatch (fetchpatch {
+     url = "https://github.com/hackage-trustees/text-format/pull/4/commits/949383aa053497b8c251219c10506136c29b4d32.patch";
+     sha256 = "QzpZ7lDedsz1mZcq6DL4x7LBnn58rx70+ZVvPh9shRo=";
