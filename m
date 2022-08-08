@@ -1,19 +1,19 @@
 From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flyctl: 0.0.363 -> 0.0.366
-Date: Mon, 08 Aug 2022 20:21:41 +0000
-Message-ID: <185226.c1208571776@nixpkgs.nixlore.dev>
+Date: Mon, 08 Aug 2022 20:23:20 +0000
+Message-ID: <185226.r1065746204@nixpkgs.nixlore.dev>
 In-Reply-To: <185226@nixpkgs.nixlore.dev>
 References: <185226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185226#issuecomment-1208571776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185226#pullrequestreview-1065746204
 X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Ran a few commands with result of nixpkgs-review, worked fine. :+1:
 
-- flyctl
+Reviewed-by: ianmjones <ianmjones@users.noreply.github.com>
