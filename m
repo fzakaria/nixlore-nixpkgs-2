@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hstspreload: 2021.12.1 -> 2022.8.1
-Date: Mon, 08 Aug 2022 20:57:03 +0000
-Message-ID: <185721.c1208602298@nixpkgs.nixlore.dev>
-In-Reply-To: <185721@nixpkgs.nixlore.dev>
-References: <185721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/yggdrasil: rename "config" option to "settings"
+Date: Mon, 08 Aug 2022 20:57:11 +0000
+Message-ID: <185584.r1065781666@nixpkgs.nixlore.dev>
+In-Reply-To: <185584@nixpkgs.nixlore.dev>
+References: <185584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185721#issuecomment-1208602298
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185584#pullrequestreview-1065781666
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185721` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM
 
-- python310Packages.hstspreload
-- python39Packages.hstspreload
+Reviewed-by: L-as <L-as@users.noreply.github.com>
