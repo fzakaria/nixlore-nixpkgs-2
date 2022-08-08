@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "aither64" <aither64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `/etc/wpa_supplicant.conf` should automatically be created
-Date: Sat, 06 Aug 2022 16:08:28 +0000
-Message-ID: <157537.c1207239981@nixpkgs.nixlore.dev>
-In-Reply-To: <157537@nixpkgs.nixlore.dev>
-References: <157537@nixpkgs.nixlore.dev>
+Subject: Re: LoadCredential doesn't result in a credential file being created
+Date: Mon, 08 Aug 2022 19:07:37 +0000
+Message-ID: <157449.c1208501368@nixpkgs.nixlore.dev>
+In-Reply-To: <157449@nixpkgs.nixlore.dev>
+References: <157449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157537#issuecomment-1207239981
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157449#issuecomment-1208501368
+X-GitHub-Login: aither64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still important.
+Speaking for vpsFree.cz as mentioned by @Pacman99 , we have resolved this in February by mounting `/run` with the `shared` flag, which wasn't the default in our environment, but it seems to be the default elsewhere. A simple workaround to get LoadCredential working in our case was to run `mount --make-rshared /run`.
