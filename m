@@ -1,17 +1,18 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskellPackages.text-format: fix GHC 9.2 build
-Date: Mon, 08 Aug 2022 04:33:33 +0000
-Message-ID: <185622.c1207655107@nixpkgs.nixlore.dev>
-In-Reply-To: <185622@nixpkgs.nixlore.dev>
-References: <185622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rubocop,psalm,phpstan,phpcs: set meta.mainProgram
+Date: Mon, 08 Aug 2022 04:47:32 +0000
+Message-ID: <185618.c1207661110@nixpkgs.nixlore.dev>
+In-Reply-To: <185618@nixpkgs.nixlore.dev>
+References: <185618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185622#issuecomment-1207655107
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185618#issuecomment-1207661110
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+I feel like this would be better off being applied to all packages within these languages that use a prefix in the `pname`.
 
-In the future, we generally ask that all Haskell-related changes be made on the `haskell-updates` branch (not `master`).
+For example, with PHP, `meta.mainProgram` would be set to the original `pname` by default here:
+https://github.com/NixOS/nixpkgs/blob/f51f722597598eec959df03ea0ffe82444d6609f/pkgs/top-level/php-packages.nix#L55-L59
