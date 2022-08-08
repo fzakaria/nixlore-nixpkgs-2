@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "virchau13" <virchau13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.heatshrink2: init at 0.11.0
-Date: Sun, 07 Aug 2022 20:43:16 +0000
-Message-ID: <182185.r1064466654@nixpkgs.nixlore.dev>
-In-Reply-To: <182185@nixpkgs.nixlore.dev>
-References: <182185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xp-pen-deco-01-v2-driver: init at 3.2.3.220323-1
+Date: Mon, 08 Aug 2022 07:21:50 +0000
+Message-ID: <182218.c1207760599@nixpkgs.nixlore.dev>
+In-Reply-To: <182218@nixpkgs.nixlore.dev>
+References: <182218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182185#pullrequestreview-1064466654
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182218#issuecomment-1207760599
+X-GitHub-Login: virchau13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I do apologize for the incremental reviews, but other than this it LGTM
+
+No worries, sorry for the incremental mistakes ;)
