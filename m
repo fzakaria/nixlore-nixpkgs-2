@@ -1,31 +1,55 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] haskellPackages.text-format: add comment about patch
-Date: Mon, 08 Aug 2022 03:46:29 +0000
-Message-ID: <185622.patch.585671427ea3@nixpkgs.nixlore.dev>
-In-Reply-To: <185622@nixpkgs.nixlore.dev>
-References: <185622@nixpkgs.nixlore.dev>
+Subject: Synpatics touchpad missing with kernel 5.19
+Date: Mon, 08 Aug 2022 04:00:33 +0000
+Message-ID: <185623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185622/commits/585671427ea3dec2ecf2e6030495a9b208ebfbe4
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185623
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Describe the bug
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ec704fc2766f..72e29cd1a365 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2623,6 +2623,8 @@ in {
- 
-   purenix = purescriptStOverride super.purenix;
- 
-+  # Needs update for ghc-9:
-+  # https://github.com/haskell/text-format/issues/27
-   text-format = appendPatch (fetchpatch {
-     url = "https://github.com/hackage-trustees/text-format/pull/4/commits/949383aa053497b8c251219c10506136c29b4d32.patch";
-     sha256 = "QzpZ7lDedsz1mZcq6DL4x7LBnn58rx70+ZVvPh9shRo=";
+Putting this out here in case anybody else is seeing this.
+
+On am Acer Swift SF314-43, the touchpad goes missing with kernel 5.19. Works again with kernel 5.18 and no other changes.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. upgrade to kernel 5.19
+2. observe that it's broken
+
+### Additional context
+
+With kernel 5.18:
+```console
+$ journalctl -k -b-1 | grep SYNA
+Aug 08 11:18:45 midge kernel: input: SYNA7DAB:00 06CB:CD40 Mouse as /devices/platform/AMDI0010:03/i2c-5/i2c-SYNA7DAB:00/0018:06CB:CD40.0001/input/input7
+Aug 08 11:18:45 midge kernel: input: SYNA7DAB:00 06CB:CD40 Touchpad as /devices/platform/AMDI0010:03/i2c-5/i2c-SYNA7DAB:00/0018:06CB:CD40.0001/input/input8
+Aug 08 11:18:45 midge kernel: hid-generic 0018:06CB:CD40.0001: input,hidraw0: I2C HID v1.00 Mouse [SYNA7DAB:00 06CB:CD40] on i2c-SYNA7DAB:00
+Aug 08 11:18:45 midge kernel: input: SYNA7DAB:00 06CB:CD40 Mouse as /devices/platform/AMDI0010:03/i2c-5/i2c-SYNA7DAB:00/0018:06CB:CD40.0001/input/input11
+Aug 08 11:18:45 midge kernel: input: SYNA7DAB:00 06CB:CD40 Touchpad as /devices/platform/AMDI0010:03/i2c-5/i2c-SYNA7DAB:00/0018:06CB:CD40.0001/input/input12
+Aug 08 11:18:45 midge kernel: hid-multitouch 0018:06CB:CD40.0001: input,hidraw0: I2C HID v1.00 Mouse [SYNA7DAB:00 06CB:CD40] on i2c-SYNA7DAB:00
+```
+
+With kernel 5.19:
+```console
+$ journalctl -b -k | grep SYNA
+```
+
+### Metadata
+
+```console
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.19.0, NixOS, 22.11 (Raccoon), 22.11.20220807.e7cc56e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - nixpkgs: `/nix/store/3xxgfpsdmjnavbflp7hgl8myiifkb5fm-yachiv88197s4v5ssvqcr8njafgina19-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/185623
