@@ -1,42 +1,58 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 22.1.3 -> 22.1.4
-Date: Mon, 08 Aug 2022 08:36:17 +0000
-Message-ID: <185643.patch.8c546d02897a@nixpkgs.nixlore.dev>
-In-Reply-To: <185643@nixpkgs.nixlore.dev>
-References: <185643@nixpkgs.nixlore.dev>
+Subject: ncdu: Illegal instruction (core dumped)
+Date: Mon, 08 Aug 2022 08:55:18 +0000
+Message-ID: <185644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185643/commits/8c546d02897a60d0e64e765d59b7996a316c481c
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185644
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dbeaver/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+The new version of ncdu crashes at runtime.
+However, when run in a nix-shell, the 1.16 version is grabbed so it works:
+```console
+[gaetan@server:~]$ ncdu --version
+ncdu 2.1.2
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 1eaa6177a925..8bf473d2cfc8 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -23,16 +23,16 @@
-   inherit maven; # use overridden maven version (see dbeaver's entry in all-packages.nix)
- }) rec {
-   pname = "dbeaver";
--  version = "22.1.3"; # When updating also update mvnSha256
-+  version = "22.1.4"; # When updating also update mvnSha256
- 
-   src = fetchFromGitHub {
-     owner = "dbeaver";
-     repo = "dbeaver";
-     rev = version;
--    sha256 = "sha256-QrocrH/orgXvg0vNelm1hK4dHeDsxe3ZaVb3Q2FgYSo=";
-+    sha256 = "sha256-5s2SFquB0i5X2deBO0FStudReB4wGhQkhR39PHPBEAM=";
-   };
- 
--  mvnSha256 = "U+RqrXtwFrku4b5d47WrFLmrlfqBs8YVif/qGf5CXqQ=";
-+  mvnSha256 = "YIeKSL5scU8NxEIf+jK1g9cdFDOBVh14ruKMqUuz1Ts=";
-   mvnParameters = "-P desktop,all-platforms";
- 
-   nativeBuildInputs = [
+[gaetan@server:~]$ ncdu
+Illegal instruction (core dumped)
+
+[gaetan@server:~]$ nix-shell -p ncdu --command "ncdu --version"
+ncdu 1.16
+
+[gaetan@server:~]$ nix-shell -p ncdu --command ncdu       # It works
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add `ncdu` to the system packages
+2. run ncdu
+
+### Expected behavior
+The program works as expected.
+
+### Additional context
+I am using the `nixos-unstable` channel.
+Bug report on ArchLinux: https://bugs.archlinux.org/task/74046
+
+### Notify maintainers
+@pSub @SuperSandro2000 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[gaetan@server:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.59, NixOS, 22.11 (Raccoon), 22.11.20220808.0e27b0d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/185644
