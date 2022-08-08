@@ -1,51 +1,39 @@
-From: "haizaar" <haizaar@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Desktop shortcuts intermittently stop working since KDE 5.25
-Date: Mon, 08 Aug 2022 02:23:57 +0000
-Message-ID: <185619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-town: 7.7.0 -> 7.8.0
+Date: Mon, 08 Aug 2022 02:42:42 +0000
+Message-ID: <185620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185619
-X-GitHub-Login: haizaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185620
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Since KDE 5.25 landed in unstable a couple of months ago, desktop shortcuts like Alt-Tab, Ctrl-Alt-V, etc. occasionally stop working. 
+Plus a patch to fix the build using Go 1.18. Fixes #185096.
 
-E.g. sporadically Alt-Tab would stop functioning. It won't work for a minute or so and come back. Nothing shows up in `journalctl -f --user` during that time.
+###### Things done
 
-I'm running KDE on Wayland.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install NixOS unstable with KDE 
-2. Try to use it
-
-### Expected behavior
-Alt-Tab should always work...
-
-
-### Additional context
-Discourse thread: https://discourse.nixos.org/t/global-hotkeys-shortcuts-intermittently-stop-working-in-new-plasma-5-25/20016
-
-### Notify maintainers
-CC @ttuegel @nyanloutre 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.0, NixOS, 22.11 (Raccoon), 22.11pre398017.93c57a98847`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(haizaar): `""`
- - channels(root): `"home-manager, nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/185619
+GitHub: https://github.com/NixOS/nixpkgs/pull/185620
+base-commit: 906c03f5505dd075b97c03b0291ebef05bf05206
