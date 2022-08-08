@@ -1,29 +1,20 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 22.1.4 -> 22.1.5
-Date: Mon, 08 Aug 2022 20:20:50 +0000
-Message-ID: <185699.c1208570980@nixpkgs.nixlore.dev>
-In-Reply-To: <185699@nixpkgs.nixlore.dev>
-References: <185699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.casbin: 1.16.9 -> 1.17.0
+Date: Mon, 08 Aug 2022 20:21:44 +0000
+Message-ID: <185713.c1208571832@nixpkgs.nixlore.dev>
+In-Reply-To: <185713@nixpkgs.nixlore.dev>
+References: <185713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185699#issuecomment-1208570980
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185713#issuecomment-1208571832
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That most likely won't work, because the staging rebuilds are normally very large. (and ofborg tries to merge with newest version of the target branch)
+Result of `nixpkgs-review pr 185713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-~It already succeeded with `aarch64-darwin`, which is already a relief. :smile:~ (Too much coffee makes me see things that are not there)
+  2 packages built:
 
-But yeah, you're right, for `x86_64-darwin` I'll have to wait LLVM to build.
-
-For reference, without the patch, this same version fails with:
-```
-Undefined symbols for architecture x86_64:
-  "_dri_kms_driver_extensions", referenced from:
-      _swkmsCreateNewScreen in libdri.a(dri_util.c.o)
-  "_galliumdrm_driver_extensions", referenced from:
-      _dri2CreateNewScreen in libdri.a(dri_util.c.o)
-ld: symbol(s) not found for architecture x86_64
-```
+- python310Packages.casbin
+- python39Packages.casbin
