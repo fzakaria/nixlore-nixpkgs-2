@@ -1,41 +1,46 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deploy-rs: 2022-05-26 -> 2022-08-05
-Date: Mon, 08 Aug 2022 12:50:28 +0000
-Message-ID: <185661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deploy-rs: 2022-05-26 -> 2022-08-05
+Date: Mon, 08 Aug 2022 12:50:29 +0000
+Message-ID: <185661.patch.76889bfa9fa2@nixpkgs.nixlore.dev>
+In-Reply-To: <185661@nixpkgs.nixlore.dev>
+References: <185661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185661/commits/76889bfa9fa296a47892eacfb4e82cfcff296938
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-- Fixed `pname` and `version` string, leftover from #182950
-- Changelog: https://github.com/serokell/deploy-rs/compare/184349d8149436748986d1bdba087e4149e9c160...41f15759dd8b638e7b4f299730d94d5aa46ab7eb
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/serokell/deploy-rs/compare/184349d8149436748986d1bdba087e4149e9c160...41f15759dd8b638e7b4f299730d94d5aa46ab7eb
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185661
-base-commit: ae87df980cef10fb8d274758a0be6a99f0a6c772
+ pkgs/tools/package-management/deploy-rs/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/package-management/deploy-rs/default.nix b/pkgs/tools/package-management/deploy-rs/default.nix
+index d763b370603d..63c70facb91a 100644
+--- a/pkgs/tools/package-management/deploy-rs/default.nix
++++ b/pkgs/tools/package-management/deploy-rs/default.nix
+@@ -1,17 +1,17 @@
+ { stdenv, lib, fetchFromGitHub, rustPlatform, CoreServices, SystemConfiguration }:
+ 
+ rustPlatform.buildRustPackage rec {
+-  pname = "deploy-rs-unstable";
+-  version = "2022-05-26";
++  pname = "deploy-rs";
++  version = "unstable-2022-08-05";
+ 
+   src = fetchFromGitHub {
+     owner = "serokell";
+     repo = "deploy-rs";
+-    rev = "184349d8149436748986d1bdba087e4149e9c160";
+-    sha256 = "sha256-kJ0ENmnQJ4qL2FeYKZba9kvv1KmIuB3NVpBwMeI7AJQ=";
++    rev = "41f15759dd8b638e7b4f299730d94d5aa46ab7eb";
++    sha256 = "sha256-1ZxuK67TL29YLw88vQ18Y2Y6iYg8Jb7I6/HVzmNB6nM=";
+   };
+ 
+-  cargoHash = "sha256-Ocb1kwNDfODGceCaCJ16CTGGTxIQacgHQ3I6HIR/EUo=";
++  cargoHash = "sha256-IXmcpYcWmTGBVNwNCk1TMDOcLxkZytlEIILknUle3Rg=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices SystemConfiguration ];
+ 
