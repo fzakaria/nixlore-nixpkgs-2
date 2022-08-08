@@ -1,41 +1,53 @@
-From: "virchau13" <virchau13@users.noreply.github.com>
+From: "Vir Chaudhury" <virchau13@hexular.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: fix tests on darwin
-Date: Mon, 08 Aug 2022 07:30:33 +0000
-Message-ID: <185634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: fix tests on darwin
+Date: Mon, 08 Aug 2022 07:30:34 +0000
+Message-ID: <185634.patch.078ecdaf985e@nixpkgs.nixlore.dev>
+In-Reply-To: <185634@nixpkgs.nixlore.dev>
+References: <185634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185634/commits/078ecdaf985ee6f3f6a26100e4b4fec484e0f980
 X-GitHub-Login: virchau13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This skips some tests that were failing due to the Darwin sandbox (reported at #177074 and #182308).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-  - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185634
-base-commit: 92ebe36c276513b797ef3ad1f8de143addbae381
+ .../terminal-emulators/kitty/default.nix        | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+index e818f4a71faa..28dad82fe162 100644
+--- a/pkgs/applications/terminal-emulators/kitty/default.nix
++++ b/pkgs/applications/terminal-emulators/kitty/default.nix
+@@ -125,6 +125,21 @@ buildPythonApplication rec {
+     fish
+   ];
+ 
++  # skip failing tests due to darwin sandbox
++  preCheck = if stdenv.isDarwin then ''
++    substituteInPlace kitty_tests/file_transmission.py \
++      --replace test_file_get dont_test_file_get \
++      --replace test_path_mapping_receive dont_test_path_mapping_receive
++    substituteInPlace kitty_tests/shell_integration.py \
++      --replace test_fish_integration dont_test_fish_integration
++    substituteInPlace kitty_tests/open_actions.py \
++      --replace test_parsing_of_open_actions dont_test_parsing_of_open_actions
++    substituteInPlace kitty_tests/ssh.py \
++      --replace test_ssh_connection_data dont_test_ssh_connection_data
++    substituteInPlace kitty_tests/fonts.py \
++      --replace 'class Rendering(BaseTest)' 'class Rendering'
++  '' else "";
++
+   checkPhase =
+     let buildBinPath =
+       if stdenv.isDarwin
+@@ -132,6 +147,8 @@ buildPythonApplication rec {
+         else "linux-package/bin";
+     in
+     ''
++      runHook preCheck
++
+       # Fontconfig error: Cannot load default config file: No such file: (null)
+       export FONTCONFIG_FILE=${fontconfig.out}/etc/fonts/fonts.conf
+ 
