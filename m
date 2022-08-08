@@ -1,10 +1,12 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "Alexis Praga" <alexis.praga@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bioperl: init at 1.7.8
-Date: Mon, 08 Aug 2022 18:22:29 +0000
-Message-ID: <185691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.BioPerl: init at 1.7.8
+Date: Mon, 08 Aug 2022 18:22:30 +0000
+Message-ID: <185691.patch.4d51d66e2ef6@nixpkgs.nixlore.dev>
+In-Reply-To: <185691@nixpkgs.nixlore.dev>
+References: <185691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185691/commits/4d51d66e2ef62a9b4338ab5931f2f807b05388da
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,32 +14,76 @@ Content-Transfer-Encoding: 8bit
 
 Perl package for biostatistics, with all its dependencies
 Url: https://bioperl.org/
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [X] Perl tests packaged with BioPerl pass
-  - [ ] [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - [ ] and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - [ ] or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185691
-base-commit: 67bad8a821b3db3ac50bf0dde045447b21240e93
+ pkgs/top-level/perl-packages.nix | 44 ++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 693eebfbd96a..5bc1299ee5c4 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -1521,6 +1521,22 @@ let
+     };
+   };
+ 
++  BioPerl = buildPerlPackage {
++    pname = "BioPerl";
++    version = "1.7.8";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/C/CJ/CJFIELDS/BioPerl-1.7.8.tar.gz";
++      sha256 = "c490a3be7715ea6e4305efd9710e5edab82dabc55fd786b6505b550a30d71738";
++    };
++    buildInputs = [ ModuleBuild TestMemoryCycle TestWeaken TestDeep TestWarn TestException TestDifferences ];
++    propagatedBuildInputs = [ DataStag Error Graph HTTPMessage IOString IOStringy IPCRun LWP ListMoreUtils SetScalar TestMost TestRequiresInternet URI XMLDOM XMLLibXML XMLSAX XMLSAXBase XMLSAXWriter XMLTwig XMLWriter YAML DBFile libxml_perl ];
++    meta = {
++      homepage = "https://metacpan.org/release/BioPerl";
++      description = "Perl modules for biology";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   BitVector = buildPerlPackage {
+     pname = "Bit-Vector";
+     version = "7.4";
+@@ -5439,6 +5455,20 @@ let
+     };
+   };
+ 
++  DataStag = buildPerlPackage {
++    pname = "Data-Stag";
++    version = "0.14";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/C/CM/CMUNGALL/Data-Stag-0.14.tar.gz";
++      sha256 = "4ab122508d2fb86d171a15f4006e5cf896d5facfa65219c0b243a89906258e59";
++    };
++    propagatedBuildInputs = [ IOString ];
++    meta = {
++      description = "Structured Tags";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   DataStreamBulk = buildPerlPackage {
+     pname = "Data-Stream-Bulk";
+     version = "0.11";
+@@ -23306,6 +23336,20 @@ let
+     };
+   };
+ 
++  TestWeaken = buildPerlPackage {
++    pname = "Test-Weaken";
++    version = "3.022000";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/K/KR/KRYDE/Test-Weaken-3.022000.tar.gz";
++      sha256 = "2631a87121310262e0e96107a6fa0ed69487b7701520773bee5fa9accc295f5b";
++    };
++    propagatedBuildInputs = [ ScalarListUtils ];
++    meta = {
++      description = "Test that freed memory objects were, indeed, freed";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   TestWithoutModule = buildPerlPackage {
+     pname = "Test-Without-Module";
+     version = "0.20";
