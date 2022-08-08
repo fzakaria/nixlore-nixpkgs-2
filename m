@@ -1,58 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ncdu: Illegal instruction (core dumped)
-Date: Mon, 08 Aug 2022 08:55:18 +0000
-Message-ID: <185644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnutls: 3.7.6 -> 3.7.7, fix CVE-2022-2509
+Date: Mon, 08 Aug 2022 09:03:58 +0000
+Message-ID: <185645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185644
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185645
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The new version of ncdu crashes at runtime.
-However, when run in a nix-shell, the 1.16 version is grabbed so it works:
-```console
-[gaetan@server:~]$ ncdu --version
-ncdu 2.1.2
 
-[gaetan@server:~]$ ncdu
-Illegal instruction (core dumped)
+###### Description of changes
 
-[gaetan@server:~]$ nix-shell -p ncdu --command "ncdu --version"
-ncdu 1.16
+https://nvd.nist.gov/vuln/detail/CVE-2022-2509
+https://lists.gnupg.org/pipermail/gnutls-help/2022-July/004746.html
 
-[gaetan@server:~]$ nix-shell -p ncdu --command ncdu       # It works
-```
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add `ncdu` to the system packages
-2. run ncdu
-
-### Expected behavior
-The program works as expected.
-
-### Additional context
-I am using the `nixos-unstable` channel.
-Bug report on ArchLinux: https://bugs.archlinux.org/task/74046
-
-### Notify maintainers
-@pSub @SuperSandro2000 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[gaetan@server:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.59, NixOS, 22.11 (Raccoon), 22.11.20220808.0e27b0d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/185644
+GitHub: https://github.com/NixOS/nixpkgs/pull/185645
+base-commit: 9e2d4286838519b59ab733ca0859c32ab8445d83
