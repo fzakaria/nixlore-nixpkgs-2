@@ -1,36 +1,41 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sane-backends: install hwdb file
-Date: Mon, 08 Aug 2022 19:38:52 +0000
-Message-ID: <185700.patch.358dcd9dc692@nixpkgs.nixlore.dev>
-In-Reply-To: <185700@nixpkgs.nixlore.dev>
-References: <185700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] caffeine-ng: don't double wrap
+Date: Mon, 08 Aug 2022 19:39:17 +0000
+Message-ID: <185701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185700/commits/358dcd9dc692a7095d683802b8f326e16bbc08fa
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185701
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-copied from debian https://jff.email/cgit/sane-backends.git/tree/debian/rules#n140
----
- pkgs/applications/graphics/sane/backends/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
-index 8c45f3a62ff3..02f5025a563f 100644
---- a/pkgs/applications/graphics/sane/backends/default.nix
-+++ b/pkgs/applications/graphics/sane/backends/default.nix
-@@ -82,9 +82,9 @@ stdenv.mkDerivation {
-     '';
- 
-   in ''
--    mkdir -p $out/etc/udev/rules.d/
--    ./tools/sane-desc -m udev+hwdb -s doc/descriptions:doc/descriptions-external > $out/etc/udev/rules.d/49-libsane.rules || \
--    cp tools/udev/libsane.rules $out/etc/udev/rules.d/49-libsane.rules
-+    mkdir -p $out/etc/udev/rules.d/ $out/etc/udev/hwdb.d
-+    ./tools/sane-desc -m udev+hwdb -s doc/descriptions:doc/descriptions-external > $out/etc/udev/rules.d/49-libsane.rules
-+    ./tools/sane-desc -m udev+hwdb -s doc/descriptions -m hwdb > $out/etc/udev/hwdb.d/20-sane.hwdb
-     # the created 49-libsane references /bin/sh
-     substituteInPlace $out/etc/udev/rules.d/49-libsane.rules \
-       --replace "RUN+=\"/bin/sh" "RUN+=\"${runtimeShell}"
+Don't have `.caffeine-wrapped-wrapped` anymore.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185701
+base-commit: 9a71ac924a52375253f6ae1a53bb01386cead362
