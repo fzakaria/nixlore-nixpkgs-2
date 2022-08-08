@@ -1,44 +1,54 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] bmake: new recursive style attributes
-Date: Mon, 08 Aug 2022 03:46:24 +0000
-Message-ID: <185622.patch.47a072b98494@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] bmake: 20220208 -> 20220726
+Date: Mon, 08 Aug 2022 03:46:25 +0000
+Message-ID: <185622.patch.ce83a7610727@nixpkgs.nixlore.dev>
 In-Reply-To: <185622@nixpkgs.nixlore.dev>
 References: <185622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185622/commits/47a072b984946d475200d56c93f76deb3bc1d5bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185622/commits/ce83a76107275404f0825e1d5f6305cc1fdd326d
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/bmake/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/build-managers/bmake/default.nix          | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/tools/build-managers/bmake/default.nix b/pkgs/development/tools/build-managers/bmake/default.nix
-index 5afbf979700f..ca06a3b5a0d9 100644
+index ca06a3b5a0d9..8110d91388ee 100644
 --- a/pkgs/development/tools/build-managers/bmake/default.nix
 +++ b/pkgs/development/tools/build-managers/bmake/default.nix
-@@ -8,12 +8,12 @@
- , pkgsMusl # for passthru.tests
- }:
+@@ -10,11 +10,11 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "bmake";
-   version = "20220208";
+-  version = "20220208";
++  version = "20220726";
  
    src = fetchurl {
--    url = "http://www.crufty.net/ftp/pub/sjg/${pname}-${version}.tar.gz";
-+    url = "http://www.crufty.net/ftp/pub/sjg/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
-     hash = "sha256-ewDB4UYrLh5Upk2ND88n/HfursPxOSDv+NlST/BZ1to=";
+     url = "http://www.crufty.net/ftp/pub/sjg/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-ewDB4UYrLh5Upk2ND88n/HfursPxOSDv+NlST/BZ1to=";
++    hash = "sha256-G/N3B4lyJyHcp7C/+K/EqVINog8CGbt7xSNQrwEz8KA=";
    };
  
-@@ -109,5 +109,5 @@ stdenv.mkDerivation rec {
-   };
+   # Make tests work with musl
+@@ -60,10 +60,15 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   passthru.tests.bmakeMusl = pkgsMusl.bmake;
--}
-+})
- # TODO: report the quirks and patches to bmake devteam (especially the Musl one)
+   # Disabled tests:
++  # opt-chdir: ofborg complains about it somehow
++  # opt-keep-going-indirect: not yet known
+   # varmod-localtime: musl doesn't support TZDIR and this test relies on impure,
+   # implicit paths
+-  # opt-chdir: ofborg complains about it somehow
+-  BROKEN_TESTS = "varmod-localtime opt-chdir";
++  BROKEN_TESTS = builtins.concatStringsSep " " [
++    "opt-chdir"
++    "opt-keep-going-indirect"
++    "varmod-localtime"
++  ];
+ 
+   buildPhase = ''
+     runHook preBuild
