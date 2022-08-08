@@ -1,27 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs: 2022-05 -> 2022-09
-Date: Mon, 08 Aug 2022 19:04:01 +0000
-Message-ID: <179396.rc940568781@nixpkgs.nixlore.dev>
-In-Reply-To: <179396.patch.4f8178d5e39a@nixpkgs.nixlore.dev>
-References: <179396@nixpkgs.nixlore.dev> <179396.patch.4f8178d5e39a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] libfido2: 1.10.0 -> 1.11.0 and refactor to enable NFC support via pcsc
+Date: Mon, 08 Aug 2022 21:21:13 +0000
+Message-ID: <179472.c1208623007@nixpkgs.nixlore.dev>
+In-Reply-To: <179472@nixpkgs.nixlore.dev>
+References: <179472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179396#discussion_r940568781
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179472#issuecomment-1208623007
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-> @@ -1,9 +1,10 @@
-> [...]
->  , fetchpatch
->  , kernel
-> -, date ? "2022-04-25"
-> -, commit ? "bdf6d7c1350497bc7b0be6027a51d9330645672d"
-> -, diffHash ? "09bcbklvfj9i9czjdpix2iz7fvjksmavaljx8l92ay1i9fapjmhc"
-> +, date ? "2022-07-25"
-> +, commit ? "5549e504645ac9ae570323eab6417b560a7def9b"
-> +, diffHash ? "sha256-DStuK3TSFB2BgVLMFxhL+q7RteURvYDj/RF14D5ENuw="
+3b9048a3cefb6e86af60348513624ea691cd7f41 broke cross-compilation because recursivePthLoader (which is only used for tests) doesn't cross-compile. Maybe that's the reason why it was conditional on doCheck? Now it's introduced in the closure for bluez and thus breaks a lot of downstream deps.
 
-Package arguments should not be non-package arguments unless there is little chance packages with that name will be introduced (like `enableFoo` or `withBar`). Otherwise `callPackage` will substitute them when e.g. #172568 is merged.
+I can check if recursivePthLoader can be made to cross-compile properly, otherwise maybe we should revert that change that makes the test output unconditional?
+
+cc @Artturin, maybe you have an idea?
+
+```
+patching sources
+updateAutotoolsGnuConfigScriptsPhase
+configuring
+no configure script, doing nothing
+building
+/nix/store/4f9yfmxslh79x3v3zdnxy4hb2k1hw6zb-stdenv-linux/setup: line 1397: /nix/store/p3v2zvs7mgrf22c0wqv3vjjqvw1va9n6-python3-aarch64-unknown-linux-gnu-3.10.6/bin/python3.10: cannot execute binary file: Exec format error
+```
+
+Seems possibly an easy fix but out of time for today :)
