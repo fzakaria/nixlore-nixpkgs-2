@@ -1,38 +1,22 @@
-From: "ajs124" <git@ajs124.de>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwebp: 1.2.3 -> 1.2.4
-Date: Mon, 08 Aug 2022 22:24:42 +0000
-Message-ID: <185731.patch.e3d4450eff5e@nixpkgs.nixlore.dev>
-In-Reply-To: <185731@nixpkgs.nixlore.dev>
-References: <185731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dvc: 2.12.0 -> 2.17.0
+Date: Mon, 08 Aug 2022 22:25:14 +0000
+Message-ID: <185703.c1208681015@nixpkgs.nixlore.dev>
+In-Reply-To: <185703@nixpkgs.nixlore.dev>
+References: <185703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185731/commits/e3d4450eff5e6a7044311fbd3d7e162b2d68289c
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185703#issuecomment-1208681015
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libwebp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 185703` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
-index e96f442e64cd..ed4ccacb9ed5 100644
---- a/pkgs/development/libraries/libwebp/default.nix
-+++ b/pkgs/development/libraries/libwebp/default.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libwebp";
--  version = "1.2.3";
-+  version = "1.2.4";
- 
-   src = fetchFromGitHub {
-     owner  = "webmproject";
-     repo   = pname;
-     rev    = "v${version}";
--    hash   = "sha256-t27d+eJR4iTHSLlI3J7RqHgsWACThjsI9O6R2Zb9F1g=";
-+    hash   = "sha256-XX6qOWlIl8TqOQMiGpmmDVKwQnM1taG6lrqq1ZFVk5s=";
-   };
- 
-   prePatch = "patchShebangs .";
+  2 packages built:
+
+- dvc
+- dvc-with-remotes
+
+Rebased against master because https://github.com/NixOS/nixpkgs/pull/185729 is merged
