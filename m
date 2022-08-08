@@ -1,19 +1,19 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Option definition" is confusing
-Date: Mon, 08 Aug 2022 12:50:49 +0000
-Message-ID: <185234.c1208086731@nixpkgs.nixlore.dev>
-In-Reply-To: <185234@nixpkgs.nixlore.dev>
-References: <185234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zee: init at `0.3.2`
+Date: Mon, 08 Aug 2022 12:57:53 +0000
+Message-ID: <185449.c1208094375@nixpkgs.nixlore.dev>
+In-Reply-To: <185449@nixpkgs.nixlore.dev>
+References: <185449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185234#issuecomment-1208086731
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185449#issuecomment-1208094375
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TBH this all looks very confusing. I understand why you did it that way, and I still think it's cursed by knowledge of PLT and implementation details.
+Result of `nixpkgs-review pr 185449` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What about just saying: option -> option, definition -> configuration?
+  1 package built:
 
-Then you can define (or better: declare) an option, and define a configuration.
+- zee
