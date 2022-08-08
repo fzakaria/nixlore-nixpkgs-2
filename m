@@ -1,28 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _3mux: fix build on Darwin
-Date: Mon, 08 Aug 2022 21:56:45 +0000
-Message-ID: <185621.rc940698634@nixpkgs.nixlore.dev>
-In-Reply-To: <185621.patch.ddc57cfc0c2b@nixpkgs.nixlore.dev>
-References: <185621@nixpkgs.nixlore.dev> <185621.patch.ddc57cfc0c2b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: update to 1.8.0, python3Packages.django-q: add gador as maintainer, switch to GitHub
+Date: Mon, 08 Aug 2022 21:59:20 +0000
+Message-ID: <185669.rc940700189@nixpkgs.nixlore.dev>
+In-Reply-To: <185669.rc940584055@nixpkgs.nixlore.dev>
+References: <185669@nixpkgs.nixlore.dev> <185669.rc940584055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185621#discussion_r940698634
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185669#discussion_r940700189
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/3mux/default.nix b/pkgs/tools/misc/3mux/default.nix
-> @@ -11,9 +11,17 @@ buildGoModule rec {
->      sha256 = "sha256-QT4QXTlJf2NfTqXE4GF759EoW6Ri12lxDyodyEFc+ag=";
->    };
+> diff --git a/pkgs/development/python-modules/django-q/default.nix b/pkgs/development/python-modules/django-q/default.nix
+> @@ -1,24 +1,43 @@
+> [...]
+> +    arrow
+> +    blessed
+> +    django
+> +    future
+>    ];
 >  
-> +  patches = [
-> +    # Fix the build for Darwin when building with Go 1.18.
-> +    (fetchpatch {
-> +      url = "https://github.com/aaronjanse/3mux/pull/127/commits/91aed826c50f75a5175b63c72a1fb6a4ad57a008.patch";
+> +  # all checks need a running redis instance
+>    doCheck = false;
 
-```suggestion
-      name = "darwin-go-1.18-fix.patch";
-      url = "https://github.com/aaronjanse/3mux/pull/127/commits/91aed826c50f75a5175b63c72a1fb6a4ad57a008.patch";
-```
+good idea, thanks! I added the importCheck and the redis server to the checks
