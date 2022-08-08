@@ -1,15 +1,16 @@
-From: "someodd" <someodd@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjwt-typed: unbreak with minor changes
-Date: Mon, 08 Aug 2022 22:25:13 +0000
-Message-ID: <185477.c1208680996@nixpkgs.nixlore.dev>
-In-Reply-To: <185477@nixpkgs.nixlore.dev>
-References: <185477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.django_4: 4.0.7 -> 4.1
+Date: Mon, 08 Aug 2022 22:25:31 +0000
+Message-ID: <185536.c1208681234@nixpkgs.nixlore.dev>
+In-Reply-To: <185536@nixpkgs.nixlore.dev>
+References: <185536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185477#issuecomment-1208680996
-X-GitHub-Login: someodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185536#issuecomment-1208681234
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That makes sense, sorry about that, @maralorn. I have made the amended commit changing the comments. Thank you.
+@mweinelt actually, it is an upstream dependency that doesn't play nice.
+I opened a bug report https://github.com/grantjenks/python-diskcache/issues/260
