@@ -1,30 +1,15 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] bmake: unbreak
-Date: Mon, 08 Aug 2022 03:46:26 +0000
-Message-ID: <185622.patch.d17f36789ba5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] Merge pull request #185614 from AndersonTorres/bmake
+Date: Mon, 08 Aug 2022 03:46:27 +0000
+Message-ID: <185622.patch.901978e1fd43@nixpkgs.nixlore.dev>
 In-Reply-To: <185622@nixpkgs.nixlore.dev>
 References: <185622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185622/commits/d17f36789ba5b68a03d70d59a769f67d008dbeb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185622/commits/901978e1fd43753d56299a3b4f549b66ea77a744
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/bmake/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/tools/build-managers/bmake/default.nix b/pkgs/development/tools/build-managers/bmake/default.nix
-index 8110d91388ee..e7c38c1b0234 100644
---- a/pkgs/development/tools/build-managers/bmake/default.nix
-+++ b/pkgs/development/tools/build-managers/bmake/default.nix
-@@ -110,7 +110,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ thoughtpolice AndersonTorres ];
-     platforms = platforms.unix;
--    broken = with stdenv; isAarch64 && !isDarwin; # ofborg complains
-   };
- 
-   passthru.tests.bmakeMusl = pkgsMusl.bmake;
+[nixlore: commit 901978e1fd43753d56299a3b4f549b66ea77a744 is a merge and has no patch of its own.]
