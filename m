@@ -1,78 +1,67 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nrdsp" <nrdsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] crackmapexec: 5.2.2 -> 5.3.0
-Date: Mon, 08 Aug 2022 10:26:43 +0000
-Message-ID: <185652.patch.7c3a458ef50a@nixpkgs.nixlore.dev>
-In-Reply-To: <185652@nixpkgs.nixlore.dev>
-References: <185652@nixpkgs.nixlore.dev>
+Subject: RISCV compilation fails with newlib-nano
+Date: Mon, 08 Aug 2022 10:27:04 +0000
+Message-ID: <185653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185652/commits/7c3a458ef50a7646e77a05ae2ae5da0a95f7d6eb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185653
+X-GitHub-Login: nrdsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/crackmapexec/default.nix | 22 +++++++-------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+### Describe the bug
+Variant `newlib-nano` doesn't seem to build against riscv systems.
 
-diff --git a/pkgs/tools/security/crackmapexec/default.nix b/pkgs/tools/security/crackmapexec/default.nix
-index f88563498b23..9646f3a7caf2 100644
---- a/pkgs/tools/security/crackmapexec/default.nix
-+++ b/pkgs/tools/security/crackmapexec/default.nix
-@@ -1,19 +1,18 @@
- { lib
- , fetchFromGitHub
--, fetchpatch
- , python3
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "crackmapexec";
--  version = "5.2.2";
-+  version = "5.3.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "byt3bl33d3r";
-     repo = "CrackMapExec";
-     rev = "v${version}";
--    hash = "sha256-IgD8RjwVEoEXmnHU3DR3wzUdJDWIbFw9sES5qYg30a8=";
-+    hash = "sha256-wPS1PCvR9Ffp0r9lZZkFATt+i+eR5ap16HzLWDZbJKI=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
-@@ -23,6 +22,7 @@ python3.pkgs.buildPythonApplication rec {
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     aioconsole
-+    aardwolf
-     beautifulsoup4
-     dsinternals
-     impacket
-@@ -40,21 +40,13 @@ python3.pkgs.buildPythonApplication rec {
-     xmltodict
-   ];
- 
--  patches = [
--    # Switch to poetry-core, https://github.com/byt3bl33d3r/CrackMapExec/pull/580
--    (fetchpatch {
--      name = "switch-to-poetry-core.patch";
--      url = "https://github.com/byt3bl33d3r/CrackMapExec/commit/e5c6c2b5c7110035b34ea7a080defa6d42d21dd4.patch";
--      hash = "sha256-5SpoQD+uSYLM6Rdq0/NTbyEv4RsBUuawNNsknS71I9M=";
--    })
--  ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace '{ git = "https://github.com/mpgn/impacket.git", branch = "master" }' '"x"'
-+  '';
- 
-   pythonRelaxDeps = true;
- 
--  pythonRemoveDeps = [
--    "bs4"
--  ];
--
-   # Project has no tests
-   doCheck = false;
- 
+### Steps To Reproduce
+Add the following platform description and build:
+```
+crossSystem = {
+   config = "riscv32-none-elf";
+   libc = "newlib";
+   abi = "ilp32";
+};
+```
+Then change the `libc` attribute to `newlib-nano`:
+```
+crossSystem = {
+   config = "riscv32-none-elf";
+   libc = "newlib-nano";
+   abi = "ilp32";
+};
+```
+It will throw the following error:
+```
+make[5]: Leaving directory '/build/newlib-4.1.0/riscv32-none-elf/newlib/libc'
+make[4]: *** [Makefile:683: all-recursive] Error 1
+make[4]: Leaving directory '/build/newlib-4.1.0/riscv32-none-elf/newlib/libc'
+make[3]: *** [Makefile:641: all-recursive] Error 1
+make[3]: Leaving directory '/build/newlib-4.1.0/riscv32-none-elf/newlib'
+make[2]: *** [Makefile:452: all] Error 2
+make[2]: Leaving directory '/build/newlib-4.1.0/riscv32-none-elf/newlib'
+make[1]: *** [Makefile:8492: all-target-newlib] Error 2
+make[1]: Leaving directory '/build/newlib-4.1.0'
+make: *** [Makefile:879: all] Error 2
+
+```
+### Expected behavior
+Should build variant newlib-nano with above platform description with no issues.
+
+### Additional context
+Newlib is an open-source implementation of the standard C library. Variant `newlib-nano` targets memory constrained systems.
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.15.58, NixOS, 22.11 (Raccoon), 22.11pre397509.168d1c57890`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - channels(root): `"nixos"`
+ - channels(nuno): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/185653
