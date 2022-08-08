@@ -1,15 +1,21 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.05] obsidian: 0.14.6 -> 0.15.9
-Date: Mon, 08 Aug 2022 06:59:25 +0000
-Message-ID: <184199.c1207741935@nixpkgs.nixlore.dev>
-In-Reply-To: <184199@nixpkgs.nixlore.dev>
-References: <184199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imhex: init at 1.19.3
+Date: Mon, 08 Aug 2022 07:22:32 +0000
+Message-ID: <184488.c1207761146@nixpkgs.nixlore.dev>
+In-Reply-To: <184488@nixpkgs.nixlore.dev>
+References: <184488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184199#issuecomment-1207741935
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184488#issuecomment-1207761146
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it happens on unstable too
+> I tested this on my gnome system and my KDE system and the file dialog worked for me on both.
+
+Ah maybe it isn't a packaging problem.
+
+> What desktop environment are you using?
+
+i3 on xserver. I guess the file dialog not working can be ignored.
