@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat-desktop: fix build
-Date: Sun, 07 Aug 2022 19:57:56 +0000
-Message-ID: <184589.merged.1659902276@nixpkgs.nixlore.dev>
-In-Reply-To: <184589@nixpkgs.nixlore.dev>
-References: <184589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5, libsForQt5: 5.14 -> 5.15 on darwin
+Date: Mon, 08 Aug 2022 00:04:49 +0000
+Message-ID: <184560.r1064487127@nixpkgs.nixlore.dev>
+In-Reply-To: <184560@nixpkgs.nixlore.dev>
+References: <184560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184589
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184560#pullrequestreview-1064487127
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 085009b929911cd2412acdb92954ae011e053e6f.
+Changes requested.
+
+Please make sure this works in runtime: #185615
