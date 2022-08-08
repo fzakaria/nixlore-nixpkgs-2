@@ -1,53 +1,67 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] btcpayserver: 1.5.3 -> 1.5.4
-Date: Mon, 08 Aug 2022 10:27:34 +0000
-Message-ID: <185654.patch.0bb2b2a7d934@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nbxplorer: 2.3.26 -> 2.3.28
+Date: Mon, 08 Aug 2022 10:27:35 +0000
+Message-ID: <185654.patch.2d3eef2dbe30@nixpkgs.nixlore.dev>
 In-Reply-To: <185654@nixpkgs.nixlore.dev>
 References: <185654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185654/commits/0bb2b2a7d934cc410ff5f0994fbc6b114a1b767f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185654/commits/2d3eef2dbe30fcc6bbe42aa401b72ae1288e4eb1
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9253fc4a56a6c3c0eef4de0664fc3abb4223557e)
+(cherry picked from commit 43b37c60c077e1e4279617474486be15e055fd46)
 ---
- pkgs/applications/blockchains/btcpayserver/default.nix        | 4 ++--
- pkgs/applications/blockchains/nbxplorer/util/update-common.sh | 2 ++
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/nbxplorer/default.nix |  4 ++--
+ pkgs/applications/blockchains/nbxplorer/deps.nix    | 13 ++++---------
+ 2 files changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
-index 407d56549560..7703002037e3 100644
---- a/pkgs/applications/blockchains/btcpayserver/default.nix
-+++ b/pkgs/applications/blockchains/btcpayserver/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/applications/blockchains/nbxplorer/default.nix b/pkgs/applications/blockchains/nbxplorer/default.nix
+index 4f1fc5a3f72e..bc513ab5b2aa 100644
+--- a/pkgs/applications/blockchains/nbxplorer/default.nix
++++ b/pkgs/applications/blockchains/nbxplorer/default.nix
+@@ -2,13 +2,13 @@
  
  buildDotnetModule rec {
-   pname = "btcpayserver";
--  version = "1.5.3";
-+  version = "1.5.4";
+   pname = "nbxplorer";
+-  version = "2.3.26";
++  version = "2.3.28";
  
    src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
+     owner = "dgarage";
+     repo = "NBXplorer";
      rev = "v${version}";
--    sha256 = "sha256-jPR996MEBCTT3k12qOdW1AO8LxA/pvQnw0qiW6//lcs=";
-+    sha256 = "sha256-8GMk7xBMhml0X/8YRuN3FsEF2TWDxtb0eoP/cduKXNg=";
+-    sha256 = "sha256-PaunSwbIf9hGmZeS8ZI4M0C6T76bLCalnS4/x9TWrtY=";
++    sha256 = "sha256-4KedlU+TMwO6C/dgNa23N4uPk8gPq2SQKzYkCZS508I=";
    };
  
-   projectFile = "BTCPayServer/BTCPayServer.csproj";
-diff --git a/pkgs/applications/blockchains/nbxplorer/util/update-common.sh b/pkgs/applications/blockchains/nbxplorer/util/update-common.sh
-index 033a7bbf4b6f..ee5238944867 100755
---- a/pkgs/applications/blockchains/nbxplorer/util/update-common.sh
-+++ b/pkgs/applications/blockchains/nbxplorer/util/update-common.sh
-@@ -54,6 +54,8 @@ git clone --depth 1 --branch v${newVersion} -c advice.detachedHead=false https:/
- export GNUPGHOME=$tmpdir
- # Fetch Nicolas Dorier's key (64-bit key ID: 6618763EF09186FE)
- gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys AB4CFA9895ACA0DBE27F6B346618763EF09186FE 2> /dev/null
-+# Fetch Andrew Camilleri's key (64-bit key ID: 8E5530D9D1C93097)
-+gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys 836C08CF3F523BB7A8CB8ECF8E5530D9D1C93097 2> /dev/null
- echo
- echo "Verifying commit"
- git -C $repo verify-commit HEAD
+   projectFile = "NBXplorer/NBXplorer.csproj";
+diff --git a/pkgs/applications/blockchains/nbxplorer/deps.nix b/pkgs/applications/blockchains/nbxplorer/deps.nix
+index 377b34e9a0e6..3bc5e06a1593 100644
+--- a/pkgs/applications/blockchains/nbxplorer/deps.nix
++++ b/pkgs/applications/blockchains/nbxplorer/deps.nix
+@@ -191,18 +191,13 @@
+   })
+   (fetchNuGet {
+     pname = "NBitcoin.TestFramework";
+-    version = "3.0.6";
+-    sha256 = "0yw382238rjv0qmhz1xlb5v696s8sxbjf839c2ck6dqd947q403w";
++    version = "3.0.9";
++    sha256 = "08pwab9f2565day9b0fjzfv5ik3pbwvgvl190gh0bmwi5xv4vq93";
+   })
+   (fetchNuGet {
+     pname = "NBitcoin";
+-    version = "6.0.15";
+-    sha256 = "038dcl2k88w4cijws3pdnjflgy4lmqx70z0l7yqz355kmxjz8ain";
+-  })
+-  (fetchNuGet {
+-    pname = "NBitcoin";
+-    version = "6.0.18";
+-    sha256 = "1dr669h68cx6yfzr3n97yzzwbgnsv5g2008diyxngdjm55nh3q9s";
++    version = "7.0.8";
++    sha256 = "0h76a5wha3rqchjzhvslmm8f7qkya77n8avh5i05nvnrigf0bj5q";
+   })
+   (fetchNuGet {
+     pname = "NETStandard.Library";
