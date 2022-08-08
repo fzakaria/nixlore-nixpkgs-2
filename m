@@ -1,40 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aioairzone: 0.4.6 -> 0.4.8
-Date: Mon, 08 Aug 2022 07:47:47 +0000
-Message-ID: <185638.patch.d8dc3f609c48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioairzone: 0.4.6 -> 0.4.8
+Date: Mon, 08 Aug 2022 07:53:11 +0000
+Message-ID: <185638.c1207788108@nixpkgs.nixlore.dev>
 In-Reply-To: <185638@nixpkgs.nixlore.dev>
 References: <185638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185638/commits/d8dc3f609c48dca237450da2b85edd4b99418f9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185638#issuecomment-1207788108
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioairzone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 185638` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aioairzone/default.nix b/pkgs/development/python-modules/aioairzone/default.nix
-index 83019e202e5f..ff637dd4979e 100644
---- a/pkgs/development/python-modules/aioairzone/default.nix
-+++ b/pkgs/development/python-modules/aioairzone/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioairzone";
--  version = "0.4.6";
-+  version = "0.4.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "Noltari";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-DDp9gtKavO3LCDnaZsYYLTWwoy0kQaTitJeALSPlXaQ=";
-+    hash = "sha256-Dm05DCNPyQW62RRIVf995jEa5A6kqYyhsUNn+XCjSSI=";
-   };
- 
-   propagatedBuildInputs = [
+  3 packages built:
+
+- home-assistant-component-tests.airzone
+- python310Packages.aioairzone
+- python39Packages.aioairzone
