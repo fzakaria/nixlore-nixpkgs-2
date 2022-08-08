@@ -1,93 +1,63 @@
 From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/minidlna: update documentation
-Date: Mon, 08 Aug 2022 17:37:27 +0000
-Message-ID: <185685.patch.1e143a895c6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/minidlna: fix tests
+Date: Mon, 08 Aug 2022 17:37:28 +0000
+Message-ID: <185685.patch.02ac8e6d56d5@nixpkgs.nixlore.dev>
 In-Reply-To: <185685@nixpkgs.nixlore.dev>
 References: <185685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185685/commits/1e143a895c6b7367a40999eb85829ac077c20b21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185685/commits/02ac8e6d56d569b8eda0135a6fab9de8b5b830cc
 X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/minidlna.nix  | 29 ++++++-------------
- 1 file changed, 9 insertions(+), 20 deletions(-)
+ nixos/tests/minidlna.nix | 31 +++++++++++++++----------------
+ 1 file changed, 15 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/modules/services/networking/minidlna.nix b/nixos/modules/services/networking/minidlna.nix
-index 0cac41f58da3..549f1fe5de30 100644
---- a/nixos/modules/services/networking/minidlna.nix
-+++ b/nixos/modules/services/networking/minidlna.nix
-@@ -1,6 +1,5 @@
- # Module for MiniDLNA, a simple DLNA server.
- { config, lib, pkgs, ... }:
--
- with lib;
- 
- let
-@@ -34,8 +33,7 @@ in
-     default = {};
-     description = lib.mdDoc ''
-       The contents of MiniDLNA's configuration file.
--      When the service is activated, a basic template is generated
--      from the current options opened here.
-+      When the service is activated, a basic template is generated from the current options opened here.
-     '';
-     type = types.submodule {
-       freeformType = settingsFormat.type;
-@@ -46,10 +44,8 @@ in
-         example = [ "/data/media" "V,/home/alice/video" ];
-         description = lib.mdDoc ''
-           Directories to be scanned for media files.
--          The prefixes `A,`,`V,` and
--          `P,` restrict a directory to audio, video
--          or image files. The directories must be accessible to the
--          `minidlna` user account.
-+          The `A,` `V,` `P,` prefixes restrict a directory to audio, video or image files.
-+          The directories must be accessible to the `minidlna` user account.
-         '';
+diff --git a/nixos/tests/minidlna.nix b/nixos/tests/minidlna.nix
+index 76039b0bb42c..32721819634e 100644
+--- a/nixos/tests/minidlna.nix
++++ b/nixos/tests/minidlna.nix
+@@ -6,25 +6,24 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+       { ... }:
+       {
+         imports = [ ../modules/profiles/minimal.nix ];
+-        networking.firewall.allowedTCPPorts = [ 8200 ];
+-        services.minidlna = {
+-          enable = true;
+-          loglevel = "error";
+-          mediaDirs = [
+-           "PV,/tmp/stuff"
++        services.minidlna.enable = true;
++        services.minidlna.openFirewall = true;
++        services.minidlna.settings = {
++          log_level = "error";
++          media_dir = [
++            "PV,/tmp/stuff"
++          ];
++          friendly_name = "rpi3";
++          root_container = "B";
++          notify_interval = 60;
++          album_art_names = [
++            "Cover.jpg/cover.jpg/AlbumArtSmall.jpg/albumartsmall.jpg"
++            "AlbumArt.jpg/albumart.jpg/Album.jpg/album.jpg"
++            "Folder.jpg/folder.jpg/Thumb.jpg/thumb.jpg"
+           ];
+-          friendlyName = "rpi3";
+-          rootContainer = "B";
+-          extraConfig =
+-          ''
+-            album_art_names=Cover.jpg/cover.jpg/AlbumArtSmall.jpg/albumartsmall.jpg
+-            album_art_names=AlbumArt.jpg/albumart.jpg/Album.jpg/album.jpg
+-            album_art_names=Folder.jpg/folder.jpg/Thumb.jpg/thumb.jpg
+-            notify_interval=60
+-          '';
+         };
        };
-       options.notify_interval = mkOption {
-@@ -57,18 +53,11 @@ in
-         default = 90000;
-         description = lib.mdDoc ''
-           The interval between announces (in seconds).
--          Instead of waiting on announces, one can open port UDP 1900 or
--          set `openFirewall` option to use SSDP discovery.
--          Furthermore announce interval has now been set as 90000 in order
--          to prevent disconnects with certain clients and to rely solely
--          on the SSDP method.
--
--          Lower values (e.g. 60 seconds) should be used if one does not
--          want to utilize SSDP. By default miniDLNA will announce its
--          presence on the network approximately every 15 minutes. Many
--          people prefer shorter announce intervals on their home networks,
--          especially when DLNA clients are started on demand.
-+          Instead of waiting for announces, you should set `openFirewall` option to use SSDP discovery.
-+          Furthermore, this option has been set to 90000 in order to prevent disconnects with certain
-+          clients and relies solely on the discovery.
- 
-+          Lower values (e.g. 30 seconds) should be used if you can't use the discovery.
-           Some relevant information can be found here:
-           https://sourceforge.net/p/minidlna/discussion/879957/thread/1389d197/
-         '';
-@@ -86,7 +75,7 @@ in
-       };
-       options.friendly_name = mkOption {
-         type = types.str;
--        default = "${config.networking.hostName} MiniDLNA";
-+        default = config.networking.hostName;
-         defaultText = literalExpression "config.networking.hostName";
-         example = "rpi3";
-         description = lib.mdDoc "Name that the DLNA server presents to clients.";
-@@ -116,7 +105,7 @@ in
-       options.wide_links = mkOption {
-         type = types.enum [ "yes" "no" ];
-         default = "no";
--        description = lib.mdDoc "Set this to yes to allow symlinks that point outside user-defined media_dirs.";
-+        description = lib.mdDoc "Set this to yes to allow symlinks that point outside user-defined `media_dir`.";
-       };
-     };
+-      client = { ... }: { };
++    client = { ... }: { };
    };
+ 
+   testScript =
