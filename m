@@ -1,147 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.cirq-*: disable version test
-Date: Mon, 08 Aug 2022 20:08:13 +0000
-Message-ID: <185710.patch.651e154b43bb@nixpkgs.nixlore.dev>
-In-Reply-To: <185710@nixpkgs.nixlore.dev>
-References: <185710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electron_20: init at 20.0.1
+Date: Mon, 08 Aug 2022 20:08:24 +0000
+Message-ID: <185711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185710/commits/651e154b43bb2dab5d64c1381c86bbc65c84e56c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185711
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cirq-aqt/default.nix   |  5 +++++
- pkgs/development/python-modules/cirq-core/default.nix  |  2 +-
- .../development/python-modules/cirq-google/default.nix | 10 ++++++++--
- pkgs/development/python-modules/cirq-ionq/default.nix  |  5 +++++
- .../development/python-modules/cirq-pasqal/default.nix |  5 +++++
- .../python-modules/cirq-rigetti/default.nix            |  5 +++++
- pkgs/development/python-modules/cirq-web/default.nix   |  5 +++++
- 7 files changed, 34 insertions(+), 3 deletions(-)
+###### Description of changes
+Add Electron 20.
 
-diff --git a/pkgs/development/python-modules/cirq-aqt/default.nix b/pkgs/development/python-modules/cirq-aqt/default.nix
-index a240ce47d7e5..4357abe0ac8f 100644
---- a/pkgs/development/python-modules/cirq-aqt/default.nix
-+++ b/pkgs/development/python-modules/cirq-aqt/default.nix
-@@ -26,4 +26,9 @@ buildPythonPackage rec {
- 
-   # cirq's importlib hook doesn't work here
-   #pythonImportsCheck = [ "cirq_aqt" ];
-+
-+  disabledTestPaths = [
-+    # No need to test the version number
-+    "cirq_aqt/_version_test.py"
-+  ];
- }
-diff --git a/pkgs/development/python-modules/cirq-core/default.nix b/pkgs/development/python-modules/cirq-core/default.nix
-index bcd4f25a6792..e9328079b717 100644
---- a/pkgs/development/python-modules/cirq-core/default.nix
-+++ b/pkgs/development/python-modules/cirq-core/default.nix
-@@ -87,7 +87,7 @@ buildPythonPackage rec {
-   ];
- 
-   disabledTests = [
--    # tries to import flynt, which isn't in Nixpkgs
-+    # Tries to import flynt, which isn't in Nixpkgs
-     "test_metadata_search_path"
-     # Fails due pandas MultiIndex. Maybe issue with pandas version in nix?
-     "test_benchmark_2q_xeb_fidelities"
-diff --git a/pkgs/development/python-modules/cirq-google/default.nix b/pkgs/development/python-modules/cirq-google/default.nix
-index 4aa20a237110..ebd420244e4b 100644
---- a/pkgs/development/python-modules/cirq-google/default.nix
-+++ b/pkgs/development/python-modules/cirq-google/default.nix
-@@ -2,7 +2,6 @@
- , cirq-core
- , google-api-core
- , protobuf
--# test inputs
- , pytestCheckHook
- , freezegun
- }:
-@@ -15,7 +14,8 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace requirements.txt \
--      --replace "google-api-core[grpc] >= 1.14.0, < 2.0.0dev" "google-api-core[grpc] >= 1.14.0, < 3.0.0dev"
-+      --replace "google-api-core[grpc] >= 1.14.0, < 2.0.0dev" "google-api-core[grpc] >= 1.14.0, < 3.0.0dev" \
-+      --replace "protobuf >= 3.15.0, < 4" "protobuf >= 3.15.0"
-   '';
- 
-   propagatedBuildInputs = [
-@@ -29,9 +29,15 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTestPaths = [
-+    # No need to test the version number
-+    "cirq_google/_version_test.py"
-+  ];
-+
-   disabledTests = [
-     # unittest.mock.InvalidSpecError: Cannot autospec attr 'QuantumEngineServiceClient'
-     "test_get_engine_sampler_explicit_project_id"
-     "test_get_engine_sampler"
-   ];
-+
- }
-diff --git a/pkgs/development/python-modules/cirq-ionq/default.nix b/pkgs/development/python-modules/cirq-ionq/default.nix
-index 24ced1859580..78f52de89a8d 100644
---- a/pkgs/development/python-modules/cirq-ionq/default.nix
-+++ b/pkgs/development/python-modules/cirq-ionq/default.nix
-@@ -26,4 +26,9 @@ buildPythonPackage rec {
- 
-   # cirq's importlib hook doesn't work here
-   #pythonImportsCheck = [ "cirq_ionq" ];
-+
-+  disabledTestPaths = [
-+    # No need to test the version number
-+    "cirq_ionq/_version_test.py"
-+  ];
- }
-diff --git a/pkgs/development/python-modules/cirq-pasqal/default.nix b/pkgs/development/python-modules/cirq-pasqal/default.nix
-index 0743ee02dc74..3fe2e52f7db5 100644
---- a/pkgs/development/python-modules/cirq-pasqal/default.nix
-+++ b/pkgs/development/python-modules/cirq-pasqal/default.nix
-@@ -26,4 +26,9 @@ buildPythonPackage rec {
- 
-   # cirq's importlib hook doesn't work here
-   #pythonImportsCheck = [ "cirq_pasqal" ];
-+
-+  disabledTestPaths = [
-+    # No need to test the version number
-+    "cirq_pasqal/_version_test.py"
-+  ];
- }
-diff --git a/pkgs/development/python-modules/cirq-rigetti/default.nix b/pkgs/development/python-modules/cirq-rigetti/default.nix
-index f33ce69fc550..2345c7ce4d0c 100644
---- a/pkgs/development/python-modules/cirq-rigetti/default.nix
-+++ b/pkgs/development/python-modules/cirq-rigetti/default.nix
-@@ -75,6 +75,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTestPaths = [
-+    # No need to test the version number
-+    "cirq_rigetti/_version_test.py"
-+  ];
-+
-   # cirq's importlib hook doesn't work here
-   #pythonImportsCheck = [ "cirq_rigetti" ];
- }
-diff --git a/pkgs/development/python-modules/cirq-web/default.nix b/pkgs/development/python-modules/cirq-web/default.nix
-index aa61157fe0d7..5531716fc64c 100644
---- a/pkgs/development/python-modules/cirq-web/default.nix
-+++ b/pkgs/development/python-modules/cirq-web/default.nix
-@@ -19,4 +19,9 @@ buildPythonPackage rec {
- 
-   # cirq's importlib hook doesn't work here
-   #pythonImportsCheck = [ "cirq_web" ];
-+
-+  disabledTestPaths = [
-+    # No need to test the version number
-+    "cirq_web/_version_test.py"
-+  ];
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185711
+base-commit: fb520531bbed31c8f4adbc9aa87a786eec2f51f7
