@@ -1,27 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/sftpgo: init, nixos/tests/sftpgo: init
-Date: Mon, 08 Aug 2022 14:20:40 +0000
-Message-ID: <184586.rc940299766@nixpkgs.nixlore.dev>
-In-Reply-To: <184586.rc934919416@nixpkgs.nixlore.dev>
-References: <184586@nixpkgs.nixlore.dev> <184586.rc934919416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hysteria: init at 1.1.0
+Date: Mon, 08 Aug 2022 20:29:15 +0000
+Message-ID: <184591.rc940636709@nixpkgs.nixlore.dev>
+In-Reply-To: <184591.patch.17819194f7e2@nixpkgs.nixlore.dev>
+References: <184591@nixpkgs.nixlore.dev> <184591.patch.17819194f7e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184586#discussion_r940299766
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184591#discussion_r940636709
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/sftpgo.nix b/nixos/modules/services/web-apps/sftpgo.nix
-> @@ -0,0 +1,370 @@
+> diff --git a/pkgs/tools/networking/hysteria/default.nix b/pkgs/tools/networking/hysteria/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +        Additional command line arguments to pass to the sftpgo daemon.
-> +      '';
-> +      example = [ "--log-level info" ];
-> +    };
+> +}:
+> +buildGoModule rec {
+> +  pname = "hysteria";
+> +  version = "1.1.0";
 > +
-> +    dataDir = mkOption {
-> +      type = types.str;
-> +      default = "/var/lib/sftpgo";
+> +  src = fetchFromGitHub {
+> +    owner = "HyNetwork";
+> +    repo = "${pname}";
 
-yeah, that looks reasonable too :)
+I prefer the name and repo to be put here so overriding pname can be done without breakage. But yeah, I know there's bad examples around
