@@ -1,17 +1,17 @@
-From: "virchau13" <virchau13@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xp-pen-deco-01-v2-driver: init at 3.2.3.220323-1
-Date: Mon, 08 Aug 2022 07:21:50 +0000
-Message-ID: <182218.c1207760599@nixpkgs.nixlore.dev>
-In-Reply-To: <182218@nixpkgs.nixlore.dev>
-References: <182218@nixpkgs.nixlore.dev>
+Subject: Re: Iosevka: missing webfonts
+Date: Mon, 08 Aug 2022 07:35:19 +0000
+Message-ID: <182465.c1207772187@nixpkgs.nixlore.dev>
+In-Reply-To: <182465@nixpkgs.nixlore.dev>
+References: <182465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182218#issuecomment-1207760599
-X-GitHub-Login: virchau13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182465#issuecomment-1207772187
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I do apologize for the incremental reviews, but other than this it LGTM
+Why is there a need for a custom function? Since the build command of iosevka (linked above) can be customized to output any selection of the desired formats, I don't see why it would hurt to add the choice with a sensible default. 
 
-No worries, sorry for the incremental mistakes ;)
+Since we are passing parmaters with defaults [already here in the package](https://github.com/NixOS/nixpkgs/blob/c93e5ab157b45adbb6165bd85a9d8f67e49ff31d/pkgs/data/fonts/iosevka/default.nix#L32-L45) it seems like a simple solution to add a `outputFormats` option or simlilar that can be any of the formats described in the [iosevka customized build options](https://github.com/be5invis/Iosevka/blob/master/doc/custom-build.md#customized-build) (`contents`, `ttf`, `ttf-unhinted`, `webfont`, etc.) and using it [here](https://github.com/NixOS/nixpkgs/blob/c93e5ab157b45adbb6165bd85a9d8f67e49ff31d/pkgs/data/fonts/iosevka/default.nix#L103) instead of hard-coding `ttf`.
