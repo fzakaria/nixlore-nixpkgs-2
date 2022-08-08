@@ -1,47 +1,43 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VS Code: Retry as Sudo doesn't work since 1.70
-Date: Mon, 08 Aug 2022 12:54:04 +0000
-Message-ID: <185662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidenv: fix build of build-tools >= 33
+Date: Mon, 08 Aug 2022 13:05:04 +0000
+Message-ID: <185663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185662
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185663
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-It seems that since VS Code 1.70, #49643 and #76526 are back.
-This time, the error message when clicking "Retry as Sudo..." is 
-```
-Failed to save 'filename': User did not grant permission.
-```
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open VS Code;
-2. Try to save a root-owned file;
-3. Click "Retry as Sudo...";
-4. See error.
+mainDexClasses seems to have been removed in this version of build-tools. (Seems
+to, because the release notes are not updated at all, unfortunately:
+https://developer.android.com/studio/releases/build-tools).
 
-### Expected behavior
-A prompt appears to ask your password.
+###### Things done
 
-### Notify maintainers
-@eadwu @Synthetica9 @maxeaubrey @bobby285271
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.16-zen1, NixOS, 22.11 (Raccoon), 22.11.20220807.4bdf416`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(root): `"nixos"`
- - channels(user): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/185662
+GitHub: https://github.com/NixOS/nixpkgs/pull/185663
+base-commit: 985524984f344a382519416f42f562eae165ddfb
