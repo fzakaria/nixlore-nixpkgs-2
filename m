@@ -1,45 +1,31 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kernel: fix touchpads on AMD laptops
-Date: Mon, 08 Aug 2022 14:38:49 +0000
-Message-ID: <185672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kernel: fix touchpads on AMD laptops
+Date: Mon, 08 Aug 2022 14:38:50 +0000
+Message-ID: <185672.patch.f7c980599e10@nixpkgs.nixlore.dev>
+In-Reply-To: <185672@nixpkgs.nixlore.dev>
+References: <185672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185672/commits/f7c980599e10b9cc53852359a039d54ac60161c9
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`CONFIG_PINCTRL_AMD` is no longer set with kernel 5.19 (it used to be a module but is now a boolean) causing touchpads to stop working on at least Acer Swift SF314-43.
-
-There is no harm leaving it enabled for older kernels.
-
-Closes: #185623
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185672
-base-commit: d68ba1d746e668865254f03cc4f629d0d1a15f66
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index ef775fe67da7..45bd5aa523c9 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -852,6 +852,8 @@ let
+       MOUSE_PS2_VMMOUSE  = yes;
+       MTRR_SANITIZER     = yes;
+       NET_FC             = yes; # Fibre Channel driver support
++      # Needed for touchpads to work on some AMD laptops
++      PINCTRL_AMD        = yes;
+       # GPIO on Intel Bay Trail, for some Chromebook internal eMMC disks
+       PINCTRL_BAYTRAIL   = yes;
+       # GPIO for Braswell and Cherryview devices
