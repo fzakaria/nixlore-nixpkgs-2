@@ -1,25 +1,17 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: fix tests on darwin
-Date: Mon, 08 Aug 2022 21:49:30 +0000
-Message-ID: <185634.c1208648296@nixpkgs.nixlore.dev>
-In-Reply-To: <185634@nixpkgs.nixlore.dev>
-References: <185634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.05] gnutls: 3.7.3 -> 3.7.7, fix CVE-2022-2509
+Date: Mon, 08 Aug 2022 21:52:28 +0000
+Message-ID: <185646.c1208650667@nixpkgs.nixlore.dev>
+In-Reply-To: <185646@nixpkgs.nixlore.dev>
+References: <185646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185634#issuecomment-1208648296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185646#issuecomment-1208650667
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is _one_ way of doing it. When I need to skip `unittest` tests, I tend to just do
+:detective-pikachu:
 
-```
-  preCheck = ''
-    substituteInPlace tests/test_foo.py \
-      --replace 'test_bar_baz' 'dont_test_bar_baz' \
-      --replace 'test_qux' 'dont_test_qux'
-  '';
-```
-
-to prevent `unittest` considering these as tests. It's generally less fragile than a patch.
+https://gitlab.com/gnutls/gnutls/-/commit/ce37f9eb265dbe9b6d597f5767449e8ee95848e2
