@@ -1,27 +1,30 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: update to 1.8.0, python3Packages.django-q: add gador as maintainer, switch to GitHub
-Date: Mon, 08 Aug 2022 21:59:20 +0000
-Message-ID: <185669.rc940700189@nixpkgs.nixlore.dev>
-In-Reply-To: <185669.rc940584055@nixpkgs.nixlore.dev>
-References: <185669@nixpkgs.nixlore.dev> <185669.rc940584055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.12.2 -> 8.13.0
+Date: Mon, 08 Aug 2022 22:00:09 +0000
+Message-ID: <185605.c1208656771@nixpkgs.nixlore.dev>
+In-Reply-To: <185605@nixpkgs.nixlore.dev>
+References: <185605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185669#discussion_r940700189
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185605#issuecomment-1208656771
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-q/default.nix b/pkgs/development/python-modules/django-q/default.nix
-> @@ -1,24 +1,43 @@
-> [...]
-> +    arrow
-> +    blessed
-> +    django
-> +    future
->    ];
->  
-> +  # all checks need a running redis instance
->    doCheck = false;
+Result of `nixpkgs-review pr 185605` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-good idea, thanks! I added the importCheck and the redis server to the checks
+  12 packages built:
+
+- grafana-image-renderer
+- haskellPackages.gi-vips
+- imgproxy
+- joplin
+- nip2
+- photoflow
+- python310Packages.pyvips
+- python39Packages.pyvips
+- rubyPackages.ruby-vips (rubyPackages_2_7.ruby-vips)
+- rubyPackages_3_0.ruby-vips
+- rubyPackages_3_1.ruby-vips
+- vips
