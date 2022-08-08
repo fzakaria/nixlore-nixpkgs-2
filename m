@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.69.2 -> 1.70.0
-Date: Mon, 08 Aug 2022 17:45:13 +0000
-Message-ID: <185332.c1208421422@nixpkgs.nixlore.dev>
-In-Reply-To: <185332@nixpkgs.nixlore.dev>
-References: <185332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: 21.82 -> 22.0
+Date: Mon, 08 Aug 2022 18:05:23 +0000
+Message-ID: <185512.c1208441678@nixpkgs.nixlore.dev>
+In-Reply-To: <185512@nixpkgs.nixlore.dev>
+References: <185512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185332#issuecomment-1208421422
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185512#issuecomment-1208441678
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #185686 for `release-22.05`.
+Thank you @bobvanderlinden for reviewing!
