@@ -1,41 +1,53 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Martino Fontana" <tinozzo123@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caffeine-ng: don't double wrap
-Date: Mon, 08 Aug 2022 19:39:17 +0000
-Message-ID: <185701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caffeine-ng: don't double wrap
+Date: Mon, 08 Aug 2022 19:39:18 +0000
+Message-ID: <185701.patch.8edb7f27c373@nixpkgs.nixlore.dev>
+In-Reply-To: <185701@nixpkgs.nixlore.dev>
+References: <185701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185701/commits/8edb7f27c3730d41f4c3cbcb47ef3e76c23d89b7
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Don't have `.caffeine-wrapped-wrapped` anymore.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185701
-base-commit: 9a71ac924a52375253f6ae1a53bb01386cead362
+ pkgs/tools/X11/caffeine-ng/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/X11/caffeine-ng/default.nix b/pkgs/tools/X11/caffeine-ng/default.nix
+index 619bd55b6f45..5aab492c75e8 100644
+--- a/pkgs/tools/X11/caffeine-ng/default.nix
++++ b/pkgs/tools/X11/caffeine-ng/default.nix
+@@ -45,7 +45,6 @@ in buildPythonApplication rec {
+   buildInputs = [
+     libappindicator-gtk3
+     libnotify
+-    gobject-introspection
+     gtk3
+   ];
+ 
+@@ -60,6 +59,8 @@ in buildPythonApplication rec {
+   ];
+ 
+   doCheck = false; # There are no tests.
++  dontWrapGApps = true;
++  strictDeps = false;
+ 
+   postInstall = ''
+     cp -r share $out/
+@@ -69,10 +70,13 @@ in buildPythonApplication rec {
+     ln -s $out/${python3.sitePackages}/etc $out/etc
+ 
+     glib-compile-schemas --strict $out/share/glib-2.0/schemas
++  '';
+ 
++  preFixup = ''
+     gappsWrapperArgs+=(
+       --prefix PATH : ${lib.makeBinPath [ procps xautolock xscreensaver xfce.xfconf xset ]}
+     )
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+   '';
+ 
+   meta = with lib; {
