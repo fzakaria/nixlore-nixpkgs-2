@@ -1,15 +1,15 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ptex: 2.4.1 -> 2.4.2
-Date: Mon, 08 Aug 2022 19:59:43 +0000
-Message-ID: <185348.merged.1659988783@nixpkgs.nixlore.dev>
-In-Reply-To: <185348@nixpkgs.nixlore.dev>
-References: <185348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corectrl: 1.2.4 -> 1.2.7
+Date: Mon, 08 Aug 2022 20:20:21 +0000
+Message-ID: <185300.c1208570532@nixpkgs.nixlore.dev>
+In-Reply-To: <185300@nixpkgs.nixlore.dev>
+References: <185300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185300#issuecomment-1208570532
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb520531bbed31c8f4adbc9aa87a786eec2f51f7.
+Builds fine and upstream changes look minor but I really don't know how to test the app.
