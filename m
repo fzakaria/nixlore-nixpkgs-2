@@ -1,45 +1,35 @@
 From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cmake: detect libc location at runtime
-Date: Mon, 08 Aug 2022 14:50:58 +0000
-Message-ID: <181431.c1208231782@nixpkgs.nixlore.dev>
+Date: Mon, 08 Aug 2022 18:35:53 +0000
+Message-ID: <181431.c1208470797@nixpkgs.nixlore.dev>
 In-Reply-To: <181431@nixpkgs.nixlore.dev>
 References: <181431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181431#issuecomment-1208231782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181431#issuecomment-1208470797
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do I understand it correctly you are planning to use `cmake` (and a bucnh of other packages) built against one libc to build a few select packages against another libc? Is it typical on darwin to do such a thing? Or do people usually build the whole world with one SDK?
+Sorry, I rushed the last comment a bit, and made some small edits to it just now.
 
-This is a recent change in nixpkgs. It used to be Intel was built with the 10.12 SDK, and Apple Silicon was built with 11.0 SDK. The recent change is to opt-in per-package into the 11.0 SDK on Intel too.
+I think a relevant previous comment is https://github.com/NixOS/nixpkgs/pull/176661#issuecomment-1176864082, quoting:
 
-What that means technically is also something I'm not an expert on. For example, libc / libsystem on darwin is typically injected by the loader (kernel?) at run-time, so I imagine despite linking against different libcs, they use the same at run-time. I imagine frameworks provided by Apple also use the same binary at run-time (sans injection), but maybe there are some exceptions for the ones we have source code of. I'm really speculating here, because I don't know the specifics. 🙂
+> I tried a PoC `pkgsApple.sdk_<version>`, but that didn’t work. It requires a lot of rebuilds, which broke in a few places (see my comments on [Matrix](https://matrix.to/#/#macos:nixos.org)). I also fear it would result in tons of extra packages built by Hydra that wouldn’t be used.
 
-In practice this PR may not necessarily be darwin specific. It's about about using cmake to build with a different libc (via cc wrapper override), without having to rebuild cmake itself.
+I can't easily find the Matrix discussion mentioned, unfortunately.
 
-> > darwin.apple_sdk_11_0.callPackage ./my-package { }
-> 
-> What does it do? Does it only substitute `stdenv` (and a few `darwin`-specific packages) just for this package? Or does it apply the same for all it's dependencies? I suspect it's the former and `cmake` is only the first example of the breakage. AFAUY ideally you somehow need it to be propagated to all the packages who care. `glibc/musl` or `libstdc/libc++` (to pick an extreme) do it via `pkgs/pksMusl` or `pkgs/pkgsLLVM` to ensure consistent environment.
-> 
-> Would something like that work for darwin?
+From what I can tell, a `pkgsMusl` or `pkgsLLVM` is there for the user to specifically request an alternate build of some package? Whereas what we want here is to simply have a working `nix-env -iA go` on Darwin (and the user shouldn't have to care what SDK is used.)
 
-I do feel that a separate `callPackage` has limitations (and layer violations), but I'm not sure who is making those decisions. (Edit: This was rushed. I meant to ask, where this was discussed, and where we should further discuss it.)
+Whether we do `apple_sdk_11_0.callPackages` or `pkgsApple.sdk_11_0`, we need to have `pkgs.go` somehow annotated to use the newer SDK. When I said limitations / layer violations, what I meant is that the current `callPackages` solution does not combine, afaict. (ie.: hypothetically, if another platform needs a similar solution, I don't believe we can stack the two.)
 
-The relevant part of that special `callPackage` for this PR is:
+For a `pkgsApple`-type solution, I guess we'd need some way to do similar annotation in `all-packages.nix`, but I'm not sure what that'd look like. (For example, a simple `go = pkgsApple.sdk_11_0.go` is recursive.)
 
-```nix
-let
-  clang = stdenv.cc.override {
-    bintools = stdenv.cc.bintools.override { libc = packages.Libsystem; };
-    libc = packages.Libsystem;
-  };
-in
-  overrideCC stdenv clang;
-```
+Another difference is that a `pkgsApple` annotation probably only makes sense when applied to end-user applications, whereas `callPackages` allows building individual libraries with different SDKs. (I think that answers your question about mixing packages?)
 
-But yes, it overrides specific packages (beyond stdenv), and all the Apple frameworks. See: [pkgs/os-specific/darwin/apple-sdk-11.0/default.nix](https://github.com/NixOS/nixpkgs/blob/d68ba1d746e668865254f03cc4f629d0d1a15f66/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix#L39-L88)
+So, there is I think good reason to at least prefer `callPackages` over `pkgsApple`. I wonder if we can slowly tackle all the breakages like this PR? (Another darwin-specific example I know of is `xcbuild`, which is currently also tied to whatever SDK it was built with. That's why it's also currently part of the set overridden by `callPackages`.)
 
-I don't believe it recurses into dependencies.
+I wonder if we can maybe even reduce the amount of overrides to just be limited to the `darwin.*` namespace, so we could potentially drop `callPackages` and replace it with a simple `// optionalAttrs stdenv.isDarwin darwin.pkgs_11_0` (which does combine). But that's probably wishful thinking, as https://github.com/NixOS/nixpkgs/pull/180931 is currently set to expand the overrides.
+
+P.S.: In an ideal world, I believe that we'd always use the latest SDK and set `-mmacosx-version-min` (the "deployment target") to the oldest version we want to support. But we don't, and I guess that's because it doesn't work well in practice?
