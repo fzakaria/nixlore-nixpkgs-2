@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python310Packages.karton-core: 4.4.1 -> 5.0.0
-Date: Mon, 08 Aug 2022 15:28:22 +0000
-Message-ID: <185673.c1208277623@nixpkgs.nixlore.dev>
-In-Reply-To: <185673@nixpkgs.nixlore.dev>
-References: <185673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.streamz: 0.6.3 -> 0.6.4
+Date: Mon, 08 Aug 2022 15:29:09 +0000
+Message-ID: <185676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185673#issuecomment-1208277623
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185676
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185673` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  16 packages built:
+###### Things done
 
-- python310Packages.karton-asciimagic
-- python310Packages.karton-autoit-ripper
-- python310Packages.karton-classifier
-- python310Packages.karton-config-extractor
-- python310Packages.karton-core
-- python310Packages.karton-dashboard
-- python310Packages.karton-mwdb-reporter
-- python310Packages.karton-yaramatcher
-- python39Packages.karton-asciimagic
-- python39Packages.karton-autoit-ripper
-- python39Packages.karton-classifier
-- python39Packages.karton-config-extractor
-- python39Packages.karton-core
-- python39Packages.karton-dashboard
-- python39Packages.karton-mwdb-reporter
-- python39Packages.karton-yaramatcher
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185676
+base-commit: f20cf2e5ceecb559df0b1f2c820ec18de3e1bb13
