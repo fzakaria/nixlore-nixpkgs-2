@@ -1,15 +1,23 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iosevka-comfy no longer builds after upgrade to 0.3.1
-Date: Mon, 08 Aug 2022 09:15:51 +0000
-Message-ID: <185633.c1207871866@nixpkgs.nixlore.dev>
-In-Reply-To: <185633@nixpkgs.nixlore.dev>
-References: <185633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fastcore: 1.5.11 -> 1.5.15
+Date: Mon, 08 Aug 2022 09:37:21 +0000
+Message-ID: <185642.c1207893670@nixpkgs.nixlore.dev>
+In-Reply-To: <185642@nixpkgs.nixlore.dev>
+References: <185642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185633#issuecomment-1207871866
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185642#issuecomment-1207893670
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you and sorry for the accusation!
+Result of `nixpkgs-review pr 185642` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- ghdorker
+- python310Packages.fastcore
+- python310Packages.ghapi
+- python39Packages.fastcore
+- python39Packages.ghapi
