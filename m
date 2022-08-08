@@ -1,55 +1,41 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "chuahou" <chuahou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Synpatics touchpad missing with kernel 5.19
-Date: Mon, 08 Aug 2022 04:00:33 +0000
-Message-ID: <185623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wezterm: 20220624-141144-bd1b7c5d -> 20220807-113146-c2fee766
+Date: Mon, 08 Aug 2022 04:11:45 +0000
+Message-ID: <185624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185623
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185624
+X-GitHub-Login: chuahou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-Putting this out here in case anybody else is seeing this.
+Updates wezterm to its [latest release](https://github.com/wez/wezterm/releases/tag/20220807-113146-c2fee766).
 
-On am Acer Swift SF314-43, the touchpad goes missing with kernel 5.19. Works again with kernel 5.18 and no other changes.
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. upgrade to kernel 5.19
-2. observe that it's broken
-
-### Additional context
-
-With kernel 5.18:
-```console
-$ journalctl -k -b-1 | grep SYNA
-Aug 08 11:18:45 midge kernel: input: SYNA7DAB:00 06CB:CD40 Mouse as /devices/platform/AMDI0010:03/i2c-5/i2c-SYNA7DAB:00/0018:06CB:CD40.0001/input/input7
-Aug 08 11:18:45 midge kernel: input: SYNA7DAB:00 06CB:CD40 Touchpad as /devices/platform/AMDI0010:03/i2c-5/i2c-SYNA7DAB:00/0018:06CB:CD40.0001/input/input8
-Aug 08 11:18:45 midge kernel: hid-generic 0018:06CB:CD40.0001: input,hidraw0: I2C HID v1.00 Mouse [SYNA7DAB:00 06CB:CD40] on i2c-SYNA7DAB:00
-Aug 08 11:18:45 midge kernel: input: SYNA7DAB:00 06CB:CD40 Mouse as /devices/platform/AMDI0010:03/i2c-5/i2c-SYNA7DAB:00/0018:06CB:CD40.0001/input/input11
-Aug 08 11:18:45 midge kernel: input: SYNA7DAB:00 06CB:CD40 Touchpad as /devices/platform/AMDI0010:03/i2c-5/i2c-SYNA7DAB:00/0018:06CB:CD40.0001/input/input12
-Aug 08 11:18:45 midge kernel: hid-multitouch 0018:06CB:CD40.0001: input,hidraw0: I2C HID v1.00 Mouse [SYNA7DAB:00 06CB:CD40] on i2c-SYNA7DAB:00
-```
-
-With kernel 5.19:
-```console
-$ journalctl -b -k | grep SYNA
-```
-
-### Metadata
-
-```console
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.0, NixOS, 22.11 (Raccoon), 22.11.20220807.e7cc56e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - nixpkgs: `/nix/store/3xxgfpsdmjnavbflp7hgl8myiifkb5fm-yachiv88197s4v5ssvqcr8njafgina19-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/185623
+GitHub: https://github.com/NixOS/nixpkgs/pull/185624
+base-commit: 053fb00690945ab06650c4508b98659c6a2343b6
