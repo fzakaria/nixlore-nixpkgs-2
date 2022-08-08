@@ -1,15 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjwt-typed: unbreak with minor changes
-Date: Mon, 08 Aug 2022 23:28:03 +0000
-Message-ID: <185477.merged.1660001283@nixpkgs.nixlore.dev>
-In-Reply-To: <185477@nixpkgs.nixlore.dev>
-References: <185477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: unbreak on darwin
+Date: Mon, 08 Aug 2022 23:55:59 +0000
+Message-ID: <185502.r1065921867@nixpkgs.nixlore.dev>
+In-Reply-To: <185502@nixpkgs.nixlore.dev>
+References: <185502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185477
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185502#pullrequestreview-1065921867
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 6be915f5420e7f4a10d26d370d6735c9f56a790a.
+Approved.
+
+WFM, macos 10.15. Builds happily, nixos x86_64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
