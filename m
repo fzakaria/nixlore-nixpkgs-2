@@ -1,15 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron_20: init at 20.0.1
-Date: Mon, 08 Aug 2022 21:04:34 +0000
-Message-ID: <185711.merged.1659992674@nixpkgs.nixlore.dev>
-In-Reply-To: <185711@nixpkgs.nixlore.dev>
-References: <185711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dvc: 2.12.0 -> 2.17.0
+Date: Mon, 08 Aug 2022 21:07:40 +0000
+Message-ID: <185703.c1208611376@nixpkgs.nixlore.dev>
+In-Reply-To: <185703@nixpkgs.nixlore.dev>
+References: <185703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185711
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185703#issuecomment-1208611376
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af2b72afe6aa58db09dbe7d4714bc03d569be4a0.
+Result of `nixpkgs-review pr 185703` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- dvc
+- dvc-with-remotes
