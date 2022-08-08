@@ -1,41 +1,68 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-zfs-exporter: init at 2.2.5
-Date: Mon, 08 Aug 2022 13:54:43 +0000
-Message-ID: <185666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-zfs-exporter: init at 2.2.5
+Date: Mon, 08 Aug 2022 13:54:44 +0000
+Message-ID: <185666.patch.5fcdc43c7a9f@nixpkgs.nixlore.dev>
+In-Reply-To: <185666@nixpkgs.nixlore.dev>
+References: <185666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185666/commits/5fcdc43c7a9fbee9dfe20d26e8d7092f80295299
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes: #185575
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185666
-base-commit: 5524cbd12738c25824a3ddb11fa2749996abc1aa
+ .../monitoring/prometheus/zfs-exporter.nix    | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/prometheus/zfs-exporter.nix
+
+diff --git a/pkgs/servers/monitoring/prometheus/zfs-exporter.nix b/pkgs/servers/monitoring/prometheus/zfs-exporter.nix
+new file mode 100644
+index 000000000000..8f0be0901e05
+--- /dev/null
++++ b/pkgs/servers/monitoring/prometheus/zfs-exporter.nix
+@@ -0,0 +1,30 @@
++{ buildGoModule
++, lib
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "zfs_exporter";
++  version = "2.2.5";
++
++  src = fetchFromGitHub {
++    owner = "pdf";
++    repo = pname;
++    rev = "v" + version;
++    hash = "sha256-FY3P2wmNWyr7mImc1PJs1G2Ae8rZvDzq0kRZfiRTzyc=";
++  };
++
++  vendorSha256 = "sha256-jQiw3HlqWcsjdadDdovCsDMBB3rnWtacfbtzDb5rc9c=";
++
++  postInstall = ''
++    install -Dm444 -t $out/share/doc/${pname} *.md
++  '';
++
++  meta = with lib; {
++    description = "ZFS Exporter for the Prometheus monitoring system";
++    homepage = "https://github.com/pdf/zfs_exporter";
++    license = licenses.mit;
++    maintainers = with maintainers; [ peterhoeg ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6e2c1fd01cc6..84b4a08b7500 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23096,6 +23096,7 @@ with pkgs;
+   prometheus-wireguard-exporter = callPackage ../servers/monitoring/prometheus/wireguard-exporter.nix {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
++  prometheus-zfs-exporter = callPackage ../servers/monitoring/prometheus/zfs-exporter.nix { };
+   prometheus-xmpp-alerts = callPackage ../servers/monitoring/prometheus/xmpp-alerts.nix { };
+ 
+   prometheus-cpp = callPackage ../development/libraries/prometheus-cpp { };
