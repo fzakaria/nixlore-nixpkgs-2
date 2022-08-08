@@ -1,38 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitleaks: 8.9.0 -> 8.10.0
-Date: Mon, 08 Aug 2022 07:41:23 +0000
-Message-ID: <185636.patch.bf0977210939@nixpkgs.nixlore.dev>
-In-Reply-To: <185636@nixpkgs.nixlore.dev>
-References: <185636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.python-engineio: 4.3.3 -> 4.3.4, python310Packages.python-socketio: 5.7.0 -> 5.7.1
+Date: Mon, 08 Aug 2022 07:41:36 +0000
+Message-ID: <185588.c1207777713@nixpkgs.nixlore.dev>
+In-Reply-To: <185588@nixpkgs.nixlore.dev>
+References: <185588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185636/commits/bf0977210939b2e46fd245d0687e1bf97390331f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185588#issuecomment-1207777713
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gitleaks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 185588` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/gitleaks/default.nix b/pkgs/tools/security/gitleaks/default.nix
-index 951e45e04425..802230774a43 100644
---- a/pkgs/tools/security/gitleaks/default.nix
-+++ b/pkgs/tools/security/gitleaks/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "gitleaks";
--  version = "8.9.0";
-+  version = "8.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "zricethezav";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-LH8iW2RsBq+mxGXR/RKsIqPWMqHNlhQ9Ye9Z/LOdmYQ=";
-+    sha256 = "sha256-Qquqluf5uzJD5u15TPOrrzSnDPbrFKCBQPDW+7A6AQY=";
-   };
- 
-   vendorSha256 = "sha256-X8z9iKRR3PptNHwy1clZG8QsClsjbW45nZb2fHGfSYk=";
+  16 packages built:
+
+- appdaemon
+- gdbgui
+- home-assistant-component-tests.ambient_station
+- onionshare
+- onionshare-gui
+- pgadmin4
+- python310Packages.aioambient
+- python310Packages.flask-socketio
+- python310Packages.python-engineio
+- python310Packages.python-socketio
+- python310Packages.tago
+- python39Packages.aioambient
+- python39Packages.flask-socketio
+- python39Packages.python-engineio
+- python39Packages.python-socketio
+- python39Packages.tago
