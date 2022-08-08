@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiohttp-retry: 2.5.6 -> 2.7.0
-Date: Mon, 08 Aug 2022 22:12:37 +0000
-Message-ID: <185718.r1065853474@nixpkgs.nixlore.dev>
-In-Reply-To: <185718@nixpkgs.nixlore.dev>
-References: <185718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _3mux: fix build on Darwin
+Date: Mon, 08 Aug 2022 22:13:40 +0000
+Message-ID: <185621.c1208670632@nixpkgs.nixlore.dev>
+In-Reply-To: <185621@nixpkgs.nixlore.dev>
+References: <185621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185718#pullrequestreview-1065853474
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185621#issuecomment-1208670632
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit message should be:
-
-```bash
-python310Packages.aiohttp-retry: 2.5.6 -> 2.7.0
-```
+Builds & runs for me, macos 10.15 & nixos x86_64
