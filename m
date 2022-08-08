@@ -1,18 +1,27 @@
-From: "karthanistyr" <karthanistyr@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberrypi 400: eth0: failed to connect to PHY
-Date: Mon, 08 Aug 2022 18:37:54 +0000
-Message-ID: <183019.c1208472482@nixpkgs.nixlore.dev>
-In-Reply-To: <183019@nixpkgs.nixlore.dev>
-References: <183019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.univers: init at 30.7.0
+Date: Mon, 08 Aug 2022 19:01:05 +0000
+Message-ID: <182562.rc940566555@nixpkgs.nixlore.dev>
+In-Reply-To: <182562.rc939724396@nixpkgs.nixlore.dev>
+References: <182562@nixpkgs.nixlore.dev> <182562.rc939724396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183019#issuecomment-1208472482
-X-GitHub-Login: karthanistyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182562#discussion_r940566555
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-per request: https://gist.github.com/karthanistyr/f9ca1b9e49277853e044aee97dfb1bc4
+> diff --git a/pkgs/development/python-modules/univers/default.nix b/pkgs/development/python-modules/univers/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +      url = "https://github.com/nexB/univers/commit/b74229cc1c8790287633cd7220d6b2e97c508302.patch";
+> +      sha256 = "sha256-i6zWv9rAlwCMghd9g5FP6WIQLLDLYvp+6qJ1E7nfTSY=";
+> +    })
+> +  ];
+> +
+> +  nativeBuildInputs = [ setuptools-scm ];
+> +  propagatedBuildInputs = [ attrs packaging pyparsing semantic-version semver ];
+> +  checkInputs = [ black commoncode pytestCheckHook saneyaml ];
 
-Diff of the running rpi OS device tree and the firmware-supplied pi 400 dtb
-Raw dts for both in the same gist
+black is a code formatter. not needed to evaluate the tests
