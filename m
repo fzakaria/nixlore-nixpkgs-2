@@ -1,15 +1,15 @@
-From: "jx11r" <jx11r@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/modules: add more options to qtile
-Date: Fri, 01 Jul 2022 21:33:51 +0000
-Message-ID: <161087.closed.1656711231@nixpkgs.nixlore.dev>
-In-Reply-To: <161087@nixpkgs.nixlore.dev>
-References: <161087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nix-daemon: make checkConfig fully disable nix.conf validation
+Date: Mon, 08 Aug 2022 15:52:53 +0000
+Message-ID: <161124.c1208303939@nixpkgs.nixlore.dev>
+In-Reply-To: <161124@nixpkgs.nixlore.dev>
+References: <161124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161087
-X-GitHub-Login: jx11r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161124#issuecomment-1208303939
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry for getting back so late. What do you think of this @polykernel?
