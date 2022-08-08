@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.mailchecker: 4.1.18 -> 5.0.0
-Date: Mon, 08 Aug 2022 19:40:38 +0000
-Message-ID: <185353.merged.1659987638@nixpkgs.nixlore.dev>
-In-Reply-To: <185353@nixpkgs.nixlore.dev>
-References: <185353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvc: remove setuptools_scm_git_archive pin, mark broken
+Date: Mon, 08 Aug 2022 19:45:36 +0000
+Message-ID: <185127.c1208538229@nixpkgs.nixlore.dev>
+In-Reply-To: <185127@nixpkgs.nixlore.dev>
+References: <185127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185353
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185127#issuecomment-1208538229
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a47896bf817e7324471e687fc2bb2312fff682ce.
+PR to upgrade dvc to v2.17.0: https://github.com/NixOS/nixpkgs/pull/185703
