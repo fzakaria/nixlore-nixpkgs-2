@@ -1,15 +1,17 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapJavaJar: init
-Date: Mon, 08 Aug 2022 11:47:26 +0000
-Message-ID: <185147.c1208023104@nixpkgs.nixlore.dev>
-In-Reply-To: <185147@nixpkgs.nixlore.dev>
-References: <185147@nixpkgs.nixlore.dev>
+Subject: Re: "Option definition" is confusing
+Date: Mon, 08 Aug 2022 11:52:07 +0000
+Message-ID: <185234.c1208027586@nixpkgs.nixlore.dev>
+In-Reply-To: <185234@nixpkgs.nixlore.dev>
+References: <185234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185147#issuecomment-1208023104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185234#issuecomment-1208027586
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@IvarWithoutBones dropping out, re-add or ping me if you have converged on a solution, and I will review docs.
+> I suggest changing the documentation and error messages to use the term "value" or "option value" where possible. This refers in a correct manner to the relation between types and values.
+
+Just to make clear, do you suggest to rename *(option) definition* to *(option) value*?
