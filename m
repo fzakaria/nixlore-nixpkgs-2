@@ -1,53 +1,24 @@
-From: "Vir Chaudhury" <virchau13@hexular.net>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty: fix tests on darwin
-Date: Mon, 08 Aug 2022 07:30:34 +0000
-Message-ID: <185634.patch.078ecdaf985e@nixpkgs.nixlore.dev>
-In-Reply-To: <185634@nixpkgs.nixlore.dev>
-References: <185634@nixpkgs.nixlore.dev>
+Subject: Re: iosevka-comfy no longer builds after upgrade to 0.3.1
+Date: Mon, 08 Aug 2022 07:35:26 +0000
+Message-ID: <185633.c1207772286@nixpkgs.nixlore.dev>
+In-Reply-To: <185633@nixpkgs.nixlore.dev>
+References: <185633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185634/commits/078ecdaf985ee6f3f6a26100e4b4fec484e0f980
-X-GitHub-Login: virchau13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185633#issuecomment-1207772286
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../terminal-emulators/kitty/default.nix        | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+I am aware of the issue, but it was not caused by my PR, because it is building with the merge commit of the PR:
 
-diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-index e818f4a71faa..28dad82fe162 100644
---- a/pkgs/applications/terminal-emulators/kitty/default.nix
-+++ b/pkgs/applications/terminal-emulators/kitty/default.nix
-@@ -125,6 +125,21 @@ buildPythonApplication rec {
-     fish
-   ];
- 
-+  # skip failing tests due to darwin sandbox
-+  preCheck = if stdenv.isDarwin then ''
-+    substituteInPlace kitty_tests/file_transmission.py \
-+      --replace test_file_get dont_test_file_get \
-+      --replace test_path_mapping_receive dont_test_path_mapping_receive
-+    substituteInPlace kitty_tests/shell_integration.py \
-+      --replace test_fish_integration dont_test_fish_integration
-+    substituteInPlace kitty_tests/open_actions.py \
-+      --replace test_parsing_of_open_actions dont_test_parsing_of_open_actions
-+    substituteInPlace kitty_tests/ssh.py \
-+      --replace test_ssh_connection_data dont_test_ssh_connection_data
-+    substituteInPlace kitty_tests/fonts.py \
-+      --replace 'class Rendering(BaseTest)' 'class Rendering'
-+  '' else "";
-+
-   checkPhase =
-     let buildBinPath =
-       if stdenv.isDarwin
-@@ -132,6 +147,8 @@ buildPythonApplication rec {
-         else "linux-package/bin";
-     in
-     ''
-+      runHook preCheck
-+
-       # Fontconfig error: Cannot load default config file: No such file: (null)
-       export FONTCONFIG_FILE=${fontconfig.out}/etc/fonts/fonts.conf
- 
+```sh
+$ nix-build https://github.com/NixOS/nixpkgs/archive/0d440c18119406feb8a32cd5ec2ff0b83fc9104b.tar.gz -A iosevka-comfy.comfy
+/nix/store/zilmqq5132fv26lib5c26gljc12q1n6q-iosevka-comfy-0.3.1
+```
+
+The problem was introduced with commit https://github.com/NixOS/nixpkgs/pull/185101/commits/d763334cb3744e02db3dfe92af8a802b7de6bf27 from PR https://github.com/NixOS/nixpkgs/pull/185101 , which is an unrelated node-packages update. If I revert that commit, it builds again.
+
+You can also see this in Hydra https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.iosevka-comfy.comfy.x86_64-linux as there is on working build with version "0.3.1" and then it broke.
