@@ -1,17 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql: 8.0.29 -> 8.0.30
-Date: Mon, 08 Aug 2022 21:33:27 +0000
-Message-ID: <185535.r1065817860@nixpkgs.nixlore.dev>
-In-Reply-To: <185535@nixpkgs.nixlore.dev>
-References: <185535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjwt-typed: unbreak with minor changes
+Date: Mon, 08 Aug 2022 21:35:30 +0000
+Message-ID: <185477.c1208637042@nixpkgs.nixlore.dev>
+In-Reply-To: <185477@nixpkgs.nixlore.dev>
+References: <185477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185535#pullrequestreview-1065817860
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185477#issuecomment-1208637042
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+Sorry to bother you again, but that comment belongs together with the jailbreak in the configuration-common.nix. After all it’s about why you do the jailbreak. The library override already had a satisfying comment.
