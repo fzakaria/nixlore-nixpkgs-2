@@ -1,41 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME_42_=E2=86=92_43?=
-Date: Mon, 08 Aug 2022 00:56:26 +0000
-Message-ID: <182618.c1207531803@nixpkgs.nixlore.dev>
-In-Reply-To: <182618@nixpkgs.nixlore.dev>
-References: <182618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.univers: init at 30.7.0
+Date: Mon, 08 Aug 2022 07:58:20 +0000
+Message-ID: <182562.rc939939952@nixpkgs.nixlore.dev>
+In-Reply-To: <182562.rc939724396@nixpkgs.nixlore.dev>
+References: <182562@nixpkgs.nixlore.dev> <182562.rc939724396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618#issuecomment-1207531803
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182562#discussion_r939939952
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New batch of updates (beta):
+> diff --git a/pkgs/development/python-modules/univers/default.nix b/pkgs/development/python-modules/univers/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +      url = "https://github.com/nexB/univers/commit/b74229cc1c8790287633cd7220d6b2e97c508302.patch";
+> +      sha256 = "sha256-i6zWv9rAlwCMghd9g5FP6WIQLLDLYvp+6qJ1E7nfTSY=";
+> +    })
+> +  ];
+> +
+> +  nativeBuildInputs = [ setuptools-scm ];
+> +  propagatedBuildInputs = [ attrs packaging pyparsing semantic-version semver ];
+> +  checkInputs = [ black commoncode pytestCheckHook saneyaml ];
 
-- [x] librsvg is broken
-
-```
-error: failed to get `byteorder` as a dependency of package `librsvg v2.55.0 (/build/librsvg-2.55.0)`
-
-Caused by:
-  failed to load source for dependency `byteorder`
-
-Caused by:
-  Unable to update registry `crates-io`
-
-Caused by:
-  failed to update replaced source registry `crates-io`
-
-Caused by:
-  failed to read root of directory source: /build/librsvg-2.55.0/vendor
-
-Caused by:
-  No such file or directory (os error 2)
-make[2]: *** [Makefile:1553: librsvg_c_api.la] Error 101
-make[2]: Leaving directory '/build/librsvg-2.55.0'
-make[1]: *** [Makefile:1076: all-recursive] Error 1
-make[1]: Leaving directory '/build/librsvg-2.55.0'
-make: *** [Makefile:711: all] Error 2
-```
+Upstream’s test suite (run by pytest) includes this. Should I disable that test?
