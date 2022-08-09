@@ -1,40 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python310Packages.angr: 9.2.12 -> 9.2.13
-Date: Tue, 09 Aug 2022 19:49:01 +0000
-Message-ID: <185829.patch.b8a64b360437@nixpkgs.nixlore.dev>
-In-Reply-To: <185829@nixpkgs.nixlore.dev>
-References: <185829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: Throw better function-in-list error
+Date: Tue, 09 Aug 2022 19:52:49 +0000
+Message-ID: <185827.rc941744206@nixpkgs.nixlore.dev>
+In-Reply-To: <185827.patch.a817632680a0@nixpkgs.nixlore.dev>
+References: <185827@nixpkgs.nixlore.dev> <185827.patch.a817632680a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185829/commits/b8a64b360437544cd426639b5d7f9c6182c47fd7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185827#discussion_r941744206
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/angr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -782,11 +783,22 @@ rec {
+> [...]
+> +        then throw ''
+> +          A list element definition for option `${showOption (init loc)}' is not of type `${type.description}', but a function. Definition values:${showDefs allInvalid}
+> +          Did you mean to apply the function to the next element instead? Add parenthesis to do so, e.g. like this:
+> +              ${showOption (init loc)} = [
+> +                (neovim.override { vimAlias = true; })
+> +              ]''
+> +        else
+> +          throw "A definition for option `${showOption loc}' is not of type `${type.description}'. Definition values:${showDefs allInvalid}"
 
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index 1acc1e25b25b..63165f6214e1 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -46,7 +46,7 @@ in
- 
- buildPythonPackage rec {
-   pname = "angr";
--  version = "9.2.12";
-+  version = "9.2.13";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-GGTl5zGixGkikBWJ45hg3HkdrUw5Ic40VUuuEQME6ag=";
-+    hash = "sha256-yEYqwyRJ/LN9q0f5vJIVMnVXQxRht73zDifWeevGc80=";
-   };
- 
-   propagatedBuildInputs = [
+The `then` logic is not specific to the merging process, but rather to the list type. A higher order function would better separate the concerns.
+```suggestion
+        in f <<args>>;"
+```
+A lot seems to come from the lexical scope actually, so if there aren't any relevant args, it's not actually higher order, which is great. In this case `f` is just a parameter that does the error throwing part.
