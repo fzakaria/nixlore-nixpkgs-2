@@ -1,15 +1,15 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update
-Date: Tue, 09 Aug 2022 17:51:41 +0000
-Message-ID: <185723.c1209692456@nixpkgs.nixlore.dev>
-In-Reply-To: <185723@nixpkgs.nixlore.dev>
-References: <185723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bats: Add library support
+Date: Tue, 09 Aug 2022 17:55:23 +0000
+Message-ID: <185694.merged.1660067723@nixpkgs.nixlore.dev>
+In-Reply-To: <185694@nixpkgs.nixlore.dev>
+References: <185694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185723#issuecomment-1209692456
-X-GitHub-Login: spencerpogo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185694
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed all the updates that removed mirror URLs so this should be good for now
+Merged into master as 65a60bd702d96ed10e776217fb28788772cf3984.
