@@ -1,16 +1,24 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astroid: patch to fix missing icon bug
-Date: Sat, 30 Jul 2022 13:54:11 +0000
-Message-ID: <175980.c1200161936@nixpkgs.nixlore.dev>
-In-Reply-To: <175980@nixpkgs.nixlore.dev>
-References: <175980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
+Date: Tue, 09 Aug 2022 23:07:28 +0000
+Message-ID: <176025.rc941873790@nixpkgs.nixlore.dev>
+In-Reply-To: <176025.patch.aa82e13c8f27@nixpkgs.nixlore.dev>
+References: <176025@nixpkgs.nixlore.dev> <176025.patch.aa82e13c8f27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175980#issuecomment-1200161936
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176025#discussion_r941873790
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we merge this? Astroid is unusable without it.
-Also after applying this patch, I had to modify `~/.config/gtk-*/settings.ini`, I'm not sure how, but those files were referencing `candy-icons`, so I changed them to `breeze-dark` which i have installed instead.
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -584,6 +584,10 @@
+>    ./services/misc/matrix-conduit.nix
+>    ./services/misc/mautrix-facebook.nix
+>    ./services/misc/mautrix-telegram.nix
+> +  ./services/misc/mantisbt.nix
+> +  ./services/misc/mathics.nix
+> +  ./services/misc/matrix-synapse.nix
+
+I think you added these lines by accident.
