@@ -1,45 +1,368 @@
-From: "xvello" <xvello@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.05] go_1_19: init at 1.19
-Date: Tue, 09 Aug 2022 21:47:20 +0000
-Message-ID: <185847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go_1_19: init at 1.19
+Date: Tue, 09 Aug 2022 21:47:21 +0000
+Message-ID: <185847.patch.3c5d33d872ab@nixpkgs.nixlore.dev>
+In-Reply-To: <185847@nixpkgs.nixlore.dev>
+References: <185847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185847/commits/3c5d33d872abef3b51b3df4cd8dcd93675df87ac
 X-GitHub-Login: xvello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Backport of https://github.com/NixOS/nixpkgs/pull/181797
-
-I removed the `darwin.apple_sdk_11_0.callPackage` invocation as the go_1_18 package on 22.05 does not have it either. Builds OK on linux but I don't have a darwin system to try it out.
-
-go run / go test / gofmt work as expected on a test project.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 32f980605efb171a45eaf1e39816a7065c2942d3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185847
-base-commit: 490f6174c03132bf8f078d0f3a6e5890a47f9b30
+ pkgs/development/compilers/go/1.19.nix        | 285 ++++++++++++++++++
+ .../compilers/go/skip-cgo-tests-1.19.patch    |  13 +
+ pkgs/top-level/all-packages.nix               |  10 +
+ 3 files changed, 308 insertions(+)
+ create mode 100644 pkgs/development/compilers/go/1.19.nix
+ create mode 100644 pkgs/development/compilers/go/skip-cgo-tests-1.19.patch
+
+diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
+new file mode 100644
+index 000000000000..1df70649f43d
+--- /dev/null
++++ b/pkgs/development/compilers/go/1.19.nix
+@@ -0,0 +1,285 @@
++{ lib
++, stdenv
++, fetchurl
++, tzdata
++, iana-etc
++, runCommand
++, perl
++, which
++, pkg-config
++, procps
++, pcre
++, cacert
++, Security
++, Foundation
++, xcbuild
++, mailcap
++, runtimeShell
++, buildPackages
++, pkgsBuildTarget
++, callPackage
++, threadsCross ? null # for MinGW
++}:
++
++# threadsCross is just for MinGW
++assert threadsCross != null -> stdenv.targetPlatform.isWindows;
++
++let
++  go_bootstrap = buildPackages.callPackage ./bootstrap.nix { };
++
++  goBootstrap = runCommand "go-bootstrap" { } ''
++    mkdir $out
++    cp -rf ${go_bootstrap}/* $out/
++    chmod -R u+w $out
++    find $out -name "*.c" -delete
++    cp -rf $out/bin/* $out/share/go/bin/
++  '';
++
++  goarch = platform: {
++    "i686" = "386";
++    "x86_64" = "amd64";
++    "aarch64" = "arm64";
++    "arm" = "arm";
++    "armv5tel" = "arm";
++    "armv6l" = "arm";
++    "armv7l" = "arm";
++    "mips" = "mips";
++    "mipsel" = "mipsle";
++    "riscv64" = "riscv64";
++    "s390x" = "s390x";
++    "powerpc64le" = "ppc64le";
++    "mips64el" = "mips64le";
++  }.${platform.parsed.cpu.name} or (throw "Unsupported system: ${platform.parsed.cpu.name}");
++
++  # We need a target compiler which is still runnable at build time,
++  # to handle the cross-building case where build != host == target
++  targetCC = pkgsBuildTarget.targetPackages.stdenv.cc;
++
++  isCross = stdenv.buildPlatform != stdenv.targetPlatform;
++in
++
++stdenv.mkDerivation rec {
++  pname = "go";
++  version = "1.19";
++
++  src = fetchurl {
++    url = "https://go.dev/dl/go${version}.src.tar.gz";
++    sha256 = "sha256-lBnMcNxaJSPymncFPK//ZY7SHvNWHZtrAgKA686rKLk=";
++  };
++
++  strictDeps = true;
++  # perl is used for testing go vet
++  nativeBuildInputs = [ perl which pkg-config procps ];
++  buildInputs = [ cacert pcre ]
++    ++ lib.optionals stdenv.isLinux [ stdenv.cc.libc.out ]
++    ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
++
++  propagatedBuildInputs = lib.optionals stdenv.isDarwin [ xcbuild ];
++
++  depsTargetTargetPropagated = lib.optionals stdenv.isDarwin [ Security Foundation ];
++
++  depsBuildTarget = lib.optional isCross targetCC;
++
++  depsTargetTarget = lib.optional (threadsCross != null) threadsCross;
++
++  hardeningDisable = [ "all" ];
++
++  prePatch = ''
++    patchShebangs ./ # replace /bin/bash
++
++    # This source produces shell script at run time,
++    # and thus it is not corrected by patchShebangs.
++    substituteInPlace misc/cgo/testcarchive/carchive_test.go \
++      --replace '#!/usr/bin/env bash' '#!${runtimeShell}'
++
++    # Patch the mimetype database location which is missing on NixOS.
++    # but also allow static binaries built with NixOS to run outside nix
++    sed -i 's,\"/etc/mime.types,"${mailcap}/etc/mime.types\"\,\n\t&,' src/mime/type_unix.go
++
++    # Disabling the 'os/http/net' tests (they want files not available in
++    # chroot builds)
++    rm src/net/{listen,parse}_test.go
++    rm src/syscall/exec_linux_test.go
++
++    # !!! substituteInPlace does not seems to be effective.
++    # The os test wants to read files in an existing path. Just don't let it be /usr/bin.
++    sed -i 's,/usr/bin,'"`pwd`", src/os/os_test.go
++    sed -i 's,/bin/pwd,'"`type -P pwd`", src/os/os_test.go
++    # Fails on aarch64
++    sed -i '/TestFallocate/aif true \{ return\; \}' src/cmd/link/internal/ld/fallocate_test.go
++    # Skip this test since ssl patches mess it up.
++    sed -i '/TestLoadSystemCertsLoadColonSeparatedDirs/aif true \{ return\; \}' src/crypto/x509/root_unix_test.go
++    # Disable another PIE test which breaks.
++    sed -i '/TestTrivialPIE/aif true \{ return\; \}' misc/cgo/testshared/shared_test.go
++    # Disable the BuildModePie test
++    sed -i '/TestBuildmodePIE/aif true \{ return\; \}' src/cmd/go/go_test.go
++    # Disable the unix socket test
++    sed -i '/TestShutdownUnix/aif true \{ return\; \}' src/net/net_test.go
++    # Disable the hostname test
++    sed -i '/TestHostname/aif true \{ return\; \}' src/os/os_test.go
++    # ParseInLocation fails the test
++    sed -i '/TestParseInSydney/aif true \{ return\; \}' src/time/format_test.go
++    # Remove the api check as it never worked
++    sed -i '/src\/cmd\/api\/run.go/ireturn nil' src/cmd/dist/test.go
++    # Remove the coverage test as we have removed this utility
++    sed -i '/TestCoverageWithCgo/aif true \{ return\; \}' src/cmd/go/go_test.go
++    # Remove the timezone naming test
++    sed -i '/TestLoadFixed/aif true \{ return\; \}' src/time/time_test.go
++    # Remove disable setgid test
++    sed -i '/TestRespectSetgidDir/aif true \{ return\; \}' src/cmd/go/internal/work/build_test.go
++    # Remove cert tests that conflict with NixOS's cert resolution
++    sed -i '/TestEnvVars/aif true \{ return\; \}' src/crypto/x509/root_unix_test.go
++    # TestWritevError hangs sometimes
++    sed -i '/TestWritevError/aif true \{ return\; \}' src/net/writev_test.go
++    # TestVariousDeadlines fails sometimes
++    sed -i '/TestVariousDeadlines/aif true \{ return\; \}' src/net/timeout_test.go
++
++    sed -i 's,/etc/protocols,${iana-etc}/etc/protocols,' src/net/lookup_unix.go
++    sed -i 's,/etc/services,${iana-etc}/etc/services,' src/net/port_unix.go
++
++    # Disable cgo lookup tests not works, they depend on resolver
++    rm src/net/cgo_unix_test.go
++
++    # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
++    # that run outside a nix server
++    sed -i 's,\"/usr/share/zoneinfo/,"${tzdata}/share/zoneinfo/\"\,\n\t&,' src/time/zoneinfo_unix.go
++
++  '' + lib.optionalString stdenv.isAarch32 ''
++    echo '#!${runtimeShell}' > misc/cgo/testplugin/test.bash
++  '' + lib.optionalString stdenv.isDarwin ''
++    substituteInPlace src/race.bash --replace \
++      "sysctl machdep.cpu.extfeatures | grep -qv EM64T" true
++    sed -i 's,strings.Contains(.*sysctl.*,true {,' src/cmd/dist/util.go
++    sed -i 's,"/etc","'"$TMPDIR"'",' src/os/os_test.go
++    sed -i 's,/_go_os_test,'"$TMPDIR"'/_go_os_test,' src/os/path_test.go
++
++    sed -i '/TestChdirAndGetwd/aif true \{ return\; \}' src/os/os_test.go
++    sed -i '/TestCredentialNoSetGroups/aif true \{ return\; \}' src/os/exec/exec_posix_test.go
++    sed -i '/TestRead0/aif true \{ return\; \}' src/os/os_test.go
++    sed -i '/TestSystemRoots/aif true \{ return\; \}' src/crypto/x509/root_darwin_test.go
++
++    sed -i '/TestGoInstallRebuildsStalePackagesInOtherGOPATH/aif true \{ return\; \}' src/cmd/go/go_test.go
++    sed -i '/TestBuildDashIInstallsDependencies/aif true \{ return\; \}' src/cmd/go/go_test.go
++
++    sed -i '/TestDisasmExtld/aif true \{ return\; \}' src/cmd/objdump/objdump_test.go
++
++    sed -i 's/unrecognized/unknown/' src/cmd/link/internal/ld/lib.go
++
++    # TestCurrent fails because Current is not implemented on Darwin
++    sed -i 's/TestCurrent/testCurrent/g' src/os/user/user_test.go
++    sed -i 's/TestLookup/testLookup/g' src/os/user/user_test.go
++
++    touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
++  '';
++
++  patches = [
++    ./remove-tools-1.11.patch
++    ./ssl-cert-file-1.16.patch
++    ./remove-test-pie-1.15.patch
++    ./skip-chown-tests-1.16.patch
++    ./skip-external-network-tests-1.16.patch
++    ./skip-nohup-tests.patch
++    ./skip-cgo-tests-1.19.patch
++    ./go_no_vendor_checks-1.16.patch
++  ];
++
++  postPatch = ''
++    find . -name '*.orig' -exec rm {} ';'
++  '';
++
++  GOOS = stdenv.targetPlatform.parsed.kernel.name;
++  GOARCH = goarch stdenv.targetPlatform;
++  # GOHOSTOS/GOHOSTARCH must match the building system, not the host system.
++  # Go will nevertheless build a for host system that we will copy over in
++  # the install phase.
++  GOHOSTOS = stdenv.buildPlatform.parsed.kernel.name;
++  GOHOSTARCH = goarch stdenv.buildPlatform;
++
++  # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
++  # to be different from CC/CXX
++  CC_FOR_TARGET =
++    if isCross then
++      "${targetCC}/bin/${targetCC.targetPrefix}cc"
++    else
++      null;
++  CXX_FOR_TARGET =
++    if isCross then
++      "${targetCC}/bin/${targetCC.targetPrefix}c++"
++    else
++      null;
++
++  GOARM = toString (lib.intersectLists [ (stdenv.hostPlatform.parsed.cpu.version or "") ] [ "5" "6" "7" ]);
++  GO386 = "softfloat"; # from Arch: don't assume sse2 on i686
++  CGO_ENABLED = 1;
++  # Hopefully avoids test timeouts on Hydra
++  GO_TEST_TIMEOUT_SCALE = 3;
++
++  # Indicate that we are running on build infrastructure
++  # Some tests assume things like home directories and users exists
++  GO_BUILDER_NAME = "nix";
++
++  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
++
++  postConfigure = ''
++    export GOCACHE=$TMPDIR/go-cache
++    # this is compiled into the binary
++    export GOROOT_FINAL=$out/share/go
++
++    export PATH=$(pwd)/bin:$PATH
++
++    ${lib.optionalString isCross ''
++    # Independent from host/target, CC should produce code for the building system.
++    # We only set it when cross-compiling.
++    export CC=${buildPackages.stdenv.cc}/bin/cc
++    ''}
++    ulimit -a
++  '';
++
++  postBuild = ''
++    (cd src && ./make.bash)
++  '';
++
++  doCheck = stdenv.hostPlatform == stdenv.targetPlatform && !stdenv.isDarwin;
++
++  checkPhase = ''
++    runHook preCheck
++    (cd src && HOME=$TMPDIR GOCACHE=$TMPDIR/go-cache ./run.bash --no-rebuild)
++    runHook postCheck
++  '';
++
++  preInstall = ''
++    rm -r pkg/obj
++    # Contains the wrong perl shebang when cross compiling,
++    # since it is not used for anything we can deleted as well.
++    rm src/regexp/syntax/make_perl_groups.pl
++  '' + (if (stdenv.buildPlatform != stdenv.hostPlatform) then ''
++    mv bin/*_*/* bin
++    rmdir bin/*_*
++    ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
++      rm -rf pkg/${GOHOSTOS}_${GOHOSTARCH} pkg/tool/${GOHOSTOS}_${GOHOSTARCH}
++    ''}
++  '' else if (stdenv.hostPlatform != stdenv.targetPlatform) then ''
++    rm -rf bin/*_*
++    ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
++      rm -rf pkg/${GOOS}_${GOARCH} pkg/tool/${GOOS}_${GOARCH}
++    ''}
++  '' else "");
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $GOROOT_FINAL
++    cp -a bin pkg src lib misc api doc $GOROOT_FINAL
++    ln -s $GOROOT_FINAL/bin $out/bin
++    runHook postInstall
++  '';
++
++  disallowedReferences = [ goBootstrap ];
++
++  meta = with lib; {
++    homepage = "https://go.dev/";
++    description = "The Go Programming language";
++    license = licenses.bsd3;
++    maintainers = teams.golang.members;
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/development/compilers/go/skip-cgo-tests-1.19.patch b/pkgs/development/compilers/go/skip-cgo-tests-1.19.patch
+new file mode 100644
+index 000000000000..fa65cd6e9884
+--- /dev/null
++++ b/pkgs/development/compilers/go/skip-cgo-tests-1.19.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/cmd/dist/test.go b/src/cmd/dist/test.go
++index e1cd4965c3..0980d044df 100644
++--- a/src/cmd/dist/test.go
+++++ b/src/cmd/dist/test.go
++@@ -1136,7 +1136,7 @@ func (t *tester) cgoTest(dt *distTest) error {
++ 					t.addCmd(dt, "misc/cgo/test", t.goTest(), "-buildmode=pie", "-ldflags=-linkmode=internal")
++ 				}
++ 				t.addCmd(dt, "misc/cgo/testtls", t.goTest(), "-buildmode=pie", ".")
++-				t.addCmd(dt, "misc/cgo/nocgo", t.goTest(), "-buildmode=pie", ".")
+++				//t.addCmd(dt, "misc/cgo/nocgo", t.goTest(), "-buildmode=pie", ".")
++ 			}
++ 		}
++ 	}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 48ee483acf55..87d109317e96 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13193,6 +13193,10 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security Foundation;
+   };
+ 
++  go_1_19 = callPackage ../development/compilers/go/1.19.nix {
++    inherit (darwin.apple_sdk.frameworks) Security Foundation;
++  };
++
+   go = go_1_17;
+ 
+   go-repo-root = callPackage ../development/tools/go-repo-root { };
+@@ -21473,6 +21477,9 @@ with pkgs;
+   buildGo118Package = callPackage ../development/go-packages/generic {
+     go = buildPackages.go_1_18;
+   };
++  buildGo119Module = callPackage ../development/go-modules/generic {
++    go = buildPackages.go_1_19;
++  };
+ 
+   buildGoPackage = buildGo117Package;
+ 
+@@ -21482,6 +21489,9 @@ with pkgs;
+   buildGo118Module = callPackage ../development/go-modules/generic {
+     go = buildPackages.go_1_18;
+   };
++  buildGo119Package = callPackage ../development/go-packages/generic {
++    go = buildPackages.go_1_19;
++  };
+ 
+   buildGoModule = buildGo117Module;
+ 
