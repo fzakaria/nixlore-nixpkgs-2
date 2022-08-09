@@ -1,19 +1,33 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpvpaper: init at 1.2.1
-Date: Tue, 09 Aug 2022 12:00:14 +0000
-Message-ID: <185745.c1209288196@nixpkgs.nixlore.dev>
-In-Reply-To: <185745@nixpkgs.nixlore.dev>
-References: <185745@nixpkgs.nixlore.dev>
+Date: Tue, 09 Aug 2022 12:02:24 +0000
+Message-ID: <185745.rc941252697@nixpkgs.nixlore.dev>
+In-Reply-To: <185745.patch.984fc1a18ba8@nixpkgs.nixlore.dev>
+References: <185745@nixpkgs.nixlore.dev> <185745.patch.984fc1a18ba8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185745#issuecomment-1209288196
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185745#discussion_r941252697
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185745` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/wayland/mpvpaper/default.nix b/pkgs/tools/wayland/mpvpaper/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    mpv
+> +  ];
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/mpvpaper \
+> +      --prefix PATH : ${lib.makeBinPath [ mpv ]}
+> +
+> +    install -Dm644 ../mpvpaper.man $out/share/man/man1/mpvpaper.1
 
-  1 package built:
+```suggestion
+    nativeBuildInputs = [ installShellFiles ];
 
-- mpvpaper
+    installManPage ../mpvpaper.man
+```
+
+You may or may not need to rename `mpvpaper.man` to `mpvpaper.1` first.
