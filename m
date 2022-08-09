@@ -1,46 +1,38 @@
-From: "ajs124" <git@ajs124.de>
+From: "Tom Siewert" <tom@siewert.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/44] mariadb_109: init
-Date: Tue, 09 Aug 2022 21:02:30 +0000
-Message-ID: <185839.patch.386dc413601c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/44] changelogger: 0.5.2 -> 0.5.3
+Date: Tue, 09 Aug 2022 21:02:31 +0000
+Message-ID: <185839.patch.ec124cda5976@nixpkgs.nixlore.dev>
 In-Reply-To: <185839@nixpkgs.nixlore.dev>
 References: <185839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839/commits/386dc413601cd71dbed57926fc493b6bd2d21593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839/commits/ec124cda59768b81555f0c13adb16aac81c81f56
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mariadb.com/kb/en/mariadb-1092-release-notes/
 ---
- pkgs/servers/sql/mariadb/default.nix | 5 +++++
- pkgs/top-level/all-packages.nix      | 1 +
- 2 files changed, 6 insertions(+)
+ pkgs/tools/misc/changelogger/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 706188b40305..ccc4249203a7 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -261,4 +261,9 @@ in {
-     version = "10.8.4";
-     hash = "sha256-ZexgyjZYjs0RzYw/wM414dYDAp4SN4z4i6qGX9CJEWY=";
-   };
-+  mariadb_109 = mariadbPackage {
-+    # Supported until 2023-08(?)
-+    version = "10.9.2";
-+    hash = "sha256-X0X/deBDlmVVqV+9uPCS5gzipsR7pZ0UTbRuE46SL0g=";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d7e51dae0ca1..8de8cbd14f93 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23029,6 +23029,7 @@ with pkgs;
-     mariadb_106
-     mariadb_107
-     mariadb_108
-+    mariadb_109
-   ;
-   mariadb = mariadb_106;
+diff --git a/pkgs/tools/misc/changelogger/default.nix b/pkgs/tools/misc/changelogger/default.nix
+index 16968650d3eb..c659aa543595 100644
+--- a/pkgs/tools/misc/changelogger/default.nix
++++ b/pkgs/tools/misc/changelogger/default.nix
+@@ -6,13 +6,13 @@
  
+ buildGoModule rec {
+   pname = "changelogger";
+-  version = "0.5.2";
++  version = "0.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "MarkusFreitag";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-r/rnYutjETlE05A/kVQEQ6ICtWXW6kMMfPrv1rw5f3Q=";
++    sha256 = "sha256-AP5cuXAuh5LX6FTsku38Zh1Y4SVaa4l5XEBTMZnYr6g=";
+   };
+ 
+   vendorSha256 = "sha256-RmLSuLZdYpA557xN7fkPZm5ektxvRHil1E2u1qR7EO0=";
