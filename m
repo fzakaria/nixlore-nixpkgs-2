@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "qemu: fix build w/glibc-2.33"
-Date: Tue, 09 Aug 2022 11:39:19 +0000
-Message-ID: <185769.merged.1660045159@nixpkgs.nixlore.dev>
-In-Reply-To: <185769@nixpkgs.nixlore.dev>
-References: <185769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 22.1.4 -> 22.1.5
+Date: Tue, 09 Aug 2022 11:39:57 +0000
+Message-ID: <185699.c1209269255@nixpkgs.nixlore.dev>
+In-Reply-To: <185699@nixpkgs.nixlore.dev>
+References: <185699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185769
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185699#issuecomment-1209269255
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 625a6d0c1126b072f5f5abf8030dbdf22120ed82.
+@ofborg build mesa
