@@ -1,41 +1,46 @@
-From: =?utf-8?q?Markus_Partheym=C3=BCller?= <markus.partheymueller@cyberus-technology.de>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/44] ipxe: Allow to specify additional options
-Date: Tue, 09 Aug 2022 21:02:33 +0000
-Message-ID: <185839.patch.7cf3be168eff@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/44] asus-ec-sensors: unstable-2021-12-16 -> unstable-2022-07-10
+Date: Tue, 09 Aug 2022 21:02:34 +0000
+Message-ID: <185839.patch.dc153eaa40bd@nixpkgs.nixlore.dev>
 In-Reply-To: <185839@nixpkgs.nixlore.dev>
 References: <185839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839/commits/7cf3be168eff130faa24f2a18362fd76ceef1ed9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839/commits/dc153eaa40bd4a4a0bfbdf6e48bdcc5ddddff83f
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overriding the `enabledOptions` attribute only works if `configurePhase`
-is also overridden, which makes it a bit inconvenient.
 ---
- pkgs/tools/misc/ipxe/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/asus-ec-sensors/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/ipxe/default.nix b/pkgs/tools/misc/ipxe/default.nix
-index 03efc1b664c5..c495e3455a29 100644
---- a/pkgs/tools/misc/ipxe/default.nix
-+++ b/pkgs/tools/misc/ipxe/default.nix
-@@ -3,6 +3,7 @@
- , syslinux ? null
- , embedScript ? null
- , additionalTargets ? {}
-+, additionalOptions ? []
- }:
+diff --git a/pkgs/os-specific/linux/asus-ec-sensors/default.nix b/pkgs/os-specific/linux/asus-ec-sensors/default.nix
+index f046ec206ab6..c80f18a78ece 100644
+--- a/pkgs/os-specific/linux/asus-ec-sensors/default.nix
++++ b/pkgs/os-specific/linux/asus-ec-sensors/default.nix
+@@ -2,13 +2,13 @@
  
- let
-@@ -63,7 +64,7 @@ stdenv.mkDerivation rec {
-     "IMAGE_TRUST_CMD"
-     "DOWNLOAD_PROTO_HTTP"
-     "DOWNLOAD_PROTO_HTTPS"
--  ];
-+  ] ++ additionalOptions;
+ stdenv.mkDerivation rec {
+   name = "asus-ec-sensors-${version}-${kernel.version}";
+-  version = "unstable-2021-12-16";
++  version = "unstable-2022-07-10";
  
-   configurePhase = ''
-     runHook preConfigure
+   src = fetchFromGitHub {
+     owner = "zeule";
+     repo = "asus-ec-sensors";
+-    rev = "3621741c4ecb93216d546942707a9c413e971787";
+-    sha256 = "0akdga2854q3w0pyi0jywa6cxr32541ifz0ka1hgn6j4czk39kyn";
++    rev = "5fbdd1461dc88fc952e02717b8120438ce5558b3";
++    sha256 = "sha256-kBGl8i7HzdItMoM7L91OfX6y+bqDfd22WICRg0n25pI=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
+@@ -30,5 +30,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ nickhu ];
++    broken = kernel.kernelOlder "5.11";
+   };
+ }
