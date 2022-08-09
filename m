@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yara: 4.2.2 -> 4.2.3, python310Packages.yara-python: 4.2.0 -> 4.2.3
-Date: Tue, 09 Aug 2022 21:19:48 +0000
-Message-ID: <185832.merged.1660079988@nixpkgs.nixlore.dev>
-In-Reply-To: <185832@nixpkgs.nixlore.dev>
-References: <185832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.tensorflow: 2.9.1 -> 2.10.0-rc0 (fix build)
+Date: Tue, 09 Aug 2022 21:20:01 +0000
+Message-ID: <185837.c1209907334@nixpkgs.nixlore.dev>
+In-Reply-To: <185837@nixpkgs.nixlore.dev>
+References: <185837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185832
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185837#issuecomment-1209907334
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0329982c6fcbb9e4b8137b187b8edc54f94dc43.
+@ofborg build python3.pkgs.tensorflow
