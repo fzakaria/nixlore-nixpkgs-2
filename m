@@ -1,17 +1,23 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] colemak-dh: init at unstable-2022-08-07
-Date: Tue, 09 Aug 2022 23:14:25 +0000
-Message-ID: <185664.r1067483378@nixpkgs.nixlore.dev>
-In-Reply-To: <185664@nixpkgs.nixlore.dev>
-References: <185664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsStatic.rapidjson: fix build
+Date: Tue, 09 Aug 2022 23:14:44 +0000
+Message-ID: <185812.rc941876972@nixpkgs.nixlore.dev>
+In-Reply-To: <185812.rc941796673@nixpkgs.nixlore.dev>
+References: <185812@nixpkgs.nixlore.dev> <185812.rc941796673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185664#pullrequestreview-1067483378
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185812#discussion_r941876972
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/rapidjson/default.nix b/pkgs/development/libraries/rapidjson/default.nix
+> @@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
+>  
+>    cmakeFlags = [
+>      "-DGTEST_SOURCE_DIR=${gtest.dev}/include"
+> +  ] ++ lib.optionals stdenv.hostPlatform.isStatic [
+> +    "-DRAPIDJSON_BUILD_TESTS=OFF"
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+(ah yes the inverse quite right)
