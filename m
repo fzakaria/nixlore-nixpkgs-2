@@ -1,15 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: init at 3.11.33-jupiter-3.3-2
-Date: Mon, 08 Aug 2022 23:34:30 +0000
-Message-ID: <181788.c1208725955@nixpkgs.nixlore.dev>
-In-Reply-To: <181788@nixpkgs.nixlore.dev>
-References: <181788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olive-editor: use qt514's overridden glibc++
+Date: Tue, 09 Aug 2022 05:14:16 +0000
+Message-ID: <181752.c1208924193@nixpkgs.nixlore.dev>
+In-Reply-To: <181752@nixpkgs.nixlore.dev>
+References: <181752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181788#issuecomment-1208725955
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181752#issuecomment-1208924193
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any reviewers so far care to approve?
+Gentle ping!
