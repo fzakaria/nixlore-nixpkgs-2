@@ -1,17 +1,20 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sane-backends: fix udev rule generation
-Date: Mon, 08 Aug 2022 19:41:34 +0000
-Message-ID: <176412.c1208534759@nixpkgs.nixlore.dev>
-In-Reply-To: <176412@nixpkgs.nixlore.dev>
-References: <176412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] perl: 5.34.1 -> 5.36.0, perldevel: 5.35.9 -> 5.37.0, perl-cross: 31dac3e2 -> c8760457
+Date: Tue, 09 Aug 2022 17:22:18 +0000
+Message-ID: <176320.c1209657820@nixpkgs.nixlore.dev>
+In-Reply-To: <176320@nixpkgs.nixlore.dev>
+References: <176320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176412#issuecomment-1208534759
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176320#issuecomment-1209657820
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's normal that the udev file is shorter because much of it went to hwdb.... except that we forgot to install the hwdb file...
+Found some issues Arch had with their perl-5.36.0 bump: 
+- https://archlinux.org/todo/pelr-5360-rebuild/
 
-I opened #185700 to fix that, it's untested:  @nagy can you test it ? @jeeger can you check that it does not regress #147217 ?
+Relevant for claws-mail:
+- https://github.com/archlinux/svntogit-packages/blob/packages/claws-mail/trunk/20cope_with_fix_for_1009149.patch
+- https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1009473
