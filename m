@@ -1,75 +1,49 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomplate: 3.10.0 -> 3.11.2
-Date: Tue, 09 Aug 2022 08:53:18 +0000
-Message-ID: <185762.patch.dbc9035f4a22@nixpkgs.nixlore.dev>
-In-Reply-To: <185762@nixpkgs.nixlore.dev>
-References: <185762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zfs: scrub synchronously
+Date: Tue, 09 Aug 2022 09:02:29 +0000
+Message-ID: <185763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185762/commits/dbc9035f4a223d7769d25326c5fd9199074cd4f7
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185763
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hairyhenderson/gomplate/releases/tag/v3.11.0
-https://github.com/hairyhenderson/gomplate/releases/tag/v3.11.1
-https://github.com/hairyhenderson/gomplate/releases/tag/v3.11.2
----
- pkgs/development/tools/gomplate/default.nix | 11 ++++++++---
- pkgs/top-level/all-packages.nix             |  5 +----
- 2 files changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/gomplate/default.nix b/pkgs/development/tools/gomplate/default.nix
-index 087c4fcf3c33..2df0e8ed9416 100644
---- a/pkgs/development/tools/gomplate/default.nix
-+++ b/pkgs/development/tools/gomplate/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "gomplate";
--  version = "3.10.0";
-+  version = "3.11.2";
-   owner = "hairyhenderson";
-   rev = "v${version}";
- 
-   src = fetchFromGitHub {
-     inherit owner rev;
-     repo = pname;
--    sha256 = "0dbi9saxbwcvypxc0s656ln9zq2vysx8dhrcz488nmy6rcpqiiah";
-+    sha256 = "sha256-NIepoz1JToaX2EJCL/kqkpBJigJVy2Tkz0jGn4ukfvI=";
-   };
- 
--  vendorSha256 = "0rvki8ghlbbaqgnjfsbs1jswj08jfzmnz9ilynv2c6kfkx9zs108";
-+  vendorSha256 = "sha256-fXbwNX+GoujciZVxxe7Tl21MxWhyAD4cW/p8PCAAElw=";
- 
-   postPatch = ''
-     # some tests require network access
-@@ -24,6 +24,11 @@ buildGoModule rec {
-       internal/tests/integration/datasources_vault*_test.go
-   '';
- 
-+  # TestInputDir_RespectsUlimit
-+  preCheck = ''
-+    ulimit -n 1024
-+  '';
-+
-   ldflags = [
-     "-s"
-     "-w"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index db628a413506..43daa12518bf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23709,10 +23709,7 @@ with pkgs;
- 
-   gomp = callPackage ../applications/version-management/gomp { };
- 
--  gomplate = callPackage ../development/tools/gomplate {
--    # pinned due to build failure or vendoring problems. When unpinning double check with: nix-build -A $name.go-modules --rebuild
--    buildGoModule = buildGo117Module;
--  };
-+  gomplate = callPackage ../development/tools/gomplate { };
- 
-   gpm = callPackage ../servers/gpm {
-     ncurses = null;  # Keep curses disabled for lack of value
+###### Description of changes
+
+This prevents spurious systemd failures if the timer unit starts a new
+scrub before a long-running one has finished:
+
+From https://www.freedesktop.org/software/systemd/man/systemd.timer.html
+
+> Note that in case the unit to activate is already active at the time the timer elapses it is not restarted, but simply left running. There is no concept of spawning new service instances in this case. Due to this, services with RemainAfterExit= set (which stay around continuously even after the service's main process exited) are usually not suitable for activation via repetitive timers, as they will only be activated once, and then stay around forever.
+
+It should be noted however that the -w flag does not cause a SIGTERM to stop an ongoing scrub, so stopping the `zfs-scrub.service` does nothing.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185763
+base-commit: e724ff22b2c6050a235b7f61a1b7c8fb80737eee
