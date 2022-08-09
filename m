@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-22.05] zlib: add fixed patch for CVE-2022-37434
-Date: Tue, 09 Aug 2022 07:53:50 +0000
-Message-ID: <185754.merged.1660031630@nixpkgs.nixlore.dev>
-In-Reply-To: <185754@nixpkgs.nixlore.dev>
-References: <185754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.05] gnutls: 3.7.3 -> 3.7.7, fix CVE-2022-2509
+Date: Tue, 09 Aug 2022 07:54:20 +0000
+Message-ID: <185646.c1209039688@nixpkgs.nixlore.dev>
+In-Reply-To: <185646@nixpkgs.nixlore.dev>
+References: <185646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185646#issuecomment-1209039688
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.05 as b5982242b06afdc270e707da0a0ff3a7dbe37577.
+The CVE patch is tiny, so I picked that instead in 80ed09fe79ccb8753fc6e7c55e6f5c7614ee8146
