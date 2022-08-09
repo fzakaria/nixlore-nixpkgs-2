@@ -1,15 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/36] Merge staging-next-22.05 into staging-22.05
-Date: Tue, 09 Aug 2022 08:03:52 +0000
-Message-ID: <185759.patch.2a7effa802fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/36] python3Packages.django_3: 3.2.14 -> 3.2.15
+Date: Tue, 09 Aug 2022 08:03:53 +0000
+Message-ID: <185759.patch.41e104e61b85@nixpkgs.nixlore.dev>
 In-Reply-To: <185759@nixpkgs.nixlore.dev>
 References: <185759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185759/commits/2a7effa802fe358cd9fe89428b284e75d2819183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185759/commits/41e104e61b8592e75407f22625e869361ec6fccc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2a7effa802fe358cd9fe89428b284e75d2819183 is a merge and has no patch of its own.]
+https://www.djangoproject.com/weblog/2022/aug/03/security-releases/
+
+Fixes: CVE-2022-36359
+(cherry picked from commit ae26091d3732dc009c9e14e4cf763c049e5907dd)
+---
+ pkgs/development/python-modules/django/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
+index 48111330741b..c5b9adcca3e9 100644
+--- a/pkgs/development/python-modules/django/3.nix
++++ b/pkgs/development/python-modules/django/3.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "3.2.14";
++  version = "3.2.15";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     pname = "Django";
+     inherit version;
+-    sha256 = "sha256-Z3GCuotbKFpOBy86wXzu5q/xtc53/Rc8xbai09wCL88=";
++    hash = "sha256-9xk0sagi8UqGyayWNAU2iSec0ErmnLat5KWUcbiGWCs=";
+   };
+ 
+   patches = lib.optional withGdal
