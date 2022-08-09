@@ -1,15 +1,21 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olive-editor: use qt514's overridden glibc++
-Date: Tue, 09 Aug 2022 07:11:10 +0000
-Message-ID: <181752.merged.1660029070@nixpkgs.nixlore.dev>
-In-Reply-To: <181752@nixpkgs.nixlore.dev>
-References: <181752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: init at 3.11.33-jupiter-3.3-2
+Date: Tue, 09 Aug 2022 12:18:47 +0000
+Message-ID: <181788.r1066620452@nixpkgs.nixlore.dev>
+In-Reply-To: <181788@nixpkgs.nixlore.dev>
+References: <181788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181752
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181788#pullrequestreview-1066620452
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fd628dbf859eda6fd6426ca2f652ecaabb76019.
+Approved.
+
+looks fine to me
+
+tried with nvidia and intel, on Wayland and X
+
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
