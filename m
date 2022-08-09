@@ -1,17 +1,15 @@
-From: "happyalu" <happyalu@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-gateway: 2.11.0 -> 2.11.1
-Date: Tue, 09 Aug 2022 03:01:34 +0000
-Message-ID: <183903.r1066032973@nixpkgs.nixlore.dev>
-In-Reply-To: <183903@nixpkgs.nixlore.dev>
-References: <183903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peertube: 4.2.1 -> 4.2.2
+Date: Tue, 09 Aug 2022 04:54:12 +0000
+Message-ID: <184003.c1208913306@nixpkgs.nixlore.dev>
+In-Reply-To: <184003@nixpkgs.nixlore.dev>
+References: <184003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183903#pullrequestreview-1066032973
-X-GitHub-Login: happyalu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184003#issuecomment-1208913306
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: happyalu <happyalu@users.noreply.github.com>
+cc @marsam @mohe2015 @immae
