@@ -1,17 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: 2022.07.18 -> 2022.8.8
-Date: Tue, 09 Aug 2022 05:50:53 +0000
-Message-ID: <185732.c1208944547@nixpkgs.nixlore.dev>
-In-Reply-To: <185732@nixpkgs.nixlore.dev>
-References: <185732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bioperl: init at 1.7.8
+Date: Tue, 09 Aug 2022 05:50:56 +0000
+Message-ID: <185691.rc940923107@nixpkgs.nixlore.dev>
+In-Reply-To: <185691.patch.4d51d66e2ef6@nixpkgs.nixlore.dev>
+References: <185691@nixpkgs.nixlore.dev> <185691.patch.4d51d66e2ef6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185732#issuecomment-1208944547
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185691#discussion_r940923107
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think 2022.08.08 would be more in line with the version yt-dlp declares itself
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -1521,6 +1521,27 @@ let
+>      };
+>    };
+>  
+> +  BioPerl = buildPerlPackage {
 
-Yeah, using upstreams is probably better.
+Consider 
+```suggestion
+  BioPerl = buildPerlModule {
+```
+
+so you can eliminate the manual dependency for `ModuleBuild` below.
