@@ -1,49 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garage: 0.7.0 -> 0.7.3
-Date: Tue, 09 Aug 2022 11:53:12 +0000
-Message-ID: <185770.rc941244747@nixpkgs.nixlore.dev>
-In-Reply-To: <185770.patch.654192bd6315@nixpkgs.nixlore.dev>
-References: <185770@nixpkgs.nixlore.dev> <185770.patch.654192bd6315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-zfs-exporter: init at 2.2.5
+Date: Tue, 09 Aug 2022 11:55:42 +0000
+Message-ID: <185666.merged.1660046142@nixpkgs.nixlore.dev>
+In-Reply-To: <185666@nixpkgs.nixlore.dev>
+References: <185666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185770#discussion_r941244747
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185666
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-> @@ -1,23 +1,37 @@
-> [...]
-> +    perl
-> +    pkg-config
-> +  ];
-> +
-> +  checkFeatures = [
-> +    "k2v"
-> +    "kubernetes-discovery"
-> +  ];
-
-```suggestion
-  nativeBuildInputs = [ protobuf pkg-config ];
-
-  buildInputs = [
-    openssl
-  ] ++ lib.optional stdenv.isDarwin Security;
-
-  OPENSSL_NO_VENDOR = true;
-
-  buildFeatures = [
-    "kubernetes-discovery"
-  ];
-
-  checkFeatures = [
-    "k2v"
-    "kubernetes-discovery"
-  ];
-
-  passthru = {
-    # upstream forgot to bump version
-    tests.version = testers.testVersion { package = garage; version = "0.7.0"; };
-  };
-```
+Merged into master as 65f39b913d0910907ea22be29f108402924644c2.
