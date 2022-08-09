@@ -1,19 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dafny: 2.3.0 -> 3.7.3
-Date: Tue, 09 Aug 2022 15:53:42 +0000
-Message-ID: <185327.c1209569199@nixpkgs.nixlore.dev>
-In-Reply-To: <185327@nixpkgs.nixlore.dev>
-References: <185327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.django_4: 4.0.7 -> 4.1
+Date: Tue, 09 Aug 2022 16:09:05 +0000
+Message-ID: <185536.c1209585792@nixpkgs.nixlore.dev>
+In-Reply-To: <185536@nixpkgs.nixlore.dev>
+References: <185536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185327#issuecomment-1209569199
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185536#issuecomment-1209585792
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @IvarWithoutBones,
-
-could you have a look at https://github.com/layus/nixpkgs/commit/624c3df915e5c82cd81c1d94c243c7f7877d7ece to see if it makes sense for you ? It adds dotnet tools to the prefetched sources with the other dependencies. Does it seems like a good idea to you ?
-
-Thanks for your insights.
+@mweinelt It seems to be an upstream issue in django itself, which caused all the tests to fail (an error during database migration, which was essential for basically all the tests). I applied the fix and could build paperless-ngx.
