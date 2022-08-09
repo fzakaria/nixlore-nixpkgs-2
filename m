@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.fountains: 1.3.0 -> 2.0.0
-Date: Tue, 09 Aug 2022 19:20:29 +0000
-Message-ID: <185483.merged.1660072829@nixpkgs.nixlore.dev>
-In-Reply-To: <185483@nixpkgs.nixlore.dev>
-References: <185483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-gvm: 22.6.1 -> 22.7.0
+Date: Tue, 09 Aug 2022 19:20:42 +0000
+Message-ID: <185445.merged.1660072842@nixpkgs.nixlore.dev>
+In-Reply-To: <185445@nixpkgs.nixlore.dev>
+References: <185445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185445
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7fd0c792a0692175ceeb746fe71a6319ba4bcf1.
+Merged into master as 97dfd0e253db1488b15fadf857af410732840d08.
