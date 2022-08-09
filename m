@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ebsf1" <ebsf1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] home-assistant: custom components and lovelace modules
-Date: Wed, 03 Aug 2022 09:14:04 +0000
-Message-ID: <160346.rc936430191@nixpkgs.nixlore.dev>
-In-Reply-To: <160346.rc810661479@nixpkgs.nixlore.dev>
-References: <160346@nixpkgs.nixlore.dev> <160346.rc810661479@nixpkgs.nixlore.dev>
+Subject: Re: iotop: CONFIG_TASK_DELAY_ACCT not enabled in kernel
+Date: Tue, 09 Aug 2022 13:51:23 +0000
+Message-ID: <160361.c1209410911@nixpkgs.nixlore.dev>
+In-Reply-To: <160361@nixpkgs.nixlore.dev>
+References: <160361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346#discussion_r936430191
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160361#issuecomment-1209410911
+X-GitHub-Login: ebsf1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/prometheus-query/default.nix b/pkgs/servers/home-assistant/custom-components/prometheus-query/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +, fetchFromGitHub
-> +}:
-> +
-> +let
-> +  pname = "prometheus_sensor";
-> +  version = "1.0.0";
-> +in
-> +stdenv.mkDerivation {
-
-PING @graham33, would be nice to get this in some time soon.
+Same issue on Ubuntu 22.04 (kernel 5.15.0-43-generic currently).
