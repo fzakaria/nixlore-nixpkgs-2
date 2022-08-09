@@ -1,38 +1,38 @@
-From: "Tom Siewert" <tom@siewert.io>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/44] changelogger: 0.5.2 -> 0.5.3
-Date: Tue, 09 Aug 2022 21:02:31 +0000
-Message-ID: <185839.patch.ec124cda5976@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/44] github-runner: 2.295.0 -> 2.296.0
+Date: Tue, 09 Aug 2022 21:02:32 +0000
+Message-ID: <185839.patch.0806ee7ed5db@nixpkgs.nixlore.dev>
 In-Reply-To: <185839@nixpkgs.nixlore.dev>
 References: <185839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839/commits/ec124cda59768b81555f0c13adb16aac81c81f56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839/commits/0806ee7ed5db6aa190127460ec66d6c41fac9a3c
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/changelogger/default.nix | 4 ++--
+ .../tools/continuous-integration/github-runner/default.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/changelogger/default.nix b/pkgs/tools/misc/changelogger/default.nix
-index 16968650d3eb..c659aa543595 100644
---- a/pkgs/tools/misc/changelogger/default.nix
-+++ b/pkgs/tools/misc/changelogger/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "changelogger";
--  version = "0.5.2";
-+  version = "0.5.3";
+diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+index ff47eeb72b2c..9b7b7f3cf390 100644
+--- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+@@ -43,13 +43,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "github-runner";
+-  version = "2.295.0";
++  version = "2.296.0";
  
    src = fetchFromGitHub {
-     owner = "MarkusFreitag";
-     repo = pname;
+     owner = "actions";
+     repo = "runner";
      rev = "v${version}";
--    sha256 = "sha256-r/rnYutjETlE05A/kVQEQ6ICtWXW6kMMfPrv1rw5f3Q=";
-+    sha256 = "sha256-AP5cuXAuh5LX6FTsku38Zh1Y4SVaa4l5XEBTMZnYr6g=";
+-    hash = "sha256-C5tINoFkd2PRbpnlSkPL/o59B7+J+so07oVvJu1m3dk=";
++    hash = "sha256-TLBd+L4k/qtY9q0j+soxaLCfER/USZyYCqk0r8A6sSo=";
    };
  
-   vendorSha256 = "sha256-RmLSuLZdYpA557xN7fkPZm5ektxvRHil1E2u1qR7EO0=";
+   nativeBuildInputs = [
