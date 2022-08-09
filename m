@@ -1,17 +1,15 @@
-From: "Rotaerk" <Rotaerk@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
-Date: Tue, 09 Aug 2022 18:43:33 +0000
-Message-ID: <177578.c1209748866@nixpkgs.nixlore.dev>
-In-Reply-To: <177578@nixpkgs.nixlore.dev>
-References: <177578@nixpkgs.nixlore.dev>
+Subject: Re: Scanning with utsushi results in SIGPIPE after upgrade to 22.05
+Date: Tue, 09 Aug 2022 19:06:04 +0000
+Message-ID: <177572.c1209769327@nixpkgs.nixlore.dev>
+In-Reply-To: <177572@nixpkgs.nixlore.dev>
+References: <177572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#issuecomment-1209748866
-X-GitHub-Login: Rotaerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177572#issuecomment-1209769327
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> could this PR at the same time also update godot to 3.5?
-
-I'll look into it.
+That is unfortunate. Maybe we should offer both utsushi and imagescan as packages, than the user can choose.
