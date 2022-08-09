@@ -1,15 +1,25 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.annoy: 1.17.0 -> 1.17.1
-Date: Tue, 09 Aug 2022 21:05:59 +0000
-Message-ID: <185800.merged.1660079159@nixpkgs.nixlore.dev>
-In-Reply-To: <185800@nixpkgs.nixlore.dev>
-References: <185800@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_opentrack:_2.1.3_=E2=86=92_2022.3.0?=
+Date: Tue, 09 Aug 2022 21:06:02 +0000
+Message-ID: <185833.r1067383940@nixpkgs.nixlore.dev>
+In-Reply-To: <185833@nixpkgs.nixlore.dev>
+References: <185833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185800
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185833#pullrequestreview-1067383940
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73b30cea092552a6f159078892447a0d8af7b227.
+Approved.
+
+Result of `nixpkgs-review pr 185833` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- opentrack
+
+tested, no `.so` troubles.
+
+Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
