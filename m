@@ -1,26 +1,49 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fixup awsebcli: update botocore to match nixpkgs
-Date: Tue, 09 Aug 2022 11:45:36 +0000
-Message-ID: <185768.c1209274585@nixpkgs.nixlore.dev>
-In-Reply-To: <185768@nixpkgs.nixlore.dev>
-References: <185768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage: 0.7.0 -> 0.7.3
+Date: Tue, 09 Aug 2022 11:53:12 +0000
+Message-ID: <185770.rc941244747@nixpkgs.nixlore.dev>
+In-Reply-To: <185770.patch.654192bd6315@nixpkgs.nixlore.dev>
+References: <185770@nixpkgs.nixlore.dev> <185770.patch.654192bd6315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185768#issuecomment-1209274585
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185770#discussion_r941244747
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We will have to repeat this dance more often if you pin versions so strict.
-> 
-> Also the commit message does not match the contributing guidelines.
+> diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
+> @@ -1,23 +1,37 @@
+> [...]
+> +    perl
+> +    pkg-config
+> +  ];
+> +
+> +  checkFeatures = [
+> +    "k2v"
+> +    "kubernetes-discovery"
+> +  ];
 
-@mweinelt thank you looking at this, I know you are overwhelmed  with PRs
+```suggestion
+  nativeBuildInputs = [ protobuf pkg-config ];
 
-- fixing version requirements this strict was deliberate choice done by me, so that I test each version bump, I've mentioned this in PR https://github.com/NixOS/nixpkgs/pull/181906 that you cherry-picked into python-updates
-- apologies, i have never read contributing guidelines, i just roughly followed what I saw from other PRs I will adjust accordingly once I read the guidelines
+  buildInputs = [
+    openssl
+  ] ++ lib.optional stdenv.isDarwin Security;
 
-Also if you can suggest better workflow for me to keep awsebcli uptodate and working, i am happy to hear any suggestions. So far I am just following master/staging/python-updates.
+  OPENSSL_NO_VENDOR = true;
 
-otherwise, thank you and good time of day to you
+  buildFeatures = [
+    "kubernetes-discovery"
+  ];
+
+  checkFeatures = [
+    "k2v"
+    "kubernetes-discovery"
+  ];
+
+  passthru = {
+    # upstream forgot to bump version
+    tests.version = testers.testVersion { package = garage; version = "0.7.0"; };
+  };
+```
