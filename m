@@ -1,42 +1,62 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/44] linux: disable NTFS_FS, enable NTFS3_LZX_XPRESS and NTFS3_FS_POSIX_ACL
-Date: Tue, 09 Aug 2022 21:02:26 +0000
-Message-ID: <185839@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/44] shutdown: Protect system from make-initrd-ng
+Date: Tue, 09 Aug 2022 21:02:27 +0000
+Message-ID: <185839.patch.a454a706b584@nixpkgs.nixlore.dev>
+In-Reply-To: <185839@nixpkgs.nixlore.dev>
+References: <185839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839/commits/a454a706b584fa5c6583ecd8071b662caaedd9ca
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Disables the old read-only NTFS driver, and enable the [recommended options](https://github.com/torvalds/linux/blob/master/fs/ntfs3/Kconfig) for the new NTFS3 driver.
-[Arch](https://github.com/archlinux/svntogit-packages/blob/packages/linux/trunk/config#L9959) and [Fedora](https://gitlab.com/cki-project/kernel-ark/-/tree/os-build/redhat/configs/fedora/generic) use the same configuration.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185839
-base-commit: 882732454c87679eb63426e0781fb70b0a3ff35c
+ .../modules/system/boot/systemd/shutdown.nix  | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd/shutdown.nix b/nixos/modules/system/boot/systemd/shutdown.nix
+index cb257dce6f04..5b190700c5d5 100644
+--- a/nixos/modules/system/boot/systemd/shutdown.nix
++++ b/nixos/modules/system/boot/systemd/shutdown.nix
+@@ -33,26 +33,30 @@ in {
+     systemd.shutdownRamfs.contents."/shutdown".source = "${config.systemd.package}/lib/systemd/systemd-shutdown";
+     systemd.shutdownRamfs.storePaths = [pkgs.runtimeShell "${pkgs.coreutils}/bin"];
+ 
++    systemd.mounts = [{
++      what = "tmpfs";
++      where = "/run/initramfs";
++      type = "tmpfs";
++    }];
++
+     systemd.services.generate-shutdown-ramfs = {
+       description = "Generate shutdown ramfs";
+       wantedBy = [ "shutdown.target" ];
+       before = [ "shutdown.target" ];
+       unitConfig = {
+         DefaultDependencies = false;
++        RequiresMountsFor = "/run/initramfs";
+         ConditionFileIsExecutable = [
+           "!/run/initramfs/shutdown"
+         ];
+       };
+ 
+-      path = [pkgs.util-linux pkgs.makeInitrdNGTool];
+-      serviceConfig.Type = "oneshot";
+-      script = ''
+-        mkdir -p /run/initramfs
+-        if ! mountpoint -q /run/initramfs; then
+-          mount -t tmpfs tmpfs /run/initramfs
+-        fi
+-        make-initrd-ng ${ramfsContents} /run/initramfs
+-      '';
++      serviceConfig = {
++        Type = "oneshot";
++        ProtectSystem = "strict";
++        ReadWritePaths = "/run/initramfs";
++        ExecStart = "${pkgs.makeInitrdNGTool}/bin/make-initrd-ng ${ramfsContents} /run/initramfs";
++      };
+     };
+   };
+ }
