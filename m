@@ -1,15 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etesync-dav: some fixes
-Date: Mon, 08 Aug 2022 21:47:17 +0000
-Message-ID: <178358.closed.1659995237@nixpkgs.nixlore.dev>
-In-Reply-To: <178358@nixpkgs.nixlore.dev>
-References: <178358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] em100: init at unstable-2022-05-02-86631c9
+Date: Tue, 09 Aug 2022 00:30:29 +0000
+Message-ID: <178213.reopened.1660005029@nixpkgs.nixlore.dev>
+In-Reply-To: <178213@nixpkgs.nixlore.dev>
+References: <178213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178358
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178213
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
