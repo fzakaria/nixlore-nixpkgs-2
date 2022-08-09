@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-hooks/separate-debug-info.sh: don't inhibit strip hook
-Date: Tue, 09 Aug 2022 06:09:16 +0000
-Message-ID: <185537.c1208954830@nixpkgs.nixlore.dev>
-In-Reply-To: <185537@nixpkgs.nixlore.dev>
-References: <185537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rsskey: init at 0.2.0
+Date: Tue, 09 Aug 2022 06:34:51 +0000
+Message-ID: <185118.rc940950590@nixpkgs.nixlore.dev>
+In-Reply-To: <185118.rc939434334@nixpkgs.nixlore.dev>
+References: <185118@nixpkgs.nixlore.dev> <185118.rc939434334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185537#issuecomment-1208954830
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185118#discussion_r940950590
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Less stripping hacks sounds like a good idea to me. I looked through the PR and didn't see any obvious issues, but haven't tested a build myself.
+> diff --git a/pkgs/development/python-modules/markdownify/default.nix b/pkgs/development/python-modules/markdownify/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-1hP5WyZJ2Lg8TEyy5sJM6ox99OB9QY+S+iWtDduwReA=";
+> +  };
+> +
+> +  nativeBuildInputs = [ flake8 ];
+> +  propagatedBuildInputs = [ beautifulsoup4 six ];
+> +  checkInputs = [ pytestCheckHook pytest ];
+
+You're right, it is.
