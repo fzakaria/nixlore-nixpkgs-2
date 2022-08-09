@@ -1,15 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Avoid hardcoding toolchains in build tools / compilers
-Date: Tue, 09 Aug 2022 06:31:33 +0000
-Message-ID: <185742.c1208969111@nixpkgs.nixlore.dev>
-In-Reply-To: <185742@nixpkgs.nixlore.dev>
-References: <185742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyipma: 3.0.0 -> 3.0.2
+Date: Tue, 09 Aug 2022 06:41:04 +0000
+Message-ID: <185737.merged.1660027264@nixpkgs.nixlore.dev>
+In-Reply-To: <185737@nixpkgs.nixlore.dev>
+References: <185737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185742#issuecomment-1208969111
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185737
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You mention in https://github.com/NixOS/nixpkgs/pull/181431#issuecomment-1208752976 you'd like a detection mechanism not specific to Nix, but I'm not sure what that would look like. For example, in the cmake case, upstream hardcodes FHS, so anything we do is going to be Nix-specific, I think. Do you maybe have an example of something that does things 'right' in this case? (Or do we just need upstream support?)
+Merged into master as ff3430f8629b7a8441047ab9da147e7d7711227d.
