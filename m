@@ -1,27 +1,15 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvpaper: init at 1.2.1
-Date: Tue, 09 Aug 2022 13:22:51 +0000
-Message-ID: <185745.rc941334376@nixpkgs.nixlore.dev>
-In-Reply-To: <185745.rc941252697@nixpkgs.nixlore.dev>
-References: <185745@nixpkgs.nixlore.dev> <185745.rc941252697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: 4.0.1 -> 4.1.0
+Date: Tue, 09 Aug 2022 13:23:52 +0000
+Message-ID: <185568.merged.1660051432@nixpkgs.nixlore.dev>
+In-Reply-To: <185568@nixpkgs.nixlore.dev>
+References: <185568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185745#discussion_r941334376
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185568
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/mpvpaper/default.nix b/pkgs/tools/wayland/mpvpaper/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    mpv
-> +  ];
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/mpvpaper \
-> +      --prefix PATH : ${lib.makeBinPath [ mpv ]}
-> +
-> +    install -Dm644 ../mpvpaper.man $out/share/man/man1/mpvpaper.1
-
-I knew there was a better way to do this, thanks! and thanks for the review as always.
+Merged into master as a27cddec63d1899a007ce2b0db17de7428716c35.
