@@ -1,42 +1,56 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gatk : init at 4.2.6.1
-Date: Tue, 09 Aug 2022 17:56:04 +0000
-Message-ID: <185819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clevis: add various packages to wrapper
+Date: Tue, 09 Aug 2022 17:56:05 +0000
+Message-ID: <185819.patch.ff03b1fed81d@nixpkgs.nixlore.dev>
+In-Reply-To: <185819@nixpkgs.nixlore.dev>
+References: <185819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185819/commits/ff03b1fed81d580b933ebf3069f3116f1a568bca
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GATK is the industry standard for genetics analysis, more precisely for
-identifying SNPs and indels in germline DNA and RNAseq data .
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185819
-base-commit: 8b00790cf527c903ea21a18a42b9d3c67fdbdfa5
+ pkgs/tools/security/clevis/default.nix | 23 +++++++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/clevis/default.nix b/pkgs/tools/security/clevis/default.nix
+index 76fe93ab679d..6cfd10347859 100644
+--- a/pkgs/tools/security/clevis/default.nix
++++ b/pkgs/tools/security/clevis/default.nix
+@@ -1,6 +1,21 @@
+-{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, asciidoc
+-, makeWrapper, jansson, jose, cryptsetup, curl, libpwquality, luksmeta
+-, coreutils, tpm2-tools
++{ lib
++, stdenv
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, asciidoc
++, makeWrapper
++, jansson
++, jose
++, cryptsetup
++, curl
++, libpwquality
++, luksmeta
++, coreutils
++, tpm2-tools
++, gnugrep
++, gnused
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -24,7 +39,7 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     # We wrap the main clevis binary entrypoint but not the sub-binaries.
+     wrapProgram $out/bin/clevis \
+-      --prefix PATH ':' "${tpm2-tools}/bin:${jose}/bin:${placeholder "out"}/bin"
++      --prefix PATH ':' "${lib.makeBinPath [tpm2-tools jose cryptsetup libpwquality luksmeta gnugrep gnused coreutils]}:${placeholder "out"}/bin"
+   '';
+ 
+   nativeBuildInputs = [ meson ninja pkg-config asciidoc makeWrapper ];
