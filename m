@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heatshrink: init at 0.4.1
-Date: Tue, 09 Aug 2022 16:59:06 +0000
-Message-ID: <183259.c1209636062@nixpkgs.nixlore.dev>
-In-Reply-To: <183259@nixpkgs.nixlore.dev>
-References: <183259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnote: 0.5.3 -> 0.5.4
+Date: Tue, 09 Aug 2022 18:16:44 +0000
+Message-ID: <183245.c1209716516@nixpkgs.nixlore.dev>
+In-Reply-To: <183245@nixpkgs.nixlore.dev>
+References: <183245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183259#issuecomment-1209636062
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183245#issuecomment-1209716516
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 183245` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1078
+  1 package built:
+
+- rnote
