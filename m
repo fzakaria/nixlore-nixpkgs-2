@@ -1,46 +1,38 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/44] asus-ec-sensors: unstable-2021-12-16 -> unstable-2022-07-10
-Date: Tue, 09 Aug 2022 21:02:34 +0000
-Message-ID: <185839.patch.dc153eaa40bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/44] nautilus-open-any-terminal: fix build
+Date: Tue, 09 Aug 2022 21:02:35 +0000
+Message-ID: <185839.patch.3b40f3c0e12b@nixpkgs.nixlore.dev>
 In-Reply-To: <185839@nixpkgs.nixlore.dev>
 References: <185839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839/commits/dc153eaa40bd4a4a0bfbdf6e48bdcc5ddddff83f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839/commits/3b40f3c0e12bdbeac7286b4b82222975ebd51fda
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/asus-ec-sensors/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/nautilus-open-any-terminal/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/asus-ec-sensors/default.nix b/pkgs/os-specific/linux/asus-ec-sensors/default.nix
-index f046ec206ab6..c80f18a78ece 100644
---- a/pkgs/os-specific/linux/asus-ec-sensors/default.nix
-+++ b/pkgs/os-specific/linux/asus-ec-sensors/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/misc/nautilus-open-any-terminal/default.nix b/pkgs/tools/misc/nautilus-open-any-terminal/default.nix
+index 5f0c41cbd400..21dd287f56ad 100644
+--- a/pkgs/tools/misc/nautilus-open-any-terminal/default.nix
++++ b/pkgs/tools/misc/nautilus-open-any-terminal/default.nix
+@@ -28,6 +28,7 @@ python3.pkgs.buildPythonPackage rec {
  
- stdenv.mkDerivation rec {
-   name = "asus-ec-sensors-${version}-${kernel.version}";
--  version = "unstable-2021-12-16";
-+  version = "unstable-2022-07-10";
- 
-   src = fetchFromGitHub {
-     owner = "zeule";
-     repo = "asus-ec-sensors";
--    rev = "3621741c4ecb93216d546942707a9c413e971787";
--    sha256 = "0akdga2854q3w0pyi0jywa6cxr32541ifz0ka1hgn6j4czk39kyn";
-+    rev = "5fbdd1461dc88fc952e02717b8120438ce5558b3";
-+    sha256 = "sha256-kBGl8i7HzdItMoM7L91OfX6y+bqDfd22WICRg0n25pI=";
-   };
- 
-   hardeningDisable = [ "pic" ];
-@@ -30,5 +30,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2;
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ nickhu ];
-+    broken = kernel.kernelOlder "5.11";
-   };
- }
+   nativeBuildInputs = [
+     glib
++    gobject-introspection
+     pkg-config
+     wrapGAppsHook
+   ];
+@@ -37,7 +38,6 @@ python3.pkgs.buildPythonPackage rec {
+     dconf
+     gnome.nautilus
+     gnome.nautilus-python
+-    gobject-introspection
+     gsettings-desktop-schemas
+     gtk3
+     python3.pkgs.pygobject3
