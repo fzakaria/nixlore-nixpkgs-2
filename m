@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aiohomekit: 1.2.5 -> 1.2.6
-Date: Tue, 09 Aug 2022 13:45:49 +0000
-Message-ID: <185788.patch.f018c33574ec@nixpkgs.nixlore.dev>
-In-Reply-To: <185788@nixpkgs.nixlore.dev>
-References: <185788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crc32c: don't install gtest
+Date: Tue, 09 Aug 2022 13:56:38 +0000
+Message-ID: <185779.c1209417401@nixpkgs.nixlore.dev>
+In-Reply-To: <185779@nixpkgs.nixlore.dev>
+References: <185779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185788/commits/f018c33574ec3d1f387c3a8adc89528d06cbbf57
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185779#issuecomment-1209417401
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiohomekit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It's been in GTest since 2018: https://github.com/google/googletest/commit/aff0379441a392d618ec87b6d55a29070e97eaf1
 
-diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
-index 8b30095e8a4d..850ab5944429 100644
---- a/pkgs/development/python-modules/aiohomekit/default.nix
-+++ b/pkgs/development/python-modules/aiohomekit/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiohomekit";
--  version = "1.2.5";
-+  version = "1.2.6";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "Jc2k";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-aZNvKrOKYfrpyteFe4iDLUqlk9n3tMGwatNrV5r8mgg=";
-+    hash = "sha256-69Lg+sw/USNrqtjk8VlsyFydu8Rz9duaoZ1d7KJ2Dfk=";
-   };
- 
-   nativeBuildInputs = [
+crc32c tries to turn this off as well, but the casing is wrong so it has no effect: https://github.com/google/crc32c/blob/main/CMakeLists.txt#L314
