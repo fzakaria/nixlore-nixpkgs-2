@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python310Packages.karton-core: 4.4.1 -> 5.0.0
-Date: Tue, 09 Aug 2022 21:05:37 +0000
-Message-ID: <185673.rc941803135@nixpkgs.nixlore.dev>
-In-Reply-To: <185673.rc941002962@nixpkgs.nixlore.dev>
-References: <185673@nixpkgs.nixlore.dev> <185673.rc941002962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.annoy: 1.17.0 -> 1.17.1
+Date: Tue, 09 Aug 2022 21:05:51 +0000
+Message-ID: <185800.r1067383717@nixpkgs.nixlore.dev>
+In-Reply-To: <185800@nixpkgs.nixlore.dev>
+References: <185800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185673#discussion_r941803135
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185800#pullrequestreview-1067383717
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/karton-core/default.nix b/pkgs/development/python-modules/karton-core/default.nix
-> @@ -8,16 +9,20 @@
-> [...]
-> -    sha256 = "sha256-smgKrFexuL0bgt/1Ikm1tpSGPJNJm7Ko68iZn3AQw5E=";
-> +    hash = "sha256-0B2u2xnrGc3iQ8B9iAQ3fcovQQCPqdFsn5evgdDwg5M=";
->    };
->  
-> -  propagatedBuildInputs = [ minio redis ];
-> +  propagatedBuildInputs = [
-> +    boto3
-> +    minio
+Approved.
 
-Was just looking for new stuff and missed to remove it.
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
