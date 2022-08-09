@@ -1,45 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pybind11: 2.9.2 -> 2.10.0
-Date: Tue, 09 Aug 2022 17:39:17 +0000
-Message-ID: <185818.patch.3bb4b724b46a@nixpkgs.nixlore.dev>
-In-Reply-To: <185818@nixpkgs.nixlore.dev>
-References: <185818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 22.1.4 -> 22.1.5
+Date: Tue, 09 Aug 2022 17:45:43 +0000
+Message-ID: <185699.c1209687129@nixpkgs.nixlore.dev>
+In-Reply-To: <185699@nixpkgs.nixlore.dev>
+References: <185699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185818/commits/3bb4b724b46a46af0fb04946b8f9d150f1c8eb4d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185699#issuecomment-1209687129
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pybind/pybind11/releases/tag/v2.10.0
----
- pkgs/development/python-modules/pybind11/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-index 9333055ccdc3..8f01ddd49adf 100644
---- a/pkgs/development/python-modules/pybind11/default.nix
-+++ b/pkgs/development/python-modules/pybind11/default.nix
-@@ -13,15 +13,19 @@
- 
- buildPythonPackage rec {
-   pname = "pybind11";
--  version = "2.9.2";
-+  version = "2.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "pybind";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-O3bkexUBa+gfiJEM6KSR8y/iVqHqlCFmz/9EghxdIpw=";
-+    hash = "sha256-/X8DZPFsNrKGbhjZ1GFOj17/NU6p4R+saCW3pLKVNeA=";
-   };
- 
-+  postPatch = ''
-+    sed -i "/^timeout/d" pyproject.toml
-+  '';
-+
-   nativeBuildInputs = [ cmake ];
- 
-   dontUseCmakeBuildDir = true;
+It sounds good to me this way.  I think we've never tested mesa for `*-darwin` beyond building stuff.
