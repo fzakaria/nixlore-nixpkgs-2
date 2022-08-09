@@ -1,55 +1,47 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "Ferdi265" <Ferdi265@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvpaper: init at 1.2.1
-Date: Tue, 09 Aug 2022 12:03:58 +0000
-Message-ID: <185745.r1066600551@nixpkgs.nixlore.dev>
-In-Reply-To: <185745@nixpkgs.nixlore.dev>
-References: <185745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipectl: 0.3.0 -> 0.4.1
+Date: Tue, 09 Aug 2022 12:20:52 +0000
+Message-ID: <185772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185745#pullrequestreview-1066600551
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185772
+X-GitHub-Login: Ferdi265
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-Binaries seems fine:
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-185745]$ ./results/mpvpaper/bin/mpvpaper
-[-] Not enough args passed
-Usage: mpvpaper [options] <output> <url|path filename>
+Update `pipectl` to 0.4.1.
 
-Example: mpvpaper -vs -o "no-audio loop" DP-2 /path/to/video
+This adds a new dependency on `scdoc` and adds a manual page for `pipectl`.
 
-Options:
---help         -h              Displays this help message
---verbose      -v              Be more verbose
---fork         -f              Forks mpvpaper so you can close the terminal
---auto-pause   -p              Automagically* pause mpv when the wallpaper is hidden
-                               This saves CPU usage, more or less, seamlessly
---auto-stop    -s              Automagically* stop mpv when the wallpaper is hidden
-                               This saves CPU/RAM usage, although more abruptly
---slideshow    -n SECS         Slideshow mode plays the next video in a playlist every ? seconds
-                               And passes mpv options "loop loop-playlist" for convenience
---layer        -l LAYER        Specifies shell surface layer to run on (background by default)
---mpv-options  -o "OPTIONS"    Forwards mpv options (Must be within quotes"")
+###### Things done
 
-* See man page for more details
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-[nix-shell:~/.cache/nixpkgs-review/pr-185745]$ ./results/mpvpaper/bin/mpvpaper-holder
-Usage: mpvpaper-holder <mpvpaper options>
-Description:
-mpvpaper-holder acts as a lean gate keeper before mpvpaper can run
+This PR obsoletes #183735 (automatic update of pipectl to latest) since that PR does not add the new depencency.
 
-It's sole purpose is to check if there is:
-Any program that is running from the stoplist file
-- Set in "~/.config/mpvpaper/stoplist"
-And if the wallpaper needs to be seen when drawn
-- Set with "-s" or "--auto-stop" mpvpaper option
-```
-Man files are also present.
+cc @Synthetica9
 
-License is right.
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185772
+base-commit: 65f39b913d0910907ea22be29f108402924644c2
