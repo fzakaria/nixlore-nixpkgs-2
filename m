@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ameba: 0.14.3 -> 1.0.1
-Date: Tue, 09 Aug 2022 00:41:54 +0000
-Message-ID: <185174.merged.1660005714@nixpkgs.nixlore.dev>
-In-Reply-To: <185174@nixpkgs.nixlore.dev>
-References: <185174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dafny: 2.3.0 -> 3.7.3
+Date: Tue, 09 Aug 2022 00:42:11 +0000
+Message-ID: <185327.c1208763337@nixpkgs.nixlore.dev>
+In-Reply-To: <185327@nixpkgs.nixlore.dev>
+References: <185327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185174
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185327#issuecomment-1208763337
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8243b319494f2d56e0bdf96133642fb86d481469.
+@layus Other than the postUnpack debugging change, I'd take it. Should I just pull it in as-is, or do you want to smooth it a bit more?
