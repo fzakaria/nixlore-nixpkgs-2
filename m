@@ -1,17 +1,22 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-mirror: 0.11.2 -> 0.12.1
-Date: Mon, 08 Aug 2022 23:59:41 +0000
-Message-ID: <185736.r1065924982@nixpkgs.nixlore.dev>
-In-Reply-To: <185736@nixpkgs.nixlore.dev>
-References: <185736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] colemak-dh: init at unstable-2022-08-07
+Date: Tue, 09 Aug 2022 00:00:23 +0000
+Message-ID: <185664.c1208740733@nixpkgs.nixlore.dev>
+In-Reply-To: <185664@nixpkgs.nixlore.dev>
+References: <185664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185736#pullrequestreview-1065924982
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185664#issuecomment-1208740733
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ryantm <ryantm@users.noreply.github.com>
+To fix the issue discussed on matrix you can do something like this:
+```
+    for k in ./console/*; do
+      substituteInPlace $k \
+        --replace 0x1002039 guillemotleft \
+        --replace 0x100203a guillemotright
+    done
+```
