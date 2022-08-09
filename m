@@ -1,27 +1,19 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: The Nu Html Checker (v.Nu)
-Date: Tue, 09 Aug 2022 21:30:33 +0000
-Message-ID: <185842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.re2: fix build
+Date: Tue, 09 Aug 2022 21:32:12 +0000
+Message-ID: <185776.r1067408558@nixpkgs.nixlore.dev>
+In-Reply-To: <185776@nixpkgs.nixlore.dev>
+References: <185776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185842
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185776#pullrequestreview-1067408558
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-> The Nu Html Checker (v.Nu) helps you [catch unintended mistakes in your HTML, CSS, and SVG](https://validator.w3.org/nu/about.html#why-validate). It enables you to [batch-check documents from the command line](https://validator.github.io/validator/#usage) and from other scripts/apps, and to [deploy your own instance of the checker as a service](https://validator.github.io/validator/#standalone) (like [validator.w3.org/nu](https://validator.w3.org/nu/)).
+WFM, x86_64 & aarch64.
 
-**Metadata**
-
-* homepage URL: https://github.com/validator/validator
-* source URL: https://github.com/validator/validator
-* license: mit
-* platforms: anything that runs Java
-
-nixpkgs already has `html5validator` (https://github.com/svenkreiss/html5validator), which bundles a vnu.jar in its own repo; it is not built from source.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/185842
+Reviewed-by: risicle <risicle@users.noreply.github.com>
