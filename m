@@ -1,15 +1,25 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lsqlite3complete: init at 0.9.5-1
-Date: Tue, 09 Aug 2022 15:45:42 +0000
-Message-ID: <185719.c1209555030@nixpkgs.nixlore.dev>
-In-Reply-To: <185719@nixpkgs.nixlore.dev>
-References: <185719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.cinemagoer: init 2022.2.11
+Date: Tue, 09 Aug 2022 15:46:25 +0000
+Message-ID: <185709.rc941512383@nixpkgs.nixlore.dev>
+In-Reply-To: <185709.rc941484209@nixpkgs.nixlore.dev>
+References: <185709@nixpkgs.nixlore.dev> <185709.rc941484209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185719#issuecomment-1209555030
-X-GitHub-Login: spencerpogo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185709#discussion_r941512383
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would that need a separate PR?
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -90,6 +90,7 @@ mapAliases ({
+>    hdlparse = throw "hdlparse has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2022-01-18
+>    hyperkitty = throw "Please use pkgs.mailmanPackages.hyperkitty"; # added 2022-04-29
+>    IMAPClient = imapclient; # added 2021-10-28
+> +  imdbpy = throw "imdbpy has been renamed to cinemagoer"; # added 2022-08-08
+
+What do you want to be done?
+1 - Revert this PR
+2 - Make new PR
+3 - Do nothing
