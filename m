@@ -1,45 +1,41 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pueue: pick up fixes to several tests
-Date: Tue, 09 Aug 2022 04:05:59 +0000
-Message-ID: <185747.patch.aeac02003ddb@nixpkgs.nixlore.dev>
-In-Reply-To: <185747@nixpkgs.nixlore.dev>
-References: <185747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] irpf: 2022-1.6 -> 2022-1.7
+Date: Tue, 09 Aug 2022 04:50:34 +0000
+Message-ID: <185748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185747/commits/aeac02003ddb9df2661f23ac50b89f5b1bdb4521
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185748
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pueue/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/pueue/default.nix b/pkgs/applications/misc/pueue/default.nix
-index 27f4afb435f8..9d2a58bea158 100644
---- a/pkgs/applications/misc/pueue/default.nix
-+++ b/pkgs/applications/misc/pueue/default.nix
-@@ -14,11 +14,11 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "Nukesor";
-     repo = "pueue";
--    rev = "v${version}";
--    hash = "sha256-xUTkjj/PdlgDEp2VMwBuRtF/9iGGiN4FZizdOdcbTag=";
-+    rev = "b0686da99806357aa7d207586f6d937fcc0d7fea";
-+    hash = "sha256-PlTDFXkRlScv1bfNJfz85PJh/yU6kChR4yVAJkPd1oo=";
-   };
- 
--  cargoSha256 = "sha256-7VdPu+9RYoj4Xfb3J6GLOji7Fqxkk+Fswi4C4q33+jk=";
-+  cargoSha256 = "sha256-I2XDifbSolS6riPJVJLuyqehcBus1T4JnRsRCvIEmjc=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -28,7 +28,6 @@ rustPlatform.buildRustPackage rec {
-   ];
- 
-   checkFlags = [
--    "--test client_tests"
-     "--skip=test_single_huge_payload"
-     "--skip=test_create_unix_socket"
-   ];
+Bump version.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185748
+base-commit: 9f15d6c3a74d2778c6e1af67947c95f100dc6fd2
