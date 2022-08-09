@@ -1,35 +1,35 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/36] SDL: add patch for CVE-2022-34568
-Date: Tue, 09 Aug 2022 08:04:02 +0000
-Message-ID: <185759.patch.b966358263e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/36] libtiff: add patch for CVE-2022-34526
+Date: Tue, 09 Aug 2022 08:04:03 +0000
+Message-ID: <185759.patch.eda117687797@nixpkgs.nixlore.dev>
 In-Reply-To: <185759@nixpkgs.nixlore.dev>
 References: <185759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185759/commits/b966358263e7823b6e9ec10fe0374e9585a6d6b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185759/commits/eda117687797c974fa21f57508f17a0501ed7f61
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eda5ea847ddf7f8cf70a1e45d15ae1805da232a3)
+(cherry picked from commit 19c5c57e72da4f3289cd216fd7b190035eea3187)
 ---
- pkgs/development/libraries/SDL/default.nix | 5 +++++
+ pkgs/development/libraries/libtiff/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
-index 059ba65b25c4..3a2a048a860e 100644
---- a/pkgs/development/libraries/SDL/default.nix
-+++ b/pkgs/development/libraries/SDL/default.nix
-@@ -104,6 +104,11 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/libsdl-org/SDL-1.2/commit/7933032ad4d57c24f2230db29f67eb7d21bb5654.patch";
-       sha256 = "1by16firaxyr0hjvn35whsgcmq6bl0nwhnpjf75grjzsw9qvwyia";
+diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+index 410447a78321..f08e815d6d73 100644
+--- a/pkgs/development/libraries/libtiff/default.nix
++++ b/pkgs/development/libraries/libtiff/default.nix
+@@ -93,6 +93,11 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.com/libtiff/libtiff/-/commit/c1ae29f9ebacd29b7c3e0c7db671af7db3584bc2.patch";
+       sha256 = "1y75c72s41pl39d5zr5pmkiyfrancllv8fbl10zvc67pg3qjq4v8";
      })
 +    (fetchpatch {
-+      name = "CVE-2022-34568.patch";
-+      url = "https://github.com/libsdl-org/SDL-1.2/commit/d7e00208738a0bc6af302723fe64908ac35b777b.patch";
-+      sha256 = "sha256-fuxXsqZW94/C8CKu9LakppCU4zHupj66O2MngQ4BO9o=";
++      name = "CVE-2022-34526.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/275735d0354e39c0ac1dc3c0db2120d6f31d1990.patch";
++      sha256 = "sha256-faKsdJjvQwNdkAKjYm4vubvZvnULt9zz4l53zBFr67s=";
 +    })
    ];
  
-   postInstall = ''
+   postPatch = ''
