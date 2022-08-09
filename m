@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/36] Merge staging-next-22.05 into staging-22.05
-Date: Tue, 09 Aug 2022 08:03:56 +0000
-Message-ID: <185759.patch.d74ac00a9068@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/36] nspr: 4.34 -> 4.34.1
+Date: Tue, 09 Aug 2022 08:03:57 +0000
+Message-ID: <185759.patch.43ce4ac12243@nixpkgs.nixlore.dev>
 In-Reply-To: <185759@nixpkgs.nixlore.dev>
 References: <185759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185759/commits/d74ac00a906813bdc813f0cb63e3b47d20a1e0ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185759/commits/43ce4ac1224312a7ae56d96b063178ae72668458
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d74ac00a906813bdc813f0cb63e3b47d20a1e0ad is a merge and has no patch of its own.]
+(cherry picked from commit 83daa6a316157ac3fde35410d82d7f7e06a6fd38)
+---
+ pkgs/development/libraries/nspr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
+index 9fec80aa56ea..20cdb8d29c05 100644
+--- a/pkgs/development/libraries/nspr/default.nix
++++ b/pkgs/development/libraries/nspr/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nspr";
+-  version = "4.34";
++  version = "4.34.1";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
+-    sha256 = "177rxcf3lglabs7sgwcvf72ww4v56qa71lc495wl13sxs4f03vxy";
++    hash = "sha256-xbg1TEi2Mrj0wZcGKBRsDgwMqPMscxXX1XNsAC4Dd08=";
+   };
+ 
+   patches = [
