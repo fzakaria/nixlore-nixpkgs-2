@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME System Monitor cannot kill a process owned by root
-Date: Tue, 09 Aug 2022 10:22:26 +0000
-Message-ID: <185764.c1209196240@nixpkgs.nixlore.dev>
-In-Reply-To: <185764@nixpkgs.nixlore.dev>
-References: <185764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: ssh-keygen fails if directory does not exist
+Date: Tue, 09 Aug 2022 10:23:16 +0000
+Message-ID: <185760.c1209197147@nixpkgs.nixlore.dev>
+In-Reply-To: <185760@nixpkgs.nixlore.dev>
+References: <185760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185764#issuecomment-1209196240
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185760#issuecomment-1209197147
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting, I opened https://github.com/NixOS/nixpkgs/pull/185765.
+You're right, I have removed the creation of `/etc/ssh`. I also tested it in a VM and it still works, as expected ;)
