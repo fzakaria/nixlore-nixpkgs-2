@@ -1,57 +1,69 @@
-From: "Akhil Indurti" <aindurti@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/44] vscode-extensions.azdavis.millet: init at 0.3.5
-Date: Tue, 09 Aug 2022 21:02:36 +0000
-Message-ID: <185839.patch.ed775257a0a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/44] python310Packages.accuweather: 0.3.0 -> 0.4.0
+Date: Tue, 09 Aug 2022 21:02:37 +0000
+Message-ID: <185839.patch.dae79f1dbba4@nixpkgs.nixlore.dev>
 In-Reply-To: <185839@nixpkgs.nixlore.dev>
 References: <185839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839/commits/ed775257a0a25041f343773d779fe43ace1cc9b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839/commits/dae79f1dbba498b6e1fb59fabcde96d26d773cce
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/default.nix     | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ .../python-modules/accuweather/default.nix         | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 5ecb1b7b3233..4572a41247e2 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -16,6 +16,7 @@
- , racket
- , clojure-lsp
- , alejandra
-+, millet
- }:
+diff --git a/pkgs/development/python-modules/accuweather/default.nix b/pkgs/development/python-modules/accuweather/default.nix
+index 618510363683..c5040b0feace 100644
+--- a/pkgs/development/python-modules/accuweather/default.nix
++++ b/pkgs/development/python-modules/accuweather/default.nix
+@@ -3,6 +3,7 @@
+ , aioresponses
+ , buildPythonPackage
+ , fetchFromGitHub
++, orjson
+ , pytest-asyncio
+ , pytest-error-for-skips
+ , pytestCheckHook
+@@ -11,14 +12,16 @@
  
- let
-@@ -311,6 +312,26 @@ let
-         };
-       };
- 
-+      azdavis.millet = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "Millet";
-+          publisher = "azdavis";
-+          version = "0.3.5";
-+          sha256 = "sha256-lQ7EMs6nsTEgP9BESMpyoZG7QVOe7DXzfg/iZr1+DCQ=";
-+        };
-+        nativeBuildInputs = [ jq moreutils ];
-+        postInstall = ''
-+          cd "$out/$installPrefix"
-+          jq '.contributes.configuration.properties."millet.server.path".default = "${millet}/bin/lang-srv"' package.json | sponge package.json
-+        '';
-+        meta = with lib; {
-+          description = "Standard ML support for VS Code";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=azdavis.millet";
-+          license = licenses.mit;
-+          maintainers = with maintainers; [ smasher164 ];
-+        };
-+      };
+ buildPythonPackage rec {
+   pname = "accuweather";
+-  version = "0.3.0";
+-  disabled = pythonOlder "3.6";
++  version = "0.4.0";
++  format = "setuptools";
 +
-       ms-python.vscode-pylance = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "vscode-pylance";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "bieniu";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-Kn2hP0mdnC4+Lk8wsTznC23CsYLYKhya+HlHox1Fo2o=";
++    hash = "sha256-NnDpSOEIqPuPLIr0Ty6yjrs9WRKyhykcdyiRPB/cHEw=";
+   };
+ 
+   postPatch = ''
+@@ -30,6 +33,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     aiohttp
++    orjson
+   ];
+ 
+   checkInputs = [
+@@ -39,7 +43,9 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "accuweather" ];
++  pythonImportsCheck = [
++    "accuweather"
++  ];
+ 
+   meta = with lib; {
+     description = "Python wrapper for getting weather data from AccuWeather servers";
