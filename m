@@ -1,70 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.django_4: 4.0.7 -> 4.1
-Date: Tue, 09 Aug 2022 16:08:00 +0000
-Message-ID: <185809.patch.ba0aeaf42907@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.django-js-asset: 2021-06-07 -> 2.0
+Date: Tue, 09 Aug 2022 16:08:01 +0000
+Message-ID: <185809.patch.b514c3ab731c@nixpkgs.nixlore.dev>
 In-Reply-To: <185809@nixpkgs.nixlore.dev>
 References: <185809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185809/commits/ba0aeaf42907151c4f2dfc8ebef092c3a10692a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185809/commits/b514c3ab731c69e07c48f2bb187e76428e861fde
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applies a patch to fix a regression in the sqlite database backend.
-
-Co-Authored-By: Florian Brandes <florian.brandes@posteo.de>
 ---
- pkgs/development/python-modules/django/4.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/django-js-asset/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index 1ab14001351e..29e45201e01a 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -6,6 +6,7 @@
- , substituteAll
- 
- # patched in
-+, fetchpatch
- , geos
- , gdal
- , withGdal ? false
-@@ -39,23 +40,32 @@
+diff --git a/pkgs/development/python-modules/django-js-asset/default.nix b/pkgs/development/python-modules/django-js-asset/default.nix
+index e7001d15a9a4..f921077934fd 100644
+--- a/pkgs/development/python-modules/django-js-asset/default.nix
++++ b/pkgs/development/python-modules/django-js-asset/default.nix
+@@ -7,14 +7,14 @@
  
  buildPythonPackage rec {
-   pname = "Django";
--  version = "4.0.7";
-+  version = "4.1";
-   format = "pyproject";
+   pname = "django-js-asset";
+-  version = "unstable-2021-06-07";
++  version = "2.0";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-nG1a02vnmOVi3cqmsXscP/LTxPUppHQytp+5ow+EdGE=";
-+    hash = "sha256-Ay+Kb8fPBczRIU5KLiHfzWojudV1xlc8rMjGeCjb5kI=";
+   src = fetchFromGitHub {
+     owner = "matthiask";
+     repo = pname;
+-    rev = "a186aa0b5721ca95da6cc032a2fb780a152f581b";
+-    sha256 = "141zxng0wwxalsi905cs8pdppy3ad717y3g4fkdxw4n3pd0fjp8r";
++    rev = "refs/tags/${version}";
++    hash = "sha256-YDOmbqB0xDBAlOSO1UBYJ8VfRjJ8Z6Hw1i24DNSrnjw=";
    };
  
--  patches = lib.optional withGdal
-+  patches = [
-+    (fetchpatch {
-+      # Fix regression in sqlite backend introduced in 4.1.
-+      # https://github.com/django/django/pull/15925
-+      url = "https://github.com/django/django/commit/c0beff21239e70cbdcc9597e5be09e505bb8f76c.patch";
-+      hash = "sha256-QE7QnfYAK74wvK8gDJ15FtQ+BCIWRQKAVvM7v1FzwlE=";
-+      excludes = [ "docs/releases/4.1.1.txt" ];
-+    })
-+  ] ++ lib.optionals withGdal [
-     (substituteAll {
-       src = ./django_4_set_geos_gdal_lib.patch;
-       geos = geos;
-       gdal = gdal;
-       extension = stdenv.hostPlatform.extensions.sharedLibrary;
--    });
-+    })
-+  ];
- 
    propagatedBuildInputs = [
-     asgiref
