@@ -1,42 +1,56 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] octoprint: 1.8.1 -> 1.8.2
-Date: Tue, 09 Aug 2022 19:22:45 +0000
-Message-ID: <185826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] octoprint: 1.8.1 -> 1.8.2
+Date: Tue, 09 Aug 2022 19:22:46 +0000
+Message-ID: <185826.patch.d6a1ddd9d064@nixpkgs.nixlore.dev>
+In-Reply-To: <185826@nixpkgs.nixlore.dev>
+References: <185826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185826/commits/d6a1ddd9d064f0ac7ec76194a3f4b5c1f1f10ccf
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update of octoprint.
-[Changelog](https://octoprint.org/blog/2022/08/09/new-release-1.8.2/?utm_source=octoprint&utm_medium=announcements&utm_content=1.8.1)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185826
-base-commit: 97dfd0e253db1488b15fadf857af410732840d08
+ pkgs/applications/misc/octoprint/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+index 259a704f6c79..ffc5e0383b91 100644
+--- a/pkgs/applications/misc/octoprint/default.nix
++++ b/pkgs/applications/misc/octoprint/default.nix
+@@ -54,14 +54,14 @@ let
+           self: super: {
+             octoprint-pisupport = self.buildPythonPackage rec {
+               pname = "OctoPrint-PiSupport";
+-              version = "2022.3.28";
++              version = "2022.6.13";
+               format = "setuptools";
+ 
+               src = fetchFromGitHub {
+                 owner = "OctoPrint";
+                 repo = "OctoPrint-PiSupport";
+                 rev = version;
+-                sha256 = "yzE/jz604nX/CHcW3aa7goH1ey8qZ7rLw31SMfNKJZM=";
++                sha256 = "sha256-3z5Btl287W3j+L+MQG8FOWt21smML0vpmu9BP48B9A0=";
+               };
+ 
+               # requires octoprint itself during tests
+@@ -74,13 +74,13 @@ let
+           self: super: {
+             octoprint = self.buildPythonPackage rec {
+               pname = "OctoPrint";
+-              version = "1.8.1";
++              version = "1.8.2";
+ 
+               src = fetchFromGitHub {
+                 owner = "OctoPrint";
+                 repo = "OctoPrint";
+                 rev = version;
+-                sha256 = "sha256-9phB9B8y3ay1Bsvf/m/E9xdl7vmQur4qbWOw9v6KFak=";
++                sha256 = "sha256-8MUKUayVFbUv5JYpssneaEmK7Q2RlleHJgQsLZQnHa8=";
+               };
+ 
+               propagatedBuildInputs = with super; [
