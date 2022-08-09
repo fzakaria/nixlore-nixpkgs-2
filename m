@@ -1,44 +1,45 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "qemu: fix build w/glibc-2.33"
-Date: Tue, 09 Aug 2022 10:53:11 +0000
-Message-ID: <185769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "qemu: fix build w/glibc-2.33"
+Date: Tue, 09 Aug 2022 10:53:12 +0000
+Message-ID: <185769.patch.ab0af3267fea@nixpkgs.nixlore.dev>
+In-Reply-To: <185769@nixpkgs.nixlore.dev>
+References: <185769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185769/commits/ab0af3267feab9fa636d65a9b3ff64ad0784af6f
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 This reverts commit 04be5ced7efb8838821a16c78af4ad91ce38fa5a.
 
 Builds fine without the change now, so presumably either Glibc, QEMU,
 or both, fixed this in the meantime.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185769
-base-commit: 2839e5c7fad06c731008884cac9325f596363432
+ pkgs/applications/virtualization/qemu/default.nix | 12 ------------
+ 1 file changed, 12 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index f9ca6b093727..bb20f2a73840 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -133,18 +133,6 @@ stdenv.mkDerivation rec {
+     # Otherwise tries to ensure /var/run exists.
+     sed -i "/install_subdir('run', install_dir: get_option('localstatedir'))/d" \
+         qga/meson.build
+-
+-    # glibc 2.33 compat fix: if `has_statx = true` is set, `tools/virtiofsd/passthrough_ll.c` will
+-    # rely on `stx_mnt_id`[1] which is not part of glibc's `statx`-struct definition.
+-    #
+-    # `has_statx` will be set to `true` if a simple C program which uses a few `statx`
+-    # consts & struct fields successfully compiles. It seems as this only builds on glibc-2.33
+-    # since most likely[2] and because of that, the problematic code-path will be used.
+-    #
+-    # [1] https://github.com/torvalds/linux/commit/fa2fcf4f1df1559a0a4ee0f46915b496cc2ebf60#diff-64bab5a0a3fcb55e1a6ad77b1dfab89d2c9c71a770a07ecf44e6b82aae76a03a
+-    # [2] https://sourceware.org/git/?p=glibc.git;a=blobdiff;f=io/bits/statx-generic.h;h=c34697e3c1fd79cddd60db294302e461ed8db6e2;hp=7a09e94be2abb92d2df612090c132e686a24d764;hb=88a2cf6c4bab6e94a65e9c0db8813709372e9180;hpb=c4e4b2e149705559d28b16a9b47ba2f6142d6a6c
+-    substituteInPlace meson.build \
+-      --replace 'has_statx = cc.links(statx_test)' 'has_statx = false'
+   '';
+ 
+   preConfigure = ''
