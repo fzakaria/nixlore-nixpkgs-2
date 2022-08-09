@@ -1,27 +1,15 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvpaper: init at 1.2.1
-Date: Tue, 09 Aug 2022 21:10:12 +0000
-Message-ID: <185745.rc941806466@nixpkgs.nixlore.dev>
-In-Reply-To: <185745.rc941252697@nixpkgs.nixlore.dev>
-References: <185745@nixpkgs.nixlore.dev> <185745.rc941252697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/44] linux: disable NTFS_FS, enable NTFS3_LZX_XPRESS and NTFS3_FS_POSIX_ACL
+Date: Tue, 09 Aug 2022 21:12:54 +0000
+Message-ID: <185839.c1209901869@nixpkgs.nixlore.dev>
+In-Reply-To: <185839@nixpkgs.nixlore.dev>
+References: <185839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185745#discussion_r941806466
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839#issuecomment-1209901869
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/mpvpaper/default.nix b/pkgs/tools/wayland/mpvpaper/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    mpv
-> +  ];
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/mpvpaper \
-> +      --prefix PATH : ${lib.makeBinPath [ mpv ]}
-> +
-> +    install -Dm644 ../mpvpaper.man $out/share/man/man1/mpvpaper.1
-
-Done! with the help of @PedroHLC
+Please target the `staging` branch.
