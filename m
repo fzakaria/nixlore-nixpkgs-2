@@ -1,22 +1,15 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] colemak-dh: init at unstable-2022-08-07
+Subject: Re: [PATCH 0/1] wl-mirror: 0.11.2 -> 0.12.1
 Date: Tue, 09 Aug 2022 00:00:23 +0000
-Message-ID: <185664.c1208740733@nixpkgs.nixlore.dev>
-In-Reply-To: <185664@nixpkgs.nixlore.dev>
-References: <185664@nixpkgs.nixlore.dev>
+Message-ID: <185736.c1208740730@nixpkgs.nixlore.dev>
+In-Reply-To: <185736@nixpkgs.nixlore.dev>
+References: <185736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185664#issuecomment-1208740733
-X-GitHub-Login: gravndal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185736#issuecomment-1208740730
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To fix the issue discussed on matrix you can do something like this:
-```
-    for k in ./console/*; do
-      substituteInPlace $k \
-        --replace 0x1002039 guillemotleft \
-        --replace 0x100203a guillemotright
-    done
-```
+@Ferdi265  totally fine to make duplicates! :heart:
