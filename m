@@ -1,19 +1,23 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-zfs-exporter: init at 2.2.5
-Date: Tue, 09 Aug 2022 11:14:37 +0000
-Message-ID: <185666.c1209245700@nixpkgs.nixlore.dev>
-In-Reply-To: <185666@nixpkgs.nixlore.dev>
-References: <185666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: fix build on darwin
+Date: Tue, 09 Aug 2022 11:14:56 +0000
+Message-ID: <185714.rc941211387@nixpkgs.nixlore.dev>
+In-Reply-To: <185714.rc941209069@nixpkgs.nixlore.dev>
+References: <185714@nixpkgs.nixlore.dev> <185714.rc941209069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185666#issuecomment-1209245700
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185714#discussion_r941211387
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185666` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
+> @@ -28,6 +28,10 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-pqj1LwRdOK2CUu3hYIsogQIXxWzShDuKEbDTbtWkgnQ=";
+>    };
+>  
+> +  patches = [
+> +    ./fix-build-on-darwin.patch
 
-  1 package built:
-
-- prometheus-zfs-exporter
+I think I'll send the patch upstream and create a new PR for libproxy in nixpkgs later today, since Midori is crashing on macOS...
