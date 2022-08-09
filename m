@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] armcord: init at 3.0.7
-Date: Tue, 09 Aug 2022 16:56:47 +0000
-Message-ID: <185749.c1209633963@nixpkgs.nixlore.dev>
-In-Reply-To: <185749@nixpkgs.nixlore.dev>
-References: <185749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lsqlite3complete: init at 0.9.5-1
+Date: Tue, 09 Aug 2022 16:59:04 +0000
+Message-ID: <185719.c1209636019@nixpkgs.nixlore.dev>
+In-Reply-To: <185719@nixpkgs.nixlore.dev>
+References: <185719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185749#issuecomment-1209633963
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185719#issuecomment-1209636019
+X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, not a fan of the giant let-block. Could this be structured more like most derivations, rather than putting the whole thing in a let-block?
-
-Also, welcome!
+I don't know how to run luarocks from a local checkout
