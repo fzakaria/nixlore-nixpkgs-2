@@ -1,168 +1,43 @@
-From: "Winston R. Milling" <Winston@Milli.ng>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] armcord: init at 3.0.7
-Date: Tue, 09 Aug 2022 04:52:43 +0000
-Message-ID: <185749.patch.7768df2d2ad7@nixpkgs.nixlore.dev>
-In-Reply-To: <185749@nixpkgs.nixlore.dev>
-References: <185749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sysbench: add macOS support
+Date: Tue, 09 Aug 2022 04:55:03 +0000
+Message-ID: <185750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185749/commits/7768df2d2ad751fa36003396985993a1fcb0ddab
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185750
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/armcord/default.nix    | 129 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 131 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/armcord/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/armcord/default.nix b/pkgs/applications/networking/instant-messengers/armcord/default.nix
-new file mode 100644
-index 000000000000..6f6a6e0b337e
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/armcord/default.nix
-@@ -0,0 +1,129 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, autoPatchelfHook
-+, dpkg
-+, makeWrapper
-+, alsa-lib
-+, at-spi2-atk
-+, at-spi2-core
-+, atk
-+, cairo
-+, cups
-+, dbus
-+, expat
-+, ffmpeg
-+, fontconfig
-+, freetype
-+, gdk-pixbuf
-+, glib
-+, gtk3
-+, libappindicator-gtk3
-+, libdbusmenu
-+, libdrm
-+, libnotify
-+, libpulseaudio
-+, libsecret
-+, libuuid
-+, libxkbcommon
-+, mesa
-+, nss
-+, pango
-+, systemd
-+, xdg-utils
-+, xorg
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "armcord";
-+  version = "3.0.7";
-+
-+  src = let
-+    base = "https://github.com/ArmCord/ArmCord/releases/download";
-+  in {
-+    x86_64-linux = fetchurl {
-+      url = "${base}/v${version}/ArmCord_${version}_amd64.deb";
-+      sha256 = "b2a583e6abbc6e5dc3f7370a33f21fc4e7963c6cbe7555e954156c77e9577261";
-+    };
-+    aarch64-linux = fetchurl {
-+      url = "${base}/v${version}/ArmCord_${version}_arm64.deb";
-+      sha256 = "8c32a14ab8e5bdf865a6523cb4b5cec8f3f870b95f99be9661a4dd0df33aae1d";
-+    };
-+  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+
-+  nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    at-spi2-atk
-+    at-spi2-core
-+    atk
-+    cairo
-+    cups
-+    dbus
-+    expat
-+    ffmpeg
-+    fontconfig
-+    freetype
-+    gdk-pixbuf
-+    glib
-+    gtk3
-+    pango
-+    systemd
-+    mesa # for libgbm
-+    nss
-+    libuuid
-+    libdrm
-+    libnotify
-+    libsecret
-+    libpulseaudio
-+    libxkbcommon
-+    libappindicator-gtk3
-+    xorg.libX11
-+    xorg.libxcb
-+    xorg.libXcomposite
-+    xorg.libXcursor
-+    xorg.libXdamage
-+    xorg.libXext
-+    xorg.libXfixes
-+    xorg.libXi
-+    xorg.libXrandr
-+    xorg.libXrender
-+    xorg.libXScrnSaver
-+    xorg.libxshmfence
-+    xorg.libXtst
-+  ];
-+
-+  sourceRoot = ".";
-+  unpackCmd = "dpkg-deb -x $src .";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/bin"
-+    cp -R "opt" "$out"
-+    cp -R "usr/share" "$out/share"
-+    chmod -R g-w "$out"
-+
-+    # Wrap the startup command
-+    makeWrapper $out/opt/ArmCord/armcord $out/bin/armcord \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}" \
-+      --prefix PATH : ${lib.makeBinPath [ xdg-utils ]} \
-+      "''${gappsWrapperArgs[@]}"
-+
-+    # Fix desktop link
-+    substituteInPlace $out/share/applications/armcord.desktop \
-+      --replace /opt/ArmCord/ $out/bin/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Lightweight, alternative desktop client for Discord";
-+    homepage = "https://github.com/ArmCord/ArmCord";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    license = licenses.osl3;
-+    maintainers = with maintainers; [ wrmilling ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 08b85f5721d1..6fd5e42b01ac 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26046,6 +26046,8 @@ with pkgs;
-   };
- 
- 
-+  armcord = callPackage ../applications/networking/instant-messengers/armcord { };
-+
-   aumix = callPackage ../applications/audio/aumix {
-     gtkGUI = false;
-   };
+Fix `sysbench` on macOS by:
+  - gating the `libaio` dep on Linux
+  - using the nixpkg for `luajit` instead of the bundled one (which [fails to build on aarch64 macOS](https://github.com/akopytov/sysbench/issues/416))
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185750
+base-commit: d34f728c2fc35481a6259e1ad86154db151b63e5
