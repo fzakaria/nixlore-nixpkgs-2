@@ -1,15 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bats: Add library support
-Date: Tue, 09 Aug 2022 16:23:00 +0000
-Message-ID: <185694.c1209599913@nixpkgs.nixlore.dev>
-In-Reply-To: <185694@nixpkgs.nixlore.dev>
-References: <185694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.c-ares: fix CMake shim
+Date: Tue, 09 Aug 2022 16:25:08 +0000
+Message-ID: <185777.c1209602133@nixpkgs.nixlore.dev>
+In-Reply-To: <185777@nixpkgs.nixlore.dev>
+References: <185777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185694#issuecomment-1209599913
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185777#issuecomment-1209602133
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I always forget about `passAsFile`. Need to make myself use it a few times so it'll stick. :)
+Maybe @mweinelt or @risicle, since you guys merged changes to this file in the past?
