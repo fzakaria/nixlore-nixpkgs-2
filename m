@@ -1,20 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/36] staging-next-22.05 - iteration 7 - 2022-08-09
-Date: Tue, 09 Aug 2022 08:03:46 +0000
-Message-ID: <185759@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/36] python310Packages.setuptools-scm: fix cross compile of dependents
+Date: Tue, 09 Aug 2022 08:03:47 +0000
+Message-ID: <185759.patch.c4e5eee372a9@nixpkgs.nixlore.dev>
+In-Reply-To: <185759@nixpkgs.nixlore.dev>
+References: <185759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185759/commits/c4e5eee372a9d4c8f2b8d478e9a9c6cf304243d7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- documentation: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-next-branch
-- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-22.05
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-22.05/unstable#tabs-constituents
-- previous staging-next-22.05 PR: https://github.com/NixOS/nixpkgs/pull/184513
+Packages depending on setuptools-scm need the setuptools module at
+build time. Add setuptools to the propagatedBuildInputs so this is
+guaranteed. This fixes cross compile of the dependent packages.
 
+(cherry picked from commit 77e6eda9b237561d8e3da020e20c84d17d4aaf27)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185759
-base-commit: 8619c55eff6199b3f0bdbb3e21d965b67f790906
+ pkgs/development/python-modules/setuptools-scm/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/setuptools-scm/default.nix b/pkgs/development/python-modules/setuptools-scm/default.nix
+index c175cfb4c609..5fa082d82210 100644
+--- a/pkgs/development/python-modules/setuptools-scm/default.nix
++++ b/pkgs/development/python-modules/setuptools-scm/default.nix
+@@ -3,6 +3,7 @@
+ , fetchPypi
+ , packaging
+ , tomli
++, setuptools
+ , lib
+ }:
+ 
+@@ -19,6 +20,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     packaging
+     tomli
++    setuptools
+   ];
+ 
+   pythonImportsCheck = [
