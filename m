@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hysteria: init at 1.1.0
-Date: Mon, 08 Aug 2022 21:48:49 +0000
-Message-ID: <184591.merged.1659995329@nixpkgs.nixlore.dev>
-In-Reply-To: <184591@nixpkgs.nixlore.dev>
-References: <184591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deluge: 2.0.5 -> 2.1.1
+Date: Tue, 09 Aug 2022 00:42:19 +0000
+Message-ID: <184682.c1208763416@nixpkgs.nixlore.dev>
+In-Reply-To: <184682@nixpkgs.nixlore.dev>
+References: <184682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184591
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184682#issuecomment-1208763416
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9c23ac3077207de0118299dd3cc8ab98b225baf.
+Any concerns @ebzzry or @domenkozar ?
