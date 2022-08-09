@@ -1,23 +1,47 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `cc <file> -o /dev/null` fails on aarch64-darwin
-Date: Mon, 08 Aug 2022 11:10:16 +0000
-Message-ID: <154203.c1207985745@nixpkgs.nixlore.dev>
-In-Reply-To: <154203@nixpkgs.nixlore.dev>
-References: <154203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] modelio: init at 5.1.0
+Date: Tue, 09 Aug 2022 17:10:53 +0000
+Message-ID: <154188.c1209646987@nixpkgs.nixlore.dev>
+In-Reply-To: <154188@nixpkgs.nixlore.dev>
+References: <154188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154203#issuecomment-1207985745
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154188#issuecomment-1209646987
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found this issue while trying a cctools upgrade myself. The PR for that is here: https://github.com/NixOS/nixpkgs/pull/185656
+```
+14:06:36.842 DEBUG m.a.propertyview - PropertyView panel extension: id=org.modelio.propertyview.panels.fragment.properties 'Model'
+14:06:36.856 DEBUG m.a.propertyview - PropertyView panel extension: id=org.modelio.propertyview.panels.panel2 'Element'
+14:06:36.875 DEBUG m.a.propertyview - PropertyView panel extension: id=org.modelio.propertyview.panels.panel3 'Notes and constraints'
+14:06:37.107 ERROR LogService       - Unhandled exception caught by SWT: org.eclipse.swt.SWTError: No more handles because no underlying browser available.
+   SWT on GTK 2.x detected. It is reccomended to use SWT on GTK 3.x and Webkit2 API.
 
-> 1. The less-hacky way to fix this is probably updating cctools-port, since it looks like they've made progress on signing (especially the now-merged https://github.com/tpoechtrager/cctools-port/pull/114)
+14:06:37.119 DEBUG LogService       - No more handles because no underlying browser available.
+   SWT on GTK 2.x detected. It is reccomended to use SWT on GTK 3.x and Webkit2 API.
 
-Unfortunately, this change causes segfaults when using `strip` on non-binaries, which Nix does a lot. So the upgrade I did is up to the commit right before it. I didn't attempt a fix, only left a comment there.
+org.eclipse.swt.SWTError: No more handles because no underlying browser available.
+   SWT on GTK 2.x detected. It is reccomended to use SWT on GTK 3.x and Webkit2 API.
 
-> 4. Andrew has some WIP towards this end already, visible in https://github.com/NixOS/nixpkgs/compare/master...thefloweringash:cctools-update
+	at org.eclipse.swt.SWT.error(SWT.java:4621)
+14:06:39.098 DEBUG LogService       - script engine : python 2.7 (jython 2.7.0)
+14:07:52.351 INFO  LogService       - Opening project configurator
+14:07:55.674 ERROR LogService       - Unhandled exception caught by SWT: org.eclipse.swt.SWTError: No more handles because no underlying browser available.
+   SWT on GTK 2.x detected. It is reccomended to use SWT on GTK 3.x and Webkit2 API.
 
-I read over this before starting. Would've saved some time. 🤦‍♂️ Good thing we ended up doing much of the same.
+14:07:55.688 DEBUG LogService       - No more handles because no underlying browser available.
+   SWT on GTK 2.x detected. It is reccomended to use SWT on GTK 3.x and Webkit2 API.
+
+org.eclipse.swt.SWTError: No more handles because no underlying browser available.
+   SWT on GTK 2.x detected. It is reccomended to use SWT on GTK 3.x and Webkit2 API.
+
+	at org.eclipse.swt.SWT.error(SWT.java:4621)
+```
+
+https://github.com/ModelioOpenSource/Modelio/issues/16
+https://github.com/ModelioOpenSource/Modelio/issues/11#issuecomment-765397450
+
+https://igorfortes.com/index.php/2020/05/25/solucao-para-erro-gtk-3-issues-with-swt-no-pentaho-no-linux-xubuntu/
+https://hdscorp.force.com/Community/s/question/0D52S00007z8hSbSAI/pdi-spoon-throws-error-with-xubuntu-ubuntu-2004no-more-handles-because-no-underlying-browser-available-swt-on-gtk-2x-detected-it-is-reccomended-to-use-swt-on-gtk-3x-and-webkit2-api
