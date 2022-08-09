@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difftastic: 0.31.0 -> 0.32.0
-Date: Tue, 09 Aug 2022 22:07:36 +0000
-Message-ID: <185746.merged.1660082856@nixpkgs.nixlore.dev>
-In-Reply-To: <185746@nixpkgs.nixlore.dev>
-References: <185746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/44] linux: disable NTFS_FS, enable NTFS3_LZX_XPRESS and NTFS3_FS_POSIX_ACL
+Date: Tue, 09 Aug 2022 22:16:09 +0000
+Message-ID: <185839.c1209946445@nixpkgs.nixlore.dev>
+In-Reply-To: <185839@nixpkgs.nixlore.dev>
+References: <185839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185746
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839#issuecomment-1209946445
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdd62cecb434702b9614957e24be54c63c7ad0f3.
+> Please target the `staging` branch.
+
+You don't need staging for changes to the kernel.
