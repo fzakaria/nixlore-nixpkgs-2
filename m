@@ -1,27 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsStatic.rapidjson: fix build
-Date: Tue, 09 Aug 2022 20:58:24 +0000
-Message-ID: <185812.rc941796673@nixpkgs.nixlore.dev>
-In-Reply-To: <185812.patch.9f980dee7f3a@nixpkgs.nixlore.dev>
-References: <185812@nixpkgs.nixlore.dev> <185812.patch.9f980dee7f3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/sssd: Add secrets handling (patch originally from @yayayayaka)
+Date: Tue, 09 Aug 2022 20:58:32 +0000
+Message-ID: <185803.rc941797085@nixpkgs.nixlore.dev>
+In-Reply-To: <185803.rc941779228@nixpkgs.nixlore.dev>
+References: <185803@nixpkgs.nixlore.dev> <185803.rc941779228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185812#discussion_r941796673
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185803#discussion_r941797085
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rapidjson/default.nix b/pkgs/development/libraries/rapidjson/default.nix
-> @@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
->  
->    cmakeFlags = [
->      "-DGTEST_SOURCE_DIR=${gtest.dev}/include"
-> +  ] ++ lib.optionals stdenv.hostPlatform.isStatic [
-> +    "-DRAPIDJSON_BUILD_TESTS=OFF"
+> diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
+> @@ -60,22 +88,28 @@ in {
+> [...]
+>            mkdir -p /var/lib/sss/{pubconf,db,mc,pipes,gpo_cache,secrets} /var/lib/sss/pipes/private /var/lib/sss/pubconf/krb5.include.d
+> -          ${pkgs.sssd}/bin/sssd -D
+> +          ${pkgs.sssd}/bin/sssd -D -c ${settingsFile}
+>          '';
+>          serviceConfig = {
+>            Type = "forking";
+>            PIDFile = "/run/sssd.pid";
+> +          StateDirectory = baseNameOf dataDir;
 
-I'd suggest doing `doCheck = !stdenv.hostPlatform.isStatic;` down there :point_down: and making this
-
-```
-] ++ lib.optionals doCheck [
-```
+`dataDir` is hardcoded and not an option.
