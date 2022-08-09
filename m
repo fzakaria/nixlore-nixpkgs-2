@@ -1,23 +1,39 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] armcord: init at 3.0.7
-Date: Tue, 09 Aug 2022 17:21:41 +0000
-Message-ID: <185749.c1209657243@nixpkgs.nixlore.dev>
-In-Reply-To: <185749@nixpkgs.nixlore.dev>
-References: <185749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] just: 1.3.0 -> 1.4.0
+Date: Tue, 09 Aug 2022 17:22:00 +0000
+Message-ID: <185817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185749#issuecomment-1209657243
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185817
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, not a fan of the giant let-block. Could this be structured more like most derivations, rather than putting the whole thing in a let-block?
+https://github.com/casey/just/blob/master/CHANGELOG.md#140---2022-8-08
 
-I modeled it after the [slack](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/instant-messengers/slack/default.nix) client with the assumption that I would add darwin support in the future (just don't currently have an environment to test it, so I was not comfortable submitting it).
+###### Things done
 
-If that is not a good enough reason to keep it the way it is now, I am happy to modify it and add whatever paradigm is needed to support darwin in the future. 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> Also, welcome!
-
-Thanks!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185817
+base-commit: 2f69e982ace00128c0641c368aee171cb56fb13e
