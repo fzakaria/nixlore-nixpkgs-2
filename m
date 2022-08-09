@@ -1,40 +1,27 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwupd: drop unnecessary GTK dependency
-Date: Tue, 09 Aug 2022 13:17:00 +0000
-Message-ID: <185783.patch.c34ba8b04487@nixpkgs.nixlore.dev>
-In-Reply-To: <185783@nixpkgs.nixlore.dev>
-References: <185783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvpaper: init at 1.2.1
+Date: Tue, 09 Aug 2022 13:22:51 +0000
+Message-ID: <185745.rc941334376@nixpkgs.nixlore.dev>
+In-Reply-To: <185745.rc941252697@nixpkgs.nixlore.dev>
+References: <185745@nixpkgs.nixlore.dev> <185745.rc941252697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185783/commits/c34ba8b04487ebc925851ec63478ab0174fc1c04
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185745#discussion_r941334376
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/firmware/fwupd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/wayland/mpvpaper/default.nix b/pkgs/tools/wayland/mpvpaper/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    mpv
+> +  ];
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/mpvpaper \
+> +      --prefix PATH : ${lib.makeBinPath [ mpv ]}
+> +
+> +    install -Dm644 ../mpvpaper.man $out/share/man/man1/mpvpaper.1
 
-diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-index ce6dc1a1b27c..541bef93a8a3 100644
---- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
-+++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-@@ -29,7 +29,7 @@
- , gnutls
- , protobufc
- , python3
--, wrapGAppsHook
-+, wrapGAppsNoGuiHook
- , json-glib
- , bash-completion
- , shared-mime-info
-@@ -159,7 +159,7 @@ let
-       gnutls
-       protobufc # for protoc
-       python
--      wrapGAppsHook
-+      wrapGAppsNoGuiHook
-       vala
-     ];
- 
+I knew there was a better way to do this, thanks! and thanks for the review as always.
