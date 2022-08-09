@@ -1,41 +1,92 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc-arm-embedded-11: init at 11.3.rel1
-Date: Tue, 09 Aug 2022 15:10:26 +0000
-Message-ID: <185798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc-arm-embedded-11: init at 11.3.rel1
+Date: Tue, 09 Aug 2022 15:10:27 +0000
+Message-ID: <185798.patch.b336a98f7320@nixpkgs.nixlore.dev>
+In-Reply-To: <185798@nixpkgs.nixlore.dev>
+References: <185798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185798/commits/b336a98f7320077f9dcd8fccb4560f5be43906ff
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- new release
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185798
-base-commit: b054a9e540529ff2adbaa2fa44733dd5aeb3925d
+ .../compilers/gcc-arm-embedded/11/default.nix | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/compilers/gcc-arm-embedded/11/default.nix
+
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/11/default.nix b/pkgs/development/compilers/gcc-arm-embedded/11/default.nix
+new file mode 100644
+index 000000000000..1e7e1c307c7c
+--- /dev/null
++++ b/pkgs/development/compilers/gcc-arm-embedded/11/default.nix
+@@ -0,0 +1,54 @@
++{ lib
++, stdenv
++, fetchurl
++, ncurses5
++, python38
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gcc-arm-embedded";
++  version = "11.3.rel1";
++
++  platform = {
++    aarch64-darwin = "darwin-x86_64";  # use intel binaries via rosetta
++    aarch64-linux = "aarch64";
++    x86_64-darwin = "darwin-x86_64";
++    x86_64-linux  = "x86_64";
++  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++
++  src = fetchurl {
++    url = "https://developer.arm.com/-/media/Files/downloads/gnu/${version}/binrel/arm-gnu-toolchain-${version}-${platform}-arm-none-eabi.tar.xz";
++    sha256 = {
++      aarch64-darwin = "1kr9kd9p2xk84fa99zf3gz5lkww2i9spqkjigjwakfkzbva56qw2";
++      aarch64-linux = "0pmm5r0k5mxd5drbn2s8a7qkm8c4fi8j5y31c70yrp0qs08kqwbc";
++      x86_64-darwin = "1kr9kd9p2xk84fa99zf3gz5lkww2i9spqkjigjwakfkzbva56qw2";
++      x86_64-linux  = "08b1w1zmj4z80k59zmlc1bf34lg8d7z65fwvp5ir2pb1d1zxh86l";
++    }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++  };
++
++  dontConfigure = true;
++  dontBuild = true;
++  dontPatchELF = true;
++  dontStrip = true;
++
++  installPhase = ''
++    mkdir -p $out
++    cp -r * $out
++  '';
++
++  preFixup = ''
++    find $out -type f | while read f; do
++      patchelf "$f" > /dev/null 2>&1 || continue
++      patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) "$f" || true
++      patchelf --set-rpath ${lib.makeLibraryPath [ "$out" stdenv.cc.cc ncurses5 python38 ]} "$f" || true
++    done
++  '';
++
++  meta = with lib; {
++    description = "Pre-built GNU toolchain from ARM Cortex-M & Cortex-R processors";
++    homepage = "https://developer.arm.com/open-source/gnu-toolchain/gnu-rm";
++    license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
++    maintainers = with maintainers; [ prusnak ];
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3134f300a7be..760c395415a3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13464,6 +13464,7 @@ with pkgs;
+   gcc-arm-embedded-8 = callPackage ../development/compilers/gcc-arm-embedded/8 {};
+   gcc-arm-embedded-9 = callPackage ../development/compilers/gcc-arm-embedded/9 {};
+   gcc-arm-embedded-10 = callPackage ../development/compilers/gcc-arm-embedded/10 {};
++  gcc-arm-embedded-11 = callPackage ../development/compilers/gcc-arm-embedded/11 {};
+   gcc-arm-embedded = gcc-arm-embedded-10;
+ 
+   # Has to match the default gcc so that there are no linking errors when
