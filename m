@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoctor-with-extensions: add Java dependency
-Date: Tue, 09 Aug 2022 17:03:03 +0000
-Message-ID: <185816.c1209639638@nixpkgs.nixlore.dev>
-In-Reply-To: <185816@nixpkgs.nixlore.dev>
-References: <185816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage: 0.7.0 -> 0.7.3
+Date: Tue, 09 Aug 2022 17:06:56 +0000
+Message-ID: <185770.r1067085421@nixpkgs.nixlore.dev>
+In-Reply-To: <185770@nixpkgs.nixlore.dev>
+References: <185770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185816#issuecomment-1209639638
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185770#pullrequestreview-1067085421
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/howto-use-asciidoctor-with-ditaa/20852/2
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
