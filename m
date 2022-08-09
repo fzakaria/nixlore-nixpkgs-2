@@ -1,41 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pybind11: 2.9.2 -> 2.10.0
-Date: Tue, 09 Aug 2022 17:39:16 +0000
-Message-ID: <185818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pybind11: 2.9.2 -> 2.10.0
+Date: Tue, 09 Aug 2022 17:39:17 +0000
+Message-ID: <185818.patch.3bb4b724b46a@nixpkgs.nixlore.dev>
+In-Reply-To: <185818@nixpkgs.nixlore.dev>
+References: <185818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185818/commits/3bb4b724b46a46af0fb04946b8f9d150f1c8eb4d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 https://github.com/pybind/pybind11/releases/tag/v2.10.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185818
-base-commit: 2dd0c9979651f6a4d50bafb7b0bd38e7a1ba5c66
+ pkgs/development/python-modules/pybind11/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
+index 9333055ccdc3..8f01ddd49adf 100644
+--- a/pkgs/development/python-modules/pybind11/default.nix
++++ b/pkgs/development/python-modules/pybind11/default.nix
+@@ -13,15 +13,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "pybind11";
+-  version = "2.9.2";
++  version = "2.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pybind";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-O3bkexUBa+gfiJEM6KSR8y/iVqHqlCFmz/9EghxdIpw=";
++    hash = "sha256-/X8DZPFsNrKGbhjZ1GFOj17/NU6p4R+saCW3pLKVNeA=";
+   };
+ 
++  postPatch = ''
++    sed -i "/^timeout/d" pyproject.toml
++  '';
++
+   nativeBuildInputs = [ cmake ];
+ 
+   dontUseCmakeBuildDir = true;
