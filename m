@@ -1,42 +1,53 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crc32c: don't install gtest
-Date: Tue, 09 Aug 2022 13:06:49 +0000
-Message-ID: <185779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crc32c: don't install gtest
+Date: Tue, 09 Aug 2022 13:06:50 +0000
+Message-ID: <185779.patch.cd99b5425766@nixpkgs.nixlore.dev>
+In-Reply-To: <185779@nixpkgs.nixlore.dev>
+References: <185779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185779/commits/cd99b54257664ffadf09f9605f230821c45ea270
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The desired behavior can be controlled with a configuration option instead of manually cleaning the output afterwards.
-This is a prerequisite for bumping google-cloud-cpp because the headers weren't removed and will cause conflicts for packages that depend on both gtest and crc32c.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The desired behavior can be controlled with a configuration option
+instead of manually cleaning the output afterwards.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185779
-base-commit: 65f39b913d0910907ea22be29f108402924644c2
+ pkgs/development/libraries/crc32c/default.nix | 14 +-------------
+ 1 file changed, 1 insertion(+), 13 deletions(-)
+
+diff --git a/pkgs/development/libraries/crc32c/default.nix b/pkgs/development/libraries/crc32c/default.nix
+index 2ba0c4e65b8b..8790840c4c1d 100644
+--- a/pkgs/development/libraries/crc32c/default.nix
++++ b/pkgs/development/libraries/crc32c/default.nix
+@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
+     "-DCRC32C_BUILD_TESTS=1"
+     "-DCRC32C_BUILD_BENCHMARKS=0"
+     "-DCRC32C_USE_GLOG=0"
++    "-DINSTALL_GTEST=0"
+     "-DBUILD_SHARED_LIBS=${if staticOnly then "0" else "1"}"
+   ];
+ 
+@@ -42,20 +43,7 @@ stdenv.mkDerivation rec {
+     runHook postInstallCheck
+   '';
+ 
+-  postInstallCheck = ''
+-    # without removing these libraries, dependents will look for
+-    # libgtest/libgmock etc here, which can result in link time errors
+-    rm $out/lib/libg*
+-  '';
+-
+   postFixup = ''
+-    # dependents shouldn't be able to find gtest libraries as dependencies of
+-    # this package
+-    rm -r $out/lib/pkgconfig
+-
+-    # remove GTest cmake config files
+-    rm -r $out/lib/cmake/GTest
+-
+     # fix bogus include paths
+     for f in $(find $out/lib/cmake -name '*.cmake'); do
+       substituteInPlace "$f" --replace "\''${_IMPORT_PREFIX}/$out/include" "\''${_IMPORT_PREFIX}/include"
