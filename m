@@ -1,42 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/44] python310Packages.werkzeug: add moto, sentry-sdk to passthru.tests
-Date: Tue, 09 Aug 2022 21:02:52 +0000
-Message-ID: <185839.patch.98877ad91cc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/44] Merge pull request #188397 from SuperSandro2000/python-passthru-tests
+Date: Tue, 09 Aug 2022 21:02:53 +0000
+Message-ID: <185839.patch.a593beeaa8f2@nixpkgs.nixlore.dev>
 In-Reply-To: <185839@nixpkgs.nixlore.dev>
 References: <185839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839/commits/98877ad91cc99b634aa8b9d5a619b7476a5d6f4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185839/commits/a593beeaa8f23cbda9ef4d84d1a06104206aadbe
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/werkzeug/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
-index aaaecc6098fa..b77c4cf20df8 100644
---- a/pkgs/development/python-modules/werkzeug/default.nix
-+++ b/pkgs/development/python-modules/werkzeug/default.nix
-@@ -9,6 +9,8 @@
- , pytest-timeout
- , pytest-xprocess
- , pytestCheckHook
-+# for passthru.tests
-+, moto, sentry-sdk
- }:
- 
- buildPythonPackage rec {
-@@ -53,6 +55,10 @@ buildPythonPackage rec {
-     "-m 'not filterwarnings'"
-   ];
- 
-+  passthru.tests = {
-+    inherit moto sentry-sdk;
-+  };
-+
-   meta = with lib; {
-     homepage = "https://palletsprojects.com/p/werkzeug/";
-     description = "The comprehensive WSGI web application library";
+[nixlore: commit a593beeaa8f23cbda9ef4d84d1a06104206aadbe is a merge and has no patch of its own.]
