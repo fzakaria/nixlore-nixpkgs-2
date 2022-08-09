@@ -1,19 +1,15 @@
-From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.3.0.1 WIP
-Date: Tue, 09 Aug 2022 17:27:05 +0000
-Message-ID: <185420.c1209662102@nixpkgs.nixlore.dev>
-In-Reply-To: <185420@nixpkgs.nixlore.dev>
-References: <185420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: replace Net::DBus with busctl
+Date: Tue, 09 Aug 2022 18:28:49 +0000
+Message-ID: <185067.merged.1660069729@nixpkgs.nixlore.dev>
+In-Reply-To: <185067@nixpkgs.nixlore.dev>
+References: <185067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185420#issuecomment-1209662102
-X-GitHub-Login: FedX-sudo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185067
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am unable to get this to build on my system due to the following error: 
-```
-error: Function called without required argument "libadwaita-beta" at /home/fedx/Code/nixpkgs/pkgs/applications/audio/zrythm/default.nix:59
-``` 
-Do you plan on packaging libadwaita-beta as well, or including that as a dependency in the nix build file?
+Merged into master as 1120326a5b224189863b1f40d2b6ab6cdc8eeb54.
