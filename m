@@ -1,31 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: Throw better function-in-list error
-Date: Tue, 09 Aug 2022 21:17:19 +0000
-Message-ID: <185827.rc941811596@nixpkgs.nixlore.dev>
-In-Reply-To: <185827.rc941752973@nixpkgs.nixlore.dev>
-References: <185827@nixpkgs.nixlore.dev> <185827.rc941752973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlc: 1.14.0 -> 1.15.0
+Date: Tue, 09 Aug 2022 21:17:58 +0000
+Message-ID: <185753.rc941812025@nixpkgs.nixlore.dev>
+In-Reply-To: <185753.patch.5e3486c15c26@nixpkgs.nixlore.dev>
+References: <185753@nixpkgs.nixlore.dev> <185753.patch.5e3486c15c26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185827#discussion_r941811596
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185753#discussion_r941812025
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -782,11 +783,22 @@ rec {
+> diff --git a/pkgs/development/tools/database/sqlc/default.nix b/pkgs/development/tools/database/sqlc/default.nix
+> @@ -11,18 +11,18 @@ buildGoModule {
 > [...]
-> +
-> +    # internal, unstable interface, only used locally
-> +    _mergedValueWithContext = parentTypeName:
->        if isDefined then
->          if all (def: type.check def.value) defsFinal then type.merge loc defsFinal
->          else let allInvalid = filter (def: ! type.check def.value) defsFinal;
-> -        in throw "A definition for option `${showOption loc}' is not of type `${type.description}'. Definition values:${showDefs allInvalid}"
-> +        in if parentTypeName == "listOf" && type.name != "functionTo" && any (def: isFunction def.value) defsFinal
+>      rev    = "v${version}";
+> -    sha256 = "sha256-+JkNuN5Hv1g1+UpJEBZpf7QV/3A85IVzMa5cfeRSQRo=";
+> +    sha256 = "sha256-Ufa5A+lsFSyxe7s0DbLhWW298Y1yaSCazMjGBryyMYY=";
+>    };
+>  
+>    proxyVendor = true;
+> -  vendorSha256 = "sha256-QG/pIsK8krBaO5IDgln10jpCnlw3XC8sIYyzuwYjTs0=";
+> +  vendorSha256 = "sha256-KatF4epCzyQCoAGk1verjAYNrFcmcLiVyDI2542Vm3k=";
 
-> `any (def: isFunction def.value) defsFinal`
-> 
-> I suppose you'd only have to check `allInvalid`?
-
-Ah yes
+```suggestion
+  vendorHash = "sha256-KatF4epCzyQCoAGk1verjAYNrFcmcLiVyDI2542Vm3k=";
+```
