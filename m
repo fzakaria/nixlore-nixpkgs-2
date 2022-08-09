@@ -1,19 +1,39 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uade & bencodetools: renames, tests & bumps
-Date: Tue, 09 Aug 2022 12:38:37 +0000
-Message-ID: <184036.c1209328372@nixpkgs.nixlore.dev>
-In-Reply-To: <184036@nixpkgs.nixlore.dev>
-References: <184036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peertube: 4.2.1 -> 4.2.2
+Date: Tue, 09 Aug 2022 13:38:07 +0000
+Message-ID: <184003.rc941352331@nixpkgs.nixlore.dev>
+In-Reply-To: <184003.patch.0b98d77ff50b@nixpkgs.nixlore.dev>
+References: <184003@nixpkgs.nixlore.dev> <184003.patch.0b98d77ff50b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184036#issuecomment-1209328372
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184003#discussion_r941352331
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> not accustomed to the tool and implications of what the patch is doing
+> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+> @@ -411,7 +411,9 @@ in {
+>          EOF
+>          ln -sf ${cfg.package}/config/default.yaml /var/lib/peertube/config/default.yaml
+>          ln -sf ${configFile} /var/lib/peertube/config/production.json
+> -        npm start
+> +        # Fails start when unable to write cache directory https://github.com/npm/cli/issues/4996
+> +        npm cache clean --cache /var/cache/peertube/.npm --force
+> +        npm start --cache /var/cache/peertube/.npm
 
-The gist is that the library has its final path set as its "please look for me here" name, the test binary uses that name when it links against it and running the test causes a library lookup error because the library hasn't been installed yet.
-
-I've moved the tests from the `checkPhase` to the `installCheckPhase` like [some](https://github.com/NixOS/nixpkgs/blob/350fd0044447ae8712392c6b212a18bdf2433e71/pkgs/development/libraries/libconfuse/default.nix#L24-L26) [other](https://github.com/NixOS/nixpkgs/blob/350fd0044447ae8712392c6b212a18bdf2433e71/pkgs/development/libraries/givaro/default.nix#L32-L36) [packages](https://github.com/NixOS/nixpkgs/blob/350fd0044447ae8712392c6b212a18bdf2433e71/pkgs/development/libraries/libcommuni/default.nix#L32-L36) that need to deal with this Darwin peculiarity, I hope that's better.
+would you mind checking whether setting `npm_config_cache` works? 
+```diff
+diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+index 2fb05209c5c8..e0092a679be4 100644
+--- a/nixos/modules/services/web-apps/peertube.nix
++++ b/nixos/modules/services/web-apps/peertube.nix
+@@ -13,6 +13,7 @@ let
+     NODE_EXTRA_CA_CERTS = "/etc/ssl/certs/ca-certificates.crt";
+     NPM_CONFIG_PREFIX = cfg.package;
+     HOME = cfg.package;
++    npm_config_cache = "/var/cache/peertube/.npm";
+   };
+ 
+   systemCallsList = [ "@cpu-emulation" "@debug" "@keyring" "@ipc" "@memlock" "@mount" "@obsolete" "@privileged" "@setuid" ];
+```
