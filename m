@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xcbuild: various improvements
-Date: Wed, 10 Aug 2022 22:36:44 +0000
-Message-ID: <185969.c1211353345@nixpkgs.nixlore.dev>
-In-Reply-To: <185969@nixpkgs.nixlore.dev>
-References: <185969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: fix build on darwin
+Date: Wed, 10 Aug 2022 22:40:24 +0000
+Message-ID: <185714.rc942963112@nixpkgs.nixlore.dev>
+In-Reply-To: <185714.patch.6c181fcbd07f@nixpkgs.nixlore.dev>
+References: <185714@nixpkgs.nixlore.dev> <185714.patch.6c181fcbd07f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185969#issuecomment-1211353345
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185714#discussion_r942963112
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Almost 17000 rebuilds across both darwin platforms, this should go to staging.
+> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+> @@ -195,30 +223,26 @@ stdenv.mkDerivation rec {
+> [...]
+> +    "-DENABLE_JOURNALD_LOG=OFF"
+>      "-DENABLE_QUARTZ_TARGET=ON"
+> -    "-DENABLE_VIDEO=ON"
+> -    "-DENABLE_WEBGL=OFF"
+> -    "-DENABLE_WEB_AUDIO=OFF"
+>      "-DENABLE_X11_TARGET=OFF"
+> -    "-DUSE_APPLE_ICU=OFF"
+> +    "-DUSE_APPLE_ICU=OFF" # recommended, see 220081
+
+Can you use full URLs? It is less annoying that way.
