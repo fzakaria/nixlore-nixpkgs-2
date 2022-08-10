@@ -1,66 +1,40 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xcbuild: reject invalid xcrun sdk name
-Date: Wed, 10 Aug 2022 19:53:50 +0000
-Message-ID: <185969.patch.285e986ecf0f@nixpkgs.nixlore.dev>
-In-Reply-To: <185969@nixpkgs.nixlore.dev>
-References: <185969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.databases: 0.6.0 -> 0.6.1
+Date: Wed, 10 Aug 2022 19:54:07 +0000
+Message-ID: <185970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185969/commits/285e986ecf0fe141547f33568a14c2a0979b7e99
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185970
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/xcbuild/wrapper.nix | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+###### Description of changes
+https://github.com/encode/databases/releases/tag/0.6.1
 
-diff --git a/pkgs/development/tools/xcbuild/wrapper.nix b/pkgs/development/tools/xcbuild/wrapper.nix
-index 490e1af11b1f..cefda47cb5be 100644
---- a/pkgs/development/tools/xcbuild/wrapper.nix
-+++ b/pkgs/development/tools/xcbuild/wrapper.nix
-@@ -1,4 +1,4 @@
--{ stdenv, makeWrapper, writeText, writeShellScriptBin, runCommand
-+{ lib, stdenv, makeWrapper, writeText, writeShellScriptBin, runCommand
- , CoreServices, ImageIO, CoreGraphics
- , runtimeShell, callPackage
- , xcodePlatform ? stdenv.targetPlatform.xcodePlatform or "MacOSX"
-@@ -9,6 +9,7 @@ let
- 
-   toolchainName = "com.apple.dt.toolchain.XcodeDefault";
-   sdkName = "${xcodePlatform}${sdkVer}";
-+  xcrunSdkName = lib.toLower xcodePlatform;
- 
-   # TODO: expose MACOSX_DEPLOYMENT_TARGET in nix so we can use it here.
-   sdkBuildVersion = "17E189";
-@@ -51,6 +52,21 @@ done
-   '';
- 
-   xcrun = writeShellScriptBin "xcrun" ''
-+args=( "$@" )
-+
-+# If an SDK was requested, check that it matches.
-+for ((i = 0; i < ''${#args[@]}; i++)); do
-+  case "''${args[i]}" in
-+    --sdk | -sdk)
-+      i=$((i + 1))
-+      if [[ "''${args[i]}" != '${xcrunSdkName}' ]]; then
-+        echo >&2 "xcodebuild: error: SDK \"''${args[i]}\" cannot be located."
-+        exit 1
-+      fi
-+      ;;
-+  esac
-+done
-+
- while [ $# -gt 0 ]; do
-    case "$1" in
-          --sdk | -sdk) shift ;;
-@@ -74,6 +90,7 @@ while [ $# -gt 0 ]; do
-     esac
-     shift
- done
-+
- if ! [[ -z "$@" ]]; then
-    exec "$@"
- fi
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185970
+base-commit: 56c932c50ec529155ca33ea986cc64967a4c8f56
