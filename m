@@ -1,40 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vtuan10" <vtuan10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.sphinx-autodoc-typehints: 1.19.1 -> 1.19.2
-Date: Wed, 10 Aug 2022 11:15:03 +0000
-Message-ID: <185886.patch.fc5ade9c4c0d@nixpkgs.nixlore.dev>
-In-Reply-To: <185886@nixpkgs.nixlore.dev>
-References: <185886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/klipper: add OOMScoreAdjust -999
+Date: Wed, 10 Aug 2022 11:18:54 +0000
+Message-ID: <185880.r1068105000@nixpkgs.nixlore.dev>
+In-Reply-To: <185880@nixpkgs.nixlore.dev>
+References: <185880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185886/commits/fc5ade9c4c0d102471fc0a746b5dc2ffd1a8e929
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185880#pullrequestreview-1068105000
+X-GitHub-Login: vtuan10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinx-autodoc-typehints/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-index 199788976ef7..85f6366f0f07 100644
---- a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-+++ b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-@@ -8,7 +8,7 @@
- 
- let
-   pname = "sphinx-autodoc-typehints";
--  version = "1.19.1";
-+  version = "1.19.2";
- in
- 
- buildPythonPackage {
-@@ -20,7 +20,7 @@ buildPythonPackage {
-   src = fetchPypi {
-     pname = "sphinx_autodoc_typehints";
-     inherit version;
--    hash = "sha256-bIQdtV4Om+BIP/OWKiFStg55MG9CiNjE5+hqyESGpeo=";
-+    hash = "sha256-hy+y17PXlIJsKONu32c56TVJSRRH3KvrB8WIVen5FN4=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: vtuan10 <vtuan10@users.noreply.github.com>
