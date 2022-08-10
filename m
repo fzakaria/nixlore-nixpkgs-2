@@ -1,40 +1,59 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.yappi: 1.3.5 -> 1.3.6
-Date: Wed, 10 Aug 2022 20:09:25 +0000
-Message-ID: <185978.patch.f18b3437bdde@nixpkgs.nixlore.dev>
-In-Reply-To: <185978@nixpkgs.nixlore.dev>
-References: <185978@nixpkgs.nixlore.dev>
+Subject: $HOME/.profile isn't read by X11 display managers
+Date: Wed, 10 Aug 2022 20:12:08 +0000
+Message-ID: <185979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185978/commits/f18b3437bdde4baf827b317235d31a014482ebe4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185979
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yappi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/yappi/default.nix b/pkgs/development/python-modules/yappi/default.nix
-index 2763055a0eb1..ed60315a8b11 100644
---- a/pkgs/development/python-modules/yappi/default.nix
-+++ b/pkgs/development/python-modules/yappi/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "yappi";
--  version = "1.3.5";
-+  version = "1.3.6";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "sumerc";
-     repo = pname;
-     rev = version;
--    hash = "sha256-XxUAYrDQAY7fD9yTSmoRUmWJEs+L6KSQ0/bIVf/o9ag=";
-+    hash = "sha256-MfvaLWw7EhfzFx4aZdRWvQVOOcvZ1Mt7EgxyB2nDB2c=";
-   };
- 
-   patches = [
+When coming from another distro, the environment of the sessions started by the X11 display managers aren't similar. This can lead to some custom programs not working, especially those that depend on environment variables e.g `PYTHONPATH`, `PATH`, or whatever else these custom programs depend on.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. set an environment variable in `$HOME/.profile` e.g `MY_ENVIRONMENT=hello`
+2. Make an application shortcut on the desktop with the command `echo $MY_ENVIRONMENT > /tmp/environment`
+3. Log out and login
+4. Execute the application short
+5. Open `/tmp/environment`
+
+### Expected behavior
+
+`/tmp/environment` should contain `hello`
+
+### Screenshots
+
+![image](https://user-images.githubusercontent.com/2829538/184009986-bc3ef8b7-55f9-49c2-b143-c829c9d488d1.png)
+
+
+### Additional context
+
+nixOS has an undocumented and non-standard `$HOME/.xprofile` that is sources in [`xsession-wrapper`](https://github.com/NixOS/nixpkgs/blame/6b13dd0e9e7e0097bf796394386f0e88c33b172e/nixos/modules/services/x11/display-managers/default.nix#L40) which took me days to find before understanding why `$HOME/.profile` wasn't being loaded.
+
+It would be great to not have to dig through code to find out a bout `.xprofile`, but it would be even better to just use a standard file (namely `.profile`) instead of the aforementioned undocumented and non-standard `.xprofile`.
+
+### Notify maintainers
+
+@vcunat @pSub (who was the earliest author I could find for `$HOME/.xprofile` https://github.com/NixOS/nixpkgs/commit/badb4753e48b80b95bf9688b6fff153a92ec48c3)
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.59, NixOS, 22.05 (Quokka), 22.05.2340.490f6174c03`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/185979
