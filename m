@@ -1,17 +1,20 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prusa-slicer: build failure since staging-next 2022-07-29
-Date: Wed, 10 Aug 2022 06:06:30 +0000
-Message-ID: <185808.c1210202029@nixpkgs.nixlore.dev>
-In-Reply-To: <185808@nixpkgs.nixlore.dev>
-References: <185808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nixos/geoclue2: wait for network to be up when wifi provider is enabled
+Date: Wed, 10 Aug 2022 06:20:33 +0000
+Message-ID: <185863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185808#issuecomment-1210202029
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185863
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added the build tools for the reverted commit (https://github.com/NixOS/nixpkgs/commit/a0ebaa74318ec9a9e3cdb561c1b4ecce79e0054c and https://github.com/NixOS/nixpkgs/commit/e682dd84cff5d2420fcc0a40508557477f6cc9d3 reverted) to my cachix cache, as it needs a complete rebuild otherwise. See https://github.com/Moredread/nixpkgs/tree/prusa-slicer-staging-revert for the matching nixpkgs tree.
+Bot-based backport to `release-22.05`, triggered by a label in #185301.
 
-https://app.cachix.org/cache/moredread#pull describes how to use the cache.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185863
+base-commit: 1a149dc7c2bb0f5a796d2565dcd3881cd02e8447
