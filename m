@@ -1,39 +1,52 @@
-From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monetdb: 11.43.9 -> 11.43.15
-Date: Wed, 10 Aug 2022 19:10:28 +0000
-Message-ID: <185958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monetdb: 11.43.9 -> 11.45.7
+Date: Wed, 10 Aug 2022 19:10:29 +0000
+Message-ID: <185958.patch.40221c726503@nixpkgs.nixlore.dev>
+In-Reply-To: <185958@nixpkgs.nixlore.dev>
+References: <185958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185958/commits/40221c726503689f4b3ea375dc1e85132442f714
 X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185958
-base-commit: dbed7c274f7f2c0bfa398809c2a78f475535229d
+ pkgs/servers/sql/monetdb/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/monetdb/default.nix b/pkgs/servers/sql/monetdb/default.nix
+index a4d0787cbfed..1f5c4a10d4b1 100644
+--- a/pkgs/servers/sql/monetdb/default.nix
++++ b/pkgs/servers/sql/monetdb/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "monetdb";
+-  version = "11.43.21";
++  version = "11.45.7";
+ 
+   src = fetchurl {
+     url = "https://dev.monetdb.org/downloads/sources/archive/MonetDB-${version}.tar.bz2";
+-    sha256 = "sha256-1JfwRMpsEbK+HELwp5BFDkJoJ2yIgHwWvwhGfeaBGsA=";
++    sha256 = "sha256-hIfi8YfZIExgv+z3YAxvkX8MiiGmOjB+/OryUoRPmDI=";
+   };
+ 
+   postPatch = ''
+@@ -18,7 +18,14 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postInstall = ''
+-    rm $out/bin/monetdb_mtest.sh
++    rm $out/bin/monetdb_mtest.sh \
++      $out/bin/mktest.py \
++      $out/bin/sqlsample.php \
++      $out/bin/sqllogictest.py \
++      $out/bin/Mz.py \
++      $out/bin/Mtest.py \
++      $out/bin/sqlsample.pl \
++      $out/bin/malsample.pl
+   '';
+ 
+   nativeBuildInputs = [ cmake python3 ];
