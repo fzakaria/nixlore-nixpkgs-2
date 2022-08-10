@@ -1,13 +1,13 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "afnanenayet" <afnanenayet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] diffsitter: init at 0.7.1
-Date: Tue, 09 Aug 2022 10:00:29 +0000
-Message-ID: <130835.rc941145905@nixpkgs.nixlore.dev>
-In-Reply-To: <130835.patch.0c8ace38c233@nixpkgs.nixlore.dev>
-References: <130835@nixpkgs.nixlore.dev> <130835.patch.0c8ace38c233@nixpkgs.nixlore.dev>
+Date: Wed, 10 Aug 2022 13:14:09 +0000
+Message-ID: <130835.rc942435768@nixpkgs.nixlore.dev>
+In-Reply-To: <130835.rc941145905@nixpkgs.nixlore.dev>
+References: <130835@nixpkgs.nixlore.dev> <130835.rc941145905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#discussion_r941145905
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#discussion_r942435768
+X-GitHub-Login: afnanenayet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  libPath = withPlugins (_: tree-sitter.allGrammars);
 
-diffsitter has [a list of supported languages](https://github.com/afnanenayet/diffsitter#summary), perhaps it is best to default to only the supported languages
-
-i think it would be easier to just linkFarm from `tree-sitter.builtGrammars` or `tree-sitter-grammars` so we don't need stuff like `getName` or `removeSuffix`
+I don't think it really matters, the list of supported languages is just a list of tree-sitter grammars I vendored, but there's nothing language specific in the code after running the parser. All that matters is that you're linking a  compatible dynamic library.
