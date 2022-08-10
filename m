@@ -1,22 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bioperl: init at 1.7.8
-Date: Wed, 10 Aug 2022 00:11:00 +0000
-Message-ID: <185691.r1067507366@nixpkgs.nixlore.dev>
-In-Reply-To: <185691@nixpkgs.nixlore.dev>
-References: <185691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_lqx: 5.18.16-lqx1 -> 5.18.16-lqx2
+Date: Wed, 10 Aug 2022 00:13:02 +0000
+Message-ID: <185846.r1067514224@nixpkgs.nixlore.dev>
+In-Reply-To: <185846@nixpkgs.nixlore.dev>
+References: <185846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185691#pullrequestreview-1067507366
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185846#pullrequestreview-1067514224
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Hi there, and thanks for submitting the PR!
-
-A couple of things:
-- Change the commit name to `perlPackages.BioPerl: init at 1.7.8` to reflect the attribute name
-- Please either squash so all changes are in one commit, or provide one commit per perlPackage added.
-- .. and some more comments below
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
