@@ -1,63 +1,27 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: 8.2.5172 -> 9.0.0115, fix CVE-2022-25{22,71,8{0,1},98}
-Date: Wed, 10 Aug 2022 08:27:26 +0000
-Message-ID: <185873.patch.52b416ab5a1b@nixpkgs.nixlore.dev>
-In-Reply-To: <185873@nixpkgs.nixlore.dev>
-References: <185873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/sssd: Add secrets handling (patch originally from @yayayayaka)
+Date: Wed, 10 Aug 2022 08:27:57 +0000
+Message-ID: <185803.rc942169683@nixpkgs.nixlore.dev>
+In-Reply-To: <185803.rc941778573@nixpkgs.nixlore.dev>
+References: <185803@nixpkgs.nixlore.dev> <185803.rc941778573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185873/commits/52b416ab5a1b596429f7187a2e8088864d2eb77d
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185803#discussion_r942169683
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security advisories:
-* https://nvd.nist.gov/vuln/detail/CVE-2022-2522
-* https://nvd.nist.gov/vuln/detail/CVE-2022-2571
-* https://nvd.nist.gov/vuln/detail/CVE-2022-2580
-* https://nvd.nist.gov/vuln/detail/CVE-2022-2581
-* https://nvd.nist.gov/vuln/detail/CVE-2022-2598
+> diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
+> @@ -60,22 +88,28 @@ in {
+> [...]
+> -          ${pkgs.sssd}/bin/sssd -D
+> +          ${pkgs.sssd}/bin/sssd -D -c ${settingsFile}
+>          '';
+>          serviceConfig = {
+>            Type = "forking";
+>            PIDFile = "/run/sssd.pid";
+> +          StateDirectory = baseNameOf dataDir;
+> +          EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
 
-I'm well-aware that this sounds like quite a big change, but:
-
-* Each commit is a new release and a concept like release branches
-  doesn't exist, so we cannot expect this to be fixed for 8.x.
-
-* The commit which is tagged as 9.0.0000[1] isn't a breaking change, but
-  states:
-
-  >  release version 9.0
-  >
-  > Problem:    About time to release Vim 9.0.
-  > Solution:   Update the version number everywhere.
-
-  In other words, the big changes happened before. In fact, 8.2.5172 is
-  the commit right before 9.0 and because 9.0 isn't a breaking commit,
-  but only contains a changed release note, we technically have vim9
-  already on 22.05.
-
-[1] https://github.com/vim/vim/commit/eb49041875118be5fe60f07750c7c86cb26dccef
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index a47dd56ea076..70993d2ccb96 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "8.2.5172";
-+  version = "9.0.0115";
- 
-   src = fetchFromGitHub {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    sha256 = "sha256-ycp9K7IpXBFLE9DV9/iQ+N1H7EMD/tP/KGv2VOXoDvE=";
-+    sha256 = "sha256-McotjgjN+ze1jdaAxkdJGTqIIIuOlHENriHdMrYSf5w=";
-   };
- 
-   enableParallelBuilding = true;
+I see @ ExecStartPre.
