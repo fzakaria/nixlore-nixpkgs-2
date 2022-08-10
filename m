@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 22.1.4 -> 22.1.5
-Date: Wed, 10 Aug 2022 16:35:14 +0000
-Message-ID: <185699.c1210967800@nixpkgs.nixlore.dev>
-In-Reply-To: <185699@nixpkgs.nixlore.dev>
-References: <185699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages:django_4: 4.0.7 -> 4.1
+Date: Wed, 10 Aug 2022 16:43:26 +0000
+Message-ID: <185809.rc942678909@nixpkgs.nixlore.dev>
+In-Reply-To: <185809.patch.ba0aeaf42907@nixpkgs.nixlore.dev>
+References: <185809@nixpkgs.nixlore.dev> <185809.patch.ba0aeaf42907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185699#issuecomment-1210967800
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185809#discussion_r942678909
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra doesn't test much relevant things, and `staging` branch normally isn't built (immediately).  But getting further, into the the next `staging-next` iteration will create binaries and allow easier testing by people.  Either way, patch bumps like this one shouldn't be problematic.
+> diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
+> @@ -39,23 +39,26 @@
+> [...]
+>      (substituteAll {
+>        src = ./django_4_set_geos_gdal_lib.patch;
+>        geos = geos;
+>        gdal = gdal;
+>        extension = stdenv.hostPlatform.extensions.sharedLibrary;
+> -    });
+> +    }))
+> +     ./django_4_sqlite.patch
+
+Is this a modified patch or can we use fetchpatch instead? Possibly with `excludes`?
