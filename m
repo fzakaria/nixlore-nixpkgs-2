@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heatshrink: init at 0.4.1
-Date: Wed, 10 Aug 2022 12:47:01 +0000
-Message-ID: <183259.merged.1660135621@nixpkgs.nixlore.dev>
-In-Reply-To: <183259@nixpkgs.nixlore.dev>
-References: <183259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heatseeker: 1.7.1 -> 1.7.2
+Date: Wed, 10 Aug 2022 14:26:17 +0000
+Message-ID: <183342.r1068385621@nixpkgs.nixlore.dev>
+In-Reply-To: <183342@nixpkgs.nixlore.dev>
+References: <183342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183259
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183342#pullrequestreview-1068385621
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 800e17f25caddf3de1185fcb1dc1370a38ea704f.
+Approved.
+
+Reviewed-by: michaelpj <michaelpj@users.noreply.github.com>
