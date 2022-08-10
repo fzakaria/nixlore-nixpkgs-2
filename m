@@ -1,31 +1,44 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/geoclue2: wait for network to be up when wifi provider is enabled
-Date: Wed, 10 Aug 2022 06:20:34 +0000
-Message-ID: <185863.patch.c7ac7ad859da@nixpkgs.nixlore.dev>
-In-Reply-To: <185863@nixpkgs.nixlore.dev>
-References: <185863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Cinnamon updates 2022-08-10
+Date: Wed, 10 Aug 2022 06:25:06 +0000
+Message-ID: <185864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185863/commits/c7ac7ad859dab0196bf43419a00ffd0f9f56edd0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185864
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ee0b8a7eaa96a0b4462870c2367aa96121d565bf)
----
- nixos/modules/services/desktops/geoclue2.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
-index 60a34dd65631..c46767ff1a0b 100644
---- a/nixos/modules/services/desktops/geoclue2.nix
-+++ b/nixos/modules/services/desktops/geoclue2.nix
-@@ -216,6 +216,7 @@ in
-         # we can't be part of a system service, and the agent should
-         # be okay with the main service coming and going
-         wantedBy = [ "default.target" ];
-+        after = lib.optionals cfg.enableWifi [ "network-online.target" ];
-         unitConfig.ConditionUser = "!@system";
-         serviceConfig = {
-           Type = "exec";
+I will probably add myself as maintainer after some PRs. I try to make sure this is up-to-date when possible so we don't review too much stuff when doing real mass update like #181918.
+
+Closes https://github.com/bobby285271/what-changed/issues/3
+Closes #186065
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185864
+base-commit: 4bd7ee8870cdac9ebc12bb5ce2431875b2bf481c
