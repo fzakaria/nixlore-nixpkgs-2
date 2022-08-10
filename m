@@ -1,17 +1,21 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.18 -> 0.0.19
-Date: Wed, 10 Aug 2022 21:32:57 +0000
-Message-ID: <185953.c1211299607@nixpkgs.nixlore.dev>
-In-Reply-To: <185953@nixpkgs.nixlore.dev>
-References: <185953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.yappi: 1.3.5 -> 1.3.6
+Date: Wed, 10 Aug 2022 21:33:04 +0000
+Message-ID: <185978.c1211299723@nixpkgs.nixlore.dev>
+In-Reply-To: <185978@nixpkgs.nixlore.dev>
+References: <185978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185953#issuecomment-1211299607
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185978#issuecomment-1211299723
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How'd you learn of this one? =D
+Result of `nixpkgs-review pr 185978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't remember how I stumbled upon the issue but I got it from https://github.com/snapcrafters/discord/issues/105#issuecomment-849165614, it's been pinned in one of my servers' linux channel ever since :wink:.
+  3 packages built:
+
+- python310Packages.yappi
+- python39Packages.yappi
+- tribler
