@@ -1,38 +1,41 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "AngryAnt" <AngryAnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] himitsu, himitsu-firefox: update parameter
-Date: Wed, 10 Aug 2022 08:25:19 +0000
-Message-ID: <185871.patch.38972a4cf08d@nixpkgs.nixlore.dev>
-In-Reply-To: <185871@nixpkgs.nixlore.dev>
-References: <185871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] avalonia-ilspy: fix copyDesktopItems use missing from initial review
+Date: Wed, 10 Aug 2022 08:26:20 +0000
+Message-ID: <185872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185871/commits/38972a4cf08d9ad681063fadcd544681c21afdf6
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185872
+X-GitHub-Login: AngryAnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ce134dcd035b..c9f897a550f0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2533,9 +2533,13 @@ with pkgs;
- 
-   hime = callPackage ../tools/inputmethods/hime {};
- 
--  himitsu = callPackage ../tools/security/himitsu { };
-+  himitsu = callPackage ../tools/security/himitsu {
-+    inherit (harePackages) hare;
-+  };
- 
--  himitsu-firefox = callPackage ../tools/security/himitsu-firefox { };
-+  himitsu-firefox = callPackage ../tools/security/himitsu-firefox {
-+    inherit (harePackages) hare;
-+  };
- 
-   hinit = haskell.lib.compose.justStaticExecutables haskellPackages.hinit;
- 
+When initially contributed, this package was in review moved to copyDesktopItems. During that I missed that the added use of this was incomplete. This change adds the missing line which sees the desktop item actually copied into place.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/185872
+base-commit: 99de3d93f8c0f16c7a237cef34b9509b676fce5c
