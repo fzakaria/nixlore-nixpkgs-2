@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package https://github.com/dlvhdr/gh-dash
-Date: Wed, 10 Aug 2022 18:54:07 +0000
-Message-ID: <176381.closed.1660157647@nixpkgs.nixlore.dev>
-In-Reply-To: <176381@nixpkgs.nixlore.dev>
-References: <176381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] perl: 5.34.1 -> 5.36.0, perldevel: 5.35.9 -> 5.37.0, perl-cross: 31dac3e2 -> c8760457
+Date: Wed, 10 Aug 2022 22:34:41 +0000
+Message-ID: <176320.c1211351866@nixpkgs.nixlore.dev>
+In-Reply-To: <176320@nixpkgs.nixlore.dev>
+References: <176320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176381
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176320#issuecomment-1211351866
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ah, tricky! will give @ajs124 's fix a shot.
