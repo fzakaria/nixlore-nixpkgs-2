@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnote: 0.5.3 -> 0.5.4
-Date: Wed, 10 Aug 2022 09:11:40 +0000
-Message-ID: <183245.merged.1660122700@nixpkgs.nixlore.dev>
-In-Reply-To: <183245@nixpkgs.nixlore.dev>
-References: <183245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heatshrink: init at 0.4.1
+Date: Wed, 10 Aug 2022 12:47:01 +0000
+Message-ID: <183259.merged.1660135621@nixpkgs.nixlore.dev>
+In-Reply-To: <183259@nixpkgs.nixlore.dev>
+References: <183259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183245
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183259
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 603568edcab1e4b9b9d68b791406b58717697d55.
+Merged into master as 800e17f25caddf3de1185fcb1dc1370a38ea704f.
