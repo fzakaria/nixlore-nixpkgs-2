@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitter module: update option from `services.redis.enable` to `services.redis.servers.nitter`
-Date: Wed, 10 Aug 2022 07:14:05 +0000
-Message-ID: <185629.c1210258661@nixpkgs.nixlore.dev>
-In-Reply-To: <185629@nixpkgs.nixlore.dev>
-References: <185629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fixup awsebcli: update botocore to match nixpkgs
+Date: Wed, 10 Aug 2022 07:16:47 +0000
+Message-ID: <185768.c1210261363@nixpkgs.nixlore.dev>
+In-Reply-To: <185768@nixpkgs.nixlore.dev>
+References: <185768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185629#issuecomment-1210258661
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185768#issuecomment-1210261363
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@mweinelt I have adjusted version requirement to match upcoming release from upstream
+https://github.com/aws/aws-elastic-beanstalk-cli/blob/master/requirements.txt
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1080
+I've also adjusted the commit message to ( what i think ) is following contribution guidelines
+
+github is showing @mweinelt  status as "busy", I am not sure what it means, but just in case I can ask @happysalada to have a look at this MR as well
+
+thank you both in advance
