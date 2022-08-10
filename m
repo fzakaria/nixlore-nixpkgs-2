@@ -1,27 +1,16 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/sssd: Add secrets handling (patch originally from @yayayayaka)
-Date: Wed, 10 Aug 2022 08:27:57 +0000
-Message-ID: <185803.rc942169683@nixpkgs.nixlore.dev>
-In-Reply-To: <185803.rc941778573@nixpkgs.nixlore.dev>
-References: <185803@nixpkgs.nixlore.dev> <185803.rc941778573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport] goofys: unstable-2021-03-26 -> unstable-2022-04-21
+Date: Wed, 10 Aug 2022 08:28:19 +0000
+Message-ID: <185576.c1210336941@nixpkgs.nixlore.dev>
+In-Reply-To: <185576@nixpkgs.nixlore.dev>
+References: <185576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185803#discussion_r942169683
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185576#issuecomment-1210336941
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
-> @@ -60,22 +88,28 @@ in {
-> [...]
-> -          ${pkgs.sssd}/bin/sssd -D
-> +          ${pkgs.sssd}/bin/sssd -D -c ${settingsFile}
->          '';
->          serviceConfig = {
->            Type = "forking";
->            PIDFile = "/run/sssd.pid";
-> +          StateDirectory = baseNameOf dataDir;
-> +          EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
-
-I see @ ExecStartPre.
+Is that failed check a blocker for merging (even though it's incorrect)? 
+If so should I try creating a new PR with the right target branch from the start?
