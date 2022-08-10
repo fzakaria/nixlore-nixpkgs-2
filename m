@@ -1,52 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monetdb: 11.43.9 -> 11.45.7
-Date: Wed, 10 Aug 2022 19:10:29 +0000
-Message-ID: <185958.patch.40221c726503@nixpkgs.nixlore.dev>
-In-Reply-To: <185958@nixpkgs.nixlore.dev>
-References: <185958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python310Packages.govee-ble: init at 0.14.0, python310Packages.inkbird-ble: init at 0.5.2, python310Packages.xiaomi-ble: init at 0.8.0, python310Packages.sensorpush-ble: init at 1.5.1, python310Packages.moat-ble: init at 0.1.1
+Date: Wed, 10 Aug 2022 19:14:19 +0000
+Message-ID: <185957.c1211150685@nixpkgs.nixlore.dev>
+In-Reply-To: <185957@nixpkgs.nixlore.dev>
+References: <185957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185958/commits/40221c726503689f4b3ea375dc1e85132442f714
-X-GitHub-Login: StillerHarpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185957#issuecomment-1211150685
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/monetdb/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 185957` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/sql/monetdb/default.nix b/pkgs/servers/sql/monetdb/default.nix
-index a4d0787cbfed..1f5c4a10d4b1 100644
---- a/pkgs/servers/sql/monetdb/default.nix
-+++ b/pkgs/servers/sql/monetdb/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "monetdb";
--  version = "11.43.21";
-+  version = "11.45.7";
- 
-   src = fetchurl {
-     url = "https://dev.monetdb.org/downloads/sources/archive/MonetDB-${version}.tar.bz2";
--    sha256 = "sha256-1JfwRMpsEbK+HELwp5BFDkJoJ2yIgHwWvwhGfeaBGsA=";
-+    sha256 = "sha256-hIfi8YfZIExgv+z3YAxvkX8MiiGmOjB+/OryUoRPmDI=";
-   };
- 
-   postPatch = ''
-@@ -18,7 +18,14 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postInstall = ''
--    rm $out/bin/monetdb_mtest.sh
-+    rm $out/bin/monetdb_mtest.sh \
-+      $out/bin/mktest.py \
-+      $out/bin/sqlsample.php \
-+      $out/bin/sqllogictest.py \
-+      $out/bin/Mz.py \
-+      $out/bin/Mtest.py \
-+      $out/bin/sqlsample.pl \
-+      $out/bin/malsample.pl
-   '';
- 
-   nativeBuildInputs = [ cmake python3 ];
+  19 packages built:
+
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.xiaomi_ble
+- python310Packages.bluetooth-sensor-state-data
+- python310Packages.govee-ble
+- python310Packages.inkbird-ble
+- python310Packages.moat-ble
+- python310Packages.sensor-state-data
+- python310Packages.sensorpush-ble
+- python310Packages.xiaomi-ble
+- python39Packages.bluetooth-sensor-state-data
+- python39Packages.govee-ble
+- python39Packages.inkbird-ble
+- python39Packages.moat-ble
+- python39Packages.sensor-state-data
+- python39Packages.sensorpush-ble
+- python39Packages.xiaomi-ble
