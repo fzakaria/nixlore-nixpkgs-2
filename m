@@ -1,15 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_lqx: 5.18.16-lqx1 -> 5.18.16-lqx2
-Date: Wed, 10 Aug 2022 00:13:08 +0000
-Message-ID: <185846.merged.1660090388@nixpkgs.nixlore.dev>
-In-Reply-To: <185846@nixpkgs.nixlore.dev>
-References: <185846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: fix build on darwin
+Date: Wed, 10 Aug 2022 00:16:37 +0000
+Message-ID: <185714.rc941903524@nixpkgs.nixlore.dev>
+In-Reply-To: <185714.rc941226910@nixpkgs.nixlore.dev>
+References: <185714@nixpkgs.nixlore.dev> <185714.rc941226910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185846
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185714#discussion_r941903524
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08b48b1d0483096ad4af8515ce9e69fe35e3b9e5.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21650,7 +21650,7 @@ with pkgs;
+>  
+>    wcslib = callPackage ../development/libraries/science/astronomy/wcslib { };
+>  
+> -  webkitgtk = callPackage ../development/libraries/webkitgtk {
+> +  webkitgtk = darwin.apple_sdk_11_0.callPackage ../development/libraries/webkitgtk {
+
+Done.
