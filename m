@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "subterfugue" <subterfugue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jql: 4.0.6 -> 4.0.7
-Date: Wed, 10 Aug 2022 23:10:52 +0000
-Message-ID: <185955.merged.1660173052@nixpkgs.nixlore.dev>
-In-Reply-To: <185955@nixpkgs.nixlore.dev>
-References: <185955@nixpkgs.nixlore.dev>
+Subject: Re: interception-tools does not function whatsoever
+Date: Wed, 10 Aug 2022 23:12:01 +0000
+Message-ID: <185967.c1211386788@nixpkgs.nixlore.dev>
+In-Reply-To: <185967@nixpkgs.nixlore.dev>
+References: <185967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185955
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185967#issuecomment-1211386788
+X-GitHub-Login: subterfugue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c84078f7dde0f0d7aa25daebd6d238e0b9ce11f1.
+Both `intercept` and `uinput` aren't runnable despite enabling the service on my shell.
