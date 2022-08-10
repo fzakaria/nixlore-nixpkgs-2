@@ -1,27 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "subterfugue" <subterfugue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: fix build on darwin
-Date: Wed, 10 Aug 2022 22:40:24 +0000
-Message-ID: <185714.rc942963112@nixpkgs.nixlore.dev>
-In-Reply-To: <185714.patch.6c181fcbd07f@nixpkgs.nixlore.dev>
-References: <185714@nixpkgs.nixlore.dev> <185714.patch.6c181fcbd07f@nixpkgs.nixlore.dev>
+Subject: Re: interception-tools does not function whatsoever
+Date: Wed, 10 Aug 2022 22:44:03 +0000
+Message-ID: <185967.c1211358564@nixpkgs.nixlore.dev>
+In-Reply-To: <185967@nixpkgs.nixlore.dev>
+References: <185967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185714#discussion_r942963112
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185967#issuecomment-1211358564
+X-GitHub-Login: subterfugue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-> @@ -195,30 +223,26 @@ stdenv.mkDerivation rec {
-> [...]
-> +    "-DENABLE_JOURNALD_LOG=OFF"
->      "-DENABLE_QUARTZ_TARGET=ON"
-> -    "-DENABLE_VIDEO=ON"
-> -    "-DENABLE_WEBGL=OFF"
-> -    "-DENABLE_WEB_AUDIO=OFF"
->      "-DENABLE_X11_TARGET=OFF"
-> -    "-DUSE_APPLE_ICU=OFF"
-> +    "-DUSE_APPLE_ICU=OFF" # recommended, see 220081
-
-Can you use full URLs? It is less annoying that way.
+Nope, it still has the same behavior for whatever reason. But thank you very much for your guess!
+Furthermore, I'm confused on what that does. Why would it work
