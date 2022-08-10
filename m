@@ -1,28 +1,28 @@
 From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] semver: init at 0.3.0
-Date: Wed, 10 Aug 2022 02:47:27 +0000
-Message-ID: <185858.patch.5dc55761c959@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] fancypp: init at 2021-04-08
+Date: Wed, 10 Aug 2022 02:47:28 +0000
+Message-ID: <185858.patch.4e7bf713cfdf@nixpkgs.nixlore.dev>
 In-Reply-To: <185858@nixpkgs.nixlore.dev>
 References: <185858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185858/commits/5dc55761c95901f14cded3d70ab41b0d477da99e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185858/commits/4e7bf713cfdf337d5ea5378a4a1ab39b32e093e6
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/semver-cpp/default.nix          | 31 +++++++++++++++++++
+ .../development/libraries/fancypp/default.nix | 31 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
  2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/libraries/semver-cpp/default.nix
+ create mode 100644 pkgs/development/libraries/fancypp/default.nix
 
-diff --git a/pkgs/development/libraries/semver-cpp/default.nix b/pkgs/development/libraries/semver-cpp/default.nix
+diff --git a/pkgs/development/libraries/fancypp/default.nix b/pkgs/development/libraries/fancypp/default.nix
 new file mode 100644
-index 000000000000..966f170eaad0
+index 000000000000..a4fe5cc70af2
 --- /dev/null
-+++ b/pkgs/development/libraries/semver-cpp/default.nix
++++ b/pkgs/development/libraries/fancypp/default.nix
 @@ -0,0 +1,31 @@
 +{ lib
 +, stdenvNoCC
@@ -30,14 +30,14 @@ index 000000000000..966f170eaad0
 +}:
 +
 +stdenvNoCC.mkDerivation rec {
-+  pname = "semver-cpp";
-+  version = "0.3.0";
++  pname = "fancypp";
++  version = "2021-04-08";
 +
 +  src = fetchFromGitHub {
-+    owner = "Neargye";
-+    repo = "semver";
-+    rev = "v${version}";
-+    sha256 = "sha256-nRWmY/GJtSkPJIW7i7/eIr/YtfyvYhJVZBRIDXUC7xg=";
++    owner = "Curve";
++    repo = "fancypp";
++    rev = "ede7f712a08f7c66ff4a5590ad94a477c48850a5";
++    sha256 = "sha256-E2JsQnvrqrZFYo+xBJr7xDCoPnRQftqUjjBpZzFvIic=";
 +  };
 +
 +  # Header-only library.
@@ -49,22 +49,22 @@ index 000000000000..966f170eaad0
 +  '';
 +
 +  meta = with lib; {
-+    description = "Semantic Versioning for modern C++";
-+    homepage = "https://github.com/Neargye/semver";
++    description = "Tiny C++ Library for terminal colors and more!";
++    homepage = "https://github.com/Curve/fancypp";
 +    maintainers = with maintainers; [ aidalgol ];
 +    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41ff5fb69f59..73d8757b4ff9 100644
+index 73d8757b4ff9..02645ef1bc94 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22309,6 +22309,8 @@ with pkgs;
+@@ -18742,6 +18742,8 @@ with pkgs;
+   factor-lang-scope = callPackage ../development/compilers/factor-lang/scope.nix { };
+   factor-lang = factor-lang-scope.interpreter;
  
-   seasocks = callPackage ../development/libraries/seasocks { };
- 
-+  semver-cpp = callPackage ../development/libraries/semver-cpp { };
++  fancypp = callPackage ../development/libraries/fancypp { };
 +
-   serd = callPackage ../development/libraries/serd {};
- 
-   serf = callPackage ../development/libraries/serf {
+   far2l = callPackage ../applications/misc/far2l {
+     stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
+     inherit (darwin.apple_sdk.frameworks) IOKit Carbon Cocoa AudioToolbox OpenGL;
