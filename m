@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [22.05] varnish71: 7.1.0 -> 7.1.1
-Date: Wed, 10 Aug 2022 22:14:46 +0000
-Message-ID: <185950.merged.1660169686@nixpkgs.nixlore.dev>
-In-Reply-To: <185950@nixpkgs.nixlore.dev>
-References: <185950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iosevka{,-bin}: 15.5.2 -> 15.6.3
+Date: Wed, 10 Aug 2022 22:16:39 +0000
+Message-ID: <185824.c1211339755@nixpkgs.nixlore.dev>
+In-Reply-To: <185824@nixpkgs.nixlore.dev>
+References: <185824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185950
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185824#issuecomment-1211339755
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as e47cb3e7b3bc757870527fc11ea8f72042e5e24a.
+> 1. Did you successfully build this, as indicated in the PR template, or did you just tick that since you're running on `x86_64-linux`?
+
+No; I ran it again and it failed. 
+
+I looked at this as 15.5.2 were failing to me. I ended moving to `-bin`.
+
+> 2. Did you run the `node-packages` regeneration script? I ask since there are some formatting changes in there which makes me suspect that you might've edited this manually instead of running the script.
+
+I did by hand. Want me to rerun it?
