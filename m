@@ -1,36 +1,15 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-dns: 3.1.8 -> 3.1.9
-Date: Wed, 10 Aug 2022 12:42:45 +0000
-Message-ID: <185902.patch.bfd99a4fec33@nixpkgs.nixlore.dev>
-In-Reply-To: <185902@nixpkgs.nixlore.dev>
-References: <185902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah-unwrapped: 1.26.4 -> 1.27.0
+Date: Wed, 10 Aug 2022 12:45:47 +0000
+Message-ID: <185897.merged.1660135547@nixpkgs.nixlore.dev>
+In-Reply-To: <185897@nixpkgs.nixlore.dev>
+References: <185897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185902/commits/bfd99a4fec3337cb730ca3a064ef16ff94eb3ff0
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185897
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/knot-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index 20f7f831bdc1..23fefe80e764 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.1.8";
-+  version = "3.1.9";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "767e458a56277a1270b359294c3be6c63fd734884d62a045e01756a46507aa94";
-+    sha256 = "sha256-s8pPHUROlf8n0gltPMWkfBDB1poeSIWuipcngfYnnYI=";
-   };
- 
-   outputs = [ "bin" "out" "dev" ];
+Merged into master as 9ff5c9d18ed47c4485b2e98cce648efc9e712a23.
