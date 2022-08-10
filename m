@@ -1,33 +1,23 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] writefreely: refactor, nixos/writefreely: init
-Date: Wed, 10 Aug 2022 01:29:03 +0000
-Message-ID: <185738.rc941929299@nixpkgs.nixlore.dev>
-In-Reply-To: <185738.patch.d5fe6a062cb8@nixpkgs.nixlore.dev>
-References: <185738@nixpkgs.nixlore.dev> <185738.patch.d5fe6a062cb8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudatoolkit: reintroduce version 11.7.0 to master
+Date: Wed, 10 Aug 2022 02:14:48 +0000
+Message-ID: <185557.rc941946465@nixpkgs.nixlore.dev>
+In-Reply-To: <185557.patch.df956cf4c1c0@nixpkgs.nixlore.dev>
+References: <185557@nixpkgs.nixlore.dev> <185557.patch.df956cf4c1c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185738#discussion_r941929299
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185557#discussion_r941946465
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/writefreely/default.nix b/pkgs/applications/misc/writefreely/default.nix
-> @@ -13,10 +13,19 @@ buildGoModule rec {
-> [...]
-> +  nativeBuildInputs = [ go-bindata lessc ];
->  
->    preBuild = ''
->      make assets
-> +    export NODE_PATH=${nodePackages.less-plugin-clean-css}/lib/node_modules
-> +    cd less/
-> +    make all
-> +    cd ..
+> diff --git a/pkgs/development/libraries/science/math/cudnn/extension.nix b/pkgs/development/libraries/science/math/cudnn/extension.nix
+> @@ -94,7 +94,23 @@ final: prev: let
+>          fullVersion = "8.3.2.44";
+>          hash = "sha256-VQCVPAjF5dHd3P2iNPnvvdzb5DpTsm3AqCxyP6FwxFc=";
+>          url = "${urlPrefix}/v${majorMinorPatch fullVersion}/local_installers/${fileVersion}/cudnn-linux-x86_64-${fullVersion}_cuda${fileVersion}-archive.tar.xz";
+> -        supportedCudaVersions = [ "11.0" "11.1" "11.2" "11.3" "11.4" "11.4" "11.5" "11.6" ];
+> +        supportedCudaVersions = [ "11.0" "11.1" "11.2" "11.3" "11.4" "11.4" "11.5" "11.6" "11.7" ];
 
-a better pattern for this would be to use subshells:
-```suggestion
-    (
-      cd less
-      make all
-    )
-```
+duplicate 11.4
