@@ -1,15 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dafny: 2.3.0 -> 3.7.3
-Date: Wed, 10 Aug 2022 15:17:33 +0000
-Message-ID: <185327.r1068478966@nixpkgs.nixlore.dev>
-In-Reply-To: <185327@nixpkgs.nixlore.dev>
-References: <185327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixos-containers: Fix ineffective warning
+Date: Wed, 10 Aug 2022 15:24:14 +0000
+Message-ID: <185153.merged.1660145054@nixpkgs.nixlore.dev>
+In-Reply-To: <185153@nixpkgs.nixlore.dev>
+References: <185153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185327#pullrequestreview-1068478966
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185153
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 053ab2f7a8bf698ccaad2f8b2b96ee9e093095fb.
