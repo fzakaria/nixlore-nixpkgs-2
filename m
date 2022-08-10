@@ -1,19 +1,19 @@
-From: "vtuan10" <vtuan10@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/klipper: configuration section sorting problem
-Date: Wed, 10 Aug 2022 11:09:34 +0000
-Message-ID: <185881.c1210523460@nixpkgs.nixlore.dev>
-In-Reply-To: <185881@nixpkgs.nixlore.dev>
-References: <185881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pgx: init at 0.4.5
+Date: Wed, 10 Aug 2022 11:10:13 +0000
+Message-ID: <185767.c1210524050@nixpkgs.nixlore.dev>
+In-Reply-To: <185767@nixpkgs.nixlore.dev>
+References: <185767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185881#issuecomment-1210523460
-X-GitHub-Login: vtuan10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185767#issuecomment-1210524050
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is difficult to achieve in Nix, as it does not preserve the order of attribute sets internally.
+Result of `nixpkgs-review pr 185767` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-See also: https://github.com/NixOS/nixpkgs/issues/81986
+  1 package built:
 
-I'm not sure how to fix this on the Nix side, as these would look uglier than your workaround. Does it make sense to bring this upstream, so that klipper's parser does not assume any ordering?
+- cargo-pgx
