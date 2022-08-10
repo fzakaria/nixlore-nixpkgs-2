@@ -1,57 +1,75 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.glean-sdk: 50.1.2 -> 51.1.0
-Date: Wed, 10 Aug 2022 14:06:27 +0000
-Message-ID: <185920.patch.bcad662517ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.callee: init at 0.3.1
+Date: Wed, 10 Aug 2022 14:06:28 +0000
+Message-ID: <185920.patch.79c27cceda1b@nixpkgs.nixlore.dev>
 In-Reply-To: <185920@nixpkgs.nixlore.dev>
 References: <185920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185920/commits/bcad662517eca96758f92580cdcd0fb5e3fe5e45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185920/commits/79c27cceda1b9b66ea5980b696cf093ad0905a7c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/glean-sdk/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../python-modules/callee/default.nix         | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/callee/default.nix
 
-diff --git a/pkgs/development/python-modules/glean-sdk/default.nix b/pkgs/development/python-modules/glean-sdk/default.nix
-index c363d2150db2..8ede9275db89 100644
---- a/pkgs/development/python-modules/glean-sdk/default.nix
-+++ b/pkgs/development/python-modules/glean-sdk/default.nix
-@@ -16,19 +16,19 @@
- 
- buildPythonPackage rec {
-   pname = "glean-sdk";
--  version = "50.1.2";
-+  version = "51.1.0";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-avTIinFBSoCHeCiX7EoS4ucBK6FyFC1SuAFpSdxwPUk=";
-+    hash = "sha256-Rt+N/sqX7IyoXbytzF9UkyXsx0vQXbGs+XJkaMhevE0=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256:10k8684665iawf1yswx39s4cj6c5d37j4d7jgbn0fcm08qlkfzxi";
-+    hash = "sha256-oY94YVs6I+/klogyajBoCrYexp9oUSrQ6znWVbigf2E=";
-   };
- 
-   nativeBuildInputs = [
-@@ -49,6 +49,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    # RuntimeError: No ping received.
-+    "test_client_activity_api"
+diff --git a/pkgs/development/python-modules/callee/default.nix b/pkgs/development/python-modules/callee/default.nix
+new file mode 100644
+index 000000000000..1cf63455c24b
+--- /dev/null
++++ b/pkgs/development/python-modules/callee/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "callee";
++  version = "0.3.1";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "Xion";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-dsXMY3bW/70CmTfCuy5KjxPa+NLCzxzWv5e1aV2NEWE=";
++  };
++
++  pythonImportsCheck = [
++    "callee"
 +  ];
 +
-   postPatch = ''
-     substituteInPlace glean-core/python/setup.py \
-       --replace "glean_parser==5.0.1" "glean_parser>=5.0.1"
++  doCheck = false; # missing dependency
++
++  checkInputs = [
++    # taipan missing, unmaintained, not python3.10 compatible
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "Argument matchers for unittest.mock";
++    homepage = "https://github.com/Xion/callee";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e70f9ea81b7a..6f90e3ca8388 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1528,6 +1528,8 @@ in {
+ 
+   caldav = callPackage ../development/python-modules/caldav { };
+ 
++  callee = callPackage ../development/python-modules/callee { };
++
+   calmjs-parse = callPackage ../development/python-modules/calmjs-parse { };
+ 
+   can = callPackage ../development/python-modules/can { };
