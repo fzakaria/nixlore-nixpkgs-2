@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Small correction on documentation
-Date: Wed, 10 Aug 2022 07:47:19 +0000
-Message-ID: <185868.c1210292052@nixpkgs.nixlore.dev>
-In-Reply-To: <185868@nixpkgs.nixlore.dev>
-References: <185868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lsqlite3complete: init at 0.9.5-1
+Date: Wed, 10 Aug 2022 07:47:21 +0000
+Message-ID: <185719.c1210292082@nixpkgs.nixlore.dev>
+In-Reply-To: <185719@nixpkgs.nixlore.dev>
+References: <185719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185868#issuecomment-1210292052
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185719#issuecomment-1210292082
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- https://github.com/NixOS/nixpkgs/runs/7761337416
-
-Looks like this breaks the manual?
+this doesn't build so not yet ?
