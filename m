@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.yappi: 1.3.5 -> 1.3.6
-Date: Wed, 10 Aug 2022 21:33:04 +0000
-Message-ID: <185978.c1211299723@nixpkgs.nixlore.dev>
-In-Reply-To: <185978@nixpkgs.nixlore.dev>
-References: <185978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] spidermonkey_102: init at 102.1.0
+Date: Wed, 10 Aug 2022 21:33:20 +0000
+Message-ID: <185928.merged.1660167200@nixpkgs.nixlore.dev>
+In-Reply-To: <185928@nixpkgs.nixlore.dev>
+References: <185928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185978#issuecomment-1211299723
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185928
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python310Packages.yappi
-- python39Packages.yappi
-- tribler
+Merged into master as 60259663a44e6fa8b65017ef149058da801708a1.
