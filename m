@@ -1,38 +1,29 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] xplayer: 2.4.3 -> 2.4.4
-Date: Wed, 10 Aug 2022 06:25:15 +0000
-Message-ID: <185864.patch.44d3de222275@nixpkgs.nixlore.dev>
-In-Reply-To: <185864@nixpkgs.nixlore.dev>
-References: <185864@nixpkgs.nixlore.dev>
+Subject: Risk of conflicting symbols from abseil-cpp
+Date: Wed, 10 Aug 2022 06:27:15 +0000
+Message-ID: <185865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185864/commits/44d3de2222753b185b5b49dcbc03dd0afc408b70
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185865
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/xplayer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/video/xplayer/default.nix b/pkgs/applications/video/xplayer/default.nix
-index 3bbbb115fbea..c75635b44b31 100644
---- a/pkgs/applications/video/xplayer/default.nix
-+++ b/pkgs/applications/video/xplayer/default.nix
-@@ -34,13 +34,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "xplayer";
--  version = "2.4.3";
-+  version = "2.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-0hQHhf2me28YTTKOzEkzoxRoSoHLwtiaHPKNPJ/Fg+0=";
-+    sha256 = "sha256-o2vLNIELd1EYWG26t5gOpnamJrBJeg4P6fcLirkcmfM=";
-   };
- 
-   # configure wants to find gst-inspect-1.0 via pkgconfig but
+The way abseil-cpp is packaged is problematic in multiple ways. First, we don't set any of the options in https://github.com/abseil/abseil-cpp/blob/lts_2021_11_02/absl/base/options.h and risk ABI conflicts when compiling depending packages with different compilers or C++ standards.
+Then the package versions in nixpkgs define the `cxxStandard` option, which opens up another angle for the same issue. As soon as we have the same abseil lts with a mix of C++ standards in a closure things will break.
+
+### Next Steps
+
+I propose to `#define ABSL_OPTION_USE_STD_ANY 0` for the currently packaged versions but switch to `1` with 2022-06-23 (#181672).
+I'd also try to bump the default to the latest version instead of lingering on 2021-03-24.
+My biggest problem is I don't have a lot of compute to spare so it would be great if someone can help with `nixpkgs-review`, espescially on darwin.
+
+### Notify maintainers
+@andersk
+@cpcloud because you added the `cxxStandard` option.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/185865
