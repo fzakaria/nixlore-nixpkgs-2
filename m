@@ -1,15 +1,184 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot launch Nyxt 2.2.4 web browser
-Date: Wed, 10 Aug 2022 22:28:06 +0000
-Message-ID: <185219.closed.1660170486@nixpkgs.nixlore.dev>
-In-Reply-To: <185219@nixpkgs.nixlore.dev>
-References: <185219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] arrow-cpp: 8.0.0 -> 9.0.0
+Date: Wed, 10 Aug 2022 23:53:25 +0000
+Message-ID: <185124.c1211416088@nixpkgs.nixlore.dev>
+In-Reply-To: <185124@nixpkgs.nixlore.dev>
+References: <185124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185219
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185124#issuecomment-1211416088
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 185124` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages marked as broken and skipped:
+
+- intensity-normalization
+- python310Packages.caffe
+- python310Packages.caffeWithCuda
+- python310Packages.intensity-normalization
+- python310Packages.rl-coach
+- python39Packages.intensity-normalization
+- python39Packages.rl-coach
+
+  37 packages failed to build:
+
+- napari (python310Packages.napari)
+- parquet-tools
+- python310Packages.apache-beam
+- python310Packages.aplpy
+- python310Packages.dalle-mini
+- python310Packages.dask-gateway
+- python310Packages.dask-glm
+- python310Packages.dask-jobqueue
+- python310Packages.dask-ml
+- python310Packages.dm-sonnet
+- python310Packages.ibis-framework
+- python310Packages.pyregion
+- python310Packages.qiskit
+- python310Packages.rlax
+- python310Packages.spacy-transformers
+- python310Packages.spectral-cube
+- python310Packages.streamz
+- python310Packages.tensorflow-datasets
+- python310Packages.vqgan-jax
+- python39Packages.apache-beam
+- python39Packages.aplpy
+- python39Packages.dalle-mini
+- python39Packages.dask-gateway
+- python39Packages.dask-glm
+- python39Packages.dask-jobqueue
+- python39Packages.dask-ml
+- python39Packages.dm-sonnet
+- python39Packages.ibis-framework
+- python39Packages.napari
+- python39Packages.pyregion
+- python39Packages.qiskit
+- python39Packages.rlax
+- python39Packages.spacy-transformers
+- python39Packages.spectral-cube
+- python39Packages.streamz
+- python39Packages.tensorflow-datasets
+- python39Packages.vqgan-jax
+
+  116 packages built:
+
+- arrow-cpp
+- arrow-glib
+- home-assistant-component-tests.environment_canada
+- python310Packages.asdf
+- python310Packages.astroquery
+- python310Packages.batchgenerators
+- python310Packages.boxx
+- python310Packages.bpycv
+- python310Packages.bsuite
+- python310Packages.casa-formats-io
+- python310Packages.clifford
+- python310Packages.dask
+- python310Packages.dask-image
+- python310Packages.dask-mpi
+- python310Packages.dask-yarn
+- python310Packages.datafusion
+- python310Packages.datasets
+- python310Packages.datashader
+- python310Packages.db-dtypes
+- python310Packages.devito
+- python310Packages.distributed
+- python310Packages.dremel3dpy
+- python310Packages.env-canada
+- python310Packages.glymur
+- python310Packages.google-cloud-bigquery
+- python310Packages.handout
+- python310Packages.image-match
+- python310Packages.imagecorruptions
+- python310Packages.imageio
+- python310Packages.imgaug
+- python310Packages.intake
+- python310Packages.intake-parquet
+- python310Packages.mask-rcnn
+- python310Packages.moviepy
+- python310Packages.napari-console
+- python310Packages.napari-svg
+- python310Packages.pims
+- python310Packages.pyarrow
+- python310Packages.pyfftw
+- python310Packages.pytest-astropy
+- python310Packages.pytest-astropy-header
+- python310Packages.pyvo
+- python310Packages.qiskit-machine-learning
+- python310Packages.reproject
+- python310Packages.runway-python
+- python310Packages.scikitimage
+- python310Packages.slicedimage
+- python310Packages.sparse
+- python310Packages.stumpy
+- python310Packages.stytra
+- python310Packages.sunpy
+- python310Packages.tensorly
+- python310Packages.test-tube
+- python310Packages.tifffile
+- python310Packages.tokenizers
+- python310Packages.transformers
+- python310Packages.zcs
+- python39Packages.asdf
+- python39Packages.astroquery
+- python39Packages.batchgenerators
+- python39Packages.boxx
+- python39Packages.bpycv
+- python39Packages.bsuite
+- python39Packages.caffe
+- python39Packages.caffeWithCuda
+- python39Packages.casa-formats-io
+- python39Packages.clifford
+- python39Packages.dask
+- python39Packages.dask-image
+- python39Packages.dask-mpi
+- python39Packages.dask-yarn
+- python39Packages.datafusion
+- python39Packages.datasets
+- python39Packages.datashader
+- python39Packages.db-dtypes
+- python39Packages.devito
+- python39Packages.distributed
+- python39Packages.dremel3dpy
+- python39Packages.env-canada
+- python39Packages.glymur
+- python39Packages.google-cloud-bigquery
+- python39Packages.handout
+- python39Packages.image-match
+- python39Packages.imagecorruptions
+- python39Packages.imageio
+- python39Packages.imgaug
+- python39Packages.intake
+- python39Packages.intake-parquet
+- python39Packages.mask-rcnn
+- python39Packages.moviepy
+- python39Packages.napari-console
+- python39Packages.napari-svg
+- python39Packages.pims
+- python39Packages.pyarrow
+- python39Packages.pyfftw
+- python39Packages.pytest-astropy
+- python39Packages.pytest-astropy-header
+- python39Packages.pyvo
+- python39Packages.qiskit-machine-learning
+- python39Packages.reproject
+- python39Packages.runway-python
+- python39Packages.scikitimage
+- python39Packages.slicedimage
+- python39Packages.sparse
+- python39Packages.stumpy
+- python39Packages.stytra
+- python39Packages.sunpy
+- python39Packages.tensorly
+- python39Packages.test-tube
+- python39Packages.tifffile
+- python39Packages.tokenizers
+- python39Packages.transformers
+- python39Packages.zcs
+- streamlit
+- tartube
+- tartube-yt-dlp
