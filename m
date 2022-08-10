@@ -1,54 +1,15 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tllist: 1.0.5 -> 1.1.0
-Date: Wed, 10 Aug 2022 20:04:26 +0000
-Message-ID: <185977.patch.29c163731e9d@nixpkgs.nixlore.dev>
-In-Reply-To: <185977@nixpkgs.nixlore.dev>
-References: <185977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages:django_4: 4.0.7 -> 4.1
+Date: Wed, 10 Aug 2022 20:07:09 +0000
+Message-ID: <185809.c1211211732@nixpkgs.nixlore.dev>
+In-Reply-To: <185809@nixpkgs.nixlore.dev>
+References: <185809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185977/commits/29c163731e9dc1337b8679c13931b7e17fb773f7
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185809#issuecomment-1211211732
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tllist/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/libraries/tllist/default.nix b/pkgs/development/libraries/tllist/default.nix
-index ed957f95776c..e5cdad0aae63 100644
---- a/pkgs/development/libraries/tllist/default.nix
-+++ b/pkgs/development/libraries/tllist/default.nix
-@@ -5,16 +5,16 @@
- , ninja
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "tllist";
--  version = "1.0.5";
-+  version = "1.1.0";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "dnkl";
-     repo = "tllist";
--    rev = version;
--    sha256 = "wJEW7haQBtCR2rffKOFyqH3aq0eBr6H8T6gnBs2bNRg=";
-+    rev = finalAttrs.version;
-+    hash = "sha256-4WW0jGavdFO3LX9wtMPzz3Z1APCPgUQOktpmwAM0SQw=";
-   };
- 
-   nativeBuildInputs = [ meson ninja ];
-@@ -38,9 +38,8 @@ stdenv.mkDerivation rec {
-       primitive data types are supported as well as aggregated ones such as
-       structs, enums and unions.
-     '';
--
-     license = licenses.mit;
-     maintainers = with maintainers; [ fionera AndersonTorres ];
-     platforms = platforms.all;
-   };
--}
-+})
+Did squash your commit into the original update, since the commit messages were the same. Also reordered and reindented the patches list.
