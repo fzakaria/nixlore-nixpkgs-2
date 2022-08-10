@@ -1,17 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.yojson: 1.7.0 -> 2.0.1
-Date: Tue, 09 Aug 2022 21:40:40 +0000
-Message-ID: <184431.r1067416086@nixpkgs.nixlore.dev>
-In-Reply-To: <184431@nixpkgs.nixlore.dev>
-References: <184431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaxlib: fix darwin build
+Date: Wed, 10 Aug 2022 02:29:34 +0000
+Message-ID: <184395.rc941952146@nixpkgs.nixlore.dev>
+In-Reply-To: <184395.patch.633d5cb10fba@nixpkgs.nixlore.dev>
+References: <184395@nixpkgs.nixlore.dev> <184395.patch.633d5cb10fba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184431#pullrequestreview-1067416086
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184395#discussion_r941952146
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+> @@ -232,17 +239,31 @@ let
+>        # 4) Patch tensorflow sources to work with later versions of protobuf. See
+>        #    https://github.com/google/jax/issues/9534. Note that this should be
+>        #    removed on the next release after 0.3.0.
+> +      # 5) Patch in https://github.com/bazelbuild/rules_cc/pull/136 to fix the bazel compiler detection on aarch64-darwin
 
-This PR is SPAM.
+Thanks for filling this upstream! Since that's done, let's just pull it via `fetchpatch` here instead of copying the patch file into nixpkgs's tree.
+
+Alternatively we can remove it for now since AFAIU the aarch64-darwin build is not yet functional anyhow?
