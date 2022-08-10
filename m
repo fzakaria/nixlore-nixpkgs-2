@@ -1,15 +1,15 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/klipper: configuration section sorting problem
-Date: Wed, 10 Aug 2022 12:01:56 +0000
-Message-ID: <185881.c1210576509@nixpkgs.nixlore.dev>
-In-Reply-To: <185881@nixpkgs.nixlore.dev>
-References: <185881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: influxdb requires go1.17
+Date: Wed, 10 Aug 2022 12:03:46 +0000
+Message-ID: <185896.c1210578267@nixpkgs.nixlore.dev>
+In-Reply-To: <185896@nixpkgs.nixlore.dev>
+References: <185896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185881#issuecomment-1210576509
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185896#issuecomment-1210578267
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. I'm fine with the workaround but I'll create an upstream issue if I can't fix it easily.
+@ofborg build influxdb
