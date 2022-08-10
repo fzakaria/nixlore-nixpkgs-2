@@ -1,39 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pyotgw: 2.0.1 -> 2.0.2
-Date: Wed, 10 Aug 2022 08:38:17 +0000
-Message-ID: <185876.patch.e4af4a874648@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: 2022.8.2 -> 2022.8.3
+Date: Wed, 10 Aug 2022 08:38:18 +0000
+Message-ID: <185876.patch.b7c97484d224@nixpkgs.nixlore.dev>
 In-Reply-To: <185876@nixpkgs.nixlore.dev>
 References: <185876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185876/commits/e4af4a87464839ec70f856c78fc084c50881c948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185876/commits/b7c97484d224af4970cd849b85ef8347195a2e0e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/home-assistant/core/releases/tag/2022.8.3
 ---
- pkgs/development/python-modules/pyotgw/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyotgw/default.nix b/pkgs/development/python-modules/pyotgw/default.nix
-index 32702f0c4588..790a3af13501 100644
---- a/pkgs/development/python-modules/pyotgw/default.nix
-+++ b/pkgs/development/python-modules/pyotgw/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index addfa0bdc80e..5cdc68e44a45 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "pyotgw";
--  version = "2.0.1";
-+  version = "2.0.2";
-   disabled = pythonOlder "3.7";
+ {
+-  version = "2022.8.2";
++  version = "2022.8.3";
+   components = {
+     "abode" = ps: with ps; [
+       abodepy
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 884e6f9401d3..c045703afe1f 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -307,7 +307,7 @@ let
+   extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
  
-   src = fetchFromGitHub {
-     owner = "mvn23";
-     repo = pname;
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2022.8.2";
++  hassVersion = "2022.8.3";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -325,7 +325,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
      rev = version;
--    hash = "sha256-2mO8/qBG01zR0LHS4ajaNHrPsM//4i4gKnviy2aGeRs=";
-+    hash = "sha256-lmhFQ1HhRuiS++NsELA53YafrJ9uX2UDBQ9Kgyq0N0o=";
+-    hash = "sha256-82UPZmaSJVO0kmlGuY08vS3y5ai0NtSQ7ntkiOcNc2A=";
++    hash = "sha256-Wx5l51+vcByOqdwqcnOn1+yYgp98kXggRmgO/wtiI+U=";
    };
  
-   propagatedBuildInputs = [
+   # leave this in, so users don't have to constantly update their downstream patch handling
