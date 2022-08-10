@@ -1,29 +1,24 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_git: 2022-01-07 -> 2022-25-07, add README
-Date: Wed, 10 Aug 2022 17:52:00 +0000
-Message-ID: <182840.rc942738513@nixpkgs.nixlore.dev>
-In-Reply-To: <182840.rc929052625@nixpkgs.nixlore.dev>
-References: <182840@nixpkgs.nixlore.dev> <182840.rc929052625@nixpkgs.nixlore.dev>
+Date: Wed, 10 Aug 2022 18:11:49 +0000
+Message-ID: <182840.c1211078988@nixpkgs.nixlore.dev>
+In-Reply-To: <182840@nixpkgs.nixlore.dev>
+References: <182840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182840#discussion_r942738513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182840#issuecomment-1211078988
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13873,7 +13873,13 @@ with pkgs;
->      stdenv = gcc7Stdenv;
->    }));
->  
-> -  llvmPackages_latest = llvmPackages_13;
-> +  llvmPackages_latest = recurseIntoAttrs (callPackage ../development/compilers/llvm/git ({
+Tbh I'm not sure how to best proceed here but I lack time for a proper review anyway so I'll leave it up to others that know LLVM and the patches much better.
 
-Just some notes:
+Reviewing the patches seems almost impossible without reproducing them (without the context of the merge conflicts, the build errors, etc. one simply often lacks context to understand the changes (if they aren't trivial)). This being your first Nixpkgs contribution doesn't make things any easier, unfortunately (thanks though!). If the author is already a regular LLVM contributor that knows the process one can usually often assume that things are in a good enough state.
 
-Yes, so far `llvmPackages_git` was intentionally in `aliases.nix` so that the CI tests fail if something in Nixpkgs starts to depend on it (which would likely start to happen but there should be few to none exceptions where `llvmPackages_git` is required). It also prevents Hydra from building `llvmPackages_git` (but I guess building it on Hydra should be fine).
+Things that usually help and are good practice:
+- Using the correct commit message format
+- Briefly documenting relevant changes/decisions (why was something non-obvious changed that way) - e.g. in the commit message (that's usually the best place)
+- Documenting the tests (exact build commands and what worked and what didn't + trying to build some other package(s) with `llvmPackages_git`, etc.)
 
-Moving this to `all-packages.nix` should probably be fine as long as someone checks the reverse dependencies from time to time.
-
-PS: But in general I'd recommend to put such (basically unrelated) changes into dedicated PRs as each additional change will IMO usually slow reviews down (at least if it requires additional discussion).
+And in this case `llvmPackages_git` is unfortunately so outdated that I don't even know how to best proceed. I would've probably copied everything from `pkgs/development/compilers/llvm/14/` to `pkgs/development/compilers/llvm/git/` (as lots of relevant/important changes were IIRC only applied to `14` (I didn't re-check the Git history though) - which is bad - this should've been caught by reviewers), then I'd re-apply the few(?) changes that were only applied to `llvmPackages_git` and then I'd bump the version in a final commit.
