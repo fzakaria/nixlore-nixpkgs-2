@@ -1,27 +1,41 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudatoolkit: reintroduce version 11.7.0 to master
+Subject: [PATCH 1/1] signal-desktop: 5.53.0 -> 5.54.0
 Date: Wed, 10 Aug 2022 02:14:52 +0000
-Message-ID: <185557.rc941946499@nixpkgs.nixlore.dev>
-In-Reply-To: <185557.patch.df956cf4c1c0@nixpkgs.nixlore.dev>
-References: <185557@nixpkgs.nixlore.dev> <185557.patch.df956cf4c1c0@nixpkgs.nixlore.dev>
+Message-ID: <185857.patch.f7d6f6f54c81@nixpkgs.nixlore.dev>
+In-Reply-To: <185857@nixpkgs.nixlore.dev>
+References: <185857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185557#discussion_r941946499
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185857/commits/f7d6f6f54c815fd29b633b88d0ec955fd8939607
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cudnn/extension.nix b/pkgs/development/libraries/science/math/cudnn/extension.nix
-> @@ -94,7 +94,23 @@ final: prev: let
-> [...]
-> +        supportedCudaVersions = [ "10.2" ];
-> +      }
-> +      rec {
-> +        fileVersion = "11.6";
-> +        fullVersion = "8.4.0.27";
-> +        hash = "sha256-0Zva/ZgAx50p5vb/+p+eLBDREy1sL/ELFZPgV+dN0FA=";
-> +        url = "${urlPrefix}/v${majorMinorPatch fullVersion}/local_installers/${fileVersion}/cudnn-linux-x86_64-${fullVersion}_cuda${fileVersion}-archive.tar.xz";
-> +        supportedCudaVersions = [ "11.0" "11.1" "11.2" "11.3" "11.4" "11.4" "11.5" "11.6" "11.7" ];
+https://github.com/signalapp/Signal-Desktop/releases/tag/v5.54.0
+---
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-duplicate 11.4
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index a9828ea9f48e..2862ff6612e2 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "5.53.0"; # Please backport all updates to the stable channel.
++  version = "5.54.0"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "sha256-31IIjeaziXyH+RFEDTutghj8iq8ogANbxvssJUj9HpM=";
++    sha256 = "sha256-dGxbsSNvBT0KFukSNXyii69hMN246IYFbb0CzrDh7IU=";
+   };
+ 
+   nativeBuildInputs = [
