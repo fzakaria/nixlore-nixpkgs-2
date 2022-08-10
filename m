@@ -1,31 +1,29 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: present how to create a vim-plugin overlay
-Date: Fri, 29 Jul 2022 09:14:48 +0000
-Message-ID: <126633.rc933038193@nixpkgs.nixlore.dev>
-In-Reply-To: <126633.patch.800323c0c069@nixpkgs.nixlore.dev>
-References: <126633@nixpkgs.nixlore.dev> <126633.patch.800323c0c069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/haskell: begin bringing back haskell documentation to the nixpkgs manual
+Date: Wed, 10 Aug 2022 23:05:02 +0000
+Message-ID: <126674.rc942982607@nixpkgs.nixlore.dev>
+In-Reply-To: <126674.patch.590f40b174f8@nixpkgs.nixlore.dev>
+References: <126674@nixpkgs.nixlore.dev> <126674.patch.590f40b174f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126633#discussion_r933038193
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126674#discussion_r942982607
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-> @@ -182,6 +182,23 @@ of precompiled grammars, you can use `nvim-treesitter.withPlugins` function:
+> diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+> @@ -1,7 +1,904 @@
 > [...]
->  To enable all grammars packaged in nixpkgs, use `(pkgs.vimPlugins.nvim-treesitter.withPlugins (plugins: pkgs.tree-sitter.allGrammars))`.
->  
-> +You can use the updater script to generate basic packages out of a custom vim
-> +plugin list:
-> +```
-> +pkgs/applications/editors/vim/plugins/update.py -i vim-plugin-names -o generated.nix --no-commit
-> +```
-> +with the content of "vim-plugin-names" be like:
+> +
+> +`addBuildDepends list drv`
+> +: Adds the `list` of derivations to the `buildDepends` argument for `drv`.
+> +
+> +`addTestToolDepends list drv`
+> +: Adds the `list` of derivations to the `testToolDepends` argument for `drv`.
+> +
+> +`addPkgConfigDepends list drv`
 
-```suggestion
-with the contents of `vim-plugin-names` being for example:
-```
+The `C` in `Config` should be lowercase: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/lib/compose.nix#L167
 
-Also please use empty lines between paragraphs for better source readability.
+Ran into this typo when I copy-pasted from the document today.
