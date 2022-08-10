@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awsebcli: fix failing build
-Date: Wed, 10 Aug 2022 22:52:29 +0000
-Message-ID: <185822.c1211364850@nixpkgs.nixlore.dev>
-In-Reply-To: <185822@nixpkgs.nixlore.dev>
-References: <185822@nixpkgs.nixlore.dev>
+Subject: Re: interception-tools does not function whatsoever
+Date: Wed, 10 Aug 2022 22:53:01 +0000
+Message-ID: <185967.c1211365189@nixpkgs.nixlore.dev>
+In-Reply-To: <185967@nixpkgs.nixlore.dev>
+References: <185967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185822#issuecomment-1211364850
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185967#issuecomment-1211365189
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the issue has been fixed in https://github.com/NixOS/nixpkgs/pull/185768
+looking at the package it also seems that there is no `intercept-input`, only an `intercept`. there's also a `uinput`, both of which will be available to the service. the service definition looks like it'll add all those to the path of the service, maybe it's just not logging exec failures?
