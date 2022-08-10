@@ -1,20 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioqsw: 0.1.1 -> 0.2.0
-Date: Wed, 10 Aug 2022 08:04:26 +0000
-Message-ID: <185781.c1210310105@nixpkgs.nixlore.dev>
-In-Reply-To: <185781@nixpkgs.nixlore.dev>
-References: <185781@nixpkgs.nixlore.dev>
+Subject: Re: `tensorflow` build failure on x86_64-linux as of `33c6cdd2`
+Date: Wed, 10 Aug 2022 08:06:10 +0000
+Message-ID: <185854.c1210311918@nixpkgs.nixlore.dev>
+In-Reply-To: <185854@nixpkgs.nixlore.dev>
+References: <185854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185781#issuecomment-1210310105
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185854#issuecomment-1210311918
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185781` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.aioqsw
-- python39Packages.aioqsw
+this is no longer relevant as recent PR bumped the version and fixed the build
