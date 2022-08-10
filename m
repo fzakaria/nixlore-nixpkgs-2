@@ -1,21 +1,23 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update
-Date: Wed, 10 Aug 2022 00:24:10 +0000
-Message-ID: <185723.c1210017977@nixpkgs.nixlore.dev>
-In-Reply-To: <185723@nixpkgs.nixlore.dev>
-References: <185723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: fix build on darwin
+Date: Wed, 10 Aug 2022 00:24:25 +0000
+Message-ID: <185714.rc941906528@nixpkgs.nixlore.dev>
+In-Reply-To: <185714.rc941215570@nixpkgs.nixlore.dev>
+References: <185714@nixpkgs.nixlore.dev> <185714.rc941215570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185723#issuecomment-1210017977
-X-GitHub-Login: spencerpogo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185714#discussion_r941906528
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> could you motivate the update ?
+> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+> @@ -93,6 +108,17 @@ stdenv.mkDerivation rec {
+>        src = ./fdo-backend-path.patch;
+>        wpebackend_fdo = libwpe-fdo;
+>      })
+> +  ] ++ [
+> +    # https://bugs.webkit.org/show_bug.cgi?id=232934
 
-Truthfully it was just because I had to run the update script anyway for my other PRs modifying the generated file. 
-
-> Seems like the basexx bump broke some things
-
-I could just remove that one from the diff. What's the best course of action here?
+Done.
