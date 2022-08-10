@@ -1,30 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python310Packages.bluetooth-sensor-state-data: init at 1.5.0
-Date: Wed, 10 Aug 2022 19:07:49 +0000
-Message-ID: <185957.patch.e9b94c278ef0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python310Packages.moat-ble: init at 0.1.1
+Date: Wed, 10 Aug 2022 19:07:50 +0000
+Message-ID: <185957.patch.e63f6199268d@nixpkgs.nixlore.dev>
 In-Reply-To: <185957@nixpkgs.nixlore.dev>
 References: <185957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185957/commits/e9b94c278ef082b69318b4f62848c8d00372e071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185957/commits/e63f6199268d5e2922c2f014f52d22bfcd36cb99
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bluetooth-sensor-state-data/default.nix   | 53 +++++++++++++++++++
+ .../python-modules/moat-ble/default.nix       | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/bluetooth-sensor-state-data/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/moat-ble/default.nix
 
-diff --git a/pkgs/development/python-modules/bluetooth-sensor-state-data/default.nix b/pkgs/development/python-modules/bluetooth-sensor-state-data/default.nix
+diff --git a/pkgs/development/python-modules/moat-ble/default.nix b/pkgs/development/python-modules/moat-ble/default.nix
 new file mode 100644
-index 000000000000..72edd0e6ca38
+index 000000000000..33a59c72f8a0
 --- /dev/null
-+++ b/pkgs/development/python-modules/bluetooth-sensor-state-data/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/moat-ble/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
++, bluetooth-sensor-state-data
 +, buildPythonPackage
 +, fetchFromGitHub
 +, home-assistant-bluetooth
@@ -35,8 +36,8 @@ index 000000000000..72edd0e6ca38
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "bluetooth-sensor-state-data";
-+  version = "1.5.0";
++  pname = "moat-ble";
++  version = "0.1.1";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.9";
@@ -45,7 +46,7 @@ index 000000000000..72edd0e6ca38
 +    owner = "Bluetooth-Devices";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-Xr9MCTcEnO5bMk9AdBTwBCXwm33UUTP7FYZyjDYrMNA=";
++    hash = "sha256-dy1Fm0Z1PUsPY8QTiXUcWSi+csFnTUsobSkA92m06QI=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -53,6 +54,7 @@ index 000000000000..72edd0e6ca38
 +  ];
 +
 +  propagatedBuildInputs = [
++    bluetooth-sensor-state-data
 +    home-assistant-bluetooth
 +    sensor-state-data
 +  ];
@@ -63,30 +65,30 @@ index 000000000000..72edd0e6ca38
 +
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace " --cov=bluetooth_sensor_state_data --cov-report=term-missing:skip-covered" ""
++      --replace " --cov=moat_ble --cov-report=term-missing:skip-covered" ""
 +  '';
 +
 +  pythonImportsCheck = [
-+    "bluetooth_sensor_state_data"
++    "moat_ble"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Models for storing and converting Bluetooth Sensor State Data";
-+    homepage = "https://github.com/bluetooth-devices/bluetooth-sensor-state-data";
-+    license = with licenses; [ asl20 ];
++    description = "Library for Moat BLE devices";
++    homepage = "https://github.com/Bluetooth-Devices/moat-ble";
++    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0a70b5f81c45..9cf38d9ecb23 100644
+index 9cf38d9ecb23..814cb54a4c0e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1351,6 +1351,8 @@ in {
+@@ -5573,6 +5573,8 @@ in {
  
-   bluetooth-adapters = callPackage ../development/python-modules/bluetooth-adapters { };
+   mnist = callPackage ../development/python-modules/mnist { };
  
-+  bluetooth-sensor-state-data = callPackage ../development/python-modules/bluetooth-sensor-state-data { };
++  moat-ble = callPackage ../development/python-modules/moat-ble { };
 +
-   blurhash = callPackage ../development/python-modules/blurhash { };
+   mocket = callPackage ../development/python-modules/mocket { };
  
-   bme280spi = callPackage ../development/python-modules/bme280spi { };
+   mock = callPackage ../development/python-modules/mock { };
