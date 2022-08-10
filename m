@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatbuffers: 2.0.0 -> 2.0.6
-Date: Wed, 10 Aug 2022 07:30:36 +0000
-Message-ID: <182917.c1210274414@nixpkgs.nixlore.dev>
-In-Reply-To: <182917@nixpkgs.nixlore.dev>
-References: <182917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termscp: 0.8.2 -> 0.9.0
+Date: Wed, 10 Aug 2022 11:54:12 +0000
+Message-ID: <182947.merged.1660132452@nixpkgs.nixlore.dev>
+In-Reply-To: <182947@nixpkgs.nixlore.dev>
+References: <182947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182917#issuecomment-1210274414
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182947
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed tensorflow for now by upgrading it to the latest release candidate, but the package still remains broken on darwin.
+Merged into master as 86268b0ad329b707273baf86b66cddaba154534b.
