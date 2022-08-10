@@ -1,36 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crow-translate: 2.9.8 -> 2.9.10
-Date: Wed, 10 Aug 2022 13:21:34 +0000
-Message-ID: <185910.patch.df857649095d@nixpkgs.nixlore.dev>
-In-Reply-To: <185910@nixpkgs.nixlore.dev>
-References: <185910@nixpkgs.nixlore.dev>
+Subject: inkscape requires python3.pkgs.packaging for "save as optimized svg"
+Date: Wed, 10 Aug 2022 13:21:50 +0000
+Message-ID: <185911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185910/commits/df857649095d95a95cced3060ee1db7f42177f12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185911
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/crow-translate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/misc/crow-translate/default.nix b/pkgs/applications/misc/crow-translate/default.nix
-index dfd072fa5d92..cafa83f06ed8 100644
---- a/pkgs/applications/misc/crow-translate/default.nix
-+++ b/pkgs/applications/misc/crow-translate/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "crow-translate";
--  version = "2.9.8";
-+  version = "2.9.10";
- 
-   src = fetchzip {
-     url = "https://github.com/${pname}/${pname}/releases/download/${version}/${pname}-${version}-source.tar.gz";
--    hash = "sha256-ZqiQVpKwGpglSc05Y1r6uScZyG4qnklPXqTGKxpS3f8=";
-+    hash = "sha256-FIQuvayhk2XrkpbVxwfXRMyFnOxKv8bs1ayeboQHliY=";
-   };
- 
-   patches = [
+inkscape requires python3.pkgs.packaging for "save as optimized svg"
+
+### Steps to reproduce
+
+```console
+[user@laptop1:~]$ inkscape
+inkscape: command not found
+
+[user@laptop1:~]$ python
+python: command not found
+
+[user@laptop1:~]$ nix-shell -p inkscape --run inkscape
+```
+
+draw something, save as optimized svg
+
+error
+`ModuleNotFoundError: No module named 'packaging'`
+
+same error with
+`nix-shell -p inkscape python3 --run inkscape`
+
+fixed by
+`nix-shell -p inkscape python3.pkgs.packaging --run inkscape`
+
+i have not-yet found a cheap solution for `/etc/nixos/configuration.nix`
+(cheap as in: avoid rebuilding inkscape)
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.58, NixOS, 22.11 (Raccoon), 22.11.20220803.12363fb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(user): `""`
+ - channels(root): `"nixpkgs-unstable-e9545762b032559c27d8ec9141ed63ceca1aa1ac"`
+ - nixpkgs: `/nix/store/gk9ag5wlkhwi4qbn56fx77g3v41n2a5g-source`
+
+### Ping
+
+inkscape maintainer @jtojnar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/185911
