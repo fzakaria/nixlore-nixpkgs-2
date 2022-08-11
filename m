@@ -1,19 +1,21 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qalculate-qt: init at 4.2.0
-Date: Thu, 11 Aug 2022 20:49:12 +0000
-Message-ID: <185606.c1212478678@nixpkgs.nixlore.dev>
-In-Reply-To: <185606@nixpkgs.nixlore.dev>
-References: <185606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra_unstable: 2022-06-30 -> 2022-08-08
+Date: Thu, 11 Aug 2022 20:52:05 +0000
+Message-ID: <185935.r1070352729@nixpkgs.nixlore.dev>
+In-Reply-To: <185935@nixpkgs.nixlore.dev>
+References: <185935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185606#issuecomment-1212478678
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185935#pullrequestreview-1070352729
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185606` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Rebuilding my system with this now, but the upstream changes seem quite safe to me.
 
-- qalculate-qt
+Edit: I'm quite happy we got the tests working for hydra, it gives me quite a bit of confidence that everything is ok.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
