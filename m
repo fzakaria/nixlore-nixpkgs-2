@@ -1,27 +1,15 @@
-From: "dgliwka" <dgliwka@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.quart: init at 0.17.0
-Date: Sun, 07 Aug 2022 21:59:37 +0000
-Message-ID: <168268.rc939727585@nixpkgs.nixlore.dev>
-In-Reply-To: <168268.rc939463778@nixpkgs.nixlore.dev>
-References: <168268@nixpkgs.nixlore.dev> <168268.rc939463778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] faiss: init at 1.7.2
+Date: Thu, 11 Aug 2022 07:26:50 +0000
+Message-ID: <168197.merged.1660202810@nixpkgs.nixlore.dev>
+In-Reply-To: <168197@nixpkgs.nixlore.dev>
+References: <168197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168268#discussion_r939727585
-X-GitHub-Login: dgliwka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168197
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/quart/default.nix b/pkgs/development/python-modules/quart/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    click
-> +    aiofiles
-> +    jinja2
-> +    hypercorn
-> +    itsdangerous
-> +    blinker
-> +    werkzeug
-> +    poetry
-
-I changed `poetry` to `poetry-core` but `itsdangerous`, `blinker` and `werkzeug` had to stay to build. Thanks for taking a look :-).
+Merged into master as 370e7d9be92ac8965af39fa439edb345101b96b6.
