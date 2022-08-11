@@ -1,41 +1,79 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_alt-ergo:_2.4.1_=E2=86=92_2.4.2?=
-Date: Thu, 11 Aug 2022 06:24:17 +0000
-Message-ID: <186053@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_alt-ergo:_2.4.1_=E2=86=92_2.4.2?=
+Date: Thu, 11 Aug 2022 06:24:18 +0000
+Message-ID: <186053.patch.0524bf4c7efe@nixpkgs.nixlore.dev>
+In-Reply-To: <186053@nixpkgs.nixlore.dev>
+References: <186053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186053/commits/0524bf4c7efe2f8f42647f45fcd04d0e2540fc68
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes: https://ocamlpro.github.io/alt-ergo/About/changes.html#version-2-4-2-august-02-2022
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186053
-base-commit: aaa1c973c8c189195e1b1a702d3b74dbcde91538
+ .../science/logic/alt-ergo/default.nix        | 22 ++++++++-----------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/alt-ergo/default.nix b/pkgs/applications/science/logic/alt-ergo/default.nix
+index 553f133c7f7c..e5aee4d140aa 100644
+--- a/pkgs/applications/science/logic/alt-ergo/default.nix
++++ b/pkgs/applications/science/logic/alt-ergo/default.nix
+@@ -2,28 +2,30 @@
+ 
+ let
+   pname = "alt-ergo";
+-  version = "2.4.1";
++  version = "2.4.2";
++
++  configureScript = "ocaml unix.cma configure.ml";
+ 
+   src = fetchFromGitHub {
+     owner = "OCamlPro";
+     repo = pname;
+     rev = version;
+-    sha256 = "0hglj1p0753w2isds01h90knraxa42d2jghr35dpwf9g8a1sm9d3";
++    sha256 = "sha256-8pJ/1UAbheQaLFs5Uubmmf5D0oFJiPxF6e2WTZgRyAc=";
+   };
+ in
+ 
+ let alt-ergo-lib = ocamlPackages.buildDunePackage rec {
+   pname = "alt-ergo-lib";
+-  inherit version src;
++  inherit version src configureScript;
+   configureFlags = [ pname ];
+   nativeBuildInputs = [ which ];
+   buildInputs = with ocamlPackages; [ dune-configurator ];
+-  propagatedBuildInputs = with ocamlPackages; [ num ocplib-simplex stdlib-shims zarith ];
++  propagatedBuildInputs = with ocamlPackages; [ num ocplib-simplex seq stdlib-shims zarith ];
+ }; in
+ 
+ let alt-ergo-parsers = ocamlPackages.buildDunePackage rec {
+   pname = "alt-ergo-parsers";
+-  inherit version src;
++  inherit version src configureScript;
+   configureFlags = [ pname ];
+   nativeBuildInputs = [ which ocamlPackages.menhir ];
+   propagatedBuildInputs = [ alt-ergo-lib ] ++ (with ocamlPackages; [ camlzip psmt2-frontend ]);
+@@ -31,18 +33,12 @@ let alt-ergo-parsers = ocamlPackages.buildDunePackage rec {
+ 
+ ocamlPackages.buildDunePackage {
+ 
+-  inherit pname version src;
+-
+-  # Ensure compatibility with Menhir ≥ 20211215
+-  patches = fetchpatch {
+-    url = "https://github.com/OCamlPro/alt-ergo/commit/0f9c45af352657c3aec32fca63d11d44f5126df8.patch";
+-    sha256 = "sha256:0zaj3xbk2s8k8jl0id3nrhdfq9mv0n378cbawwx3sziiizq7djbg";
+-  };
++  inherit pname version src configureScript;
+ 
+   configureFlags = [ pname ];
+ 
+   nativeBuildInputs = [ which ocamlPackages.menhir ];
+-  buildInputs = [ alt-ergo-parsers ocamlPackages.cmdliner ];
++  buildInputs = [ alt-ergo-parsers ocamlPackages.cmdliner_1_1 ];
+ 
+   meta = {
+     description = "High-performance theorem prover and SMT solver";
