@@ -1,13 +1,13 @@
-From: "eddyb" <eddyb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustup: also patch binaries in libexec
-Date: Thu, 11 Aug 2022 08:16:29 +0000
-Message-ID: <186059.rc943215875@nixpkgs.nixlore.dev>
-In-Reply-To: <186059.patch.56a690d7fb6d@nixpkgs.nixlore.dev>
-References: <186059@nixpkgs.nixlore.dev> <186059.patch.56a690d7fb6d@nixpkgs.nixlore.dev>
+Date: Thu, 11 Aug 2022 10:10:21 +0000
+Message-ID: <186059.rc943317620@nixpkgs.nixlore.dev>
+In-Reply-To: <186059.rc943215875@nixpkgs.nixlore.dev>
+References: <186059@nixpkgs.nixlore.dev> <186059.rc943215875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186059#discussion_r943215875
-X-GitHub-Login: eddyb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186059#discussion_r943317620
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +new file mode 100644
 > +index 00000000..e69de29b
 
-Is this expected/necessary?
+Fixed.
