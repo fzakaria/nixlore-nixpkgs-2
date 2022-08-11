@@ -1,17 +1,15 @@
-From: "subterfugue" <subterfugue@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: interception-tools does not function whatsoever
-Date: Thu, 11 Aug 2022 18:53:49 +0000
-Message-ID: <185967.c1212369523@nixpkgs.nixlore.dev>
-In-Reply-To: <185967@nixpkgs.nixlore.dev>
-References: <185967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lscolors: 0.11.1 -> 0.12.0
+Date: Thu, 11 Aug 2022 18:54:23 +0000
+Message-ID: <185964.merged.1660244063@nixpkgs.nixlore.dev>
+In-Reply-To: <185964@nixpkgs.nixlore.dev>
+References: <185964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185967#issuecomment-1212369523
-X-GitHub-Login: subterfugue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185964
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some discussions on the matrix, I have discovered that firstly, the documentation of this package is wholly incorrect. Secondly, that this is a known issue with the interception-tools projects themselves. https://gitlab.com/interception/linux/tools/-/issues/58
-
-What I have done to solve this, is simply refer to these binaries by their full paths.
+Merged into master as 324a3f704dfce6005f019e16635306794a726f8b.
