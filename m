@@ -1,49 +1,43 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] electron: use wrapper instead of symlink for bin on darwin
-Date: Thu, 11 Aug 2022 02:05:27 +0000
-Message-ID: <186040.patch.bdd4d8f08aa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] deltachat-desktop: remove special case for electron on darwin
+Date: Thu, 11 Aug 2022 02:05:28 +0000
+Message-ID: <186040.patch.d497eb5af3f1@nixpkgs.nixlore.dev>
 In-Reply-To: <186040@nixpkgs.nixlore.dev>
 References: <186040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186040/commits/bdd4d8f08aa38dfcec88267c417a204e37284d9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186040/commits/d497eb5af3f1448acc70f197292df21cd78a1d45
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-electron fails to run through a symlink:
-
-```
-GPU process isn't usable. Goodbye.
-```
-
-(cherry picked from commit 4c476e1c70636614637a4c8fc0a1a90c4dee46f4)
+(cherry picked from commit 45a58291de50d9587fcfaa2e75a3f162282bad9f)
 ---
- pkgs/development/tools/electron/generic.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../instant-messengers/deltachat-desktop/default.nix        | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/generic.nix b/pkgs/development/tools/electron/generic.nix
-index a4a234215a2e..7c3bcbe637d5 100644
---- a/pkgs/development/tools/electron/generic.nix
-+++ b/pkgs/development/tools/electron/generic.nix
-@@ -103,14 +103,17 @@ let
-   };
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+index 009ece90b4c6..42946ba80595 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+@@ -33,10 +33,6 @@ let
+     };
+     patches = [ ./libdeltachat-darwin-dylib.patch ] ++ old.patches;
+   });
+-  electronExec = if stdenv.isDarwin then
+-    "${electron_16}/Applications/Electron.app/Contents/MacOS/Electron"
+-  else
+-    "${electron_16}/bin/electron";
+   esbuild' = esbuild.overrideAttrs (old: rec {
+     version = "0.12.29";
+     src = fetchFromGitHub {
+@@ -95,7 +91,7 @@ in nodejs-14_x.pkgs.deltachat-desktop.override rec {
+         $out/lib/node_modules/deltachat-desktop/html-dist/fonts
+     done
  
-   darwin = {
--    nativeBuildInputs = [ unzip ];
-+    nativeBuildInputs = [
-+      makeWrapper
-+      unzip
-+    ];
- 
-     buildCommand = ''
-       mkdir -p $out/Applications
-       unzip $src
-       mv Electron.app $out/Applications
-       mkdir -p $out/bin
--      ln -s $out/Applications/Electron.app/Contents/MacOS/Electron $out/bin/electron
-+      makeWrapper $out/Applications/Electron.app/Contents/MacOS/Electron $out/bin/electron
-     '';
-   };
- in
+-    makeWrapper ${electronExec} $out/bin/deltachat \
++    makeWrapper ${electron_16}/bin/electron $out/bin/deltachat \
+       --set LD_PRELOAD ${sqlcipher}/lib/libsqlcipher${stdenv.hostPlatform.extensions.sharedLibrary} \
+       --add-flags $out/lib/node_modules/deltachat-desktop
+   '';
