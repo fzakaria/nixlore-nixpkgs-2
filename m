@@ -1,31 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.google-cloud-vision: update disabled
-Date: Thu, 11 Aug 2022 23:39:45 +0000
-Message-ID: <186191.patch.65d41c0f3ca6@nixpkgs.nixlore.dev>
-In-Reply-To: <186191@nixpkgs.nixlore.dev>
-References: <186191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.weconnect: 0.46.0 -> 0.47.0, python310Packages.weconnect-mqtt: 0.39.0 -> 0.39.0
+Date: Thu, 11 Aug 2022 23:39:50 +0000
+Message-ID: <186141.c1212594240@nixpkgs.nixlore.dev>
+In-Reply-To: <186141@nixpkgs.nixlore.dev>
+References: <186141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186191/commits/65d41c0f3ca618e64aa2f523d7f3178d6f467e73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186141#issuecomment-1212594240
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-cloud-vision/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 186141` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-vision/default.nix b/pkgs/development/python-modules/google-cloud-vision/default.nix
-index 7db55481a655..52f3118063fb 100644
---- a/pkgs/development/python-modules/google-cloud-vision/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-vision/default.nix
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   version = "3.1.0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
+  4 packages built:
+
+- python310Packages.weconnect
+- python310Packages.weconnect-mqtt
+- python39Packages.weconnect
+- python39Packages.weconnect-mqtt
