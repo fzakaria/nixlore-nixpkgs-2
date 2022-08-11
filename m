@@ -1,26 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlflow-server: 1.27.0 -> 1.28.0
-Date: Thu, 11 Aug 2022 17:02:05 +0000
-Message-ID: <186114.r1070055476@nixpkgs.nixlore.dev>
-In-Reply-To: <186114@nixpkgs.nixlore.dev>
-References: <186114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: remove ldesgoui from maintainers
+Date: Thu, 11 Aug 2022 17:02:31 +0000
+Message-ID: <186126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186114#pullrequestreview-1070055476
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186126
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I haven't had this package installed for a long time, it remains annoying to deal with and I don't really enjoy having to deal with the notifications
 
-LGTM
-
-Result of nixpkgs-review pr 186114 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- dbx
-- mlflow-server
-- python310Packages.mlflow
-- python39Packages.mlflow
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186126
+base-commit: 8e4b07340d7b23c96923283168daa3d5e9bb3bb7
