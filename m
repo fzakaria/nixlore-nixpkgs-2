@@ -1,17 +1,27 @@
-From: "p3psi-boo" <p3psi-boo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: apifox
-Date: Thu, 11 Aug 2022 12:06:22 +0000
-Message-ID: <182978.c1211900303@nixpkgs.nixlore.dev>
-In-Reply-To: <182978@nixpkgs.nixlore.dev>
-References: <182978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.univers: init at 30.7.0
+Date: Thu, 11 Aug 2022 21:26:12 +0000
+Message-ID: <182562.rc943953124@nixpkgs.nixlore.dev>
+In-Reply-To: <182562.rc939724396@nixpkgs.nixlore.dev>
+References: <182562@nixpkgs.nixlore.dev> <182562.rc939724396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182978#issuecomment-1211900303
-X-GitHub-Login: p3psi-boo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182562#discussion_r943953124
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try
+> diff --git a/pkgs/development/python-modules/univers/default.nix b/pkgs/development/python-modules/univers/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +      url = "https://github.com/nexB/univers/commit/b74229cc1c8790287633cd7220d6b2e97c508302.patch";
+> +      sha256 = "sha256-i6zWv9rAlwCMghd9g5FP6WIQLLDLYvp+6qJ1E7nfTSY=";
+> +    })
+> +  ];
+> +
+> +  nativeBuildInputs = [ setuptools-scm ];
+> +  propagatedBuildInputs = [ attrs packaging pyparsing semantic-version semver ];
+> +  checkInputs = [ black commoncode pytestCheckHook saneyaml ];
 
-https://gist.github.com/p3psi-boo/3c83f6204d40ba18f7589af64ceb8ca4
+Then please disable/ignore that test
