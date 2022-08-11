@@ -1,40 +1,32 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] python310Packages.pysigma-backend-qradar: 0.1.9 -> 0.2.1
-Date: Thu, 11 Aug 2022 18:59:10 +0000
-Message-ID: <186144.patch.8d190d41d3ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] sigma-cli: relax constraints
+Date: Thu, 11 Aug 2022 18:59:11 +0000
+Message-ID: <186144.patch.46f2dc9a2076@nixpkgs.nixlore.dev>
 In-Reply-To: <186144@nixpkgs.nixlore.dev>
 References: <186144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186144/commits/8d190d41d3ef6f0f947ac60fd0c66dc683c2a839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186144/commits/46f2dc9a2076cb87ee1725653aff8b1231cdb1b7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysigma-backend-qradar/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/sigma-cli/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-qradar/default.nix b/pkgs/development/python-modules/pysigma-backend-qradar/default.nix
-index d14ee3705bc4..7a88d432e359 100644
---- a/pkgs/development/python-modules/pysigma-backend-qradar/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-qradar/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/tools/security/sigma-cli/default.nix b/pkgs/tools/security/sigma-cli/default.nix
+index 8b10d6412d1c..dfdf3dd4134b 100644
+--- a/pkgs/tools/security/sigma-cli/default.nix
++++ b/pkgs/tools/security/sigma-cli/default.nix
+@@ -39,8 +39,7 @@ python3.pkgs.buildPythonApplication rec {
  
- buildPythonPackage rec {
-   pname = "pysigma-backend-qradar";
--  version = "0.1.9";
-+  version = "0.2.1";
-   format = "pyproject";
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace 'prettytable = "^3.1.1"' 'prettytable = "*"' \
+-      --replace 'pysigma = "^0.7.2"' 'pysigma = "*"'
++      --replace '= "^' '= ">='
+   '';
  
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "nNipsx-Sec";
-     repo = "pySigma-backend-qradar";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-b3e8cVrVFZgihhEk6QlUnRZigglczHUa/XeMvMzNYLk=";
-+    hash = "sha256-kd/KWO3xxIHPgXqvcOrSvdozLG34+DwZedfSVoZ+dDA=";
-   };
- 
-   nativeBuildInputs = [
+   pythonImportsCheck = [
