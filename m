@@ -1,21 +1,17 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: rename libseat to seatd
-Date: Thu, 11 Aug 2022 14:07:34 +0000
-Message-ID: <186100.r1069783776@nixpkgs.nixlore.dev>
-In-Reply-To: <186100@nixpkgs.nixlore.dev>
-References: <186100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod: only apply fix for removed options on tt variant
+Date: Thu, 11 Aug 2022 14:07:38 +0000
+Message-ID: <186091.c1212038633@nixpkgs.nixlore.dev>
+In-Reply-To: <186091@nixpkgs.nixlore.dev>
+References: <186091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186100#pullrequestreview-1069783776
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186091#issuecomment-1212038633
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I am pretty sure that the same can be done for: SCHED_CORE PREEMPT_VOLUNTARY PREEMPT NO_HZ_FULL They either have the opposite value or they are not present at all in: https://github.com/xanmod/linux/blob/5.18/CONFIGS/xanmod/gcc/config_x86-64
 
-Nice catch! Thank you.
-
-Do you plan to add more to this PR, or why is it in draft mode?
-
-Reviewed-by: nrdxp <nrdxp@users.noreply.github.com>
+Further checked https://github.com/xanmod/linux/blob/5.15-tt/CONFIGS/xanmod/gcc/config and https://github.com/xanmod/linux/blob/5.15/CONFIGS/xanmod/gcc/config, looks like they can just be removed.
