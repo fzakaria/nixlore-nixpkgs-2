@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] soundux: init at 0.2.7
-Date: Thu, 11 Aug 2022 18:47:58 +0000
-Message-ID: <185858.rc943818660@nixpkgs.nixlore.dev>
-In-Reply-To: <185858.patch.28b3bd0395a5@nixpkgs.nixlore.dev>
-References: <185858@nixpkgs.nixlore.dev> <185858.patch.28b3bd0395a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciidoctor-with-extensions: add Java dependency
+Date: Thu, 11 Aug 2022 18:48:04 +0000
+Message-ID: <185816.rc943818730@nixpkgs.nixlore.dev>
+In-Reply-To: <185816.rc943153011@nixpkgs.nixlore.dev>
+References: <185816@nixpkgs.nixlore.dev> <185816.rc943153011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185858#discussion_r943818660
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185816#discussion_r943818730
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/soundux/default.nix b/pkgs/applications/audio/soundux/default.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +  '';
+> diff --git a/pkgs/tools/typesetting/asciidoctor-with-extensions/default.nix b/pkgs/tools/typesetting/asciidoctor-with-extensions/default.nix
+> @@ -16,6 +20,13 @@ bundlerApp {
+>      "asciidoctor-revealjs"
+>    ];
+>  
+> +  buildInputs = [ makeWrapper ];
 > +
-> +  postFixup = ''
-> +    patchelf \
-> +      --add-needed libwnck-3.so \
-> +      --add-needed libpipewire-0.3.so \
-> +      --add-needed libpulse.so \
-> +      "$out/bin/soundux"
+> +  postBuild = lib.concatMapStrings (exe: ''
 
-Do we really need to do this manually?
+Good idea, thanks.
