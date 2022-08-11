@@ -1,53 +1,77 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] fixedsys-excelsior: remove reference to tarballs.nixos.org
-Date: Thu, 11 Aug 2022 22:51:45 +0000
-Message-ID: <186180.patch.a249c653774e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] aefs: "update" to unstable-2015-05-06
+Date: Thu, 11 Aug 2022 22:51:46 +0000
+Message-ID: <186180.patch.03aa461ae1df@nixpkgs.nixlore.dev>
 In-Reply-To: <186180@nixpkgs.nixlore.dev>
 References: <186180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186180/commits/a249c653774ea881882335ff3067d8ec03c40706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186180/commits/03aa461ae1df5f44e72fb8a8c470dd1551673bfe
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In order to remove reference to tarballs.nixos.org
 ---
- pkgs/data/fonts/fixedsys-excelsior/default.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ pkgs/tools/filesystems/aefs/default.nix | 33 ++++++++++++++-----------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/data/fonts/fixedsys-excelsior/default.nix b/pkgs/data/fonts/fixedsys-excelsior/default.nix
-index 8bdbc2d4c4f0..cb9d5e73ed2a 100644
---- a/pkgs/data/fonts/fixedsys-excelsior/default.nix
-+++ b/pkgs/data/fonts/fixedsys-excelsior/default.nix
-@@ -1,17 +1,12 @@
- { lib, fetchurl } :
+diff --git a/pkgs/tools/filesystems/aefs/default.nix b/pkgs/tools/filesystems/aefs/default.nix
+index c523255ddb04..bdc9eeeefe90 100644
+--- a/pkgs/tools/filesystems/aefs/default.nix
++++ b/pkgs/tools/filesystems/aefs/default.nix
+@@ -1,21 +1,22 @@
+-{ lib, stdenv, fetchurl, fetchpatch, fuse }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, fuse
++, git
++}:
  
- let
--  major = "3";
--  minor = "00";
--  version = "${major}.${minor}";
-+  version = "3.00";
- in fetchurl rec {
-   name = "fixedsys-excelsior-${version}";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "aefs";
+-  version = "0.4pre259-8843b7c";
++  version = "unstable-2015-05-06";
  
--  urls = [
--    "http://www.fixedsysexcelsior.com/fonts/FSEX300.ttf"
--    "https://raw.githubusercontent.com/chrissimpkins/codeface/master/fonts/fixed-sys-excelsior/FSEX300.ttf"
--    "http://tarballs.nixos.org/sha256/6ee0f3573bc5e33e93b616ef6282f49bc0e227a31aa753ac76ed2e3f3d02056d"
+-  src = fetchurl {
+-    url = "http://tarballs.nixos.org/aefs-${version}.tar.bz2";
+-    sha256 = "167hp58hmgdavg2mqn5dx1xgq24v08n8d6psf33jhbdabzx6a6zq";
++  src = fetchFromGitHub {
++    owner = "edolstra";
++    repo = "aefs";
++    rev = "e7a9bf8cfa9166668fe1514cc1afd31fc4e10e9a";
++    hash = "sha256-a3YQWxJ7+bYhf1W1kdIykV8U1R4dcDZJ7K3NvNxbF0s=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/edolstra/aefs/commit/15d8df8b8d5dc1ee20d27a86c4d23163a67f3123.patch";
+-      sha256 = "0k36hsyvf8a0ji2hpghgqff2fncj0pllxn8p0rs0aj4h7j2vp4iv";
+-    })
 -  ];
-+  url = "https://raw.githubusercontent.com/chrissimpkins/codeface/master/fonts/fixed-sys-excelsior/FSEX300.ttf";
-+
-   downloadToTemp = true;
-   recursiveHash = true;
-   postFetch = ''
-@@ -21,8 +16,8 @@ in fetchurl rec {
-   sha256 = "32d6f07f1ff08c764357f8478892b2ba5ade23427af99759f34a0ba24bcd2e37";
+-
+   # autoconf's AC_CHECK_HEADERS and AC_CHECK_LIBS fail to detect libfuse on
+   # Darwin if FUSE_USE_VERSION isn't set at configure time.
+   #
+@@ -26,13 +27,15 @@ stdenv.mkDerivation rec {
+   #     $ grep -R FUSE_USE_VERSION
+   configureFlags = lib.optional stdenv.isDarwin "CPPFLAGS=-DFUSE_USE_VERSION=26";
  
-   meta = {
--    description = "Pan-unicode version of Fixedsys, a classic DOS font";
-     homepage = "http://www.fixedsysexcelsior.com/";
-+    description = "Pan-unicode version of Fixedsys, a classic DOS font";
-     platforms = lib.platforms.all;
-     license = lib.licenses.publicDomain;
-     maintainers = [ lib.maintainers.ninjatrappeur ];
++  nativeBuildInputs = [ autoreconfHook git ];
++
+   buildInputs = [ fuse ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/edolstra/aefs";
+     description = "A cryptographic filesystem implemented in userspace using FUSE";
+-    platforms = platforms.unix;
+     maintainers = [ maintainers.eelco ];
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
++    platforms = platforms.unix;
+   };
+ }
