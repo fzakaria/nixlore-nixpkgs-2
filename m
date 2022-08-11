@@ -1,12 +1,12 @@
 From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cinny-desktop: init at 2.1.1
-Date: Thu, 11 Aug 2022 12:59:09 +0000
-Message-ID: <185427.rc943455213@nixpkgs.nixlore.dev>
+Date: Thu, 11 Aug 2022 12:59:40 +0000
+Message-ID: <185427.rc943455718@nixpkgs.nixlore.dev>
 In-Reply-To: <185427.patch.712af312579d@nixpkgs.nixlore.dev>
 References: <185427@nixpkgs.nixlore.dev> <185427.patch.712af312579d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185427#discussion_r943455213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185427#discussion_r943455718
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,10 @@ Content-Transfer-Encoding: 8bit
 > +, dpkg
 > +, fetchurl
 > +, autoPatchelfHook
+> +, openssl
+> +, webkitgtk
 
 ```suggestion
-, autoPatchelfHook
-, glib-networking
+, webkitgtk
+, wrapGAppsHook
 ```
