@@ -1,19 +1,20 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: 0.9.17 -> 0.9.18
-Date: Thu, 11 Aug 2022 15:05:15 +0000
-Message-ID: <185937.c1212118107@nixpkgs.nixlore.dev>
-In-Reply-To: <185937@nixpkgs.nixlore.dev>
-References: <185937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Manual update dnsproxy to 0.43.1
+Date: Thu, 11 Aug 2022 15:29:42 +0000
+Message-ID: <186044.r1069920974@nixpkgs.nixlore.dev>
+In-Reply-To: <186044@nixpkgs.nixlore.dev>
+References: <186044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185937#issuecomment-1212118107
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186044#pullrequestreview-1069920974
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  1 package built:
+Still needs changes:
 
-- fheroes2
+- updating `sha256`
+- change of commit message
