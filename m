@@ -1,31 +1,22 @@
-From: "Nipe Setiawan Harefa" <nipeharefa@gmail.com>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] update dns proxy
-Date: Thu, 11 Aug 2022 03:53:02 +0000
-Message-ID: <186044.patch.b2f6772497ce@nixpkgs.nixlore.dev>
-In-Reply-To: <186044@nixpkgs.nixlore.dev>
-References: <186044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lsqlite3complete: init at 0.9.5-1
+Date: Thu, 11 Aug 2022 03:57:40 +0000
+Message-ID: <185719.c1211527478@nixpkgs.nixlore.dev>
+In-Reply-To: <185719@nixpkgs.nixlore.dev>
+References: <185719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186044/commits/b2f6772497ce11a68b72bdb2cf07bf55bccc9244
-X-GitHub-Login: nipeharefa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185719#issuecomment-1211527478
+X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dnsproxy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 185719` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/dnsproxy/default.nix b/pkgs/tools/networking/dnsproxy/default.nix
-index c9044cb92ac4..93fde2dd1096 100644
---- a/pkgs/tools/networking/dnsproxy/default.nix
-+++ b/pkgs/tools/networking/dnsproxy/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "dnsproxy";
--  version = "0.42.1";
-+  version = "0.43.1";
- 
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
+  4 packages built:
+
+- lua51Packages.lsqlite3complete
+- lua52Packages.lsqlite3complete
+- lua53Packages.lsqlite3complete
+- luajitPackages.lsqlite3complete
