@@ -1,15 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk17: Remove default java.library.path
-Date: Wed, 10 Aug 2022 19:18:43 +0000
-Message-ID: <183760.merged.1660159123@nixpkgs.nixlore.dev>
-In-Reply-To: <183760@nixpkgs.nixlore.dev>
-References: <183760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 15.1.4 -> 15.2.2
+Date: Thu, 11 Aug 2022 09:58:52 +0000
+Message-ID: <183718.rc943308183@nixpkgs.nixlore.dev>
+In-Reply-To: <183718.rc939546427@nixpkgs.nixlore.dev>
+References: <183718@nixpkgs.nixlore.dev> <183718.rc939546427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183760
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183718#discussion_r943308183
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6417bd3069397ee3a7bf20a7704c0d7325b39f7.
+> diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
+> @@ -21,6 +21,7 @@
+>  , groups ? null
+>  , ignoreCollisions ? false
+>  , buildInputs ? []
+> +, additionalConfPaths ? []
+
+Let's go with `extraConfigPaths` and get this merged asap.
