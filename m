@@ -1,48 +1,53 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] element-{web,desktop}: 1.11.0 -> 1.11.3
-Date: Thu, 11 Aug 2022 17:36:26 +0000
-Message-ID: <186133.patch.417254598fdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] element-web: remove the matrix-analytics-events hack
+Date: Thu, 11 Aug 2022 17:36:27 +0000
+Message-ID: <186133.patch.2e4158a4686c@nixpkgs.nixlore.dev>
 In-Reply-To: <186133@nixpkgs.nixlore.dev>
 References: <186133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186133/commits/417254598fdc7bd5e037c0e95119fdfb6dccae09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186133/commits/2e4158a4686c67629a5ff2ca1c012bf7740281f6
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It doesn't seem to be necessary anymore, element-desktop builds fine
+without any changes to the lockfile.
 ---
- .../instant-messengers/element/element-web.nix         |  1 +
- .../networking/instant-messengers/element/pin.json     | 10 +++++-----
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ .../networking/instant-messengers/element/element-web.nix | 8 +-------
+ .../networking/instant-messengers/element/update.sh       | 1 -
+ 2 files changed, 1 insertion(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-index 7ba82ca28f60..5dabe0436c80 100644
+index 5dabe0436c80..5254c07223ee 100644
 --- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
 +++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-@@ -63,6 +63,7 @@ in stdenv.mkDerivation rec {
+@@ -31,14 +31,8 @@ in stdenv.mkDerivation rec {
+     sha256 = pinData.webSrcHash;
+   };
  
-     export VERSION=${version}
-     yarn build:res --offline
-+    yarn build:module_system --offline
-     yarn build:bundle --offline
+-  # Remove the matrix-analytics-events dependency from the matrix-react-sdk
+-  # dependencies list. It doesn't seem to be necessary since we already are
+-  # installing it individually, and it causes issues with the offline mode.
+-  yarnLock = (runCommand "${pname}-modified-lock" {} ''
+-    sed '/matrix-analytics-events "github/d' ${src}/yarn.lock > "$out"
+-  '');
+   offlineCache = fetchYarnDeps {
+-    inherit yarnLock;
++    yarnLock = src + "/yarn.lock";
+     sha256 = pinData.webYarnHash;
+   };
  
-     runHook postBuild
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.json b/pkgs/applications/networking/instant-messengers/element/pin.json
-index a8494fe74923..c8ea1feda6ef 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.json
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.json
-@@ -1,7 +1,7 @@
- {
--  "version": "1.11.0",
--  "desktopSrcHash": "WYXPsiR3hKj+cPvs5bLzZ301vLISp3ANLf/GgBBMYqM=",
--  "desktopYarnHash": "0v60ak06g87i3q5rqgxy3v3whk3njj0v1ml9rfdab1mbzrj6209c",
--  "webSrcHash": "L6ONDjGy8Uuo7E4O5ajIYdDLYL59JkuUk9hAAlTID1k=",
--  "webYarnHash": "15qhw2z05ylxvidaaifpxxdpd68s7qbwpgx9y95x6v82fcr7xhrz"
-+  "version": "1.11.3",
-+  "desktopSrcHash": "DJqnMEN7KlRIGefMcZCp27xLnPEoSR8Ml5sN5JfqNSM=",
-+  "desktopYarnHash": "15wa3ggw1zcc17lfhzig5qw1bpiph7qd6h53qc5nahmfan4jv06a",
-+  "webSrcHash": "D95eVWTAvpStOZK0cjP2V8k1ZTnkGLsA0/woVGqDKEI=",
-+  "webYarnHash": "1i0djpnn545n83nmm0hm752b66ai1kh3irkfpvw98300c6q1m7fx"
- }
+diff --git a/pkgs/applications/networking/instant-messengers/element/update.sh b/pkgs/applications/networking/instant-messengers/element/update.sh
+index edeabe07afa6..976b6cb0ba8f 100755
+--- a/pkgs/applications/networking/instant-messengers/element/update.sh
++++ b/pkgs/applications/networking/instant-messengers/element/update.sh
+@@ -27,7 +27,6 @@ trap 'rm -rf "$web_tmpdir"' EXIT
+ 
+ pushd $web_tmpdir
+ wget "$web_src/yarn.lock"
+-sed -i '/matrix-analytics-events "github/d' yarn.lock
+ web_yarn_hash=$(prefetch-yarn-deps yarn.lock)
+ popd
+ 
