@@ -1,21 +1,27 @@
-From: "eddyb" <eddyb@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustup isn't patching binaries in `$sysroot/libexec`.
-Date: Thu, 11 Aug 2022 06:25:14 +0000
-Message-ID: <186052.c1211594652@nixpkgs.nixlore.dev>
-In-Reply-To: <186052@nixpkgs.nixlore.dev>
-References: <186052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pgx: init at 0.4.5
+Date: Thu, 11 Aug 2022 06:26:52 +0000
+Message-ID: <185767.rc943132338@nixpkgs.nixlore.dev>
+In-Reply-To: <185767.rc942695406@nixpkgs.nixlore.dev>
+References: <185767@nixpkgs.nixlore.dev> <185767.rc942695406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186052#issuecomment-1211594652
-X-GitHub-Login: eddyb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185767#discussion_r943132338
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This workaround seems okay for now:
-```sh
-patchelf --set-interpreter $(patchelf --print-interpreter $(rustc --print=sysroot)/bin/rustc) \
-  $(rustc --print=sysroot)/libexec/rust-analyzer-proc-macro-srv
-```
+> diff --git a/pkgs/development/tools/rust/cargo-pgx/default.nix b/pkgs/development/tools/rust/cargo-pgx/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  buildInputs = [ openssl ]
+> +    ++ lib.optionals stdenv.isDarwin [ libiconv Security ];
+> +
+> +  buildAndTestSubdir = "cargo-pgx";
+> +
+> +  meta = with lib; {
+> +    description = "Cargo subcommand for ‘pgx’ to make Postgres extension development easy";
+> +    homepage = "https://github.com/tcdi/pgx/cargo-pgx";
 
-However, this reminds me that because of how the `@dynamicLinker@`/`@libPath@` values get compiled into nixpkgs-provided `rustup`, and *only* passed to `patchelf` (but *not* recorded as a GC root inside the toolchain-specific dir, at all), there's fragility when doing system updates and GC-ing the old `ld-linux` being referenced etc. ([we solved this for `rust-lang/rust` bootstrapping](https://github.com/rust-lang/rust/blob/187654481fd828e495919295369d33827f10e1c4/src/bootstrap/bootstrap.py#L518-L529) but this never got communicated to the `nixpkgs` `rustup` patch maintainers etc. - let me know if I should open an issue for that)
+I would link to the versioned version of that page.
