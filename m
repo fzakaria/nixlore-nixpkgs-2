@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix: ssh-keygen fails if directory does not exist
-Date: Thu, 11 Aug 2022 14:39:59 +0000
-Message-ID: <185760.merged.1660228799@nixpkgs.nixlore.dev>
-In-Reply-To: <185760@nixpkgs.nixlore.dev>
-References: <185760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discourse: 2.9.0.beta4 -> 2.9.0.beta9
+Date: Thu, 11 Aug 2022 14:56:16 +0000
+Message-ID: <185820.c1212104538@nixpkgs.nixlore.dev>
+In-Reply-To: <185820@nixpkgs.nixlore.dev>
+References: <185820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185760
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185820#issuecomment-1212104538
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51998bc19e3c5f69184114d560844b5237b7c543.
+Seems to be working well for me with @dpausp's patch on top.
