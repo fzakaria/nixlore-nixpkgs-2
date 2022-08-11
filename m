@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchYarnDeps: Can not find versions shadowed by derivations
-Date: Thu, 11 Aug 2022 18:26:25 +0000
-Message-ID: <184965.c1212345847@nixpkgs.nixlore.dev>
-In-Reply-To: <184965@nixpkgs.nixlore.dev>
-References: <184965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai: 0.22.0 -> 0.22.1
+Date: Thu, 11 Aug 2022 19:52:01 +0000
+Message-ID: <184918.merged.1660247521@nixpkgs.nixlore.dev>
+In-Reply-To: <184918@nixpkgs.nixlore.dev>
+References: <184918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184965#issuecomment-1212345847
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184918
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Solutions were found...: #186133
+Merged into master as 473303479fe38749fb94823aff28469ba08f85f9.
