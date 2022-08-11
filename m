@@ -1,17 +1,17 @@
-From: "jsimonetti" <jsimonetti@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-22.05] routedns: init at 0.1.5
-Date: Tue, 09 Aug 2022 18:51:11 +0000
-Message-ID: <178876.r1067234041@nixpkgs.nixlore.dev>
-In-Reply-To: <178876@nixpkgs.nixlore.dev>
-References: <178876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/go-camo: init
+Date: Thu, 11 Aug 2022 04:03:16 +0000
+Message-ID: <179034.c1211529637@nixpkgs.nixlore.dev>
+In-Reply-To: <179034@nixpkgs.nixlore.dev>
+References: <179034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178876#pullrequestreview-1067234041
-X-GitHub-Login: jsimonetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179034#issuecomment-1211529637
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: jsimonetti <jsimonetti@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1083
