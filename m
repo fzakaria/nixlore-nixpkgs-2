@@ -1,15 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] masterpdfeditor: 5.8.46 -> 5.8.70
-Date: Thu, 11 Aug 2022 11:25:19 +0000
-Message-ID: <184367.merged.1660217119@nixpkgs.nixlore.dev>
-In-Reply-To: <184367@nixpkgs.nixlore.dev>
-References: <184367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mistune_0_8: mark `knownVulnerabilities` for CVE-2022-34749
+Date: Thu, 11 Aug 2022 13:05:03 +0000
+Message-ID: <184209.c1211962761@nixpkgs.nixlore.dev>
+In-Reply-To: <184209@nixpkgs.nixlore.dev>
+References: <184209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184367
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184209#issuecomment-1211962761
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d0f48fc83c9312f8855864d5f589f934004ef74.
+Can we also remove `mistune_0_8` after merging this? Multiple versions of a single package aren't allowed within `pythonPackages` anyway.
+cc @KAction
