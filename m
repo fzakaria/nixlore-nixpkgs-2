@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] suitesparse-graphblas: 7.1.2 -> 7.2.0
-Date: Wed, 10 Aug 2022 23:55:58 +0000
-Message-ID: <186018.patch.2218a37ac0e9@nixpkgs.nixlore.dev>
-In-Reply-To: <186018@nixpkgs.nixlore.dev>
-References: <186018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iosevka{,-bin}: 15.5.2 -> 15.6.3
+Date: Thu, 11 Aug 2022 00:00:23 +0000
+Message-ID: <185824.c1211420220@nixpkgs.nixlore.dev>
+In-Reply-To: <185824@nixpkgs.nixlore.dev>
+References: <185824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186018/commits/2218a37ac0e9d14791a662134c1dafbb98182fb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185824#issuecomment-1211420220
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/math/suitesparse-graphblas/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I looked at this as 15.5.2 were failing to me. I ended moving to `-bin`.
 
-diff --git a/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix b/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix
-index 3baa53458d42..0d5409c6817d 100644
---- a/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix
-+++ b/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "suitesparse-graphblas";
--  version = "7.1.2";
-+  version = "7.2.0";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-     owner = "DrTimothyAldenDavis";
-     repo = "GraphBLAS";
-     rev = "v${version}";
--    sha256 = "sha256-fz8e2//bJB9SANEw29VrUeaqvmh/aSu6+ZnkMb6C40k=";
-+    sha256 = "sha256-N3TBuKWQRisXE5DQ0c+N2cv0darQ8mz4g2oe7pKst9E=";
-   };
- 
-   nativeBuildInputs = [
+So `-bin` built successfully, that's why you ticked it? (Just want to make sure, sorry.)
+
+> I did by hand. Want me to rerun it?
+
+Yes, please. Whatever dependencies that changed with this release didn't get changed in the derivation, so that may be the source of the failures (although it's weird that it would stall upon a dependency not being found as opposed to exiting, but *shrugs*). Note that the script will probably take a while to run.
+
+Thanks!
