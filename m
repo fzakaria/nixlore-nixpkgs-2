@@ -1,17 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bazel_6: init with a WIP implem
-Date: Thu, 11 Aug 2022 13:39:03 +0000
-Message-ID: <186106.c1212003306@nixpkgs.nixlore.dev>
-In-Reply-To: <186106@nixpkgs.nixlore.dev>
-References: <186106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] nixos-generators: 1.5.0 -> 1.6.0
+Date: Thu, 11 Aug 2022 13:45:15 +0000
+Message-ID: <186097.merged.1660225515@nixpkgs.nixlore.dev>
+In-Reply-To: <186097@nixpkgs.nixlore.dev>
+References: <186097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186106#issuecomment-1212003306
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186097
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @avdv @ylecornec @the-mikedavis @uri-canva Starting here the work to get bazel_6 packaged.
-
-This does not work yet, I have lots of trouble with "ijar" internal tool that refuses to run. Any idea ?
+Merged into release-22.05 as 87b0f3cb0cb41999df9de626aef95887d53c7bf8.
