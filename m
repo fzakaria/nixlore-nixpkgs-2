@@ -1,41 +1,43 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.markdown: 3.3.7 -> 3.4.1
-Date: Thu, 11 Aug 2022 16:48:54 +0000
-Message-ID: <186124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.markdown: 3.3.7 -> 3.4.1
+Date: Thu, 11 Aug 2022 16:48:55 +0000
+Message-ID: <186124.patch.0bde1bc21aec@nixpkgs.nixlore.dev>
+In-Reply-To: <186124@nixpkgs.nixlore.dev>
+References: <186124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186124/commits/0bde1bc21aec1ee7939fa1332c8ae889d306adc7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 https://github.com/Python-Markdown/markdown/blob/3.4.1/docs/change_log/release-3.4.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186124
-base-commit: ba541afca3eaec1424035843807d4a683f5cae11
+ pkgs/development/python-modules/markdown/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/markdown/default.nix b/pkgs/development/python-modules/markdown/default.nix
+index 7207edb5815c..19be8108b361 100644
+--- a/pkgs/development/python-modules/markdown/default.nix
++++ b/pkgs/development/python-modules/markdown/default.nix
+@@ -9,16 +9,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "markdown";
+-  version = "3.3.7";
++  version = "3.4.1";
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     pname = "Markdown";
+     inherit version;
+-    sha256 = "cbb516f16218e643d8e0a95b309f77eb118cb138d39a4f27851e6a63581db874";
++    sha256 = "3b809086bb6efad416156e00a0da66fe47618a5d6918dd688f53f40c8e4cfeff";
+   };
+ 
+   propagatedBuildInputs = lib.optionals (pythonOlder "3.10") [
