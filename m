@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.weconnect: 0.46.0 -> 0.47.0, python310Packages.weconnect-mqtt: 0.39.0 -> 0.39.0
-Date: Thu, 11 Aug 2022 18:54:39 +0000
-Message-ID: <186141.c1212370253@nixpkgs.nixlore.dev>
-In-Reply-To: <186141@nixpkgs.nixlore.dev>
-References: <186141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] freecad: 0.20 -> 0.20.1
+Date: Thu, 11 Aug 2022 18:55:52 +0000
+Message-ID: <186122.merged.1660244152@nixpkgs.nixlore.dev>
+In-Reply-To: <186122@nixpkgs.nixlore.dev>
+References: <186122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186141#issuecomment-1212370253
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186122
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.weconnect
-- python310Packages.weconnect-mqtt
-- python39Packages.weconnect
-- python39Packages.weconnect-mqtt
+Merged into release-22.05 as 036c1a8effac14ff54f2be468c924db75cba4089.
