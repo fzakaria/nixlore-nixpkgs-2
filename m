@@ -1,37 +1,41 @@
-From: "Steven Kou" <skykinetic@stevenkou.xyz>
+From: "jdelStrother" <jdelStrother@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vivaldi-ffmepg-codecs: 103.0.5060.53 -> 104.0.5112.79
-Date: Thu, 11 Aug 2022 15:22:18 +0000
-Message-ID: <186111.patch.cfd88c2e7455@nixpkgs.nixlore.dev>
-In-Reply-To: <186111@nixpkgs.nixlore.dev>
-References: <186111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] manticoresearch: init at 5.0.3
+Date: Thu, 11 Aug 2022 15:22:46 +0000
+Message-ID: <186112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186111/commits/cfd88c2e74554c7aec3940ff8bef790bbf8a0bf3
-X-GitHub-Login: kouyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186112
+X-GitHub-Login: jdelStrother
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/vivaldi/ffmpeg-codecs.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-index e9228493de3e..a49f2fe1307a 100644
---- a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-+++ b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "chromium-codecs-ffmpeg-extra";
--  version = "103.0.5060.53";
-+  version = "104.0.5112.79";
- 
-   src = fetchurl {
--    url = "https://launchpadlibrarian.net/607589056/${pname}_${version}-0ubuntu0.18.04.1_amd64.deb";
--    sha256 = "sha256-Tsp5Y6sCn+mKrLGZSAWGFoSTHiyfANQ5VA7pesU1HyU=";
-+    url = "https://launchpadlibrarian.net/616178945/${pname}_${version}-0ubuntu0.18.04.1_amd64.deb";
-+    sha256 = "sha256-JL14+2TsX1qXfRpA/tAADC0iujPj37ld6T9yPUD8R38=";
-   };
- 
-   buildInputs = [ dpkg ];
+This adds a new manticoresearch package for [Manticore](https://manticoresearch.com). Manticore is a fork/spiritual successor to [Sphinx](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/search/sphinxsearch/default.nix)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186112
+base-commit: 84ff6fc11d6bfebca553ab9fe6c30af235d1bc0b
