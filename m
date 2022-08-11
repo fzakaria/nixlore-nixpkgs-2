@@ -1,42 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pymicrobot: init at 0.0.1
-Date: Thu, 11 Aug 2022 00:25:10 +0000
-Message-ID: <186024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pymicrobot: init at 0.0.1
+Date: Thu, 11 Aug 2022 00:25:11 +0000
+Message-ID: <186024.patch.6c70358ad4b1@nixpkgs.nixlore.dev>
+In-Reply-To: <186024@nixpkgs.nixlore.dev>
+References: <186024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186024/commits/6c70358ad4b1d3f7bc93250d5e19c7ed872217f3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Library to communicate with MicroBot
-
-https://github.com/spycle/pyMicroBot/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186024
-base-commit: 7d9f27f92df31b59cac7b922a7a4e7ca07cca428
+ .../python-modules/pymicrobot/default.nix     | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymicrobot/default.nix
+
+diff --git a/pkgs/development/python-modules/pymicrobot/default.nix b/pkgs/development/python-modules/pymicrobot/default.nix
+new file mode 100644
+index 000000000000..00bdd859405f
+--- /dev/null
++++ b/pkgs/development/python-modules/pymicrobot/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, bleak
++, bleak-retry-connector
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "pymicrobot";
++  version = "0.0.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchPypi {
++    pname = "PyMicroBot";
++    inherit version;
++    hash = "sha256-I43a75jEU/jvjAEUBXeTZGGBy0pne1P3DA9Gbzy+c34=";
++  };
++
++  propagatedBuildInputs = [
++    bleak
++    bleak-retry-connector
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "microbot"
++  ];
++
++  meta = with lib; {
++    description = "Library to communicate with MicroBot";
++    homepage = "https://github.com/spycle/pyMicroBot/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6f90e3ca8388..70b664ddab40 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7806,6 +7806,8 @@ in {
+ 
+   pymetno = callPackage ../development/python-modules/pymetno { };
+ 
++  pymicrobot = callPackage ../development/python-modules/pymicrobot { };
++
+   pymitv = callPackage ../development/python-modules/pymitv { };
+ 
+   pymfy = callPackage ../development/python-modules/pymfy { };
