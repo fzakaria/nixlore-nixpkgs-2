@@ -1,95 +1,32 @@
-From: "Mostly Void" <7rat13@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtklock: init at 2.0.1
-Date: Thu, 11 Aug 2022 06:46:33 +0000
-Message-ID: <186055.patch.edc3ece6df8f@nixpkgs.nixlore.dev>
-In-Reply-To: <186055@nixpkgs.nixlore.dev>
-References: <186055@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_texlab:_4.2.0_=E2=86=92_4.2.1?=
+Date: Thu, 11 Aug 2022 06:46:57 +0000
+Message-ID: <186010.rc943146147@nixpkgs.nixlore.dev>
+In-Reply-To: <186010.patch.f3c625562121@nixpkgs.nixlore.dev>
+References: <186010@nixpkgs.nixlore.dev> <186010.patch.f3c625562121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186055/commits/edc3ece6df8f30ee81d1477a27f438b79911ef2a
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186010#discussion_r943146147
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/gtklock/default.nix | 56 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/tools/wayland/gtklock/default.nix
+> diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
+> @@ -2,41 +2,52 @@
+> [...]
+> -
+>      # Remove generated dylib of human_name dependency. TexLab statically
+>      # links to the generated rlib and doesn't reference the dylib. I
+>      # couldn't find any way to prevent building this by passing cargo flags.
+>      # See https://github.com/djudd/human-name/blob/master/Cargo.toml#L43
+>      rm "$out/lib/libhuman_name${stdenv.hostPlatform.extensions.sharedLibrary}"
+>      rmdir "$out/lib"
+> +  '' + lib.optionalString (!isCross) ''
 
-diff --git a/pkgs/tools/wayland/gtklock/default.nix b/pkgs/tools/wayland/gtklock/default.nix
-new file mode 100644
-index 000000000000..642faf410055
---- /dev/null
-+++ b/pkgs/tools/wayland/gtklock/default.nix
-@@ -0,0 +1,56 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkgs
-+, pam
-+, scdoc
-+, gtk3
-+, pkg-config
-+, gtk-layer-shell
-+, glib
-+, wayland
-+, wayland-scanner
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gtklock";
-+  version = "2.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "jovanlanik";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-W+GyeGxlfp1YZtSFEZYXuHmvTVZ8mU1oBcsrWN1yvjU=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    scdoc
-+    pkg-config
-+    wayland-scanner
-+    glib
-+  ];
-+
-+  buildInputs = [
-+    wayland
-+    gtk3
-+    pam
-+    gtk-layer-shell
-+  ];
-+
-+  installFlags = [
-+    "DESTDIR=$(out)"
-+    "PREFIX="
-+  ];
-+
-+  meta = with lib; {
-+    description = "GTK-based lockscreen for Wayland";
-+    longDescription = ''
-+      Important note: for gtklock to work you need to set "security.pam.services.gtklock = {};" manually.
-+    ''; # Following  nixpkgs/pkgs/applications/window-managers/sway/lock.nix
-+    homepage = "https://github.com/jovanlanik/gtklock";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ dit7ya ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 359aff33b8ae..8ea9732e6bd4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27708,6 +27708,8 @@ with pkgs;
- 
-   gtk2fontsel = callPackage ../applications/misc/gtk2fontsel { };
- 
-+  gtklock = callPackage ../tools/wayland/gtklock { };
-+
-   guardian-agent = callPackage ../tools/networking/guardian-agent { };
- 
-   gv = callPackage ../applications/misc/gv { };
+```suggestion
+  ''
+  # When we cross compile we cannot run the output executable to generate
+  # the man page.
+  + lib.optionalString (!isCross) ''
+```
