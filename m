@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kora-icon-theme: 1.5.2 -> 1.5.3
-Date: Thu, 11 Aug 2022 18:45:15 +0000
-Message-ID: <185814.merged.1660243515@nixpkgs.nixlore.dev>
-In-Reply-To: <185814@nixpkgs.nixlore.dev>
-References: <185814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] soundux: init at 0.2.7
+Date: Thu, 11 Aug 2022 18:45:47 +0000
+Message-ID: <185858.rc943816951@nixpkgs.nixlore.dev>
+In-Reply-To: <185858.patch.28b3bd0395a5@nixpkgs.nixlore.dev>
+References: <185858@nixpkgs.nixlore.dev> <185858.patch.28b3bd0395a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185858#discussion_r943816951
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26a5727935cc63b746dbb96921ee39e8ea8a08cb.
+> diff --git a/pkgs/applications/audio/soundux/default.nix b/pkgs/applications/audio/soundux/default.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +  version = "0.2.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Soundux";
+> +    repo = "Soundux";
+> +    rev = version;
+> +    sha256 = "sha256-aSCsg6nJt6F+6O7UeXnvYva0vllTfsxK/cjaeOhObZY=";
+> +    fetchSubmodules = true;
+
+We want to use our nlohman https://github.com/Soundux/Soundux/blob/master/.gitmodules#L3
