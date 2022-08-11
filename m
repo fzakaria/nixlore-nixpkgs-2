@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/firefox-syncserver: init
-Date: Thu, 11 Aug 2022 20:23:03 +0000
-Message-ID: <176835.rc943909720@nixpkgs.nixlore.dev>
+Date: Thu, 11 Aug 2022 20:39:00 +0000
+Message-ID: <176835.rc943921166@nixpkgs.nixlore.dev>
 In-Reply-To: <176835.rc943895138@nixpkgs.nixlore.dev>
 References: <176835@nixpkgs.nixlore.dev> <176835.rc943895138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176835#discussion_r943909720
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176835#discussion_r943921166
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        SystemCallArchitectures = "native";
 > +        MemoryDenyWriteExecute = false; # needed by python cffi
 
-python-cffi requires W+X
+ah, didn't see the message before pushing. now we have a more verbose message, but should be equivalent.
