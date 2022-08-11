@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 17.1.4-51567 -> 18.0.0-53049
-Date: Thu, 11 Aug 2022 21:55:32 +0000
-Message-ID: <186121.r1070409453@nixpkgs.nixlore.dev>
-In-Reply-To: <186121@nixpkgs.nixlore.dev>
-References: <186121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webanalyze: 0.3.6 -> 0.3.7
+Date: Thu, 11 Aug 2022 21:59:20 +0000
+Message-ID: <186156.merged.1660255160@nixpkgs.nixlore.dev>
+In-Reply-To: <186156@nixpkgs.nixlore.dev>
+References: <186156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186121#pullrequestreview-1070409453
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186156
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Merged into master as 9e0d0d4751bb268316e704216ffa4d451c41f0c7.
