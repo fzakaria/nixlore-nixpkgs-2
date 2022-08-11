@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dpatterbee" <dpatterbee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onlyoffice-documentserver: init at 7.1.1-23; nixos/onlyoffice: init
-Date: Thu, 11 Aug 2022 19:37:03 +0000
-Message-ID: <181258.c1212409688@nixpkgs.nixlore.dev>
-In-Reply-To: <181258@nixpkgs.nixlore.dev>
-References: <181258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runescape-launcher: add .desktop file
+Date: Thu, 11 Aug 2022 20:14:11 +0000
+Message-ID: <181122.rc943897469@nixpkgs.nixlore.dev>
+In-Reply-To: <181122.rc943683448@nixpkgs.nixlore.dev>
+References: <181122@nixpkgs.nixlore.dev> <181122.rc943683448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181258#issuecomment-1212409688
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181122#discussion_r943897469
+X-GitHub-Login: dpatterbee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure but I was happy to get it working in the first place and then wanted to take a break of it.
+> diff --git a/pkgs/games/runescape-launcher/default.nix b/pkgs/games/runescape-launcher/default.nix
+> @@ -103,6 +103,13 @@ in
+> [...]
+>      multiPkgs = pkgs: [ libGL ];
+>      runScript = "runescape-launcher";
+> +    extraInstallCommands = ''
+> +      mkdir -p "$out/share/applications"
+> +      cp ${runescape}/share/applications/runescape-launcher.desktop "$out/share/applications"
+> +      cp -r ${runescape}/share/icons "$out/share/icons"
+> +      substituteInPlace "$out/share/applications/runescape-launcher.desktop" \
+> +        --replace "/usr/bin/runescape-launcher" "$out/bin/RuneScape"
+
+Thanks, updated the PR.
