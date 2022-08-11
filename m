@@ -1,36 +1,24 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: shacerc: glslc gets killed on aarch64-darwin (missing/invalid signature)
-Date: Thu, 11 Aug 2022 19:19:47 +0000
-Message-ID: <186148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyquil: 3.2.1 -> 3.3.0
+Date: Thu, 11 Aug 2022 19:22:33 +0000
+Message-ID: <186147.c1212394549@nixpkgs.nixlore.dev>
+In-Reply-To: <186147@nixpkgs.nixlore.dev>
+References: <186147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186148
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186147#issuecomment-1212394549
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-glslc binary in shaderc has invalid signature
+Result of `nixpkgs-review pr 186147` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. try to compile shader on aarch64-darwin to SPIR-V
+  6 packages built:
 
-### Expected behavior
-`glslc` should not be killed
-
-### Additional context
-```
-$ codesign --verify /nix/store/bh7c8yr9f8d63insp94x9721ppgnjr6b-shaderc-2021.0-bin/bin/glslc                                                                                                                                   main!?
-/nix/store/bh7c8yr9f8d63insp94x9721ppgnjr6b-shaderc-2021.0-bin/bin/glslc: invalid signature (code or signature have been modified)
-In architecture: arm64
-```
-### Notify maintainers
-
-
-### Metadata
-`nixpkgs/dd37f38d62587f42b8beb700a2ac98d92ac22de2#legacyPackages.aarch64-darwin.shaderc`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/186148
+- python310Packages.cirq
+- python310Packages.cirq-rigetti
+- python310Packages.pyquil
+- python39Packages.cirq
+- python39Packages.cirq-rigetti
+- python39Packages.pyquil
