@@ -1,32 +1,39 @@
 From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] linux-hardened: specify system when calling nix-instantiate in update script
-Date: Thu, 11 Aug 2022 17:18:25 +0000
-Message-ID: <186129.patch.8f1448faec2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] linux: 4.19.254 -> 4.19.255
+Date: Thu, 11 Aug 2022 17:18:26 +0000
+Message-ID: <186129.patch.35646a5e78d7@nixpkgs.nixlore.dev>
 In-Reply-To: <186129@nixpkgs.nixlore.dev>
 References: <186129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186129/commits/8f1448faec2dee4cc6553352af392e5e2580e949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186129/commits/35646a5e78d79823653b5efa95642220022d3011
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows the script to run on non-Linux systems.
 ---
- pkgs/os-specific/linux/kernel/hardened/update.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
-index 4948c03dc5bb..8b40088756e1 100755
---- a/pkgs/os-specific/linux/kernel/hardened/update.py
-+++ b/pkgs/os-specific/linux/kernel/hardened/update.py
-@@ -201,7 +201,7 @@ for filename in os.listdir(NIXPKGS_KERNEL_PATH):
-             (callPackage {NIXPKGS_KERNEL_PATH / filename} {{}}).version
-         """
-         kernel_version_json = run(
--            "nix-instantiate", "--eval", "--json", "--expr", nix_version_expr,
-+            "nix-instantiate", "--eval", "--system", "x86_64-linux", "--json", "--expr", nix_version_expr,
-         ).stdout
-         kernel_version = parse_version(json.loads(kernel_version_json))
-         if kernel_version < MIN_KERNEL_VERSION:
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+index afa8423d578b..0981efb66a77 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.19.254";
++  version = "4.19.255";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "1rd40wmdaymbly2zvf60mjqsflkd4n1y232qz0ixn1rfl28yz62i";
++    sha256 = "0hwa3g09cmllc2z01s2jqbczpznzdp3ldngx18k5c2ac7w394fbp";
+   };
+ } // (args.argsOverride or {}))
