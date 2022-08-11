@@ -1,43 +1,97 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "Lana Black" <lana@illuminati.industries>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solo5: 0.6.9 -> 0.7.3
-Date: Thu, 11 Aug 2022 17:14:43 +0000
-Message-ID: <186128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solo5: 0.6.9 -> 0.7.3
+Date: Thu, 11 Aug 2022 17:14:44 +0000
+Message-ID: <186128.patch.434961185720@nixpkgs.nixlore.dev>
+In-Reply-To: <186128@nixpkgs.nixlore.dev>
+References: <186128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186128/commits/4349611857209b53e776cce326af290d77aa94d4
 X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Bump solo5.
-
-###### Things done
-Fix installPhase. Due to changes in upstream, installing targets separately is no longer needed.
-
-Include a patch to fix failing test from (https://github.com/Solo5/solo5/pull/525).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186128
-base-commit: f35f4a28a64fdf04354467572cd8089d4484da52
+ pkgs/os-specific/solo5/default.nix      | 18 ++++++------------
+ pkgs/os-specific/solo5/test_sleep.patch | 22 ++++++++++++++++++++++
+ 2 files changed, 28 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/os-specific/solo5/test_sleep.patch
+
+diff --git a/pkgs/os-specific/solo5/default.nix b/pkgs/os-specific/solo5/default.nix
+index d51219e69ae9..d781f1c503a6 100644
+--- a/pkgs/os-specific/solo5/default.nix
++++ b/pkgs/os-specific/solo5/default.nix
+@@ -2,7 +2,7 @@
+ , pkg-config, qemu, syslinux, util-linux }:
+ 
+ let
+-  version = "0.6.9";
++  version = "0.7.3";
+   # list of all theoretically available targets
+   targets = [
+     "genode"
+@@ -21,14 +21,16 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://github.com/Solo5/solo5/releases/download/v${version}/solo5-v${version}.tar.gz";
+-    sha256 = "03lvk9mab3yxrmi73wrvvhykqcydjrsda0wj6aasnjm5lx9jycpr";
++    sha256 = "sha256-8LftT22XzmmWxgYez+BAHDX4HOyl5DrwrpuO2+bqqcY=";
+   };
+ 
++  patches = [ ./test_sleep.patch ];
++
+   hardeningEnable = [ "pie" ];
+ 
+   configurePhase = ''
+     runHook preConfigure
+-    sh configure.sh
++    sh configure.sh --prefix=/
+     runHook postConfigure
+   '';
+ 
+@@ -38,15 +40,7 @@ in stdenv.mkDerivation {
+     runHook preInstall
+     export DESTDIR=$out
+     export PREFIX=$out
+-    make install-tools
+-
+-    # get CONFIG_* vars from Makeconf which also parse in sh
+-    grep '^CONFIG_' Makeconf > nix_tmp_targetconf
+-    source nix_tmp_targetconf
+-    # install opam / pkg-config files for all enabled targets
+-    ${lib.concatMapStrings (bind: ''
+-      [ -n "$CONFIG_${lib.toUpper bind}" ] && make install-opam-${bind}
+-    '') targets}
++    make install
+ 
+     substituteInPlace $out/bin/solo5-virtio-mkimage \
+       --replace "/usr/lib/syslinux" "${syslinux}/share/syslinux" \
+diff --git a/pkgs/os-specific/solo5/test_sleep.patch b/pkgs/os-specific/solo5/test_sleep.patch
+new file mode 100644
+index 000000000000..f86a83d09dec
+--- /dev/null
++++ b/pkgs/os-specific/solo5/test_sleep.patch
+@@ -0,0 +1,22 @@
++diff --git a/tests/test_time/test_time.c b/tests/test_time/test_time.c
++index 931500b..cde64ad 100644
++--- a/tests/test_time/test_time.c
+++++ b/tests/test_time/test_time.c
++@@ -110,7 +110,8 @@ int solo5_app_main(const struct solo5_start_info *si __attribute__((unused)))
++         /*
++          * Verify that we did not sleep less than requested (see above).
++          */
++-        if (delta < NSEC_PER_SEC) {
+++        const solo5_time_t slack = 100000000ULL;
+++        if (delta < NSEC_PER_SEC - slack) {
++             printf("[%d] ERROR: slept too little (expected at least %llu ns)\n",
++                     iters, (unsigned long long)NSEC_PER_SEC);
++             failed = true;
++@@ -120,7 +121,6 @@ int solo5_app_main(const struct solo5_start_info *si __attribute__((unused)))
++          * Verify that we did not sleep more than requested, within reason
++          * (scheduling delays, general inaccuracy of the current timing code).
++          */
++-        const solo5_time_t slack = 100000000ULL;
++         if (delta > (NSEC_PER_SEC + slack)) {
++             printf("[%d] ERROR: slept too much (expected at most %llu ns)\n",
++                     iters, (unsigned long long)slack);
