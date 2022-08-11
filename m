@@ -1,253 +1,90 @@
-From: "Christian Albrecht" <christian.albrecht@mayflower.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gst_all_1: 1.20.1 -> 1.20.3, fix CVE-2022-(192[0-5]|2122)
-Date: Thu, 11 Aug 2022 10:25:46 +0000
-Message-ID: <186077.patch.9be211b6a7ff@nixpkgs.nixlore.dev>
-In-Reply-To: <186077@nixpkgs.nixlore.dev>
-References: <186077@nixpkgs.nixlore.dev>
+Subject: Unable start gitea: Your database is for newer gitea
+Date: Thu, 11 Aug 2022 10:27:51 +0000
+Message-ID: <186078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186077/commits/9be211b6a7ff658426fe9a12515663387b7b9c62
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186078
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vulnerabilities:
- - 7.8 https://nvd.nist.gov/vuln/detail/CVE-2022-1920
- - 7.8 https://nvd.nist.gov/vuln/detail/CVE-2022-1921
- - 7.8 https://nvd.nist.gov/vuln/detail/CVE-2022-1922
- - 7.8 https://nvd.nist.gov/vuln/detail/CVE-2022-1923
- - 7.8 https://nvd.nist.gov/vuln/detail/CVE-2022-1924
- - 7.8 https://nvd.nist.gov/vuln/detail/CVE-2022-1925
- - 7.8 https://nvd.nist.gov/vuln/detail/CVE-2022-2122
+### Describe the bug
+I setup gitea at my server for a long time ago, today I update flake dependencies and switch, when running activate script, gitea.service cannot restart successful
 
-https://gitlab.freedesktop.org/gstreamer/gstreamer/-/issues/1224
-https://gitlab.freedesktop.org/gstreamer/gstreamer/-/issues/1225
-https://gitlab.freedesktop.org/gstreamer/gstreamer/-/issues/1226
+`journalctl -xeu gitea.service` output:
+```
+Aug 11 10:10:25 Server gitea-pre-start[3549]: 2022/08/11 10:10:25 cmd/migrate.go:34:runMigrate() [I] AppPath: /nix/store/i3b6zppgjs7is6rsx40shcm5gxwrcld0-gitea-1.16.9/bin/gitea
+Aug 11 10:10:25 Server gitea-pre-start[3549]: 2022/08/11 10:10:25 cmd/migrate.go:35:runMigrate() [I] AppWorkPath: /var/lib/gitea
+Aug 11 10:10:25 Server gitea-pre-start[3549]: 2022/08/11 10:10:25 cmd/migrate.go:36:runMigrate() [I] Custom path: /var/lib/gitea/custom
+Aug 11 10:10:25 Server gitea-pre-start[3549]: 2022/08/11 10:10:25 cmd/migrate.go:37:runMigrate() [I] Log path: /var/lib/gitea/log
+Aug 11 10:10:25 Server gitea-pre-start[3549]: 2022/08/11 10:10:25 cmd/migrate.go:38:runMigrate() [I] Configuration file: /var/lib/gitea/custom/conf/app.ini
+Aug 11 10:10:25 Server gitea-pre-start[3549]: 2022/08/11 10:10:25 ...om/urfave/cli/app.go:277:Run() [I] PING DATABASE postgres
+Aug 11 10:10:25 Server gitea-pre-start[3549]: 2022/08/11 10:10:25 ...ations/migrations.go:428:Migrate() [I] [SQL] SELECT tablename FROM pg_tables WHERE schemaname = $1 AND tablename = $2 [public version] - 1.355509ms
+Aug 11 10:10:25 Server gitea-pre-start[3549]: 2022/08/11 10:10:25 cmd/migrate.go:40:runMigrate() [I] [SQL] SELECT column_name FROM INFORMATION_SCHEMA.COLUMNS WHERE table_schema = $1 AND table_name = $2 AND column_name = $3 [public version id] - 8.207471ms
+Aug 11 10:10:25 Server gitea-pre-start[3549]: Your database (migration version: 224) is for a newer Gitea, you can not use the newer database for this old Gitea release (211).
+Aug 11 10:10:25 Server gitea-pre-start[3549]: Gitea will exit to keep your database safe and unchanged. Please use the correct Gitea release, do not change the migration version manually (incorrect manual operation may lose data).
+Aug 11 10:10:25 Server gitea-pre-start[3549]: 2022/08/11 10:10:25 cmd/migrate.go:40:runMigrate() [I] [SQL] SELECT column_name FROM INFORMATION_SCHEMA.COLUMNS WHERE table_schema = $1 AND table_name = $2 AND column_name = $3 [public version version] - 5.015662ms
+Aug 11 10:10:25 Server gitea-pre-start[3549]: 2022/08/11 10:10:25 ...rm.io/xorm/engine.go:1139:Get() [I] [SQL] SELECT "id", "version" FROM "version" WHERE "id"=$1 LIMIT 1 [1] - 377.877µs
+Aug 11 10:10:25 Server gitea-pre-start[3549]: 2022/08/11 10:10:25 ...ations/migrations.go:462:Migrate() [F] Your database (migration version: 224) is for a newer Gitea, you can not use the newer database for this old Gitea release (211).
+Aug 11 10:10:25 Server gitea-pre-start[3549]:         Gitea will exit to keep your database safe and unchanged. Please use the correct Gitea release, do not change the migration version manually (incorrect manual operation may lose data).
+Aug 11 10:10:25 Server systemd[1]: gitea.service: Control process exited, code=exited, status=1/FAILURE
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix flake update`
+2. `sudo nixos-rebuild switch --flake .#HOSTNAME`
+
+### Expected behavior
+Services be able to restarted.
+
+### Additional context
+Gitea configuration
+``` nix
+  services = {
+    gitea = {
+      enable = true;
+      database = {
+        type = "postgres";
+        passwordFile = config.sops.secrets.dbpass.path;
+      };
+      domain = "DOMAIN";
+      rootUrl = "DOMAIN";
+      httpPort = 3001;
+    };
+
+    nginx.virtualHosts."DOMAIN" = {
+      enableACME = true;
+      forceSSL = true;
+      locations."/".proxyPass = "http://localhost:3001/";
+    };
+
+    postgresql = {
+      authentication = ''
+        local gitea all ident map=gitea-users
+      '';
+      identMap = ''
+        gitea-users gitea gitea
+      '';
+    };
+  };
+```
+### Notify maintainers
+
+@srhb @Ma27 @disassembler @kolaente @techknowlogick
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+``` console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.59, NixOS, 22.05 (Quokka), 22.05.20220810.e4c9d95`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix      | 4 ++--
- pkgs/development/libraries/gstreamer/base/default.nix     | 4 ++--
- pkgs/development/libraries/gstreamer/core/default.nix     | 4 ++--
- pkgs/development/libraries/gstreamer/devtools/default.nix | 8 ++++++--
- pkgs/development/libraries/gstreamer/ges/default.nix      | 4 ++--
- pkgs/development/libraries/gstreamer/good/default.nix     | 4 ++--
- pkgs/development/libraries/gstreamer/libav/default.nix    | 4 ++--
- .../libraries/gstreamer/rtsp-server/default.nix           | 4 ++--
- pkgs/development/libraries/gstreamer/ugly/default.nix     | 4 ++--
- pkgs/development/libraries/gstreamer/vaapi/default.nix    | 4 ++--
- 10 files changed, 24 insertions(+), 20 deletions(-)
-
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 6d940362a21a..0fbaca219de3 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -98,13 +98,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gst-plugins-bad";
--  version = "1.20.1";
-+  version = "1.20.3";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0j1q89dl8369djibc5p27lyj8y8p4maplmdzlryvrw0ib77w5lq9";
-+    sha256 = "sha256-ehHBO1XdHSOG3ZAiGeQcv83ajh4Ko+c4GGyVB0s12k8=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-index c9e9c7f3248a..a53ffb4f1b3a 100644
---- a/pkgs/development/libraries/gstreamer/base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/base/default.nix
-@@ -41,13 +41,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gst-plugins-base";
--  version = "1.20.1";
-+  version = "1.20.3";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0162ly7pscymq6bsf1d5fva2k9s16zvfwyi1q6z4yfd97d0sdn4n";
-+    sha256 = "sha256-fjCz3YGnA4D/dVT5mEcdaZb/drvm/FRHCW+FHiRHPJ8=";
-   };
- 
-   strictDeps = true;
-diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
-index 662c3281b030..41acd079583e 100644
---- a/pkgs/development/libraries/gstreamer/core/default.nix
-+++ b/pkgs/development/libraries/gstreamer/core/default.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gstreamer";
--  version = "1.20.1";
-+  version = "1.20.3";
- 
-   outputs = [
-     "bin"
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0cghi6n4nhdbajz3wqcgbh5xm94myvnqgsi9g2bz9n1s9904l2fy";
-+    sha256 = "sha256-YH2vZLu9X7GK+dF+IcDSLE1wL//oOyPLItGxryyiOio=";
-   };
- 
-   depsBuildBuild = [
-diff --git a/pkgs/development/libraries/gstreamer/devtools/default.nix b/pkgs/development/libraries/gstreamer/devtools/default.nix
-index acb12b78341d..a221231da684 100644
---- a/pkgs/development/libraries/gstreamer/devtools/default.nix
-+++ b/pkgs/development/libraries/gstreamer/devtools/default.nix
-@@ -6,6 +6,8 @@
- , pkg-config
- , gstreamer
- , gst-plugins-base
-+, gst-plugins-bad
-+, gst-rtsp-server
- , python3
- , gobject-introspection
- , json-glib
-@@ -13,11 +15,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gst-devtools";
--  version = "1.20.1";
-+  version = "1.20.3";
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0asbapgf485h2gqq0sn9c4qknwi0ccpraf1685ixp2sv23pwgwc1";
-+    sha256 = "sha256-u71F6tcDNn6o9L6bPAgte2K+9HskCjkIPyeETih1jEc=";
-   };
- 
-   outputs = [
-@@ -50,6 +52,8 @@ stdenv.mkDerivation rec {
-   propagatedBuildInputs = [
-     gstreamer
-     gst-plugins-base
-+    gst-plugins-bad
-+    gst-rtsp-server
-   ];
- 
-   mesonFlags = [
-diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
-index 9d6f3c0f4834..63d477d6f91e 100644
---- a/pkgs/development/libraries/gstreamer/ges/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ges/default.nix
-@@ -16,7 +16,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gst-editing-services";
--  version = "1.20.1";
-+  version = "1.20.3";
- 
-   outputs = [
-     "out"
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1ps887yyj6jkj8a2613n43b4fbvynxwryinxvavi00cfnlhipkka";
-+    sha256 = "sha256-X9iW3mn74kQh62sP+NL4tMPLo/MCXOrNMCFy85qKuqI=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-index 18361f15ae80..e7b72fc34e0c 100644
---- a/pkgs/development/libraries/gstreamer/good/default.nix
-+++ b/pkgs/development/libraries/gstreamer/good/default.nix
-@@ -49,13 +49,13 @@ assert raspiCameraSupport -> (stdenv.isLinux && stdenv.isAarch64);
- 
- stdenv.mkDerivation rec {
-   pname = "gst-plugins-good";
--  version = "1.20.1";
-+  version = "1.20.3";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1al4f35mx41cy2h6agvmsqkjfchsyfs0iyxzpv6pnl0xh9pqfriw";
-+    sha256 = "sha256-+PPCBr9c2rwAlTkgtHs1da8O8V6fhxwLaWb20KpYaLc=";
-   };
- 
-   strictDeps = true;
-diff --git a/pkgs/development/libraries/gstreamer/libav/default.nix b/pkgs/development/libraries/gstreamer/libav/default.nix
-index 31e127db083b..94e4871622ad 100644
---- a/pkgs/development/libraries/gstreamer/libav/default.nix
-+++ b/pkgs/development/libraries/gstreamer/libav/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gst-libav";
--  version = "1.20.1";
-+  version = "1.20.3";
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1iwz7928yi48xia5kfkj54x5dfmhbj25g9125vainpmp6fv1z9wi";
-+    sha256 = "sha256-P+3RBWD836obZGLL95o4xOe1fX85A1k5P8DO9tvyff4=";
-   };
- 
-   outputs = [ "out" "dev" ];
-diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-index 8fe79bb7b8be..f32db8219465 100644
---- a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-+++ b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gst-rtsp-server";
--  version = "1.20.1";
-+  version = "1.20.3";
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "028maajlvfn96v3gqk2ws1k6w9hjfk7dsxnm84d73pnpi99bqia7";
-+    sha256 = "sha256-7kAnGL6bEn8OXmbKTBtPQuSSbsk7owe3zMpdxsyXlMo=";
-   };
- 
-   outputs = [
-diff --git a/pkgs/development/libraries/gstreamer/ugly/default.nix b/pkgs/development/libraries/gstreamer/ugly/default.nix
-index be8aaf5606ee..c4d21c464f1b 100644
---- a/pkgs/development/libraries/gstreamer/ugly/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ugly/default.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gst-plugins-ugly";
--  version = "1.20.1";
-+  version = "1.20.3";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "06fvgyjwcf4paqxgp1xmgd0d0glkxys7n818526k10wrw92m20s2";
-+    sha256 = "sha256-jKogeJoJwwS0nPVj0zzKlCGxh1uE/MGH5KOF+gHWrv0=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/libraries/gstreamer/vaapi/default.nix b/pkgs/development/libraries/gstreamer/vaapi/default.nix
-index 80bcc43c5878..75c8fa25e2eb 100644
---- a/pkgs/development/libraries/gstreamer/vaapi/default.nix
-+++ b/pkgs/development/libraries/gstreamer/vaapi/default.nix
-@@ -21,11 +21,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gstreamer-vaapi";
--  version = "1.20.1";
-+  version = "1.20.3";
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0dqiy8mhcpq3yla8dk69pkjid7hiv98ykvwskb4pk45g6z2zdyw7";
-+    sha256 = "sha256-bumesxar3emtNwApFb2MOGeRj2/cdLfPKsTBrg1pC0U=";
-   };
- 
-   outputs = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/186078
