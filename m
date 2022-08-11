@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: init at unstable-2022-07-20
-Date: Thu, 11 Aug 2022 12:35:09 +0000
-Message-ID: <182432.c1211929831@nixpkgs.nixlore.dev>
-In-Reply-To: <182432@nixpkgs.nixlore.dev>
-References: <182432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] omnisharp-roslyn: 1.38.2 -> 1.39.1
+Date: Thu, 11 Aug 2022 21:26:16 +0000
+Message-ID: <182409.c1212509852@nixpkgs.nixlore.dev>
+In-Reply-To: <182409@nixpkgs.nixlore.dev>
+References: <182409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182432#issuecomment-1211929831
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182409#issuecomment-1212509852
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/577
+@mdarocha good news, I've managed to build it locally and got .NET 7 support working, I'm just checking if I can compile it without .NET 7 for it to work and will update the PR shortly.
