@@ -1,75 +1,25 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] texlab: fix cross-compilation
-Date: Thu, 11 Aug 2022 16:57:42 +0000
-Message-ID: <186125.patch.bd3d4db0256b@nixpkgs.nixlore.dev>
-In-Reply-To: <186125@nixpkgs.nixlore.dev>
-References: <186125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod: only apply fix for removed options on tt variant
+Date: Thu, 11 Aug 2022 17:00:49 +0000
+Message-ID: <186091.rc943719414@nixpkgs.nixlore.dev>
+In-Reply-To: <186091.rc943704067@nixpkgs.nixlore.dev>
+References: <186091@nixpkgs.nixlore.dev> <186091.rc943704067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186125/commits/bd3d4db0256bb4bdbb56ed0b30d0548d5cd55884
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186091#discussion_r943719414
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/misc/texlab/default.nix | 25 +++++++++++--------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+> @@ -42,13 +40,6 @@ let
+>        NTFS3_LZX_XPRESS = yes;
+>        NTFS3_FS_POSIX_ACL = yes;
+>  
+> -      # Preemptive Full Tickless Kernel at 500Hz
+> -      SCHED_CORE = lib.mkForce (option no);
+> -      PREEMPT_VOLUNTARY = lib.mkForce no;
+> -      PREEMPT = lib.mkForce yes;
 
-diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
-index 00d12e182831..4371efca4f0a 100644
---- a/pkgs/development/tools/misc/texlab/default.nix
-+++ b/pkgs/development/tools/misc/texlab/default.nix
-@@ -10,7 +10,9 @@
- , nix-update-script
- }:
- 
--rustPlatform.buildRustPackage rec {
-+let
-+  isCross = stdenv.hostPlatform != stdenv.buildPlatform;
-+in rustPlatform.buildRustPackage rec {
-   pname = "texlab";
-   version = "4.2.1";
- 
-@@ -23,12 +25,10 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "sha256-wppaa3IGOqkFu/1CAp8g+PlPtMWm/7qNpPu0k4/mL3A=";
- 
--  outputs = [ "out" "man" ];
-+  outputs = [ "out" ] ++ lib.optional (!isCross) "man";
- 
--  nativeBuildInputs = [
--    help2man
--    installShellFiles
--  ];
-+  nativeBuildInputs = [ installShellFiles ]
-+  ++ lib.optional (!isCross) help2man;
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     libiconv
-@@ -37,17 +37,20 @@ rustPlatform.buildRustPackage rec {
-   ];
- 
-   postInstall = ''
--    # TexLab builds man page separately in CI:
--    # https://github.com/latex-lsp/texlab/blob/v4.2.1/.github/workflows/publish.yml#L131-L135
--    help2man --no-info "$out/bin/texlab" > texlab.1
--    installManPage texlab.1
--
-     # Remove generated dylib of human_name dependency. TexLab statically
-     # links to the generated rlib and doesn't reference the dylib. I
-     # couldn't find any way to prevent building this by passing cargo flags.
-     # See https://github.com/djudd/human-name/blob/master/Cargo.toml#L43
-     rm "$out/lib/libhuman_name${stdenv.hostPlatform.extensions.sharedLibrary}"
-     rmdir "$out/lib"
-+  ''
-+  # When we cross compile we cannot run the output executable to
-+  # generate the man page
-+  + lib.optionalString (!isCross) ''
-+    # TexLab builds man page separately in CI:
-+    # https://github.com/latex-lsp/texlab/blob/v4.2.1/.github/workflows/publish.yml#L131-L135
-+    help2man --no-info "$out/bin/texlab" > texlab.1
-+    installManPage texlab.1
-   '';
- 
-   passthru.updateScript = nix-update-script {
+Ah, I see.
