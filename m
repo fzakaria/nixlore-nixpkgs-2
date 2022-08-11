@@ -1,15 +1,20 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1: 1.20.1 -> 1.20.3, fix CVE-2022-(192[0-5]|2122)
-Date: Thu, 11 Aug 2022 10:42:07 +0000
-Message-ID: <186077.c1211820718@nixpkgs.nixlore.dev>
-In-Reply-To: <186077@nixpkgs.nixlore.dev>
-References: <186077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] kube-bench: init at 0.6.8
+Date: Thu, 11 Aug 2022 10:46:32 +0000
+Message-ID: <186081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186077#issuecomment-1211820718
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186081
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @ttuegel @matthewbauer
+Bot-based backport to `release-22.05`, triggered by a label in #179354.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186081
+base-commit: b946a106c1c62988c69832faae10e491a7817e0b
