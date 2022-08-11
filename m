@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/go-camo: init
-Date: Thu, 11 Aug 2022 04:03:16 +0000
-Message-ID: <179034.c1211529637@nixpkgs.nixlore.dev>
-In-Reply-To: <179034@nixpkgs.nixlore.dev>
-References: <179034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python310Packages.colorama: 0.4.4 -> 0.4.5
+Date: Thu, 11 Aug 2022 19:10:49 +0000
+Message-ID: <178780.closed.1660245049@nixpkgs.nixlore.dev>
+In-Reply-To: <178780@nixpkgs.nixlore.dev>
+References: <178780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179034#issuecomment-1211529637
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178780
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1083
+Closed without merging.
