@@ -1,102 +1,65 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.atsim_potentials: Unbreak package
-Date: Thu, 11 Aug 2022 11:21:27 +0000
-Message-ID: <186084.patch.77c71e63291b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.cexprtk: init at 0.4.0
+Date: Thu, 11 Aug 2022 11:21:28 +0000
+Message-ID: <186084.patch.59174d46dbed@nixpkgs.nixlore.dev>
 In-Reply-To: <186084@nixpkgs.nixlore.dev>
 References: <186084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186084/commits/77c71e63291bae656c73dc1bf1de582992dbd9db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186084/commits/59174d46dbed2b9f316ecc0b93b00b8c8c6f27e9
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../atsim_potentials/default.nix              | 47 ++++++++++++-------
- 1 file changed, 30 insertions(+), 17 deletions(-)
+ .../python-modules/cexprtk/default.nix        | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cexprtk/default.nix
 
-diff --git a/pkgs/development/python-modules/atsim_potentials/default.nix b/pkgs/development/python-modules/atsim_potentials/default.nix
-index b692c9009776..d77dbfa4aae2 100644
---- a/pkgs/development/python-modules/atsim_potentials/default.nix
-+++ b/pkgs/development/python-modules/atsim_potentials/default.nix
-@@ -1,49 +1,62 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , configparser
- , pyparsing
--, pytest
+diff --git a/pkgs/development/python-modules/cexprtk/default.nix b/pkgs/development/python-modules/cexprtk/default.nix
+new file mode 100644
+index 000000000000..e75efe1c6397
+--- /dev/null
++++ b/pkgs/development/python-modules/cexprtk/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
 +, pytestCheckHook
- , future
- , openpyxl
- , wrapt
-+, scipy
-+, cexprtk
-+, deepdiff
-+, sympy
- }:
- 
- buildPythonPackage rec {
-   version = "0.4.0";
--  pname = "atsim.potentials";
-+  pname = "atsim-potentials";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0c3e4e2323e969880f17a9924642e0991be5761f50b254bcbadd046db3be6390";
-+  src = fetchFromGitHub {
-+    owner = "mjdrushton";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-MwjRVd54qa8uJOi9yRXU+Vrve50ndftJUl+TFZKVzQM=";
-   };
- 
--  checkInputs = [ pytest ];
-+  postPatch = ''
-+    # Remove conflicting openpyxl dependency version check
-+    sed -i '/openpyxl==2.6.4/d' setup.py
-+  '';
++}:
 +
-   propagatedBuildInputs = [
-+    cexprtk
-     configparser
-     future
-     openpyxl
-     pyparsing
-+    scipy
-+    sympy
-     wrapt
-   ];
++buildPythonPackage rec {
++  pname = "cexprtk";
++  version = "0.4.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-c7QXB+oXzkRveiPpNrW/HY8pMtpZx/RtDpJMVE7fY/A=";
++  };
++
++  checkInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "cexprtk" ];
++
++  meta = with lib; {
++    description = "Mathematical expression parser, cython wrapper";
++    homepage = "https://github.com/mjdrushton/cexprtk";
++    license = licenses.cpl10;
++    maintainers = with maintainers; [ onny ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5c286acfdc9c..191e0011c25e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1600,6 +1600,8 @@ in {
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "wrapt==1.11.2" "wrapt~=1.11"
--  '';
-+  checkInputs = [
-+    deepdiff
-+    pytestCheckHook
-+  ];
+   censys = callPackage ../development/python-modules/censys { };
  
--  # tests are not included with release
--  doCheck = false;
-+  disabledTests = [
-+    # Missing lammps executable
-+    "eam_tabulate_example2TestCase"
-+    "test_pymath"
-+  ];
- 
--  checkPhase = ''
--    py.test
--  '';
-+  pythonImportsCheck = [ "atsim.potentials" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/mjdrushton/atsim-potentials";
-     description = "Provides tools for working with pair and embedded atom method potential models including tabulation routines for DL_POLY and LAMMPS";
-     license = licenses.mit;
-     maintainers = [ maintainers.costrouc ];
--    broken = true; # missing cexprtk package
++  cexprtk = callPackage ../development/python-modules/cexprtk { };
++
+   coincurve = callPackage ../development/python-modules/coincurve {
+     inherit (pkgs) secp256k1;
    };
- }
