@@ -1,15 +1,21 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] nixos-generators: 1.5.0 -> 1.6.0
-Date: Thu, 11 Aug 2022 13:45:15 +0000
-Message-ID: <186097.merged.1660225515@nixpkgs.nixlore.dev>
-In-Reply-To: <186097@nixpkgs.nixlore.dev>
-References: <186097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod: only apply fix for removed options on tt variant
+Date: Thu, 11 Aug 2022 13:54:48 +0000
+Message-ID: <186091.c1212023292@nixpkgs.nixlore.dev>
+In-Reply-To: <186091@nixpkgs.nixlore.dev>
+References: <186091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186097
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186091#issuecomment-1212023292
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 87b0f3cb0cb41999df9de626aef95887d53c7bf8.
+I am pretty sure that the same can be done for:
+SCHED_CORE
+PREEMPT_VOLUNTARY
+PREEMPT
+NO_HZ_FULL
+They either have the opposite value or they are not set in:
+https://github.com/xanmod/linux/blob/5.18/CONFIGS/xanmod/gcc/config_x86-64
