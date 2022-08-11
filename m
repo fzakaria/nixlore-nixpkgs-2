@@ -1,27 +1,30 @@
 From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: keepassxc 2.6.6 doesn't build on darwin
-Date: Thu, 11 Aug 2022 11:54:00 +0000
-Message-ID: <172165.c1211888305@nixpkgs.nixlore.dev>
+Date: Thu, 11 Aug 2022 12:12:52 +0000
+Message-ID: <172165.c1211907090@nixpkgs.nixlore.dev>
 In-Reply-To: <172165@nixpkgs.nixlore.dev>
 References: <172165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172165#issuecomment-1211888305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172165#issuecomment-1211907090
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current version builds just fine. There's one test failure instead:
+Another issue though is that `/nix/store/rnhmylhfsznm02w7aprq2l7263i9l1av-keepassxc-2.7.1/Applications/KeePassXC.app/Contents/PlugIns/libkeepassxc-autotype-cocoa.so` somehow became wrapped so can't be loaded anymore.
 ```
-********* Start testing of TestAutoType *********
-Config: Using QtTest library 5.14.2, Qt 5.14.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by Clang 11.1.0 )
-PASS   : TestAutoType::initTestCase()
-PASS   : TestAutoType::testInternal()
-QFATAL : TestAutoType::testSingleAutoType() QWidget: Cannot create a QWidget without QApplication
-FAIL!  : TestAutoType::testSingleAutoType() Received a fatal error.
-   Loc: [Unknown file(0)]
-Totals: 2 passed, 1 failed, 0 skipped, 0 blacklisted, 38ms
-********* Finished testing of TestAutoType *********
+Unable to load auto-type plugin:
+'/nix/store/rnhmylhfsznm02w7aprq2l7263i9l1av-keepassxc-2.7.1/Applications/KeePassXC.app/Contents/PlugIns/libkeepassxc-autotype-cocoa.so' is not a valid Mach-O binary (invalid magic 2321202f)
 ```
-I'll see if that's fixable...
+
+```
+$ head -n2 /nix/store/rnhmylhfsznm02w7aprq2l7263i9l1av-keepassxc-2.7.1/Applications/KeePassXC.app/Contents/PlugIns/libkeepassxc-autotype-cocoa.so
+#! /nix/store/fn6kkg71q3wb6px5n3b89z14rhvii1xn-bash-5.1-p16/bin/bash -e
+QT_PLUGIN_PATH=${QT_PLUGIN_PATH:+':'$QT_PLUGIN_PATH':'}
+```
+
+Which may be related to the test failure...
+
+Either way, after trying to run the app, the gui just spins with 100% CPU.
+The cli part works just fine though.
