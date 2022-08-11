@@ -1,17 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] werf: 1.2.146 -> 1.2.151
-Date: Thu, 11 Aug 2022 07:26:16 +0000
-Message-ID: <186037.r1069280018@nixpkgs.nixlore.dev>
-In-Reply-To: <186037@nixpkgs.nixlore.dev>
-References: <186037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighttpd: 1.4.65 -> 1.4.66
+Date: Thu, 11 Aug 2022 07:26:28 +0000
+Message-ID: <186051.merged.1660202788@nixpkgs.nixlore.dev>
+In-Reply-To: <186051@nixpkgs.nixlore.dev>
+References: <186051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186037#pullrequestreview-1069280018
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186051
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+Merged into master as cb86b14f513b2ad95003ac1d1d6167a80eb30de2.
