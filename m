@@ -1,39 +1,38 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python310Packages.pyflakes: 2.4.0 -> 2.5.0
-Date: Thu, 11 Aug 2022 13:07:36 +0000
-Message-ID: <186102.patch.72578ac2ccc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python310Packages.pycodestyle: 2.8.0 -> 2.9.1
+Date: Thu, 11 Aug 2022 13:07:37 +0000
+Message-ID: <186102.patch.5550e80b694b@nixpkgs.nixlore.dev>
 In-Reply-To: <186102@nixpkgs.nixlore.dev>
 References: <186102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186102/commits/72578ac2ccc4d910f1f8603cc3e82542e5d5a3a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186102/commits/5550e80b694bab2cf00d9ffbf3d5432b12cd1448
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/PyCQA/pyflakes/blob/2.5.0/NEWS.rst
+https://github.com/PyCQA/pycodestyle/blob/2.9.1/CHANGES.txt
 ---
- .../python-modules/pyflakes/default.nix       | 27 +++++++++++++------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ .../python-modules/pycodestyle/default.nix    | 25 +++++++++++--------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyflakes/default.nix b/pkgs/development/python-modules/pyflakes/default.nix
-index f8e00b20e726..64f554a00efd 100644
---- a/pkgs/development/python-modules/pyflakes/default.nix
-+++ b/pkgs/development/python-modules/pyflakes/default.nix
-@@ -1,23 +1,34 @@
--{ lib, buildPythonPackage, fetchPypi, pythonOlder, unittest2 }:
-+{ lib
-+, buildPythonPackage
+diff --git a/pkgs/development/python-modules/pycodestyle/default.nix b/pkgs/development/python-modules/pycodestyle/default.nix
+index 865c1febddcf..9904353bfccd 100644
+--- a/pkgs/development/python-modules/pycodestyle/default.nix
++++ b/pkgs/development/python-modules/pycodestyle/default.nix
+@@ -1,4 +1,5 @@
+ { buildPythonPackage
 +, pythonOlder
-+, fetchPypi
-+, pytestCheckHook
-+}:
+ , fetchPypi
+ , lib
+ , python
+@@ -6,26 +7,30 @@
  
  buildPythonPackage rec {
-   pname = "pyflakes";
--  version = "2.4.0";
-+  version = "2.5.0";
+   pname = "pycodestyle";
+-  version = "2.8.0";
++  version = "2.9.1";
 +
 +  disabled = pythonOlder "3.6";
 +
@@ -41,26 +40,31 @@ index f8e00b20e726..64f554a00efd 100644
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "05a85c2872edf37a4ed30b0cce2f6093e1d0581f8c19d7393122da7e25b2b24c";
-+    sha256 = "491feb020dca48ccc562a8c0cbe8df07ee13078df59813b83959cbdada312ea3";
+-    sha256 = "0zxyrg8029lzjhima6l5nk6y0z6lm5wfp9qchz3s33j3xx3mipgd";
++    sha256 = "2c9607871d58c76354b697b42f5d57e1ada7d261c261efac224b664affdc5785";
    };
  
--  checkInputs = [ unittest2 ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
+-  dontUseSetuptoolsCheck = true;
+-
+-  # https://github.com/PyCQA/pycodestyle/blob/2.5.0/tox.ini#L14
++  # https://github.com/PyCQA/pycodestyle/blob/2.9.1/tox.ini#L13
+   checkPhase = ''
+-    ${python.interpreter} pycodestyle.py --max-doc-length=72 --testsuite testsuite
+-    ${python.interpreter} pycodestyle.py --statistics pycodestyle.py
+-    ${python.interpreter} pycodestyle.py --max-doc-length=72 --doctest
++    ${python.interpreter} -m pycodestyle --statistics pycodestyle.py
++    ${python.interpreter} -m pycodestyle --max-doc-length=72 --testsuite testsuite
++    ${python.interpreter} -m pycodestyle --max-doc-length=72 --doctest
+     ${python.interpreter} -m unittest discover testsuite -vv
+   '';
  
--  # some tests are output dependent, which have changed slightly
--  doCheck = pythonOlder "3.9";
-+  pythonImportsCheck = [ "pyflakes" ];
- 
++  pythonImportsCheck = [ "pycodestyle" ];
++
    meta = with lib; {
--    homepage = "https://launchpad.net/pyflakes";
-+    homepage = "https://github.com/PyCQA/pyflakes";
-+    changelog = "https://github.com/PyCQA/pyflakes/blob/${version}/NEWS.rst";
-     description = "A simple program which checks Python source files for errors";
+-    description = "Python style guide checker (formerly called pep8)";
+-    homepage = "https://pycodestyle.readthedocs.io";
++    description = "Python style guide checker";
++    homepage = "https://pycodestyle.pycqa.org/";
      license = licenses.mit;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ dotlambda ];
-   };
- }
+     maintainers = with maintainers; [
+       kamadorueda
