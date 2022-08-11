@@ -1,40 +1,71 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_xanmod: only apply fix for removed options on tt variant
-Date: Thu, 11 Aug 2022 11:46:39 +0000
-Message-ID: <186091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_xanmod: only apply fix for removed options on tt variant
+Date: Thu, 11 Aug 2022 11:46:40 +0000
+Message-ID: <186091.patch.356f21b2e00b@nixpkgs.nixlore.dev>
+In-Reply-To: <186091@nixpkgs.nixlore.dev>
+References: <186091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186091/commits/356f21b2e00b9537bce7d0d43a3abbd33d76d230
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Those options are available in the normal variants.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186091
-base-commit: 5df6e8993ab8a1be8a882af9e6a98b2f15617fc7
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 53b00b93358a..55ba9e7bd392 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -5,20 +5,23 @@ let
+   ltsVariant = {
+     version = "5.15.60";
+     hash = "sha256-XSOYgrJ/uvPpEG+P3Zy1geFeF/HMZ4LejsKWtTxMUTs=";
++    variant = "lts";
+   };
+ 
+   edgeVariant = {
+     version = "5.19.1";
+     hash = "sha256-Fw+XW2YDAGKEzZ4AO88Y8GcypfOb6AjKp3XOlkT8ZTQ=";
++    variant = "edge";
+   };
+ 
+   ttVariant = {
+     version = "5.15.54";
+     suffix = "xanmod1-tt";
+     hash = "sha256-4ck9PAFuIt/TxA/U+moGlVfCudJnzSuAw7ooFG3OJis=";
++    variant = "tt";
+   };
+ 
+-  xanmodKernelFor = { version, suffix ? "xanmod1", hash }: buildLinux (args // rec {
++  xanmodKernelFor = { version, suffix ? "xanmod1", hash, variant }: buildLinux (args // rec {
+     inherit version;
+     modDirVersion = "${version}-${suffix}";
+ 
+@@ -30,11 +33,6 @@ let
+     };
+ 
+     structuredExtraConfig = with lib.kernel; {
+-      # removed options
+-      CFS_BANDWIDTH = lib.mkForce (option no);
+-      RT_GROUP_SCHED = lib.mkForce (option no);
+-      SCHED_AUTOGROUP = lib.mkForce (option no);
+-
+       # AMD P-state driver
+       X86_AMD_PSTATE = yes;
+ 
+@@ -67,6 +65,11 @@ let
+ 
+       # WineSync driver for fast kernel-backed Wine
+       WINESYNC = module;
++    } // lib.optionalAttrs (variant == "tt") {
++      # removed options
++      CFS_BANDWIDTH = lib.mkForce (option no);
++      RT_GROUP_SCHED = lib.mkForce (option no);
++      SCHED_AUTOGROUP = lib.mkForce (option no);
+     };
+ 
+     extraMeta = {
