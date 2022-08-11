@@ -1,48 +1,39 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.crunch:_3.1.0_=E2=86=92_3.3.1?=
-Date: Thu, 11 Aug 2022 08:21:29 +0000
-Message-ID: <186066.patch.96c689422a5c@nixpkgs.nixlore.dev>
-In-Reply-To: <186066@nixpkgs.nixlore.dev>
-References: <186066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.qingping-ble: init at 0.2.3
+Date: Thu, 11 Aug 2022 08:25:23 +0000
+Message-ID: <186064.c1211689681@nixpkgs.nixlore.dev>
+In-Reply-To: <186064@nixpkgs.nixlore.dev>
+References: <186064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186066/commits/96c689422a5c26d6f92699282330b0b18bae955c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186064#issuecomment-1211689681
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/crunch/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 186064` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/ocaml/crunch/default.nix b/pkgs/development/tools/ocaml/crunch/default.nix
-index 07082b7f5d22..54f6639fbeba 100644
---- a/pkgs/development/tools/ocaml/crunch/default.nix
-+++ b/pkgs/development/tools/ocaml/crunch/default.nix
-@@ -1,18 +1,18 @@
--{ lib, buildDunePackage, fetchurl, ocaml, cmdliner, ptime }:
-+{ lib, buildDunePackage, fetchurl, ocaml, cmdliner_1_1, ptime }:
- 
- buildDunePackage rec {
- 
-   pname = "crunch";
--  version = "3.1.0";
--
--  useDune2 = true;
-+  version = "3.3.1";
- 
-   src = fetchurl {
--    url = "https://github.com/mirage/ocaml-crunch/releases/download/v${version}/crunch-v${version}.tbz";
--    sha256 = "0d26715a4h9r1wibnc12xy690m1kan7hrcgbb5qk8x78zsr67lnf";
-+    url = "https://github.com/mirage/ocaml-crunch/releases/download/v${version}/crunch-${version}.tbz";
-+    sha256 = "sha256-LFug1BELy7dzHLpOr7bESnSHw/iMGtR0AScbaf+o7Wo=";
-   };
- 
--  propagatedBuildInputs = [ cmdliner ptime ];
-+  buildInputs = [ cmdliner_1_1 ];
-+
-+  propagatedBuildInputs = [ ptime ];
- 
-   outputs = [ "lib" "bin" "out" ];
- 
+  21 packages built:
+
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.xiaomi_ble
+- python310Packages.bluetooth-sensor-state-data
+- python310Packages.govee-ble
+- python310Packages.inkbird-ble
+- python310Packages.moat-ble
+- python310Packages.qingping-ble
+- python310Packages.sensor-state-data
+- python310Packages.sensorpush-ble
+- python310Packages.xiaomi-ble
+- python39Packages.bluetooth-sensor-state-data
+- python39Packages.govee-ble
+- python39Packages.inkbird-ble
+- python39Packages.moat-ble
+- python39Packages.qingping-ble
+- python39Packages.sensor-state-data
+- python39Packages.sensorpush-ble
+- python39Packages.xiaomi-ble
