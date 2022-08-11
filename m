@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytorch-metric-learning: 1.5.0 -> 1.5.1
-Date: Thu, 11 Aug 2022 10:50:19 +0000
-Message-ID: <183479.c1211828181@nixpkgs.nixlore.dev>
-In-Reply-To: <183479@nixpkgs.nixlore.dev>
-References: <183479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubie: 0.16.0 -> 0.17.1
+Date: Thu, 11 Aug 2022 11:19:18 +0000
+Message-ID: <183456.merged.1660216758@nixpkgs.nixlore.dev>
+In-Reply-To: <183456@nixpkgs.nixlore.dev>
+References: <183456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183479#issuecomment-1211828181
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183456
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Thank you for testing, should be fixed now :)
+Merged into master as 2a159fe423207fe32e22c4b6a1b80e3710f38a99.
