@@ -1,19 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme-client: 1.3.0 -> 1.3.1
-Date: Thu, 11 Aug 2022 21:52:40 +0000
-Message-ID: <186166.c1212532851@nixpkgs.nixlore.dev>
-In-Reply-To: <186166@nixpkgs.nixlore.dev>
-References: <186166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: 17.1.4-51567 -> 18.0.0-53049
+Date: Thu, 11 Aug 2022 21:55:32 +0000
+Message-ID: <186121.r1070409453@nixpkgs.nixlore.dev>
+In-Reply-To: <186121@nixpkgs.nixlore.dev>
+References: <186121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186166#issuecomment-1212532851
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186121#pullrequestreview-1070409453
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186166` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- acme-client
+Reviewed-by: wegank <wegank@users.noreply.github.com>
