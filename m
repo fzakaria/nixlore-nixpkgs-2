@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape: fix bug when saving as an optimized svg
-Date: Thu, 11 Aug 2022 14:10:35 +0000
-Message-ID: <186075.merged.1660227035@nixpkgs.nixlore.dev>
-In-Reply-To: <186075@nixpkgs.nixlore.dev>
-References: <186075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod: only apply fix for removed options on tt variant
+Date: Thu, 11 Aug 2022 14:13:07 +0000
+Message-ID: <186091.c1212045396@nixpkgs.nixlore.dev>
+In-Reply-To: <186091@nixpkgs.nixlore.dev>
+References: <186091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186075
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186091#issuecomment-1212045396
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 964d60ff2e6bc76c0618962da52859603784fa78.
+May I ask how can we generate an up to date list of `structuredExtraConfig`, the current approach of manually comparing the differences is a bit cumbersome.
