@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] python310Packages.pysigma: 0.8.0 -> 0.8.1
-Date: Thu, 11 Aug 2022 18:59:02 +0000
-Message-ID: <186144.patch.9753e390e770@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] python310Packages.pysigma-pipeline-windows: 1.0.0 -> 1.0.1
+Date: Thu, 11 Aug 2022 18:59:03 +0000
+Message-ID: <186144.patch.fe0fc16746b1@nixpkgs.nixlore.dev>
 In-Reply-To: <186144@nixpkgs.nixlore.dev>
 References: <186144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186144/commits/9753e390e77029832e695d866db7014a731ff740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186144/commits/fe0fc16746b139bc51c0488f68b9e99e0b06f47b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysigma/default.nix | 4 ++--
+ .../python-modules/pysigma-pipeline-windows/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
-index e85a67efb448..e4f7dba87949 100644
---- a/pkgs/development/python-modules/pysigma/default.nix
-+++ b/pkgs/development/python-modules/pysigma/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix b/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
+index 98808b6090a2..905f1575dcf0 100644
+--- a/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
++++ b/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "pysigma";
--  version = "0.8.0";
-+  version = "0.8.1";
+   pname = "pysigma-pipeline-windows";
+-  version = "1.0.0";
++  version = "1.0.1";
    format = "pyproject";
  
    disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
      owner = "SigmaHQ";
-     repo = "pySigma";
+     repo = "pySigma-pipeline-windows";
      rev = "refs/tags/v${version}";
--    hash = "sha256-JFj2L4CmAHtCsH17SyuOIIzhi66qJau5lLuVt/vLOGw=";
-+    hash = "sha256-Ebqts5Sqghj0LT32pPOz3FE/rhSmYdnrxkhvDh0eveU=";
+-    hash = "sha256-/DUhgvcGhk28HRDCi96K1NH6MHNB1WogfuMVCgNbot4=";
++    hash = "sha256-0fUtUw0f/1eX+tt9klqa20dwTKAi86w5CDYYFmwCwFk=";
    };
  
    nativeBuildInputs = [
