@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyskyqremote: 0.3.14 -> 0.3.15
-Date: Thu, 11 Aug 2022 19:02:02 +0000
-Message-ID: <186143.c1212376264@nixpkgs.nixlore.dev>
-In-Reply-To: <186143@nixpkgs.nixlore.dev>
-References: <186143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 22.1.4 -> 22.1.6
+Date: Thu, 11 Aug 2022 19:07:27 +0000
+Message-ID: <186086.c1212381076@nixpkgs.nixlore.dev>
+In-Reply-To: <186086@nixpkgs.nixlore.dev>
+References: <186086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186143#issuecomment-1212376264
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186086#issuecomment-1212381076
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- `mesa.passthru.tests` tests on Darwin failed in ofborg with dependency-building issues in staging. But the patch was already tested against nixpkgs-unstable in links stated in the PR's topic.
 
-  2 packages built:
+- `mesa.passthru.tests` tests on Linux succeeded in ofborg.
 
-- python310Packages.pyskyqremote
-- python39Packages.pyskyqremote
+![Demo in my PC](https://user-images.githubusercontent.com/1368952/184219789-3561222b-2392-4cdb-a684-7e2af63c297c.png)
