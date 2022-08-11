@@ -1,19 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claws-mail: fix build with perl 5.36+
-Date: Thu, 11 Aug 2022 07:16:58 +0000
-Message-ID: <185988.r1069270376@nixpkgs.nixlore.dev>
-In-Reply-To: <185988@nixpkgs.nixlore.dev>
-References: <185988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crackmapexec: 5.2.2 -> 5.3.0
+Date: Thu, 11 Aug 2022 07:24:27 +0000
+Message-ID: <185652.merged.1660202667@nixpkgs.nixlore.dev>
+In-Reply-To: <185652@nixpkgs.nixlore.dev>
+References: <185652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185988#pullrequestreview-1069270376
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185652
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This PR fixes build for me. Thank you!
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Merged into master as 8177478a8a934da289e95022c9ac3d227106bf98.
