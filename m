@@ -1,39 +1,67 @@
-From: "gilacost" <gilacost@users.noreply.github.com>
+From: "Josep Lluis Giralt D'Lacoste" <josepgiraltdlacoste@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] yabai: 3.3.10 -> 4.0.1
-Date: Thu, 11 Aug 2022 14:55:36 +0000
-Message-ID: <186108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] yabai: 3.3.10 -> 4.0.1
+Date: Thu, 11 Aug 2022 14:55:37 +0000
+Message-ID: <186108.patch.ed1d48dda152@nixpkgs.nixlore.dev>
+In-Reply-To: <186108@nixpkgs.nixlore.dev>
+References: <186108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186108/commits/ed1d48dda1524b807fe4b861dc3c18c295ba32b9
 X-GitHub-Login: gilacost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186108
-base-commit: 14b9205ae216bfe66541a3fd0ff67b2aced3829e
+ pkgs/os-specific/darwin/yabai/default.nix | 24 ++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
+index 5a3daed9fff8..25a8081c0d74 100644
+--- a/pkgs/os-specific/darwin/yabai/default.nix
++++ b/pkgs/os-specific/darwin/yabai/default.nix
+@@ -1,16 +1,20 @@
+ { lib, stdenv, fetchFromGitHub, darwin, xxd }:
+-
+ stdenv.mkDerivation rec {
+   pname = "yabai";
+-  version = "3.3.10";
++  version = "4.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "koekeishiya";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-8O6//T894C32Pba3F2Z84Z6VWeCXlwml3xsXoIZGqL0=";
++    sha256 = "10n67xwhifl0gij1hdqr00ncmkq2j7pa9m10p6ishqfmxy1wqp0z";
+   };
+ 
++  prePatch = ''
++    substituteInPlace Makefile \
++        --replace 'xcrun clang' '/usr/bin/xcrun clang'
++  '';
++
+   nativeBuildInputs = [ xxd ];
+ 
+   buildInputs = with darwin.apple_sdk.frameworks; [
+@@ -20,6 +24,20 @@ stdenv.mkDerivation rec {
+     SkyLight
+   ];
+ 
++  buildPhase = ''
++    export PATH=/usr/bin:/bin:/usr/sbin
++
++    touch /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress;
++    PROD=$(softwareupdate -l |
++           grep "\*.*Command Line" |
++           head -n 1 | awk -F"*" '{print$2}' |
++           sed -e 's/^ *//' |
++           sed 's/Label: //g' |
++           tr -d '\n')
++    softwareupdate -i "$PROD" --verbose
++    /usr/bin/make install
++  '';
++
+   installPhase = ''
+     mkdir -p $out/bin
+     mkdir -p $out/share/man/man1/
