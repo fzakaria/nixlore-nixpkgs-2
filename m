@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: failure to use the rusqlite rust crate - error: linking with `cc` failed: exit status: 1 (...) cannot find -lsqlite3: No such file or directory
-Date: Thu, 11 Aug 2022 19:40:02 +0000
-Message-ID: <185307.c1212412634@nixpkgs.nixlore.dev>
-In-Reply-To: <185307@nixpkgs.nixlore.dev>
-References: <185307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny-desktop: init at 2.1.1
+Date: Thu, 11 Aug 2022 20:00:11 +0000
+Message-ID: <185427.merged.1660248011@nixpkgs.nixlore.dev>
+In-Reply-To: <185427@nixpkgs.nixlore.dev>
+References: <185427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185307#issuecomment-1212412634
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185427
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You have a dependency on libsqlite, so you need the libsqlite package in your build environment.  You need to use nix-shell or similar for this, as libraries cannot be globally installed in NixOS configuration.
+Merged into master as 43965fdc371f8f2404ce67bdce929698d7b083ae.
