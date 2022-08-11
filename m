@@ -1,12 +1,12 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] postgresql_12: 12.11 -> 12.12
-Date: Thu, 11 Aug 2022 21:43:09 +0000
-Message-ID: <186170.patch.2793fbe755d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] postgresql_11: 11.16 -> 11.17
+Date: Thu, 11 Aug 2022 21:43:10 +0000
+Message-ID: <186170.patch.d1213d3dc8ad@nixpkgs.nixlore.dev>
 In-Reply-To: <186170@nixpkgs.nixlore.dev>
 References: <186170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186170/commits/2793fbe755d72d1cc5fa236d0d3764e3367a284b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186170/commits/d1213d3dc8ade1eaa7c369b6c9628393ab2e2842
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ fixes CVE-2022-2625
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 77f3dd0fd890..2a601444821b 100644
+index 2a601444821b..5d08f5051686 100644
 --- a/pkgs/servers/sql/postgresql/default.nix
 +++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -220,9 +220,9 @@ in self: {
+@@ -211,9 +211,9 @@ in self: {
    };
  
-   postgresql_12 = self.callPackage generic {
--    version = "12.11";
-+    version = "12.12";
-     psqlSchema = "12";
--    hash = "sha256-ECYkil/Svur0PkxyNqyBflbVi2gaM1hWRl37x1s+gwI=";
-+    hash = "sha256-NLPxxpQI4iBowMcbGCdpHxyJFTsK1XbBpE+JIKhYA5w=";
-     this = self.postgresql_12;
-     thisAttr = "postgresql_12";
+   postgresql_11 = self.callPackage generic {
+-    version = "11.16";
++    version = "11.17";
+     psqlSchema = "11.1"; # should be 11, but changing it is invasive
+-    hash = "sha256-LdnhEfCllJ7nyswGXOoPshCSkpuuMQzgW/AbT/xRA6U=";
++    hash = "sha256-bphJY64HZeYVd5lRA6fmWU2w8L0BUorBI+DeSmpMtMQ=";
+     this = self.postgresql_11;
+     thisAttr = "postgresql_11";
      inherit self;
