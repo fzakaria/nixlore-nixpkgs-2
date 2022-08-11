@@ -1,39 +1,48 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.cmdliner_1_1: disable for OCaml < 4.08
-Date: Thu, 11 Aug 2022 08:21:28 +0000
-Message-ID: <186066.patch.49092959dfd6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.crunch:_3.1.0_=E2=86=92_3.3.1?=
+Date: Thu, 11 Aug 2022 08:21:29 +0000
+Message-ID: <186066.patch.96c689422a5c@nixpkgs.nixlore.dev>
 In-Reply-To: <186066@nixpkgs.nixlore.dev>
 References: <186066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186066/commits/49092959dfd638974b644597004cbaf5c81f2b75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186066/commits/96c689422a5c26d6f92699282330b0b18bae955c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/cmdliner/1_1.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/tools/ocaml/crunch/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/cmdliner/1_1.nix b/pkgs/development/ocaml-modules/cmdliner/1_1.nix
-index 001d967fca1b..9e7f6db6e695 100644
---- a/pkgs/development/ocaml-modules/cmdliner/1_1.nix
-+++ b/pkgs/development/ocaml-modules/cmdliner/1_1.nix
-@@ -1,5 +1,8 @@
- { lib, stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg, result }:
+diff --git a/pkgs/development/tools/ocaml/crunch/default.nix b/pkgs/development/tools/ocaml/crunch/default.nix
+index 07082b7f5d22..54f6639fbeba 100644
+--- a/pkgs/development/tools/ocaml/crunch/default.nix
++++ b/pkgs/development/tools/ocaml/crunch/default.nix
+@@ -1,18 +1,18 @@
+-{ lib, buildDunePackage, fetchurl, ocaml, cmdliner, ptime }:
++{ lib, buildDunePackage, fetchurl, ocaml, cmdliner_1_1, ptime }:
  
-+lib.throwIfNot (lib.versionAtLeast ocaml.version "4.08")
-+  "cmdliner 1.1 is not available for OCaml ${ocaml.version}"
-+
- stdenv.mkDerivation rec {
-   pname = "cmdliner";
-   version = "1.1.1";
-@@ -9,7 +12,6 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-oa6Hw6eZQO+NHdWfdED3dtHckm4BmEbdMiAuRkYntfs=";
+ buildDunePackage rec {
+ 
+   pname = "crunch";
+-  version = "3.1.0";
+-
+-  useDune2 = true;
++  version = "3.3.1";
+ 
+   src = fetchurl {
+-    url = "https://github.com/mirage/ocaml-crunch/releases/download/v${version}/crunch-v${version}.tbz";
+-    sha256 = "0d26715a4h9r1wibnc12xy690m1kan7hrcgbb5qk8x78zsr67lnf";
++    url = "https://github.com/mirage/ocaml-crunch/releases/download/v${version}/crunch-${version}.tbz";
++    sha256 = "sha256-LFug1BELy7dzHLpOr7bESnSHw/iMGtR0AScbaf+o7Wo=";
    };
  
--  minimalOCamlVersion = "4.08";
-   nativeBuildInputs = [ ocaml ];
+-  propagatedBuildInputs = [ cmdliner ptime ];
++  buildInputs = [ cmdliner_1_1 ];
++
++  propagatedBuildInputs = [ ptime ];
  
-   makeFlags = [ "PREFIX=$(out)" ];
+   outputs = [ "lib" "bin" "out" ];
+ 
