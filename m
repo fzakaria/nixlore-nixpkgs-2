@@ -1,42 +1,91 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.debuglater: init at 1.4.1
-Date: Thu, 11 Aug 2022 19:41:23 +0000
-Message-ID: <186154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.debuglater: init at 1.4.1
+Date: Thu, 11 Aug 2022 19:41:24 +0000
+Message-ID: <186154.patch.144d7eb0ef69@nixpkgs.nixlore.dev>
+In-Reply-To: <186154@nixpkgs.nixlore.dev>
+References: <186154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186154/commits/144d7eb0ef698ae2a8c73bea544bac2dc5e6454f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Module for post-mortem debugging of Python programs
-
-https://github.com/ploomber/debuglater
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186154
-base-commit: 205b8c9ea1518805060157d9ce6e66efcb452a16
+ .../python-modules/debuglater/default.nix     | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/debuglater/default.nix
+
+diff --git a/pkgs/development/python-modules/debuglater/default.nix b/pkgs/development/python-modules/debuglater/default.nix
+new file mode 100644
+index 000000000000..6adbde7f5134
+--- /dev/null
++++ b/pkgs/development/python-modules/debuglater/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, buildPythonPackage
++, colorama
++, dill
++, fetchFromGitHub
++, numpy
++, pandas
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "debuglater";
++  version = "1.4.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "ploomber";
++    repo = pname;
++    rev = version;
++    hash = "sha256-n/Q6yt3q/+6QCGWNmaFrUK/phba6IVu42DMcvVj4vb0=";
++  };
++
++  propagatedBuildInputs = [
++    colorama
++  ];
++
++  passthru.optional-dependencies = {
++    all = [
++      dill
++    ];
++  };
++
++  checkInputs = [
++    numpy
++    pandas
++    pytestCheckHook
++  ] ++ passthru.optional-dependencies.all;
++
++  pythonImportsCheck = [
++    "debuglater"
++  ];
++
++  meta = with lib; {
++    description = "Module for post-mortem debugging of Python programs";
++    homepage = "https://github.com/ploomber/debuglater";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6f90e3ca8388..6b62667af39e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2234,6 +2234,8 @@ in {
+ 
+   debugpy = callPackage ../development/python-modules/debugpy { };
+ 
++  debuglater = callPackage ../development/python-modules/debuglater { };
++
+   decli = callPackage ../development/python-modules/decli { };
+ 
+   decorator = callPackage ../development/python-modules/decorator { };
