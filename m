@@ -1,15 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtklock: init at 2.0.1
-Date: Thu, 11 Aug 2022 12:00:35 +0000
-Message-ID: <186055.c1211894773@nixpkgs.nixlore.dev>
-In-Reply-To: <186055@nixpkgs.nixlore.dev>
-References: <186055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/udisks2: don't enable by default
+Date: Thu, 11 Aug 2022 12:02:02 +0000
+Message-ID: <186028.merged.1660219322@nixpkgs.nixlore.dev>
+In-Reply-To: <186028@nixpkgs.nixlore.dev>
+References: <186028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186055#issuecomment-1211894773
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186028
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, somehow missed your PR. Thanks for letting me know @danth.
+Merged into master as d69a36d1c11b23211e4a3892de4fc4789c535466.
