@@ -1,31 +1,31 @@
 From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] linux: 5.18.16 -> 5.18.17
-Date: Thu, 11 Aug 2022 17:18:29 +0000
-Message-ID: <186129.patch.90bd573b2000@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] linux: 5.19 -> 5.19.1
+Date: Thu, 11 Aug 2022 17:18:30 +0000
+Message-ID: <186129.patch.3a3d4aadc944@nixpkgs.nixlore.dev>
 In-Reply-To: <186129@nixpkgs.nixlore.dev>
 References: <186129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186129/commits/90bd573b2000746d2e79d866cb6bd15fc839185f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186129/commits/3a3d4aadc94488f0b03aa3a7baced752d53581e4
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-5.18.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-5.19.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.18.nix b/pkgs/os-specific/linux/kernel/linux-5.18.nix
-index edfdb859503f..ebba401dd671 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.18.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.18.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.19.nix b/pkgs/os-specific/linux/kernel/linux-5.19.nix
+index 5c622c24a576..79d106150b4b 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.19.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "5.18.16";
-+  version = "5.18.17";
+-  version = "5.19";
++  version = "5.19.1";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
@@ -33,7 +33,7 @@ index edfdb859503f..ebba401dd671 100644
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1khi1npn8d8jimwdy8bf3r7l780mxdmvk5azdv419pk33qjqdxgi";
-+    sha256 = "0i7yms65b8kxjm92ahic0787vb9h7xblbwp1v6cq8zpns3ivv0ih";
+-    sha256 = "1a05a3hw4w3k530mxhns96xw7hag743xw5w967yazqcykdbhq97z";
++    sha256 = "0mgak94i4z9s1kdyw211ks4si4ngaii71xdiin06pim2ds97pqpl";
    };
  } // (args.argsOverride or { }))
