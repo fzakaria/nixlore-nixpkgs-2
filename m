@@ -1,39 +1,53 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tzdata: 2022a -> 2022b
-Date: Thu, 11 Aug 2022 21:28:19 +0000
-Message-ID: <186168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tzdata: 2022a -> 2022b
+Date: Thu, 11 Aug 2022 21:28:20 +0000
+Message-ID: <186168.patch.15323f2c050c@nixpkgs.nixlore.dev>
+In-Reply-To: <186168@nixpkgs.nixlore.dev>
+References: <186168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186168/commits/15323f2c050c46a6a81230442a0388c59aefdb1d
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://mm.icann.org/pipermail/tz-announce/2022-August/000071.html
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186168
-base-commit: 43eb98d68465e92f77bfc47b8af6b0ef1939c84b
+ pkgs/data/misc/tzdata/default.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
+index b149f448da72..7cb13e0535ee 100644
+--- a/pkgs/data/misc/tzdata/default.nix
++++ b/pkgs/data/misc/tzdata/default.nix
+@@ -2,18 +2,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tzdata";
+-  version = "2022a";
++  version = "2022b";
+ 
+-  srcs =
+-    [ (fetchurl {
+-        url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
+-        sha256 = "0r0nhwpk9nyxj5kkvjy58nr5d85568m04dcb69c4y3zmykczyzzg";
+-      })
+-      (fetchurl {
+-        url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
+-        sha256 = "1iysv8fdkm79k8wh8jizmjmq075q4qjhk090vxjy57my6dz5wmzq";
+-      })
+-    ];
++  srcs = [
++    (fetchurl {
++      url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
++      hash = "sha256-9ZDq8Eo5UkVCbCvk+uccFDrqXOvBEIi3oKVwRGHfOX0=";
++    })
++    (fetchurl {
++      url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
++      hash = "sha256-urINlD5ZoyGENfSNhopOVS8Y1tfz3RKGYMVmDIC4oF8=";
++    })
++  ];
+ 
+   sourceRoot = ".";
+ 
