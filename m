@@ -1,47 +1,125 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-stage-1: unify initrd fstab generation logic with system fstab
-Date: Thu, 11 Aug 2022 20:36:23 +0000
-Message-ID: <186163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-stage-1: unify initrd fstab generation logic with system fstab
+Date: Thu, 11 Aug 2022 20:36:24 +0000
+Message-ID: <186163.patch.69d79431016f@nixpkgs.nixlore.dev>
+In-Reply-To: <186163@nixpkgs.nixlore.dev>
+References: <186163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186163/commits/69d79431016fdb8096447f5b5ab0d8e18ffb8f54
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR was originally created to add support for using `fileSystems.<mount>.label` with systemd stage-1, similar to how it is done for the existing stage-1
-
-I've since readjusted it to unify the fstab generation logic in general to ensure the relevant bits don't diverge between the system fstab and the initrd fstab
-
-This does seem to be working for my laptop and all of the tests (that were passing in Hydra) that I tried which had `boot.initrd.systemd.enable` both on and off, and all of the tests seemed to succeed as they did before
-
-Let me know if I need to do anything else or adjust something!
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186163
-base-commit: ae9b52fd8bb28e8e9772f6966116d0969fd92e4f
+ nixos/modules/system/boot/systemd/initrd.nix |  8 ----
+ nixos/modules/tasks/filesystems.nix          | 48 +++++++++++++-------
+ 2 files changed, 31 insertions(+), 25 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index 888653469ed7..8b3bbfdd2499 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -100,12 +100,6 @@ let
+ 
+   fileSystems = filter utils.fsNeededForBoot config.system.build.fileSystems;
+ 
+-  fstab = pkgs.writeText "initrd-fstab" (lib.concatMapStringsSep "\n"
+-    ({ fsType, mountPoint, device, options, autoFormat, autoResize, ... }@fs: let
+-        opts = options ++ optional autoFormat "x-systemd.makefs" ++ optional autoResize "x-systemd.growfs";
+-        finalDevice = if (lib.elem "bind" options) then "/sysroot${device}" else device;
+-      in "${finalDevice} /sysroot${mountPoint} ${fsType} ${lib.concatStringsSep "," opts}") fileSystems);
+-
+   needMakefs = lib.any (fs: fs.autoFormat) fileSystems;
+   needGrowfs = lib.any (fs: fs.autoResize) fileSystems;
+ 
+@@ -354,8 +348,6 @@ in {
+           DefaultEnvironment=PATH=/bin:/sbin ${optionalString (isBool cfg.emergencyAccess && cfg.emergencyAccess) "SYSTEMD_SULOGIN_FORCE=1"}
+         '';
+ 
+-        "/etc/fstab".source = fstab;
+-
+         "/lib/modules".source = "${modulesClosure}/lib/modules";
+         "/lib/firmware".source = "${modulesClosure}/lib/firmware";
+ 
+diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+index 318740a44f4a..a4152a1fe4df 100644
+--- a/nixos/modules/tasks/filesystems.nix
++++ b/nixos/modules/tasks/filesystems.nix
+@@ -153,6 +153,34 @@ let
+       specialMount "${mount.device}" "${mount.mountPoint}" "${concatStringsSep "," mount.options}" "${mount.fsType}"
+     '') mounts);
+ 
++  makeFstabEntries =
++    let
++      fsToSkipCheck = [ "none" "bindfs" "btrfs" "zfs" "tmpfs" "nfs" "vboxsf" "glusterfs" "apfs" "9p" "cifs" "prl_fs" "vmhgfs" ];
++      isBindMount = fs: builtins.elem "bind" fs.options;
++      skipCheck = fs: fs.noCheck || fs.device == "none" || builtins.elem fs.fsType fsToSkipCheck || isBindMount fs;
++      # https://wiki.archlinux.org/index.php/fstab#Filepath_spaces
++      escape = string: builtins.replaceStrings [ " " "\t" ] [ "\\040" "\\011" ] string;
++    in fstabFileSystems: { rootPrefix ? "", excludeChecks ? false, extraOpts ? (fs: []) }: concatMapStrings (fs:
++      (optionalString (isBindMount fs) (escape rootPrefix))
++      + (if fs.device != null then escape fs.device
++         else if fs.label != null then "/dev/disk/by-label/${escape fs.label}"
++         else throw "No device specified for mount point ‘${fs.mountPoint}’.")
++      + " " + escape (rootPrefix + fs.mountPoint)
++      + " " + fs.fsType
++      + " " + builtins.concatStringsSep "," (fs.options ++ (extraOpts fs))
++      + " " + (optionalString (!excludeChecks)
++        ("0 " + (if skipCheck fs then "0" else if fs.mountPoint == "/" then "1" else "2")))
++      + "\n"
++    ) fstabFileSystems;
++
++    initrdFstab = pkgs.writeText "initrd-fstab" (makeFstabEntries (filter utils.fsNeededForBoot fileSystems) {
++      rootPrefix = "/sysroot";
++      excludeChecks = true;
++      extraOpts = fs:
++        (optional fs.autoResize "x-systemd.growfs")
++        ++ (optional fs.autoFormat "x-systemd.makefs");
++    });
++
+ in
+ 
+ {
+@@ -279,11 +307,6 @@ in
+ 
+     environment.etc.fstab.text =
+       let
+-        fsToSkipCheck = [ "none" "bindfs" "btrfs" "zfs" "tmpfs" "nfs" "vboxsf" "glusterfs" "apfs" "9p" "cifs" "prl_fs" "vmhgfs" ];
+-        isBindMount = fs: builtins.elem "bind" fs.options;
+-        skipCheck = fs: fs.noCheck || fs.device == "none" || builtins.elem fs.fsType fsToSkipCheck || isBindMount fs;
+-        # https://wiki.archlinux.org/index.php/fstab#Filepath_spaces
+-        escape = string: builtins.replaceStrings [ " " "\t" ] [ "\\040" "\\011" ] string;
+         swapOptions = sw: concatStringsSep "," (
+           sw.options
+           ++ optional (sw.priority != null) "pri=${toString sw.priority}"
+@@ -298,18 +321,7 @@ in
+         # <file system> <mount point>   <type>  <options>       <dump>  <pass>
+ 
+         # Filesystems.
+-        ${concatMapStrings (fs:
+-            (if fs.device != null then escape fs.device
+-             else if fs.label != null then "/dev/disk/by-label/${escape fs.label}"
+-             else throw "No device specified for mount point ‘${fs.mountPoint}’.")
+-            + " " + escape fs.mountPoint
+-            + " " + fs.fsType
+-            + " " + builtins.concatStringsSep "," fs.options
+-            + " 0"
+-            + " " + (if skipCheck fs then "0" else
+-                     if fs.mountPoint == "/" then "1" else "2")
+-            + "\n"
+-        ) fileSystems}
++        ${makeFstabEntries fileSystems {}}
+ 
+         # Swap devices.
+         ${flip concatMapStrings config.swapDevices (sw:
+@@ -317,6 +329,8 @@ in
+         )}
+       '';
+ 
++    boot.initrd.systemd.contents."/etc/fstab".source = initrdFstab;
++
+     # Provide a target that pulls in all filesystems.
+     systemd.targets.fs =
+       { description = "All File Systems";
