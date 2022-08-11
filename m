@@ -1,43 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: 251.3 -> 251.4
-Date: Thu, 11 Aug 2022 08:35:43 +0000
-Message-ID: <186069.patch.7659f31d69e5@nixpkgs.nixlore.dev>
-In-Reply-To: <186069@nixpkgs.nixlore.dev>
-References: <186069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.muffin: 5.4.4 -> 5.4.5
+Date: Thu, 11 Aug 2022 08:45:56 +0000
+Message-ID: <186065.closed.1660207556@nixpkgs.nixlore.dev>
+In-Reply-To: <186065@nixpkgs.nixlore.dev>
+References: <186065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186069/commits/7659f31d69e512e19e1242c79f73227b69e2b8c5
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186065
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notable change is binutils-2.39 support.
-
-Changes: https://github.com/systemd/systemd-stable/compare/v251.3...v251.4
----
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 348f0e11342e..7f1aee51b48f 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -127,7 +127,7 @@ assert withCryptsetup -> (cryptsetup != null);
- let
-   wantCurl = withRemote || withImportd;
-   wantGcrypt = withResolved || withImportd;
--  version = "251.3";
-+  version = "251.4";
- 
-   # Bump this variable on every (major) version change. See below (in the meson options list) for why.
-   # command:
-@@ -144,7 +144,7 @@ stdenv.mkDerivation {
-     owner = "systemd";
-     repo = "systemd-stable";
-     rev = "v${version}";
--    sha256 = "sha256-vcj+k/duRID2R+wGQIyq+dVRrFYNQTsjHya6k0hmZxk=";
-+    sha256 = "sha256-lfG6flT1k8LZBAdDK+cF9RjmJMkHMJquMjQK3MINFd8=";
-   };
- 
-   # On major changes, or when otherwise required, you *must* reformat the patches,
+Closed without merging.
