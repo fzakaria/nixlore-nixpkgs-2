@@ -1,17 +1,19 @@
-From: "ChrisPattison" <ChrisPattison@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.galois: init at 0.0.32
-Date: Thu, 11 Aug 2022 09:27:36 +0000
-Message-ID: <185879.c1211747672@nixpkgs.nixlore.dev>
-In-Reply-To: <185879@nixpkgs.nixlore.dev>
-References: <185879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvc: 1.6.2 -> 1.7.0
+Date: Thu, 11 Aug 2022 09:28:05 +0000
+Message-ID: <185995.c1211748072@nixpkgs.nixlore.dev>
+In-Reply-To: <185995@nixpkgs.nixlore.dev>
+References: <185995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185879#issuecomment-1211747672
-X-GitHub-Login: ChrisPattison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185995#issuecomment-1211748072
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the tests running in parallel on my nixos box, so it must be the nix configuration as you mentioned. It takes about 5 minutes on a 4C/8T Zen 3 machine with about half that time stuck on 1-2 long running tests.
+Result of `nixpkgs-review pr 185995` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Overall, I think it is good to merge now?
+  1 package built:
+
+- nvc
