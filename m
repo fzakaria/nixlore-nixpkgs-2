@@ -1,25 +1,21 @@
-From: "eddyb" <eddyb@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustup isn't patching binaries in `$sysroot/libexec`.
-Date: Thu, 11 Aug 2022 08:14:39 +0000
-Message-ID: <186052.c1211680038@nixpkgs.nixlore.dev>
-In-Reply-To: <186052@nixpkgs.nixlore.dev>
-References: <186052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lsqlite3complete: init at 0.9.5-1
+Date: Thu, 11 Aug 2022 08:19:56 +0000
+Message-ID: <185719.c1211684820@nixpkgs.nixlore.dev>
+In-Reply-To: <185719@nixpkgs.nixlore.dev>
+References: <185719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186052#issuecomment-1211680038
-X-GitHub-Login: eddyb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185719#issuecomment-1211684820
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> to the `rustup` installation directory, even without calling `nix-build`
+I preferred the previous version of this PR with the generated code. 
+Ideally I would prefer to merge 
+1. https://github.com/nix-community/luarocks-nix/pull/14
+2.  https://github.com/NixOS/nixpkgs/pull/185723 with an updated luarocks-nix
+3. this
 
-The `nix-build` part isn't relevant - that's just because that code runs outside of any Nix build, `rustup` already has the necessary symlink targets in the form of `@dynamicLinker@`/`@libPath@`.
-
-*However*, the GC root can't be per-`.rustup`, it has to be per-toolchain/component, since the `patchelf` invocation effectively "snapshots" the value every time a toolchain/component is installed (and over time one could end up with several different generations, esp. if explicit-date nightlies are used).
-
-The use of `/nix/var/nix/gcroots` is interesting, I'm still not sure when it's *needed* - my understanding was that having symlinks to a store path *anywhere* was enough, but I suppose I may have been confused.
-
-> but I leave this for another day as this requires more time than I want to spent now on this problem
-
-Understandable, thanks for handling the `libexec` problem!
+If you are in a hurry, you can restore the previous version of this PR with the fetchurl -> fetchtarball change and we will try to merge the other PRs fast enough that the next lua package set bump doesnt revert the fetchTarball into fetchurl.
