@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighttpd: 1.4.65 -> 1.4.66
-Date: Thu, 11 Aug 2022 07:32:24 +0000
-Message-ID: <186051.c1211643627@nixpkgs.nixlore.dev>
-In-Reply-To: <186051@nixpkgs.nixlore.dev>
-References: <186051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-22.05] electron: use wrapper instead of symlink for bin on darwin
+Date: Thu, 11 Aug 2022 07:38:25 +0000
+Message-ID: <186040.c1211648128@nixpkgs.nixlore.dev>
+In-Reply-To: <186040@nixpkgs.nixlore.dev>
+References: <186040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186051#issuecomment-1211643627
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186040#issuecomment-1211648128
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+The commits should be cherry-picked with -x option to add the reference to the original commit into the commit message.
