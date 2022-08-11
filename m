@@ -1,15 +1,17 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lsqlite3complete: init at 0.9.5-1
-Date: Thu, 11 Aug 2022 15:01:36 +0000
-Message-ID: <185719.c1212113194@nixpkgs.nixlore.dev>
-In-Reply-To: <185719@nixpkgs.nixlore.dev>
-References: <185719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 0.9.17 -> 0.9.18
+Date: Thu, 11 Aug 2022 15:05:12 +0000
+Message-ID: <185937.r1069882956@nixpkgs.nixlore.dev>
+In-Reply-To: <185937@nixpkgs.nixlore.dev>
+References: <185937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185719#issuecomment-1212113194
-X-GitHub-Login: spencerpogo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185937#pullrequestreview-1069882956
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't that still not build because of the glibc and pkg-config dependencies?
+Approved.
+
+Reviewed-by: karolchmist <karolchmist@users.noreply.github.com>
