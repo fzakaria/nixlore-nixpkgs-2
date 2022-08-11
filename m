@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-sdk: 22.3.0 -> 22.5.1
-Date: Thu, 11 Aug 2022 17:21:54 +0000
-Message-ID: <184256.merged.1660238514@nixpkgs.nixlore.dev>
-In-Reply-To: <184256@nixpkgs.nixlore.dev>
-References: <184256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mistune_0_8: mark `knownVulnerabilities` for CVE-2022-34749
+Date: Thu, 11 Aug 2022 18:24:42 +0000
+Message-ID: <184209.c1212344370@nixpkgs.nixlore.dev>
+In-Reply-To: <184209@nixpkgs.nixlore.dev>
+References: <184209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184256
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184209#issuecomment-1212344370
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2c28f668c4b622fba7a5b8362dbe9df7d7eb264.
+https://nvd.nist.gov/vuln/detail/CVE-2022-34749 says `Base Score: 9.8 CRITICAL`.
