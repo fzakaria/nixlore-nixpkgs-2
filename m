@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kora-icon-theme: 1.5.2 -> 1.5.3
-Date: Thu, 11 Aug 2022 10:49:20 +0000
-Message-ID: <185814.c1211827327@nixpkgs.nixlore.dev>
-In-Reply-To: <185814@nixpkgs.nixlore.dev>
-References: <185814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 0.9.17 -> 0.9.18
+Date: Thu, 11 Aug 2022 10:51:40 +0000
+Message-ID: <185937.c1211829353@nixpkgs.nixlore.dev>
+In-Reply-To: <185937@nixpkgs.nixlore.dev>
+References: <185937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185814#issuecomment-1211827327
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185937#issuecomment-1211829353
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 185937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1085
+  1 package built:
+
+- fheroes2
