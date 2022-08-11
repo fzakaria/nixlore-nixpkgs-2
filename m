@@ -1,19 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 17.1.4-51567 -> 18.0.0-53049
-Date: Thu, 11 Aug 2022 16:50:39 +0000
-Message-ID: <186121.r1070030541@nixpkgs.nixlore.dev>
-In-Reply-To: <186121@nixpkgs.nixlore.dev>
-References: <186121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod: only apply fix for removed options on tt variant
+Date: Thu, 11 Aug 2022 16:52:00 +0000
+Message-ID: <186091.rc943704067@nixpkgs.nixlore.dev>
+In-Reply-To: <186091.patch.f9047f4745ae@nixpkgs.nixlore.dev>
+References: <186091@nixpkgs.nixlore.dev> <186091.patch.f9047f4745ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186121#pullrequestreview-1070030541
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186091#discussion_r943704067
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+> @@ -42,13 +40,6 @@ let
+>        NTFS3_LZX_XPRESS = yes;
+>        NTFS3_FS_POSIX_ACL = yes;
+>  
+> -      # Preemptive Full Tickless Kernel at 500Hz
+> -      SCHED_CORE = lib.mkForce (option no);
+> -      PREEMPT_VOLUNTARY = lib.mkForce no;
+> -      PREEMPT = lib.mkForce yes;
 
-The patches are no longer required on aarch64. Could you please remove them?
-
-P.-S. Is this the same case on x86_64?
+The kernel common config would produce the opposite result with `PREEMPT_*` disabled.
