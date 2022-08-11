@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastmod: 0.4.2 -> 0.4.3
-Date: Thu, 11 Aug 2022 11:42:11 +0000
-Message-ID: <186088.patch.7a4d71537c1a@nixpkgs.nixlore.dev>
-In-Reply-To: <186088@nixpkgs.nixlore.dev>
-References: <186088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nextcloud: 23.0.7 -> 23.0.8, 24.0.3 -> 24.0.4
+Date: Thu, 11 Aug 2022 11:45:04 +0000
+Message-ID: <186089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186088/commits/7a4d71537c1a1938d79b58d15243ddb96f50afa4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186089
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/fastmod/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #186074.
 
-diff --git a/pkgs/tools/text/fastmod/default.nix b/pkgs/tools/text/fastmod/default.nix
-index d6e2dc4dd1fc..a9f1b79c474a 100644
---- a/pkgs/tools/text/fastmod/default.nix
-+++ b/pkgs/tools/text/fastmod/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fastmod";
--  version = "0.4.2";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "facebookincubator";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Lv8hARD/aVWiWpJQmPWPeACpX15+3NogoUl5yh63E7A=";
-+    sha256 = "sha256-j5+6ijJ04/Non7AUSN35OhfZ04MiPUDU4V1HLwZaM9k=";
-   };
- 
--  cargoSha256 = "sha256-L1MKoVacVKcpEG2IfS+eENxFZNiSaTDTxfFbFlvzYl8=";
-+  cargoSha256 = "sha256-RNTnP3RKRZXo3+L54y/8nBunGbsxVY72sbl+ZrqfeMI=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186089
+base-commit: 45c9736ed69800a6ff2164fb4538c9e40dad25d6
