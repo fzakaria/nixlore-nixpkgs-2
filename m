@@ -1,98 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.yalexs-ble: init at 1.1.3
-Date: Thu, 11 Aug 2022 07:38:13 +0000
-Message-ID: <186062.patch.34a3a1f17e11@nixpkgs.nixlore.dev>
-In-Reply-To: <186062@nixpkgs.nixlore.dev>
-References: <186062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailspring: 1.10.3 -> 1.10.5
+Date: Thu, 11 Aug 2022 07:42:57 +0000
+Message-ID: <186063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186062/commits/34a3a1f17e111781a37f347765dd65650a8fc6fd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186063
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/yalexs-ble/default.nix     | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/yalexs-ble/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/yalexs-ble/default.nix b/pkgs/development/python-modules/yalexs-ble/default.nix
-new file mode 100644
-index 000000000000..7ca03ea43dbb
---- /dev/null
-+++ b/pkgs/development/python-modules/yalexs-ble/default.nix
-@@ -0,0 +1,59 @@
-+{ lib
-+, async-timeout
-+, bleak
-+, bleak-retry-connector
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, pycryptodome
-+, pytest-asyncio
-+, pytestCheckHook
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "yalexs-ble";
-+  version = "1.1.3";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "bdraco";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-+0r0Zg3Ge4Mndro5hdTPAjbCBJhUac3LUbQ1BgBr8yE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    async-timeout
-+    bleak
-+    bleak-retry-connector
-+    pycryptodome
-+  ];
-+
-+  checkInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace " --cov=yalexs_ble --cov-report=term-missing:skip-covered" ""
-+  '';
-+
-+  pythonImportsCheck = [
-+    "yalexs_ble"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library for Yale BLE devices";
-+    homepage = "https://github.com/bdraco/yalexs-ble";
-+    license = with licenses; [ gpl3Only ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 11da0814ccc5..85fad18fa9ac 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11656,6 +11656,8 @@ in {
- 
-   yalexs = callPackage ../development/python-modules/yalexs { };
- 
-+  yalexs-ble = callPackage ../development/python-modules/yalexs-ble { };
-+
-   yamale = callPackage ../development/python-modules/yamale { };
- 
-   yamlfix = callPackage ../development/python-modules/yamlfix { };
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186063
+base-commit: 5a436f538f8cac19fd306e865d2e7f19d21d1d19
