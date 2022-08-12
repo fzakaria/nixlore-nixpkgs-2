@@ -1,47 +1,41 @@
-From: "ash lea" <example@thisismyactual.email>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: fix opengl inside pressure-vessel
-Date: Fri, 12 Aug 2022 21:47:07 +0000
-Message-ID: <186345.patch.16ad5de3df64@nixpkgs.nixlore.dev>
-In-Reply-To: <186345@nixpkgs.nixlore.dev>
-References: <186345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] _1password-gui: 8.7.3 -> 8.8.0
+Date: Fri, 12 Aug 2022 21:48:19 +0000
+Message-ID: <186346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186345/commits/16ad5de3df64e7b054b5afeba9b8ce2b4de11b4c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186346
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7df47f56882c6e0ba64063a7cac9f4a9e4c5af6e)
----
- pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix | 2 ++
- pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix     | 3 ++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-index e44519a04046..f66ad38f7b86 100644
---- a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-+++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-@@ -88,6 +88,8 @@ let
-     /lib32
-     /usr/lib/i386-linux-gnu
-     /usr/lib32
-+    /run/opengl-driver/lib
-+    /run/opengl-driver-32/lib
-     EOF
-     ldconfig &> /dev/null
-   '';
-diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-index 945b9287ed00..925dfc8bfbe2 100644
---- a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-+++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-@@ -50,7 +50,8 @@ let
-     ];
- 
-   ldconfig = writeShellScriptBin "ldconfig" ''
--    exec ${pkgs.glibc.bin}/bin/ldconfig -f /etc/ld.so.conf -C /etc/ld.so.cache "$@"
-+    # due to a glibc bug, 64-bit ldconfig complains about patchelf'd 32-bit libraries, so we're using 32-bit ldconfig
-+    exec ${pkgsi686Linux.glibc.bin}/bin/ldconfig -f /etc/ld.so.conf -C /etc/ld.so.cache "$@"
-   '';
-   etcProfile = writeText "profile" ''
-     export PS1='${name}-chrootenv:\u@\h:\w\$ '
+This drops the update script as the source of info still returns version 8.0.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186346
+base-commit: fec8b61321a6597d0a9f93468970e6d2cdb896f9
