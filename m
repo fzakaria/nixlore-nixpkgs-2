@@ -1,15 +1,15 @@
-From: "m1-s" <m1-s@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 8.6.0 -> 8.8.0
-Date: Fri, 12 Aug 2022 08:21:51 +0000
-Message-ID: <181856.c1212856459@nixpkgs.nixlore.dev>
-In-Reply-To: <181856@nixpkgs.nixlore.dev>
-References: <181856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-decoder: init at 0.3.1
+Date: Fri, 12 Aug 2022 09:44:07 +0000
+Message-ID: <181560.closed.1660297447@nixpkgs.nixlore.dev>
+In-Reply-To: <181560@nixpkgs.nixlore.dev>
+References: <181560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181856#issuecomment-1212856459
-X-GitHub-Login: m1-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181560
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@evanjs Anything missing to get this merged?
+Closed without merging.
