@@ -1,39 +1,68 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discourse.plugins.discourse-bbcode-color: init
-Date: Fri, 12 Aug 2022 20:06:16 +0000
-Message-ID: <186331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discourse.plugins.discourse-bbcode-color: init
+Date: Fri, 12 Aug 2022 20:06:17 +0000
+Message-ID: <186331.patch.3d332125a4eb@nixpkgs.nixlore.dev>
+In-Reply-To: <186331@nixpkgs.nixlore.dev>
+References: <186331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186331/commits/3d332125a4ebdcbf0c9b6d3cf76203d8eee6bd64
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186331
-base-commit: 541a3ca27c9a8220b46f4feb7dd8e94336a77f42
+ .../web-apps/discourse/plugins/all-plugins.nix  |  1 +
+ .../plugins/discourse-bbcode-color/default.nix  | 17 +++++++++++++++++
+ pkgs/servers/web-apps/discourse/update.py       |  1 +
+ 3 files changed, 19 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-bbcode-color/default.nix
+
+diff --git a/pkgs/servers/web-apps/discourse/plugins/all-plugins.nix b/pkgs/servers/web-apps/discourse/plugins/all-plugins.nix
+index e36f1416456a..7279f1d419b0 100644
+--- a/pkgs/servers/web-apps/discourse/plugins/all-plugins.nix
++++ b/pkgs/servers/web-apps/discourse/plugins/all-plugins.nix
+@@ -4,6 +4,7 @@ let
+ in
+ {
+   discourse-assign = callPackage ./discourse-assign {};
++  discourse-bbcode-color = callPackage ./discourse-bbcode-color {};
+   discourse-calendar = callPackage ./discourse-calendar {};
+   discourse-canned-replies = callPackage ./discourse-canned-replies {};
+   discourse-chat-integration = callPackage ./discourse-chat-integration {};
+diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-bbcode-color/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-bbcode-color/default.nix
+new file mode 100644
+index 000000000000..43f7849bc8a7
+--- /dev/null
++++ b/pkgs/servers/web-apps/discourse/plugins/discourse-bbcode-color/default.nix
+@@ -0,0 +1,17 @@
++{ lib, mkDiscoursePlugin, fetchFromGitHub }:
++
++mkDiscoursePlugin {
++  name = "discourse-bbcode-color";
++  src = fetchFromGitHub {
++    owner = "discourse";
++    repo = "discourse-bbcode-color";
++    rev = "e58c38930122772aef15738676683f7d7ff68411";
++    sha256 = "sha256-/uHJ9HMXx7YMYsAc3t/s//ucI8I9Wh3wtC/dQCbtbGU=";
++  };
++  meta = with lib; {
++    homepage = "https://github.com/discourse/discourse-bbcode-color";
++    maintainers = with maintainers; [ ryantm ];
++    license = licenses.mit;
++    description = "Support BBCode color tags.";
++  };
++}
+diff --git a/pkgs/servers/web-apps/discourse/update.py b/pkgs/servers/web-apps/discourse/update.py
+index 64f374bad703..a245e1cebc7d 100755
+--- a/pkgs/servers/web-apps/discourse/update.py
++++ b/pkgs/servers/web-apps/discourse/update.py
+@@ -283,6 +283,7 @@ def update_plugins():
+     """Update plugins to their latest revision."""
+     plugins = [
+         {'name': 'discourse-assign'},
++        {'name': 'discourse-bbcode-color'},
+         {'name': 'discourse-calendar'},
+         {'name': 'discourse-canned-replies'},
+         {'name': 'discourse-chat-integration'},
