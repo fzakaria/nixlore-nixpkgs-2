@@ -1,72 +1,41 @@
-From: "Gauvain 'GovanifY' Roussel-Tarbouriech" <gauvain@govanify.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komga: init at 0.157.0
-Date: Fri, 12 Aug 2022 15:47:34 +0000
-Message-ID: <186309.patch.42b53d169e74@nixpkgs.nixlore.dev>
-In-Reply-To: <186309@nixpkgs.nixlore.dev>
-References: <186309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/test/systemd-machinectl: Add auto-start test
+Date: Fri, 12 Aug 2022 15:48:53 +0000
+Message-ID: <186310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186309/commits/42b53d169e74cbd4ede9258ce139d86830e33f89
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186310
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/komga/default.nix  | 33 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/servers/komga/default.nix
+###### Description of changes
 
-diff --git a/pkgs/servers/komga/default.nix b/pkgs/servers/komga/default.nix
-new file mode 100644
-index 000000000000..fb8e3fd55acc
---- /dev/null
-+++ b/pkgs/servers/komga/default.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+, makeWrapper
-+, jdk11_headless
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "komga";
-+  version = "0.157.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/gotson/${pname}/releases/download/v${version}/${pname}-${version}.jar";
-+    sha256 = "sha256-PkQL61fKplt6h1jcFCIMER+ZfzowDP466dR1AaDHw5Q=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  buildCommand = ''
-+    makeWrapper ${jdk11_headless}/bin/java $out/bin/komga --add-flags "-jar $src"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Free and open source comics/mangas server";
-+    homepage = "https://komga.org/";
-+    license = licenses.mit;
-+    platforms = jdk11_headless.meta.platforms;
-+    maintainers = with maintainers; [ govanify ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8f835549d706..15b246310796 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4085,6 +4085,8 @@ with pkgs;
- 
-   klog = qt5.callPackage ../applications/radio/klog { };
- 
-+  komga = callPackage ../servers/komga { };
-+
-   krapslog = callPackage ../tools/misc/krapslog { };
- 
-   krelay = callPackage ../applications/networking/cluster/krelay { };
+Add test for auto-start a nspawn container.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186310
+base-commit: 163faec184f89c13027114b288c82666376f20ab
