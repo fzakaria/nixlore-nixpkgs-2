@@ -1,36 +1,15 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.CpanelJSONXS: 4.25 -> 4.31
-Date: Fri, 12 Aug 2022 00:30:46 +0000
-Message-ID: <186207.patch.79f71f0c7093@nixpkgs.nixlore.dev>
-In-Reply-To: <186207@nixpkgs.nixlore.dev>
-References: <186207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-stage-1: unify initrd fstab generation logic with system fstab
+Date: Fri, 12 Aug 2022 00:31:00 +0000
+Message-ID: <186163.c1212618093@nixpkgs.nixlore.dev>
+In-Reply-To: <186163@nixpkgs.nixlore.dev>
+References: <186163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186207/commits/79f71f0c7093a90eddfeabf094bb9d9aa62bae62
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186163#issuecomment-1212618093
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8397186a8527..360d93ea049f 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -4178,10 +4178,10 @@ let
- 
-   CpanelJSONXS = buildPerlPackage {
-     pname = "Cpanel-JSON-XS";
--    version = "4.25";
-+    version = "4.31";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.25.tar.gz";
--      sha256 = "061940vyj9y3rzwq47z2a3f5i5rfpa90ccz7fgz228zr7njkvfpr";
-+      url = "mirror://cpan/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.31.tar.gz";
-+      sha256 = "sha256-AqZ6zuPeJKcow5ZIaADiojVZGlQ9B5REmtOI/j1c/yk=";
-     };
-     meta = {
-       description = "CPanel fork of JSON::XS, fast and correct serializing";
+I think we can copy the complete implementation over from https://github.com/NixOS/nixpkgs/blob/6b13dd0e9e7e0097bf796394386f0e88c33b172e/nixos/modules/tasks/filesystems.nix#L280 and fix this once and for all.
