@@ -1,30 +1,30 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia-x11-beta: mark broken for linux 5.19
-Date: Fri, 12 Aug 2022 18:07:02 +0000
-Message-ID: <186321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia-x11-beta: mark broken for linux 5.19
+Date: Fri, 12 Aug 2022 18:07:03 +0000
+Message-ID: <186321.patch.074c21e2d312@nixpkgs.nixlore.dev>
+In-Reply-To: <186321@nixpkgs.nixlore.dev>
+References: <186321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186321/commits/074c21e2d312fd78553e2fe197322451cb348a60
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Mark `nvidia-x11-beta` broken for `kernel.kernelAtLeast "5.19"`.
-
-###### Things done
-
-Upstream kernel: check for `linuxPackages_latest.nvidia_x11_beta (linuxKernel.packages.linux_5_19.nvidia_x11_beta)` in [this comment](https://github.com/NixOS/nixpkgs/pull/186129#issuecomment-1213350686).
-
-Zen's kernels: check for `linuxPackages_zen.nvidia_x11_beta (linuxKernel.packages.linux_zen.nvidia_x11_beta)` in [this comment](https://github.com/NixOS/nixpkgs/pull/186266#issuecomment-1213068737).
-
-Xanmod: check for `linuxPackages_xanmod_latest.nvidia_x11_beta` in [this comment](https://github.com/NixOS/nixpkgs/pull/183994#issuecomment-1202836376)
-
------
-For some reason, I'm unable to mark @Kiskae for reviewing this...
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186321
-base-commit: 10b8ec9dd16200ac6dc5ce27ba5a4ada3c8c1eca
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index 9144c38e2a44..00bb005f636a 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -34,6 +34,7 @@ rec {
+     openSha256 = "sha256-1bAr5dWZ4jnY3Uo2JaEz/rhw2HuW9LZ5bACmA1VG068=";
+     settingsSha256 = "sha256-j47LtP6FNTPfiXFh9KwXX8vZOQzlytA30ZfW9N5F2PY=";
+     persistencedSha256 = "sha256-hULBy0wnVpLH8I0L6O9/HfgvJURtE2whpXOgN/vb3Wo=";
++    broken = kernel.kernelAtLeast "5.19"; # Added at 2022-08-12
+   };
+ 
+   # Vulkan developer beta driver
