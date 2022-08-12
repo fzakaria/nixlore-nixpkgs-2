@@ -1,36 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwpe-fdo: 1.12.0 -> 1.12.1
-Date: Fri, 12 Aug 2022 04:42:20 +0000
-Message-ID: <186230.patch.795e4d674fe1@nixpkgs.nixlore.dev>
-In-Reply-To: <186230@nixpkgs.nixlore.dev>
-References: <186230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memray: init at 1.2.0
+Date: Fri, 12 Aug 2022 04:44:36 +0000
+Message-ID: <186184.rc944109160@nixpkgs.nixlore.dev>
+In-Reply-To: <186184.patch.b6a68f8f42c4@nixpkgs.nixlore.dev>
+References: <186184@nixpkgs.nixlore.dev> <186184.patch.b6a68f8f42c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186230/commits/795e4d674fe15411f2ce236084e3ba985f510440
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186184#discussion_r944109160
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libwpe/fdo.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/memray/default.nix b/pkgs/development/tools/memray/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  ];
+> +
+> +  disabledTestPaths = [
+> +    # Very time-consuming and some tests fails (performance-related?)
+> +    "tests/integration/test_main.py"
+> +  ];
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/development/libraries/libwpe/fdo.nix b/pkgs/development/libraries/libwpe/fdo.nix
-index df6a57d2d7f7..736b408323dd 100644
---- a/pkgs/development/libraries/libwpe/fdo.nix
-+++ b/pkgs/development/libraries/libwpe/fdo.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wpebackend-fdo";
--  version = "1.12.0";
-+  version = "1.12.1";
- 
-   src = fetchurl {
-     url = "https://wpewebkit.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "sha256-YjnJwVUjQQeY1mMV3mtJFxKrMACboYDz4N0HbZsAdKw=";
-+    sha256 = "sha256-RaqDPETsKS8x+pQ7AbjMdeVOtiOte6amb8LxGP5p5ik=";
-   };
- 
-   depsBuildBuild = [
+```suggestion
+  meta = with lib; {
+    platforms = platforms.linux;
+```
+```
+       > Executing setuptoolsBuildPhase
+       > Traceback (most recent call last):
+       >   File "/private/tmp/nix-build-memray-1.2.0.drv-0/source/nix_run_setup", line 8, in <module>
+       >     exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+       >   File "setup.py", line 225, in <module>
+       >     raise RuntimeError("memray only supports Linux platforms")
+       > RuntimeError: memray only supports Linux platforms
+```
