@@ -1,27 +1,19 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Dolibarr
-Date: Fri, 12 Aug 2022 17:45:05 +0000
-Message-ID: <185258.rc944681308@nixpkgs.nixlore.dev>
-In-Reply-To: <185258.rc944619847@nixpkgs.nixlore.dev>
-References: <185258@nixpkgs.nixlore.dev> <185258.rc944619847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dafny: 2.3.0 -> 3.7.3
+Date: Fri, 12 Aug 2022 18:15:23 +0000
+Message-ID: <185327.c1213385351@nixpkgs.nixlore.dev>
+In-Reply-To: <185327@nixpkgs.nixlore.dev>
+References: <185327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185258#discussion_r944681308
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185327#issuecomment-1213385351
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/dolibarr/default.nix b/nixos/modules/services/web-apps/dolibarr/default.nix
-> @@ -0,0 +1,237 @@
-> [...]
-> +        $dolibarr_nocsrfcheck='0';
-> +        $dolibarr_main_instance_unique_id='${uniqueIdPlaceholder}';
-> +        $dolibarr_mailing_limit_sendbyweb='0';
-> +        $dolibarr_main_distrib='standard';
-> +      '';
-> +    in stringAfter [ "etc" "groups" "users" ] ''
-> +      # Setup folders in /var/lib/${app}/documents
-> +      mkdir -p /var/lib/${app}/documents/{mycompany,medias,users,facture,propale,ficheinter,produit,doctemplates}
+Hi! Thanks for taking the time to include this fix in `buildDotnetModule`, fixing this for future packages definitely seems like the best move.
 
-This is a fresh install and I'm sure it wasn't influenced by the LANG env var.
+Seeing how it breaks/doesn't do anything for packages that do not include a `dotnet tool`, I think it would be best to guard it behind a flag, something like `restoreDotnetTool` perhaps? I think it makes the most sense for it to be disabled by default, since (as far as i know) it's not extremely common for packages to use `dotnet tool` functionality.
+
+Also, looking at the commit in this PR making the addition to `buildDotnetModule` also includes lockfile regeneration of unrelated packages, I think those should be done in a seperate commit (if they're required at all).
