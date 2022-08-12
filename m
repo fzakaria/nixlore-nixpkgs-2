@@ -1,76 +1,155 @@
 From: "Eric Wolf" <ericwolf42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] timescaledb-toolkit: init at 1.14.0
-Date: Fri, 12 Aug 2022 12:11:42 +0000
-Message-ID: <186276.patch.4e189d769bdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] cargo-pgx/timescaledb_toolkit: add nixos test
+Date: Fri, 12 Aug 2022 12:11:43 +0000
+Message-ID: <186276.patch.9dc7a05a85a0@nixpkgs.nixlore.dev>
 In-Reply-To: <186276@nixpkgs.nixlore.dev>
 References: <186276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186276/commits/4e189d769bdfb7a220da5cd98413d63d5768489a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186276/commits/9dc7a05a85a0b051d208f41ddca0f6cdb6e6ff06
 X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../postgresql/ext/timescaledb_toolkit.nix    | 37 +++++++++++++++++++
- pkgs/servers/sql/postgresql/packages.nix      |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/timescaledb.nix                   | 93 +++++++++++++++++++
+ .../postgresql/ext/timescaledb_toolkit.nix    |  5 +
+ 3 files changed, 99 insertions(+)
+ create mode 100644 nixos/tests/timescaledb.nix
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index ced2687ed9a4..27754555432f 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -683,6 +683,7 @@ in {
+   terminal-emulators = handleTest ./terminal-emulators.nix {};
+   tiddlywiki = handleTest ./tiddlywiki.nix {};
+   tigervnc = handleTest ./tigervnc.nix {};
++  timescaledb = handleTest ./timescaledb.nix {};
+   timezone = handleTest ./timezone.nix {};
+   tinc = handleTest ./tinc {};
+   tinydns = handleTest ./tinydns.nix {};
+diff --git a/nixos/tests/timescaledb.nix b/nixos/tests/timescaledb.nix
 new file mode 100644
-index 000000000000..cec42a53a383
+index 000000000000..00a7f9af09fb
 --- /dev/null
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, fetchFromGitHub
-+, buildPgxExtension
-+, postgresql
-+, stdenv
++++ b/nixos/tests/timescaledb.nix
+@@ -0,0 +1,93 @@
++# mostly copied from ./postgresql.nix as it seemed unapproriate to
++# test additional extensions for postgresql there.
++
++{ system ? builtins.currentSystem
++, config ? { }
++, pkgs ? import ../.. { inherit system config; }
 +}:
 +
-+buildPgxExtension rec {
-+  inherit postgresql;
++with import ../lib/testing-python.nix { inherit system pkgs; };
++with pkgs.lib;
 +
-+  pname = "timescaledb_toolkit";
-+  version = "1.14.0";
++let
++  postgresql-versions = import ../../pkgs/servers/sql/postgresql pkgs;
++  test-sql = pkgs.writeText "postgresql-test" ''
++    CREATE EXTENSION timescaledb;
++    CREATE EXTENSION timescaledb_toolkit;
 +
-+  src = fetchFromGitHub {
-+    owner = "timescale";
-+    repo = "timescaledb-toolkit";
-+    rev = version;
-+    sha256 = "sha256-ADmYALsCzZGqTX0XSkCif7ndvXwa8nEqddQpty4hbZ0=";
++    CREATE TABLE sth (
++      time TIMESTAMPTZ NOT NULL,
++      value DOUBLE PRECISION
++    );
++
++    SELECT create_hypertable('sth', 'time');
++
++    INSERT INTO sth (time, value) VALUES
++    ('2003-04-12 04:05:06 America/New_York', 1.0),
++    ('2003-04-12 04:05:07 America/New_York', 2.0),
++    ('2003-04-12 04:05:08 America/New_York', 3.0),
++    ('2003-04-12 04:05:09 America/New_York', 4.0),
++    ('2003-04-12 04:05:10 America/New_York', 5.0)
++    ;
++
++    WITH t AS (
++      SELECT
++        time_bucket('1 day'::interval, time) AS dt,
++        stats_agg(value) AS stats
++      FROM sth
++      GROUP BY time_bucket('1 day'::interval, time)
++    )
++    SELECT
++      average(stats)
++    FROM t;
++  '';
++  make-postgresql-test = postgresql-name: postgresql-package: makeTest {
++    name = postgresql-name;
++    meta = with pkgs.lib.maintainers; {
++      maintainers = [ typetetris ];
++    };
++
++    nodes.machine = { ... }:
++      {
++        services.postgresql = {
++          enable = true;
++          package = postgresql-package;
++          extraPlugins = with postgresql-package.pkgs; [
++            timescaledb
++            timescaledb_toolkit
++          ];
++          settings = { shared_preload_libraries = "timescaledb, timescaledb_toolkit"; };
++        };
++      };
++
++    testScript = ''
++      def check_count(statement, lines):
++          return 'test $(sudo -u postgres psql postgres -tAc "{}"|wc -l) -eq {}'.format(
++              statement, lines
++          )
++
++
++      machine.start()
++      machine.wait_for_unit("postgresql")
++
++      with subtest("Postgresql with extensions timescaledb and timescaledb_toolkit is available just after unit start"):
++          machine.succeed(
++              "sudo -u postgres psql -f ${test-sql}"
++          )
++
++      machine.fail(check_count("SELECT * FROM sth;", 3))
++      machine.succeed(check_count("SELECT * FROM sth;", 5))
++      machine.fail(check_count("SELECT * FROM sth;", 4))
++
++      machine.shutdown()
++    '';
++
++  };
++  applicablePostgresqlVersions = filterAttrs (_: value: versionAtLeast value.version "12") postgresql-versions;
++in
++mapAttrs'
++  (name: package: {
++    inherit name;
++    value = make-postgresql-test name package;
++  })
++  applicablePostgresqlVersions
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
+index cec42a53a383..d672928cd3d6 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
+@@ -3,6 +3,7 @@
+ , buildPgxExtension
+ , postgresql
+ , stdenv
++, nixosTests
+ }:
+ 
+ buildPgxExtension rec {
+@@ -21,6 +22,10 @@ buildPgxExtension rec {
+   cargoSha256 = "sha256-ukjJ11LmfG+k8D20rj68i43gOWUN80nf3hIAjUWXihI=";
+   buildAndTestSubdir = "extension";
+ 
++  passthru.tests = {
++    timescaledb_toolkit = nixosTests.timescaledb;
 +  };
 +
-+  cargoSha256 = "sha256-ukjJ11LmfG+k8D20rj68i43gOWUN80nf3hIAjUWXihI=";
-+  buildAndTestSubdir = "extension";
-+
-+  # tests take really long
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Provide additional tools to ease all things analytic when using TimescaleDB";
-+    homepage = "https://github.com/timescale/timescaledb-toolkit";
-+    maintainers = with maintainers; [ typetetris ];
-+    platforms = postgresql.meta.platforms;
-+    license = licenses.asl20;
-+
-+    # as it needs to be used with timescaledb, simply use the condition from there
-+    broken = versionOlder postgresql.version "12";
-+  };
-+}
-diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
-index 2bf9db061a91..b6fc6480aecb 100644
---- a/pkgs/servers/sql/postgresql/packages.nix
-+++ b/pkgs/servers/sql/postgresql/packages.nix
-@@ -56,6 +56,8 @@ self: super: {
+   # tests take really long
+   doCheck = false;
  
-     timescaledb = super.callPackage ./ext/timescaledb.nix { };
- 
-+    timescaledb_toolkit = super.callPackage ./ext/timescaledb_toolkit.nix { };
-+
-     tsearch_extras = super.callPackage ./ext/tsearch_extras.nix { };
- 
-     tds_fdw = super.callPackage ./ext/tds_fdw.nix { };
