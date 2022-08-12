@@ -1,31 +1,18 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.s3fs: unbreak on aarch64-linux
-Date: Fri, 12 Aug 2022 09:05:47 +0000
-Message-ID: <186248.patch.17cfbb2e32ad@nixpkgs.nixlore.dev>
-In-Reply-To: <186248@nixpkgs.nixlore.dev>
-References: <186248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scalapack: add darwin support
+Date: Fri, 12 Aug 2022 09:10:53 +0000
+Message-ID: <186209.c1212898127@nixpkgs.nixlore.dev>
+In-Reply-To: <186209@nixpkgs.nixlore.dev>
+References: <186209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186248/commits/17cfbb2e32ad13e9bcfd08b50e32a1b34d3f76c2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186209#issuecomment-1212898127
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/s3fs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Latest push skips tests on x86 darwin.
 
-diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
-index 18332b234154..bb4d5828284f 100644
---- a/pkgs/development/python-modules/s3fs/default.nix
-+++ b/pkgs/development/python-modules/s3fs/default.nix
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
-+    broken = stdenv.isDarwin;
-     homepage = "https://github.com/dask/s3fs/";
-     description = "A Pythonic file interface for S3";
-     license = licenses.bsd3;
+From my experience, it is not a good idea to skip broken tests in `scalapack` (or to skip them all together). Sure, it builds fine if you disable the broken tests, but the functions that these disabled tests cover are probably dysfunctional in the given setting.
+Your final program that uses `scalapack` and that makes use of the broken function will most likely crash (in my experience).
