@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udns: fix darwin build
-Date: Fri, 12 Aug 2022 09:15:04 +0000
-Message-ID: <186216.merged.1660295704@nixpkgs.nixlore.dev>
-In-Reply-To: <186216@nixpkgs.nixlore.dev>
-References: <186216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.prisma: 4.1.1 -> 4.2.1
+Date: Fri, 12 Aug 2022 09:15:08 +0000
+Message-ID: <186242.c1212902038@nixpkgs.nixlore.dev>
+In-Reply-To: <186242@nixpkgs.nixlore.dev>
+References: <186242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186216
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186242#issuecomment-1212902038
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4860ff19f586826117d1f1a2b1ccf018fa547bb2.
+Result of `nixpkgs-review pr 186242` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- prisma-engines
