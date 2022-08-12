@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexoptix-app: 5.11.0 -> 5.12.1
-Date: Fri, 12 Aug 2022 13:11:00 +0000
-Message-ID: <186284.rc944447848@nixpkgs.nixlore.dev>
-In-Reply-To: <186284.patch.c44293e9da1e@nixpkgs.nixlore.dev>
-References: <186284@nixpkgs.nixlore.dev> <186284.patch.c44293e9da1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gemstash: init module
+Date: Fri, 12 Aug 2022 13:12:09 +0000
+Message-ID: <186076.c1213095990@nixpkgs.nixlore.dev>
+In-Reply-To: <186076@nixpkgs.nixlore.dev>
+References: <186076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186284#discussion_r944447848
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186076#issuecomment-1213095990
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/flexoptix-app/default.nix b/pkgs/tools/misc/flexoptix-app/default.nix
-> @@ -1,12 +1,12 @@
->  { lib, appimageTools, fetchurl, nodePackages }: let
->    pname = "flexoptix-app";
-> -  version = "5.11.0";
-> +  version = "5.12.1";
->    name = "${pname}-${version}";
-
-That looks only slightly redundant.
+CC @fabaff please?
