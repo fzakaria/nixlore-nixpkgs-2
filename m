@@ -1,12 +1,12 @@
 From: "MGenerowicz" <MGenerowicz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ledger-live-desktop: 2.45.0 -> 2.45.1
-Date: Fri, 12 Aug 2022 10:44:05 +0000
-Message-ID: <186257.rc944340969@nixpkgs.nixlore.dev>
+Date: Fri, 12 Aug 2022 10:45:33 +0000
+Message-ID: <186257.rc944342335@nixpkgs.nixlore.dev>
 In-Reply-To: <186257.rc944337692@nixpkgs.nixlore.dev>
 References: <186257@nixpkgs.nixlore.dev> <186257.rc944337692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186257#discussion_r944340969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186257#discussion_r944342335
 X-GitHub-Login: MGenerowicz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-jw4ocBtyxhPhI2GnhL9tbduY4iIQK53vUHB64qSGXKI=";
 > +    hash = "sha256-294a7b65067e4c78e2a0e49edc0e34663fb93ad796c44bfe76749b4d433ca8c1=";
 
-how can i make sure i get the base64 encoded has, so i know for next time
+++ i will use the correct naming next time, Apologies for the inconvenience.
+
+I am new to this and just trying to help and learn at the same time
