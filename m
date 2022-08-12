@@ -1,41 +1,86 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] _1password-gui: 8.7.3 -> 8.8.0
-Date: Fri, 12 Aug 2022 21:48:19 +0000
-Message-ID: <186346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] _1password-gui: 8.7.3 -> 8.8.0
+Date: Fri, 12 Aug 2022 21:48:20 +0000
+Message-ID: <186346.patch.dea432cab0ba@nixpkgs.nixlore.dev>
+In-Reply-To: <186346@nixpkgs.nixlore.dev>
+References: <186346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186346/commits/dea432cab0bafe234ae83382f79703d3f4714225
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This drops the update script as the source of info still returns version 8.0.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186346
-base-commit: fec8b61321a6597d0a9f93468970e6d2cdb896f9
+ .../misc/1password-gui/default.nix            | 23 +++++++++++--------
+ .../applications/misc/1password-gui/update.sh |  5 ----
+ 2 files changed, 14 insertions(+), 14 deletions(-)
+ delete mode 100755 pkgs/applications/misc/1password-gui/update.sh
+
+diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
+index 0bae8412b247..9a09cb10f62c 100644
+--- a/pkgs/applications/misc/1password-gui/default.nix
++++ b/pkgs/applications/misc/1password-gui/default.nix
+@@ -23,8 +23,8 @@
+ , libxcb
+ , libxkbcommon
+ , libxshmfence
+-, libappindicator-gtk3
+ , libGL
++, libappindicator-gtk3
+ , mesa
+ , nspr
+ , nss
+@@ -44,12 +44,19 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "1password";
+-  version = "8.7.3";
++  version = "8.8.0";
+ 
+-  src = fetchurl {
+-    url = "https://downloads.1password.com/linux/tar/stable/x86_64/1password-${version}.x64.tar.gz";
+-    sha256 = "sha256-1JMSUKbeqcyz5SJLrPD9kaqSlPI0pZVMXFjRuMIvwqo=";
+-  };
++  src =
++    if stdenv.hostPlatform.isAarch64 then
++      fetchurl {
++        url = "https://downloads.1password.com/linux/tar/stable/aarch64/1password-${version}.arm64.tar.gz";
++        sha256 = "01swx12nqqh9i3191ibc8gv92k4dzsk1qpikg053qhn1zh2ag1dd";
++      }
++    else
++      fetchurl {
++        url = "https://downloads.1password.com/linux/tar/stable/x86_64/1password-${version}.x64.tar.gz";
++        sha256 = "1rcvxxcz2q7kgf6qbcjnjhysnx9z81hvl0jfv0nkp0p1w8bf1h66";
++      };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+@@ -126,14 +133,12 @@ in stdenv.mkDerivation rec {
+       runHook postInstall
+     '';
+ 
+-  passthru.updateScript = ./update.sh;
+-
+   meta = with lib; {
+     description = "Multi-platform password manager";
+     homepage = "https://1password.com/";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+     maintainers = with maintainers; [ timstott savannidgerinel maxeaubrey sebtm ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
+   };
+ }
+diff --git a/pkgs/applications/misc/1password-gui/update.sh b/pkgs/applications/misc/1password-gui/update.sh
+deleted file mode 100755
+index 8ebdaca71173..000000000000
+--- a/pkgs/applications/misc/1password-gui/update.sh
++++ /dev/null
+@@ -1,5 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl gnused common-updater-scripts
+-
+-version="$(curl -sL https://onepassword.s3.amazonaws.com/linux/debian/dists/edge/main/binary-amd64/Packages | sed -r -n 's/^Version: (.*)/\1/p' | head -n1)"
+-update-source-version _1password-gui "$version"
