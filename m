@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sphinx-fortran: init at unstable-2022-03-02
-Date: Thu, 11 Aug 2022 20:42:17 +0000
-Message-ID: <181271.merged.1660250537@nixpkgs.nixlore.dev>
-In-Reply-To: <181271@nixpkgs.nixlore.dev>
-References: <181271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs-cluster: 1.0.1 -> 1.0.2
+Date: Fri, 12 Aug 2022 01:56:58 +0000
+Message-ID: <181382.c1212656333@nixpkgs.nixlore.dev>
+In-Reply-To: <181382@nixpkgs.nixlore.dev>
+References: <181382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181271
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181382#issuecomment-1212656333
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b7566cdd7f64b850fae7b32a41e2a67e2bb847d.
+@ofborg build ipfs-cluster
