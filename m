@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mt32emu-{smf2wav,qt}: update
+Subject: Re: [PATCH 0/3] open-watcom-*: bump v2, improve bin meta, passthru.prettyName for wrapper
 Date: Fri, 12 Aug 2022 21:21:43 +0000
-Message-ID: <184841.c1213529657@nixpkgs.nixlore.dev>
-In-Reply-To: <184841@nixpkgs.nixlore.dev>
-References: <184841@nixpkgs.nixlore.dev>
+Message-ID: <185026.c1213529662@nixpkgs.nixlore.dev>
+In-Reply-To: <185026@nixpkgs.nixlore.dev>
+References: <185026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184841#issuecomment-1213529657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185026#issuecomment-1213529662
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
