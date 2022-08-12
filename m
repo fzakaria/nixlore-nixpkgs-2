@@ -1,41 +1,72 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.amarna: init at 0.1.2
-Date: Fri, 12 Aug 2022 15:32:49 +0000
-Message-ID: <186305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.amarna: init at 0.1.2
+Date: Fri, 12 Aug 2022 15:32:50 +0000
+Message-ID: <186305.patch.f9d47f6c6bc9@nixpkgs.nixlore.dev>
+In-Reply-To: <186305@nixpkgs.nixlore.dev>
+References: <186305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186305/commits/f9d47f6c6bc984a18a883d5cb08a20d3b519602b
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is a static analyzer and linter for https://www.cairo-lang.org/.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186305
-base-commit: 45b7e6e04e4655486599a216529faf32860cf671
+ .../python-modules/amarna/default.nix         | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/amarna/default.nix
+
+diff --git a/pkgs/development/python-modules/amarna/default.nix b/pkgs/development/python-modules/amarna/default.nix
+new file mode 100644
+index 000000000000..617afec140eb
+--- /dev/null
++++ b/pkgs/development/python-modules/amarna/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, lark
++, pydot
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "amarna";
++  version = "0.1.2";
++
++  src = fetchFromGitHub {
++    owner = "crytic";
++    repo = "amarna";
++    rev = "v${version}";
++    sha256 = "sha256-ohR6VJFIvUCMkppqdCV/kJwEmh1fP0QhfQfNu3RoMeU=";
++  };
++
++  propagatedBuildInputs = [
++    lark
++    pydot
++  ];
++  checkInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "amarna" ];
++
++  meta = with lib; {
++    description = "Amarna is a static-analyzer and linter for the Cairo programming language.";
++    homepage = "https://github.com/crytic/amarna";
++    license = licenses.agpl3;
++    maintainers = with maintainers; [ raitobezarius ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 497940bfaa33..480dc4e0627d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -489,6 +489,8 @@ in {
+ 
+   altair = callPackage ../development/python-modules/altair { };
+ 
++  amarna = callPackage ../development/python-modules/amarna { };
++
+   amazon-ion = callPackage ../development/python-modules/amazon-ion { };
+ 
+   amazon_kclpy = callPackage ../development/python-modules/amazon_kclpy { };
