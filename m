@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flexoptix-app: 5.11.0 -> 5.12.1
-Date: Fri, 12 Aug 2022 14:33:00 +0000
-Message-ID: <186284.rc944527535@nixpkgs.nixlore.dev>
+Date: Fri, 12 Aug 2022 14:54:43 +0000
+Message-ID: <186284.rc944548948@nixpkgs.nixlore.dev>
 In-Reply-To: <186284.rc944447848@nixpkgs.nixlore.dev>
 References: <186284@nixpkgs.nixlore.dev> <186284.rc944447848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186284#discussion_r944527535
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186284#discussion_r944548948
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = "5.12.1";
 >    name = "${pname}-${version}";
 
-Hrm. The `name` attribute is already exactly that concat, but it is not available within the derivation?
+Removed it as all appimage things now also take `pname`
