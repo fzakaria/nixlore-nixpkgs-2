@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabref: add GSettings schemas path
-Date: Fri, 12 Aug 2022 07:25:30 +0000
-Message-ID: <185019.c1212810482@nixpkgs.nixlore.dev>
-In-Reply-To: <185019@nixpkgs.nixlore.dev>
-References: <185019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] jitsi: update
+Date: Fri, 12 Aug 2022 13:23:05 +0000
+Message-ID: <185033.c1213105702@nixpkgs.nixlore.dev>
+In-Reply-To: <185033@nixpkgs.nixlore.dev>
+References: <185033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185019#issuecomment-1212810482
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185033#issuecomment-1213105702
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1087
+There were new releases yesterday (thanks for the notice, @cleeyv). I updated the branch to now refer to those versions.
+The update script for jitsi-videobridge was broken again for this update, so I switched from numeric sort to version sort, which should hopefully continue working in the future.
