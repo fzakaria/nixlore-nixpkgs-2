@@ -1,29 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.asgi-csrf: Enable more tests
-Date: Fri, 12 Aug 2022 10:36:51 +0000
-Message-ID: <186082.rc944336225@nixpkgs.nixlore.dev>
-In-Reply-To: <186082.patch.1fd4618e6186@nixpkgs.nixlore.dev>
-References: <186082@nixpkgs.nixlore.dev> <186082.patch.1fd4618e6186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libadwaita: 1.1.3 -> 1.1.4
+Date: Fri, 12 Aug 2022 10:38:05 +0000
+Message-ID: <186107.merged.1660300685@nixpkgs.nixlore.dev>
+In-Reply-To: <186107@nixpkgs.nixlore.dev>
+References: <186107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186082#discussion_r944336225
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186107
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asgi-lifespan/default.nix b/pkgs/development/python-modules/asgi-lifespan/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    # Remove coverage tests
-> +    sed -i '21,24d' setup.cfg
-> +  '';
-> +
-> +  propagatedBuildInputs = [
-> +    sniffio
-
-     install_requires=["sniffio", "async_exit_stack; python_version < '3.7'"],
-
-Either disable the package on 3.7 or provide async_exit_stack.
+Merged into master as 10d25b1aa9690631db288de8139476def729b5fc.
