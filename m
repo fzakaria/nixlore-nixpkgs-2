@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.automat: don't depend on m2r
-Date: Fri, 12 Aug 2022 00:10:46 +0000
-Message-ID: <186198.c1212608204@nixpkgs.nixlore.dev>
-In-Reply-To: <186198@nixpkgs.nixlore.dev>
-References: <186198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django-storages: 1.13 -> 1.13.1
+Date: Fri, 12 Aug 2022 00:10:49 +0000
+Message-ID: <186195.merged.1660263049@nixpkgs.nixlore.dev>
+In-Reply-To: <186195@nixpkgs.nixlore.dev>
+References: <186195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186198#issuecomment-1212608204
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186195
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-186198-to-release-22.05 origin/release-22.05
-cd .worktree/backport-186198-to-release-22.05
-git checkout -b backport-186198-to-release-22.05
-ancref=$(git merge-base 4957755660e49e392b5da64ce04ab5e61865f2ee d3462c92f9e8bd09c03ed9620bcfb2ccef62ee3b)
-git cherry-pick -x $ancref..d3462c92f9e8bd09c03ed9620bcfb2ccef62ee3b
-```
+Merged into master as f21380675f2c6ee537d347f66e52ccd380f3727e.
