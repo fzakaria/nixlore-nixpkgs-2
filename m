@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs-cluster: 1.0.1 -> 1.0.2
-Date: Fri, 12 Aug 2022 01:56:58 +0000
-Message-ID: <181382.c1212656333@nixpkgs.nixlore.dev>
-In-Reply-To: <181382@nixpkgs.nixlore.dev>
-References: <181382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/aesmd: add qcnl config
+Date: Fri, 12 Aug 2022 07:12:12 +0000
+Message-ID: <181347.r1070682001@nixpkgs.nixlore.dev>
+In-Reply-To: <181347@nixpkgs.nixlore.dev>
+References: <181347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181382#issuecomment-1212656333
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181347#pullrequestreview-1070682001
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ipfs-cluster
+Approved.
+
+Thanks for working on this!
+
+Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
