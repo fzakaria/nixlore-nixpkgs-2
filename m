@@ -1,55 +1,41 @@
-From: "wilhelmy" <wilhelmy@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3: scapy can't load libpcap
-Date: Fri, 12 Aug 2022 14:18:47 +0000
-Message-ID: <186294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yosys: 0.18 -> 0.20
+Date: Fri, 12 Aug 2022 14:22:03 +0000
+Message-ID: <186295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186294
-X-GitHub-Login: wilhelmy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186295
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Includes necessary `abc` update as well.
 
-After installing scapy and libpcap via nixpkgs, I tried to use scapy's libpcap support using a filter expression. This fails, claiming nothing provides libpcap.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-shell -p python39Packages.scapy -p libpcap --run 'sudo scapy'`
-2. `AsyncSniffer(iface="wlo1",count=200,filter="icmp6").start()`
-ERROR: Cannot set filter: libpcap is not available. Cannot compile filter !
+###### Things done
 
-### Expected behavior
-scapy starts sniffing and filtering packets.
-
-### Additional context
-I've identified the source of the problem in `lib/python3.9/site-packages/scapy/libs/winpcapy.py`, which tries to load libpcap via python's ctypes package. I've manually called the corresponding python calls from a REPL and discovered that the call to the CDLL constructor needs the full path to the library on NixOS, presumably because of different library locations in the nix store vs where it's expected on other Linux systems. Related issue: #7307
-```
->>> import ctypes, ctypes.util
->>> ctypes.util.find_library('pcap')
-'libpcap.so.1'
->>> ctypes.CDLL('libpcap.so.1')
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/nix/store/xpwwghl72bb7f48m51amvqiv1l25pa01-python3-3.9.13/lib/python3.9/ctypes/__init__.py", line 374, in __init__
-    self._handle = _dlopen(self._name, mode)
-OSError: libpcap.so.1: cannot open shared object file: No such file or directory
->>> ctypes.CDLL('/nix/store/zghjn85hhlkr81n32rqy0r5lvf96nsn8-libpcap-1.10.1/lib/libpcap.so.1')
-<CDLL '/nix/store/zghjn85hhlkr81n32rqy0r5lvf96nsn8-libpcap-1.10.1/lib/libpcap.so.1', handle 738b20 at 0x7f2eac85c8b0>
-```
-### Notify maintainers
-
-@primeos @bjornfor
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.54, NixOS, 22.05 (Quokka), 22.05.1744.07a2e6a4e31`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(mw): `"home-manager-22.05.tar.gz"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/186294
+GitHub: https://github.com/NixOS/nixpkgs/pull/186295
+base-commit: 4b7dbc98f7175e6ed843393c1013956bb0c89f82
