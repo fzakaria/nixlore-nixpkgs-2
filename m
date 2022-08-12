@@ -1,15 +1,15 @@
-From: "gdinh" <gdinh@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scalapack: add darwin support
-Date: Fri, 12 Aug 2022 09:57:19 +0000
-Message-ID: <186209.c1212937847@nixpkgs.nixlore.dev>
-In-Reply-To: <186209@nixpkgs.nixlore.dev>
-References: <186209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden: 2022.6.2 -> 2022.8.1
+Date: Fri, 12 Aug 2022 10:02:01 +0000
+Message-ID: <186233.merged.1660298521@nixpkgs.nixlore.dev>
+In-Reply-To: <186233@nixpkgs.nixlore.dev>
+References: <186233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186209#issuecomment-1212937847
-X-GitHub-Login: gdinh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186233
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked as broken on x86_64-darwin (brave souls who are ok with unpredictable behavior can still successfully build without tests using NIXPKGS_ALLOW_BROKEN=1).
+Merged into master as 30c4b8897d9eb28527ac723f4d15b0fc99658da0.
