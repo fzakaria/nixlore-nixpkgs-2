@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.pyswitchbot: 0.18.5 -> 0.18.6
-Date: Fri, 12 Aug 2022 10:21:01 +0000
-Message-ID: <186254.patch.247f65386219@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.yalexs-ble: 1.2.0 -> 1.3.1
+Date: Fri, 12 Aug 2022 10:21:02 +0000
+Message-ID: <186254.patch.2c0fb1e813ba@nixpkgs.nixlore.dev>
 In-Reply-To: <186254@nixpkgs.nixlore.dev>
 References: <186254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186254/commits/247f653862195e8617ccc0e4cae227c507f84acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186254/commits/2c0fb1e813ba07969bcd303832ed967fd8c6a399
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyswitchbot/default.nix | 4 ++--
+ pkgs/development/python-modules/yalexs-ble/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyswitchbot/default.nix b/pkgs/development/python-modules/pyswitchbot/default.nix
-index c867a7384a86..ed37b4dde36e 100644
---- a/pkgs/development/python-modules/pyswitchbot/default.nix
-+++ b/pkgs/development/python-modules/pyswitchbot/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/yalexs-ble/default.nix b/pkgs/development/python-modules/yalexs-ble/default.nix
+index 86f4a0b3a74c..992bebc66f0a 100644
+--- a/pkgs/development/python-modules/yalexs-ble/default.nix
++++ b/pkgs/development/python-modules/yalexs-ble/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "pyswitchbot";
--  version = "0.18.5";
-+  version = "0.18.6";
-   format = "setuptools";
+   pname = "yalexs-ble";
+-  version = "1.2.0";
++  version = "1.3.1";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "Danielhiversen";
-     repo = "pySwitchbot";
-     rev = "refs/tags/${version}";
--    hash = "sha256-a8o9FZ/AXy1F8QCGQ24e5+tjZnqevCU2UJYKCOY5eWI=";
-+    hash = "sha256-4mVKs3Lycb9DVdFcG1gzM4FjJiQTcV7aT/OLpBacZjU=";
+   disabled = pythonOlder "3.9";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "bdraco";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-nMz58tpV3C51h7CdwOmOm5UCq7gLlAoaM/dKheUU0m8=";
++    hash = "sha256-YBFO9DnvcFf1iXnsMW3COn2qWs9PrD3kjQDz08WU1xQ=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
