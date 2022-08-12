@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pyswitchbot: 0.18.4 -> 0.18.5, python310Packages.yalexs-ble: 1.2.0 -> 1.2.0
-Date: Fri, 12 Aug 2022 08:36:32 +0000
-Message-ID: <186244.merged.1660293392@nixpkgs.nixlore.dev>
-In-Reply-To: <186244@nixpkgs.nixlore.dev>
-References: <186244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.google-cloud-vision: 3.0.0 -> 3.1.0
+Date: Fri, 12 Aug 2022 08:37:46 +0000
+Message-ID: <186191.r1070771285@nixpkgs.nixlore.dev>
+In-Reply-To: <186191@nixpkgs.nixlore.dev>
+References: <186191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186191#pullrequestreview-1070771285
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1329612fb34c5eafddba6f46436fe1cc811e7891.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
