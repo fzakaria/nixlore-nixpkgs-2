@@ -1,37 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "enderger" <enderger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.types-redis: 4.3.13 -> 4.3.14
-Date: Fri, 12 Aug 2022 01:08:04 +0000
-Message-ID: <186211.patch.139bc51a5c1b@nixpkgs.nixlore.dev>
-In-Reply-To: <186211@nixpkgs.nixlore.dev>
-References: <186211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minetest: 5.5.1 -> 5.6.0
+Date: Fri, 12 Aug 2022 01:08:21 +0000
+Message-ID: <186160.c1212635918@nixpkgs.nixlore.dev>
+In-Reply-To: <186160@nixpkgs.nixlore.dev>
+References: <186160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186211/commits/139bc51a5c1b36244f8d5841e062db0c7a2decfe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186160#issuecomment-1212635918
+X-GitHub-Login: enderger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> failure on darwin intel
+> 
+> ```
+> CMake Error at /nix/store/j41rvaxw9c3m8ics8pwhsr4ih525f821-cmake-3.23.2/share/cmake-3.23/Modules/BundleUtilities.cmake:458 (message):
+>   otool -l failed: 1
+> 
+>   error:
+>   /nix/store/nq7dispfy6jj8m56963b5w990djs431y-cctools-binutils-darwin-949.0.1/bin/otool:
+>   can't open file: /usr/lib/libSystem.B.dylib (No such file or directory)
+> 
+> Call Stack (most recent call first):
+>   /nix/store/j41rvaxw9c3m8ics8pwhsr4ih525f821-cmake-3.23.2/share/cmake-3.23/Modules/BundleUtilities.cmake:527 (get_item_rpaths)
+>   /nix/store/j41rvaxw9c3m8ics8pwhsr4ih525f821-cmake-3.23.2/share/cmake-3.23/Modules/BundleUtilities.cmake:649 (set_bundle_key_values)
+>   /nix/store/j41rvaxw9c3m8ics8pwhsr4ih525f821-cmake-3.23.2/share/cmake-3.23/Modules/BundleUtilities.cmake:934 (get_bundle_keys)
+>   src/cmake_install.cmake:54 (fixup_bundle)
+>   cmake_install.cmake:98 (include)
+> ```
 
-diff --git a/pkgs/development/python-modules/types-redis/default.nix b/pkgs/development/python-modules/types-redis/default.nix
-index 12de448d8545..3ba879569452 100644
---- a/pkgs/development/python-modules/types-redis/default.nix
-+++ b/pkgs/development/python-modules/types-redis/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-redis";
--  version = "4.3.13";
-+  version = "4.3.14";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-uDNKlqL0MVIb+nIgWzQxKazcWmRv/PswTYChzQ3v9Ug=";
-+    sha256 = "sha256-qllV/18QuHqQIcAx6wAqVEpBoKYoAITsB1ioqBKjdcQ=";
-   };
- 
-   # Module doesn't have tests
+Looks like that's a sandboxing issue AFAIK, `libSystem` is proprietary and contains the system's `libc`.
