@@ -1,40 +1,31 @@
 From: =?utf-8?q?Tom_Houl=C3=A9?= <tom@tomhoule.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prisma-engines: 4.1.1 -> 4.2.1
-Date: Fri, 12 Aug 2022 07:16:59 +0000
-Message-ID: <186242.patch.0cbc6f2f67c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nodePackages.prisma: 4.1.1 -> 4.2.1
+Date: Fri, 12 Aug 2022 07:17:00 +0000
+Message-ID: <186242.patch.057088160934@nixpkgs.nixlore.dev>
 In-Reply-To: <186242@nixpkgs.nixlore.dev>
 References: <186242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186242/commits/0cbc6f2f67c1080f78b2db7c102fa0c0fba456b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186242/commits/05708816093402c40198e58caf0bb52a6c4d408d
 X-GitHub-Login: tomhoule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/database/prisma-engines/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/node-packages/overrides.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
-index e83c92800865..25674c76a8b5 100644
---- a/pkgs/development/tools/database/prisma-engines/default.nix
-+++ b/pkgs/development/tools/database/prisma-engines/default.nix
-@@ -13,7 +13,7 @@
- # function correctly.
- rustPlatform.buildRustPackage rec {
-   pname = "prisma-engines";
--  version = "4.1.1";
-+  version = "4.2.1";
+diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
+index 019d7815d8f3..5ce8bfcfb81d 100644
+--- a/pkgs/development/node-packages/overrides.nix
++++ b/pkgs/development/node-packages/overrides.nix
+@@ -360,7 +360,7 @@ final: prev: {
  
-   src = fetchFromGitHub {
-     owner = "prisma";
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
-   # Use system openssl.
-   OPENSSL_NO_VENDOR = 1;
- 
--  cargoSha256 = "sha256-srawH5z38/RvmsXIykSNm8D2DKAcleRJdyjKAAkVwgc=";
-+  cargoSha256 = "sha256-KkCq7h6qqh37LvA4wQYjLk/LPKCg5Wgl6tEhH55qh8M=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+     src = fetchurl {
+       url = "https://registry.npmjs.org/prisma/-/prisma-${version}.tgz";
+-      sha512 = "sha512-yw50J8If2dKP4wYIi695zthsCASQFHiogGvUHHWd3falx/rpsD6Sb1LMLRV9nO3iGG3lozxNJ2PSINxK7xwdpg==";
++      sha512 = "sha512-HuYqnTDgH8atjPGtYmY0Ql9XrrJnfW7daG1PtAJRW0E6gJxc50lY3vrIDn0yjMR3TvRlypjTcspQX8DT+xD4Sg==";
+     };
+     postInstall = with pkgs; ''
+       wrapProgram "$out/bin/prisma" \
