@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fheroes2: install localization and other port-specific files
-Date: Fri, 12 Aug 2022 21:34:58 +0000
-Message-ID: <186343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fheroes2: install localization and other port-specific files
+Date: Fri, 12 Aug 2022 21:34:59 +0000
+Message-ID: <186343.patch.ce6202a6b5bf@nixpkgs.nixlore.dev>
+In-Reply-To: <186343@nixpkgs.nixlore.dev>
+References: <186343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186343/commits/ce6202a6b5bfceb469b344fa376ada1dc9d1afea
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,49 @@ Content-Transfer-Encoding: 8bit
 
 Without the change the game does not provide prompt for locales as it
 assumes no locales are available. Let's pull them in by default.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186343
-base-commit: fec8b61321a6597d0a9f93468970e6d2cdb896f9
+ pkgs/games/fheroes2/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/fheroes2/default.nix b/pkgs/games/fheroes2/default.nix
+index 83c856359af6..454430276b8a 100644
+--- a/pkgs/games/fheroes2/default.nix
++++ b/pkgs/games/fheroes2/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchFromGitHub
+-, gettext, libpng, SDL2, SDL2_image, SDL2_mixer, SDL2_ttf, zlib
++, gettext, glibcLocalesUtf8, libpng, SDL2, SDL2_image, SDL2_mixer, SDL2_ttf, zlib
+ 
+ # updater only
+ , nix-update-script
+@@ -16,19 +16,29 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-I79PoNE6GFvYD4jnsxKo7MsoPgVow8b8fTIiClOGnAI=";
+   };
+ 
+-  buildInputs = [ gettext libpng SDL2 SDL2_image SDL2_mixer SDL2_ttf zlib ];
++  buildInputs = [ gettext glibcLocalesUtf8 libpng SDL2 SDL2_image SDL2_mixer SDL2_ttf zlib ];
+ 
+   makeFlags = [
+     "FHEROES2_STRICT_COMPILATION=1"
++    "FHEROES2_DATA=\"${placeholder "out"}/share/fheroes2\""
+   ];
+ 
+   enableParallelBuilding = true;
+ 
++  postBuild = ''
++    # Pick guaranteed to be present UTF-8 locale.
++    # Otherwise `iconv` calls fail to produce valid translations.
++    LANG=en_US.UTF_8 make -C files/lang
++  '';
++
+   installPhase = ''
+     runHook preInstall
+ 
+     install -Dm755 $PWD/src/dist/fheroes2 $out/bin/fheroes2
+ 
++    install -Dm644 -t $out/share/fheroes2/files/lang $PWD/files/lang/*.mo
++    install -Dm644 -t $out/share/fheroes2/files/data $PWD/files/data/resurrection.h2d
++
+     runHook postInstall
+   '';
+ 
