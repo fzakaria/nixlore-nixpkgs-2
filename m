@@ -1,41 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kube-bench: 0.6.8 -> 0.6.9
-Date: Fri, 12 Aug 2022 12:15:28 +0000
-Message-ID: <186278.patch.aecbfceccd96@nixpkgs.nixlore.dev>
-In-Reply-To: <186278@nixpkgs.nixlore.dev>
-References: <186278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.hahomematic: 2022.8.5 -> 2022.8.7
+Date: Fri, 12 Aug 2022 12:16:17 +0000
+Message-ID: <186275.c1213050352@nixpkgs.nixlore.dev>
+In-Reply-To: <186275@nixpkgs.nixlore.dev>
+References: <186275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186278/commits/aecbfceccd96c8307a623f0255b34ebec9bdf40f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186275#issuecomment-1213050352
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kube-bench/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 186275` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/kube-bench/default.nix b/pkgs/tools/security/kube-bench/default.nix
-index e95ff1a05477..fcad20c651f2 100644
---- a/pkgs/tools/security/kube-bench/default.nix
-+++ b/pkgs/tools/security/kube-bench/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "kube-bench";
--  version = "0.6.8";
-+  version = "0.6.9";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-uqjF2WtsGMzA/JDS93BSQNuBJorMIJha9qPHJkIbjQo=";
-+    sha256 = "sha256-bKgUnkfOWcX3/JdspEjNhFqS2dMlwEcVffIqNfS6FEU=";
-   };
--  vendorSha256 = "sha256-/LSgIfLBsGRSyz9gExgLKAjO+RF/C8CkxSvwx2jZjoI=";
-+  vendorSha256 = "sha256-f/B9E9Ot9njop04PKh0XYG1DnWKBRsVi4XHQNmZeQho=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+  2 packages built:
+
+- python310Packages.hahomematic
+- python39Packages.hahomematic
