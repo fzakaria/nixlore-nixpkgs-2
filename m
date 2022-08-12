@@ -1,70 +1,41 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: iwd needs restart after suspending
-Date: Fri, 12 Aug 2022 12:04:01 +0000
-Message-ID: <186274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.hahomematic: 2022.8.5 -> 2022.8.7
+Date: Fri, 12 Aug 2022 12:05:06 +0000
+Message-ID: <186275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186274
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186275
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
+https://github.com/danielperna84/hahomematic/releases/tag/2022.8.6
+https://github.com/danielperna84/hahomematic/releases/tag/2022.8.7
 
-On my Lenovo Thinkpad X1 Carbon Gen 9 I observe that after suspending, WLAN connectivity is gone. `systemctl restart iwd` helps.
+###### Things done
 
-I had this before release-22.05, it got fixed with release-22.05 with iwd-1.27, but came back setting `boot.kernelPackages = pkgs.linuxPackages_latest` and thus upgrading from 5.15 to 5.19. 
-
-It also happens with 5.17 and 5.18, so the breaking change was somewhere in between 5.15 and 5.17.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use
-```
-  networking.wireless.iwd.enable = true; #iwd
-  networking.wireless.iwd.settings = {
-    General = { EnableNetworkConfiguration = true; };
-  };
-  networking.wireless.enable = false;  # Enables wireless support via wpa_supplicant.
-  networking.dhcpcd.enable = false;
-  networking.useNetworkd = true;
-  networking.useDHCP = false;
-```
-3. Connect to WLAN
-4. Supsend (`systemctl suspend`)
-5. Wake up
-6. Notice that WLAN is gone, and `iwctl station list` shows no devices
-7. Run `systemctl restart iwd`
-8. WLAN comes back, iwctl station list` shows `wlan0`.
-
-### Expected behavior
-A clear and concise description of what you expected to happen.
-
-### Screenshots
-After step 5, WLAN should be up
-
-### Additional context
-
-I will try to take this upstream, I am opening this mostly as a place of reference in case others have a similar problem.
-
-### Notify maintainers
-@mic92 @dtzWill
-
-### Metadata
-
-```console
-~ $ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.59, NixOS, 22.05 (Quokka), 22.05.2320.3c8a5fa9a69`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-22.05"`
- - channels(jojo): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/186274
+GitHub: https://github.com/NixOS/nixpkgs/pull/186275
+base-commit: 5538d7aec62b40e0a87b6c3573f782700cf0d7e6
