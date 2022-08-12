@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: disable response files for ccache
-Date: Fri, 12 Aug 2022 15:35:22 +0000
-Message-ID: <178280.c1213241478@nixpkgs.nixlore.dev>
-In-Reply-To: <178280@nixpkgs.nixlore.dev>
-References: <178280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poac: init at 0.4.1
+Date: Fri, 12 Aug 2022 19:38:55 +0000
+Message-ID: <178258.c1213454115@nixpkgs.nixlore.dev>
+In-Reply-To: <178258@nixpkgs.nixlore.dev>
+References: <178258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178280#issuecomment-1213241478
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178258#issuecomment-1213454115
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Unfortunately my knowledge about the Linux-Arm64 toolchain is null to void, teh same can be said about Darwin.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1089
+The Arm64 Linux says that a mysterious header is missing. Sometimes it happens because of outdated C++ compilers. 
+
+Reading the https://en.cppreference.com/w/cpp/compiler_support, it looks like GCC 10, Clang 7 and  Apple Clang 10 have some suppiort to std::span.
+
+The x64-darwin looks like a problem with Boost libraries. Maybe another cryptic compiler problem.
+
+I would Mcgyver a bit and test each GCC and Clang version from the newest to oldest in order to find anything.
