@@ -1,39 +1,17 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-fzf-tab: unstable-2022-04-15 -> unstable-2022-08-11
-Date: Fri, 12 Aug 2022 13:24:59 +0000
-Message-ID: <186287.patch.d262264480ce@nixpkgs.nixlore.dev>
-In-Reply-To: <186287@nixpkgs.nixlore.dev>
-References: <186287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdcm: 3.0.14 -> 3.0.15
+Date: Fri, 12 Aug 2022 13:27:05 +0000
+Message-ID: <186259.r1071087136@nixpkgs.nixlore.dev>
+In-Reply-To: <186259@nixpkgs.nixlore.dev>
+References: <186259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186287/commits/d262264480ce3501bf401a07ff8de0327dfaa6ee
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186259#pullrequestreview-1071087136
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/zsh-fzf-tab/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/shells/zsh/zsh-fzf-tab/default.nix b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-index 5ce66fd81331..5e1fdd6e8fc3 100644
---- a/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-+++ b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-@@ -4,13 +4,13 @@ let
-   INSTALL_PATH="${placeholder "out"}/share/fzf-tab";
- in stdenv.mkDerivation rec {
-   pname = "zsh-fzf-tab";
--  version = "unstable-2022-04-15";
-+  version = "unstable-2022-08-11";
- 
-   src = fetchFromGitHub {
-     owner = "Aloxaf";
-     repo = "fzf-tab";
--    rev = "7e0eee64df6c7c81a57792674646b5feaf89f263";
--    sha256 = "sha256-ixUnuNtxxmiigeVjzuV5uG6rIBPY/1vdBZF2/Qv0Trs=";
-+    rev = "1efe7e3960caeba27e24dd7b546ee5c3545f68bc";
-+    sha256 = "sha256-GI1+uEpxiMGYiXxfWr1+XtJroFRyX0LhpD7q3zft1E4=";
-   };
- 
-   strictDeps = true;
+Reviewed-by: tfmoraes <tfmoraes@users.noreply.github.com>
