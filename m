@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 15.1.4 -> 15.2.2
-Date: Fri, 12 Aug 2022 10:18:21 +0000
-Message-ID: <183718.c1212955398@nixpkgs.nixlore.dev>
-In-Reply-To: <183718@nixpkgs.nixlore.dev>
-References: <183718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.9.14 -> 3.10.6
+Date: Fri, 12 Aug 2022 17:11:20 +0000
+Message-ID: <183793.merged.1660324280@nixpkgs.nixlore.dev>
+In-Reply-To: <183793@nixpkgs.nixlore.dev>
+References: <183793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183718#issuecomment-1212955398
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183793
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #186253 for `release-22.05`.
+Merged into master as e76a3f806fad1ce3f8714d1cc69d09c96fce2fb5.
