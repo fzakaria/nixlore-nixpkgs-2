@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentelemetry-collector-contrib: 0.57.2 -> 0.58.0
-Date: Fri, 12 Aug 2022 15:23:50 +0000
-Message-ID: <186302.patch.f8beb3435742@nixpkgs.nixlore.dev>
-In-Reply-To: <186302@nixpkgs.nixlore.dev>
-References: <186302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Revert "[Backport release-22.05] nixos/tautulli: add option to open firewall"
+Date: Fri, 12 Aug 2022 15:24:29 +0000
+Message-ID: <186303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186302/commits/f8beb34357423c36f41b4dd5528e0809be8544f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186303
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/opentelemetry-collector/contrib.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Reverts NixOS/nixpkgs#186222
 
-diff --git a/pkgs/tools/misc/opentelemetry-collector/contrib.nix b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-index 19b8681b347c..71b8d492fe25 100644
---- a/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-@@ -6,17 +6,17 @@
- 
- buildGoModule rec {
-   pname = "opentelemetry-collector-contrib";
--  version = "0.57.2";
-+  version = "0.58.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "opentelemetry-collector-contrib";
-     rev = "v${version}";
--    sha256 = "sha256-g0NnEo1M3PtQH2n0UcECC7l9laLx3UrduR4X4aZvnuA=";
-+    sha256 = "sha256-7gvtITPN7NqC4E8Z4nEFgz2jp1HD4HhuVrE8Qk3WM+A=";
-   };
-   # proxy vendor to avoid hash missmatches between linux and macOS
-   proxyVendor = true;
--  vendorSha256 = "sha256-fq85frUmZxH8ekFuxyTjnY22Sb1Ts7nahcgI6ArGY4A=";
-+  vendorSha256 = "sha256-aCwySLvfseMBNU+Q1f7awiivChpPyn/V7osEwzieNxg=";
- 
-   subPackages = [ "cmd/otelcontribcol" ];
- 
+
+https://github.com/NixOS/nixpkgs/pull/186222#issuecomment-1213229869
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186303
+base-commit: 387379ad23a03a2747ef8a9b9db17190c639b620
