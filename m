@@ -1,40 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.hahomematic: 2022.8.6 -> 2022.8.7
-Date: Fri, 12 Aug 2022 12:05:08 +0000
-Message-ID: <186275.patch.633d0afe3eb9@nixpkgs.nixlore.dev>
-In-Reply-To: <186275@nixpkgs.nixlore.dev>
-References: <186275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] timescaledb_toolkit: init at 1.14.0
+Date: Fri, 12 Aug 2022 12:11:40 +0000
+Message-ID: <186276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186275/commits/633d0afe3eb9476a9c0b385364ce8b18d2186a8a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186276
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+1. provide the function `buildPgxExtension` to build postgresql extensions with `cargo-pgx`
+2. provide timescaledb_toolkit extension to postgresql build via `buildPgxExtension`
+3. provide nixos tests making sure resulting timescaledb_toolkit extension can be loaded and used via postgresql nixos module
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index ba949a07e9d7..33274119a309 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "2022.8.6";
-+  version = "2022.8.7";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "danielperna84";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-e56nZ/+B7npUM3AVFbCnJOln59GdUvJ0AlRm3kBmrCU=";
-+    sha256 = "sha256-HSxGCytQ099GCG3LanExOEp9DYeboQ2fS0QxHbtSI3s=";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [nixos test](./nixos/tests/timescaledb.nix) at least for postgresql_14
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186276
+base-commit: 82b4c24705340bceed0d463d3d897b6ebcbd7550
