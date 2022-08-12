@@ -1,15 +1,26 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "aarzoo8810" <aarzoo8810@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 0x: init at unstable-2022-07-11
-Date: Fri, 12 Aug 2022 15:02:23 +0000
-Message-ID: <186235.merged.1660316543@nixpkgs.nixlore.dev>
-In-Reply-To: <186235@nixpkgs.nixlore.dev>
-References: <186235@nixpkgs.nixlore.dev>
+Subject: JDownloader packaging request.
+Date: Fri, 12 Aug 2022 15:03:51 +0000
+Message-ID: <186299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186235
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186299
+X-GitHub-Login: aarzoo8810
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff8e8d4b4f7c934e16546beefce9e547b6b65d5c.
+**Project description**: 
+
+JDownloader is a free, [open-source](https://support.jdownloader.org/Knowledgebase/Article/View/setup-ide-eclipse) download management tool with a [huge community](https://board.jdownloader.org/) that makes downloading as easy and fast as it should be. Users can start, stop or pause downloads, set bandwith limitations, auto-extract archives and much more. It's an easy-to-extend framework that can save hours of your valuable time every day!
+_describe the project a little_
+
+**Metadata**
+
+* homepage URL: https://jdownloader.org/
+* source URL:  https://support.jdownloader.org/Knowledgebase/Article/View/setup-ide-eclipse
+* license: 
+* platforms: linux, windows,
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/186299
