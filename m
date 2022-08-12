@@ -1,43 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cataclysm-dda olny english language again.
-Date: Fri, 12 Aug 2022 15:28:03 +0000
-Message-ID: <186304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verible: init at 0.0-2172-g238b6df6
+Date: Fri, 12 Aug 2022 15:30:25 +0000
+Message-ID: <186224.r1071263313@nixpkgs.nixlore.dev>
+In-Reply-To: <186224@nixpkgs.nixlore.dev>
+References: <186224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186304
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186224#pullrequestreview-1071263313
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-stable version and git(override to current commit) version.
+LGTM.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-install cataclysm-dda.
-
-### Expected behavior
-no non-english language.
-
-### Screenshots
-https://user-images.githubusercontent.com/111138303/184387376-a6a8c35e-850f-45a4-ba8e-08dbd91a5174.png
-
-### Notify maintainers
-
-@mnacamura @DeeUnderscore
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.0.0, macOS 13.0`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.10.3`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/186304
+I suspect the MacOS issue can be resolved by a dedicated fetchAttrs hash for MacOS. E.g. as done [here](https://github.com/NixOS/nixpkgs/blob/881ea516cf552fbb159aed4462873762a8297409/pkgs/development/python-modules/tensorflow/default.nix#L367-L370).
