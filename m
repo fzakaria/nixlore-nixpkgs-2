@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.asdf-standard: 1.0.2 -> 1.0.3
-Date: Fri, 12 Aug 2022 09:17:40 +0000
-Message-ID: <185787.merged.1660295860@nixpkgs.nixlore.dev>
-In-Reply-To: <185787@nixpkgs.nixlore.dev>
-References: <185787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Attempt to source .profile if .xprofile not found
+Date: Fri, 12 Aug 2022 09:28:48 +0000
+Message-ID: <185987.c1212913852@nixpkgs.nixlore.dev>
+In-Reply-To: <185987@nixpkgs.nixlore.dev>
+References: <185987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185787
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185987#issuecomment-1212913852
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdbc3f23d3c37351cc2409e67c03b9d47c6fa212.
+@kira-bruneau This behavior is to mirror the behavior on:
+
+ - Ubuntu: https://help.ubuntu.com/community/EnvironmentVariables#A.2BAH4-.2F.profile
+ - SDDM: https://github.com/sddm/sddm/blob/develop/data/scripts/Xsession
+ - Gentoo: https://github.com/gentoo/gentoo-portage-rsync-mirror/blob/master/x11-misc/slim/files/Xsession-r3#L14
+ - GDM: https://gitlab.gnome.org/GNOME/gdm/-/blob/main/data/Xsession.in#L38
+
+nixOS xsession wrapper doesn't and is the odd one out here.
