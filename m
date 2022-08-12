@@ -1,44 +1,19 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] _1password-gui-beta: 8.8.0-215.BETA -> 8.9.0-1.BETA
-Date: Fri, 12 Aug 2022 21:48:21 +0000
-Message-ID: <186346.patch.170bb5f0d527@nixpkgs.nixlore.dev>
-In-Reply-To: <186346@nixpkgs.nixlore.dev>
-References: <186346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cirrusgo: init at 0.1.0
+Date: Fri, 12 Aug 2022 21:48:25 +0000
+Message-ID: <186334.c1213543800@nixpkgs.nixlore.dev>
+In-Reply-To: <186334@nixpkgs.nixlore.dev>
+References: <186334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186346/commits/170bb5f0d5278c240a47301374bbe1fad94df9ca
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186334#issuecomment-1213543800
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/1password-gui/beta.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 186334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/1password-gui/beta.nix b/pkgs/applications/misc/1password-gui/beta.nix
-index fa68f6e833f9..310df03b766c 100644
---- a/pkgs/applications/misc/1password-gui/beta.nix
-+++ b/pkgs/applications/misc/1password-gui/beta.nix
-@@ -44,18 +44,18 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "1password";
--  version = "8.8.0-215.BETA";
-+  version = "8.9.0-1.BETA";
- 
-   src =
-     if stdenv.hostPlatform.isAarch64 then
-       fetchurl {
-         url = "https://downloads.1password.com/linux/tar/beta/aarch64/1password-${version}.arm64.tar.gz";
--        sha256 = "sha256-GjLwLeJ6GE39NFIZ+v83xaUVsgrkKRH3xt60aG/XrDg=";
-+        sha256 = "0wxf1l6wh5m80f6s4f32j9i7f233lg162fw40770xxgwv8bl1f6a";
-       }
-     else
-       fetchurl {
-         url = "https://downloads.1password.com/linux/tar/beta/x86_64/1password-${version}.x64.tar.gz";
--        sha256 = "sha256-TR0evvu5NNR6Kvqj8JlpYuTcK9Rmf1oDFGrfzrGZzo8=";
-+        sha256 = "0vqrcwn5y350g91w3kh8n43gw21kck1cwim92dw9i0xxxch91hrg";
-       };
- 
-   nativeBuildInputs = [ makeWrapper ];
+  1 package built:
+
+- cirrusgo
