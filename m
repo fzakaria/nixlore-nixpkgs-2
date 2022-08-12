@@ -1,17 +1,28 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnisharp-roslyn: 1.38.2 -> 1.39.1
-Date: Fri, 12 Aug 2022 12:49:22 +0000
-Message-ID: <182409.c1213076808@nixpkgs.nixlore.dev>
-In-Reply-To: <182409@nixpkgs.nixlore.dev>
-References: <182409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] safeeyes: fix double wrap
+Date: Fri, 12 Aug 2022 13:45:48 +0000
+Message-ID: <182329.rc944481287@nixpkgs.nixlore.dev>
+In-Reply-To: <182329.patch.f411f4ae7a03@nixpkgs.nixlore.dev>
+References: <182329@nixpkgs.nixlore.dev> <182329.patch.f411f4ae7a03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182409#issuecomment-1213076808
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182329#discussion_r944481287
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the updater script is restoring the deps in the wrong way and only including the linux x64 ones, I'm working on fixing it
+> diff --git a/pkgs/applications/misc/safeeyes/default.nix b/pkgs/applications/misc/safeeyes/default.nix
+> @@ -16,59 +29,55 @@ in buildPythonApplication rec {
+> [...]
+> -      -e 's!xprintidle!xprintidle-ng!g' \
+> -      safeeyes/plugins/smartpause/config.json
+> +  binpath = lib.makeBinPath [
+> +    alsa-utils
+> +    wlrctl
+> +    xprintidle
+> +  ];
+> +
 
-Edit: fixed.
+```suggestion
+```
