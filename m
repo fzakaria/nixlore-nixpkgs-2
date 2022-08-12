@@ -1,15 +1,17 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] steam: fix opengl inside pressure-vessel
-Date: Fri, 12 Aug 2022 22:49:42 +0000
-Message-ID: <186345.c1213573533@nixpkgs.nixlore.dev>
-In-Reply-To: <186345@nixpkgs.nixlore.dev>
-References: <186345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_5,ffmpeg_5-full: cherry-pick IPFS default gateway removal
+Date: Fri, 12 Aug 2022 22:50:32 +0000
+Message-ID: <186351.r1071829572@nixpkgs.nixlore.dev>
+In-Reply-To: <186351@nixpkgs.nixlore.dev>
+References: <186351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186345#issuecomment-1213573533
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186351#pullrequestreview-1071829572
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh ok then haha
+Approved.
+
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>
