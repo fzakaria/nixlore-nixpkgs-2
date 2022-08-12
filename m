@@ -1,38 +1,40 @@
-From: "Astro" <astro@spaceboyz.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kvmtool: unstable-2022-04-04 -> unstable-2022-06-09
-Date: Fri, 12 Aug 2022 19:48:21 +0000
-Message-ID: <186328.patch.3f3a62a7f926@nixpkgs.nixlore.dev>
-In-Reply-To: <186328@nixpkgs.nixlore.dev>
-References: <186328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.pyswitchbot: 0.18.6 -> 0.18.7
+Date: Fri, 12 Aug 2022 19:48:22 +0000
+Message-ID: <186329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186328/commits/3f3a62a7f9268a5232ddd882a2f4a3ba08c3c9a8
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186329
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/kvmtool/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+https://github.com/Danielhiversen/pySwitchbot/releases/tag/0.18.7
 
-diff --git a/pkgs/applications/virtualization/kvmtool/default.nix b/pkgs/applications/virtualization/kvmtool/default.nix
-index a99a9f64d861..29579a70cde4 100644
---- a/pkgs/applications/virtualization/kvmtool/default.nix
-+++ b/pkgs/applications/virtualization/kvmtool/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation {
-   pname = "kvmtool";
--  version = "unstable-2022-04-04";
-+  version = "unstable-2022-06-09";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git";
--    rev = "5657dd3e48b41bc6db38fa657994bc0e030fd31f";
--    sha256 = "1y1j44lk9957f2dmyrscbxl4zncp4ibvvcdj6bwylb8jsvmd5fs2";
-+    rev = "f44af23e3a62e46158341807b0d2d132249b96a8";
-+    sha256 = "sha256-M83dCCXU/fkh21x10vx6BLg9Wja1714qW7yxl5zY6z0=";
-   };
- 
-   enableParallelBuilding = true;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186329
+base-commit: f8f3210ddcd8eff52d01245bac08e5c9c7286cbf
