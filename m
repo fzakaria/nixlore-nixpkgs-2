@@ -1,19 +1,19 @@
 From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] msmtp: 1.8.20 -> 1.8.22
-Date: Fri, 12 Aug 2022 06:08:05 +0000
-Message-ID: <186221.c1212761117@nixpkgs.nixlore.dev>
-In-Reply-To: <186221@nixpkgs.nixlore.dev>
-References: <186221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stagit: 1.1 -> 1.2
+Date: Fri, 12 Aug 2022 06:10:17 +0000
+Message-ID: <186220.c1212762425@nixpkgs.nixlore.dev>
+In-Reply-To: <186220@nixpkgs.nixlore.dev>
+References: <186220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186221#issuecomment-1212761117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186220#issuecomment-1212762425
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186221` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 186220` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- msmtp
+- stagit
