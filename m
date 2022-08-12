@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.automat: don't depend on m2r
-Date: Fri, 12 Aug 2022 00:15:21 +0000
-Message-ID: <186198.c1212610308@nixpkgs.nixlore.dev>
+Date: Fri, 12 Aug 2022 00:15:35 +0000
+Message-ID: <186198.c1212610402@nixpkgs.nixlore.dev>
 In-Reply-To: <186198@nixpkgs.nixlore.dev>
 References: <186198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186198#issuecomment-1212610308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186198#issuecomment-1212610402
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
