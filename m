@@ -1,24 +1,15 @@
-From: "DeskworkTrickster" <DeskworkTrickster@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager's nm-online kills nixos-rebuild
-Date: Tue, 09 Aug 2022 18:09:34 +0000
-Message-ID: <180175.c1209710061@nixpkgs.nixlore.dev>
-In-Reply-To: <180175@nixpkgs.nixlore.dev>
-References: <180175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] checkov: 2.1.20 -> 2.1.25
+Date: Fri, 12 Aug 2022 15:30:20 +0000
+Message-ID: <180094.c1213236245@nixpkgs.nixlore.dev>
+In-Reply-To: <180094@nixpkgs.nixlore.dev>
+References: <180094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180175#issuecomment-1209710061
-X-GitHub-Login: DeskworkTrickster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180094#issuecomment-1213236245
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm wondering if there is any solution to this. Since this triggers for me always. So, I'm not even sure if my `nixos-rebuild switch` does actually complete.
-
-As mentioned in the initial description of the issue:
-> This corresponds to the moment when NetworkManager logs "startup complete". This mode is generally only useful at boot time.
-
-This never seems to be the case, since the actual message is "Started Network Manager.".
-Apart from that I'm wondering why it relies on a log message string, when the status of `NetworkManager.service` would be way less prone to errors.
-
-EDIT: no idea why, but it went away ...
-Everything works as expected again.
+Still an issue with latest version 2.1.121.
