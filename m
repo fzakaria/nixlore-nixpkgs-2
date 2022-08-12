@@ -1,17 +1,15 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jquake: 1.7.0 -> 1.7.1
-Date: Fri, 12 Aug 2022 05:34:45 +0000
-Message-ID: <186048.r1070613467@nixpkgs.nixlore.dev>
-In-Reply-To: <186048@nixpkgs.nixlore.dev>
-References: <186048@nixpkgs.nixlore.dev>
+Subject: Re: rustup isn't patching binaries in `$sysroot/libexec`.
+Date: Fri, 12 Aug 2022 07:56:10 +0000
+Message-ID: <186052.closed.1660290970@nixpkgs.nixlore.dev>
+In-Reply-To: <186052@nixpkgs.nixlore.dev>
+References: <186052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186048#pullrequestreview-1070613467
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186052
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nessdoor <nessdoor@users.noreply.github.com>
+Closed.
