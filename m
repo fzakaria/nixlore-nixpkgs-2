@@ -1,27 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "PetteriAimonen" <PetteriAimonen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/74] Fix broken CMake-generated pkg-config files
-Date: Thu, 11 Aug 2022 21:25:12 +0000
-Message-ID: <181875.rc943952528@nixpkgs.nixlore.dev>
-In-Reply-To: <181875.patch.44acd93456aa@nixpkgs.nixlore.dev>
-References: <181875@nixpkgs.nixlore.dev> <181875.patch.44acd93456aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] criterion: 2.3.3 -> 2.4.1
+Date: Fri, 12 Aug 2022 05:43:32 +0000
+Message-ID: <181821.rc944130314@nixpkgs.nixlore.dev>
+In-Reply-To: <181821.rc922875326@nixpkgs.nixlore.dev>
+References: <181821@nixpkgs.nixlore.dev> <181821.rc922875326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875#discussion_r943952528
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181821#discussion_r944130314
+X-GitHub-Login: PetteriAimonen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/drumstick/default.nix b/pkgs/development/libraries/drumstick/default.nix
-> @@ -18,6 +18,20 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/libraries/criterion/default.nix b/pkgs/development/libraries/criterion/default.nix
+> @@ -1,26 +1,31 @@
 > [...]
-> +      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-> +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
-> +    substituteInPlace drumstick-rt.pc.in \
-> +      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-> +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
-> +    substituteInPlace drumstick-widgets.pc.in \
-> +      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-> +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+>  
+>    buildInputs = [
+>      boxfort.dev
+>      dyncall
+>      gettext
+>      libcsptr
+>      nanomsg
+> +    nanopbMalloc
 
-I'd would have used a `for` loop here.
+Enabling or disabling `PB_ENABLE_MALLOC` makes no functional difference if the `.proto` or `.options` files do not specify fields to have type `FT_POINTER`. It only has small code size and performance differences.
