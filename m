@@ -1,24 +1,35 @@
-From: "cofob" <cofob@users.noreply.github.com>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: proxmox-backup-client packaging request
-Date: Fri, 12 Aug 2022 12:48:20 +0000
-Message-ID: <186282@nixpkgs.nixlore.dev>
+Subject: Can't build nixOS from a `flake.nix` without a `configuration.nix`
+Date: Fri, 12 Aug 2022 12:50:39 +0000
+Message-ID: <186283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186282
-X-GitHub-Login: cofob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186283
+X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Client for proxmox backup server written in Rust.
+When trying to build nixos from a `flake.nix`
+```
+/etc/nixos $ sudo nixos-rebuild switch --impure
+[sudo] password for ryan:
+warning: Git tree '/etc/nixos' is dirty
+building the system configuration...
+warning: Nix search path entry '/etc/nixos/configuration.nix' does not exist, ignoring
+error: file 'nixos-config' was not found in the Nix search path (add it using $NIX_PATH or -I)
 
-**Metadata**
+       at /nix/store/a1hqv3r49ds31rkxcfkq3ic6vq6dcw8w-source/nixos/modules/system/activation/top-level.nix:352:68:
 
-* homepage URL: https://pbs.proxmox.com/
-* source URL: https://git.proxmox.com/?p=proxmox-backup.git;a=summary
-* license: aGPLv3.
-* platforms: unix, linux
+          351|         config.system.copySystemConfiguration
+          352|         ''ln -s '${import ../../../lib/from-env.nix "NIXOS_CONFIG" <nixos-config>}' \
+             |                                                                    ^
+          353|             "$out/configuration.nix"
+(use '--show-trace' to show detailed location information)
+```
+Running `touch configuration.nix` fixes this.
+
+The flake is here for reference: github.com/RyanGibb/nixos/
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/186282
+GitHub: https://github.com/NixOS/nixpkgs/issues/186283
