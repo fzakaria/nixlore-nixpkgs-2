@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchgit: use all_proxy
-Date: Fri, 12 Aug 2022 07:25:32 +0000
-Message-ID: <173963.c1212810506@nixpkgs.nixlore.dev>
-In-Reply-To: <173963@nixpkgs.nixlore.dev>
-References: <173963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitea: convert simple settings to freeform settings
+Date: Fri, 12 Aug 2022 13:33:46 +0000
+Message-ID: <173669.merged.1660311226@nixpkgs.nixlore.dev>
+In-Reply-To: <173669@nixpkgs.nixlore.dev>
+References: <173669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173963#issuecomment-1212810506
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173669
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1087
+Merged into master as df977350649464f9f3f5716d1dfa01f27c8c2d6c.
