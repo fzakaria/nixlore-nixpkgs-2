@@ -1,10 +1,12 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yosys: 0.18 -> 0.20
-Date: Fri, 12 Aug 2022 14:22:03 +0000
-Message-ID: <186295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yosys: 0.18 -> 0.20
+Date: Fri, 12 Aug 2022 14:22:04 +0000
+Message-ID: <186295.patch.3dc5b986779f@nixpkgs.nixlore.dev>
+In-Reply-To: <186295@nixpkgs.nixlore.dev>
+References: <186295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186295/commits/3dc5b986779fdabacbe85bf202a87605ca084570
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,30 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 Includes necessary `abc` update as well.
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186295
-base-commit: 4b7dbc98f7175e6ed843393c1013956bb0c89f82
+ pkgs/applications/science/logic/abc/default.nix | 6 +++---
+ pkgs/development/compilers/yosys/default.nix    | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/abc/default.nix b/pkgs/applications/science/logic/abc/default.nix
+index 11121d1f5584..4f37651a171c 100644
+--- a/pkgs/applications/science/logic/abc/default.nix
++++ b/pkgs/applications/science/logic/abc/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname   = "abc-verifier";
+-  version = "2022.05.06";
++  version = "2022.07.27";
+ 
+   src = fetchFromGitHub {
+     owner = "yosyshq";
+     repo  = "abc";
+-    rev   = "09a7e6dac739133a927ae7064d319068ab927f90";
+-    hash  = "sha256-+1UcYjK2mvhlTHl6lVCcj5q+1D8RUTquHaajSl5NuJg=";
++    rev   = "7cc11f7f0c49d4ce7e0ed88950d1c4c8abb1cba4";
++    hash  = "sha256-6m8XpSYWT0uMpYHXm3ExnH7RMg923YqZAJPTBeFXMzg=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
+index 564ada5d6c07..984678f689c5 100644
+--- a/pkgs/development/compilers/yosys/default.nix
++++ b/pkgs/development/compilers/yosys/default.nix
+@@ -72,13 +72,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname   = "yosys";
+-  version = "0.18";
++  version = "0.20";
+ 
+   src = fetchFromGitHub {
+     owner = "YosysHQ";
+     repo  = "yosys";
+     rev   = "${pname}-${version}";
+-    hash  = "sha256-uvJYL7cUhf6gTvfeIVKWMB2DH5qcYzhB2WPeJf1rCTI=";
++    hash  = "sha256-0oDF6wLcWlDG2hWFjIL+oQmICQl/H6YAwDzgTiuF298=";
+   };
+ 
+   enableParallelBuilding = true;
