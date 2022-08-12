@@ -1,44 +1,23 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluxcd: 0.31.5 -> 0.32.0
-Date: Fri, 12 Aug 2022 13:30:28 +0000
-Message-ID: <186289.patch.f6dc229d10d9@nixpkgs.nixlore.dev>
-In-Reply-To: <186289@nixpkgs.nixlore.dev>
-References: <186289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-stage-1: unify initrd fstab generation logic with system fstab
+Date: Fri, 12 Aug 2022 13:31:43 +0000
+Message-ID: <186163.c1213113316@nixpkgs.nixlore.dev>
+In-Reply-To: <186163@nixpkgs.nixlore.dev>
+References: <186163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186289/commits/f6dc229d10d96bcbb353621597bbf1835f9b5130
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186163#issuecomment-1213113316
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/fluxcd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> I think we can copy the complete implementation over from
+> 
+> https://github.com/NixOS/nixpkgs/blob/6b13dd0e9e7e0097bf796394386f0e88c33b172e/nixos/modules/tasks/filesystems.nix#L280
+> 
+> and fix this once and for all.
 
-diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-index d458e7ce40aa..d98601f5aa0a 100644
---- a/pkgs/applications/networking/cluster/fluxcd/default.nix
-+++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
-@@ -1,9 +1,9 @@
- { lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles }:
- 
- let
--  version = "0.31.5";
--  sha256 = "0dv34y79229n63i5as0qxf3lmlsfyk8p277i09hrq1vn86wnjdm7";
--  manifestsSha256 = "1p5f05lgbv2hhl5dbank2mmhmhlkxn1rfnh09x02j22ldrvk3zzl";
-+  version = "0.32.0";
-+  sha256 = "1gxfnf47i26kzgsaxbl2pf02hn5dwb290qs894hz196jc2021a7n";
-+  manifestsSha256 = "19jdmdipbshqv06xzkx5p4ym0x2jgrvnvsq38dg6b4y0iwzd9nmm";
- 
-   manifests = fetchzip {
-     url =
-@@ -23,7 +23,7 @@ in buildGoModule rec {
-     inherit sha256;
-   };
- 
--  vendorSha256 = "sha256-bTvVf6fsrWLayOwwxBo2iOz5Di4dHEiV45uGkAyWrMU=";
-+  vendorSha256 = "sha256-pVK+VFfAk0jFp6u5mVB2p8CamPkD3/KRhYNy3zHUVCE=";
- 
-   postUnpack = ''
-     cp -r ${manifests} source/cmd/flux/manifests
+I actually wonder if they could just share an implementation rather than copying it. They couldn't just share the same value though because the initrd fstab only should have filesystems marked needed for boot (i.e. definitions where `utils.fsNeededForBoot` gives `true`), so it'll probably require more work to do that
+
+I'll look into it briefly a bit later, but if I have to touch more stuff than I am comfortable with to do that, I'll just copy an abridged version of the implementation instead and update this PR (abridged since some stuff like swap handling or dump/pass numbers is unnecessary in initrd fstab)
