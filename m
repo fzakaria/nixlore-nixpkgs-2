@@ -1,83 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.defcon: update disabled
-Date: Fri, 12 Aug 2022 00:17:22 +0000
-Message-ID: <186204.patch.e3884e3c677a@nixpkgs.nixlore.dev>
-In-Reply-To: <186204@nixpkgs.nixlore.dev>
-References: <186204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: 10.21 -> 10.22, 11.16 -> 11.17, 12.11 -> 12.12, 13.7 -> 13.8, 14.4 -> 14.5
+Date: Fri, 12 Aug 2022 00:17:30 +0000
+Message-ID: <186170.c1212611310@nixpkgs.nixlore.dev>
+In-Reply-To: <186170@nixpkgs.nixlore.dev>
+References: <186170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186204/commits/e3884e3c677a4235285cede0cf04ab4ec75b53a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186170#issuecomment-1212611310
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add pythonImportsCheck
-- switch to pytestCheckHook
----
- .../python-modules/defcon/default.nix         | 32 +++++++++++++------
- 1 file changed, 22 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/python-modules/defcon/default.nix b/pkgs/development/python-modules/defcon/default.nix
-index 8629a5bb1f84..1cfa630337f5 100644
---- a/pkgs/development/python-modules/defcon/default.nix
-+++ b/pkgs/development/python-modules/defcon/default.nix
-@@ -1,17 +1,26 @@
--{ lib, buildPythonPackage, fetchPypi, pythonOlder
--, fonttools, setuptools-scm
--, pytest, pytest-runner, lxml, fs, unicodedata2, fontpens
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, fontpens
-+, fonttools
-+, fs
-+, lxml
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools-scm
-+, unicodedata2
- }:
- 
- buildPythonPackage rec {
-   pname = "defcon";
-   version = "0.10.2";
-+  format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-ruOW5taeRa5lyCZHgTktTCkRaTSyc3rXbYIwtAwYKkQ=";
-+    hash = "sha256-ruOW5taeRa5lyCZHgTktTCkRaTSyc3rXbYIwtAwYKkQ=";
-     extension = "zip";
-   };
- 
-@@ -24,18 +33,21 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
--    pytest
--    pytest-runner
--    lxml
-+    fontpens
-     fs
-+    lxml
-+    pytestCheckHook
-     unicodedata2
--    fontpens
-+  ];
-+
-+  pythonImportsCheck = [
-+    "defcon"
-   ];
- 
-   meta = with lib; {
-     description = "A set of UFO based objects for use in font editing applications";
-     homepage = "https://github.com/robotools/defcon";
-     license = licenses.mit;
--    maintainers = [ maintainers.sternenseemann ];
-+    maintainers = with maintainers; [ sternenseemann ];
-   };
- }
+(Was there meant to be a more descriptive title? All I see is the versions 😅)
