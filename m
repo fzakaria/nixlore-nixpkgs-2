@@ -1,19 +1,19 @@
 From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayr: 0.19.0 -> 0.20.0
-Date: Fri, 12 Aug 2022 06:05:31 +0000
-Message-ID: <186223.c1212759616@nixpkgs.nixlore.dev>
-In-Reply-To: <186223@nixpkgs.nixlore.dev>
-References: <186223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] msmtp: 1.8.20 -> 1.8.22
+Date: Fri, 12 Aug 2022 06:08:05 +0000
+Message-ID: <186221.c1212761117@nixpkgs.nixlore.dev>
+In-Reply-To: <186221@nixpkgs.nixlore.dev>
+References: <186221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186223#issuecomment-1212759616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186221#issuecomment-1212761117
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186223` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 186221` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- swayr
+- msmtp
