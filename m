@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] safeeyes: fix double wrap
-Date: Fri, 12 Aug 2022 07:25:31 +0000
-Message-ID: <182329.c1212810493@nixpkgs.nixlore.dev>
-In-Reply-To: <182329@nixpkgs.nixlore.dev>
-References: <182329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-unwrapped: add nss to LD_LIBRARY_PATH
+Date: Fri, 12 Aug 2022 10:44:19 +0000
+Message-ID: <182069.c1212975305@nixpkgs.nixlore.dev>
+In-Reply-To: <182069@nixpkgs.nixlore.dev>
+References: <182069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182329#issuecomment-1212810493
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182069#issuecomment-1212975305
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1087
+It is unclear to me how passing NSS (the network security services) is supposed to fix what you claim it does.
