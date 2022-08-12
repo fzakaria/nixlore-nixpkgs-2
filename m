@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-secret-manager: 2.12.1 -> 2.12.2
-Date: Fri, 12 Aug 2022 08:15:12 +0000
-Message-ID: <186188.merged.1660292112@nixpkgs.nixlore.dev>
-In-Reply-To: <186188@nixpkgs.nixlore.dev>
-References: <186188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.google-cloud-tasks: 2.10.0 -> 2.10.1
+Date: Fri, 12 Aug 2022 08:15:25 +0000
+Message-ID: <186189.r1070746535@nixpkgs.nixlore.dev>
+In-Reply-To: <186189@nixpkgs.nixlore.dev>
+References: <186189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186189#pullrequestreview-1070746535
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e673a8e15f0450581220acaa745e81d78f82548.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
