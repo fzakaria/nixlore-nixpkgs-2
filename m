@@ -1,17 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [staging-next] fix perlPackages that broke from perl-5.36.0 update
-Date: Fri, 12 Aug 2022 10:09:23 +0000
-Message-ID: <186212.r1070875644@nixpkgs.nixlore.dev>
-In-Reply-To: <186212@nixpkgs.nixlore.dev>
-References: <186212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.4.8 -> 2.4.9
+Date: Fri, 12 Aug 2022 10:11:35 +0000
+Message-ID: <186231.merged.1660299095@nixpkgs.nixlore.dev>
+In-Reply-To: <186231@nixpkgs.nixlore.dev>
+References: <186231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186212#pullrequestreview-1070875644
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186231
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+Merged into master as a996895a4ae848797155af19ebdc357677891ca1.
