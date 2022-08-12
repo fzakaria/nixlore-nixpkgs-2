@@ -1,42 +1,94 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opam: 2.1.2 -> 2.1.3
-Date: Fri, 12 Aug 2022 23:09:11 +0000
-Message-ID: <186355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opam: 2.1.2 -> 2.1.3
+Date: Fri, 12 Aug 2022 23:09:12 +0000
+Message-ID: <186355.patch.a95655b7f599@nixpkgs.nixlore.dev>
+In-Reply-To: <186355@nixpkgs.nixlore.dev>
+References: <186355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186355/commits/a95655b7f5991c3de8f964164b25112f8229bb2d
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 https://github.com/ocaml/opam/releases/tag/2.1.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186355
-base-commit: 2b33536432ac958680e722302f8940993db1d0a2
+ pkgs/development/tools/ocaml/opam/default.nix | 26 +++++++++----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
+index b915cdb65ced..2108ba284040 100644
+--- a/pkgs/development/tools/ocaml/opam/default.nix
++++ b/pkgs/development/tools/ocaml/opam/default.nix
+@@ -15,8 +15,8 @@ let
+       sha256 = "1h04q0zkasd0mw64ggh4y58lgzkhg6yhzy60lab8k8zq9ba96ajw";
+     };
+     "cppo" = fetchurl {
+-      url = "https://github.com/ocaml-community/cppo/releases/download/v1.6.7/cppo-v1.6.7.tbz";
+-      sha256 = "17ajdzrnmnyfig3s6hinb56mcmhywbssxhsq32dz0v90dhz3wmfv";
++      url = "https://github.com/ocaml-community/cppo/archive/v1.6.8.tar.gz";
++      sha256 = "0lxy4xkkkwgs1cj6d9lyzsqi9f6fc9r6cir5imi7yjqrpd86s1by";
+     };
+     "cudf" = fetchurl {
+       url = "https://github.com/ocaml/opam-source-archives/raw/main/cudf-0.9.tar.gz";
+@@ -27,8 +27,8 @@ let
+       sha256 = "1mh6fv8qbf8xx4h2dc0dpv2lzygvikzjhw1idrknibbwsjw3jg9c";
+     };
+     "dune-local" = fetchurl {
+-      url = "https://github.com/ocaml/dune/releases/download/2.9.0/dune-2.9.0.tbz";
+-      sha256 = "07m476kgagpd6kzm3jq30yfxqspr2hychah0xfqs14z82zxpq8dv";
++      url = "https://github.com/ocaml/dune/releases/download/2.9.1/dune-2.9.1.tbz";
++      sha256 = "09lzq04b642iy0ljp59p32lgk3q8iphjh8fkdp69q29l5frgwx5k";
+     };
+     "extlib" = fetchurl {
+       url = "https://ygrek.org/p/release/ocaml-extlib/extlib-1.7.7.tar.gz";
+@@ -47,12 +47,12 @@ let
+       sha256 = "10wma4hh9l8hk49rl8nql6ixsvlz3163gcxspay5fwrpbg51fmxr";
+     };
+     "opam-file-format" = fetchurl {
+-      url = "https://github.com/ocaml/opam-file-format/archive/2.1.3.tar.gz";
+-      sha256 = "1bqyrlsvmjf4gqzmzbiyja9m1ph30ic9i18x23p5ziymyylw2sfg";
++      url = "https://github.com/ocaml/opam-file-format/archive/2.1.4.tar.gz";
++      sha256 = "0xbdlpxb0348pbwijna2x6nbi8fcxdh63cwrznn4q4zzbv9zsy02";
+     };
+     "re" = fetchurl {
+-      url = "https://github.com/ocaml/ocaml-re/releases/download/1.9.0/re-1.9.0.tbz";
+-      sha256 = "1gas4ky49zgxph3870nffzkr6y41kkpqp4nj38pz1gh49zcf12aj";
++      url = "https://github.com/ocaml/ocaml-re/releases/download/1.10.3/re-1.10.3.tbz";
++      sha256 = "1fqfg609996bgxr14yyfxhvl6hm9c1j0mm2xjdjigqrzgyb4crc4";
+     };
+     "result" = fetchurl {
+       url = "https://github.com/janestreet/result/releases/download/1.5/result-1.5.tbz";
+@@ -67,13 +67,13 @@ let
+       sha256 = "0jnqsv6pqp5b5g7lcjwgd75zqqvcwcl5a32zi03zg1kvj79p5gxs";
+     };
+     opam = fetchurl {
+-      url = "https://github.com/ocaml/opam/archive/2.1.2.zip";
+-      sha256 = "0yq3dgx869016xrf65xv0glmqill1nk2ad12x3l36l70pn90rmyd";
++      url = "https://github.com/ocaml/opam/archive/2.1.3.zip";
++      sha256 = "08n72n5wc476p28ypxjs8fmlvcb42129fcva753gqm0xicqh24xf";
+     };
+   };
+ in stdenv.mkDerivation {
+   pname = "opam";
+-  version = "2.1.2";
++  version = "2.1.3";
+ 
+   nativeBuildInputs = [ makeWrapper unzip ];
+   buildInputs = [ curl ncurses ocaml getconf ] ++ lib.optional stdenv.isLinux bubblewrap;
+@@ -83,7 +83,7 @@ in stdenv.mkDerivation {
+   postUnpack = ''
+     ln -sv ${srcs."0install-solver"} $sourceRoot/src_ext/0install-solver.tbz
+     ln -sv ${srcs."cmdliner"} $sourceRoot/src_ext/cmdliner.tbz
+-    ln -sv ${srcs."cppo"} $sourceRoot/src_ext/cppo.tbz
++    ln -sv ${srcs."cppo"} $sourceRoot/src_ext/cppo.tar.gz
+     ln -sv ${srcs."cudf"} $sourceRoot/src_ext/cudf.tar.gz
+     ln -sv ${srcs."dose3"} $sourceRoot/src_ext/dose3.tar.gz
+     ln -sv ${srcs."dune-local"} $sourceRoot/src_ext/dune-local.tbz
+@@ -133,4 +133,4 @@ in stdenv.mkDerivation {
+     platforms = platforms.all;
+   };
+ }
+-# Generated by: ./opam.nix.pl -v 2.1.2 -p opam-shebangs.patch
++# Generated by: ./opam.nix.pl -v 2.1.3 -p opam-shebangs.patch
