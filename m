@@ -1,12 +1,12 @@
 From: "fmoda3" <fmoda3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.typish: init at 1.9.3
-Date: Fri, 12 Aug 2022 03:09:53 +0000
-Message-ID: <167795.rc944081835@nixpkgs.nixlore.dev>
-In-Reply-To: <167795.rc939462443@nixpkgs.nixlore.dev>
-References: <167795@nixpkgs.nixlore.dev> <167795.rc939462443@nixpkgs.nixlore.dev>
+Date: Fri, 12 Aug 2022 03:10:01 +0000
+Message-ID: <167795.rc944081866@nixpkgs.nixlore.dev>
+In-Reply-To: <167795.rc939472795@nixpkgs.nixlore.dev>
+References: <167795@nixpkgs.nixlore.dev> <167795.rc939472795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167795#discussion_r944081835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167795#discussion_r944081866
 X-GitHub-Login: fmoda3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
