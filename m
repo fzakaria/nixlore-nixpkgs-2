@@ -1,24 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garage: 0.7.0 -> 0.7.3
-Date: Fri, 12 Aug 2022 13:44:37 +0000
-Message-ID: <185770.rc944480247@nixpkgs.nixlore.dev>
-In-Reply-To: <185770.patch.654192bd6315@nixpkgs.nixlore.dev>
-References: <185770@nixpkgs.nixlore.dev> <185770.patch.654192bd6315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Attempt to source .profile if .xprofile not found
+Date: Fri, 12 Aug 2022 13:56:54 +0000
+Message-ID: <185987.c1213139405@nixpkgs.nixlore.dev>
+In-Reply-To: <185987@nixpkgs.nixlore.dev>
+References: <185987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185770#discussion_r944480247
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185987#issuecomment-1213139405
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-> @@ -1,25 +1,45 @@
-> -{ lib, stdenv, rustPlatform, fetchFromGitea, protobuf, testers, Security, garage }:
-> +{ lib, stdenv, rustPlatform, fetchFromGitea, openssl, pkg-config, protobuf,
-> +  testers, Security, garage }:
+I tested it in a VM with
 
-```suggestion
-{ lib, stdenv, rustPlatform, fetchFromGitea, openssl, pkg-config, protobuf
-, testers, Security, garage }:
+```sh
+cd /tmp/
+git clone --depth 1 --branch display-manager-read-.profile https://github.com/LoveIsGrief/nixpkgs.git
+sudo nixos-rebuild switch -I nixpkgs=/tmp/nixpkgs
 ```
+
+`$HOME/.profile`
+```
+export THIS_ENV_VAR=test
+echo $XDG_CURRENT_DESKTOP > /tmp/desktop
+echo $THIS_ENV_VAR >> /tmp/desktop
+```
+
+And after logging in got 
+
+`/tmp/desktop`
+```
+KDE
+test
+```
+
+(my desktop is KDE, for someone using another DM, it will probably be different).
+
+Marking as ready without release notes, since this is a minor change, imo.
