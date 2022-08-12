@@ -1,17 +1,17 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/github-runner: add support for ephemeral and PAT registrations
-Date: Fri, 12 Aug 2022 01:06:15 +0000
-Message-ID: <182189.r1070505156@nixpkgs.nixlore.dev>
-In-Reply-To: <182189@nixpkgs.nixlore.dev>
-References: <182189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] safeeyes: fix double wrap
+Date: Fri, 12 Aug 2022 07:25:31 +0000
+Message-ID: <182329.c1212810493@nixpkgs.nixlore.dev>
+In-Reply-To: <182329@nixpkgs.nixlore.dev>
+References: <182329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182189#pullrequestreview-1070505156
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182329#issuecomment-1212810493
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1087
