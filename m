@@ -1,13 +1,13 @@
-From: "seb314" <seb314@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wireguard: non-invasive fix for permanent disconnects on unstable network (e.g. laptops) from dyndns endpoints
-Date: Fri, 12 Aug 2022 18:40:13 +0000
-Message-ID: <140890.rc944737511@nixpkgs.nixlore.dev>
+Date: Fri, 12 Aug 2022 19:25:11 +0000
+Message-ID: <140890.rc944775295@nixpkgs.nixlore.dev>
 In-Reply-To: <140890.rc739112240@nixpkgs.nixlore.dev>
 References: <140890@nixpkgs.nixlore.dev> <140890.rc739112240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140890#discussion_r944737511
-X-GitHub-Login: seb314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140890#discussion_r944775295
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,10 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +                Restart = "on-failure";
 > +                RestartSec = "${toString peer.dynamicEndpointRefreshSeconds}";
 
-@Majiir the rationale was that I wanted to avoid the need for an additional option, but did not want to pick an arbitrary default that might be way off for some users. dynamicEndpointRefreshSeconds should approximately indicate the user's tolerance for wireguard downtime, after all. (although in the case of dns changes, not of network interruptions).
+I see, I hadn't looked further up to see that this was all conditioned on dynamic refresh. That makes sense.
 
-The default case of dynamicEndpointRefreshSeconds = 0 should not be a problem, because in that case the restart logic is not created.
-
-I'd be happy with an optional dedicated option, with dynamicEndpointRefreshSeconds as the default value. Would that work for you @Majiir?
-
-@SuperSandro2000 would such an option be acceptable?
+I think it would be nice to have some option for restart-on-failure without enabling the constant restarts with the dynamic refresh setting. Food for thought for another PR.
