@@ -1,55 +1,32 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] makeSetupHook: Deprecate substitutions.passthru
-Date: Fri, 12 Aug 2022 18:31:03 +0000
-Message-ID: <186323.patch.e8a38a2f5214@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] wrapGAppsHook: Set name
+Date: Fri, 12 Aug 2022 18:31:04 +0000
+Message-ID: <186323.patch.c078d552fe1e@nixpkgs.nixlore.dev>
 In-Reply-To: <186323@nixpkgs.nixlore.dev>
 References: <186323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186323/commits/e8a38a2f521488d715a1568b494d9891619771e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186323/commits/c078d552fe1e5c35931997c24c8e9b6cf48e3c7b
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The previous commit, removing substitutions, causes a mass rebuild,
+so we use the opportunity to set the name; also a mass rebuild.
 ---
- pkgs/build-support/trivial-builders.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index f74d686b6924..cfccb46f6338 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -1,5 +1,12 @@
- { lib, stdenv, stdenvNoCC, lndir, runtimeShell, shellcheck }:
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
+index 4aae1ce6876c..5ef613838856 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
+@@ -13,6 +13,7 @@
+ }:
  
-+let
-+  inherit (lib)
-+    optionalAttrs
-+    warn
-+    ;
-+in
-+
- rec {
- 
-   /* Run the shell command `buildCommand' to produce a store path named
-@@ -532,13 +539,16 @@ rec {
-    *                 passthru.tests.greeting = callPackage ./test { };
-    *               } ./myscript.sh;
-    */
--  makeSetupHook = { name ? "hook", deps ? [], substitutions ? {}, meta ? {}, passthru ? null }: script:
-+  makeSetupHook = { name ? "hook", deps ? [], substitutions ? {}, meta ? {}, passthru ? {} }: script:
-     runCommand name
-       (substitutions // {
-         inherit meta;
-         strictDeps = true;
--      } // lib.optionalAttrs (passthru != null) {
--        inherit passthru;
-+        # TODO 2023-01, no backport: simplify to inherit passthru;
-+        passthru = passthru
-+          // optionalAttrs (substitutions?passthru)
-+            (warn "makeSetupHook (name = ${lib.strings.escapeNixString name}): `substitutions.passthru` is deprecated. Please set `passthru` directly."
-+              substitutions.passthru);
-       })
-       (''
-         mkdir -p $out/nix-support
+ makeSetupHook {
++  name = "wrap-gapps-hook";
+   deps = lib.optionals (!stdenv.isDarwin) [
+     # It is highly probable that a program will use GSettings,
+     # at minimum through GTK file chooser dialogue.
