@@ -1,69 +1,71 @@
-From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] trivial-builders.nix: Add input argument `passthru` to makeSetupHook
-Date: Fri, 12 Aug 2022 18:31:01 +0000
-Message-ID: <186323.patch.ba895a7da8f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] setup hooks: substitutions.passthru -> passthru
+Date: Fri, 12 Aug 2022 18:31:02 +0000
+Message-ID: <186323.patch.4dc28e00570a@nixpkgs.nixlore.dev>
 In-Reply-To: <186323@nixpkgs.nixlore.dev>
 References: <186323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186323/commits/ba895a7da8f86c6f924fc96026d8f1cb1ea2af1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186323/commits/4dc28e00570adc4de10acab768c291f68178a6b0
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One significant use case is adding `passthru.tests` to setup-hooks,
-and help increase test coverage for mission-critical setup-hooks.
-
-As `meta`, `passthru` doesn't go into the build script directly.
-However, passing an empty set to `passthru` breaks nixpkgs-review
-and OfBorg tests, so pass it only when specified.
 ---
- .../setup-hooks/postgresql-test-hook/default.nix     |  5 ++---
- pkgs/build-support/trivial-builders.nix              | 12 +++++++++++-
- 2 files changed, 13 insertions(+), 4 deletions(-)
+ .../setup-hooks/make-binary-wrapper/default.nix             | 6 ++++--
+ pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix  | 4 ++--
+ pkgs/top-level/all-packages.nix                             | 4 +++-
+ 3 files changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/postgresql-test-hook/default.nix b/pkgs/build-support/setup-hooks/postgresql-test-hook/default.nix
-index d0031c93c10c..e9e77b0bbe6f 100644
---- a/pkgs/build-support/setup-hooks/postgresql-test-hook/default.nix
-+++ b/pkgs/build-support/setup-hooks/postgresql-test-hook/default.nix
-@@ -1,9 +1,8 @@
- { callPackage, makeSetupHook }:
+diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
+index 9f52a05f61ca..c9b03b75cd03 100644
+--- a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
++++ b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
+@@ -16,12 +16,14 @@ makeSetupHook {
  
--(makeSetupHook {
-+makeSetupHook {
-   name = "postgresql-test-hook";
--} ./postgresql-test-hook.sh).overrideAttrs (o: {
-   passthru.tests = {
-     simple = callPackage ./test.nix { };
+   substitutions = {
+     cc = "${cc}/bin/${cc.targetPrefix}cc ${lib.escapeShellArgs (map (s: "-fsanitize=${s}") sanitizers)}";
++  };
+ 
++  passthru = {
+     # Extract the function call used to create a binary wrapper from its embedded docstring
+-    passthru.extractCmd = writeShellScript "extract-binary-wrapper-cmd" ''
++    extractCmd = writeShellScript "extract-binary-wrapper-cmd" ''
+       strings -dw "$1" | sed -n '/^makeCWrapper/,/^$/ p'
+     '';
+ 
+-    passthru.tests = tests.makeBinaryWrapper;
++    tests = tests.makeBinaryWrapper;
    };
--})
-+} ./postgresql-test-hook.sh
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index c889b3865f65..f74d686b6924 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -523,12 +523,22 @@ rec {
-    *                 substitutions = { bash = "${pkgs.bash}/bin/bash"; };
-    *                 meta.platforms = lib.platforms.linux;
-    *               } ./myscript.sh;
-+   *
-+   * # setup hook with a package test
-+   * myhellohookTested = makeSetupHook {
-+   *                 deps = [ hello ];
-+   *                 substitutions = { bash = "${pkgs.bash}/bin/bash"; };
-+   *                 meta.platforms = lib.platforms.linux;
-+   *                 passthru.tests.greeting = callPackage ./test { };
-+   *               } ./myscript.sh;
-    */
--  makeSetupHook = { name ? "hook", deps ? [], substitutions ? {}, meta ? {} }: script:
-+  makeSetupHook = { name ? "hook", deps ? [], substitutions ? {}, meta ? {}, passthru ? null }: script:
-     runCommand name
-       (substitutions // {
-         inherit meta;
-         strictDeps = true;
-+      } // lib.optionalAttrs (passthru != null) {
-+        inherit passthru;
-       })
-       (''
-         mkdir -p $out/nix-support
+ } ./make-binary-wrapper.sh
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
+index d7699b2557fc..4aae1ce6876c 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
+@@ -36,8 +36,8 @@ makeSetupHook {
+     # We use the wrapProgram function.
+     makeWrapper
+   ];
+-  substitutions = {
+-    passthru.tests = let
++  passthru = {
++    tests = let
+       sample-project = ./tests/sample-project;
+ 
+       testLib = callPackage ./tests/lib.nix { };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9466bd6d8b6c..4a33563ac4f7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -863,7 +863,9 @@ with pkgs;
+     { deps = [ dieHook ];
+       substitutions = {
+         shell = targetPackages.runtimeShell;
+-        passthru.tests = tests.makeWrapper;
++      };
++      passthru = {
++        tests = tests.makeWrapper;
+       };
+     }
+     ../build-support/setup-hooks/make-wrapper.sh;
