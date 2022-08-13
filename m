@@ -1,67 +1,80 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.oci: 2.75.0 -> 2.78.0
-Date: Sat, 13 Aug 2022 19:45:35 +0000
-Message-ID: <186486.patch.d0208eadad30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.ocifs: init at 1.1.2
+Date: Sat, 13 Aug 2022 19:45:36 +0000
+Message-ID: <186486.patch.4a57232668a9@nixpkgs.nixlore.dev>
 In-Reply-To: <186486@nixpkgs.nixlore.dev>
 References: <186486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186486/commits/d0208eadad300980fff67abc405e7508219df411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186486/commits/4a57232668a92253a113a4d86d1c2a9305327c88
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/oci/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ .../python-modules/ocifs/default.nix          | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ocifs/default.nix
 
-diff --git a/pkgs/development/python-modules/oci/default.nix b/pkgs/development/python-modules/oci/default.nix
-index 205cd78757e4..e136ed354e3f 100644
---- a/pkgs/development/python-modules/oci/default.nix
-+++ b/pkgs/development/python-modules/oci/default.nix
-@@ -2,7 +2,6 @@
- , buildPythonPackage
- , certifi
- , circuitbreaker
--, configparser
- , cryptography
- , fetchFromGitHub
- , pyopenssl
-@@ -13,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/ocifs/default.nix b/pkgs/development/python-modules/ocifs/default.nix
+new file mode 100644
+index 000000000000..a28ad0bbaa01
+--- /dev/null
++++ b/pkgs/development/python-modules/ocifs/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, fsspec
++, oci
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "ocifs";
++  version = "1.1.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "oracle";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-4Yf6f89btzLij0OxGYRrnRpYCs8edDcwJPFbPZUfx9w=";
++  };
++
++  propagatedBuildInputs = [
++    fsspec
++    oci
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "ocifs"
++  ];
++
++  meta = with lib; {
++    description = "Oracle Cloud Infrastructure Object Storage fsspec implementation";
++    homepage = "https://ocifs.readthedocs.io";
++    license = with licenses; [ upl ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 51cbc01b565a..d8358eae74a6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6166,6 +6166,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "oci";
--  version = "2.75.0";
-+  version = "2.78.0";
-   format = "setuptools";
+   oci = callPackage ../development/python-modules/oci { };
  
-   disabled = pythonOlder "3.6";
-@@ -22,13 +21,12 @@ buildPythonPackage rec {
-     owner = "oracle";
-     repo = "oci-python-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-dr95RHM8h2JIqkaey7E9DzbTLfLlCCUL1ZmTIH4mBRw=";
-+    hash = "sha256-24V9vfuNMxvC5iqluW4xz7WICXbQA89xmiAH6tIDRw0=";
-   };
++  ocifs = callPackage ../development/python-modules/ocifs { };
++
+   ocrmypdf = callPackage ../development/python-modules/ocrmypdf { };
  
-   propagatedBuildInputs = [
-     certifi
-     circuitbreaker
--    configparser
-     cryptography
-     pyopenssl
-     python-dateutil
-@@ -37,9 +35,9 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "configparser==4.0.2 ; python_version < '3'" "configparser" \
--      --replace "cryptography>=3.2.1,<=3.4.7" "cryptography" \
--      --replace "pyOpenSSL>=17.5.0,<=19.1.0" "pyOpenSSL"
-+      --replace "configparser==4.0.2 ; python_version < '3'" "" \
-+      --replace "cryptography>=3.2.1,<=37.0.2" "cryptography" \
-+      --replace "pyOpenSSL>=17.5.0,<=22.0.0" "pyOpenSSL"
-   '';
- 
-   # Tests fail: https://github.com/oracle/oci-python-sdk/issues/164
+   od = callPackage ../development/python-modules/od { };
