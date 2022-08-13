@@ -1,17 +1,40 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] trivial-builders.nix: Add input argument `passthru` to makeSetupHook
-Date: Sat, 13 Aug 2022 08:37:08 +0000
-Message-ID: <186323.r1071931727@nixpkgs.nixlore.dev>
-In-Reply-To: <186323@nixpkgs.nixlore.dev>
-References: <186323@nixpkgs.nixlore.dev>
+Subject: Create necessary Overlayfs directories in Stage 2 mount
+Date: Sat, 13 Aug 2022 08:39:11 +0000
+Message-ID: <186408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186323#pullrequestreview-1071931727
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186408
+X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+When mounting an overlayfs in Stage 1, any directories depended on are automatically created. In Stage 2, they are not.
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+### Steps To Reproduce
+The following code mounts correctly in Stage 1. If the line "neededForBoot" is removed, then it tries to mount in Stage 2 and fails. The depends directories are not created in Stage 2.
+```
+fileSystems."/home" = {
+    neededForBoot = true;
+    device = "overlay";
+    fsType = "overlay";
+    options = [
+      "lowerdir=/nix/persist/home"
+      "upperdir=/.hrw/u"
+      "workdir=/.hrw/w"
+    ];
+    depends = [
+      "/nix/persist/home"
+      "/.hrw/u"
+      "/.hrw/w"
+    ];
+  };
+```
+
+### Expected behavior
+If a directory is listed in filesystem."name".depends, and it doesn't exist, then please create it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/186408
