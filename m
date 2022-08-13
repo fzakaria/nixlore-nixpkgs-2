@@ -1,38 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python310Packages.aliyun-python-sdk-core: init at 2.13.36
-Date: Sat, 13 Aug 2022 19:02:49 +0000
-Message-ID: <186461.c1214207538@nixpkgs.nixlore.dev>
-In-Reply-To: <186461@nixpkgs.nixlore.dev>
-References: <186461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc12: apply working patch for darwin-aarch64
+Date: Sat, 13 Aug 2022 19:03:03 +0000
+Message-ID: <186469.r1071989945@nixpkgs.nixlore.dev>
+In-Reply-To: <186469@nixpkgs.nixlore.dev>
+References: <186469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186461#issuecomment-1214207538
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186469#pullrequestreview-1071989945
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186461` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  20 packages built:
+Sounds OK, if it works for you.  Before this PR it won't even apply: https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/gcc12.aarch64-darwin
 
-- python310Packages.adlfs
-- python310Packages.aliyun-python-sdk-cdn
-- python310Packages.aliyun-python-sdk-config
-- python310Packages.aliyun-python-sdk-core
-- python310Packages.aliyun-python-sdk-dbfs
-- python310Packages.aliyun-python-sdk-iot
-- python310Packages.aliyun-python-sdk-kms
-- python310Packages.aliyun-python-sdk-sts
-- python310Packages.oss2
-- python310Packages.ossfs
-- python39Packages.adlfs
-- python39Packages.aliyun-python-sdk-cdn
-- python39Packages.aliyun-python-sdk-config
-- python39Packages.aliyun-python-sdk-core
-- python39Packages.aliyun-python-sdk-dbfs
-- python39Packages.aliyun-python-sdk-iot
-- python39Packages.aliyun-python-sdk-kms
-- python39Packages.aliyun-python-sdk-sts
-- python39Packages.oss2
-- python39Packages.ossfs
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
