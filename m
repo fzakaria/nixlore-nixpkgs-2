@@ -1,31 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyte: 0.8.0 -> 0.8.1
-Date: Fri, 12 Aug 2022 22:41:18 +0000
-Message-ID: <183379.r1071826432@nixpkgs.nixlore.dev>
-In-Reply-To: <183379@nixpkgs.nixlore.dev>
-References: <183379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antimicrox: 3.2.4 -> 3.2.5
+Date: Sat, 13 Aug 2022 02:14:22 +0000
+Message-ID: <183149.merged.1660356862@nixpkgs.nixlore.dev>
+In-Reply-To: <183149@nixpkgs.nixlore.dev>
+References: <183149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183379#pullrequestreview-1071826432
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183149
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 183379 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  9 packages built:
-
-- python310Packages.bpython
-- python310Packages.curtsies
-- python310Packages.pyte
-- python39Packages.bpython
-- python39Packages.curtsies
-- python39Packages.pyte
-- termtosvg
-- thefuck
-- xonsh
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as da9d41af3e5c8d84162a36ef318734e5e1699479.
