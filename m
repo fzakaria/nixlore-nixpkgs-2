@@ -1,21 +1,40 @@
-From: "Docteh" <Docteh@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu-{ea,mainline}: {2841,1092} -> {2901,1131}
+Subject: [PATCH 1/1] python310Packages.pyshark: remove stale comment
 Date: Sat, 13 Aug 2022 21:22:54 +0000
-Message-ID: <186450.c1214224278@nixpkgs.nixlore.dev>
-In-Reply-To: <186450@nixpkgs.nixlore.dev>
-References: <186450@nixpkgs.nixlore.dev>
+Message-ID: <186509.patch.d31b3a3edd6a@nixpkgs.nixlore.dev>
+In-Reply-To: <186509@nixpkgs.nixlore.dev>
+References: <186509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186450#issuecomment-1214224278
-X-GitHub-Login: Docteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186509/commits/d31b3a3edd6af89c5a75276a3043048eb8d46a3c
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went with tweaked gnome-icons, we'll see how temporary it is ;) 
-![connected](https://user-images.githubusercontent.com/190571/184510661-33419002-1541-47bf-84b4-1a11358e0b7f.png) ![connected_notification](https://user-images.githubusercontent.com/190571/184510662-0622b175-93b4-4dd7-b1dc-6027dff7dd56.png) ![disconnected](https://user-images.githubusercontent.com/190571/184510663-6ef444b2-301e-4e19-81ca-0a052e18d895.png)
+---
+ pkgs/development/python-modules/pyshark/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Bit late for this suggestion, but since the icons aren't directly used yet, could replace with something like the no texture texture from half life
-![image](https://user-images.githubusercontent.com/190571/184510770-32e2df81-f625-4f77-acb8-14b2e614de91.png)
-
-I think the proper one is `#FF00FF` and `#000000`
+diff --git a/pkgs/development/python-modules/pyshark/default.nix b/pkgs/development/python-modules/pyshark/default.nix
+index d92c58ec88bc..cadd47ca07b1 100644
+--- a/pkgs/development/python-modules/pyshark/default.nix
++++ b/pkgs/development/python-modules/pyshark/default.nix
+@@ -20,8 +20,6 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "KimiNewt";
+     repo = pname;
+-    # 0.4.5 was the last release which was tagged
+-    # https://github.com/KimiNewt/pyshark/issues/541
+     rev = "refs/tags/v${version}";
+     hash = "sha256-byll2GWY2841AAf8Xh+KfaCOtMGVKabTsLCe3gCdZ1o=";
+   };
+@@ -36,7 +34,7 @@ buildPythonPackage rec {
+   ];
+ 
+   preCheck = ''
+-    export HOME=$TMPDIR
++    export HOME=$(mktemp -d)
+   '';
+ 
+   checkInputs = [
