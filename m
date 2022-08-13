@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.mutter: 42.3 -> 42.4
-Date: Sat, 13 Aug 2022 23:05:29 +0000
-Message-ID: <186537.patch.fd7947723ebe@nixpkgs.nixlore.dev>
-In-Reply-To: <186537@nixpkgs.nixlore.dev>
-References: <186537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.37.1 -> 2.37.2
+Date: Sat, 13 Aug 2022 23:05:43 +0000
+Message-ID: <186175.merged.1660431943@nixpkgs.nixlore.dev>
+In-Reply-To: <186175@nixpkgs.nixlore.dev>
+References: <186175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186537/commits/fd7947723ebe9560fae7c0a62d88c2d7e8eec6e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186175
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/core/mutter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
-index 21488f23daa3..d49c1e2f6aa5 100644
---- a/pkgs/desktops/gnome/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome/core/mutter/default.nix
-@@ -46,13 +46,13 @@
- 
- let self = stdenv.mkDerivation rec {
-   pname = "mutter";
--  version = "42.3";
-+  version = "42.4";
- 
-   outputs = [ "out" "dev" "man" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "naOmP5AoK7WUZ+fT39xoTnD6BVNX9qLd7R25jNzOELo=";
-+    sha256 = "wix/o9GHBh2/KAw4UOEYt7UAkGXQHeMWFqzVAMSYKkA=";
-   };
- 
-   patches = [
+Merged into staging as c20092f87855c6f92f1bad20203b2631a6a97b6f.
