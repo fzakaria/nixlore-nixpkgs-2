@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.tali: 40.7 -> 40.8
-Date: Sat, 13 Aug 2022 23:00:03 +0000
-Message-ID: <186535.patch.9be26ce643af@nixpkgs.nixlore.dev>
-In-Reply-To: <186535@nixpkgs.nixlore.dev>
-References: <186535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.Libsystem: add missing modulemaps
+Date: Sat, 13 Aug 2022 23:00:27 +0000
+Message-ID: <186251.c1214242767@nixpkgs.nixlore.dev>
+In-Reply-To: <186251@nixpkgs.nixlore.dev>
+References: <186251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186535/commits/9be26ce643af35db114924091e349b46c52ae4fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186251#issuecomment-1214242767
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/games/tali/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/games/tali/default.nix b/pkgs/desktops/gnome/games/tali/default.nix
-index 40107fe4a269..7cb45ec25c1c 100644
---- a/pkgs/desktops/gnome/games/tali/default.nix
-+++ b/pkgs/desktops/gnome/games/tali/default.nix
-@@ -20,11 +20,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tali";
--  version = "40.7";
-+  version = "40.8";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/tali/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "cXqJfV0H4X4K89ZpI/USNhPEEPZSOdqX0JKeScf7C2c=";
-+    sha256 = "bBeMFg/LtNEb49FWnVOODngUDVC721KnWDGI95XAF+4=";
-   };
- 
-   nativeBuildInputs = [
+I see, so we should be changing a couple of derivations here so that the headers are together with their respective libraries, but it doesn't seem to cause any issues so far. Let's merge this as is, and fix up the headers and modulemaps being in the wrong derivation later.
