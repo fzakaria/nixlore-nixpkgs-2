@@ -1,41 +1,70 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox: add application actions to .desktop file
-Date: Sat, 13 Aug 2022 20:50:38 +0000
-Message-ID: <186498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox: add application actions to .desktop file
+Date: Sat, 13 Aug 2022 20:50:39 +0000
+Message-ID: <186498.patch.3b1f5eab31b3@nixpkgs.nixlore.dev>
+In-Reply-To: <186498@nixpkgs.nixlore.dev>
+References: <186498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186498/commits/3b1f5eab31b33fb1621ba7823317990951bf45e6
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds what the Desktop Entry Specification calls application actions for Firefox. Desktop environments present these in various ways (in GNOME, they are available via a right-click on the dash icon). The items added here are those seen in, for example, [Arch](https://github.com/archlinux/svntogit-packages/blob/packages/firefox/trunk/firefox.desktop): New Window and New Private Window.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186498
-base-commit: 636e4cb292e4bd3106a65d8d2f130c4cb4845f70
+ .../networking/browsers/firefox/wrapper.nix   | 20 +++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index 1b8e3c879676..35a98e6c8c60 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -86,6 +86,8 @@ let
+             ++ pkcs11Modules;
+       gtk_modules = [ libcanberra-gtk3 ];
+ 
++      launcherName = "${applicationName}${nameSuffix}";
++
+       #########################
+       #                       #
+       #   EXTRA PREF CHANGES  #
+@@ -167,7 +169,7 @@ let
+ 
+       desktopItem = makeDesktopItem {
+         name = applicationName;
+-        exec = "${applicationName}${nameSuffix} %U";
++        exec = "${launcherName} %U";
+         inherit icon;
+         desktopName = "${desktopName}${nameSuffix}${lib.optionalString forceWayland " (Wayland)"}";
+         genericName = "Web Browser";
+@@ -182,6 +184,20 @@ let
+           "x-scheme-handler/ftp"
+         ];
+         startupWMClass = wmClass;
++        actions = {
++          new-window = {
++            name = "New Window";
++            exec = "${launcherName} --new-window %U";
++          };
++          new-private-window = {
++            name = "New Private Window";
++            exec = "${launcherName} --private-window %U";
++          };
++          profile-manager-window = {
++            name = "Profile Manager";
++            exec = "${launcherName} --ProfileManger";
++          };
++        };
+       };
+ 
+       nativeBuildInputs = [ makeWrapper lndir jq ];
+@@ -261,7 +277,7 @@ let
+             --suffix-each GTK_PATH ':' "$gtk_modules" \
+             --prefix PATH ':' "${xdg-utils}/bin" \
+             --suffix PATH ':' "$out/bin" \
+-            --set MOZ_APP_LAUNCHER "${applicationName}${nameSuffix}" \
++            --set MOZ_APP_LAUNCHER "${launcherName}" \
+             --set MOZ_SYSTEM_DIR "$out/lib/mozilla" \
+             --set MOZ_LEGACY_PROFILES 1 \
+             --set MOZ_ALLOW_DOWNGRADE 1 \
