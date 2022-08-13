@@ -1,28 +1,28 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python310Packages.aliyun-python-sdk-kms: init at 2.16.0
-Date: Sat, 13 Aug 2022 16:13:36 +0000
-Message-ID: <186461.patch.d329b7d2ec32@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python310Packages.aliyun-python-sdk-sts: init at 3.1.0
+Date: Sat, 13 Aug 2022 16:13:37 +0000
+Message-ID: <186461.patch.34008193d548@nixpkgs.nixlore.dev>
 In-Reply-To: <186461@nixpkgs.nixlore.dev>
 References: <186461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186461/commits/d329b7d2ec32bdc0b675834f175fe364c7fb7b3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186461/commits/34008193d5488e5c43b90813e4137e546700321a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../aliyun-python-sdk-kms/default.nix         | 37 +++++++++++++++++++
+ .../aliyun-python-sdk-sts/default.nix         | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/aliyun-python-sdk-kms/default.nix
+ create mode 100644 pkgs/development/python-modules/aliyun-python-sdk-sts/default.nix
 
-diff --git a/pkgs/development/python-modules/aliyun-python-sdk-kms/default.nix b/pkgs/development/python-modules/aliyun-python-sdk-kms/default.nix
+diff --git a/pkgs/development/python-modules/aliyun-python-sdk-sts/default.nix b/pkgs/development/python-modules/aliyun-python-sdk-sts/default.nix
 new file mode 100644
-index 000000000000..4356c00a7c73
+index 000000000000..7217822bbcce
 --- /dev/null
-+++ b/pkgs/development/python-modules/aliyun-python-sdk-kms/default.nix
++++ b/pkgs/development/python-modules/aliyun-python-sdk-sts/default.nix
 @@ -0,0 +1,37 @@
 +{ lib
 +, aliyun-python-sdk-core
@@ -32,15 +32,15 @@ index 000000000000..4356c00a7c73
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aliyun-python-sdk-kms";
-+  version = "2.16.0";
++  pname = "aliyun-python-sdk-sts";
++  version = "3.1.0";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-p/GFdyyI86DdqFa2Zt2kNtguAPnxHqW78S3KsmEO41g=";
++    hash = "sha256-CpUMw2qdY+5a99WgFLp0p00kQVnuvf3yMOZqTztqnRA=";
 +  };
 +
 +  propagatedBuildInputs = [
@@ -51,25 +51,25 @@ index 000000000000..4356c00a7c73
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "aliyunsdkkms"
++    "aliyunsdksts"
 +  ];
 +
 +  meta = with lib; {
-+    description = "KMS module of Aliyun Python SDK";
++    description = "STS module of Aliyun Python SDK";
 +    homepage = "https://github.com/aliyun/aliyun-openapi-python-sdk";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 15013a06ef98..c1fe0b7aaf9c 100644
+index c1fe0b7aaf9c..cd47c891798b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -491,6 +491,8 @@ in {
+@@ -493,6 +493,8 @@ in {
  
-   aliyun-python-sdk-dbfs = callPackage ../development/python-modules/aliyun-python-sdk-dbfs { };
+   aliyun-python-sdk-kms = callPackage ../development/python-modules/aliyun-python-sdk-kms { };
  
-+  aliyun-python-sdk-kms = callPackage ../development/python-modules/aliyun-python-sdk-kms { };
++  aliyun-python-sdk-sts = callPackage ../development/python-modules/aliyun-python-sdk-sts { };
 +
    allpairspy = callPackage ../development/python-modules/allpairspy { };
  
