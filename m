@@ -1,41 +1,85 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hardlink: remove
-Date: Sat, 13 Aug 2022 03:00:40 +0000
-Message-ID: <186372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hardlink: remove
+Date: Sat, 13 Aug 2022 03:00:41 +0000
+Message-ID: <186372.patch.2e506b019ca0@nixpkgs.nixlore.dev>
+In-Reply-To: <186372@nixpkgs.nixlore.dev>
+References: <186372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186372/commits/2e506b019ca0ba0ee43617aa5f65192d899917b1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 A dignified burial for this expression. Long live hardlink on util-linux!
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186372
-base-commit: 71d9ee04f44051acbca335b6c5f583902e329987
+ pkgs/tools/system/hardlink/default.nix | 32 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ pkgs/top-level/all-packages.nix        |  2 --
+ 3 files changed, 1 insertion(+), 34 deletions(-)
+ delete mode 100644 pkgs/tools/system/hardlink/default.nix
+
+diff --git a/pkgs/tools/system/hardlink/default.nix b/pkgs/tools/system/hardlink/default.nix
+deleted file mode 100644
+index a82318648495..000000000000
+--- a/pkgs/tools/system/hardlink/default.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ lib, stdenv, fetchurl, pcre2 }:
+-
+-
+-stdenv.mkDerivation {
+-  pname = "hardlink";
+-  version = "1.3-4";
+-
+-  src = fetchurl {
+-    url = "https://src.fedoraproject.org/cgit/rpms/hardlink.git/snapshot/hardlink-aa6325ac4e8100b8ac7d38c7f0bc2708e69bd855.tar.xz";
+-    sha256 = "0g4hyrnd9hpykbf06qvvp3s4yyk7flbd95gilkf7r3w9vqiagvs2";
+-  };
+-
+-  buildInputs = [ pcre2 ];
+-  NIX_CFLAGS_LINK = "-lpcre2-8";
+-
+-  buildPhase = ''
+-    $CC -O2 hardlink.c -o hardlink $NIX_CFLAGS_LINK
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin $out/share/man/man1
+-    cp -f hardlink $out/bin/hardlink
+-    cp -f hardlink.1 $out/share/man/man1/hardlink.1
+-  '';
+-
+-  meta = with lib; {
+-    description = "Consolidate duplicate files via hardlinks";
+-    homepage = "https://pagure.io/hardlink";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b2a8d4a5a659..3ea7c71457a6 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -581,6 +581,7 @@ mapAliases ({
+   ### H ###
+ 
+   hal-flash = throw "hal-flash has been removed as Adobe Flash Player is now deprecated"; # Added 2021-02-07
++  hardlink = throw "hardlink was merged into util-linux since 2019-06-14."; # Added 2022-08-12
+   inherit (harePackages) hare harec; # Added 2022-08-10
+   hawkthorne = throw "hawkthorne has been removed because it depended on a broken version of love"; # Added 2022-01-15
+   heapster = throw "Heapster is now retired. See https://github.com/kubernetes-retired/heapster/blob/master/docs/deprecation.md"; # Added 2022-04-05
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 018e6dfc9084..27045f0896a1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7189,8 +7189,6 @@ with pkgs;
+ 
+   habitat = callPackage ../applications/networking/cluster/habitat { };
+ 
+-  hardlink = callPackage ../tools/system/hardlink { };
+-
+   hashcash = callPackage ../tools/security/hashcash { };
+ 
+   hashcat = callPackage ../tools/security/hashcat { };
