@@ -1,27 +1,23 @@
-From: "ADKaster" <ADKaster@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] Add SerenityOS as target
-Date: Sat, 13 Aug 2022 19:50:43 +0000
-Message-ID: <186484.rc945183797@nixpkgs.nixlore.dev>
-In-Reply-To: <186484.r1071992544@nixpkgs.nixlore.dev>
-References: <186484@nixpkgs.nixlore.dev> <186484.r1071992544@nixpkgs.nixlore.dev>
+Date: Sat, 13 Aug 2022 19:51:23 +0000
+Message-ID: <186484.rc945183826@nixpkgs.nixlore.dev>
+In-Reply-To: <186484.patch.495b1c0110c9@nixpkgs.nixlore.dev>
+References: <186484@nixpkgs.nixlore.dev> <186484.patch.495b1c0110c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484#discussion_r945183797
-X-GitHub-Login: ADKaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484#discussion_r945183826
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/serenity/bootstrap-build/default.nix b/pkgs/os-specific/serenity/bootstrap-build/default.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +      -DENABLE_PNP_IDS_DOWNLOAD=ON \
-> +      -DENABLE_PCI_IDS_DOWNLOAD=OFF \
-> +      -DENABLE_USB_IDS_DOWNLOAD=OFF
-> +
-> +    install -D ${tzdb} Build/${serenity_arch}/TZDB/tzdb.tar.gz
-> +    echo -n ${tzdb_version} > Build/${serenity_arch}/TZDB/version.txt
-> +    install -D ${tzdb} Build/lagom/TZDB/tzdb.tar.gz
-> +    echo -n ${tzdb_version} > Build/lagom/TZDB/version.txt
+> diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
+> @@ -74,6 +75,10 @@ let majorVersion = "12";
+>          sha256 = "sha256-JqCGJAfbOxSmkNyq49aFHteK/RFsCSLQrL9mzUCnaD0=";
+>        })
+>        ++ optional langD ../libphobos.patch
+> +      ++ optionals (targetPlatform.libc == "serenitylibc") (
+> +        (builtins.filter (lib.hasSuffix ".patch") (lib.filesystem.listFilesRecursive "${serenity.bootstrap-source}/Toolchain/Patches/gcc"))
 
-The fact these are required to be in both the lagom and serenity build directories feels like a bug in the Superbuild CMakeLists.txt to me.
+These patches need to be listed manually, as they are inside a derivation – we need to avoid import-from-derivation (building at eval time) in nixpkgs).
