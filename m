@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolt: 0.40.21 -> 0.40.25
-Date: Sat, 13 Aug 2022 14:00:45 +0000
-Message-ID: <186438.merged.1660399245@nixpkgs.nixlore.dev>
-In-Reply-To: <186438@nixpkgs.nixlore.dev>
-References: <186438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.setuptools-rust: 1.4.1 -> 1.5.0
+Date: Sat, 13 Aug 2022 14:01:07 +0000
+Message-ID: <186169.r1071966646@nixpkgs.nixlore.dev>
+In-Reply-To: <186169@nixpkgs.nixlore.dev>
+References: <186169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186438
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186169#pullrequestreview-1071966646
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e9bf32523f4a4fd60cf611c915a2e6979c9eab0.
+Approved.
+
+Successfully builds all directly-using python packages, macos 10.15 & nixos x86_64. (cherry-picked to master for testing)
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
