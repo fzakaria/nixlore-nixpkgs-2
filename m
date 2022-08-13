@@ -1,31 +1,17 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harePackages.hare: fix evaluation for riscv
-Date: Sat, 13 Aug 2022 11:45:30 +0000
-Message-ID: <186427.patch.3133c979f9a4@nixpkgs.nixlore.dev>
-In-Reply-To: <186427@nixpkgs.nixlore.dev>
-References: <186427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crow-translate: 2.9.10 -> 2.9.12
+Date: Sat, 13 Aug 2022 11:51:32 +0000
+Message-ID: <186385.r1071945324@nixpkgs.nixlore.dev>
+In-Reply-To: <186385@nixpkgs.nixlore.dev>
+References: <186385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186427/commits/3133c979f9a432af01679a277c6b042309f3def0
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186385#pullrequestreview-1071945324
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/hare/hare/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/hare/hare/default.nix b/pkgs/development/compilers/hare/hare/default.nix
-index 9411f4e4e905..2c6b8da6e342 100644
---- a/pkgs/development/compilers/hare/hare/default.nix
-+++ b/pkgs/development/compilers/hare/hare/default.nix
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-       arch =
-         if stdenv.isx86_64 then "x86_64"
-         else if stdenv.isAarch64 then "aarch64"
--        else if stdenv.isRiscV64 then "riscv64"
-+        else if stdenv.hostPlatform.isRiscV && stdenv.is64bit then "riscv64"
-         else "unsupported";
-       platform =
-         if stdenv.isLinux then "linux"
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
