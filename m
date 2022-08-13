@@ -1,36 +1,33 @@
 From: "Aaron Janse" <aaron@ajanse.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] papermc: 1.17.1r97 -> 1.17.1r399
-Date: Sat, 13 Aug 2022 14:57:32 +0000
-Message-ID: <186456.patch.e7f4fc8348eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] Update pkgs/games/papermc/default.nix
+Date: Sat, 13 Aug 2022 14:57:33 +0000
+Message-ID: <186456.patch.8f4958a80fc9@nixpkgs.nixlore.dev>
 In-Reply-To: <186456@nixpkgs.nixlore.dev>
 References: <186456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/e7f4fc8348eb15f7697eef57a705818f317ced98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/8f4958a80fc969d92e0ef75ac45c2326fe2cf8a1
 X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f994bbb83f3d2fe3053b9bd16f25689b76e9356f)
+Co-authored-by: Joel <jyooru+github@protonmail.ch>
+(cherry picked from commit 86f325b117bcc45d44f05a5a4da89c2d03bb41c4)
 ---
- pkgs/games/papermc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/papermc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/games/papermc/default.nix b/pkgs/games/papermc/default.nix
-index 6740b51cfd92..5b149a462c21 100644
+index 5b149a462c21..0eb996bdf121 100644
 --- a/pkgs/games/papermc/default.nix
 +++ b/pkgs/games/papermc/default.nix
-@@ -1,10 +1,10 @@
- { lib, stdenv, fetchurl, bash, jre }:
- let
+@@ -3,7 +3,7 @@ let
    mcVersion = "1.17.1";
--  buildNum = "97";
-+  buildNum = "399";
+   buildNum = "399";
    jar = fetchurl {
-     url = "https://papermc.io/api/v1/paper/${mcVersion}/${buildNum}/download";
--    sha256 = "sha256:0d7q6v5w872phcgkha7j5sxniqq9wqbh1jxdvyvy6d2jl74g1gzw";
-+    sha256 = "sha256-Vkvzp41nSsgoJLHcL846kHLf/yaehyNnNUqDq00G4nw=";
+-    url = "https://papermc.io/api/v1/paper/${mcVersion}/${buildNum}/download";
++    url = "https://papermc.io/api/v2/projects/paper/versions/${mcVersion}/builds/${buildNum}/downloads/paper-${mcVersion}-${buildNum}.jar";
+     sha256 = "sha256-Vkvzp41nSsgoJLHcL846kHLf/yaehyNnNUqDq00G4nw=";
    };
  in stdenv.mkDerivation {
-   pname = "papermc";
