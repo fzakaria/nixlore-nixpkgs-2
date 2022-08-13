@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compilers.ghc941: 9.4.0.20220721 -> 9.4.1
-Date: Sat, 13 Aug 2022 18:55:30 +0000
-Message-ID: <185739.merged.1660416930@nixpkgs.nixlore.dev>
-In-Reply-To: <185739@nixpkgs.nixlore.dev>
-References: <185739@nixpkgs.nixlore.dev>
+Subject: Re: python310Packages.psycopg: fails to install on darwin
+Date: Sat, 13 Aug 2022 22:12:18 +0000
+Message-ID: <185918.closed.1660428738@nixpkgs.nixlore.dev>
+In-Reply-To: <185918@nixpkgs.nixlore.dev>
+References: <185918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185739
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185918
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as d0706da55e4f028b8f91d32ea6c9d20a5f4429b0.
+Closed.
