@@ -1,15 +1,15 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cataclysm-dda olny english language again.
-Date: Sat, 13 Aug 2022 22:13:11 +0000
-Message-ID: <186304.c1214229709@nixpkgs.nixlore.dev>
-In-Reply-To: <186304@nixpkgs.nixlore.dev>
-References: <186304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.govee-ble: 0.14.0 -> 0.14.1
+Date: Sat, 13 Aug 2022 22:13:54 +0000
+Message-ID: <186514.c1214229800@nixpkgs.nixlore.dev>
+In-Reply-To: <186514@nixpkgs.nixlore.dev>
+References: <186514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186304#issuecomment-1214229709
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186514#issuecomment-1214229800
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I opened a PR that might fix this at #186521. If you are able to build the PR under Darwin and see if that helps, it would be appreciated.
+Result of `nixpkgs-review pr 186514` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
