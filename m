@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "obi12341" <obi12341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: railcar: builds fail on macOS
-Date: Wed, 06 Jul 2022 21:16:59 +0000
-Message-ID: <95346.closed.1657142219@nixpkgs.nixlore.dev>
-In-Reply-To: <95346@nixpkgs.nixlore.dev>
-References: <95346@nixpkgs.nixlore.dev>
+Subject: Re: error installing webstorm package
+Date: Sat, 13 Aug 2022 04:23:34 +0000
+Message-ID: <95441.c1213651278@nixpkgs.nixlore.dev>
+In-Reply-To: <95441@nixpkgs.nixlore.dev>
+References: <95441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95346
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95441#issuecomment-1213651278
+X-GitHub-Login: obi12341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+exact same error with phpstorm
