@@ -1,40 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Docteh" <Docteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pyshark: remove stale comment
-Date: Sat, 13 Aug 2022 21:22:53 +0000
-Message-ID: <186509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yuzu-{ea,mainline}: {2841,1092} -> {2901,1131}
+Date: Sat, 13 Aug 2022 21:22:54 +0000
+Message-ID: <186450.c1214224278@nixpkgs.nixlore.dev>
+In-Reply-To: <186450@nixpkgs.nixlore.dev>
+References: <186450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186509
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186450#issuecomment-1214224278
+X-GitHub-Login: Docteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Remove stale comment
+I went with tweaked gnome-icons, we'll see how temporary it is ;) 
+![connected](https://user-images.githubusercontent.com/190571/184510661-33419002-1541-47bf-84b4-1a11358e0b7f.png) ![connected_notification](https://user-images.githubusercontent.com/190571/184510662-0622b175-93b4-4dd7-b1dc-6027dff7dd56.png) ![disconnected](https://user-images.githubusercontent.com/190571/184510663-6ef444b2-301e-4e19-81ca-0a052e18d895.png)
 
-###### Things done
+Bit late for this suggestion, but since the icons aren't directly used yet, could replace with something like the no texture texture from half life
+![image](https://user-images.githubusercontent.com/190571/184510770-32e2df81-f625-4f77-acb8-14b2e614de91.png)
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/186509
-base-commit: 7df856b32dc8e19e6f1c979620787fbd27f1b13d
+I think the proper one is `#FF00FF` and `#000000`
