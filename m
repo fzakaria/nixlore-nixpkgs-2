@@ -1,27 +1,22 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security: add size option to /run/wrappers
-Date: Fri, 12 Aug 2022 15:57:43 +0000
-Message-ID: <184368.rc944605168@nixpkgs.nixlore.dev>
-In-Reply-To: <184368.rc934465745@nixpkgs.nixlore.dev>
-References: <184368@nixpkgs.nixlore.dev> <184368.rc934465745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaxlib: fix darwin build
+Date: Sat, 13 Aug 2022 00:48:09 +0000
+Message-ID: <184395.rc944980736@nixpkgs.nixlore.dev>
+In-Reply-To: <184395.rc941952146@nixpkgs.nixlore.dev>
+References: <184395@nixpkgs.nixlore.dev> <184395.rc941952146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184368#discussion_r944605168
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184395#discussion_r944980736
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-> @@ -188,6 +188,16 @@ in
-> [...]
->  
-> +    security.wrapperDirSize = lib.mkOption {
-> +      default = "50%";
-> +      example = "10G";
-> +      type = lib.types.str;
-> +      description = ''
-> +        Size limit for the /run/wrappers tmpfs. Look at mount(8), tmpfs size option,
-> +        for the accepted syntax. WARNING: don't set to less than 1GB.
+> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+> @@ -232,17 +239,31 @@ let
+>        # 4) Patch tensorflow sources to work with later versions of protobuf. See
+>        #    https://github.com/google/jax/issues/9534. Note that this should be
+>        #    removed on the next release after 0.3.0.
+> +      # 5) Patch in https://github.com/bazelbuild/rules_cc/pull/136 to fix the bazel compiler detection on aarch64-darwin
 
-Agreed, 1GB is more than you'll ever need. I was being perhaps too cautious. +1 I'll reduce this warning to say 64MB, that seems like a quite reasonable estimate.
+I don't think `fetchpatch` will work: the commit is on a PR, so when the PR is merged / closed and the branch deleted it will eventually be garbage collected. I'll remove it then.
