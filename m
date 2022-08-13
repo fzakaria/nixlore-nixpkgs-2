@@ -1,28 +1,28 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python310Packages.aliyun-python-sdk-iot: init at 8.41.0
-Date: Sat, 13 Aug 2022 16:13:39 +0000
-Message-ID: <186461.patch.467b0b65a335@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python310Packages.aliyun-python-sdk-cdn: init at 3.7.1
+Date: Sat, 13 Aug 2022 16:13:40 +0000
+Message-ID: <186461.patch.21c6880e258f@nixpkgs.nixlore.dev>
 In-Reply-To: <186461@nixpkgs.nixlore.dev>
 References: <186461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186461/commits/467b0b65a3351a29bba36bc9def4bd6b0918a3b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186461/commits/21c6880e258feecad7284a8339fb6de62ee4e1a6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../aliyun-python-sdk-iot/default.nix         | 37 +++++++++++++++++++
+ .../aliyun-python-sdk-cdn/default.nix         | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/aliyun-python-sdk-iot/default.nix
+ create mode 100644 pkgs/development/python-modules/aliyun-python-sdk-cdn/default.nix
 
-diff --git a/pkgs/development/python-modules/aliyun-python-sdk-iot/default.nix b/pkgs/development/python-modules/aliyun-python-sdk-iot/default.nix
+diff --git a/pkgs/development/python-modules/aliyun-python-sdk-cdn/default.nix b/pkgs/development/python-modules/aliyun-python-sdk-cdn/default.nix
 new file mode 100644
-index 000000000000..cc5c77d67c53
+index 000000000000..7a34db334fab
 --- /dev/null
-+++ b/pkgs/development/python-modules/aliyun-python-sdk-iot/default.nix
++++ b/pkgs/development/python-modules/aliyun-python-sdk-cdn/default.nix
 @@ -0,0 +1,37 @@
 +{ lib
 +, aliyun-python-sdk-core
@@ -32,15 +32,15 @@ index 000000000000..cc5c77d67c53
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aliyun-python-sdk-iot";
-+  version = "8.41.0";
++  pname = "aliyun-python-sdk-cdn";
++  version = "3.7.1";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-t/SIEW1JMTyeOhhxx6IhLsbQa0D3aqD2hqGk8+Ka0ns=";
++    hash = "sha256-GAY4o9lr+1m8g1T7EhL5jLjEdfMWC/1vJ3UC4PQzvjI=";
 +  };
 +
 +  propagatedBuildInputs = [
@@ -51,26 +51,26 @@ index 000000000000..cc5c77d67c53
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "aliyunsdkiot"
++    "aliyunsdkcdn"
 +  ];
 +
 +  meta = with lib; {
-+    description = "IoT module of Aliyun Python SDK";
++    description = "CDN module of Aliyun Python SDK";
 +    homepage = "https://github.com/aliyun/aliyun-openapi-python-sdk";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ffa80ee183b1..bbadd885f0ac 100644
+index bbadd885f0ac..6060c1be63e4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -491,6 +491,8 @@ in {
+@@ -487,6 +487,8 @@ in {
+ 
+   algebraic-data-types = callPackage ../development/python-modules/algebraic-data-types { };
+ 
++  aliyun-python-sdk-cdn = callPackage ../development/python-modules/aliyun-python-sdk-cdn { };
++
+   aliyun-python-sdk-core = callPackage ../development/python-modules/aliyun-python-sdk-core { };
  
    aliyun-python-sdk-dbfs = callPackage ../development/python-modules/aliyun-python-sdk-dbfs { };
- 
-+  aliyun-python-sdk-iot = callPackage ../development/python-modules/aliyun-python-sdk-iot { };
-+
-   aliyun-python-sdk-kms = callPackage ../development/python-modules/aliyun-python-sdk-kms { };
- 
-   aliyun-python-sdk-sts = callPackage ../development/python-modules/aliyun-python-sdk-sts { };
