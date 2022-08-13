@@ -1,88 +1,113 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] maintainers: add serenity team
-Date: Sat, 13 Aug 2022 19:36:55 +0000
-Message-ID: <186484.patch.6577d99da84b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] serenity.rootfs: support cross-compiling from darwin
+Date: Sat, 13 Aug 2022 19:36:56 +0000
+Message-ID: <186484.patch.8f72d38b55e5@nixpkgs.nixlore.dev>
 In-Reply-To: <186484@nixpkgs.nixlore.dev>
 References: <186484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484/commits/6577d99da84bf4c2211881cd1700b3f94fbdfdb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484/commits/8f72d38b55e5d09cf430dadc0690781a801d2197
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/team-list.nix             | 8 ++++++++
- pkgs/os-specific/serenity/default.nix | 4 ++--
- pkgs/os-specific/serenity/headers.nix | 2 +-
- pkgs/os-specific/serenity/rootfs.nix  | 2 +-
- 4 files changed, 12 insertions(+), 4 deletions(-)
+ pkgs/os-specific/serenity/default.nix | 19 ++++++++++++-------
+ pkgs/os-specific/serenity/rootfs.nix  |  5 ++++-
+ pkgs/top-level/all-packages.nix       |  2 +-
+ 3 files changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 249d39ef2fde..814c321011e1 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -800,6 +800,14 @@ with lib.maintainers; {
-     shortName = "SageMath";
-   };
- 
-+  serenity = {
-+    members = [
-+      emilytrau
-+    ];
-+    scope = "Maintain SerenityOS related packages.";
-+    shortName = "SerenityOS";
-+  };
-+
-   sphinx = {
-     members = [
-       SuperSandro2000
 diff --git a/pkgs/os-specific/serenity/default.nix b/pkgs/os-specific/serenity/default.nix
-index 15ca4457ce90..7c8c62d57f30 100644
+index 7c8c62d57f30..5655e3a845ac 100644
 --- a/pkgs/os-specific/serenity/default.nix
 +++ b/pkgs/os-specific/serenity/default.nix
-@@ -68,7 +68,7 @@ let
-         description = "${pname}. A library for SerenityOS";
-         homepage = "https://serenityos.org";
-         license = licenses.bsd2;
--        maintainers = with maintainers; [ emilytrau ];
-+        maintainers = teams.serenity.members;
-         platforms = platforms.serenity;
-       };
-     };
-@@ -107,7 +107,7 @@ let
+@@ -4,8 +4,7 @@
+ , runCommand
+ , callPackage
+ , buildPackages
+-, pkgsBuildBuild
+-, removeReferencesTo
++, patchelf
+ }:
+ let
+   rev = "0bbd9040efbe97850a18a49a9cea25498d727f13";
+@@ -41,11 +40,8 @@ let
+ 
+       dontUnpack = true;
+ 
+-      buildInputs = builtins.attrValues deps;
+-
+       nativeBuildInputs = [
+-        removeReferencesTo
+-        pkgsBuildBuild.autoPatchelfHook
++        patchelf
+       ];
+ 
+       installPhase = ''
+@@ -61,7 +57,10 @@ let
+       '';
+ 
+       preFixup = ''
+-        find $out/lib -type f -exec remove-references-to -t ${rootfs} {} +
++        for i in $out/lib/*.so*; do
++          echo "setting RPATH of $i"
++          patchelf  --set-rpath "${lib.makeLibraryPath (builtins.attrValues deps)}" $i || true
++        done
+       '';
+ 
+       meta = with lib; {
+@@ -97,12 +96,18 @@ let
+     pname = "DynamicLoader";
+     inherit version;
+ 
++    nativeBuildInputs = [ patchelf ];
++
+     dontUnpack = true;
+     installPhase = ''
+       mkdir -p $out/lib
+       cp -r ${rootfs}/lib/Loader.* $out/lib
+     '';
+ 
++    preFixup = ''
++      patchelf --set-rpath "" $out/lib/Loader.so
++    '';
++
+     meta = with lib; {
        description = "Dynamic loader for SerenityOS";
        homepage = "https://serenityos.org";
-       license = licenses.bsd2;
--      maintainers = with maintainers; [ emilytrau ];
-+      maintainers = teams.serenity.members;
-       platforms = platforms.serenity;
-     };
-   };
-diff --git a/pkgs/os-specific/serenity/headers.nix b/pkgs/os-specific/serenity/headers.nix
-index 97c24e344dc1..3d60cc39d89b 100644
---- a/pkgs/os-specific/serenity/headers.nix
-+++ b/pkgs/os-specific/serenity/headers.nix
-@@ -8,7 +8,7 @@ runCommand "serenity-headers-${version}" {
-     description = "Header files for the SerenityOS kernel and LibC";
-     homepage = "https://serenityos.org";
-     license = licenses.bsd2;
--    maintainers = with maintainers; [ emilytrau ];
-+    maintainers = teams.serenity.members;
-     platforms = platforms.serenity;
-   };
- }
 diff --git a/pkgs/os-specific/serenity/rootfs.nix b/pkgs/os-specific/serenity/rootfs.nix
-index 7aeb2fe021fb..39e91d4e51ae 100644
+index 39e91d4e51ae..2ef1611a5343 100644
 --- a/pkgs/os-specific/serenity/rootfs.nix
 +++ b/pkgs/os-specific/serenity/rootfs.nix
-@@ -80,7 +80,7 @@ stdenv.mkDerivation rec {
-     description = "Graphical Unix-like operating system for desktop computers";
-     homepage = "https://serenityos.org";
-     license = licenses.bsd2;
--    maintainers = with maintainers; [ emilytrau ];
-+    maintainers = teams.serenity.members;
-     platforms = platforms.serenity;
+@@ -20,13 +20,16 @@ stdenv.mkDerivation rec {
+       --replace "gcc-ar" "ar" \
+       --replace "gcc-nm" "nm" \
+       --replace "gcc-ranlib" "ranlib"
++    # don't build darwin-specific host development tools
++    substituteInPlace Userland/Libraries/LibCore/CMakeLists.txt \
++      --replace "APPLE" "FALSE"
+     echo "" > Userland/Libraries/LibC/stubs.cpp
+     echo "" > Tests/LibELF/CMakeLists.txt
+   '';
+ 
+   depsBuildBuild =
+     [
+-      buildPackages.stdenv.cc
++      buildPackages.gccStdenv.cc
+       pkgsBuildBuild.cmake
+       pkgsBuildBuild.ninja
+     ]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a90f4571d283..2ecb1484cc42 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -40881,7 +40881,7 @@ with pkgs;
+ 
+   serenity = callPackage ../os-specific/serenity { };
+   serenityCross = callPackage ../os-specific/serenity {
+-    stdenv = crossLibcStdenv;
++    stdenv = gccCrossLibcStdenv;
    };
- }
+ 
+   omnisharp-roslyn = callPackage ../development/tools/omnisharp-roslyn { };
