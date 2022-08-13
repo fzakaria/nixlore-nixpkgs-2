@@ -1,44 +1,15 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "ali-abrar" <ali-abrar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] nixos-rebuild: switch to tmpDir during rebuilds
-Date: Sat, 13 Aug 2022 14:58:30 +0000
-Message-ID: <186456.patch.06cb11191c65@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] Merge pull request #150856 from NixOS/backport-150065-to-release-21.05
+Date: Sat, 13 Aug 2022 14:58:31 +0000
+Message-ID: <186456.patch.afd872d5f9a8@nixpkgs.nixlore.dev>
 In-Reply-To: <186456@nixpkgs.nixlore.dev>
 References: <186456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/06cb11191c658a396a8858f492b41ce3bd179e81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/afd872d5f9a8548258565d473d1fabca12beef94
 X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a workaround for issue #144811 until this issue is either fixed
-on nix itself.
-
-(cherry picked from commit f88bd76fcd132e3f525a84bea976cac08a545afd)
----
- pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-index 37e0abaf4b42..95e77eafd2c3 100755
---- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-+++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-@@ -359,14 +359,16 @@ if [ "$action" = edit ]; then
-     exit 1
- fi
- 
--
-+ORIGIN_PWD="$PWD"
- tmpDir=$(mktemp -t -d nixos-rebuild.XXXXXX)
- SSHOPTS="$NIX_SSHOPTS -o ControlMaster=auto -o ControlPath=$tmpDir/ssh-%n -o ControlPersist=60"
-+cd "$tmpDir"
- 
- cleanup() {
-     for ctrl in "$tmpDir"/ssh-*; do
-         ssh -o ControlPath="$ctrl" -O exit dummyhost 2>/dev/null || true
-     done
-+    cd "$ORIGIN_PWD"
-     rm -rf "$tmpDir"
- }
- trap cleanup EXIT
+[nixlore: commit afd872d5f9a8548258565d473d1fabca12beef94 is a merge and has no patch of its own.]
