@@ -1,38 +1,31 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] thunderbird: 91.3.1 -> 91.4.0
-Date: Sat, 13 Aug 2022 14:57:35 +0000
-Message-ID: <186456.patch.55ac78d5cf07@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] nixos/unifi: Apply log4j2 mitigation
+Date: Sat, 13 Aug 2022 14:57:36 +0000
+Message-ID: <186456.patch.22e78143f2de@nixpkgs.nixlore.dev>
 In-Reply-To: <186456@nixpkgs.nixlore.dev>
 References: <186456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/55ac78d5cf0799ac035cc8f916d4899f58190f5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/22e78143f2de93148bbecfd1b291122ee82a7273
 X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Cherry-picked from 901064350e0, skipping 91.3.2.)
+(cherry picked from commit e992604bf0b4afb4c3e8ccad04d6ea69bba49681)
 ---
- .../networking/mailreaders/thunderbird/91/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/unifi.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix
-index d99853474a73..c63ef73fa18c 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix
-@@ -2,12 +2,12 @@
- 
- callPackage (import ../../../browsers/firefox/common.nix rec {
-   pname = "thunderbird";
--  ffversion = "91.3.1";
-+  ffversion = "91.4.0";
-   application = "comm/mail";
-   binaryName = pname;
-   src = fetchurl {
-     url = "mirror://mozilla/thunderbird/releases/${ffversion}/source/thunderbird-${ffversion}.source.tar.xz";
--    sha512 = "4938f676ddeeba37da1f2086d76a2ef2c870738169f7e10b35b83e4ed772df634825ee25c28232df1ac1e3a18a9466e97dc7ee318abbf43f1f4ce6479a13975b";
-+    sha512 = "f19eba17b8018d11358258f6c9fbe4b2d20858f5afdf82ad5a81de5f6191f833ecf01ee4631297b0880dfa8b76baa1f9cd09a976cab2d2206ca5a902283fa102";
-   };
-   patches = [
-   ];
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+index 62bcf7a14972..1ccaa259295b 100644
+--- a/nixos/modules/services/networking/unifi.nix
++++ b/nixos/modules/services/networking/unifi.nix
+@@ -7,6 +7,7 @@ let
+     @${cfg.jrePackage}/bin/java java \
+         ${optionalString (cfg.initialJavaHeapSize != null) "-Xms${(toString cfg.initialJavaHeapSize)}m"} \
+         ${optionalString (cfg.maximumJavaHeapSize != null) "-Xmx${(toString cfg.maximumJavaHeapSize)}m"} \
++        ${optionalString (lib.versionOlder cfg.unifiPackage.version "6.5.54") "-Dlog4j2.formatMsgNoLookups=true"} \
+         -jar ${stateDir}/lib/ace.jar
+   '';
+   mountPoints = [
