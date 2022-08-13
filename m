@@ -1,17 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacebar: 1.2.1 -> 1.4.0
-Date: Fri, 12 Aug 2022 20:57:25 +0000
-Message-ID: <169448.r1071772544@nixpkgs.nixlore.dev>
-In-Reply-To: <169448@nixpkgs.nixlore.dev>
-References: <169448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
+Date: Sat, 13 Aug 2022 03:17:21 +0000
+Message-ID: <169116.rc945042754@nixpkgs.nixlore.dev>
+In-Reply-To: <169116.rc943048224@nixpkgs.nixlore.dev>
+References: <169116@nixpkgs.nixlore.dev> <169116.rc943048224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169448#pullrequestreview-1071772544
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r945042754
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -1979,7 +1962,30 @@ in
+> [...]
+> +        restartTriggers = map (x: x.source) (attrValues (unitFiles config.systemd.network)) ++ [
+> +          config.environment.etc."systemd/networkd.conf".source
+> +        ];
+> +      };
+> +
+> +      systemd.services.systemd-networkd.aliases = [ "dbus-org.freedesktop.network1.service" ];
+>  
+>        networking.iproute2 = mkIf (cfg.config.addRouteTablesToIPRoute2 && cfg.config.routeTables != { }) {
 
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+Ah, I hadn't been running the `nixos/tests/systemd-networkd.nix` test. Will do that going forward.
