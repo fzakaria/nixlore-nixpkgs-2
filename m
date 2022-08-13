@@ -1,21 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php80Extensions.protobuf: 3.21.4 -> 3.21.5
-Date: Sat, 13 Aug 2022 23:02:46 +0000
-Message-ID: <186364.c1214243113@nixpkgs.nixlore.dev>
-In-Reply-To: <186364@nixpkgs.nixlore.dev>
-References: <186364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.Libsystem: add missing modulemaps
+Date: Sat, 13 Aug 2022 23:02:58 +0000
+Message-ID: <186251.c1214243147@nixpkgs.nixlore.dev>
+In-Reply-To: <186251@nixpkgs.nixlore.dev>
+References: <186251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186364#issuecomment-1214243113
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186251#issuecomment-1214243147
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Again, ofborg thinks this is not built on darwin - but it is.
-
-https://gist.github.com/GrahamcOfBorg/59ae31b15eeda43f0b5093a1c53b1177
-https://hydra.nixos.org/jobset/nixpkgs/trunk/jobs-tab?filter=php80Extensions
-https://hydra.nixos.org/jobset/nixpkgs/trunk/jobs-tab?filter=php81Extensions
-
-Looks like `buildPecl` doesn't set `meta.platforms` so it defaults to `x86_64-linux` only.
+@viraptor I've tried to build this myself but it takes way too much disk space. It should be pretty safe since it only adds files, it doesn't modify them or remove them, so I'll go ahead and merge, but if you manage to build it after all leave a comment, we can always revert if there's issues.
