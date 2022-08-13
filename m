@@ -1,54 +1,44 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xfce.xfce4-screenshooter: reformat nix expression
+Subject: [PATCH 1/1] althttpd: unstable-2022-01-10 -> unstable-2022-08-12, fix cross compilation
 Date: Sat, 13 Aug 2022 12:00:06 +0000
-Message-ID: <186429.patch.05da0f72299b@nixpkgs.nixlore.dev>
-In-Reply-To: <186429@nixpkgs.nixlore.dev>
-References: <186429@nixpkgs.nixlore.dev>
+Message-ID: <186430.patch.41bf82e71ba6@nixpkgs.nixlore.dev>
+In-Reply-To: <186430@nixpkgs.nixlore.dev>
+References: <186430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186429/commits/05da0f72299b9093a61893914d98b6d0e44e9283
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186430/commits/41bf82e71ba681ec4ef805a3f2aa51a6f4004779
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xfce4-screenshooter/default.nix           | 21 +++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ pkgs/servers/althttpd/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
-index 1e8a9230661f..1a7b54bbad54 100644
---- a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
-@@ -1,4 +1,13 @@
--{ lib, mkXfceDerivation, exo, gtk3, libsoup, libxfce4ui, libxfce4util, xfce4-panel, glib-networking }:
-+{ lib
-+, mkXfceDerivation
-+, exo
-+, glib-networking
-+, gtk3
-+, libsoup
-+, libxfce4ui
-+, libxfce4util
-+, xfce4-panel
-+}:
+diff --git a/pkgs/servers/althttpd/default.nix b/pkgs/servers/althttpd/default.nix
+index 34b6f6fb5b7b..1f3271be6ab1 100644
+--- a/pkgs/servers/althttpd/default.nix
++++ b/pkgs/servers/althttpd/default.nix
+@@ -2,16 +2,18 @@
  
- mkXfceDerivation {
-   category = "apps";
-@@ -8,7 +17,15 @@ mkXfceDerivation {
+ stdenv.mkDerivation rec {
+   pname = "althttpd";
+-  version = "unstable-2022-01-10";
++  version = "unstable-2022-08-12";
  
-   sha256 = "sha256-i3QdQij58JYv3fWdESUeTV0IW3A8RVGNtmuxUc6FUMg=";
+   src = fetchfossil {
+     url = "https://sqlite.org/althttpd/";
+-    rev = "83196564d05f33c3";
+-    sha256 = "sha256-z/XMVnDihcO56kJaXIJGUUdnz8mR5jlySrLZX1tkV5c=";
++    rev = "823a1d985d4bacaa";
++    sha256 = "sha256-yfVsOfqtHw9ftnK5B4RWeRR/ygfsTEDm7fFSaVxsCas=";
+   };
  
--  buildInputs = [ exo gtk3 libsoup libxfce4ui libxfce4util xfce4-panel glib-networking ];
-+  buildInputs = [
-+    exo
-+    glib-networking
-+    gtk3
-+    libsoup
-+    libxfce4ui
-+    libxfce4util
-+    xfce4-panel
-+  ];
+   buildInputs = [ openssl ];
  
-   meta = with lib; {
-     description = "Screenshot utility for the Xfce desktop";
++  makeFlags = [ "CC:=$(CC)" ];
++
+   installPhase = ''
+     install -Dm755 -t $out/bin althttpd
+   '';
