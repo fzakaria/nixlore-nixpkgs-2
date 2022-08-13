@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] firefox-esr-91-unwrapped: 91.3.0esr -> 91.4.0esr
-Date: Sat, 13 Aug 2022 14:57:07 +0000
-Message-ID: <186456.patch.fd0136ab42c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] ungoogled-chromium: 96.0.4664.45 -> 96.0.4664.93
+Date: Sat, 13 Aug 2022 14:57:08 +0000
+Message-ID: <186456.patch.725e891f4a12@nixpkgs.nixlore.dev>
 In-Reply-To: <186456@nixpkgs.nixlore.dev>
 References: <186456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/fd0136ab42c7441426eab12dcaa57d83a7197afc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/725e891f4a12461c31980aac125eeace1a66b0fa
 X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8474bbde7480d3e284f6c7c39004610ea6370566)
+(cherry picked from commit a5782a2b53e2bb77d1cb7cb9aa1242b2b296f247)
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index f780fc65ea95..48cf3a1d5cbc 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -33,10 +33,10 @@ rec {
- 
-   firefox-esr-91 = common rec {
-     pname = "firefox-esr";
--    ffversion = "91.3.0esr";
-+    ffversion = "91.4.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "7cf6efd165acc134bf576715580c103a2fc10ab928ede4c18f69908c62a04eb0f60affa8ceafd5883b393c31b85cae6821d0ae063c9e78117456d475947deaa9";
-+      sha512 = "781bf62a0e1215cad7d90de7c822978997bfeaf71bde4e7124a732921d130762c6654417c708a299726039d1603ff5e0796106118ad4b2ddef4e9dac84887765";
-     };
- 
-     meta = {
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 8a323717439c..1b59e06a5cc5 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -44,9 +44,9 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "96.0.4664.45",
+-    "sha256": "01q4fsf2cbx6g9nnaihvc5jj3ap8jq2gf16pnhf7ixzbhgcnm328",
+-    "sha256bin64": "0546i4yd1jahv088hjxpq0jc393pscvl5ap3s2qw5jrybliyfd2g",
++    "version": "96.0.4664.93",
++    "sha256": "14rlm91pzpdll6x2r1sxdswiv19h1ykxcq0csi9k9g0a9s71yyvw",
++    "sha256bin64": "15233njj6ln7q3c112ssfh9s4m3shhp920zw8648z9dr7k8512qb",
+     "deps": {
+       "gn": {
+         "version": "2021-09-24",
+@@ -55,8 +55,8 @@
+         "sha256": "0y4414h8jqsbz5af6pn91c0vkfp4s281s85g992xfyl785c5zbsi"
+       },
+       "ungoogled-patches": {
+-        "rev": "96.0.4664.45-1",
+-        "sha256": "1k0kf5ika1sz489bcbn485kmdq1xp7ssa80gbqrpd60xihkhnrm3"
++        "rev": "96.0.4664.93-1",
++        "sha256": "0r8cwriaxbmzy9sxa6mx71h8n1a0x7pdx3kmqc1sg97b2qwmg15r"
+       }
+     }
+   }
