@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.psycopg: use proper shared library extension
-Date: Sat, 13 Aug 2022 23:23:27 +0000
-Message-ID: <186513.r1072014616@nixpkgs.nixlore.dev>
-In-Reply-To: <186513@nixpkgs.nixlore.dev>
-References: <186513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-bench: 0.6.8 -> 0.6.9
+Date: Sat, 13 Aug 2022 23:25:12 +0000
+Message-ID: <186278.c1214245533@nixpkgs.nixlore.dev>
+In-Reply-To: <186278@nixpkgs.nixlore.dev>
+References: <186278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186513#pullrequestreview-1072014616
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186278#issuecomment-1214245533
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+nixpkgs-review built fine on NixOS 22.05 Linux x64
+Also I'm able to launch the executable.
