@@ -1,50 +1,202 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] serenitylibc: rename to serenitylibcCross
-Date: Sat, 13 Aug 2022 19:36:46 +0000
-Message-ID: <186484.patch.531ae8438ebe@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] binutils: fetch serenity patch
+Date: Sat, 13 Aug 2022 19:36:47 +0000
+Message-ID: <186484.patch.ad7bc1a4f6be@nixpkgs.nixlore.dev>
 In-Reply-To: <186484@nixpkgs.nixlore.dev>
 References: <186484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484/commits/531ae8438ebea60e7bb5c3c129121e11cd3b9b5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484/commits/ad7bc1a4f6be333104cda925286582e19bde459c
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../tools/misc/binutils/default.nix           |   6 +-
+ .../misc/binutils/support-serenity.patch      | 159 ------------------
+ 2 files changed, 4 insertions(+), 161 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/binutils/support-serenity.patch
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 06cd3b73eaab..007977cb1150 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20976,7 +20976,7 @@ with pkgs;
-     inherit (stdenv.targetPlatform) libc;
-   in     if libc == "msvcrt" then targetPackages.windows.mingw_w64_headers or windows.mingw_w64_headers
-     else if libc == "nblibc" then targetPackages.netbsdCross.headers or netbsdCross.headers
--    else if libc == "serenity" then targetPackages.serenitylibc.headers or serenitylibc.headers
-+    else if libc == "serenity" then targetPackages.serenitylibcCross.headers or serenitylibcCross.headers
-     else if libc == "libSystem" && stdenv.targetPlatform.isAarch64 then targetPackages.darwin.LibsystemCross or darwin.LibsystemCross
-     else null;
- 
-@@ -20996,7 +20996,7 @@ with pkgs;
-     else if name == "newlib-nano" then targetPackages.newlib-nanoCross or newlib-nanoCross
-     else if name == "musl" then targetPackages.muslCross or muslCross
-     else if name == "msvcrt" then targetPackages.windows.mingw_w64 or windows.mingw_w64
--    else if name == "serenity" then targetPackages.serenitylibc or serenitylibc
-+    else if name == "serenity" then targetPackages.serenitylibcCross or serenitylibcCross
-     else if name == "libSystem" then
-       if stdenv.targetPlatform.useiOSPrebuilt
-       then targetPackages.darwin.iosSdkPkgs.libraries or darwin.iosSdkPkgs.libraries
-@@ -40879,7 +40879,8 @@ with pkgs;
-     stdenv = crossLibcStdenv;
-   };
- 
--  serenitylibc = callPackage ../os-specific/serenity/libc.nix {
-+  serenitylibc = callPackage ../os-specific/serenity/libc.nix { };
-+  serenitylibcCross = callPackage ../os-specific/serenity/libc.nix {
-     stdenv = crossLibcStdenv;
-   };
- 
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 80312163e221..e432d32dae5f 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -99,8 +99,10 @@ stdenv.mkDerivation (finalAttrs: {
+   # https://github.com/archlinux/svntogit-community/blob/c8d53dd1734df7ab15931f7fad0c9acb8386904c/trunk/avr-size.patch
+   ++ lib.optional targetPlatform.isAvr ./avr-size.patch
+   # Adds support for SerenityOS target
+-  # https://github.com/SerenityOS/serenity/blob/cff303bd6983cd05848b6f43fb93ec9f346ae9ab/Toolchain/Patches/binutils/0001-Add-support-for-SerenityOS.patch
+-  ++ lib.optional targetPlatform.isSerenity ./support-serenity.patch
++  ++ lib.optional targetPlatform.isSerenity (fetchurl {
++    url = "https://github.com/SerenityOS/serenity/raw/cff303bd6983cd05848b6f43fb93ec9f346ae9ab/Toolchain/Patches/binutils/0001-Add-support-for-SerenityOS.patch";
++    sha256 = "1231kx1pvqnqlqfp8h825wjpfs5ybsb3mc4f3a0sip3m3zd2kkp4";
++  })
+   ++ lib.optional stdenv.targetPlatform.isWindows ./windres-locate-gcc.patch
+   ++ lib.optional stdenv.targetPlatform.isMips64n64
+      # this patch is from debian:
+diff --git a/pkgs/development/tools/misc/binutils/support-serenity.patch b/pkgs/development/tools/misc/binutils/support-serenity.patch
+deleted file mode 100644
+index d02683d1aa8d..000000000000
+--- a/pkgs/development/tools/misc/binutils/support-serenity.patch
++++ /dev/null
+@@ -1,159 +0,0 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Daniel Bertalan <dani@danielbertalan.dev>
+-Date: Mon, 27 Mar 2023 19:24:04 +1100
+-Subject: [PATCH] Add support for SerenityOS
+-
+-Teaches the assembler, BFD, and the linker about the SerenityOS target
+-triple.
+----
+- bfd/config.bfd           | 15 +++++++++++++++
+- gas/config/tc-i386.c     |  3 ++-
+- gas/config/te-serenity.h |  3 +++
+- gas/configure.tgt        |  2 ++
+- ld/Makefile.am           |  1 +
+- ld/Makefile.in           |  1 +
+- ld/configure.tgt         |  9 +++++++++
+- 7 files changed, 33 insertions(+), 1 deletion(-)
+- create mode 100644 gas/config/te-serenity.h
+-
+-diff --git a/bfd/config.bfd b/bfd/config.bfd
+-index cdd4a2b..b943f2e 100644
+---- a/bfd/config.bfd
+-+++ b/bfd/config.bfd
+-@@ -285,6 +285,11 @@ case "${targ}" in
+-     targ_selvecs="aarch64_elf64_be_vec aarch64_elf32_le_vec aarch64_elf32_be_vec arm_elf32_le_vec arm_elf32_be_vec"
+-     want64=true
+-     ;;
+-+  aarch64-*-serenity*)
+-+    targ_defvec=aarch64_elf64_le_vec
+-+    targ_selvecs=
+-+    want64=true
+-+    ;;
+-   aarch64-*-linux* | aarch64-*-netbsd*)
+-     targ_defvec=aarch64_elf64_le_vec
+-     targ_selvecs="aarch64_elf64_be_vec aarch64_elf32_le_vec aarch64_elf32_be_vec arm_elf32_le_vec arm_elf32_be_vec aarch64_pei_le_vec aarch64_pe_le_vec"
+-@@ -666,6 +671,11 @@ case "${targ}" in
+-     targ_selvecs=
+-     targ64_selvecs=x86_64_elf64_vec
+-     ;;
+-+  i[3-7]86-*-serenity*)
+-+    targ_defvec=i386_elf32_vec
+-+    targ_selvecs=
+-+    targ64_selvecs=x86_64_elf64_vec
+-+    ;;
+- #ifdef BFD64
+-   x86_64-*-cloudabi*)
+-     targ_defvec=x86_64_elf64_cloudabi_vec
+-@@ -736,6 +746,11 @@ case "${targ}" in
+-     targ_selvecs="i386_elf32_vec iamcu_elf32_vec x86_64_elf32_vec"
+-     want64=true
+-     ;;
+-+  x86_64-*-serenity*)
+-+    targ_defvec=x86_64_elf64_vec
+-+    targ_selvecs=i386_elf32_vec
+-+    want64=true
+-+    ;;
+- #endif
+-   i[3-7]86-*-lynxos*)
+-     targ_defvec=i386_elf32_vec
+-diff --git a/gas/config/tc-i386.c b/gas/config/tc-i386.c
+-index c5f124d..3b969dc 100644
+---- a/gas/config/tc-i386.c
+-+++ b/gas/config/tc-i386.c
+-@@ -492,7 +492,8 @@ const char extra_symbol_chars[] = "*%-([{}"
+-      && !defined (TE_Haiku)				\
+-      && !defined (TE_FreeBSD)				\
+-      && !defined (TE_DragonFly)				\
+--     && !defined (TE_NetBSD))
+-+     && !defined (TE_NetBSD)				\
+-+     && !defined (TE_SerenityOS))
+- /* This array holds the chars that always start a comment.  If the
+-    pre-processor is disabled, these aren't very useful.  The option
+-    --divide will remove '/' from this list.  */
+-diff --git a/gas/config/te-serenity.h b/gas/config/te-serenity.h
+-new file mode 100644
+-index 0000000000000000000000000000000000000000..f38faf598cba7f561ed9528ee37328228ee55bdc
+---- /dev/null
+-+++ b/gas/config/te-serenity.h
+-@@ -0,0 +1,3 @@
+-+#include "te-generic.h"
+-+
+-+#define TE_SerenityOS 1
+-diff --git a/gas/configure.tgt b/gas/configure.tgt
+-index 98205c3..4961fde 100644
+---- a/gas/configure.tgt
+-+++ b/gas/configure.tgt
+-@@ -134,6 +134,7 @@ case ${generic_target} in
+-       aarch64*-linux-gnu_ilp32)		arch=aarch64:32 ;;
+-     esac ;;
+-   aarch64*-*-netbsd*)			fmt=elf em=nbsd;;
+-+  aarch64*-*-serenity*)			fmt=elf em=serenity ;;
+-   aarch64*-*-openbsd*)			fmt=elf;;
+-   aarch64*-*-pe*)			fmt=coff em=pepaarch64 ;;
+-   alpha-*-*vms*)			fmt=evax ;;
+-@@ -264,6 +265,7 @@ case ${generic_target} in
+-   i386-*-*nt*)				fmt=coff em=pe ;;
+-   i386-*-rdos*)				fmt=elf ;;
+-   i386-*-darwin*)			fmt=macho ;;
+-+  i386-*-serenity)			fmt=elf em=serenity ;;
+- 
+-   ia16-*-elf*)				fmt=elf ;;
+- 
+-diff --git a/ld/Makefile.am b/ld/Makefile.am
+-index 001483f..dad8105 100644
+---- a/ld/Makefile.am
+-+++ b/ld/Makefile.am
+-@@ -457,6 +457,7 @@ ALL_64_EMULATION_SOURCES = \
+- 	eelf_x86_64_cloudabi.c \
+- 	eelf_x86_64_fbsd.c \
+- 	eelf_x86_64_haiku.c \
+-+	eelf_x86_64_serenity.c \
+- 	eelf_x86_64_sol2.c \
+- 	ehppa64linux.c \
+- 	ei386pep.c \
+-diff --git a/ld/Makefile.in b/ld/Makefile.in
+-index eaba463..b51922c 100644
+---- a/ld/Makefile.in
+-+++ b/ld/Makefile.in
+-@@ -957,6 +957,7 @@ ALL_64_EMULATION_SOURCES = \
+- 	eelf_x86_64_cloudabi.c \
+- 	eelf_x86_64_fbsd.c \
+- 	eelf_x86_64_haiku.c \
+-+	eelf_x86_64_serenity.c \
+- 	eelf_x86_64_sol2.c \
+- 	ehppa64linux.c \
+- 	ei386pep.c \
+-diff --git a/ld/configure.tgt b/ld/configure.tgt
+-index 41e95f2..ca99409 100644
+---- a/ld/configure.tgt
+-+++ b/ld/configure.tgt
+-@@ -97,6 +97,9 @@ aarch64-*-freebsd*)	targ_emul=aarch64fbsd
+- aarch64-*-fuchsia*)	targ_emul=aarch64elf
+- 			targ_extra_emuls="aarch64elfb armelf armelfb"
+- 			;;
+-+aarch64-*-serenity*)	targ_emul=aarch64elf
+-+			targ_extra_emuls=
+-+			;;
+- aarch64_be-*-linux-gnu_ilp32)
+- 			targ_emul=aarch64linux32b
+- 			targ_extra_libpath="aarch64linuxb aarch64linux aarch64linux32 armelfb_linux_eabi armelf_linux_eabi"
+-@@ -374,6 +377,9 @@ i[3-7]86-*-linux-*)	targ_emul=elf_i386
+- i[3-7]86-*-redox*)	targ_emul=elf_i386
+- 			targ_extra_emuls=elf_x86_64
+- 			;;
+-+i[3-7]86-*-serenity*)	targ_emul=elf_i386
+-+			targ64_extra_emuls="elf_x86_64"
+-+			;;
+- i[3-7]86-*-sysv[45]*)	targ_emul=elf_i386
+- 			targ_extra_emuls=elf_iamcu
+- 			;;
+-@@ -1012,6 +1018,9 @@ x86_64-*-linux-*)	targ_emul=elf_x86_64
+- x86_64-*-redox*)	targ_emul=elf_x86_64
+- 			targ_extra_emuls=elf_i386
+- 			;;
+-+x86_64-*-serenity*)	targ_emul=elf_x86_64
+-+			targ_extra_emuls="elf_i386"
+-+			;;
+- x86_64-*-solaris2*)	targ_emul=elf_x86_64_sol2
+- 			targ_extra_emuls="elf_x86_64 elf_i386_sol2 elf_i386_ldso elf_i386 elf_iamcu"
+- 			targ_extra_libpath=$targ_extra_emuls
