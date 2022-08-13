@@ -1,19 +1,21 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 22.1.3 -> 22.1.4
-Date: Sat, 13 Aug 2022 17:59:57 +0000
-Message-ID: <185643.c1214198556@nixpkgs.nixlore.dev>
-In-Reply-To: <185643@nixpkgs.nixlore.dev>
-References: <185643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iosevka{,-bin}: 15.5.2 -> 15.6.3
+Date: Sat, 13 Aug 2022 18:08:08 +0000
+Message-ID: <185824.c1214199844@nixpkgs.nixlore.dev>
+In-Reply-To: <185824@nixpkgs.nixlore.dev>
+References: <185824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185643#issuecomment-1214198556
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185824#issuecomment-1214199844
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> That said, `verda` should already be resolved given it's a dependency.
 
-  1 package built:
+It'a now a development dependency, which node2nix does not support using when deploying a collection of packages.
 
-- dbeaver
+There are two cleaner/more proper/more future proof ways that we can fix this, one which would require adding a new feature to node2nix, and one that would require restructuring this package a bit. I'm going to lean towards the second one (generating a `node-packages.nix` expression for the package) for now, though, so we can get this merged sooner.
+
+@otavio Do you mind if I push this work to your branch? Thanks!
