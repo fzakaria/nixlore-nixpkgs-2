@@ -1,15 +1,19 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "andreystepanov" <andreystepanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilator: 4.222 -> 4.224
-Date: Fri, 12 Aug 2022 16:00:51 +0000
-Message-ID: <178884.merged.1660320051@nixpkgs.nixlore.dev>
-In-Reply-To: <178884@nixpkgs.nixlore.dev>
-References: <178884@nixpkgs.nixlore.dev>
+Subject: Re: Protonvpn-cli don't connect
+Date: Sat, 13 Aug 2022 12:41:32 +0000
+Message-ID: <178563.c1214150797@nixpkgs.nixlore.dev>
+In-Reply-To: <178563@nixpkgs.nixlore.dev>
+References: <178563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178884
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178563#issuecomment-1214150797
+X-GitHub-Login: andreystepanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9ce2756a1d53ab409bfecb1be57f803cafac59a.
+Having the same issue on NixOS.
+
+I can't figure out if it's related to specific user network configuration in NixOS or lack of some dependencies needed for `protonvpn` to work properly.
+
+@ajmasia Have you found a solution?
