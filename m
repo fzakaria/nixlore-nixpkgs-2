@@ -1,22 +1,20 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.nettigo-air-monitor: 1.3.0 -> 1.4.2
-Date: Sat, 13 Aug 2022 00:36:46 +0000
-Message-ID: <186313.c1213615168@nixpkgs.nixlore.dev>
-In-Reply-To: <186313@nixpkgs.nixlore.dev>
-References: <186313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] steamPackages.steam-runtime: 0.20211102.0 -> 0.20220601.1
+Date: Sat, 13 Aug 2022 00:38:05 +0000
+Message-ID: <186361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186313#issuecomment-1213615168
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186361
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186313` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.05`, triggered by a label in #185835.
 
-  4 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python310Packages.aqipy-atmotech
-- python310Packages.nettigo-air-monitor
-- python39Packages.aqipy-atmotech
-- python39Packages.nettigo-air-monitor
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186361
+base-commit: 8619c55eff6199b3f0bdbb3e21d965b67f790906
