@@ -1,23 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cmctl: fix version encoded inside binary
-Date: Sat, 13 Aug 2022 20:25:03 +0000
-Message-ID: <184978.rc945186467@nixpkgs.nixlore.dev>
-In-Reply-To: <184978.rc936609013@nixpkgs.nixlore.dev>
-References: <184978@nixpkgs.nixlore.dev> <184978.rc936609013@nixpkgs.nixlore.dev>
+Date: Sat, 13 Aug 2022 20:25:38 +0000
+Message-ID: <184978.rc945186528@nixpkgs.nixlore.dev>
+In-Reply-To: <184978.rc936610002@nixpkgs.nixlore.dev>
+References: <184978@nixpkgs.nixlore.dev> <184978.rc936610002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184978#discussion_r945186467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184978#discussion_r945186528
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/cmctl/default.nix b/pkgs/applications/networking/cluster/cmctl/default.nix
-> @@ -19,6 +24,8 @@ buildGoModule rec {
->      "-s" "-w"
->      "-X github.com/cert-manager/cert-manager/cmd/ctl/pkg/build.name=cmctl"
->      "-X github.com/cert-manager/cert-manager/cmd/ctl/pkg/build/commands.registerCompletion=true"
-> +    "-X github.com/cert-manager/cert-manager/pkg/util.AppVersion=v${version}"
-> +    "-X github.com/cert-manager/cert-manager/pkg/util.AppGitCommit=${src.rev}"
+> diff --git a/pkgs/applications/networking/cluster/cmctl/update.sh b/pkgs/applications/networking/cluster/cmctl/update.sh
+> @@ -0,0 +1,49 @@
+> +#!/usr/bin/env nix-shell
 
-Yeah, thats fine. Its not really worth it to mirror upstream one to one just for informational purposes.
+Which ``manifestsSha256`` variable? I can't find it.
