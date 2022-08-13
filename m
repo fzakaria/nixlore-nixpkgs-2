@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "pinn3" <pinn3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeronet-conservancy: 0.7.6 -> 0.7.7
-Date: Sat, 13 Aug 2022 16:01:02 +0000
-Message-ID: <186164.merged.1660406462@nixpkgs.nixlore.dev>
-In-Reply-To: <186164@nixpkgs.nixlore.dev>
-References: <186164@nixpkgs.nixlore.dev>
+Subject: Re: JDownloader packaging request.
+Date: Sat, 13 Aug 2022 16:01:54 +0000
+Message-ID: <186299.c1214181698@nixpkgs.nixlore.dev>
+In-Reply-To: <186299@nixpkgs.nixlore.dev>
+References: <186299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186164
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186299#issuecomment-1214181698
+X-GitHub-Login: pinn3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14f6670b57800374d18d7e0bd57f49ac584cf367.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/41321
