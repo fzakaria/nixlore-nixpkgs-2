@@ -1,78 +1,40 @@
-From: "Weathercold" <weathercold.scr@gmail.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/switch-test: add test for services starting with dash
-Date: Sat, 13 Aug 2022 21:07:45 +0000
-Message-ID: <186503.patch.7874b995fba1@nixpkgs.nixlore.dev>
-In-Reply-To: <186503@nixpkgs.nixlore.dev>
-References: <186503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zsh-completions: remove tmuxp completion
+Date: Sat, 13 Aug 2022 21:09:22 +0000
+Message-ID: <186504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186503/commits/7874b995fba14ba6111e10e2bb7f89224ddaa41b
-X-GitHub-Login: Weathercold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186504
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ensures that services starting with dash can be reloaded.
----
- nixos/tests/switch-test.nix | 39 ++++++++++++++++++++++++++++++++++++-
- 1 file changed, 38 insertions(+), 1 deletion(-)
+- zsh-completions: fix code style
+- zsh-completions: remove tmuxp completion
 
-diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
-index 0198866b6ff8..f891a2cb2f4c 100644
---- a/nixos/tests/switch-test.nix
-+++ b/nixos/tests/switch-test.nix
-@@ -214,6 +214,25 @@ in {
-           systemd.services."escaped\\x2ddash".serviceConfig.X-Test = "test";
-         };
- 
-+        unitStartingWithDash.configuration = {
-+          systemd.services."-" = {
-+            wantedBy = [ "multi-user.target" ];
-+            serviceConfig = {
-+              Type = "oneshot";
-+              RemainAfterExit = true;
-+              ExecStart = "${pkgs.coreutils}/bin/true";
-+            };
-+          };
-+        };
-+
-+        unitStartingWithDashModified.configuration = {
-+          imports = [ unitStartingWithDash.configuration ];
-+          systemd.services."-" = {
-+            reloadIfChanged = true;
-+            serviceConfig.ExecReload = "${pkgs.coreutils}/bin/true";
-+          };
-+        };
-+
-         unitWithRequirement.configuration = {
-           systemd.services.required-service = {
-             wantedBy = [ "multi-user.target" ];
-@@ -637,9 +656,27 @@ in {
-         assert_contains(out, "\nstarting the following units: escaped\\x2ddash.service\n")
-         assert_lacks(out, "the following new units were started:")
- 
-+        # Ensure units can start with a dash
-+        out = switch_to_specialisation("${machine}", "unitStartingWithDash")
-+        assert_contains(out, "stopping the following units: escaped\\x2ddash.service\n")
-+        assert_lacks(out, "NOT restarting the following changed units:")
-+        assert_lacks(out, "reloading the following units:")
-+        assert_lacks(out, "\nrestarting the following units:")
-+        assert_lacks(out, "\nstarting the following units:")
-+        assert_contains(out, "the following new units were started: -.service\n")
-+
-+        # The regression only occurs when reloading units
-+        out = switch_to_specialisation("${machine}", "unitStartingWithDashModified")
-+        assert_lacks(out, "stopping the following units:")
-+        assert_lacks(out, "NOT restarting the following changed units:")
-+        assert_contains(out, "reloading the following units: -.service")
-+        assert_lacks(out, "\nrestarting the following units:")
-+        assert_lacks(out, "\nstarting the following units:")
-+        assert_lacks(out, "the following new units were started:")
-+
-         # Ensure units that require changed units are properly reloaded
-         out = switch_to_specialisation("${machine}", "unitWithRequirement")
--        assert_contains(out, "stopping the following units: escaped\\x2ddash.service\n")
-+        assert_contains(out, "stopping the following units: -.service\n")
-         assert_lacks(out, "NOT restarting the following changed units:")
-         assert_lacks(out, "reloading the following units:")
-         assert_lacks(out, "\nrestarting the following units:")
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186504
+base-commit: 73ab7efba024d4535eaeffc510e22882c54e663a
