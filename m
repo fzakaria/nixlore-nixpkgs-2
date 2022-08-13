@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] zeronet-conservancy: 0.7.6 -> 0.7.7
-Date: Sat, 13 Aug 2022 16:06:55 +0000
-Message-ID: <186460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeronet-conservancy: 0.7.6 -> 0.7.7
+Date: Sat, 13 Aug 2022 16:06:56 +0000
+Message-ID: <186164.c1214182605@nixpkgs.nixlore.dev>
+In-Reply-To: <186164@nixpkgs.nixlore.dev>
+References: <186164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186164#issuecomment-1214182605
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #186164.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/186460
-base-commit: d816f474aa79d020a75cc3e69113759e32aabc2e
+Successfully created backport PR #186460 for `release-22.05`.
