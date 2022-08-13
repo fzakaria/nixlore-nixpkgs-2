@@ -1,60 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipe-viewer: 0.3.0 -> 0.4.8
-Date: Sat, 13 Aug 2022 19:55:55 +0000
-Message-ID: <186488.patch.a2f22ececf58@nixpkgs.nixlore.dev>
-In-Reply-To: <186488@nixpkgs.nixlore.dev>
-References: <186488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Add SerenityOS as target
+Date: Sat, 13 Aug 2022 19:56:50 +0000
+Message-ID: <186484.rc945184276@nixpkgs.nixlore.dev>
+In-Reply-To: <186484@nixpkgs.nixlore.dev>
+References: <186484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186488/commits/a2f22ececf5875e682c72b837804ef9648823d89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484#discussion_r945184276
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/pipe-viewer/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/os-specific/serenity/bootstrap-build/default.nix b/pkgs/os-specific/serenity/bootstrap-build/default.nix
+> @@ -0,0 +1,109 @@
+> +{ lib, stdenvNoCC, buildPackages, bootstrap-source, bootstrap-toolchain
+> +, cmake, ninja, unzip, removeReferencesTo }:
+> +
+> +let
+> +  serenity_arch = stdenvNoCC.targetPlatform.parsed.cpu.name;
+> +
+> +  tzdb_version = "2022a";
+> +  tzdb = buildPackages.fetchurl {
 
-diff --git a/pkgs/applications/video/pipe-viewer/default.nix b/pkgs/applications/video/pipe-viewer/default.nix
-index 68c47df58da6..adf5fcb50487 100644
---- a/pkgs/applications/video/pipe-viewer/default.nix
-+++ b/pkgs/applications/video/pipe-viewer/default.nix
-@@ -6,6 +6,7 @@
- , wrapGAppsHook
- , withGtk3 ? false
- , ffmpeg
-+, mpv
- , wget
- , xdg-utils
- , youtube-dl
-@@ -37,13 +38,13 @@ let
- in
- buildPerlModule rec {
-   pname = "pipe-viewer";
--  version = "0.3.0";
-+  version = "0.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "trizen";
-     repo = "pipe-viewer";
-     rev = version;
--    hash = "sha256-2Kzo7NYxARPFuOijwf2a3WQxnNumtKRiRhMhjrWA4GY=";
-+    hash = "sha256-bFbriqpy+Jjwv/s4PZmLdL3hFtM8gfIn+yJjk3fCsnQ=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ]
-@@ -74,11 +75,11 @@ buildPerlModule rec {
- 
-   postFixup = ''
-     wrapProgram "$out/bin/pipe-viewer" \
--      --prefix PATH : "${lib.makeBinPath [ ffmpeg wget youtube-dl yt-dlp ]}"
-+      --prefix PATH : "${lib.makeBinPath [ ffmpeg mpv wget youtube-dl yt-dlp ]}"
-   '' + lib.optionalString withGtk3 ''
-     # make xdg-open overrideable at runtime
-     wrapProgram "$out/bin/gtk-pipe-viewer" ''${gappsWrapperArgs[@]} \
--      --prefix PATH : "${lib.makeBinPath [ ffmpeg wget youtube-dl yt-dlp ]}" \
-+      --prefix PATH : "${lib.makeBinPath [ ffmpeg mpv wget youtube-dl yt-dlp ]}" \
-       --suffix PATH : "${lib.makeBinPath [ xdg-utils ]}"
-   '';
- 
+Is this version sensitive? In principle we have this already in nixpkgs, (admittedly clunky) `builtins.head tzdata.src`.
