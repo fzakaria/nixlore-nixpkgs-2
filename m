@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: 10.21 -> 10.22, 11.16 -> 11.17, 12.11 -> 12.12, 13.7 -> 13.8, 14.4 -> 14.5
-Date: Sat, 13 Aug 2022 08:28:37 +0000
-Message-ID: <186170.merged.1660379317@nixpkgs.nixlore.dev>
-In-Reply-To: <186170@nixpkgs.nixlore.dev>
-References: <186170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-setuptools: 64.0.0 -> 64.0.1
+Date: Sat, 13 Aug 2022 08:33:21 +0000
+Message-ID: <186404.c1214008613@nixpkgs.nixlore.dev>
+In-Reply-To: <186404@nixpkgs.nixlore.dev>
+References: <186404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186170
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186404#issuecomment-1214008613
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as bfa6cb4d6f1a401b23611f5f8f675f6856b018d4.
+Result of `nixpkgs-review pr 186404` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages built:
+
+- checkov
+- cyclonedx-python
+- pip-audit
+- python310Packages.cyclonedx-python-lib
+- python310Packages.requirements-parser
+- python310Packages.types-setuptools
+- python39Packages.cyclonedx-python-lib
+- python39Packages.requirements-parser
+- python39Packages.types-setuptools
