@@ -1,15 +1,39 @@
-From: "ali-abrar" <ali-abrar@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] Merge pull request #150159 from ius/ghidra-21.05
-Date: Sat, 13 Aug 2022 14:57:26 +0000
-Message-ID: <186456.patch.499ca2a9f646@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] barrier: 2.3.3 -> 2.4.0
+Date: Sat, 13 Aug 2022 14:57:27 +0000
+Message-ID: <186456.patch.79a704451562@nixpkgs.nixlore.dev>
 In-Reply-To: <186456@nixpkgs.nixlore.dev>
 References: <186456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/499ca2a9f6463ce119e40361f4329afa921a1d13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/79a7044515624685d361bc85be72d12c4f57b2dd
 X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 499ca2a9f6463ce119e40361f4329afa921a1d13 is a merge and has no patch of its own.]
+(cherry picked from commit 135ac287c21682418897c654a529c8dd33ff47ba)
+---
+ pkgs/applications/misc/barrier/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/barrier/default.nix b/pkgs/applications/misc/barrier/default.nix
+index b9dbcf529be1..63a04d181156 100644
+--- a/pkgs/applications/misc/barrier/default.nix
++++ b/pkgs/applications/misc/barrier/default.nix
+@@ -5,13 +5,13 @@
+ 
+ mkDerivation rec {
+   pname = "barrier";
+-  version = "2.3.3";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "debauchee";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "11vqkzpcjiv3pq6ps022223j6skgm1d23dj18n4a5nsf53wsvvp4";
++    sha256 = "sha256-2tHqLF3zS3C4UnOVIZfpcuzaemC9++nC7lXgFnFSfKU=";
+     fetchSubmodules = true;
+   };
+ 
