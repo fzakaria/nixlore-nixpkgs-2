@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.unittestCheckHook: init
-Date: Sat, 13 Aug 2022 20:12:30 +0000
-Message-ID: <185430.rc945185533@nixpkgs.nixlore.dev>
-In-Reply-To: <185430.rc945122524@nixpkgs.nixlore.dev>
-References: <185430@nixpkgs.nixlore.dev> <185430.rc945122524@nixpkgs.nixlore.dev>
+Subject: Re: Issue with qtbase build on darwin-aarch64
+Date: Sat, 13 Aug 2022 20:14:05 +0000
+Message-ID: <185521.c1214216222@nixpkgs.nixlore.dev>
+In-Reply-To: <185521@nixpkgs.nixlore.dev>
+References: <185521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185430#discussion_r945185533
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185521#issuecomment-1214216222
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-> @@ -184,4 +184,12 @@ in rec {
-> [...]
-> +
-> +  unittestCheckHook = callPackage ({ }:
-> +    makeSetupHook {
-> +      name = "unittest-check-hook";
-> +      substitutions = {
-> +        inherit pythonCheckInterpreter;
-> +      };
-> +    } ./unittest-check-hook.sh) {};
-
-Yeah, another artifact.
+@tanshihaj My apologies for the breakage, I think I saw that we removed import of that file, so it would not matter if we've patched it. A partial revert is fine by me. Could you please prepare a PR with your tested changes?
