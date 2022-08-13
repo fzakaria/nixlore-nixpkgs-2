@@ -1,23 +1,24 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xfce.xfce4-screenshooter: 1.9.10 -> 1.9.11
+Subject: [PATCH 0/1] althttpd: unstable-2022-01-10 -> unstable-2022-08-12, fix cross
 Date: Sat, 13 Aug 2022 12:00:05 +0000
-Message-ID: <186429@nixpkgs.nixlore.dev>
+Message-ID: <186430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186429
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186430
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+compilation
 
-Update to version [1.9.11](https://gitlab.xfce.org/apps/xfce4-screenshooter/-/blob/master/NEWS)
+###### Description of changes
 
 ###### Things done
 
 - Built on platform(s)
   - [x] x86_64-linux
+  - [x] riscv64-linux (cross)
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -37,5 +38,5 @@ Update to version [1.9.11](https://gitlab.xfce.org/apps/xfce4-screenshooter/-/bl
 - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186429
+GitHub: https://github.com/NixOS/nixpkgs/pull/186430
 base-commit: b1d515d7c402fbb825ee5afde42376a87cb3fd3d
