@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiv2: disable addition-overflow test on isPower64 too
-Date: Sat, 13 Aug 2022 01:31:16 +0000
-Message-ID: <183116.c1213627510@nixpkgs.nixlore.dev>
-In-Reply-To: <183116@nixpkgs.nixlore.dev>
-References: <183116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.doit: 0.35.0 -> 0.36.0
+Date: Sat, 13 Aug 2022 02:41:07 +0000
+Message-ID: <183087.merged.1660358467@nixpkgs.nixlore.dev>
+In-Reply-To: <183087@nixpkgs.nixlore.dev>
+References: <183087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183116#issuecomment-1213627510
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183087
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved merge conflicts.
+Merged into master as 72c7711a6496bf170073822dff326be8837b8567.
