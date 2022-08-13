@@ -1,30 +1,15 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cargo: not broken on musl
-Date: Sat, 13 Aug 2022 17:14:55 +0000
-Message-ID: <186466.patch.0ee443d9fd1b@nixpkgs.nixlore.dev>
-In-Reply-To: <186466@nixpkgs.nixlore.dev>
-References: <186466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] hydrus: 493 -> 495
+Date: Sat, 13 Aug 2022 17:16:36 +0000
+Message-ID: <186465.merged.1660410996@nixpkgs.nixlore.dev>
+In-Reply-To: <186465@nixpkgs.nixlore.dev>
+References: <186465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186466/commits/0ee443d9fd1b8dda493d0a152da8a61a3fce5db1
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186465
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/rust/cargo.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index 512279d533fb..03add6c5c30b 100644
---- a/pkgs/development/compilers/rust/cargo.nix
-+++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -87,7 +87,5 @@ stdenv.mkDerivation {
-     maintainers = with maintainers; [ retrry ];
-     license = [ licenses.mit licenses.asl20 ];
-     platforms = platforms.unix;
--    # weird segfault in a build script
--    broken = stdenv.targetPlatform.isMusl && !stdenv.targetPlatform.isStatic;
-   };
- }
+Merged into release-22.05 as 70b6236f3cbc815f2cae8d597418c714cf83d1c8.
