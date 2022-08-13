@@ -1,43 +1,20 @@
-From: "Ken Micklas" <git@kmicklas.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvacious: remove hack for multi-file script loading
-Date: Sat, 13 Aug 2022 15:00:00 +0000
-Message-ID: <186457.patch.eb139be584aa@nixpkgs.nixlore.dev>
-In-Reply-To: <186457@nixpkgs.nixlore.dev>
-References: <186457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yuzu-{ea,mainline}: {2841,1092} -> {2901,1131}
+Date: Sat, 13 Aug 2022 15:04:30 +0000
+Message-ID: <186450.c1214173708@nixpkgs.nixlore.dev>
+In-Reply-To: <186450@nixpkgs.nixlore.dev>
+References: <186450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186457/commits/eb139be584aa2aa1d1177531b7e85558b37ef84b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186450#issuecomment-1214173708
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 90bfb6dc4b5407fe6b52988c6261e97343cc3e4e)
----
- pkgs/applications/video/mpv/scripts/mpvacious.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+> I’m not sure if we should wait until there is a patch available to replace all unfree icons or if we should merge this and accept the rebuilds it will cause for users.
 
-diff --git a/pkgs/applications/video/mpv/scripts/mpvacious.nix b/pkgs/applications/video/mpv/scripts/mpvacious.nix
-index 9ddd6e308c3b..071f762ff4a7 100644
---- a/pkgs/applications/video/mpv/scripts/mpvacious.nix
-+++ b/pkgs/applications/video/mpv/scripts/mpvacious.nix
-@@ -18,10 +18,7 @@ stdenvNoCC.mkDerivation rec {
-   };
- 
-   postPatch = ''
--    # 'require' replaced with 'dofile' to work around
--    # https://github.com/mpv-player/mpv/issues/7399 until fixed in mpvacious
-     substituteInPlace subs2srs.lua \
--      --replace "require('osd_styler')" "dofile('"$out/share/mpv/scripts/mpvacious/osd_styler.lua"')" \
-       --replace "'curl'" "'${curl}/bin/curl'" \
-       --replace "'wl-copy'" "'${wl-clipboard}/bin/wl-copy'" \
-       --replace "xclip" "${xclip}/bin/xclip"
-@@ -36,7 +33,7 @@ stdenvNoCC.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  passthru.scriptName = "mpvacious/subs2srs.lua";
-+  passthru.scriptName = "mpvacious";
- 
-   meta = with lib; {
-     description = "Adds mpv keybindings to create Anki cards from movies and TV shows";
+
+I do think it'd be better to wait in this case, as I believe the author of the PR we're patching in is planning on converting to the nonfree icons to free ones. We've updated not too long ago anyways, as far as I know theres no major features added in these updates.
+
+Adding cc-by-nd-30 licensed icons in that patch kind of defeats its point.
