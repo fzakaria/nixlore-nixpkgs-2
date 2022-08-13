@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vc: 1.4.2 -> 1.4.3
-Date: Sat, 13 Aug 2022 17:11:03 +0000
-Message-ID: <184757.merged.1660410663@nixpkgs.nixlore.dev>
-In-Reply-To: <184757@nixpkgs.nixlore.dev>
-References: <184757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmctl: fix version encoded inside binary
+Date: Sat, 13 Aug 2022 20:25:03 +0000
+Message-ID: <184978.rc945186467@nixpkgs.nixlore.dev>
+In-Reply-To: <184978.rc936609013@nixpkgs.nixlore.dev>
+References: <184978@nixpkgs.nixlore.dev> <184978.rc936609013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184757
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184978#discussion_r945186467
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 491d0b9d68e618547cb0721c113df6cc4f40d5d7.
+> diff --git a/pkgs/applications/networking/cluster/cmctl/default.nix b/pkgs/applications/networking/cluster/cmctl/default.nix
+> @@ -19,6 +24,8 @@ buildGoModule rec {
+>      "-s" "-w"
+>      "-X github.com/cert-manager/cert-manager/cmd/ctl/pkg/build.name=cmctl"
+>      "-X github.com/cert-manager/cert-manager/cmd/ctl/pkg/build/commands.registerCompletion=true"
+> +    "-X github.com/cert-manager/cert-manager/pkg/util.AppVersion=v${version}"
+> +    "-X github.com/cert-manager/cert-manager/pkg/util.AppGitCommit=${src.rev}"
+
+Yeah, thats fine. Its not really worth it to mirror upstream one to one just for informational purposes.
