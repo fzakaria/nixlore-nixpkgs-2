@@ -1,38 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fortune: 3.14.0 -> 3.14.1
-Date: Sat, 13 Aug 2022 09:34:41 +0000
-Message-ID: <186416.patch.7cbb55139d24@nixpkgs.nixlore.dev>
-In-Reply-To: <186416@nixpkgs.nixlore.dev>
-References: <186416@nixpkgs.nixlore.dev>
+Subject: Re: Create necessary Overlayfs directories in Stage 2 mount
+Date: Sat, 13 Aug 2022 09:34:51 +0000
+Message-ID: <186408.c1214097140@nixpkgs.nixlore.dev>
+In-Reply-To: <186408@nixpkgs.nixlore.dev>
+References: <186408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186416/commits/7cbb55139d247dd4d3ace5e53f9d45489ca20832
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186408#issuecomment-1214097140
+X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fortune/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/fortune/default.nix b/pkgs/tools/misc/fortune/default.nix
-index 9cab0bc2237d..e82b13d12c65 100644
---- a/pkgs/tools/misc/fortune/default.nix
-+++ b/pkgs/tools/misc/fortune/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fortune-mod";
--  version = "3.14.0";
-+  version = "3.14.1";
- 
-   # We use fetchurl instead of fetchFromGitHub because the release pack has some
-   # special files.
-   src = fetchurl {
-     url = "https://github.com/shlomif/fortune-mod/releases/download/${pname}-${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-jjBxCfjLjnhdKeMgJwEPytCVKQ4R4wHeF8/3Z/F6UgQ=";
-+    sha256 = "sha256-NnAj9dsB1ZUuTm2W8mPdK2h15Dtro8ve6c+tPoKUsXs=";
-   };
- 
-   nativeBuildInputs = [ cmake perl ];
+Stage 2 mount dmesg output
+`overlayfs: failed to resolve '/.hrw/u': -2`
