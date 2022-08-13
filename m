@@ -1,94 +1,128 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.wsgidav: init at 4.0.2
-Date: Sat, 13 Aug 2022 11:35:52 +0000
-Message-ID: <186426.patch.589a32ec70f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.webdav4: init at 0.9.7
+Date: Sat, 13 Aug 2022 11:35:53 +0000
+Message-ID: <186426.patch.0fa1fdd912ed@nixpkgs.nixlore.dev>
 In-Reply-To: <186426@nixpkgs.nixlore.dev>
 References: <186426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186426/commits/589a32ec70f3ff28cc5c7d2aca54b38bdaaaa008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186426/commits/0fa1fdd912ed8e70360ad45a4ad5e4b674f395b5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wsgidav/default.nix        | 55 +++++++++++++++++++
+ .../python-modules/webdav4/default.nix        | 89 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/wsgidav/default.nix
+ 2 files changed, 91 insertions(+)
+ create mode 100644 pkgs/development/python-modules/webdav4/default.nix
 
-diff --git a/pkgs/development/python-modules/wsgidav/default.nix b/pkgs/development/python-modules/wsgidav/default.nix
+diff --git a/pkgs/development/python-modules/webdav4/default.nix b/pkgs/development/python-modules/webdav4/default.nix
 new file mode 100644
-index 000000000000..882f4091040f
+index 000000000000..8e4b378244f5
 --- /dev/null
-+++ b/pkgs/development/python-modules/wsgidav/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/webdav4/default.nix
+@@ -0,0 +1,89 @@
 +{ lib
 +, buildPythonPackage
 +, cheroot
++, colorama
 +, fetchFromGitHub
++, fsspec
++, httpx
 +, pytestCheckHook
++, python-dateutil
 +, pythonOlder
-+, defusedxml
-+, jinja2
-+, json5
-+, python-pam
-+, pyyaml
-+, requests
-+, webtest
++, setuptools-scm
++, wsgidav
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "wsgidav";
-+  version = "4.0.2";
++  pname = "webdav4";
++  version = "0.9.7";
 +  format = "pyproject";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
 +
 +  src = fetchFromGitHub {
-+    owner = "mar10";
++    owner = "skshetry";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-LQdS9d2DB4PXqRSzmtZCSyCQI47ncLCG+RSB+goZYoA=";
++    hash = "sha256-7v4dcwbTCGiEMkAQHtH9+zQj745dI0QqoEqdxRYRuO4=";
 +  };
 +
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
 +  propagatedBuildInputs = [
-+    defusedxml
-+    jinja2
-+    json5
-+    python-pam
-+    pyyaml
++    httpx
++    python-dateutil
 +  ];
 +
 +  checkInputs = [
 +    cheroot
++    colorama
 +    pytestCheckHook
-+    requests
-+    webtest
-+  ];
++    wsgidav
++  ] ++ passthru.optional-dependencies.fsspec;
++
++  passthru.optional-dependencies = {
++    fsspec = [
++      fsspec
++    ];
++    http2 = [
++      httpx.optional-dependencies.http2
++    ];
++    all = [
++      fsspec
++      httpx.optional-dependencies.http2
++    ];
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --cov" ""
++  '';
 +
 +  pythonImportsCheck = [
-+    "wsgidav"
++    "webdav4"
++  ];
++
++  disabledTests = [
++    # ValueError: Invalid dir_browser htdocs_path
++    "test_retry_reconnect_on_failure"
++    "test_open"
++    "test_open_binary"
++    "test_close_connection_if_nothing_is_read"
++  ];
++
++  disabledTestPaths = [
++    # Tests requires network access
++    "tests/test_client.py"
++    "tests/test_fsspec.py"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Generic and extendable WebDAV server based on WSGI";
-+    homepage = "https://wsgidav.readthedocs.io/";
++    description = "Library for interacting with WebDAV";
++    homepage = "https://skshetry.github.io/webdav4/";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 51cbc01b565a..90f4f8a11e5f 100644
+index 90f4f8a11e5f..c4fe8d82f8f6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11530,6 +11530,8 @@ in {
+@@ -11424,6 +11424,8 @@ in {
  
-   wsgi-intercept = callPackage ../development/python-modules/wsgi-intercept { };
+   webcolors = callPackage ../development/python-modules/webcolors { };
  
-+  wsgidav = callPackage ../development/python-modules/wsgidav { };
++  webdav4 = callPackage ../development/python-modules/webdav4 { };
 +
-   wsgiprox = callPackage ../development/python-modules/wsgiprox { };
+   webdavclient3 = callPackage ../development/python-modules/webdavclient3 { };
  
-   wsgiproxy2 = callPackage ../development/python-modules/wsgiproxy2 { };
+   webencodings = callPackage ../development/python-modules/webencodings { };
