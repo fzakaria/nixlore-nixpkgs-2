@@ -1,93 +1,40 @@
-From: "Federico Beffa" <beffa@fbengineering.ch>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.mutter: Fix stride calculation when using dmabufs
-Date: Sat, 13 Aug 2022 12:20:46 +0000
-Message-ID: <186435.patch.fef487f95cf9@nixpkgs.nixlore.dev>
-In-Reply-To: <186435@nixpkgs.nixlore.dev>
-References: <186435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] velero: disable shell completion generation when cross compiling
+Date: Sat, 13 Aug 2022 12:27:40 +0000
+Message-ID: <186436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186435/commits/fef487f95cf9415bf74f47a81e974ada5f83e824
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186436
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sharing screen with applications using DMA-BUF at some screen
-resolutions results in a corrupted image.  The added patch
-'fix-stream-stride-2513.patch' fixes the problem by correcting the
-stride calculation. The patch has been merged into the main repository
-and should be included in GNOME 43.0, see
-https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/2513.
----
- pkgs/desktops/gnome/core/mutter/default.nix   |  4 ++
- .../core/mutter/fix-stream-stride-2513.patch  | 46 +++++++++++++++++++
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/desktops/gnome/core/mutter/fix-stream-stride-2513.patch
+###### Description of changes
 
-diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
-index 21488f23daa3..0662d1599c2b 100644
---- a/pkgs/desktops/gnome/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome/core/mutter/default.nix
-@@ -64,6 +64,10 @@ let self = stdenv.mkDerivation rec {
-       src = ./fix-paths.patch;
-       inherit zenity;
-     })
-+
-+    # Fix stride calculation, see https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/2513
-+    # The patch was merged into the main mutter repository and should be included from GNOME 43.0.
-+    ./fix-stream-stride-2513.patch
-   ];
- 
-   mesonFlags = [
-diff --git a/pkgs/desktops/gnome/core/mutter/fix-stream-stride-2513.patch b/pkgs/desktops/gnome/core/mutter/fix-stream-stride-2513.patch
-new file mode 100644
-index 000000000000..61b2f0069dc2
---- /dev/null
-+++ b/pkgs/desktops/gnome/core/mutter/fix-stream-stride-2513.patch
-@@ -0,0 +1,46 @@
-+diff --git a/src/backends/meta-screen-cast-stream-src.c b/src/backends/meta-screen-cast-stream-src.c
-+index 0d8bc175142f5da2b350ed5a6d81c2773f3ed832..806fa806c1e005b0f1f52f75376a8c7a79e7da9a 100644
-+--- a/src/backends/meta-screen-cast-stream-src.c
-++++ b/src/backends/meta-screen-cast-stream-src.c
-+@@ -569,6 +569,26 @@ maybe_schedule_follow_up_frame (MetaScreenCastStreamSrc *src,
-+                                                    src);
-+ }
-+ 
-++static int32_t
-++meta_screen_cast_stream_src_calculate_stride (MetaScreenCastStreamSrc *src,
-++                                              struct spa_data         *spa_data)
-++{
-++  MetaScreenCastStreamSrcPrivate *priv =
-++    meta_screen_cast_stream_src_get_instance_private (src);
-++  CoglDmaBufHandle *dmabuf_handle = NULL;
-++
-++  if (spa_data->type == SPA_DATA_DmaBuf)
-++    {
-++      dmabuf_handle = g_hash_table_lookup (priv->dmabuf_handles,
-++                                           GINT_TO_POINTER (spa_data->fd));
-++    }
-++
-++  if (dmabuf_handle)
-++    return cogl_dma_buf_handle_get_stride (dmabuf_handle);
-++  else
-++    return priv->video_stride;
-++}
-++
-+ void
-+ meta_screen_cast_stream_src_maybe_record_frame (MetaScreenCastStreamSrc  *src,
-+                                                 MetaScreenCastRecordFlag  flags)
-+@@ -631,10 +651,12 @@ meta_screen_cast_stream_src_maybe_record_frame (MetaScreenCastStreamSrc  *src,
-+       g_clear_handle_id (&priv->follow_up_frame_source_id, g_source_remove);
-+       if (do_record_frame (src, flags, spa_buffer, data, &error))
-+         {
-++          struct spa_data *spa_data = &spa_buffer->datas[0];
-+           struct spa_meta_region *spa_meta_video_crop;
-+ 
-+-          spa_buffer->datas[0].chunk->size = spa_buffer->datas[0].maxsize;
-+-          spa_buffer->datas[0].chunk->stride = priv->video_stride;
-++          spa_data->chunk->size = spa_data->maxsize;
-++          spa_data->chunk->stride =
-++            meta_screen_cast_stream_src_calculate_stride (src, spa_data);
-+ 
-+           /* Update VideoCrop if needed */
-+           spa_meta_video_crop =
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] riscv64-linux (cross)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186436
+base-commit: f39e1962c003a404953faf0040782b41e3d16a02
