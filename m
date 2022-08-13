@@ -1,19 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.setuptools-rust: 1.4.1 -> 1.5.0
-Date: Sat, 13 Aug 2022 14:01:07 +0000
-Message-ID: <186169.r1071966646@nixpkgs.nixlore.dev>
-In-Reply-To: <186169@nixpkgs.nixlore.dev>
-References: <186169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.33 -> 0.9.34
+Date: Sat, 13 Aug 2022 14:02:00 +0000
+Message-ID: <186407.c1214164624@nixpkgs.nixlore.dev>
+In-Reply-To: <186407@nixpkgs.nixlore.dev>
+References: <186407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186169#pullrequestreview-1071966646
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186407#issuecomment-1214164624
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 186407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Successfully builds all directly-using python packages, macos 10.15 & nixos x86_64. (cherry-picked to master for testing)
+  1 package built:
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+- cargo-nextest
