@@ -1,32 +1,20 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnat11 build fail
-Date: Sat, 13 Aug 2022 19:11:34 +0000
-Message-ID: <186482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.yalexs-ble: 1.3.1 -> 1.4.0
+Date: Sat, 13 Aug 2022 19:13:20 +0000
+Message-ID: <186478.c1214209107@nixpkgs.nixlore.dev>
+In-Reply-To: <186478@nixpkgs.nixlore.dev>
+References: <186478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186482
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186478#issuecomment-1214209107
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-1. `nix-shell -p gnat11`
+Result of `nixpkgs-review pr 186478` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Build log
-https://gist.github.com/GenericNerdyUsername/bfad5ec58d980163e20e2ecadf2da4e0
+  2 packages built:
 
-### Notify maintainers
-@Synthetica9 @vcunat @Ericson2314 
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.0, NixOS, 22.11 (Raccoon), 22.11.20220813.65c15b0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/186482
+- python310Packages.yalexs-ble
+- python39Packages.yalexs-ble
