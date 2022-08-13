@@ -1,37 +1,41 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cryptsetup: skip tests on musl
-Date: Sat, 13 Aug 2022 12:58:43 +0000
-Message-ID: <186446.patch.0f82201401cc@nixpkgs.nixlore.dev>
-In-Reply-To: <186446@nixpkgs.nixlore.dev>
-References: <186446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] numix-icon-theme-square: 22.07.11 -> 22.08.07
+Date: Sat, 13 Aug 2022 12:59:41 +0000
+Message-ID: <186447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186446/commits/0f82201401cc421eebf250ba9dd847d95ac54d92
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186447
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test [7] header backup in compat-test fails with a mysterious
-"out of memory" error, even though tons of memory is available.
-Issue filed upstream: https://gitlab.com/cryptsetup/cryptsetup/-/issues/763
----
- pkgs/os-specific/linux/cryptsetup/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
-index be819802394e..6730687a3194 100644
---- a/pkgs/os-specific/linux/cryptsetup/default.nix
-+++ b/pkgs/os-specific/linux/cryptsetup/default.nix
-@@ -42,7 +42,10 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ lvm2 json_c openssl libuuid popt ];
- 
--  doCheck = true;
-+  # The test [7] header backup in compat-test fails with a mysterious
-+  # "out of memory" error, even though tons of memory is available.
-+  # Issue filed upstream: https://gitlab.com/cryptsetup/cryptsetup/-/issues/763
-+  doCheck = !stdenv.hostPlatform.isMusl;
- 
-   meta = {
-     homepage = "https://gitlab.com/cryptsetup/cryptsetup/";
+Update to version [22.08.07](https://github.com/numixproject/numix-icon-theme-square/releases/tag/22.08.07)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186447
+base-commit: 9d97ed0d5747ec0957a55920f1716823724b7ff1
