@@ -1,90 +1,81 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libkrun: init at 1.3.0
-Date: Sat, 13 Aug 2022 09:45:40 +0000
-Message-ID: <186418.patch.412a17da665c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] krunvm: init at 0.2.1
+Date: Sat, 13 Aug 2022 09:45:41 +0000
+Message-ID: <186418.patch.0edab34d9c41@nixpkgs.nixlore.dev>
 In-Reply-To: <186418@nixpkgs.nixlore.dev>
 References: <186418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186418/commits/412a17da665c76f2d0818ed10976ca459bd2fcf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186418/commits/0edab34d9c41aac44c2794cebe2ad3ad64a0721c
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libkrun/default.nix | 49 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/libraries/libkrun/default.nix
+ .../virtualization/krunvm/default.nix         | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/krunvm/default.nix
 
-diff --git a/pkgs/development/libraries/libkrun/default.nix b/pkgs/development/libraries/libkrun/default.nix
+diff --git a/pkgs/applications/virtualization/krunvm/default.nix b/pkgs/applications/virtualization/krunvm/default.nix
 new file mode 100644
-index 000000000000..21be0c8437ae
+index 000000000000..cd2ff0e706f4
 --- /dev/null
-+++ b/pkgs/development/libraries/libkrun/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/applications/virtualization/krunvm/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, stdenv
-+, fetchFromGitHub
 +, rustPlatform
-+, pkg-config
-+, glibc
-+, openssl
-+, libkrunfw
-+, sevVariant ? false
++, fetchFromGitHub
++, asciidoctor
++, libkrun
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libkrun";
-+  version = "1.3.0";
++  pname = "krunvm";
++  version = "0.2.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "containers";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-qVyEqiqaQ8wfZhL5u+Bsaa1yXlgHUitSj5bo7FJ5Y8c=";
++    sha256 = "sha256-rR762L8P+7ebE0u4MVCJoXc5mmqXlDFfSas+lFBMVFQ=";
 +  };
 +
 +  cargoDeps = rustPlatform.fetchCargoTarball {
 +    inherit src;
-+    hash = "sha256-jxSzhj1iU8qY+sZEVCYTaUqpaA4egjJi9qxrapASQF0=";
++    hash = "sha256-3WiXm90XiQHpCbhlkigg/ZATQeDdUKTstN7hwcsKm4o=";
 +  };
 +
 +  nativeBuildInputs = with rustPlatform;[
 +    cargoSetupHook
 +    rust.cargo
 +    rust.rustc
-+  ] ++ lib.optional sevVariant pkg-config;
++    asciidoctor
++  ];
 +
-+  buildInputs = [
-+    glibc
-+    glibc.static
-+    (libkrunfw.override { inherit sevVariant; })
-+  ] ++ lib.optional sevVariant openssl;
++  buildInputs = [ libkrun ];
 +
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ]
-+    ++ lib.optional sevVariant "SEV=1";
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
 +
 +  meta = with lib; {
-+    description = "A dynamic library providing Virtualization-based process isolation capabilities";
-+    homepage = "https://github.com/containers/libkrun";
++    description = "A CLI-based utility for creating microVMs from OCI images";
++    homepage = "https://github.com/containers/krunvm";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ nickcao ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 534feb374694..3827869cbc39 100644
+index 3827869cbc39..d5571d97707f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23877,6 +23877,10 @@ with pkgs;
+@@ -7857,6 +7857,8 @@ with pkgs;
  
-   libcgroup = callPackage ../os-specific/linux/libcgroup { };
+   krunner-pass = libsForQt5.callPackage ../tools/security/krunner-pass { };
  
-+  libkrun = callPackage ../development/libraries/libkrun { };
++  krunvm = callPackage ../applications/virtualization/krunvm { };
 +
-+  libkrun-sev = callPackage ../development/libraries/libkrun { sevVariant = true; };
-+
-   libkrunfw = callPackage ../development/libraries/libkrunfw { };
+   kronometer = libsForQt5.callPackage ../tools/misc/kronometer { };
  
-   libnl = callPackage ../os-specific/linux/libnl { };
+   krop = callPackage ../applications/graphics/krop { };
