@@ -1,17 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] outline: init at 0.65.2
-Date: Fri, 12 Aug 2022 11:12:21 +0000
-Message-ID: <161805.c1212997799@nixpkgs.nixlore.dev>
+Date: Sat, 13 Aug 2022 09:47:07 +0000
+Message-ID: <161805.c1214114715@nixpkgs.nixlore.dev>
 In-Reply-To: <161805@nixpkgs.nixlore.dev>
 References: <161805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161805#issuecomment-1212997799
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161805#issuecomment-1214114715
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @onny Any idea what OfBorg is moaning about?
-
-maybe it wants a rebase?
+It says `This PR does not cleanly list package outputs after merging`. Not exactly sure how to deal with that if I'm honest…
