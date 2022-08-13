@@ -1,15 +1,36 @@
-From: "ali-abrar" <ali-abrar@users.noreply.github.com>
+From: "Aaron Janse" <aaron@ajanse.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] Merge staging-next-21.05 into staging-21.05
-Date: Sat, 13 Aug 2022 14:57:31 +0000
-Message-ID: <186456.patch.a5aa0487a999@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] papermc: 1.17.1r97 -> 1.17.1r399
+Date: Sat, 13 Aug 2022 14:57:32 +0000
+Message-ID: <186456.patch.e7f4fc8348eb@nixpkgs.nixlore.dev>
 In-Reply-To: <186456@nixpkgs.nixlore.dev>
 References: <186456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/a5aa0487a9996f1a3c90adada149a1a48e815143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/e7f4fc8348eb15f7697eef57a705818f317ced98
 X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a5aa0487a9996f1a3c90adada149a1a48e815143 is a merge and has no patch of its own.]
+(cherry picked from commit f994bbb83f3d2fe3053b9bd16f25689b76e9356f)
+---
+ pkgs/games/papermc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/papermc/default.nix b/pkgs/games/papermc/default.nix
+index 6740b51cfd92..5b149a462c21 100644
+--- a/pkgs/games/papermc/default.nix
++++ b/pkgs/games/papermc/default.nix
+@@ -1,10 +1,10 @@
+ { lib, stdenv, fetchurl, bash, jre }:
+ let
+   mcVersion = "1.17.1";
+-  buildNum = "97";
++  buildNum = "399";
+   jar = fetchurl {
+     url = "https://papermc.io/api/v1/paper/${mcVersion}/${buildNum}/download";
+-    sha256 = "sha256:0d7q6v5w872phcgkha7j5sxniqq9wqbh1jxdvyvy6d2jl74g1gzw";
++    sha256 = "sha256-Vkvzp41nSsgoJLHcL846kHLf/yaehyNnNUqDq00G4nw=";
+   };
+ in stdenv.mkDerivation {
+   pname = "papermc";
