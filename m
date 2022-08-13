@@ -1,88 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] python310Packages.adlfs: init at 2022.7.0
-Date: Sat, 13 Aug 2022 16:13:43 +0000
-Message-ID: <186461.patch.a90a8584c80b@nixpkgs.nixlore.dev>
-In-Reply-To: <186461@nixpkgs.nixlore.dev>
-References: <186461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] bio-bigfile: init 1.07
+Date: Sat, 13 Aug 2022 16:16:27 +0000
+Message-ID: <186462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186461/commits/a90a8584c80bb6df0948a9a6589b19f6ca748e57
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186462
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/adlfs/default.nix          | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/adlfs/default.nix
+Perl interface to manipulate BigWig and BigBeg files (for genomics)
 
-diff --git a/pkgs/development/python-modules/adlfs/default.nix b/pkgs/development/python-modules/adlfs/default.nix
-new file mode 100644
-index 000000000000..c46ffb6f69fc
---- /dev/null
-+++ b/pkgs/development/python-modules/adlfs/default.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, aiohttp
-+, azure-core
-+, azure-datalake-store
-+, azure-identity
-+, azure-storage-blob
-+, buildPythonPackage
-+, fetchFromGitHub
-+, fsspec
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "adlfs";
-+  version = "2022.7.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "fsspec";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-79HPJip+nocYo/r8LCb9vdYKVuEh0BBrz/eTJF0eGTA=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    azure-core
-+    azure-datalake-store
-+    azure-identity
-+    azure-storage-blob
-+    fsspec
-+  ];
-+
-+  # Tests require a running Docker instance
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "adlfs"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Filesystem interface to Azure-Datalake Gen1 and Gen2 Storage";
-+    homepage = "https://github.com/fsspec/adlfs";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9e2ef52629ac..9e7c6ef23b2f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -205,6 +205,8 @@ in {
- 
-   adjusttext = callPackage ../development/python-modules/adjusttext { };
- 
-+  adlfs = callPackage ../development/python-modules/adlfs { };
-+
-   advantage-air = callPackage ../development/python-modules/advantage-air { };
- 
-   advocate = callPackage ../development/python-modules/advocate { };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186462
+base-commit: f3bc369d2b94e7cbefe964258bcafa70d0673a22
