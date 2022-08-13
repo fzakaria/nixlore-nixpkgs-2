@@ -1,23 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.mistune: 0.8.4 -> 2.0.4
-Date: Sat, 13 Aug 2022 00:25:47 +0000
-Message-ID: <186272.rc944969693@nixpkgs.nixlore.dev>
-In-Reply-To: <186272.rc944559793@nixpkgs.nixlore.dev>
-References: <186272@nixpkgs.nixlore.dev> <186272.rc944559793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 1.2.151 -> 1.2.153
+Date: Sat, 13 Aug 2022 00:28:05 +0000
+Message-ID: <186322.c1213612136@nixpkgs.nixlore.dev>
+In-Reply-To: <186322@nixpkgs.nixlore.dev>
+References: <186322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186272#discussion_r944969693
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186322#issuecomment-1213612136
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/m2r/default.nix b/pkgs/development/python-modules/m2r/default.nix
-> @@ -38,7 +38,7 @@ buildPythonPackage rec {
->      homepage = "https://github.com/miyakogi/m2r";
->      description = "Markdown to reStructuredText converter";
->      license = licenses.mit;
-> -    maintainers = with maintainers; [ SuperSandro2000 ];
-> +    maintainers = with maintainers; [ AndersonTorres SuperSandro2000 ];
+Result of `nixpkgs-review pr 186322` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-You were a maintainer of the removed `pkgs/tools/text/m2r`.
+  1 package built:
+
+- werf
