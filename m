@@ -1,23 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dodo: init at 2022-08-13
-Date: Sat, 13 Aug 2022 15:40:36 +0000
-Message-ID: <186415.rc945161347@nixpkgs.nixlore.dev>
-In-Reply-To: <186415.patch.3bd93002e2ec@nixpkgs.nixlore.dev>
-References: <186415@nixpkgs.nixlore.dev> <186415.patch.3bd93002e2ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsMusl.polkit: fix build
+Date: Sat, 13 Aug 2022 15:40:47 +0000
+Message-ID: <186446.rc945161361@nixpkgs.nixlore.dev>
+In-Reply-To: <186446.patch.7bce365d8af2@nixpkgs.nixlore.dev>
+References: <186446@nixpkgs.nixlore.dev> <186446.patch.7bce365d8af2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186415#discussion_r945161347
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186446#discussion_r945161361
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/dodo/default.nix b/pkgs/applications/networking/mailreaders/dodo/default.nix
-> @@ -0,0 +1,31 @@
-> +{ pkgs, lib, python3 }:
-> +
-> +python3.pkgs.buildPythonApplication rec {
-> +  pname = "dodo";
-> +  version = "2022-08-13";
+> diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+> @@ -56,15 +56,14 @@ stdenv.mkDerivation rec {
+> [...]
+>      # Upstream MR: https://gitlab.freedesktop.org/polkit/polkit/merge_requests/10
+> -    # We use the version of the patch that Alpine uses successfully.
+> +    # NOTE: Remove after the next release
+>      (fetchpatch {
+> -      name = "make-innetgr-optional.patch";
+> -      url = "https://git.alpinelinux.org/aports/plain/community/polkit/make-innetgr-optional.patch?id=424ecbb6e9e3a215c978b58c05e5c112d88dddfc";
+> -      sha256 = "0iyiksqk29sizwaa4623bv683px1fny67639qpb1him89hza00wy";
+> +      url = "https://gitlab.freedesktop.org/polkit/polkit/-/commit/b57deee8178190a7ecc75290fa13cf7daabc2c66.patch";
 
-This should be `unstable-YYYY-MM-DD` where YYYY-MM-DD is the date of the commit.
+Please restore the patch name, it's very useful.
