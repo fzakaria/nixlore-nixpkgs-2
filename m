@@ -1,625 +1,1076 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] serenity: package libraries
-Date: Sat, 13 Aug 2022 19:36:49 +0000
-Message-ID: <186484.patch.4a9aded5d892@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] serenity: update to gcc 13
+Date: Sat, 13 Aug 2022 19:36:50 +0000
+Message-ID: <186484.patch.495b1c0110c9@nixpkgs.nixlore.dev>
 In-Reply-To: <186484@nixpkgs.nixlore.dev>
 References: <186484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484/commits/4a9aded5d89223a49f5000d72718a7509bf84941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484/commits/495b1c0110c916f60e3fa0a11a9eee31bf30264b
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bintools-wrapper/default.nix              |   8 ++
- pkgs/os-specific/serenity/common.nix          |  29 -----
- pkgs/os-specific/serenity/default.nix         | 122 ++++++++++++++++++
- pkgs/os-specific/serenity/gen-libraries.py    |  64 +++++++++
- pkgs/os-specific/serenity/libc.nix            | 105 ---------------
- pkgs/os-specific/serenity/libraries.nix       |  75 +++++++++++
- pkgs/os-specific/serenity/rootfs.nix          | 104 +++++++++++++++
- pkgs/top-level/all-packages.nix               |   8 +-
- 8 files changed, 377 insertions(+), 138 deletions(-)
- delete mode 100644 pkgs/os-specific/serenity/common.nix
- create mode 100644 pkgs/os-specific/serenity/default.nix
- create mode 100755 pkgs/os-specific/serenity/gen-libraries.py
- delete mode 100644 pkgs/os-specific/serenity/libc.nix
- create mode 100644 pkgs/os-specific/serenity/libraries.nix
- create mode 100644 pkgs/os-specific/serenity/rootfs.nix
+ pkgs/development/compilers/gcc/12/default.nix |   3 -
+ .../compilers/gcc/12/support-serenity.patch   | 479 ------------------
+ pkgs/development/compilers/gcc/13/default.nix |   3 +
+ .../compilers/gcc/13/support-serenity.patch   | 478 +++++++++++++++++
+ .../tools/misc/binutils/default.nix           |   4 +-
+ pkgs/os-specific/serenity/default.nix         |   6 +-
+ pkgs/top-level/all-packages.nix               |   2 +-
+ 7 files changed, 487 insertions(+), 488 deletions(-)
+ delete mode 100644 pkgs/development/compilers/gcc/12/support-serenity.patch
+ create mode 100644 pkgs/development/compilers/gcc/13/support-serenity.patch
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 4780d955c610..6a02d163992f 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -10,6 +10,7 @@
- , stdenvNoCC
- , bintools ? null, libc ? null, coreutils ? null, shell ? stdenvNoCC.shell, gnugrep ? null
- , netbsd ? null, netbsdCross ? null
-+, serenity ? null, serenityCross ? null
- , sharedLibraryLoader ?
-   if libc == null then
-     null
-@@ -20,6 +21,13 @@
-       targetPackages.netbsdCross.ld_elf_so
-     else
-       null
-+  else if stdenvNoCC.targetPlatform.isSerenity then
-+    if !(targetPackages ? serenityCross) then
-+      serenity.DynamicLoader
-+    else if libc != targetPackages.serenityCross.serenity-headers then
-+      targetPackages.serenityCross.DynamicLoader
-+    else
-+      null
-   else
-     lib.getLib libc
- , nativeTools, noLibc ? false, nativeLibc, nativePrefix ? ""
-diff --git a/pkgs/os-specific/serenity/common.nix b/pkgs/os-specific/serenity/common.nix
+diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
+index 09be2d24c638..b816c554fa39 100644
+--- a/pkgs/development/compilers/gcc/12/default.nix
++++ b/pkgs/development/compilers/gcc/12/default.nix
+@@ -81,9 +81,6 @@ let majorVersion = "12";
+           sha256 = "sha256-naL5ZNiurqfDBiPSU8PTbTmLqj25B+vjjiqc4fAFgYs=";
+         })
+       ] ++ optional langD ../libphobos.patch
+-      # Adds support for Serenity
+-      # https://github.com/SerenityOS/serenity/tree/3fa9c9bda48d86ae5fa3759aa91a2e0b6ba47d22/Toolchain/Patches/gcc
+-      ++ optional targetPlatform.isSerenity ./support-serenity.patch
+ 
+       # backport fixes to build gccgo with musl libc
+       ++ optionals (langGo && stdenv.hostPlatform.isMusl) [
+diff --git a/pkgs/development/compilers/gcc/12/support-serenity.patch b/pkgs/development/compilers/gcc/12/support-serenity.patch
 deleted file mode 100644
-index e1b411db348b..000000000000
---- a/pkgs/os-specific/serenity/common.nix
+index 7260dce81478..000000000000
+--- a/pkgs/development/compilers/gcc/12/support-serenity.patch
 +++ /dev/null
-@@ -1,29 +0,0 @@
--{ lib
--, stdenvNoCC
--, buildPackages
--}:
+@@ -1,479 +0,0 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Andreas Kling <awesomekling@gmail.com>
+-Date: Fri, 5 Apr 2019 03:02:52 +0200
+-Subject: [PATCH] Add a gcc driver for SerenityOS
 -
--rec {
--  rev = "4d87072201efc4ef9086588255fbb1bb993872ab";
+-This patch adds support for the `*-*-serenity` target to gcc.
 -
--  version = "unstable-2023-04-03";
+-It specifies which flags need to be passed to the linker, defines the
+-__serenity__ macro, sets the correct underlying type of `size_t` and
+-`ptrdiff_t`, and enables IFUNCs.
 -
--  # Fetch Serenity source and patch shebangs
--  src = buildPackages.stdenvNoCC.mkDerivation {
--    pname = "serenity-src";
--    inherit version;
+-Co-Authored-By: Gunnar Beutner <gbeutner@serenityos.org>
+-Co-Authored-By: Itamar <itamar8910@gmail.com>
+-Co-Authored-By: Daniel Bertalan <dani@danielbertalan.dev>
+-Co-Authored-By: Nico Weber <thakis@chromium.org>
+-Co-Authored-By: Tim Schumacher <timschumi@gmx.de>
+-Co-Authored-By: Andrew Kaster <andrewdkaster@gmail.com>
+-Co-Authored-By: Brian Gianforcaro <bgianf@serenityos.org>
+-Co-Authored-By: Philip Herron <herron.philip@googlemail.com>
+-Co-Authored-By: Shannon Booth <shannon.ml.booth@gmail.com>
+----
+- gcc/config.gcc             | 20 +++++++++++++++
+- gcc/config/i386/serenity.h |  7 ++++++
+- gcc/config/serenity.h      | 51 ++++++++++++++++++++++++++++++++++++++
+- gcc/config/serenity.opt    | 35 ++++++++++++++++++++++++++
+- 4 files changed, 113 insertions(+)
+- create mode 100644 gcc/config/i386/serenity.h
+- create mode 100644 gcc/config/serenity.h
+- create mode 100644 gcc/config/serenity.opt
 -
--    src = buildPackages.fetchFromGitHub {
--      owner = "SerenityOS";
--      repo = "serenity";
--      sha256 = "Yb3j/eiGfARLFh1LFySnAFN/Z0xis6erphsLZLyUw9o=";
--      inherit rev;
--    };
+-diff --git a/gcc/config.gcc b/gcc/config.gcc
+-index c5064dd376660c192d5573997b4fc86b6b3e3838..f8a468c6f86c559eda37f780cf592245e42c78ac 100644
+---- a/gcc/config.gcc
+-+++ b/gcc/config.gcc
+-@@ -673,6 +673,13 @@ x86_cpus="generic intel"
+- 
+- # Common parts for widely ported systems.
+- case ${target} in
+-+*-*-serenity*)
+-+  gas=yes
+-+  gnu_ld=yes
+-+  default_use_cxa_atexit=yes
+-+  extra_options="${extra_options} serenity.opt"
+-+  tmake_file="t-slibgcc"
+-+  ;;
+- *-*-darwin*)
+-   tmake_file="t-darwin "
+-   tm_file="${tm_file} darwin.h"
+-@@ -1087,6 +1094,19 @@ case ${target} in
+- esac
+- 
+- case ${target} in
+-+i[34567]86-*-serenity*)
+-+    default_gnu_indirect_function=yes
+-+    tm_file="${tm_file} i386/unix.h i386/att.h dbxelf.h elfos.h glibc-stdint.h i386/i386elf.h serenity.h i386/serenity.h"
+-+    ;;
+-+x86_64-*-serenity*)
+-+    default_gnu_indirect_function=yes
+-+    tm_file="${tm_file} i386/unix.h i386/att.h dbxelf.h elfos.h glibc-stdint.h i386/i386elf.h i386/x86-64.h serenity.h i386/serenity.h"
+-+    ;;
+-+aarch64-*-serenity*)
+-+    default_gnu_indirect_function=yes
+-+    tm_file="${tm_file} dbxelf.h elfos.h aarch64/aarch64-elf.h glibc-stdint.h serenity.h"
+-+    tmake_file="${tmake_file} aarch64/t-aarch64"
+-+    ;;
+- aarch64*-*-elf | aarch64*-*-fuchsia* | aarch64*-*-rtems*)
+- 	tm_file="${tm_file} dbxelf.h elfos.h newlib-stdint.h"
+- 	tm_file="${tm_file} aarch64/aarch64-elf.h aarch64/aarch64-errata.h aarch64/aarch64-elf-raw.h"
+-diff --git a/gcc/config/i386/serenity.h b/gcc/config/i386/serenity.h
+-new file mode 100644
+-index 0000000000000000000000000000000000000000..53a4b8e93b74b4808a4bfed91c4d5558217c584a
+---- /dev/null
+-+++ b/gcc/config/i386/serenity.h
+-@@ -0,0 +1,7 @@
+-+/* Ensure that we are using the SIZE_TYPE indicated by SysV */
+-+#undef SIZE_TYPE
+-+#define SIZE_TYPE    (TARGET_64BIT ? "long unsigned int" : "unsigned int")
+-+
+-+/* Ensure that ptrdiff_t matches the actual pointer size */
+-+#undef PTRDIFF_TYPE
+-+#define PTRDIFF_TYPE    (TARGET_64BIT ? "long int" : "int")
+-diff --git a/gcc/config/serenity.h b/gcc/config/serenity.h
+-new file mode 100644
+-index 0000000000000000000000000000000000000000..17551aaa1a07e6c0b7365f98899375122ba12529
+---- /dev/null
+-+++ b/gcc/config/serenity.h
+-@@ -0,0 +1,51 @@
+-+/* Useful if you wish to make target-specific GCC changes. */
+-+#undef TARGET_SERENITY
+-+#define TARGET_SERENITY 1
+-+
+-+#if defined(HAVE_LD_EH_FRAME_HDR)
+-+#define LINK_EH_SPEC "%{!static|static-pie:--eh-frame-hdr} "
+-+#endif
+-+
+-+/* Default arguments you want when running your
+-+   x86_64-serenity-gcc toolchain */
+-+#undef LIB_SPEC
+-+#define LIB_SPEC "-lc" /* link against C standard library */
+-+
+-+/* Files that are linked before user code.
+-+   The %s tells GCC to look for these files in the library directory. */
+-+#undef STARTFILE_SPEC
+-+#define STARTFILE_SPEC "%{!shared:crt0.o%s} crti.o%s %{shared: %{!fbuilding-libgcc:crt0_shared.o%s}} %{shared|static-pie|!no-pie:crtbeginS.o%s; :crtbegin.o%s}"
+-+
+-+/* Files that are linked after user code. */
+-+#undef ENDFILE_SPEC
+-+#define ENDFILE_SPEC "%{shared|static-pie|!no-pie:crtendS.o%s; :crtend.o%s} crtn.o%s"
+-+
+-+#undef LINK_SPEC
+-+#define LINK_SPEC "%{shared:-shared} %{static:-static} %{!static: %{rdynamic:-export-dynamic} -dynamic-linker /usr/lib/Loader.so}"
+-+
+-+#undef CC1_SPEC
+-+#define CC1_SPEC "-ftls-model=initial-exec %{!fno-pic:%{!fno-PIC:%{!fpic:%{!fPIC: -fPIC}}}} -fno-semantic-interposition"
+-+
+-+#undef CC1PLUS_SPEC
+-+#define CC1PLUS_SPEC "-ftls-model=initial-exec"
+-+
+-+#undef CPP_SPEC
+-+#define CPP_SPEC "%{posix:-D_POSIX_SOURCE} %{pthread:-D_REENTRANT}"
+-+
+-+/* Use --as-needed -lgcc_s for eh support. */
+-+#define USE_LD_AS_NEEDED 1
+-+
+-+/* We don't have a separate math library, it's included within libc. While we do have compatibility
+-+   linker scripts in place, just don't add it to the linker invocation to begin with. */
+-+#define MATH_LIBRARY ""
+-+
+-+/* Additional predefined macros. */
+-+#undef TARGET_OS_CPP_BUILTINS
+-+#define TARGET_OS_CPP_BUILTINS()      \
+-+  do {                                \
+-+    builtin_define ("__serenity__");      \
+-+    builtin_define ("__unix__");      \
+-+    builtin_assert ("system=serenity");   \
+-+    builtin_assert ("system=unix");   \
+-+    builtin_assert ("system=posix");   \
+-+  } while(0);
+-diff --git a/gcc/config/serenity.opt b/gcc/config/serenity.opt
+-new file mode 100644
+-index 0000000000000000000000000000000000000000..2756a5575480449a2c46b9fdfde541ba2787a263
+---- /dev/null
+-+++ b/gcc/config/serenity.opt
+-@@ -0,0 +1,35 @@
+-+; SerenityOS options.
+-+
+-+; Copyright (C) 2021 Gunnar Beutner <gunnar@beutner.name>
+-+;
+-+; This file is part of GCC.
+-+;
+-+; GCC is free software; you can redistribute it and/or modify it under
+-+; the terms of the GNU General Public License as published by the Free
+-+; Software Foundation; either version 3, or (at your option) any later
+-+; version.
+-+;
+-+; GCC is distributed in the hope that it will be useful, but WITHOUT ANY
+-+; WARRANTY; without even the implied warranty of MERCHANTABILITY or
+-+; FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+-+; for more details.
+-+;
+-+; You should have received a copy of the GNU General Public License
+-+; along with GCC; see the file COPYING3.  If not see
+-+; <http://www.gnu.org/licenses/>.
+-+
+-+; See the GCC internals manual (options.texi) for a description of
+-+; this file's format.
+-+
+-+; Please try to keep this file in ASCII collating order.
+-+
+-+posix
+-+Driver
+-+
+-+pthread
+-+Driver
+-+
+-+rdynamic
+-+Driver
+-+
+-+; This comment is to ensure we retain the blank line above.
+--- 
+-2.17.0
 -
--    installPhase = ''
--      cp -r . $out
--    '';
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Andreas Kling <awesomekling@gmail.com>
+-Date: Fri, 5 Apr 2019 03:02:52 +0200
+-Subject: [PATCH] fixincludes: Skip for SerenityOS targets
 -
--    dontPatchELF = true;
--  };
--}
+-`fixincludes` is responsible for fixing mistakes in system headers that
+-rely in compiler extensions that GCC doesn't support or cause errors in
+-C++ mode.
+-
+-Our headers don't have such problems, so this hack is of no use for us.
+----
+- fixincludes/mkfixinc.sh | 1 +
+- 1 file changed, 1 insertion(+)
+-
+-diff --git a/fixincludes/mkfixinc.sh b/fixincludes/mkfixinc.sh
+-index df90720b716f2386f343f5ba46a2d8d706188dd5..a45cdd0de6833a1e632292722387be453a079053 100755
+---- a/fixincludes/mkfixinc.sh
+-+++ b/fixincludes/mkfixinc.sh
+-@@ -11,6 +11,7 @@ target=fixinc.sh
+- 
+- # Check for special fix rules for particular targets
+- case $machine in
+-+    *-serenity* | \
+-     i?86-*-cygwin* | \
+-     i?86-*-mingw32* | \
+-     x86_64-*-mingw32* | \
+--- 
+-2.17.0
+-
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Andreas Kling <awesomekling@gmail.com>
+-Date: Mon, 16 May 2022 15:01:06 +0200
+-Subject: [PATCH] libgcc: Build for SerenityOS
+-
+-This patch enables building gcc's own C runtime files, and sets up
+-exception handling support.
+-
+-Co-Authored-By: Gunnar Beutner <gbeutner@serenityos.org>
+-Co-Authored-By: Itamar <itamar8910@gmail.com>
+-Co-Authored-By: Nico Weber <thakis@chromium.org>
+-Co-Authored-By: Andrew Kaster <andrewdkaster@gmail.com>
+-Co-Authored-By: Daniel Bertalan <dani@danielbertalan.dev>
+-Co-Authored-By: Philip Herron <herron.philip@googlemail.com>
+-Co-Authored-By: Shannon Booth <shannon.ml.booth@gmail.com>
+----
+- gcc/configure               |  3 +++
+- libgcc/config.host          | 16 ++++++++++++++++
+- libgcc/unwind-dw2-fde-dip.c |  6 ++++++
+- 3 files changed, 25 insertions(+)
+-
+-diff --git a/gcc/configure b/gcc/configure
+-index 5ce0557719a9fe0acf9a0f0ffaf949e9eeba0eb1..2deaac5bc85815a7e3efc47a935fb81fca9b24da 100755
+---- a/gcc/configure
+-+++ b/gcc/configure
+-@@ -31608,6 +31608,9 @@ case "$target" in
+-   *-linux-musl*)
+-     gcc_cv_target_dl_iterate_phdr=yes
+-     ;;
+-+  *-serenity*)
+-+    gcc_cv_target_dl_iterate_phdr=yes
+-+    ;;
+- esac
+- 
+- if test x$gcc_cv_target_dl_iterate_phdr = xyes; then
+-diff --git a/libgcc/config.host b/libgcc/config.host
+-index 8c56fcae5d2fdfcc8d1f9b2614f0c41ad44f258f..f5855cfa66d7950c3d7565ad938b4e4727d7b46d 100644
+---- a/libgcc/config.host
+-+++ b/libgcc/config.host
+-@@ -1534,6 +1534,22 @@ nvptx-*)
+- 	tmake_file="$tmake_file nvptx/t-nvptx"
+- 	extra_parts="crt0.o"
+- 	;;
+-+i[34567]86-*-serenity*)
+-+	extra_parts="$extra_parts crti.o crtbegin.o crtbeginS.o crtend.o crtendS.o crtn.o"
+-+	tmake_file="$tmake_file i386/t-crtstuff t-crtstuff-pic t-libgcc-pic t-slibgcc t-eh-dw2-dip"
+-+	;;
+-+x86_64-*-serenity*)
+-+	extra_parts="$extra_parts crti.o crtbegin.o crtbeginS.o crtend.o crtendS.o crtn.o"
+-+	tmake_file="$tmake_file i386/t-crtstuff t-crtstuff-pic t-libgcc-pic t-slibgcc t-eh-dw2-dip"
+-+	;;
+-+aarch64-*-serenity*)
+-+	extra_parts="$extra_parts crti.o crtbegin.o crtbeginS.o crtend.o crtendS.o crtn.o"
+-+	extra_parts="$extra_parts crtfastmath.o"
+-+	tmake_file="$tmake_file ${cpu_type}/t-aarch64"
+-+	tmake_file="$tmake_file ${cpu_type}/t-lse t-slibgcc t-slibgcc-libgcc t-slibgcc-gld-nover"
+-+	tmake_file="$tmake_file ${cpu_type}/t-softfp t-softfp t-crtfm"
+-+	md_unwind_header=aarch64/aarch64-unwind.h
+-+	;;
+- *)
+- 	echo "*** Configuration ${host} not supported" 1>&2
+- 	exit 1
+-diff --git a/libgcc/unwind-dw2-fde-dip.c b/libgcc/unwind-dw2-fde-dip.c
+-index 7f9be5e6b021a539278570ad202f1f9c45311ca1..817c3fe219252ab3e1707913ebd53dfd97616b58 100644
+---- a/libgcc/unwind-dw2-fde-dip.c
+-+++ b/libgcc/unwind-dw2-fde-dip.c
+-@@ -57,6 +57,12 @@
+- # define USE_PT_GNU_EH_FRAME
+- #endif
+- 
+-+#if !defined(inhibit_libc) && defined(HAVE_LD_EH_FRAME_HDR) \
+-+    && defined(TARGET_DL_ITERATE_PHDR) \
+-+    && defined(__serenity__)
+-+# define USE_PT_GNU_EH_FRAME
+-+#endif
+-+
+- #if !defined(inhibit_libc) && defined(HAVE_LD_EH_FRAME_HDR) \
+-     && defined(TARGET_DL_ITERATE_PHDR) \
+-     && defined(__linux__)
+--- 
+-2.17.0
+-
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Andreas Kling <awesomekling@gmail.com>
+-Date: Mon, 16 May 2022 15:03:14 +0200
+-Subject: [PATCH] libgcc: Do not link libgcc_s to LibC
+-
+-The toolchain is built before LibC, so linking to the C runtime library
+-would fail.
+-
+-Co-Authored-By: Gunnar Beutner <gbeutner@serenityos.org>
+-Co-Authored-By: Daniel Bertalan <dani@danielbertalan.dev>
+-Co-Authored-By: Itamar <itamar8910@gmail.com>
+-Co-Authored-By: Nico Weber <thakis@chromium.org>
+-Co-Authored-By: Philip Herron <herron.philip@googlemail.com>
+-Co-Authored-By: Shannon Booth <shannon.ml.booth@gmail.com>
+----
+- libgcc/config/t-slibgcc | 1 -
+- 1 file changed, 1 deletion(-)
+-
+-diff --git a/libgcc/config/t-slibgcc b/libgcc/config/t-slibgcc
+-index 4efd7b43dff96b6adb87993e4c66cbcb5ae144dc..932fa0cfbdeff6bb029fcf4b44d93d126d1ecd5f 100644
+---- a/libgcc/config/t-slibgcc
+-+++ b/libgcc/config/t-slibgcc
+-@@ -26,7 +26,6 @@ SHLIB_MAP = @shlib_map_file@
+- SHLIB_OBJS = @shlib_objs@
+- SHLIB_DIR = @multilib_dir@
+- SHLIB_SLIBDIR_QUAL = @shlib_slibdir_qual@
+--SHLIB_LC = -lc
+- SHLIB_MAKE_SOLINK = $(LN_S) $(SHLIB_SONAME) $(SHLIB_DIR)/$(SHLIB_SOLINK)
+- SHLIB_INSTALL_SOLINK = $(LN_S) $(SHLIB_SONAME) \
+- 	$(DESTDIR)$(slibdir)$(SHLIB_SLIBDIR_QUAL)/$(SHLIB_SOLINK)
+--- 
+-2.17.0
+-
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Daniel Bertalan <dani@danielbertalan.dev>
+-Date: Mon, 16 May 2022 15:04:33 +0200
+-Subject: [PATCH] i386: Disable math errno for SerenityOS
+-
+-SerenityOS uses exceptions for math error handling, which allows the
+-compiler to do more optimizations on calls to math functions. This patch
+-has the effect of setting -fno-math-errno by default.
+----
+- gcc/common/config/i386/i386-common.cc | 4 ++++
+- 1 file changed, 4 insertions(+)
+-
+-diff --git a/gcc/common/config/i386/i386-common.cc b/gcc/common/config/i386/i386-common.cc
+-index 07fdd045f3032a445a0be45fa62eab9636c3ce2f..6e241956311fbcee3d7e04c7a30f4b73cd61877f 100644
+---- a/gcc/common/config/i386/i386-common.cc
+-+++ b/gcc/common/config/i386/i386-common.cc
+-@@ -1707,6 +1707,10 @@ ix86_option_init_struct (struct gcc_options *opts)
+-        avoid calling them when that's the only reason we would.  */
+-     opts->x_flag_errno_math = 0;
+- 
+-+#ifdef TARGET_SERENITY
+-+  opts->x_flag_errno_math = 0;
+-+#endif
+-+
+-   opts->x_flag_pcc_struct_return = 2;
+-   opts->x_flag_asynchronous_unwind_tables = 2;
+- }
+--- 
+-2.17.0
+-
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Andreas Kling <awesomekling@gmail.com>
+-Date: Mon, 16 May 2022 15:08:53 +0200
+-Subject: [PATCH] libstdc++: Support SerenityOS
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-During the toolchain build, SerenityOS libraries are not available, so
+-we have to manually tell libstdc++ about what our LibC supports.
+-
+-In most places, we take the Newlib code paths.
+-
+-Co-Authored-By: Gunnar Beutner <gbeutner@serenityos.org>
+-Co-Authored-By: Daniel Bertalan <dani@danielbertalan.dev>
+-Co-Authored-By: Itamar <itamar8910@gmail.com>
+-Co-Authored-By: James Mintram <me@jamesrm.com>
+-Co-Authored-By: Martin Bříza <m@rtinbriza.cz>
+-Co-Authored-By: Nico Weber <thakis@chromium.org>
+-Co-Authored-By: Philip Herron <herron.philip@googlemail.com>
+-Co-Authored-By: Shannon Booth <shannon.ml.booth@gmail.com>
+----
+- libstdc++-v3/acinclude.m4   |  4 ++--
+- libstdc++-v3/configure      | 11 ++++++++---
+- libstdc++-v3/configure.host |  3 +++
+- libstdc++-v3/crossconfig.m4 |  2 +-
+- 4 files changed, 14 insertions(+), 6 deletions(-)
+-
+-diff --git a/libstdc++-v3/acinclude.m4 b/libstdc++-v3/acinclude.m4
+-index e3cc3a8e867d3428d34f2b4db9c47104a0385450..6e30c391dac74101321a52ca17d8215c05f87844 100644
+---- a/libstdc++-v3/acinclude.m4
+-+++ b/libstdc++-v3/acinclude.m4
+-@@ -1374,7 +1374,7 @@ AC_DEFUN([GLIBCXX_ENABLE_LIBSTDCXX_TIME], [
+-         ac_has_nanosleep=yes
+-         ac_has_sched_yield=yes
+-         ;;
+--      freebsd*|netbsd*|dragonfly*|rtems*)
+-+      freebsd*|netbsd*|dragonfly*|rtems*|serenity*)
+-         ac_has_clock_monotonic=yes
+-         ac_has_clock_realtime=yes
+-         ac_has_nanosleep=yes
+-@@ -2421,7 +2421,7 @@ AC_DEFUN([GLIBCXX_ENABLE_CLOCALE], [
+-       dragonfly* | freebsd*)
+- 	enable_clocale_flag=dragonfly
+- 	;;
+--      openbsd*)
+-+      openbsd* | serenity*)
+- 	enable_clocale_flag=newlib
+- 	;;
+-       *)
+-diff --git a/libstdc++-v3/configure b/libstdc++-v3/configure
+-index eac6039212168e1cd33e1b6c2b938324fd403f12..11d23dba48e5799c31335f71911e1c4dca65a245 100755
+---- a/libstdc++-v3/configure
+-+++ b/libstdc++-v3/configure
+-@@ -11914,6 +11914,11 @@ else
+-     lt_cv_dlopen_libs=
+-     ;;
+- 
+-+  serenity*)
+-+    lt_cv_dlopen="dlopen"
+-+    lt_cv_dlopen_libs=""
+-+    ;;
+-+
+-   darwin*)
+-   # if libdl is installed we need to link against it
+-     { $as_echo "$as_me:${as_lineno-$LINENO}: checking for dlopen in -ldl" >&5
+-@@ -16478,7 +16483,7 @@ fi
+-       dragonfly* | freebsd*)
+- 	enable_clocale_flag=dragonfly
+- 	;;
+--      openbsd*)
+-+      openbsd* | serenity*)
+- 	enable_clocale_flag=newlib
+- 	;;
+-       *)
+-@@ -20569,7 +20574,7 @@ fi
+-         ac_has_nanosleep=yes
+-         ac_has_sched_yield=yes
+-         ;;
+--      freebsd*|netbsd*|dragonfly*|rtems*)
+-+      freebsd*|netbsd*|dragonfly*|rtems*|serenity*)
+-         ac_has_clock_monotonic=yes
+-         ac_has_clock_realtime=yes
+-         ac_has_nanosleep=yes
+-@@ -29245,7 +29250,7 @@ case "${host}" in
+-     # This is a freestanding configuration; there is nothing to do here.
+-     ;;
+- 
+--  avr*-*-*)
+-+  avr*-*-* | *serenity*)
+-     $as_echo "#define HAVE_ACOSF 1" >>confdefs.h
+- 
+-     $as_echo "#define HAVE_ASINF 1" >>confdefs.h
+-diff --git a/libstdc++-v3/configure.host b/libstdc++-v3/configure.host
+-index ec32980aa0db898623804980af65dad588e4d9f5..e060300f3777fbd38795954ca75e9c4809cfc4e3 100644
+---- a/libstdc++-v3/configure.host
+-+++ b/libstdc++-v3/configure.host
+-@@ -297,6 +297,9 @@ case "${host_os}" in
+-     # Use libatomic if necessary and avoid libstdc++ specific atomicity support
+-     atomicity_dir="cpu/generic/atomicity_builtins"
+-     ;;
+-+  serenity*)
+-+    os_include_dir="os/newlib"
+-+    ;;
+-   solaris2*)
+-     os_include_dir="os/solaris"
+-     ;;
+-diff --git a/libstdc++-v3/crossconfig.m4 b/libstdc++-v3/crossconfig.m4
+-index ae5283b7ad378934b409455e7409ac9cac26a20a..b9fc96e942cba64aa76de1decc0daa9999fd53e9 100644
+---- a/libstdc++-v3/crossconfig.m4
+-+++ b/libstdc++-v3/crossconfig.m4
+-@@ -9,7 +9,7 @@ case "${host}" in
+-     # This is a freestanding configuration; there is nothing to do here.
+-     ;;
+- 
+--  avr*-*-*)
+-+  avr*-*-* | *serenity*)
+-     AC_DEFINE(HAVE_ACOSF)
+-     AC_DEFINE(HAVE_ASINF)
+-     AC_DEFINE(HAVE_ATAN2F)
+--- 
+-2.17.0
+-
+diff --git a/pkgs/development/compilers/gcc/13/default.nix b/pkgs/development/compilers/gcc/13/default.nix
+index 73b6fb968636..4ebea6fe4a05 100644
+--- a/pkgs/development/compilers/gcc/13/default.nix
++++ b/pkgs/development/compilers/gcc/13/default.nix
+@@ -77,6 +77,9 @@ let majorVersion = "13";
+         sha256 = "sha256-sMgA7nwE2ULa54t5g6VE6eJQYa69XvQrefi9U9f2t4g=";
+       })
+       ++ optional langD ../libphobos.patch
++      # Adds support for Serenity
++      # https://github.com/SerenityOS/serenity/tree/02fe3feb710f97820bd3ee9e39ff3d05bb3f97fe/Toolchain/Patches/gcc
++      ++ optional targetPlatform.isSerenity ./support-serenity.patch
+ 
+       # backport fixes to build gccgo with musl libc
+       ++ optionals (langGo && stdenv.hostPlatform.isMusl) [
+diff --git a/pkgs/development/compilers/gcc/13/support-serenity.patch b/pkgs/development/compilers/gcc/13/support-serenity.patch
+new file mode 100644
+index 000000000000..a1c6a74d64a2
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/13/support-serenity.patch
+@@ -0,0 +1,478 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Andreas Kling <awesomekling@gmail.com>
++Date: Fri, 5 Apr 2019 03:02:52 +0200
++Subject: [PATCH] Add a gcc driver for SerenityOS
++
++This patch adds support for the `*-*-serenity` target to gcc.
++
++It specifies which flags need to be passed to the linker, defines the
++__serenity__ macro, sets the correct underlying type of `size_t` and
++`ptrdiff_t`, and enables IFUNCs.
++
++Co-Authored-By: Gunnar Beutner <gbeutner@serenityos.org>
++Co-Authored-By: Itamar <itamar8910@gmail.com>
++Co-Authored-By: Daniel Bertalan <dani@danielbertalan.dev>
++Co-Authored-By: Nico Weber <thakis@chromium.org>
++Co-Authored-By: Tim Schumacher <timschumi@gmx.de>
++Co-Authored-By: Andrew Kaster <andrewdkaster@gmail.com>
++Co-Authored-By: Brian Gianforcaro <bgianf@serenityos.org>
++Co-Authored-By: Philip Herron <herron.philip@googlemail.com>
++Co-Authored-By: Shannon Booth <shannon.ml.booth@gmail.com>
++---
++ gcc/config.gcc             | 19 ++++++++++++++
++ gcc/config/i386/serenity.h |  7 ++++++
++ gcc/config/serenity.h      | 51 ++++++++++++++++++++++++++++++++++++++
++ gcc/config/serenity.opt    | 35 ++++++++++++++++++++++++++
++ 4 files changed, 112 insertions(+)
++ create mode 100644 gcc/config/i386/serenity.h
++ create mode 100644 gcc/config/serenity.h
++ create mode 100644 gcc/config/serenity.opt
++
++diff --git a/gcc/config.gcc b/gcc/config.gcc
++index 6fd1594480a1d2054f499573b498781dfafd1d93..8e3d6c378796f324b904a7c58b274472362600fb 100644
++--- a/gcc/config.gcc
+++++ b/gcc/config.gcc
++@@ -690,6 +690,18 @@ x86_cpus="generic intel"
++ 
++ # Common parts for widely ported systems.
++ case ${target} in
+++*-*-serenity*)
+++  gas=yes
+++  gnu_ld=yes
+++  default_use_cxa_atexit=yes
+++  extra_options="${extra_options} serenity.opt"
+++  tmake_file="t-slibgcc"
+++  case ${target} in
+++    aarch64*-* | x86_64-*)
+++      default_gnu_indirect_function=yes
+++      ;;
+++  esac
+++  ;;
++ *-*-darwin*)
++   tmake_file="t-darwin "
++   tm_file="${tm_file} darwin.h"
++@@ -1126,6 +1138,13 @@ case ${target} in
++ esac
++ 
++ case ${target} in
+++x86_64-*-serenity*)
+++	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h glibc-stdint.h i386/i386elf.h i386/x86-64.h serenity.h i386/serenity.h"
+++	;;
+++aarch64*-*-serenity*)
+++	tm_file="${tm_file} elfos.h glibc-stdint.h aarch64/aarch64-elf.h serenity.h"
+++	tmake_file="${tmake_file} aarch64/t-aarch64"
+++	;;
++ aarch64*-*-elf | aarch64*-*-fuchsia* | aarch64*-*-rtems*)
++ 	tm_file="${tm_file} elfos.h newlib-stdint.h"
++ 	tm_file="${tm_file} aarch64/aarch64-elf.h aarch64/aarch64-errata.h aarch64/aarch64-elf-raw.h"
++diff --git a/gcc/config/i386/serenity.h b/gcc/config/i386/serenity.h
++new file mode 100644
++index 0000000000000000000000000000000000000000..53a4b8e93b74b4808a4bfed91c4d5558217c584a
++--- /dev/null
+++++ b/gcc/config/i386/serenity.h
++@@ -0,0 +1,7 @@
+++/* Ensure that we are using the SIZE_TYPE indicated by SysV */
+++#undef SIZE_TYPE
+++#define SIZE_TYPE    (TARGET_64BIT ? "long unsigned int" : "unsigned int")
+++
+++/* Ensure that ptrdiff_t matches the actual pointer size */
+++#undef PTRDIFF_TYPE
+++#define PTRDIFF_TYPE    (TARGET_64BIT ? "long int" : "int")
++diff --git a/gcc/config/serenity.h b/gcc/config/serenity.h
++new file mode 100644
++index 0000000000000000000000000000000000000000..b1fc4bb63facc9514bf300a84edbaefe56fee324
++--- /dev/null
+++++ b/gcc/config/serenity.h
++@@ -0,0 +1,51 @@
+++/* Useful if you wish to make target-specific GCC changes. */
+++#undef TARGET_SERENITY
+++#define TARGET_SERENITY 1
+++
+++#if defined(HAVE_LD_EH_FRAME_HDR)
+++#define LINK_EH_SPEC "%{!static|static-pie:--eh-frame-hdr} "
+++#endif
+++
+++/* Default arguments you want when running your
+++   x86_64-serenity-gcc toolchain */
+++#undef LIB_SPEC
+++#define LIB_SPEC "-lc" /* link against C standard library */
+++
+++/* Files that are linked before user code.
+++   The %s tells GCC to look for these files in the library directory. */
+++#undef STARTFILE_SPEC
+++#define STARTFILE_SPEC "%{!shared:crt0.o%s} crti.o%s %{shared: %{!fbuilding-libgcc:crt0_shared.o%s}} %{shared|static-pie|!no-pie:crtbeginS.o%s; :crtbegin.o%s}"
+++
+++/* Files that are linked after user code. */
+++#undef ENDFILE_SPEC
+++#define ENDFILE_SPEC "%{shared|static-pie|!no-pie:crtendS.o%s; :crtend.o%s} crtn.o%s"
+++
+++#undef LINK_SPEC
+++#define LINK_SPEC "%{shared:-shared} %{static:-static} %{!static: %{rdynamic:-export-dynamic} -dynamic-linker /usr/lib/Loader.so}"
+++
+++#undef CC1_SPEC
+++#define CC1_SPEC "-ftls-model=initial-exec %{!fno-pic:%{!fno-PIC:%{!fpic:%{!fPIC: -fPIC}}}} -fno-semantic-interposition"
+++
+++#undef CC1PLUS_SPEC
+++#define CC1PLUS_SPEC "-ftls-model=initial-exec"
+++
+++#undef CPP_SPEC
+++#define CPP_SPEC "%{posix:-D_POSIX_SOURCE} %{pthread:-D_REENTRANT}"
+++
+++/* Use --as-needed -lgcc_s for eh support. */
+++#define USE_LD_AS_NEEDED 1
+++
+++/* We don't have a separate math library, it's included within libc. While we do have compatibility
+++   linker scripts in place, just don't add it to the linker invocation to begin with. */
+++#define MATH_LIBRARY ""
+++
+++/* Additional predefined macros. */
+++#undef TARGET_OS_CPP_BUILTINS
+++#define TARGET_OS_CPP_BUILTINS()      \
+++  do {                                \
+++    builtin_define ("__serenity__");      \
+++    builtin_define ("__unix__");      \
+++    builtin_assert ("system=serenity");   \
+++    builtin_assert ("system=unix");   \
+++    builtin_assert ("system=posix");   \
+++  } while(0);
++diff --git a/gcc/config/serenity.opt b/gcc/config/serenity.opt
++new file mode 100644
++index 0000000000000000000000000000000000000000..2756a5575480449a2c46b9fdfde541ba2787a263
++--- /dev/null
+++++ b/gcc/config/serenity.opt
++@@ -0,0 +1,35 @@
+++; SerenityOS options.
+++
+++; Copyright (C) 2021 Gunnar Beutner <gunnar@beutner.name>
+++;
+++; This file is part of GCC.
+++;
+++; GCC is free software; you can redistribute it and/or modify it under
+++; the terms of the GNU General Public License as published by the Free
+++; Software Foundation; either version 3, or (at your option) any later
+++; version.
+++;
+++; GCC is distributed in the hope that it will be useful, but WITHOUT ANY
+++; WARRANTY; without even the implied warranty of MERCHANTABILITY or
+++; FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+++; for more details.
+++;
+++; You should have received a copy of the GNU General Public License
+++; along with GCC; see the file COPYING3.  If not see
+++; <http://www.gnu.org/licenses/>.
+++
+++; See the GCC internals manual (options.texi) for a description of
+++; this file's format.
+++
+++; Please try to keep this file in ASCII collating order.
+++
+++posix
+++Driver
+++
+++pthread
+++Driver
+++
+++rdynamic
+++Driver
+++
+++; This comment is to ensure we retain the blank line above.
++--
++2.17.0
++
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Andreas Kling <awesomekling@gmail.com>
++Date: Fri, 5 Apr 2019 03:02:52 +0200
++Subject: [PATCH] fixincludes: Skip for SerenityOS targets
++
++`fixincludes` is responsible for fixing mistakes in system headers that
++rely in compiler extensions that GCC doesn't support or cause errors in
++C++ mode.
++
++Our headers don't have such problems, so this hack is of no use for us.
++---
++ fixincludes/mkfixinc.sh | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/fixincludes/mkfixinc.sh b/fixincludes/mkfixinc.sh
++index df90720b716f2386f343f5ba46a2d8d706188dd5..a45cdd0de6833a1e632292722387be453a079053 100755
++--- a/fixincludes/mkfixinc.sh
+++++ b/fixincludes/mkfixinc.sh
++@@ -11,6 +11,7 @@ target=fixinc.sh
++ 
++ # Check for special fix rules for particular targets
++ case $machine in
+++    *-serenity* | \
++     i?86-*-cygwin* | \
++     i?86-*-mingw32* | \
++     x86_64-*-mingw32* | \
++--
++2.17.0
++
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Andreas Kling <awesomekling@gmail.com>
++Date: Mon, 16 May 2022 15:01:06 +0200
++Subject: [PATCH] libgcc: Build for SerenityOS
++
++This patch enables building gcc's own C runtime files, and sets up
++exception handling support.
++
++Co-Authored-By: Gunnar Beutner <gbeutner@serenityos.org>
++Co-Authored-By: Itamar <itamar8910@gmail.com>
++Co-Authored-By: Nico Weber <thakis@chromium.org>
++Co-Authored-By: Andrew Kaster <andrewdkaster@gmail.com>
++Co-Authored-By: Daniel Bertalan <dani@danielbertalan.dev>
++Co-Authored-By: Philip Herron <herron.philip@googlemail.com>
++Co-Authored-By: Shannon Booth <shannon.ml.booth@gmail.com>
++---
++ gcc/configure               |  3 +++
++ libgcc/config.host          | 16 ++++++++++++++++
++ libgcc/unwind-dw2-fde-dip.c |  6 ++++++
++ 3 files changed, 25 insertions(+)
++
++diff --git a/gcc/configure b/gcc/configure
++index c7b26d1927de62d7b3a49ea9ac0a998979659cf2..5fcfaa3cfff30d2e8d1cdf3f62bf2125e2f99179 100755
++--- a/gcc/configure
+++++ b/gcc/configure
++@@ -31377,6 +31377,9 @@ case "$target" in
++   *-linux-musl*)
++     gcc_cv_target_dl_iterate_phdr=yes
++     ;;
+++  *-serenity*)
+++    gcc_cv_target_dl_iterate_phdr=yes
+++    ;;
++ esac
++ 
++ if test x$gcc_cv_target_dl_iterate_phdr = xyes; then
++diff --git a/libgcc/config.host b/libgcc/config.host
++index b9975de902357576003cf391850fef2dc336aee1..7b1f6775b989410ccd6766f50740a288c6934794 100644
++--- a/libgcc/config.host
+++++ b/libgcc/config.host
++@@ -1507,6 +1507,22 @@ nvptx-*)
++ 	tmake_file="$tmake_file nvptx/t-nvptx"
++ 	extra_parts="crt0.o"
++ 	;;
+++i[34567]86-*-serenity*)
+++	extra_parts="$extra_parts crti.o crtbegin.o crtbeginS.o crtend.o crtendS.o crtn.o"
+++	tmake_file="$tmake_file i386/t-crtstuff t-crtstuff-pic t-libgcc-pic t-slibgcc t-eh-dw2-dip"
+++	;;
+++x86_64-*-serenity*)
+++	extra_parts="$extra_parts crti.o crtbegin.o crtbeginS.o crtend.o crtendS.o crtn.o"
+++	tmake_file="$tmake_file i386/t-crtstuff t-crtstuff-pic t-libgcc-pic t-slibgcc t-eh-dw2-dip"
+++	;;
+++aarch64-*-serenity*)
+++	extra_parts="$extra_parts crti.o crtbegin.o crtbeginS.o crtend.o crtendS.o crtn.o"
+++	extra_parts="$extra_parts crtfastmath.o"
+++	tmake_file="$tmake_file ${cpu_type}/t-aarch64"
+++	tmake_file="$tmake_file ${cpu_type}/t-lse t-slibgcc t-slibgcc-libgcc t-slibgcc-gld-nover"
+++	tmake_file="$tmake_file ${cpu_type}/t-softfp t-softfp t-crtfm"
+++	md_unwind_header=aarch64/aarch64-unwind.h
+++	;;
++ *)
++ 	echo "*** Configuration ${host} not supported" 1>&2
++ 	exit 1
++diff --git a/libgcc/unwind-dw2-fde-dip.c b/libgcc/unwind-dw2-fde-dip.c
++index 6223f5f18a23038c30654f191c63b9ae8baca26a..87813e9b249e7add5915ca310c86443a712caa05 100644
++--- a/libgcc/unwind-dw2-fde-dip.c
+++++ b/libgcc/unwind-dw2-fde-dip.c
++@@ -57,6 +57,12 @@
++ # define USE_PT_GNU_EH_FRAME
++ #endif
++ 
+++#if !defined(inhibit_libc) && defined(HAVE_LD_EH_FRAME_HDR) \
+++    && defined(TARGET_DL_ITERATE_PHDR) \
+++    && defined(__serenity__)
+++# define USE_PT_GNU_EH_FRAME
+++#endif
+++
++ #if !defined(inhibit_libc) && defined(HAVE_LD_EH_FRAME_HDR) \
++     && defined(TARGET_DL_ITERATE_PHDR) \
++     && defined(__linux__)
++--
++2.17.0
++
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Andreas Kling <awesomekling@gmail.com>
++Date: Mon, 16 May 2022 15:03:14 +0200
++Subject: [PATCH] libgcc: Do not link libgcc_s to LibC
++
++The toolchain is built before LibC, so linking to the C runtime library
++would fail.
++
++Co-Authored-By: Gunnar Beutner <gbeutner@serenityos.org>
++Co-Authored-By: Daniel Bertalan <dani@danielbertalan.dev>
++Co-Authored-By: Itamar <itamar8910@gmail.com>
++Co-Authored-By: Nico Weber <thakis@chromium.org>
++Co-Authored-By: Philip Herron <herron.philip@googlemail.com>
++Co-Authored-By: Shannon Booth <shannon.ml.booth@gmail.com>
++---
++ libgcc/config/t-slibgcc | 1 -
++ 1 file changed, 1 deletion(-)
++
++diff --git a/libgcc/config/t-slibgcc b/libgcc/config/t-slibgcc
++index 29765bce8021a69980bbd3e283fe812f22c63242..3f18082dd0542c2161637ceeaef9d4738c4f18c4 100644
++--- a/libgcc/config/t-slibgcc
+++++ b/libgcc/config/t-slibgcc
++@@ -26,7 +26,6 @@ SHLIB_MAP = @shlib_map_file@
++ SHLIB_OBJS = @shlib_objs@
++ SHLIB_DIR = @multilib_dir@
++ SHLIB_SLIBDIR_QUAL = @shlib_slibdir_qual@
++-SHLIB_LC = -lc
++ SHLIB_MAKE_SOLINK = $(LN_S) $(SHLIB_SONAME) $(SHLIB_DIR)/$(SHLIB_SOLINK)
++ SHLIB_INSTALL_SOLINK = $(LN_S) $(SHLIB_SONAME) \
++ 	$(DESTDIR)$(slibdir)$(SHLIB_SLIBDIR_QUAL)/$(SHLIB_SOLINK)
++--
++2.17.0
++
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Daniel Bertalan <dani@danielbertalan.dev>
++Date: Mon, 16 May 2022 15:04:33 +0200
++Subject: [PATCH] i386: Disable math errno for SerenityOS
++
++SerenityOS uses exceptions for math error handling, which allows the
++compiler to do more optimizations on calls to math functions. This patch
++has the effect of setting -fno-math-errno by default.
++---
++ gcc/common/config/i386/i386-common.cc | 4 ++++
++ 1 file changed, 4 insertions(+)
++
++diff --git a/gcc/common/config/i386/i386-common.cc b/gcc/common/config/i386/i386-common.cc
++index d90c558311bb4fab0821faaf07c27d21c5a7ec64..defb2e650250441b22664065dceb80c6cb8bbb9b 100644
++--- a/gcc/common/config/i386/i386-common.cc
+++++ b/gcc/common/config/i386/i386-common.cc
++@@ -1854,6 +1854,10 @@ ix86_option_init_struct (struct gcc_options *opts)
++        avoid calling them when that's the only reason we would.  */
++     opts->x_flag_errno_math = 0;
++ 
+++#ifdef TARGET_SERENITY
+++  opts->x_flag_errno_math = 0;
+++#endif
+++
++   opts->x_flag_pcc_struct_return = 2;
++   opts->x_flag_asynchronous_unwind_tables = 2;
++ }
++--
++2.17.0
++
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Andreas Kling <awesomekling@gmail.com>
++Date: Mon, 16 May 2022 15:08:53 +0200
++Subject: [PATCH] libstdc++: Support SerenityOS
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
++
++During the toolchain build, SerenityOS libraries are not available, so
++we have to manually tell libstdc++ about what our LibC supports.
++
++In most places, we take the Newlib code paths.
++
++Co-Authored-By: Gunnar Beutner <gbeutner@serenityos.org>
++Co-Authored-By: Daniel Bertalan <dani@danielbertalan.dev>
++Co-Authored-By: Itamar <itamar8910@gmail.com>
++Co-Authored-By: James Mintram <me@jamesrm.com>
++Co-Authored-By: Martin Bříza <m@rtinbriza.cz>
++Co-Authored-By: Nico Weber <thakis@chromium.org>
++Co-Authored-By: Philip Herron <herron.philip@googlemail.com>
++Co-Authored-By: Shannon Booth <shannon.ml.booth@gmail.com>
++---
++ libstdc++-v3/acinclude.m4   |  4 ++--
++ libstdc++-v3/configure      | 11 ++++++++---
++ libstdc++-v3/configure.host |  3 +++
++ libstdc++-v3/crossconfig.m4 |  2 +-
++ 4 files changed, 14 insertions(+), 6 deletions(-)
++
++diff --git a/libstdc++-v3/acinclude.m4 b/libstdc++-v3/acinclude.m4
++index 5136c0571e8cb14fd7fd37ac0301a28f32289cc7..6dec4849fb3d86891818b1abac495cf729af64c5 100644
++--- a/libstdc++-v3/acinclude.m4
+++++ b/libstdc++-v3/acinclude.m4
++@@ -1381,7 +1381,7 @@ AC_DEFUN([GLIBCXX_ENABLE_LIBSTDCXX_TIME], [
++         ac_has_nanosleep=yes
++         ac_has_sched_yield=yes
++         ;;
++-      freebsd*|netbsd*|dragonfly*|rtems*)
+++      freebsd*|netbsd*|dragonfly*|rtems*|serenity*)
++         ac_has_clock_monotonic=yes
++         ac_has_clock_realtime=yes
++         ac_has_nanosleep=yes
++@@ -2418,7 +2418,7 @@ AC_DEFUN([GLIBCXX_ENABLE_CLOCALE], [
++       dragonfly* | freebsd*)
++ 	enable_clocale_flag=dragonfly
++ 	;;
++-      openbsd*)
+++      openbsd* | serenity*)
++ 	enable_clocale_flag=newlib
++ 	;;
++       *)
++diff --git a/libstdc++-v3/configure b/libstdc++-v3/configure
++index 68ee94c9e28e4b2f5390cc9b4bd76b0a84f8f7c7..6c3fd42ddf43baa5e2ca5ccca515c306169afe53 100755
++--- a/libstdc++-v3/configure
+++++ b/libstdc++-v3/configure
++@@ -11910,6 +11910,11 @@ else
++     lt_cv_dlopen_libs=
++     ;;
++ 
+++  serenity*)
+++    lt_cv_dlopen="dlopen"
+++    lt_cv_dlopen_libs=""
+++    ;;
+++
++   darwin*)
++   # if libdl is installed we need to link against it
++     { $as_echo "$as_me:${as_lineno-$LINENO}: checking for dlopen in -ldl" >&5
++@@ -16514,7 +16519,7 @@ fi
++       dragonfly* | freebsd*)
++ 	enable_clocale_flag=dragonfly
++ 	;;
++-      openbsd*)
+++      openbsd* | serenity*)
++ 	enable_clocale_flag=newlib
++ 	;;
++       *)
++@@ -20609,7 +20614,7 @@ fi
++         ac_has_nanosleep=yes
++         ac_has_sched_yield=yes
++         ;;
++-      freebsd*|netbsd*|dragonfly*|rtems*)
+++      freebsd*|netbsd*|dragonfly*|rtems*|serenity*)
++         ac_has_clock_monotonic=yes
++         ac_has_clock_realtime=yes
++         ac_has_nanosleep=yes
++@@ -29295,7 +29300,7 @@ case "${host}" in
++     # This is a freestanding configuration; there is nothing to do here.
++     ;;
++ 
++-  avr*-*-*)
+++  avr*-*-* | *serenity*)
++     $as_echo "#define HAVE_ACOSF 1" >>confdefs.h
++ 
++     $as_echo "#define HAVE_ASINF 1" >>confdefs.h
++diff --git a/libstdc++-v3/configure.host b/libstdc++-v3/configure.host
++index ec32980aa0db898623804980af65dad588e4d9f5..e060300f3777fbd38795954ca75e9c4809cfc4e3 100644
++--- a/libstdc++-v3/configure.host
+++++ b/libstdc++-v3/configure.host
++@@ -297,6 +297,9 @@ case "${host_os}" in
++     # Use libatomic if necessary and avoid libstdc++ specific atomicity support
++     atomicity_dir="cpu/generic/atomicity_builtins"
++     ;;
+++  serenity*)
+++    os_include_dir="os/newlib"
+++    ;;
++   solaris2*)
++     os_include_dir="os/solaris"
++     ;;
++diff --git a/libstdc++-v3/crossconfig.m4 b/libstdc++-v3/crossconfig.m4
++index b3269cb88e077425be95bfe6c424b08106cab93f..3bba9653675c98ae76caf6cb77bbc483886dc80b 100644
++--- a/libstdc++-v3/crossconfig.m4
+++++ b/libstdc++-v3/crossconfig.m4
++@@ -9,7 +9,7 @@ case "${host}" in
++     # This is a freestanding configuration; there is nothing to do here.
++     ;;
++ 
++-  avr*-*-*)
+++  avr*-*-* | *serenity*)
++     AC_DEFINE(HAVE_ACOSF)
++     AC_DEFINE(HAVE_ASINF)
++     AC_DEFINE(HAVE_ATAN2F)
++--
++2.17.0
++
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index e432d32dae5f..abf5a56334e6 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -100,8 +100,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional targetPlatform.isAvr ./avr-size.patch
+   # Adds support for SerenityOS target
+   ++ lib.optional targetPlatform.isSerenity (fetchurl {
+-    url = "https://github.com/SerenityOS/serenity/raw/cff303bd6983cd05848b6f43fb93ec9f346ae9ab/Toolchain/Patches/binutils/0001-Add-support-for-SerenityOS.patch";
+-    sha256 = "1231kx1pvqnqlqfp8h825wjpfs5ybsb3mc4f3a0sip3m3zd2kkp4";
++    url = "https://github.com/SerenityOS/serenity/raw/02fe3feb710f97820bd3ee9e39ff3d05bb3f97fe/Toolchain/Patches/binutils/0001-Add-support-for-SerenityOS.patch";
++    sha256 = "0980ryk9rn2zh7hwkkrnkc9nypkqa334spb9y0zd7jfq1cs2g761";
+   })
+   ++ lib.optional stdenv.targetPlatform.isWindows ./windres-locate-gcc.patch
+   ++ lib.optional stdenv.targetPlatform.isMips64n64
 diff --git a/pkgs/os-specific/serenity/default.nix b/pkgs/os-specific/serenity/default.nix
-new file mode 100644
-index 000000000000..8eb069e2619c
---- /dev/null
+index 8eb069e2619c..024d0b953c45 100644
+--- a/pkgs/os-specific/serenity/default.nix
 +++ b/pkgs/os-specific/serenity/default.nix
-@@ -0,0 +1,122 @@
-+{ lib
-+, stdenv
-+, stdenvNoCC
-+, runCommand
-+, callPackage
-+, buildPackages
-+, pkgsBuildBuild
-+, patchelf
-+}:
-+let
-+  rev = "4d87072201efc4ef9086588255fbb1bb993872ab";
-+
-+  version = "unstable-2023-04-03";
-+
-+  # Fetch Serenity source and patch shebangs
-+  src = buildPackages.stdenvNoCC.mkDerivation {
-+    pname = "serenity-src";
-+    inherit version;
-+
-+    src = buildPackages.fetchFromGitHub {
-+      owner = "SerenityOS";
-+      repo = "serenity";
-+      sha256 = "Yb3j/eiGfARLFh1LFySnAFN/Z0xis6erphsLZLyUw9o=";
-+      inherit rev;
-+    };
-+
-+    installPhase = ''
-+      cp -r . $out
-+    '';
-+
-+    dontPatchELF = true;
-+  };
-+
-+  rootfs = callPackage ./rootfs.nix { inherit stdenv src version; };
-+
-+  mkLibrary = pname: deps:
-+    stdenvNoCC.mkDerivation {
-+      inherit pname version;
-+
-+      # FIXME: rpath is not rewritten to use dependency derivations
-+      buildInputs = builtins.attrValues deps;
-+
-+      dontUnpack = true;
-+      installPhase = ''
-+        mkdir -p $out/lib $out/include
-+        find ${rootfs}/lib \
-+          -iname '${pname}.*' \
-+          -exec cp {} $out/lib \;
-+
-+        includes="${rootfs}/include/${pname}"
-+        if [ -d $includes ] ; then
-+          cp -r $includes $out/include
-+        fi
-+      '';
-+
-+      meta = with lib; {
-+        description = "${pname}. A library for SerenityOS";
-+        homepage = "https://serenityos.org";
-+        license = licenses.bsd2;
-+        maintainers = with maintainers; [ emilytrau ];
-+        platforms = platforms.serenity;
-+      };
-+    };
-+
-+  libraries =
-+    let
-+      generatedDeps = import ./libraries.nix { inherit libraries; };
-+    in
-+    lib.mapAttrs mkLibrary generatedDeps;
-+
-+  overrides = super: {
-+    LibC = super.LibC.overrideAttrs (old: rec {
-+      installPhase = ''
-+        mkdir -p $out/lib
-+        cp ${rootfs}/lib/{crt*,libc.*,libdl.*,libm.*,libpthread.*,libssp.*} $out/lib
-+        cp -r ${serenity-headers}/include $out/include
-+      '';
-+
-+      meta = old.meta // {
-+        description = "Compatible C Library for SerenityOS";
-+      };
-+    });
-+  };
-+
-+  DynamicLoader = stdenvNoCC.mkDerivation {
-+    pname = "DynamicLoader";
-+    inherit version;
-+
-+    dontUnpack = true;
-+    installPhase = ''
-+      mkdir -p $out/lib
-+      cp -r ${rootfs}/lib/Loader.* $out/lib
-+    '';
-+
-+    meta = with lib; {
-+      description = "Dynamic loader for SerenityOS";
-+      homepage = "https://serenityos.org";
-+      license = licenses.bsd2;
-+      maintainers = with maintainers; [ emilytrau ];
-+      platforms = platforms.serenity;
-+    };
-+  };
-+
-+  serenity-headers = runCommand "serenity-headers" {}
-+    ''
-+      cd ${src}
-+      FILES=$(find \
-+              AK \
-+              Kernel/API \
-+              Kernel/Arch \
-+              Userland/Libraries/LibC \
-+              -name '*.h' -print)
-+      for header in $FILES; do
-+        target=$(echo "$header" | sed -e "s|Userland/Libraries/LibC||")
-+        mkdir -p "$(dirname "$out/include/$target")"
-+        cp "$header" "$out/include/$target"
-+      done
-+    '';
-+in
-+libraries // overrides libraries // {
-+  inherit DynamicLoader rootfs serenity-headers;
-+}
-diff --git a/pkgs/os-specific/serenity/gen-libraries.py b/pkgs/os-specific/serenity/gen-libraries.py
-new file mode 100755
-index 000000000000..4c5d5cd48003
---- /dev/null
-+++ b/pkgs/os-specific/serenity/gen-libraries.py
-@@ -0,0 +1,64 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i python3 -p python3 patchelf
-+
-+from pathlib import Path
-+import subprocess
-+import sys
-+
-+dist_path = Path(sys.argv[1])
-+
-+# Use directories in include/ as a proxy for the list of SerenityOS libraries
-+library_names = [x.name for x in dist_path.glob("include/Lib*")]
-+# Special cases that don't have folders in include directory
-+library_names += ["LibC", "LibSystem"]
-+library_names.sort()
-+
-+libs = list(dist_path.glob("lib/*"))
-+
-+# Map library name to build artifact (ex. LibABC -> libabc.so)
-+name_to_path = {}
-+path_stem_to_name = {}
-+for name in library_names:
-+    found = False
-+    for l in libs:
-+        if name.lower() == l.stem.lower():
-+            name_to_path[name] = l
-+            path_stem_to_name[l.stem] = name
-+            found = True
-+            break
-+    if not found:
-+        print(f"ERROR: library for {name} not found")
-+        exit(1)
-+
-+# Get dependencies for each library
-+name_to_deps = {}
-+for name in library_names:
-+    lib = name_to_path[name]
-+    deps = []
-+    if lib.suffixes[0] == ".so":
-+        dependencies = subprocess.run(
-+            ["patchelf", lib.absolute(), "--print-needed"],
-+            capture_output=True,
-+            check=True,
-+            encoding="utf8",
-+        )
-+        for d in dependencies.stdout.strip().splitlines():
-+            dep_stem = d.split(".", maxsplit=1)[0]
-+            deps.append(path_stem_to_name[dep_stem])
-+    deps.sort()
-+    name_to_deps[name] = deps
-+
-+# Output
-+name_length = len(max(library_names, key=len))
-+print("# This file is generated by gen-libraries.py.")
-+print("# Do not edit!")
-+print("{ libraries }: with libraries;")
-+print("{")
-+for name in library_names:
-+    deps = name_to_deps[name]
-+    if len(deps) > 0:
-+        deps_str = f'{{ inherit {" ".join(deps)}; }};'
-+    else:
-+        deps_str = "{};"
-+    print(f"  {name.ljust(name_length)} = {deps_str}")
-+print("}")
-diff --git a/pkgs/os-specific/serenity/libc.nix b/pkgs/os-specific/serenity/libc.nix
-deleted file mode 100644
-index 055869bb6280..000000000000
---- a/pkgs/os-specific/serenity/libc.nix
-+++ /dev/null
-@@ -1,105 +0,0 @@
--{ lib
--, stdenv
--, callPackage
--, runCommand
--, pkgsBuildBuild
--, buildPackages
--}:
--
--let
--  inherit (callPackage ./common.nix { }) src version;
--
--  cpuArch = stdenv.targetPlatform.parsed.cpu.name;
--in
--stdenv.mkDerivation rec {
--  inherit src version;
--  pname = "serenitylibc";
--
--  postPatch = ''
--    substituteInPlace Toolchain/CMake/GNUToolchain.txt.in \
--      --replace "gcc-ar" "ar" \
--      --replace "gcc-nm" "nm" \
--      --replace "gcc-ranlib" "ranlib"
--    echo "" > Userland/Libraries/LibC/stubs.cpp
--    echo "" > Tests/LibELF/CMakeLists.txt
--  '';
--
--  depsBuildBuild =
--    [
--      buildPackages.stdenv.cc
--      pkgsBuildBuild.cmake
--      pkgsBuildBuild.ninja
--    ]
--    ++ lib.optional stdenv.buildPlatform.isLinux buildPackages.libxcrypt;
--
--  # The default cmake configure phase sets CMAKE_INSTALL_* flags that interfere
--  # with expected paths
--  dontUseCmakeConfigure = true;
--  configurePhase = ''
--    runHook preConfigure
--
--    mkdir -p Toolchain/Local
--    ln -s ${stdenv.cc} Toolchain/Local/${cpuArch}
--
--    cmake -S Meta/CMake/Superbuild -B Build/superbuild-${cpuArch} -GNinja \
--      -DCMAKE_C_COMPILER=gcc \
--      -DCMAKE_CXX_COMPILER=g++ \
--      -DSERENITY_ARCH=${cpuArch} \
--      -DSERENITY_TOOLCHAIN=GNU \
--      -DENABLE_TIME_ZONE_DATABASE_DOWNLOAD=OFF \
--      -DENABLE_UNICODE_DATABASE_DOWNLOAD=OFF \
--      -DENABLE_PCI_IDS_DOWNLOAD=OFF \
--      -DENABLE_USB_IDS_DOWNLOAD=OFF \
--      -DENABLE_PNP_IDS_DOWNLOAD=OFF \
--      -DENABLE_CACERT_DOWNLOAD=OFF
--
--    runHook postConfigure
--  '';
--
--  ninjaFlagsArray = [ "-CBuild/superbuild-${cpuArch}" ];
--  enableParallelBuilding = true;
--
--  # Build system uses --sysroot=Build/<arch>/Root to specify location of crt
--  # libraries but the flag is unsupported in nixpkgs's ld-wrapper. Use -B as
--  # a workaround
--  preBuild = ''
--    export NIX_CFLAGS_COMPILE+=" -B$(pwd)/Build/${cpuArch}/Root/usr/lib/"
--  '';
--  hardeningDisable = [ "fortify" ];
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/lib
--    cp Build/${cpuArch}/Root/usr/lib/{crt*,libc.*,libdl.*,libm.*,libpthread.*,libssp.*,libsystem.*,Loader.*} $out/lib
--    cp -r ${passthru.headers}/include $out/include
--
--    runHook postInstall
--  '';
--
--  passthru = {
--    headers = runCommand "serenity-headers" {}
--      ''
--        cd ${src}
--        FILES=$(find \
--                AK \
--                Kernel/API \
--                Kernel/Arch \
--                Userland/Libraries/LibC \
--                -name '*.h' -print)
--        for header in $FILES; do
--          target=$(echo "$header" | sed -e "s|Userland/Libraries/LibC||")
--          mkdir -p "$(dirname "$out/include/$target")"
--          cp "$header" "$out/include/$target"
--        done
--      '';
--  };
--
--  meta = with lib; {
--    description = "Compatible C Library for SerenityOS";
--    homepage = "https://serenityos.org";
--    license = licenses.bsd2;
--    maintainers = with maintainers; [ emilytrau ];
--    platforms = platforms.serenity;
--  };
--}
-diff --git a/pkgs/os-specific/serenity/libraries.nix b/pkgs/os-specific/serenity/libraries.nix
-new file mode 100644
-index 000000000000..dece557d47fa
---- /dev/null
-+++ b/pkgs/os-specific/serenity/libraries.nix
-@@ -0,0 +1,75 @@
-+# This file is generated by gen-libraries.py.
-+# Do not edit!
-+{ libraries }: with libraries;
-+{
-+  LibArchive                = { inherit LibC LibCore; };
-+  LibAudio                  = { inherit LibC LibCore LibIPC LibThreading LibUnicode; };
-+  LibC                      = { inherit LibSystem; };
-+  LibCMake                  = { inherit LibC LibSyntax; };
-+  LibCards                  = { inherit LibC LibConfig LibCore LibGUI LibGfx; };
-+  LibChess                  = { inherit LibC LibCore; };
-+  LibCodeComprehension      = { inherit LibC; };
-+  LibCompress               = { inherit LibC LibCore LibCrypto; };
-+  LibConfig                 = { inherit LibC LibCore LibIPC; };
-+  LibCore                   = { inherit LibC LibCrypt LibSystem; };
-+  LibCoredump               = { inherit LibC LibCompress LibCore LibDebug LibFileSystem; };
-+  LibCpp                    = { inherit LibC LibDiff LibSyntax; };
-+  LibCppComprehension       = { inherit LibC LibCodeComprehension; };
-+  LibCrypt                  = { inherit LibC; };
-+  LibCrypto                 = { inherit LibC LibCore; };
-+  LibDNS                    = { inherit LibC LibCore LibIPC; };
-+  LibDSP                    = { inherit LibC LibCore; };
-+  LibDebug                  = { inherit LibC LibCore LibFileSystem LibRegex; };
-+  LibDesktop                = { inherit LibC LibCore LibGUI LibGfx LibIPC; };
-+  LibDeviceTree             = { inherit LibC LibCore; };
-+  LibDiff                   = { inherit LibC; };
-+  LibEDID                   = { inherit LibC; };
-+  LibFileSystem             = { inherit LibC LibCore; };
-+  LibFileSystemAccessClient = { inherit LibC LibCore LibFileSystem LibIPC; };
-+  LibGL                     = { inherit LibC LibCore LibGLSL LibGPU LibGfx; };
-+  LibGLSL                   = { inherit LibC LibGPU; };
-+  LibGPU                    = { inherit LibC LibCore; };
-+  LibGUI                    = { inherit LibC LibConfig LibCore LibFileSystem LibGfx LibIPC LibRegex LibSyntax LibThreading LibUnicode; };
-+  LibGemini                 = { inherit LibC LibCore LibTLS; };
-+  LibGfx                    = { inherit LibC LibCompress LibCore LibCrypto LibFileSystem LibIPC LibTextCodec LibUnicode; };
-+  LibHTTP                   = { inherit LibC LibCompress LibCore LibTLS; };
-+  LibIDL                    = { inherit LibC LibCore LibFileSystem; };
-+  LibIMAP                   = { inherit LibC LibCore LibCrypto LibTLS; };
-+  LibIPC                    = { inherit LibC LibCore; };
-+  LibImageDecoderClient     = { inherit LibC LibCore LibGfx LibIPC; };
-+  LibJS                     = { inherit LibC LibCore LibCrypto LibFileSystem LibLocale LibRegex LibSyntax LibUnicode; };
-+  LibKeyboard               = { inherit LibC LibCore; };
-+  LibLanguageServer         = { inherit LibC LibCodeComprehension LibCore; };
-+  LibLine                   = { inherit LibC LibCore; };
-+  LibLocale                 = { inherit LibC LibCore LibUnicode; };
-+  LibMain                   = {};
-+  LibManual                 = { inherit LibC LibCore LibFileSystem; };
-+  LibMarkdown               = { inherit LibC LibJS LibRegex; };
-+  LibPCIDB                  = { inherit LibC; };
-+  LibPDF                    = { inherit LibC LibCompress LibCore LibCrypto LibGfx LibIPC LibTextCodec; };
-+  LibPartition              = { inherit LibC LibCore; };
-+  LibProtocol               = { inherit LibC LibCore LibIPC; };
-+  LibRegex                  = { inherit LibC LibCore LibUnicode; };
-+  LibSQL                    = { inherit LibC LibCore LibFileSystem LibIPC LibRegex LibSyntax; };
-+  LibShell                  = { inherit LibC LibCodeComprehension LibCore LibFileSystem LibLine LibRegex LibSyntax; };
-+  LibShellComprehension     = { inherit LibC LibCodeComprehension; };
-+  LibSoftGPU                = { inherit LibC LibCore LibGfx; };
-+  LibSymbolication          = { inherit LibC LibCore LibDebug LibFileSystem; };
-+  LibSyntax                 = { inherit LibC; };
-+  LibSystem                 = {};
-+  LibTLS                    = { inherit LibC LibCore LibCrypto; };
-+  LibTest                   = { inherit LibC; };
-+  LibTextCodec              = { inherit LibC; };
-+  LibThreading              = { inherit LibC LibCore; };
-+  LibUSBDB                  = { inherit LibC; };
-+  LibUnicode                = { inherit LibC LibCore; };
-+  LibVT                     = { inherit LibC LibConfig LibCore LibDesktop LibGUI LibGfx; };
-+  LibVideo                  = { inherit LibAudio LibC LibCore LibGfx LibIPC; };
-+  LibVirtGPU                = { inherit LibC LibCore; };
-+  LibWasm                   = { inherit LibC LibCore LibJS; };
-+  LibWeb                    = { inherit LibC LibCore LibCrypto LibGL LibGUI LibGemini LibGfx LibHTTP LibIDL LibIPC LibJS LibLocale LibMarkdown LibRegex LibSoftGPU LibSyntax LibTextCodec LibUnicode LibWasm LibXML; };
-+  LibWebSocket              = { inherit LibC LibCore LibCrypto LibTLS; };
-+  LibWebView                = { inherit LibC LibCore LibFileSystemAccessClient LibGUI LibGfx LibIPC LibProtocol LibWeb; };
-+  LibX86                    = { inherit LibC; };
-+  LibXML                    = { inherit LibC; };
-+}
-diff --git a/pkgs/os-specific/serenity/rootfs.nix b/pkgs/os-specific/serenity/rootfs.nix
-new file mode 100644
-index 000000000000..c0020a5fb122
---- /dev/null
-+++ b/pkgs/os-specific/serenity/rootfs.nix
-@@ -0,0 +1,104 @@
-+{ lib
-+, stdenv
-+, callPackage
-+, runCommand
-+, pkgsBuildBuild
-+, buildPackages
-+, src
-+, version
-+}:
-+
-+let
-+  cpuArch = stdenv.targetPlatform.parsed.cpu.name;
-+in
-+stdenv.mkDerivation rec {
-+  inherit src version;
-+  pname = "serenity-rootfs";
-+
-+  postPatch = ''
-+    substituteInPlace Toolchain/CMake/GNUToolchain.txt.in \
-+      --replace "gcc-ar" "ar" \
-+      --replace "gcc-nm" "nm" \
-+      --replace "gcc-ranlib" "ranlib"
-+    echo "" > Userland/Libraries/LibC/stubs.cpp
-+    echo "" > Tests/LibELF/CMakeLists.txt
-+  '';
-+
-+  depsBuildBuild =
-+    [
-+      buildPackages.stdenv.cc
-+      pkgsBuildBuild.cmake
-+      pkgsBuildBuild.ninja
-+    ]
-+    ++ lib.optional stdenv.buildPlatform.isLinux buildPackages.libxcrypt;
-+
-+  # The default cmake configure phase sets CMAKE_INSTALL_* flags that interfere
-+  # with expected paths
-+  dontUseCmakeConfigure = true;
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    mkdir -p Toolchain/Local
-+    ln -s ${stdenv.cc} Toolchain/Local/${cpuArch}
-+
-+    cmake -S Meta/CMake/Superbuild -B Build/superbuild-${cpuArch} -GNinja \
-+      -DCMAKE_C_COMPILER=gcc \
-+      -DCMAKE_CXX_COMPILER=g++ \
-+      -DSERENITY_ARCH=${cpuArch} \
-+      -DSERENITY_TOOLCHAIN=GNU \
-+      -DENABLE_TIME_ZONE_DATABASE_DOWNLOAD=OFF \
-+      -DENABLE_UNICODE_DATABASE_DOWNLOAD=OFF \
-+      -DENABLE_PCI_IDS_DOWNLOAD=OFF \
-+      -DENABLE_USB_IDS_DOWNLOAD=OFF \
-+      -DENABLE_PNP_IDS_DOWNLOAD=OFF \
-+      -DENABLE_CACERT_DOWNLOAD=OFF
-+
-+    runHook postConfigure
-+  '';
-+
-+  ninjaFlagsArray = [ "-CBuild/superbuild-${cpuArch}" ];
-+  enableParallelBuilding = true;
-+
-+  # Build system uses --sysroot=Build/<arch>/Root to specify location of crt
-+  # libraries but the flag is unsupported in nixpkgs's ld-wrapper. Use -B as
-+  # a workaround
-+  preBuild = ''
-+    export NIX_CFLAGS_COMPILE+=" -B$(pwd)/Build/${cpuArch}/Root/usr/lib/"
-+  '';
-+  hardeningDisable = [ "fortify" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir $out
-+    cp -r Build/${cpuArch}/Root/usr/{lib,include} $out
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    headers = runCommand "serenity-headers" {}
-+      ''
-+        cd ${src}
-+        FILES=$(find \
-+                AK \
-+                Kernel/API \
-+                Kernel/Arch \
-+                Userland/Libraries/LibC \
-+                -name '*.h' -print)
-+        for header in $FILES; do
-+          target=$(echo "$header" | sed -e "s|Userland/Libraries/LibC||")
-+          mkdir -p "$(dirname "$out/include/$target")"
-+          cp "$header" "$out/include/$target"
-+        done
-+      '';
-+  };
-+
-+  meta = with lib; {
-+    description = "Graphical Unix-like operating system for desktop computers";
-+    homepage = "https://serenityos.org";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ emilytrau ];
-+    platforms = platforms.serenity;
-+  };
-+}
+@@ -8,9 +8,9 @@
+ , patchelf
+ }:
+ let
+-  rev = "4d87072201efc4ef9086588255fbb1bb993872ab";
++  rev = "0bbd9040efbe97850a18a49a9cea25498d727f13";
+ 
+-  version = "unstable-2023-04-03";
++  version = "unstable-2023-05-18";
+ 
+   # Fetch Serenity source and patch shebangs
+   src = buildPackages.stdenvNoCC.mkDerivation {
+@@ -20,7 +20,7 @@ let
+     src = buildPackages.fetchFromGitHub {
+       owner = "SerenityOS";
+       repo = "serenity";
+-      sha256 = "Yb3j/eiGfARLFh1LFySnAFN/Z0xis6erphsLZLyUw9o=";
++      sha256 = "ene8HLOtch4uGZ4nv61woDpRegRm9eLUl3n4V5jt0tA=";
+       inherit rev;
+     };
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 007977cb1150..47ee2205de45 100644
+index 47ee2205de45..a90f4571d283 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20976,7 +20976,7 @@ with pkgs;
-     inherit (stdenv.targetPlatform) libc;
-   in     if libc == "msvcrt" then targetPackages.windows.mingw_w64_headers or windows.mingw_w64_headers
-     else if libc == "nblibc" then targetPackages.netbsdCross.headers or netbsdCross.headers
--    else if libc == "serenity" then targetPackages.serenitylibcCross.headers or serenitylibcCross.headers
-+    else if libc == "serenity" then targetPackages.serenityCross.serenity-headers or serenityCross.serenity-headers
-     else if libc == "libSystem" && stdenv.targetPlatform.isAarch64 then targetPackages.darwin.LibsystemCross or darwin.LibsystemCross
-     else null;
- 
-@@ -20996,7 +20996,7 @@ with pkgs;
-     else if name == "newlib-nano" then targetPackages.newlib-nanoCross or newlib-nanoCross
-     else if name == "musl" then targetPackages.muslCross or muslCross
-     else if name == "msvcrt" then targetPackages.windows.mingw_w64 or windows.mingw_w64
--    else if name == "serenity" then targetPackages.serenitylibcCross or serenitylibcCross
-+    else if name == "serenity" then targetPackages.serenityCross.LibC or serenityCross.LibC
-     else if name == "libSystem" then
-       if stdenv.targetPlatform.useiOSPrebuilt
-       then targetPackages.darwin.iosSdkPkgs.libraries or darwin.iosSdkPkgs.libraries
-@@ -40879,8 +40879,8 @@ with pkgs;
-     stdenv = crossLibcStdenv;
-   };
- 
--  serenitylibc = callPackage ../os-specific/serenity/libc.nix { };
--  serenitylibcCross = callPackage ../os-specific/serenity/libc.nix {
-+  serenity = callPackage ../os-specific/serenity { };
-+  serenityCross = callPackage ../os-specific/serenity {
-     stdenv = crossLibcStdenv;
-   };
- 
+@@ -15134,7 +15134,7 @@ with pkgs;
+   inherit (let
+       num =
+         if (with stdenv.targetPlatform; isVc4 || libc == "relibc") then 6
+-        else if stdenv.targetPlatform.isSerenity then 12
++        else if stdenv.targetPlatform.isSerenity then 13
+         else 12;
+       numS = toString num;
+     in {
