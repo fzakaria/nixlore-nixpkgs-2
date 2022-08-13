@@ -1,16 +1,29 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create necessary Overlayfs directories in Stage 2 mount
-Date: Sat, 13 Aug 2022 09:34:51 +0000
-Message-ID: <186408.c1214097140@nixpkgs.nixlore.dev>
-In-Reply-To: <186408@nixpkgs.nixlore.dev>
-References: <186408@nixpkgs.nixlore.dev>
+Subject: Re: Can't build nixOS from a `flake.nix` without a `configuration.nix`
+Date: Sat, 13 Aug 2022 09:37:33 +0000
+Message-ID: <186283.c1214100985@nixpkgs.nixlore.dev>
+In-Reply-To: <186283@nixpkgs.nixlore.dev>
+References: <186283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186408#issuecomment-1214097140
-X-GitHub-Login: Sepero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186283#issuecomment-1214100985
+X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stage 2 mount dmesg output
-`overlayfs: failed to resolve '/.hrw/u': -2`
+I can confirm that `copySystemConfiguration` was the issue!
+
+```
+/etc/nixos $ sudo nixos-rebuild switch --impure
+warning: Git tree '/etc/nixos' is dirty
+building the system configuration...
+warning: Git tree '/etc/nixos' is dirty
+updating GRUB 2 menu...
+activating the configuration...
+setting up /etc...
+reloading user units for ryan...
+setting up tmpfiles
+```
+
+Thanks again :)
