@@ -1,115 +1,82 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/19] serenity.rootfs: use splicing for dependencies
-Date: Sat, 13 Aug 2022 19:36:59 +0000
-Message-ID: <186484.patch.a175092e2c0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/19] serenity: unstable-2023-05-18 -> unstable-2023-06-27
+Date: Sat, 13 Aug 2022 19:37:00 +0000
+Message-ID: <186484.patch.290a330f36ab@nixpkgs.nixlore.dev>
 In-Reply-To: <186484@nixpkgs.nixlore.dev>
 References: <186484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484/commits/a175092e2c0ffdd8c924d9330341354ca1ab0023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484/commits/290a330f36ab87c951d1a5e15db7ff39a189bb10
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Last revision before major LLVM bump https://github.com/SerenityOS/serenity/pull/18522
 ---
- pkgs/os-specific/serenity/default.nix |  1 -
- pkgs/os-specific/serenity/rootfs.nix  | 30 +++++++++++++--------------
- 2 files changed, 15 insertions(+), 16 deletions(-)
+ pkgs/os-specific/serenity/default.nix      | 7 +++----
+ pkgs/os-specific/serenity/gen-libraries.py | 3 ++-
+ pkgs/os-specific/serenity/libraries.nix    | 4 ++--
+ 3 files changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/os-specific/serenity/default.nix b/pkgs/os-specific/serenity/default.nix
-index 5655e3a845ac..612d6a4419bf 100644
+index 612d6a4419bf..3b6f0d03c3b9 100644
 --- a/pkgs/os-specific/serenity/default.nix
 +++ b/pkgs/os-specific/serenity/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , stdenvNoCC
--, runCommand
- , callPackage
- , buildPackages
+@@ -6,9 +6,8 @@
  , patchelf
-diff --git a/pkgs/os-specific/serenity/rootfs.nix b/pkgs/os-specific/serenity/rootfs.nix
-index 2ef1611a5343..37c57be3aca6 100644
---- a/pkgs/os-specific/serenity/rootfs.nix
-+++ b/pkgs/os-specific/serenity/rootfs.nix
-@@ -1,15 +1,15 @@
- { lib
- , stdenv
--, callPackage
--, runCommand
--, pkgsBuildBuild
- , buildPackages
-+, cmake
-+, ninja
-+, libxcrypt
- , src
- , version
  }:
- 
  let
--  cpuArch = stdenv.targetPlatform.parsed.cpu.name;
-+  arch = stdenv.targetPlatform.parsed.cpu.name;
- in
- stdenv.mkDerivation rec {
-   inherit src version;
-@@ -28,12 +28,12 @@ stdenv.mkDerivation rec {
-   '';
+-  rev = "0bbd9040efbe97850a18a49a9cea25498d727f13";
+-
+-  version = "unstable-2023-05-18";
++  rev = "1cc199d3657bfcfdb576d5fbdd786129c2dc3c63";
++  version = "unstable-2023-06-27";
  
-   depsBuildBuild =
--    [
-+    lib.optional stdenv.buildPlatform.isLinux libxcrypt
-+    ++ [
-       buildPackages.gccStdenv.cc
--      pkgsBuildBuild.cmake
--      pkgsBuildBuild.ninja
--    ]
--    ++ lib.optional stdenv.buildPlatform.isLinux buildPackages.libxcrypt;
-+      cmake
-+      ninja
-+    ];
+   # Fetch Serenity source and patch shebangs
+   src = buildPackages.stdenvNoCC.mkDerivation {
+@@ -18,7 +17,7 @@ let
+     src = buildPackages.fetchFromGitHub {
+       owner = "SerenityOS";
+       repo = "serenity";
+-      sha256 = "ene8HLOtch4uGZ4nv61woDpRegRm9eLUl3n4V5jt0tA=";
++      sha256 = "gfXyDGlkFNvSk1MvFpW3hWr5GJuKLvQQoHXexcy464w=";
+       inherit rev;
+     };
  
-   # The default cmake configure phase sets CMAKE_INSTALL_* flags that interfere
-   # with expected paths
-@@ -42,12 +42,12 @@ stdenv.mkDerivation rec {
-     runHook preConfigure
- 
-     mkdir -p Toolchain/Local
--    ln -s ${stdenv.cc} Toolchain/Local/${cpuArch}
-+    ln -s ${stdenv.cc} Toolchain/Local/${arch}
- 
--    cmake -S Meta/CMake/Superbuild -B Build/superbuild-${cpuArch} -GNinja \
-+    cmake -S Meta/CMake/Superbuild -B Build/superbuild-${arch} -GNinja \
-       -DCMAKE_C_COMPILER=gcc \
-       -DCMAKE_CXX_COMPILER=g++ \
--      -DSERENITY_ARCH=${cpuArch} \
-+      -DSERENITY_ARCH=${arch} \
-       -DSERENITY_TOOLCHAIN=GNU \
-       -DENABLE_TIME_ZONE_DATABASE_DOWNLOAD=OFF \
-       -DENABLE_UNICODE_DATABASE_DOWNLOAD=OFF \
-@@ -59,14 +59,14 @@ stdenv.mkDerivation rec {
-     runHook postConfigure
-   '';
- 
--  ninjaFlagsArray = [ "-CBuild/superbuild-${cpuArch}" ];
-+  ninjaFlagsArray = [ "-CBuild/superbuild-${arch}" ];
-   enableParallelBuilding = true;
- 
-   # Build system uses --sysroot=Build/<arch>/Root to specify location of crt
-   # libraries but the flag is unsupported in nixpkgs's ld-wrapper. Use -B as
-   # a workaround
-   preBuild = ''
--    export NIX_CFLAGS_COMPILE+=" -B$(pwd)/Build/${cpuArch}/Root/usr/lib/"
-+    export NIX_CFLAGS_COMPILE+=" -B$(pwd)/Build/${arch}/Root/usr/lib/"
-   '';
-   hardeningDisable = [ "fortify" ];
- 
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
-     runHook preInstall
- 
-     mkdir $out
--    cp -r Build/${cpuArch}/Root/usr/{lib,include} $out
-+    cp -r Build/${arch}/Root/usr/{lib,include} $out
- 
-     runHook postInstall
-   '';
+diff --git a/pkgs/os-specific/serenity/gen-libraries.py b/pkgs/os-specific/serenity/gen-libraries.py
+index 4c5d5cd48003..426199bb56ad 100755
+--- a/pkgs/os-specific/serenity/gen-libraries.py
++++ b/pkgs/os-specific/serenity/gen-libraries.py
+@@ -25,7 +25,8 @@ for name in library_names:
+             name_to_path[name] = l
+             path_stem_to_name[l.stem] = name
+             found = True
+-            break
++            if l.suffixes[0] == ".so":
++                break
+     if not found:
+         print(f"ERROR: library for {name} not found")
+         exit(1)
+diff --git a/pkgs/os-specific/serenity/libraries.nix b/pkgs/os-specific/serenity/libraries.nix
+index 15227d60b659..53b9dc27d0e4 100644
+--- a/pkgs/os-specific/serenity/libraries.nix
++++ b/pkgs/os-specific/serenity/libraries.nix
+@@ -3,7 +3,7 @@
+ { libraries }: with libraries;
+ {
+   LibArchive                = { inherit LibC LibCore; };
+-  LibAudio                  = { inherit LibC LibCore LibIPC LibThreading LibUnicode; };
++  LibAudio                  = { inherit LibC LibCore LibCrypto LibIPC LibThreading LibUnicode; };
+   LibC                      = { inherit LibSystem; };
+   LibCMake                  = { inherit LibC LibSyntax; };
+   LibCards                  = { inherit LibC LibConfig LibCore LibGUI LibGfx; };
+@@ -67,7 +67,7 @@
+   LibVideo                  = { inherit LibAudio LibC LibCore LibGfx LibIPC LibThreading; };
+   LibVirtGPU                = { inherit LibC LibCore; };
+   LibWasm                   = { inherit LibC LibCore LibJS; };
+-  LibWeb                    = { inherit LibC LibCore LibCrypto LibGL LibGUI LibGemini LibGfx LibHTTP LibIDL LibIPC LibJS LibLocale LibMarkdown LibRegex LibSoftGPU LibSyntax LibTextCodec LibUnicode LibVideo LibWasm LibXML; };
++  LibWeb                    = { inherit LibAudio LibC LibCore LibCrypto LibGL LibGUI LibGemini LibGfx LibHTTP LibIDL LibIPC LibJS LibLocale LibMarkdown LibRegex LibSoftGPU LibSyntax LibTextCodec LibUnicode LibVideo LibWasm LibXML; };
+   LibWebSocket              = { inherit LibC LibCore LibCrypto LibTLS; };
+   LibWebView                = { inherit LibC LibCore LibFileSystemAccessClient LibGUI LibGfx LibIPC LibProtocol LibWeb; };
+   LibX86                    = { inherit LibC; };
