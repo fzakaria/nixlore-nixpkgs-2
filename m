@@ -1,77 +1,172 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] Add SerenityOS as target
-Date: Sat, 13 Aug 2022 19:36:41 +0000
-Message-ID: <186484@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] lib: add serenity doubles
+Date: Sat, 13 Aug 2022 19:36:42 +0000
+Message-ID: <186484.patch.31a15e441273@nixpkgs.nixlore.dev>
+In-Reply-To: <186484@nixpkgs.nixlore.dev>
+References: <186484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484/commits/31a15e4412734a9e26eee7230071fbd241acffb9
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A graphical Unix-like operating system for desktop computers! [SerenityOS](https://serenityos.org) is a love letter to '90s user interfaces with a custom Unix-like core. It flatters with sincerity by stealing beautiful ideas from various other systems.
-
-![image](https://user-images.githubusercontent.com/13267947/184506957-510817c7-472f-4219-ae87-68ae4704ad27.png)
-
-I've spent about a week working on porting nixpkgs to SerenityOS. I wanted to play around with both lower-level nixpkgs infra and SerenityOS for the first time and this was a super fun project to do both! There's still plenty of work to be done but I wanted to get it out for play/testing/feedback from both the nix and serenity side.
-
-Bootstrapping stdenv got very complicated but I'm proud that this builds entirely from source with no bootstrapping binaries required.
-
-This is able to build against the SerenityOS main branch without any patches. I am planning a PR to make the nix profile work out-of-the-box, and start an overlay for Serenity specific package fixes.
-
-:^)
-
-###### How to test
-```sh
-# Cross-compile a package
-nix-build . -A pkgsCross.x86_64-serenity.hello
-
-# Install the closure into your SerenityOS system
-nix copy --to $SERENITY_DIR/Build/x86_64/Root/ ./result --no-check-sigs
-
-# Optional: Install a profile for easier access (WIP)
-mkdir -p $SERENITY_DIR/Build/x86_64/Root/nix/var/nix/profiles/per-user
-nix profile install --profile $SERENITY_DIR/Build/x86_64/Root/nix/var/nix/profiles/per-user/default ./result
-nix copy --to $SERENITY_DIR/Build/x86_64/Root/ $SERENITY_DIR/Build/x86_64/Root/nix/var/nix/profiles/per-user/default --no-check-sigs
-
-# Start SerenityOS!
-cd $SERENITY_DIR
-Meta/serenity.sh run
-```
-Serenity patch to load the nix profile automatically https://gist.github.com/emilytrau/2c4f8346ca71405527521fbbe0113989
-
-###### Todo
-
-- [x] There is a pre-libc bootstrapping stage where we "manually" compile a GCC cross-compiler toolchain from source. I think this is a bit hacky and ideally it could leverage the existing nixpkgs tooling
-- [x] Package SerenityOS's libraries. The toolchain is able to compile simple programs right now, but packages with more complex features (eg. SDL2) will need the libraries to integrate with the OS
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@NixOS/exotic-platform-maintainers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186484
-base-commit: 213c414144314e5f3e1aec91c4ab36878a524638
+ lib/systems/default.nix  |  2 ++
+ lib/systems/doubles.nix  |  4 ++++
+ lib/systems/examples.nix |  7 +++++++
+ lib/systems/inspect.nix  |  3 ++-
+ lib/systems/parse.nix    | 11 ++++++-----
+ lib/tests/systems.nix    |  7 ++++---
+ 6 files changed, 25 insertions(+), 9 deletions(-)
+
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 78ccd50ba79a..d9862db6e8e7 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -69,6 +69,7 @@ rec {
+         else if final.isNetBSD              then "nblibc"
+         else if final.isAvr                 then "avrlibc"
+         else if final.isGhcjs               then null
++        else if final.isSerenity            then "serenity"
+         else if final.isNone                then "newlib"
+         # TODO(@Ericson2314) think more about other operating systems
+         else                                     "native/impure";
+@@ -117,6 +118,7 @@ rec {
+           wasi = "Wasi";
+           redox = "Redox";
+           genode = "Genode";
++          serenity = "SerenityOS";
+         }.${final.parsed.kernel.name} or null;
+ 
+          # uname -m
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index 66bf3d872bee..0f49f7e732aa 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -51,6 +51,9 @@ let
+     # Redox
+     "x86_64-redox"
+ 
++    # Serenity
++    "x86_64-serenity"
++
+     # WASI
+     "wasm64-wasi" "wasm32-wasi"
+ 
+@@ -110,6 +113,7 @@ in {
+   unix          = filterDoubles predicates.isUnix;
+   wasi          = filterDoubles predicates.isWasi;
+   redox         = filterDoubles predicates.isRedox;
++  serenity      = filterDoubles predicates.isSerenity;
+   windows       = filterDoubles predicates.isWindows;
+   genode        = filterDoubles predicates.isGenode;
+ 
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 45b95c150fce..c14008eb8a7d 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -325,6 +325,13 @@ rec {
+     useLLVM = true;
+   };
+ 
++  #
++  # Serenity
++  #
++  x86_64-serenity = {
++    config = "x86_64-pc-serenity";
++  };
++
+   # Ghcjs
+   ghcjs = {
+     # This triple is special to GHC/Cabal/GHCJS and not recognized by autotools
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index 89e9f4231d97..cae5293d0070 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -68,7 +68,7 @@ rec {
+ 
+     isBSD          = { kernel = { families = { inherit (kernelFamilies) bsd; }; }; };
+     isDarwin       = { kernel = { families = { inherit (kernelFamilies) darwin; }; }; };
+-    isUnix         = [ isBSD isDarwin isLinux isSunOS isCygwin isRedox ];
++    isUnix         = [ isBSD isDarwin isLinux isSunOS isCygwin isRedox isSerenity ];
+ 
+     isMacOS        = { kernel = kernels.macos; };
+     isiOS          = { kernel = kernels.ios; };
+@@ -84,6 +84,7 @@ rec {
+     isRedox        = { kernel = kernels.redox; };
+     isGhcjs        = { kernel = kernels.ghcjs; };
+     isGenode       = { kernel = kernels.genode; };
++    isSerenity     = { kernel = kernels.serenity; };
+     isNone         = { kernel = kernels.none; };
+ 
+     isAndroid      = [ { abi = abis.android; } { abi = abis.androideabi; } ];
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index 6eb4f27cc519..430ae0c7feaa 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -297,6 +297,7 @@ rec {
+     ghcjs    = { execFormat = unknown; families = { }; };
+     genode   = { execFormat = elf;     families = { }; };
+     mmixware = { execFormat = unknown; families = { }; };
++    serenity = { execFormat = elf;     families = { }; };
+   } // { # aliases
+     # 'darwin' is the kernel for all of them. We choose macOS by default.
+     darwin = kernels.macos;
+@@ -425,7 +426,7 @@ rec {
+       }
+       # cpu-vendor-os
+       else if elemAt l 1 == "apple" ||
+-              elem (elemAt l 2) [ "wasi" "redox" "mmixware" "ghcjs" "mingw32" ] ||
++              elem (elemAt l 2) [ "wasi" "redox" "mmixware" "ghcjs" "mingw32" "serenity" ] ||
+               hasPrefix "freebsd" (elemAt l 2) ||
+               hasPrefix "netbsd" (elemAt l 2) ||
+               hasPrefix "genode" (elemAt l 2)
+@@ -458,10 +459,10 @@ rec {
+     parsed = {
+       cpu = getCpu args.cpu;
+       vendor =
+-        /**/ if args ? vendor    then getVendor args.vendor
+-        else if isDarwin  parsed then vendors.apple
+-        else if isWindows parsed then vendors.pc
+-        else                     vendors.unknown;
++        /**/ if args ? vendor                         then getVendor args.vendor
++        else if isDarwin  parsed                      then vendors.apple
++        else if isWindows parsed || isSerenity parsed then vendors.pc
++        else                                          vendors.unknown;
+       kernel = if hasPrefix "darwin" args.kernel      then getKernel "darwin"
+                else if hasPrefix "netbsd" args.kernel then getKernel "netbsd"
+                else                                   getKernel args.kernel;
+diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+index fe4657c9dee6..8c703b4298eb 100644
+--- a/lib/tests/systems.nix
++++ b/lib/tests/systems.nix
+@@ -36,7 +36,7 @@ lib.runTests (
+ # sanity check before committing :).
+ 
+ (with lib.systems.doubles; {
+-  testall = mseteq all (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ wasi ++ windows ++ embedded ++ mmix ++ js ++ genode ++ redox);
++  testall = mseteq all (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ wasi ++ windows ++ embedded ++ mmix ++ js ++ genode ++ redox ++ serenity);
+ 
+   testarm = mseteq arm [ "armv5tel-linux" "armv6l-linux" "armv6l-netbsd" "armv6l-none" "armv7a-linux" "armv7a-netbsd" "armv7l-linux" "armv7l-netbsd" "arm-none" "armv7a-darwin" ];
+   testarmv7 = mseteq armv7 [ "armv7a-darwin" "armv7a-linux" "armv7l-linux" "armv7a-netbsd" "armv7l-netbsd" ];
+@@ -48,7 +48,7 @@ lib.runTests (
+   testriscv32 = mseteq riscv32 [ "riscv32-linux" "riscv32-netbsd" "riscv32-none" ];
+   testriscv64 = mseteq riscv64 [ "riscv64-linux" "riscv64-netbsd" "riscv64-none" ];
+   tests390x = mseteq s390x [ "s390x-linux" "s390x-none" ];
+-  testx86_64 = mseteq x86_64 [ "x86_64-linux" "x86_64-darwin" "x86_64-freebsd13" "x86_64-genode" "x86_64-redox" "x86_64-openbsd" "x86_64-netbsd" "x86_64-cygwin" "x86_64-solaris" "x86_64-windows" "x86_64-none" ];
++  testx86_64 = mseteq x86_64 [ "x86_64-linux" "x86_64-darwin" "x86_64-freebsd13" "x86_64-genode" "x86_64-redox" "x86_64-openbsd" "x86_64-netbsd" "x86_64-cygwin" "x86_64-solaris" "x86_64-windows" "x86_64-serenity" "x86_64-none" ];
+ 
+   testcygwin = mseteq cygwin [ "i686-cygwin" "x86_64-cygwin" ];
+   testdarwin = mseteq darwin [ "x86_64-darwin" "i686-darwin" "aarch64-darwin" "armv7a-darwin" ];
+@@ -61,7 +61,8 @@ lib.runTests (
+   testnetbsd = mseteq netbsd [ "aarch64-netbsd" "armv6l-netbsd" "armv7a-netbsd" "armv7l-netbsd" "i686-netbsd" "m68k-netbsd" "mipsel-netbsd" "powerpc-netbsd" "riscv32-netbsd" "riscv64-netbsd" "x86_64-netbsd" ];
+   testopenbsd = mseteq openbsd [ "i686-openbsd" "x86_64-openbsd" ];
+   testwindows = mseteq windows [ "i686-cygwin" "x86_64-cygwin" "i686-windows" "x86_64-windows" ];
+-  testunix = mseteq unix (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ cygwin ++ redox);
++  testserenity = mseteq serenity [ "x86_64-serenity" ];
++  testunix = mseteq unix (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ cygwin ++ redox ++ serenity);
+ })
+ 
+ // {
