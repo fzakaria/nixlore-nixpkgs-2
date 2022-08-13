@@ -1,15 +1,16 @@
-From: "Grumbel" <Grumbel@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_guile:_Fix_reference_to_libunistring_in_pkgconf?= =?utf-8?q?ig_file_to_refer_to_th=E2=80=A6?=
-Date: Sat, 13 Aug 2022 09:14:21 +0000
-Message-ID: <184215.c1214068245@nixpkgs.nixlore.dev>
-In-Reply-To: <184215@nixpkgs.nixlore.dev>
-References: <184215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mistune_0_8: mark `knownVulnerabilities` for CVE-2022-34749
+Date: Sat, 13 Aug 2022 13:46:56 +0000
+Message-ID: <184209.c1214162674@nixpkgs.nixlore.dev>
+In-Reply-To: <184209@nixpkgs.nixlore.dev>
+References: <184209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184215#issuecomment-1214068245
-X-GitHub-Login: Grumbel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184209#issuecomment-1214162674
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks to be a duplicate of #146871
+I looked at the fix they applied and the affected code does not even exists in 0.8. The knownVulnerabilities is not correct.
+Also the CVE itself says that the issue only ever existed in 2.0.2 onwards.
