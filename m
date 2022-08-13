@@ -1,46 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "ali-abrar" <ali-abrar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] knot-resolver: patch a possibly unpleasant issue
-Date: Sat, 13 Aug 2022 14:57:18 +0000
-Message-ID: <186456.patch.e3b740627317@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] Merge release-21.05 into staging-next-21.05
+Date: Sat, 13 Aug 2022 14:57:19 +0000
+Message-ID: <186456.patch.1af6187ef79e@nixpkgs.nixlore.dev>
 In-Reply-To: <186456@nixpkgs.nixlore.dev>
 References: <186456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/e3b7406273174a7ae37ef8b1aecb915e7a0df04c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/1af6187ef79ef949d65cae26ae55f9fe78f07562
 X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No more releasing in 2021.
-
-(cherry picked from commit 02d8ed2eb1746e4ed35482bf558246ac261bb3d2)
----
- pkgs/servers/dns/knot-resolver/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index b0f9dfd6c910..bb1d8b54b2fc 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl
-+{ lib, stdenv, fetchurl, fetchpatch
- # native deps.
- , runCommand, pkg-config, meson, ninja, makeWrapper
- # build+runtime deps.
-@@ -26,6 +26,14 @@ unwrapped = stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" ];
- 
-+  patches = [
-+    (fetchpatch { # https://gitlab.nic.cz/knot/knot-resolver/-/merge_requests/1237
-+      name = "console.aws.amazon.com-fix.patch";
-+      url = "https://gitlab.nic.cz/knot/knot-resolver/-/commit/f4dabfbec9273703.diff";
-+      sha256 = "3J+FDwNQ6CqIGo9pSzhrQZlHX99vXFDpPOBpwpCnOxs=";
-+    })
-+  ];
-+
-   # Path fixups for the NixOS service.
-   postPatch = ''
-     patch meson.build <<EOF
+[nixlore: commit 1af6187ef79ef949d65cae26ae55f9fe78f07562 is a merge and has no patch of its own.]
