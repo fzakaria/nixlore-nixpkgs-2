@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: 103.0-1 -> 103.0.2-1
-Date: Sat, 13 Aug 2022 23:16:12 +0000
-Message-ID: <186468.merged.1660432572@nixpkgs.nixlore.dev>
-In-Reply-To: <186468@nixpkgs.nixlore.dev>
-References: <186468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libzim: 7.2.2 -> 8.0.0
+Date: Sat, 13 Aug 2022 23:18:48 +0000
+Message-ID: <186288.merged.1660432728@nixpkgs.nixlore.dev>
+In-Reply-To: <186288@nixpkgs.nixlore.dev>
+References: <186288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186468
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186288
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6c4e321467c175ccc5979989442fe3fc217fb3c.
+Merged into master as 8449a378cd7e1a06b3201bc2fcd5e0d3d71dc502.
