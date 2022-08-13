@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.gedit: 42.1 -> 42.2
-Date: Sat, 13 Aug 2022 22:25:14 +0000
-Message-ID: <186528.patch.911de5b6eb6a@nixpkgs.nixlore.dev>
-In-Reply-To: <186528@nixpkgs.nixlore.dev>
-References: <186528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] communi: fix Qt wrapping
+Date: Sat, 13 Aug 2022 22:28:28 +0000
+Message-ID: <186425.c1214239212@nixpkgs.nixlore.dev>
+In-Reply-To: <186425@nixpkgs.nixlore.dev>
+References: <186425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186528/commits/911de5b6eb6a4c88525d166e7cbdde53586bf90c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186425#issuecomment-1214239212
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/apps/gedit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/apps/gedit/default.nix b/pkgs/desktops/gnome/apps/gedit/default.nix
-index dc5059901bb8..624ccc36d675 100644
---- a/pkgs/desktops/gnome/apps/gedit/default.nix
-+++ b/pkgs/desktops/gnome/apps/gedit/default.nix
-@@ -25,11 +25,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gedit";
--  version = "42.1";
-+  version = "42.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gedit/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "fx/UPfURDUw33mVBmT9B8PvD78eQkA6SBTR5ugaZIOk=";
-+    sha256 = "PGIpER8KwGauRJZJIHkdEmX1u7VrC9lJppt7EmH8j8o=";
-   };
- 
-   patches = [
+I'm gonna include the Darwin fix here after all because it's also related to Qt wrapping.
