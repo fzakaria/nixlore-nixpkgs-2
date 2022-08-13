@@ -1,19 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fastjsonschema: 2.15.3 -> 2.16.2
-Date: Sat, 13 Aug 2022 14:10:09 +0000
-Message-ID: <186291.r1071967396@nixpkgs.nixlore.dev>
-In-Reply-To: <186291@nixpkgs.nixlore.dev>
-References: <186291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kapp: 0.51.0 -> 0.52.0
+Date: Sat, 13 Aug 2022 14:10:33 +0000
+Message-ID: <186277.c1214165744@nixpkgs.nixlore.dev>
+In-Reply-To: <186277@nixpkgs.nixlore.dev>
+References: <186277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186291#pullrequestreview-1071967396
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186277#issuecomment-1214165744
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+nixpkgs-review build went fine on NixOS 22.05 Linux x64.
+Also able to execute the client.
+Upstream changes look minimal.
