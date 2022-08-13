@@ -1,33 +1,38 @@
-From: "Aaron Janse" <aaron@ajanse.me>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] Update pkgs/games/papermc/default.nix
-Date: Sat, 13 Aug 2022 14:57:34 +0000
-Message-ID: <186456.patch.979b216eaf89@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] thunderbird: 91.3.1 -> 91.4.0
+Date: Sat, 13 Aug 2022 14:57:35 +0000
+Message-ID: <186456.patch.55ac78d5cf07@nixpkgs.nixlore.dev>
 In-Reply-To: <186456@nixpkgs.nixlore.dev>
 References: <186456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/979b216eaf8968e6d09d3b8152df7f4c4e0c33fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/55ac78d5cf0799ac035cc8f916d4899f58190f5a
 X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Joel <jyooru+github@protonmail.ch>
-(cherry picked from commit 53d7554d151c54489175fedca7f45a85d72ee59f)
+(Cherry-picked from 901064350e0, skipping 91.3.2.)
 ---
- pkgs/games/papermc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/mailreaders/thunderbird/91/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/papermc/default.nix b/pkgs/games/papermc/default.nix
-index 0eb996bdf121..e1554bdcb410 100644
---- a/pkgs/games/papermc/default.nix
-+++ b/pkgs/games/papermc/default.nix
-@@ -4,7 +4,7 @@ let
-   buildNum = "399";
-   jar = fetchurl {
-     url = "https://papermc.io/api/v2/projects/paper/versions/${mcVersion}/builds/${buildNum}/downloads/paper-${mcVersion}-${buildNum}.jar";
--    sha256 = "sha256-Vkvzp41nSsgoJLHcL846kHLf/yaehyNnNUqDq00G4nw=";
-+    sha256 = "01374201dkzrx28phy87wji7kzjwx8bpjzv85bjl6672ziskbmpd";
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix
+index d99853474a73..c63ef73fa18c 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix
+@@ -2,12 +2,12 @@
+ 
+ callPackage (import ../../../browsers/firefox/common.nix rec {
+   pname = "thunderbird";
+-  ffversion = "91.3.1";
++  ffversion = "91.4.0";
+   application = "comm/mail";
+   binaryName = pname;
+   src = fetchurl {
+     url = "mirror://mozilla/thunderbird/releases/${ffversion}/source/thunderbird-${ffversion}.source.tar.xz";
+-    sha512 = "4938f676ddeeba37da1f2086d76a2ef2c870738169f7e10b35b83e4ed772df634825ee25c28232df1ac1e3a18a9466e97dc7ee318abbf43f1f4ce6479a13975b";
++    sha512 = "f19eba17b8018d11358258f6c9fbe4b2d20858f5afdf82ad5a81de5f6191f833ecf01ee4631297b0880dfa8b76baa1f9cd09a976cab2d2206ca5a902283fa102";
    };
- in stdenv.mkDerivation {
-   pname = "papermc";
+   patches = [
+   ];
