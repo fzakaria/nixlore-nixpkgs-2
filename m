@@ -1,31 +1,45 @@
-From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@hammerhartes.de>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] swift: add myself as maintainer
-Date: Sat, 13 Aug 2022 18:40:10 +0000
-Message-ID: <186476.patch.4c5110be76f1@nixpkgs.nixlore.dev>
-In-Reply-To: <186476@nixpkgs.nixlore.dev>
-References: <186476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc11: pick up bugfixes for darwin-aarch64
+Date: Sat, 13 Aug 2022 18:41:12 +0000
+Message-ID: <186477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186476/commits/4c5110be76f1ccb5831eb077e7893b110ac3abc8
-X-GitHub-Login: Trundle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186477
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/swift/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
-index a8b57ca71216..4109d6ee6dac 100644
---- a/pkgs/development/compilers/swift/default.nix
-+++ b/pkgs/development/compilers/swift/default.nix
-@@ -463,7 +463,7 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "The Swift Programming Language";
-     homepage = "https://github.com/apple/swift";
--    maintainers = with maintainers; [ dtzWill trepetti dduan ];
-+    maintainers = with maintainers; [ dtzWill trepetti dduan trundle ];
-     license = licenses.asl20;
-     # Swift doesn't support 32-bit Linux, unknown on other platforms.
-     platforms = platforms.linux;
+Amongst others, this picks up the fix for:
+
+    https://github.com/iains/gcc-darwin-arm64/issues/54
+
+This bug affects a couple of packages, producing confusing error messages and requiring explicitly disabling stack protector.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186477
+base-commit: 1c7931d7e1dda0f870aaa32550fd9dbb1d2d4602
