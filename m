@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvc: 1.6.2 -> 1.7.0
-Date: Sat, 13 Aug 2022 02:34:02 +0000
-Message-ID: <185995.c1213636243@nixpkgs.nixlore.dev>
-In-Reply-To: <185995@nixpkgs.nixlore.dev>
-References: <185995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.readme_renderer: 35.0 -> 36.0
+Date: Sat, 13 Aug 2022 08:12:06 +0000
+Message-ID: <185591.c1213976844@nixpkgs.nixlore.dev>
+In-Reply-To: <185591@nixpkgs.nixlore.dev>
+References: <185591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185995#issuecomment-1213636243
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185591#issuecomment-1213976844
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1092
+`spacy` doesn't build on `master`: https://hydra.nixos.org/eval/1775759?filter=spacy&compare=1775689&full=
