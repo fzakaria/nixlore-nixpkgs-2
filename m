@@ -1,19 +1,18 @@
-From: "Tchekda" <Tchekda@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redli: 0.5.2 -> 0.6.0
-Date: Sat, 13 Aug 2022 18:27:32 +0000
-Message-ID: <186006.r1071987497@nixpkgs.nixlore.dev>
-In-Reply-To: <186006@nixpkgs.nixlore.dev>
-References: <186006@nixpkgs.nixlore.dev>
+Subject: Re: Bubblewrap doesn't work on Wayland terminals launched with a KDE shortcut
+Date: Sat, 13 Aug 2022 18:33:21 +0000
+Message-ID: <185582.c1214203356@nixpkgs.nixlore.dev>
+In-Reply-To: <185582@nixpkgs.nixlore.dev>
+References: <185582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186006#pullrequestreview-1071987497
-X-GitHub-Login: Tchekda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185582#issuecomment-1214203356
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I have the same problem, reported it to kde before thought to find the similar issue here :)
+https://bugs.kde.org/show_bug.cgi?id=457844
 
-No issue on my side, the tool still works properly as expected
-
-Reviewed-by: Tchekda <Tchekda@users.noreply.github.com>
+It happens because of extra capabilities added to the process.
