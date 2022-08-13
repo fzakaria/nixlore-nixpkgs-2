@@ -1,15 +1,37 @@
-From: "ali-abrar" <ali-abrar@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] Merge pull request #149752 from NixOS/backport-147994-to-release-21.05
-Date: Sat, 13 Aug 2022 14:57:15 +0000
-Message-ID: <186456.patch.5894b65492c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] privoxy: 3.0.32 -> 3.0.33
+Date: Sat, 13 Aug 2022 14:57:16 +0000
+Message-ID: <186456.patch.33ae825dc907@nixpkgs.nixlore.dev>
 In-Reply-To: <186456@nixpkgs.nixlore.dev>
 References: <186456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/5894b65492c86a777fc124c400821c31f7ebed04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186456/commits/33ae825dc9076ea1f379ac545873857b0a88786a
 X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5894b65492c86a777fc124c400821c31f7ebed04 is a merge and has no patch of its own.]
+(cherry picked from commit 9a4da4a8a0ddb1276b401ca4aed20718f5369841)
+---
+ pkgs/tools/networking/privoxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/privoxy/default.nix b/pkgs/tools/networking/privoxy/default.nix
+index 9fce8d7a5f41..94775a865d34 100644
+--- a/pkgs/tools/networking/privoxy/default.nix
++++ b/pkgs/tools/networking/privoxy/default.nix
+@@ -8,11 +8,11 @@
+ stdenv.mkDerivation rec {
+ 
+   pname = "privoxy";
+-  version = "3.0.32";
++  version = "3.0.33";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/ijbswa/Sources/${version}%20%28stable%29/${pname}-${version}-stable-src.tar.gz";
+-    sha256 = "sha256-xh3kAIxiRF7Bjx8nBAfL8jcuq6k76szcnjI4uy3v7tc=";
++    sha256 = "sha256-BLEE5w2sYVYbndEQaEslD6/IwT2+Q3pg+uGN3ZqIH64=";
+   };
+ 
+   hardeningEnable = [ "pie" ];
