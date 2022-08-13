@@ -1,25 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iosevka{,-bin}: 15.5.2 -> 15.6.3
-Date: Sat, 13 Aug 2022 15:18:10 +0000
-Message-ID: <185824.c1214175516@nixpkgs.nixlore.dev>
-In-Reply-To: <185824@nixpkgs.nixlore.dev>
-References: <185824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svls: 0.2.4 -> 0.2.5
+Date: Sat, 13 Aug 2022 15:46:40 +0000
+Message-ID: <186021.merged.1660405600@nixpkgs.nixlore.dev>
+In-Reply-To: <186021@nixpkgs.nixlore.dev>
+References: <186021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185824#issuecomment-1214175516
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186021
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wentasah It's hard to tell from this but could the `NODE_PATH` environment variable be off to explain why it can't find libraries... https://nodejs.org/api/modules.html#loading-from-the-global-folders. Does something like this magically help?
-
-```nix
-{
-  buildPhase = ''
-    export NODE_PATH="${pkgs.nodePackages.verda}/lib/node_modules:$NODE_PATH"
-  '';
-}
-```
-
-That said, `verda` should already be resolved given it's a dependency.
+Merged into master as 506e6491af84114d4323feea69f533bd2607c0d7.
