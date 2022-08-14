@@ -1,35 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dino: add tests
-Date: Sun, 14 Aug 2022 03:43:19 +0000
-Message-ID: <185173.rc945224123@nixpkgs.nixlore.dev>
-In-Reply-To: <185173.patch.301f549df961@nixpkgs.nixlore.dev>
-References: <185173@nixpkgs.nixlore.dev> <185173.patch.301f549df961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1-systemd: fix initrd-fstab generation for bind mounts
+Date: Sun, 14 Aug 2022 06:05:41 +0000
+Message-ID: <185089.c1214292147@nixpkgs.nixlore.dev>
+In-Reply-To: <185089@nixpkgs.nixlore.dev>
+References: <185089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185173#discussion_r945224123
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185089#issuecomment-1214292147
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
-> @@ -73,6 +73,26 @@ stdenv.mkDerivation rec {
->      libxkbcommon
->    ];
->  
-> +  cmakeFlags = ["-DBUILD_TESTS=yes"];
-> +
-> +  doCheck = true;
-> +  checkPhase = ''
-
-How about:
-
-```
-checkPhase = ''
-  set -e
-  ./xmpp-vala-test
-  ./signal-protocol-vala-test
-'';
-```
-
-That'd be less code.
+Btw it seems like this might actually be considered [a bug by the systemd folks](https://github.com/systemd/systemd/issues/6827). Though it appears there's been no activity to try and fix it aside from one person making some commits that don't seem to have made it into a PR even.
