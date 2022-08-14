@@ -1,17 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vivaldi: 5.3.2679.70-1 -> 5.4.2753.33-1
-Date: Sun, 14 Aug 2022 15:57:54 +0000
-Message-ID: <186111.r1072100708@nixpkgs.nixlore.dev>
-In-Reply-To: <186111@nixpkgs.nixlore.dev>
-References: <186111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tabula-py: 2.4.0 -> 2.5.0
+Date: Sun, 14 Aug 2022 16:13:07 +0000
+Message-ID: <186526.c1214408260@nixpkgs.nixlore.dev>
+In-Reply-To: <186526@nixpkgs.nixlore.dev>
+References: <186526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186111#pullrequestreview-1072100708
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186526#issuecomment-1214408260
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 186526` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+  2 packages built:
+
+- python310Packages.tabula-py
+- python39Packages.tabula-py
