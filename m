@@ -1,78 +1,168 @@
-From: "n-cc" <n-cc@users.noreply.github.com>
+From: =?utf-8?b?WXVyaSBBLiBNYXJ0aW5leiBGYWxjw6Nv?= <personal.obnouncing@simplelogin.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] mpv: add libXpresent compile-time X11 dependency
-Date: Sun, 14 Aug 2022 20:58:48 +0000
-Message-ID: <186714@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] zoom.us: 5.10.{4,6} -> 5.11.1
+Date: Sun, 14 Aug 2022 20:58:49 +0000
+Message-ID: <186714.patch.940cdbde1a97@nixpkgs.nixlore.dev>
+In-Reply-To: <186714@nixpkgs.nixlore.dev>
+References: <186714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186714/commits/940cdbde1a97df6fdce6d7c679f1e6cba5c31de1
 X-GitHub-Login: n-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Added pipewire to dependencies for wayland support.
+Make update script suitable for multiple systems
 
-mpv has apparently added libXpresent as a compile-time dependency: https://github.com/mpv-player/mpv/issues/10506
-
-Without it, hardware decoding doesn't function. Before this patch:
-```
-$ mpv example.mp4                
- (+) Video --vid=1 (*) (h264 1920x1080 25.000fps)
- (+) Audio --aid=1 (*) (aac 1ch 8000Hz)
-[vo/gpu] VT_GETMODE failed: Inappropriate ioctl for device
-[vo/gpu/opengl] Failed to set up VT switcher. Terminal switching will be unavailable.
-MESA-LOADER: failed to open i965: /run/opengl-driver/lib/dri/i965_dri.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/dri, suffix _dri)
-failed to load driver: i965
-MESA-LOADER: failed to open kms_swrast: /nix/store/jvlq57vcmkdng66f0wr4npxsnrp72ysf-gcc-10.3.0-lib/lib/libstdc++.so.6: version `GLIBCXX_3.4.29' not found (required by /run/opengl-driver/lib/dri/kms_swrast_dri.so) (search paths /run/opengl-driver/lib/dri, suffix _dri)
-failed to load driver: kms_swrast
-MESA-LOADER: failed to open swrast: /nix/store/jvlq57vcmkdng66f0wr4npxsnrp72ysf-gcc-10.3.0-lib/lib/libstdc++.so.6: version `GLIBCXX_3.4.29' not found (required by /run/opengl-driver/lib/dri/swrast_dri.so) (search paths /run/opengl-driver/lib/dri, suffix _dri)
-failed to load swrast driver
-[vo/gpu] Failed to create GBM device.
-[vo/gpu] Failed to setup GBM.
-Failed to open VDPAU backend libvdpau_va_gl.so: cannot open shared object file: No such file or directory
-[vo/vdpau] Error when calling vdp_device_create_x11: 1
-[vo/xv] Warning: this legacy VO has bad quality and performance, and will in particular result in blurry OSD and subtitles. You should fix your graphics drivers, or not force the xv VO.
-AO: [pulse] 8000Hz mono 1ch float
-VO: [xv] 1920x1080 yuv420p
-AV: 00:00:00 / 00:00:56 (1%) A-V:  0.000
-
-Exiting... (Quit)
-$            
-```
-After:
-```
-$ mpv example.mp4                
- (+) Video --vid=1 (*) (h264 1920x1080 25.000fps)
- (+) Audio --aid=1 (*) (aac 1ch 8000Hz)
-AO: [pulse] 8000Hz mono 1ch float
-VO: [gpu] 1920x1080 yuv420p
-AV: 00:00:00 / 00:00:56 (1%) A-V:  0.000
-
-Exiting... (Quit)
-$    
-```
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 21074029d391634904d2f47c6a33170d214005a6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186714
-base-commit: 989b7550e6f2b65230f64233a0216cce4ec6ddf8
+ .../zoom-us/arm64-darwin-sha.nix              |  1 +
+ .../zoom-us/arm64-darwin-version.nix          |  1 +
+ .../instant-messengers/zoom-us/default.nix    | 16 +++++-----
+ .../instant-messengers/zoom-us/update.sh      | 30 +++++++++++++++----
+ .../zoom-us/x86_64-darwin-sha.nix             |  1 +
+ .../zoom-us/x86_64-darwin-version.nix         |  1 +
+ .../zoom-us/x86_64-linux-sha.nix              |  1 +
+ .../zoom-us/x86_64-linux-version.nix          |  1 +
+ 8 files changed, 40 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-sha.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-version.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-sha.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-version.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-sha.nix
+ create mode 100644 pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-version.nix
+
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-sha.nix b/pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-sha.nix
+new file mode 100644
+index 000000000000..9b4a21cb7d28
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-sha.nix
+@@ -0,0 +1 @@
++"0cwplzza8vv4nzxf35i2p4gfnna4dpgp0ddqbpdxl8cxrikq5rji"
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-version.nix b/pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-version.nix
+new file mode 100644
+index 000000000000..4fd4c471b3cf
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/arm64-darwin-version.nix
+@@ -0,0 +1 @@
++"5.11.1.8356"
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index 06f9a2d3e8ee..7f7df91582fb 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, pipewire
+ , makeWrapper
+ , xar
+ , cpio
+@@ -44,23 +45,23 @@ let
+ 
+   # Zoom versions are released at different times for each platform
+   version = {
+-    aarch64-darwin = "5.10.4.6592";
+-    x86_64-darwin = "5.10.4.6592";
+-    x86_64-linux = "5.10.6.3192";
++    aarch64-darwin =import ./arm64-darwin-version.nix;
++    x86_64-darwin = import ./x86_64-darwin-version.nix;
++    x86_64-linux = import ./x86_64-linux-version.nix;
+    }.${system} or throwSystem;
+ 
+   srcs = {
+     aarch64-darwin = fetchurl {
+-       url = "https://zoom.us/client/${version}/Zoom.pkg?archType=arm64";
+-       sha256 = "0jg5f9hvb67hhfnifpx5fzz65fcijldy1znlia6pqflxwci3m5rq";
++      url = "https://zoom.us/client/${version}/Zoom.pkg?archType=arm64";
++      sha256 = import ./arm64-darwin-sha.nix;
+     };
+     x86_64-darwin = fetchurl {
+       url = "https://zoom.us/client/${version}/Zoom.pkg";
+-      sha256 = "1p83691bid8kz5mw09x6l9zvjglfszi5vbhfmbbpiqhiqcxlfz83";
++      sha256 = import ./x86_64-darwin-sha.nix;
+     };
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
+-      sha256 = "8QIkF5+875VFoGK6T0CROsqML6bJDG934c1gkuz8Klk=";
++      sha256 = import ./x86_64-linux-sha.nix;
+     };
+   };
+ 
+@@ -76,6 +77,7 @@ let
+     expat
+     libdrm
+     libGL
++    pipewire
+     fontconfig
+     freetype
+     gtk3
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/update.sh b/pkgs/applications/networking/instant-messengers/zoom-us/update.sh
+index 3ec1cccd0d64..6d9b50252d12 100755
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/update.sh
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/update.sh
+@@ -1,10 +1,30 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl pup common-updater-scripts
++#!nix-shell -i bash -p curl pup
+ 
+ set -eu -o pipefail
+ 
+-version="$(curl -Ls https://zoom.us/download\?os\=linux | \
+-  pup '.linux-ver-text text{}' | \
+-  awk -F'[ ().]' '{printf $2"."$3"."$4"."$6"\n"}')"
++dirname="$(dirname "$0")"
+ 
+-update-source-version zoom-us "$version"
++uname="$(uname)"
++
++if [[ "$uname" == "Linux" ]]; then
++    version="$(curl -Ls https://zoom.us/download\?os\=linux | \
++      pup '.linux-ver-text text{}' | \
++      awk -F'[ ().]' '{printf $2"."$3"."$4"."$6"\n"}')"
++    printf '"%s"\n' ${version} > $dirname/x86_64-linux-version.nix
++    printf '"%s"\n' \
++        $(nix-prefetch-url https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz) > \
++        $dirname/x86_64-linux-sha.nix
++elif [[ $uname == "Darwin" ]]; then
++    # The 1st line might be empty
++    # 2nd line is the version of the conference room application
++    version="$(curl -Ls https://zoom.us/download\?os\=mac | \
++      pup '.ver text{}' | \
++      sed '/^$/d' |\
++      head -1 | \
++      awk -F'[ ().]' '{printf $2"."$3"."$4"."$6"\n"}')"
++    printf '"%s"\n' ${version} > "$dirname/$(uname -m)-darwin-version.nix"
++    printf '"%s"\n' \
++        $(nix-prefetch-url "https://zoom.us/client/${version}/Zoom.pkg?archType=$(uname -m)") > \
++        "$dirname/$(uname -m)-darwin-sha.nix"
++fi
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-sha.nix b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-sha.nix
+new file mode 100644
+index 000000000000..a5ef33d28b56
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-sha.nix
+@@ -0,0 +1 @@
++"12s4z80n1qk1vcp5vppabj6fxanm4q7pjj7mggalmjbj6984fsza"
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-version.nix b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-version.nix
+new file mode 100644
+index 000000000000..4fd4c471b3cf
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-darwin-version.nix
+@@ -0,0 +1 @@
++"5.11.1.8356"
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-sha.nix b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-sha.nix
+new file mode 100644
+index 000000000000..c50424c7a5b0
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-sha.nix
+@@ -0,0 +1 @@
++"1ir5akl4vrzb0b5s37s2viqisvf4sylw8rfnfj434h1q0gqz79sc"
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-version.nix b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-version.nix
+new file mode 100644
+index 000000000000..e776017ccb04
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/x86_64-linux-version.nix
+@@ -0,0 +1 @@
++"5.11.1.3595"
