@@ -1,33 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ruby: update meta
-Date: Sun, 14 Aug 2022 04:56:34 +0000
-Message-ID: <186571.patch.0565bd8b591f@nixpkgs.nixlore.dev>
-In-Reply-To: <186571@nixpkgs.nixlore.dev>
-References: <186571@nixpkgs.nixlore.dev>
+Subject: Re: cura needs updated to 5.1
+Date: Sun, 14 Aug 2022 05:03:23 +0000
+Message-ID: <186570.c1214286126@nixpkgs.nixlore.dev>
+In-Reply-To: <186570@nixpkgs.nixlore.dev>
+References: <186570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186571/commits/0565bd8b591ffc1985b00d3581509b819116a82e
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186570#issuecomment-1214286126
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/ruby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 104e9f7ecdea..236508d67353 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -224,8 +224,8 @@ let
-           ++ op useBaseRuby baseRuby;
- 
-         meta = with lib; {
--          description = "The Ruby language";
--          homepage    = "http://www.ruby-lang.org/en/";
-+          description = "An object-oriented language for quick and easy programming";
-+          homepage    = "https://www.ruby-lang.org/";
-           license     = licenses.ruby;
-           maintainers = with maintainers; [ vrthra manveru marsam ];
-           platforms   = platforms.all;
+@milahu made https://github.com/milahu/conan2nix, don't know how well it works.
