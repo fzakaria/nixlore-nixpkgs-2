@@ -1,39 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sensor-state-data: 2.1.2 -> 2.2.0
-Date: Sun, 14 Aug 2022 19:40:42 +0000
-Message-ID: <186700.c1214437106@nixpkgs.nixlore.dev>
-In-Reply-To: <186700@nixpkgs.nixlore.dev>
-References: <186700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyqt5: fix build for aarch64-darwin
+Date: Sun, 14 Aug 2022 19:41:52 +0000
+Message-ID: <186612.c1214437267@nixpkgs.nixlore.dev>
+In-Reply-To: <186612@nixpkgs.nixlore.dev>
+References: <186612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186700#issuecomment-1214437106
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186612#issuecomment-1214437267
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186700` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Using the three commits (two in the text plus the one in the PR), I was able to build and run a simple PyQt5 app on my aarch64-darwin machine running macOS 12.5. I arbitrarily chose `pkgs.retext`.
 
-  21 packages built:
-
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.inkbird
-- home-assistant-component-tests.moat
-- home-assistant-component-tests.sensorpush
-- home-assistant-component-tests.xiaomi_ble
-- python310Packages.bluetooth-sensor-state-data
-- python310Packages.govee-ble
-- python310Packages.inkbird-ble
-- python310Packages.moat-ble
-- python310Packages.qingping-ble
-- python310Packages.sensor-state-data
-- python310Packages.sensorpush-ble
-- python310Packages.xiaomi-ble
-- python39Packages.bluetooth-sensor-state-data
-- python39Packages.govee-ble
-- python39Packages.inkbird-ble
-- python39Packages.moat-ble
-- python39Packages.qingping-ble
-- python39Packages.sensor-state-data
-- python39Packages.sensorpush-ble
-- python39Packages.xiaomi-ble
+But the ultimate problem is with SIP. I've submitted an inquiry to their mailing list pointing out this issue so hopefully they fix it soon. They acted quickly to write a patch for the aarch64-linux issue I reported in a very similar vein once I finally figured out how the mailing list worked. Once that makes it into a release this new patch can be removed. Could you add a comment to that effect?
