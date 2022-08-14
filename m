@@ -1,60 +1,85 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/37] timescaledb-tune: 0.13.0 -> 0.13.1
-Date: Sun, 14 Aug 2022 05:59:39 +0000
-Message-ID: <186572.patch.300c57b6e4fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/37] hardlink: remove
+Date: Sun, 14 Aug 2022 05:59:40 +0000
+Message-ID: <186572.patch.5f183b510e10@nixpkgs.nixlore.dev>
 In-Reply-To: <186572@nixpkgs.nixlore.dev>
 References: <186572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186572/commits/300c57b6e4fb9d47b3b984451015640f3296ad02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186572/commits/5f183b510e10fa0334a5ff7f5b3945cf1e4ee57e
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/timescale/timescaledb-tune/releases/tag/v0.13.1
+A dignified burial for this expression. Long live hardlink on util-linux!
 ---
- .../tools/database/timescaledb-tune/default.nix     |  4 ++--
- .../database/timescaledb-tune/fixMinMaxConn.diff    | 13 -------------
- 2 files changed, 2 insertions(+), 15 deletions(-)
- delete mode 100644 pkgs/development/tools/database/timescaledb-tune/fixMinMaxConn.diff
+ pkgs/tools/system/hardlink/default.nix | 32 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ pkgs/top-level/all-packages.nix        |  2 --
+ 3 files changed, 1 insertion(+), 34 deletions(-)
+ delete mode 100644 pkgs/tools/system/hardlink/default.nix
 
-diff --git a/pkgs/development/tools/database/timescaledb-tune/default.nix b/pkgs/development/tools/database/timescaledb-tune/default.nix
-index 28b0506ff180..195a5b8b18e2 100644
---- a/pkgs/development/tools/database/timescaledb-tune/default.nix
-+++ b/pkgs/development/tools/database/timescaledb-tune/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "timescaledb-tune";
--  version = "0.13.0";
-+  version = "0.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "timescale";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-YZMjgEnZKxmGIO9gK00JXBpBRvNgZoXNA/cNieovT+g=";
-+    sha256 = "sha256-sCwMLVp4MCTJ5ZgALDs+of+upYMQeHz3xRk4YD2g23M=";
-   };
- 
-   vendorSha256 = "sha256-n2jrg9FiR/gSrbds/QVV8Duf7BTEs36yYi4F3Ve+d0E=";
-diff --git a/pkgs/development/tools/database/timescaledb-tune/fixMinMaxConn.diff b/pkgs/development/tools/database/timescaledb-tune/fixMinMaxConn.diff
+diff --git a/pkgs/tools/system/hardlink/default.nix b/pkgs/tools/system/hardlink/default.nix
 deleted file mode 100644
-index 3a0110476cce..000000000000
---- a/pkgs/development/tools/database/timescaledb-tune/fixMinMaxConn.diff
+index a82318648495..000000000000
+--- a/pkgs/tools/system/hardlink/default.nix
 +++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/pkg/pgtune/misc.go b/pkg/pgtune/misc.go
--index 1fceb6e..3e76be5 100644
----- a/pkg/pgtune/misc.go
--+++ b/pkg/pgtune/misc.go
--@@ -35,7 +35,7 @@ const (
-- 	// If you want to lower this value, consider that Patroni will not accept anything less than 25 as
-- 	// a valid max_connections and will replace it with 100, per
-- 	// https://github.com/zalando/patroni/blob/00cc62726d6df25d31f9b0baa082c83cd3f7bef9/patroni/postgresql/config.py#L280
---	minMaxConns = 25
--+	minMaxConns = 20
-- )
-- 
-- // MaxConnectionsDefault is the recommended default value for max_connections.
+@@ -1,32 +0,0 @@
+-{ lib, stdenv, fetchurl, pcre2 }:
+-
+-
+-stdenv.mkDerivation {
+-  pname = "hardlink";
+-  version = "1.3-4";
+-
+-  src = fetchurl {
+-    url = "https://src.fedoraproject.org/cgit/rpms/hardlink.git/snapshot/hardlink-aa6325ac4e8100b8ac7d38c7f0bc2708e69bd855.tar.xz";
+-    sha256 = "0g4hyrnd9hpykbf06qvvp3s4yyk7flbd95gilkf7r3w9vqiagvs2";
+-  };
+-
+-  buildInputs = [ pcre2 ];
+-  NIX_CFLAGS_LINK = "-lpcre2-8";
+-
+-  buildPhase = ''
+-    $CC -O2 hardlink.c -o hardlink $NIX_CFLAGS_LINK
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin $out/share/man/man1
+-    cp -f hardlink $out/bin/hardlink
+-    cp -f hardlink.1 $out/share/man/man1/hardlink.1
+-  '';
+-
+-  meta = with lib; {
+-    description = "Consolidate duplicate files via hardlinks";
+-    homepage = "https://pagure.io/hardlink";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b2a8d4a5a659..3ea7c71457a6 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -581,6 +581,7 @@ mapAliases ({
+   ### H ###
+ 
+   hal-flash = throw "hal-flash has been removed as Adobe Flash Player is now deprecated"; # Added 2021-02-07
++  hardlink = throw "hardlink was merged into util-linux since 2019-06-14."; # Added 2022-08-12
+   inherit (harePackages) hare harec; # Added 2022-08-10
+   hawkthorne = throw "hawkthorne has been removed because it depended on a broken version of love"; # Added 2022-01-15
+   heapster = throw "Heapster is now retired. See https://github.com/kubernetes-retired/heapster/blob/master/docs/deprecation.md"; # Added 2022-04-05
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c2f90e33f923..6b91d3d0d79b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7192,8 +7192,6 @@ with pkgs;
+ 
+   habitat = callPackage ../applications/networking/cluster/habitat { };
+ 
+-  hardlink = callPackage ../tools/system/hardlink { };
+-
+   hashcash = callPackage ../tools/security/hashcash { };
+ 
+   hashcat = callPackage ../tools/security/hashcat { };
