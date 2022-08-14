@@ -1,15 +1,48 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: remove nss from LD_LIBRARY_PATH
-Date: Sun, 14 Aug 2022 12:24:27 +0000
-Message-ID: <186603.c1214360541@nixpkgs.nixlore.dev>
-In-Reply-To: <186603@nixpkgs.nixlore.dev>
-References: <186603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neomutt: enable zstd by default, offer mixmaster support
+Date: Sun, 14 Aug 2022 12:25:56 +0000
+Message-ID: <186646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186603#issuecomment-1214360541
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186646
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general you can set  `export LD_DEBUG=libs` if you want glibc to provide you more logging on library loading.
+###### Description of changes
+
+This adds `zstd` and `mixmaster` as optional features, `zstd` being enabled by default.
+
+- `zstd` is useful for the header cache compression feature and is a modern compression technique ;
+- `mixmaster` is [an anonymous remailer](https://en.wikipedia.org/wiki/Mixmaster_anonymous_remailer)
+
+I also add myself as a maintainer as I use quite intensely this software and I often report ASAN issues on some parts of the code.
+
+FWIW, I'm running this code on my personal machine as a replacement for NeoMutt (with an always-on ASAN) and do not see any breakage ATM, plus, it opens 50K+ maildir boxes in <2.5s using lmdb.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186646
+base-commit: 5d99fb614b7de5c7fce5f22c56f022bdd3f8fe17
