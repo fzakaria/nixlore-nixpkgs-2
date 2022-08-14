@@ -1,29 +1,32 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libbluray: fix various java related issues
-Date: Sun, 14 Aug 2022 00:10:21 +0000
-Message-ID: <186474.rc945210739@nixpkgs.nixlore.dev>
-In-Reply-To: <186474.patch.785ca266b69a@nixpkgs.nixlore.dev>
-References: <186474@nixpkgs.nixlore.dev> <186474.patch.785ca266b69a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dodo: init at 2022-08-13
+Date: Sun, 14 Aug 2022 00:11:08 +0000
+Message-ID: <186415.rc945210830@nixpkgs.nixlore.dev>
+In-Reply-To: <186415.patch.3bd93002e2ec@nixpkgs.nixlore.dev>
+References: <186415@nixpkgs.nixlore.dev> <186415.patch.3bd93002e2ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186474#discussion_r945210739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186415#discussion_r945210830
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libbluray/default.nix b/pkgs/development/libraries/libbluray/default.nix
-> @@ -20,7 +20,10 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/networking/mailreaders/dodo/default.nix b/pkgs/applications/networking/mailreaders/dodo/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> -  patches = optional withJava ./BDJ-JARFILE-path.patch;
-> +  patches = [
-> +    (optional withJava ./BDJ-JARFILE-path.patch)
-> +    (optional withJava ./libbluray-1.3.1-Fix-build-failure-after-Oracle-Java-CPU-for-April-2022.patch)
-> +  ];
->  
->    nativeBuildInputs = [ pkg-config autoreconfHook ]
->                        ++ optionals withJava [ ant ]
+> +  pname = "dodo";
+> +  version = "2022-08-13";
+> +  format = "pyproject";
+> +
+> +  src = pkgs.fetchFromGitHub {
+> +    repo = pname;
+> +    owner = "akissinger";
+> +    rev = "b377e05ab507c7bec427e3bac0c35b68bd67d9fc";
 
 ```suggestion
-    ++ optionals withJava [ ant ]
+  src = fetchFromGitHub {
+    owner = "akissinger";
+    repo = "dodo";
+    rev = "b377e05ab507c7bec427e3bac0c35b68bd67d9fc";
 ```
