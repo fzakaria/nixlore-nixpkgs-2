@@ -1,27 +1,27 @@
-From: "miangraham" <miangraham@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obs-studio: Fix wrapOBS double-including the built-in plugins
-Date: Sun, 14 Aug 2022 15:00:19 +0000
-Message-ID: <186548.rc945302807@nixpkgs.nixlore.dev>
-In-Reply-To: <186548.rc945296014@nixpkgs.nixlore.dev>
-References: <186548@nixpkgs.nixlore.dev> <186548.rc945296014@nixpkgs.nixlore.dev>
+Date: Sun, 14 Aug 2022 15:02:24 +0000
+Message-ID: <186548.rc945303063@nixpkgs.nixlore.dev>
+In-Reply-To: <186548.patch.593d64f975e4@nixpkgs.nixlore.dev>
+References: <186548@nixpkgs.nixlore.dev> <186548.patch.593d64f975e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186548#discussion_r945302807
-X-GitHub-Login: miangraham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186548#discussion_r945303063
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/video/obs-studio/wrapper.nix b/pkgs/applications/video/obs-studio/wrapper.nix
-> @@ -6,19 +6,24 @@ symlinkJoin {
-> [...]
-> +
->        wrapCommand = [
->            "wrapProgram"
->            "$out/bin/obs"
-> -          ''--set OBS_PLUGINS_PATH "$out/lib/obs-plugins"''
-> -          ''--set OBS_PLUGINS_DATA_PATH "$out/share/obs/obs-plugins"''
-> +          ''--set OBS_PLUGINS_PATH "${pluginsJoined}/lib/obs-plugins"''
-> +          ''--set OBS_PLUGINS_DATA_PATH "${pluginsJoined}/share/obs/obs-plugins"''
+> @@ -6,19 +6,29 @@ symlinkJoin {
+>    name = "wrapped-${obs-studio.name}";
+>  
+>    nativeBuildInputs = [ makeWrapper ];
+> -  paths = [ obs-studio ] ++ plugins;
+> +  paths = [ obs-studio ];
 
-Conventions Q: Are fixed names reasonable for the new plugins derivations ("obs-studio-plugins", etc), or would I be better off appending to obs-studio.name?
+So, here... we need `obs-studio`'s `bin/*`, and `plugins`' `bin/*`.
+And in the resulting output, they have to be inside a `bin/`
+As well as icons, desktop units, man pages.
+
+So I think we can keep it?
