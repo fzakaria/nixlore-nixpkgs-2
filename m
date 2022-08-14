@@ -1,15 +1,25 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: install localization and other port-specific files
-Date: Sun, 14 Aug 2022 15:12:31 +0000
-Message-ID: <186343.c1214398541@nixpkgs.nixlore.dev>
-In-Reply-To: <186343@nixpkgs.nixlore.dev>
-References: <186343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: Fix wrapOBS double-including the built-in plugins
+Date: Sun, 14 Aug 2022 15:12:55 +0000
+Message-ID: <186548.rc945304358@nixpkgs.nixlore.dev>
+In-Reply-To: <186548.rc945303063@nixpkgs.nixlore.dev>
+References: <186548@nixpkgs.nixlore.dev> <186548.rc945303063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186343#issuecomment-1214398541
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186548#discussion_r945304358
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @trofi ! I was wondering why the last update was not working for me... LGTM!
+> diff --git a/pkgs/applications/video/obs-studio/wrapper.nix b/pkgs/applications/video/obs-studio/wrapper.nix
+> @@ -6,19 +6,29 @@ symlinkJoin {
+>    name = "wrapped-${obs-studio.name}";
+>  
+>    nativeBuildInputs = [ makeWrapper ];
+> -  paths = [ obs-studio ] ++ plugins;
+> +  paths = [ obs-studio ];
+
+Does your test above cause something to break here? I can run that if so.
+
+If we revert this line it puts the plugin .so and data back in the default directories which I think will re-introduce the double-load problem.
