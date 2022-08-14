@@ -1,15 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge pull request #1 from MatthewCroughan/mc/update-godot
-Date: Sun, 14 Aug 2022 18:30:26 +0000
-Message-ID: <186692.patch.1a468d22d87b@nixpkgs.nixlore.dev>
-In-Reply-To: <186692@nixpkgs.nixlore.dev>
-References: <186692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.psycopg: package pool and c variants
+Date: Sun, 14 Aug 2022 18:31:58 +0000
+Message-ID: <186632.c1214427762@nixpkgs.nixlore.dev>
+In-Reply-To: <186632@nixpkgs.nixlore.dev>
+References: <186632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186692/commits/1a468d22d87b293dcefc6ab6b62bd3aadfd3c937
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186632#issuecomment-1214427762
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1a468d22d87b293dcefc6ab6b62bd3aadfd3c937 is a merge and has no patch of its own.]
+Hrm, x86_64-darwin clearly fails a test, but aarch64-darwin fails the pythonImportsCheck.
