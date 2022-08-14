@@ -1,41 +1,40 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/epgstation: fix startup issue
-Date: Sun, 14 Aug 2022 07:10:02 +0000
-Message-ID: <186582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/epgstation: fix startup issue
+Date: Sun, 14 Aug 2022 07:10:03 +0000
+Message-ID: <186582.patch.df1243d8569a@nixpkgs.nixlore.dev>
+In-Reply-To: <186582@nixpkgs.nixlore.dev>
+References: <186582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186582/commits/df1243d8569ae15410e44e87505a03d98c0b1954
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-EPGstation no longer launches if it doesn't have access to a writable home directory. This change fixes that by setting `/var/cache/epgstation` as the `epgstation` user's home directory.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186582
-base-commit: 9341cd89e90b0d8c98f803ee5ce132e043454ce0
+ nixos/modules/services/video/epgstation/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/video/epgstation/default.nix b/nixos/modules/services/video/epgstation/default.nix
+index 51f71389263c..ef502de8ea24 100644
+--- a/nixos/modules/services/video/epgstation/default.nix
++++ b/nixos/modules/services/video/epgstation/default.nix
+@@ -266,6 +266,9 @@ in
+       description = "EPGStation user";
+       group = config.users.groups.epgstation.name;
+       isSystemUser = true;
++
++      # NPM insists on creating ~/.npm
++      home = "/var/cache/epgstation";
+     };
+ 
+     users.groups.epgstation = { };
+@@ -325,6 +328,7 @@ in
+         ExecStartPre = "+${preStartScript}";
+         User = username;
+         Group = groupname;
++        CacheDirectory = "epgstation";
+         StateDirectory = "epgstation";
+         LogsDirectory = "epgstation";
+         ConfigurationDirectory = "epgstation";
