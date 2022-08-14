@@ -1,41 +1,37 @@
-From: "kilianar" <mail@kilianar.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] signal-desktop: 5.49.0 -> 5.50.0
-Date: Sun, 14 Aug 2022 21:00:26 +0000
-Message-ID: <186714.patch.27a74be82642@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] firefox-esr-102-unwrapped: 102.0esr -> 102.0.1esr
+Date: Sun, 14 Aug 2022 21:00:27 +0000
+Message-ID: <186714.patch.e4423a304baf@nixpkgs.nixlore.dev>
 In-Reply-To: <186714@nixpkgs.nixlore.dev>
 References: <186714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186714/commits/27a74be82642028f73d602ce716f60093b082870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186714/commits/e4423a304baf4b3e46ad163eebc2fd286dd75446
 X-GitHub-Login: n-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 28010c8de42d1f79399bb57d72a875c6ed974a97)
+(cherry picked from commit 0b91cc0961012d721731467b3e0aea966da105f7)
 ---
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index c95dd82baad4..2c3f2c1532ce 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 788a339ea0d2..3f7d0b631a13 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -28,11 +28,11 @@ rec {
  
- stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.49.0"; # Please backport all updates to the stable channel.
-+  version = "5.50.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   firefox-esr-102 = buildMozillaMach rec {
+     pname = "firefox-esr";
+-    version = "102.0esr";
++    version = "102.0.1esr";
+     applicationName = "Mozilla Firefox ESR";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "76494363ffdbd33b61912ac72b5cc15450e4b2936898c84fcf3980ccfa6d7ecc05524a63a60827d6caba999ada5cfd6f121e893ba0587778ce11654d0daf21d7";
++      sha512 = "ce804fa4e5dda3b8c4c7937f18994a184b0eb7d8fb9484dc924d04d3213ee3daf018141f91703daed6d060a99bfc5d915186db10a4ddcf220c2ea43e369e58df";
+     };
  
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "sha256-rrDUaFcqslSuJwTYx1exEfvuHKKnPZKh+RYerOcKGG0=";
-+    sha256 = "sha256-3/a0+FTRSI7MdI/4mAhKl/KEBoEM1rqTUUWTpNFJTSA=";
-   };
- 
-   nativeBuildInputs = [
+     meta = {
