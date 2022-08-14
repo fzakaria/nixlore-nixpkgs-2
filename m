@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lorenz" <lorenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darkplaces: init at unstable-2022-05-10
-Date: Sun, 14 Aug 2022 15:38:33 +0000
-Message-ID: <176955.c1214402604@nixpkgs.nixlore.dev>
-In-Reply-To: <176955@nixpkgs.nixlore.dev>
-References: <176955@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_upower:_0.99.17_=E2=86=92_0.99.19?=
+Date: Sun, 14 Aug 2022 20:13:24 +0000
+Message-ID: <177033.c1214441573@nixpkgs.nixlore.dev>
+In-Reply-To: <177033@nixpkgs.nixlore.dev>
+References: <177033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176955#issuecomment-1214402604
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177033#issuecomment-1214441573
+X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1099
+Could we backport this to 22.05? In 0.99.18 there is an important change regarding upower's polling behavior which fixes an up to 120 second delay displaying the correct battery state. Risk should be low as the API hasn't changed and we don't need to pull in the big refactor in 1.90.
