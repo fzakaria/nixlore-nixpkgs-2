@@ -1,85 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.bluetooth-data-tools: init at 0.1.2
-Date: Sun, 14 Aug 2022 09:13:20 +0000
-Message-ID: <186600.patch.c4b919f887ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.inkbird-ble: 0.5.2 -> 0.5.4
+Date: Sun, 14 Aug 2022 09:13:21 +0000
+Message-ID: <186600.patch.dc09554eaa47@nixpkgs.nixlore.dev>
 In-Reply-To: <186600@nixpkgs.nixlore.dev>
 References: <186600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186600/commits/c4b919f887ba01d7de22cfd0dd2edf3130d16690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186600/commits/dc09554eaa470be54818689ad08b1f16b230b5f9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bluetooth-data-tools/default.nix          | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/bluetooth-data-tools/default.nix
+ pkgs/development/python-modules/inkbird-ble/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bluetooth-data-tools/default.nix b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-new file mode 100644
-index 000000000000..8744adc57555
---- /dev/null
-+++ b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, pytestCheckHook
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "bluetooth-data-tools";
-+  version = "0.1.2";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "Bluetooth-Devices";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-AobkHODtWun2TPxb6yR/ieYyeIndTG0KmxTY81fQHCA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace " --cov=bluetooth_data_tools --cov-report=term-missing:skip-covered" ""
-+  '';
-+
-+  pythonImportsCheck = [
-+    "bluetooth_data_tools"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library for converting bluetooth data and packets";
-+    homepage = "https://github.com/Bluetooth-Devices/bluetooth-data-tools";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9e7c6ef23b2f..ae07fde44a98 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1383,6 +1383,8 @@ in {
+diff --git a/pkgs/development/python-modules/inkbird-ble/default.nix b/pkgs/development/python-modules/inkbird-ble/default.nix
+index 896905306dd6..83988b72ad6d 100644
+--- a/pkgs/development/python-modules/inkbird-ble/default.nix
++++ b/pkgs/development/python-modules/inkbird-ble/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, bluetooth-data-tools
+ , bluetooth-sensor-state-data
+ , buildPythonPackage
+ , fetchFromGitHub
+@@ -11,7 +12,7 @@
  
-   bluetooth-adapters = callPackage ../development/python-modules/bluetooth-adapters { };
+ buildPythonPackage rec {
+   pname = "inkbird-ble";
+-  version = "0.5.2";
++  version = "0.5.4";
+   format = "pyproject";
  
-+  bluetooth-data-tools= callPackage ../development/python-modules/bluetooth-data-tools { };
-+
-   bluetooth-sensor-state-data = callPackage ../development/python-modules/bluetooth-sensor-state-data { };
+   disabled = pythonOlder "3.9";
+@@ -20,7 +21,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-ieVjgNCkU6AJDTgLzmn2YPCNm+kId65QW3SNu2Xou1Q=";
++    hash = "sha256-ozWhVjTCyybNh60k6IlmsN4nTbPQ7BfHOwkxyToJUs4=";
+   };
  
-   blurhash = callPackage ../development/python-modules/blurhash { };
+   nativeBuildInputs = [
+@@ -28,6 +29,7 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
++    bluetooth-data-tools
+     bluetooth-sensor-state-data
+     home-assistant-bluetooth
+     sensor-state-data
