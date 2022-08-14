@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cura needs updated to 5.1
-Date: Sun, 14 Aug 2022 05:03:23 +0000
-Message-ID: <186570.c1214286126@nixpkgs.nixlore.dev>
-In-Reply-To: <186570@nixpkgs.nixlore.dev>
-References: <186570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers: update 2022-08-14
+Date: Sun, 14 Aug 2022 05:11:43 +0000
+Message-ID: <186569.c1214287189@nixpkgs.nixlore.dev>
+In-Reply-To: <186569@nixpkgs.nixlore.dev>
+References: <186569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186570#issuecomment-1214286126
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186569#issuecomment-1214287189
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@milahu made https://github.com/milahu/conan2nix, don't know how well it works.
+@ofborg build terraform.full
