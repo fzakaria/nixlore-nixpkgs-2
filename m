@@ -1,41 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/37] kuma-cp: 1.5.0 -> 1.7.1
-Date: Sun, 14 Aug 2022 05:59:32 +0000
-Message-ID: <186572.patch.e973215872a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/37] python310Packages.awscrt: 0.13.14 -> 0.14.0
+Date: Sun, 14 Aug 2022 05:59:33 +0000
+Message-ID: <186572.patch.df8c06b833d1@nixpkgs.nixlore.dev>
 In-Reply-To: <186572@nixpkgs.nixlore.dev>
 References: <186572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186572/commits/e973215872a64e578c8cecc789665ce5696f6eca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186572/commits/df8c06b833d16cf9160c672ba040cbeb1e97204e
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kuma/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/awscrt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
-index ccd933e4ad51..6986af1d3d5b 100644
---- a/pkgs/applications/networking/cluster/kuma/default.nix
-+++ b/pkgs/applications/networking/cluster/kuma/default.nix
-@@ -16,15 +16,15 @@
+diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
+index ef179d27f0bd..33d3dcf49918 100644
+--- a/pkgs/development/python-modules/awscrt/default.nix
++++ b/pkgs/development/python-modules/awscrt/default.nix
+@@ -12,14 +12,14 @@
  
- buildGoModule rec {
-   inherit pname ;
--  version = "1.5.0";
-+  version = "1.7.1";
-   tags = lib.optionals enableGateway ["gateway"];
--  vendorSha256 = "sha256-ND1OTa37bxUNLDHceKdgiGE4LkEgBu9NmwuXtE4pZWk=";
-+  vendorSha256 = "sha256-0YmWmGuzyES7BoHKWxzF2K1rDW7PO2DRdNmY3eJkUAM=";
+ buildPythonPackage rec {
+   pname = "awscrt";
+-  version = "0.13.14";
++  version = "0.14.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "kumahq";
-     repo = "kuma";
-     rev = version;
--    sha256 = "sha256-CnL+OQfM1lamdCRHTLRmgpwfEfC7C9TX6UEF75bsOsQ=";
-+    sha256 = "sha256-U8fWDXJ0ztod6r0qz63jbgYA06ItxA76BjSliniYnIQ=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-K2x0Up3H6kIWcYeWvVegd1CkTjq8RoM0AOm0SX5u6wQ=";
++    hash = "sha256-MGLTFcsWVC/gTdgjny6LwyOO6QRc1QcLkVzy677Lqqw=";
    };
  
-   doCheck = false;
+   buildInputs = lib.optionals stdenv.isDarwin [
