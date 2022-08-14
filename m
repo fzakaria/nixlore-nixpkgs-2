@@ -1,10 +1,12 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/installer: mkForce -> mkImageMediaOverride
-Date: Sun, 14 Aug 2022 18:57:17 +0000
-Message-ID: <186695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/installer: mkForce -> mkImageMediaOverride
+Date: Sun, 14 Aug 2022 18:57:18 +0000
+Message-ID: <186695.patch.37da853f4963@nixpkgs.nixlore.dev>
+In-Reply-To: <186695@nixpkgs.nixlore.dev>
+References: <186695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186695/commits/37da853f496341eee70170e93095d82bcf60a79a
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +17,47 @@ detailed in the definition for mkImageMediaOverride:
 
 > image media profiles can be derived by inclusion into host config,
 > hence needing to override host config, but do allow user to mkForce
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186695
-base-commit: f8bfefdb2f5a9778ac7706427fd299d80f4a80a6
+ .../installer/cd-dvd/installation-cd-graphical-base.nix     | 2 +-
+ nixos/modules/profiles/installation-device.nix              | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
+index 8c7bac6f6cc1..c5976166fb31 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
+@@ -26,7 +26,7 @@ with lib;
+ 
+   # Provide networkmanager for easy wireless configuration.
+   networking.networkmanager.enable = true;
+-  networking.wireless.enable = mkForce false;
++  networking.wireless.enable = mkImageMediaOverride false;
+ 
+   # KDE complains if power management is disabled (to be precise, if
+   # there is no power management backend such as upower).
+diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
+index a8601a9e2c06..ae9be08c8d85 100644
+--- a/nixos/modules/profiles/installation-device.nix
++++ b/nixos/modules/profiles/installation-device.nix
+@@ -22,10 +22,10 @@ with lib;
+   config = {
+ 
+     # Enable in installer, even if the minimal profile disables it.
+-    documentation.enable = mkForce true;
++    documentation.enable = mkImageMediaOverride true;
+ 
+     # Show the manual.
+-    documentation.nixos.enable = mkForce true;
++    documentation.nixos.enable = mkImageMediaOverride true;
+ 
+     # Use less privileged nixos user
+     users.users.nixos = {
+@@ -41,7 +41,7 @@ with lib;
+     # Allow passwordless sudo from nixos user
+     security.sudo = {
+       enable = mkDefault true;
+-      wheelNeedsPassword = mkForce false;
++      wheelNeedsPassword = mkImageMediaOverride false;
+     };
+ 
+     # Automatically log in at the virtual consoles.
