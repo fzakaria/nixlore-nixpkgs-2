@@ -1,134 +1,136 @@
 From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] netbird: init at 0.8.9
-Date: Sun, 14 Aug 2022 14:44:05 +0000
-Message-ID: <186669.patch.fea7af99d9a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/netbird: init
+Date: Sun, 14 Aug 2022 14:44:06 +0000
+Message-ID: <186669.patch.5fcdceb0b2ed@nixpkgs.nixlore.dev>
 In-Reply-To: <186669@nixpkgs.nixlore.dev>
 References: <186669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186669/commits/fea7af99d9a2fdc22023b7e79ab476c921a9b5cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186669/commits/5fcdceb0b2edf283c4bd041e751a380b45bd2243
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/netbird/default.nix | 89 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  8 ++
- 2 files changed, 97 insertions(+)
- create mode 100644 pkgs/tools/networking/netbird/default.nix
+ .../from_md/release-notes/rl-2211.section.xml |  7 ++
+ .../manual/release-notes/rl-2211.section.md   |  3 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/networking/netbird.nix | 64 +++++++++++++++++++
+ 4 files changed, 75 insertions(+)
+ create mode 100644 nixos/modules/services/networking/netbird.nix
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index f525e6a7fc4d..c3c3a5d92ecf 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -205,6 +205,13 @@
+           <link linkend="opt-services.outline.enable">services.outline</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://netbird.io">netbird</link>, a zero
++          configuration VPN. Available as
++          <link xlink:href="options.html#opt-services.netbird.enable">services.netbird</link>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <link xlink:href="https://github.com/aiberia/persistent-evdev">persistent-evdev</link>,
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index f0a0a026d8aa..0e0ae598b342 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -76,6 +76,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [Outline](https://www.getoutline.com/), a wiki and knowledge base similar to Notion. Available as [services.outline](#opt-services.outline.enable).
+ 
++- [netbird](https://netbird.io), a zero configuration VPN.
++  Available as [services.netbird](options.html#opt-services.netbird.enable).
++
+ - [persistent-evdev](https://github.com/aiberia/persistent-evdev), a daemon to add virtual proxy devices that mirror a physical input device but persist even if the underlying hardware is hot-plugged. Available as [services.persistent-evdev](#opt-services.persistent-evdev.enable).
+ 
+ - [schleuder](https://schleuder.org/), a mailing list manager with PGP support. Enable using [services.schleuder](#opt-services.schleuder.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 31a4107b3eeb..e632a760f892 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -861,6 +861,7 @@
+   ./services/networking/nbd.nix
+   ./services/networking/ndppd.nix
+   ./services/networking/nebula.nix
++  ./services/networking/netbird.nix
+   ./services/networking/networkmanager.nix
+   ./services/networking/nextdns.nix
+   ./services/networking/nftables.nix
+diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
 new file mode 100644
-index 000000000000..fa35748d616e
+index 000000000000..806b72d5f3a7
 --- /dev/null
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -0,0 +1,89 @@
-+{ stdenv, lib, nixosTests, buildGoModule, fetchFromGitHub, installShellFiles
-+, pkg-config
-+, libayatana-appindicator, libX11, libXcursor, libXxf86vm
-+, Cocoa, IOKit, Kernel, UserNotifications, WebKit
-+, ui ? false }:
++++ b/nixos/modules/services/networking/netbird.nix
+@@ -0,0 +1,64 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
 +let
-+  modules = if ui then {
-+    "client/ui" = "netbird-ui";
-+  } else {
-+    client = "netbird";
-+    management = "netbird-mgmt";
-+    signal = "netbird-signal";
-+  };
-+in
-+buildGoModule rec {
-+  pname = "netbird";
-+  version = "0.8.9";
++  cfg = config.services.netbird;
++  kernel = config.boot.kernelPackages;
++  interfaceName = "wt0";
++in {
++  meta.maintainers = with maintainers; [ misuzu ];
 +
-+  src = fetchFromGitHub {
-+    owner = "netbirdio";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-bQrfYbzYd6T9PD2lLuldp1pGoZKpU71bO1D1SXcoZ7M=";
++  options.services.netbird = {
++    enable = mkEnableOption "Netbird daemon";
++    package = mkOption {
++      type = types.package;
++      default = pkgs.netbird;
++      defaultText = literalExpression "pkgs.netbird";
++      description = "The package to use for netbird";
++    };
 +  };
 +
-+  vendorSha256 = "sha256-KtRQwrCBsOX7Jk9mKdDNOD7zfssADfBXCO1RPZbp5Aw=";
++  config = mkIf cfg.enable {
++    boot.extraModulePackages = optional (versionOlder kernel.kernel.version "5.6") kernel.wireguard;
 +
-+  nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
++    environment.systemPackages = [ cfg.package ];
 +
-+  buildInputs = lib.optionals (stdenv.isLinux && ui) [
-+    libayatana-appindicator
-+    libX11
-+    libXcursor
-+    libXxf86vm
-+  ] ++ lib.optionals (stdenv.isDarwin && ui) [
-+    Cocoa
-+    IOKit
-+    Kernel
-+    UserNotifications
-+    WebKit
-+  ];
++    networking.dhcpcd.denyInterfaces = [ interfaceName ];
 +
-+  subPackages = lib.attrNames modules;
++    systemd.network.networks."50-netbird" = mkIf config.networking.useNetworkd {
++      matchConfig = {
++        Name = interfaceName;
++      };
++      linkConfig = {
++        Unmanaged = true;
++        ActivationPolicy = "manual";
++      };
++    };
 +
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/netbirdio/netbird/client/system.version=${version}"
-+    "-X main.builtBy=nix"
-+  ];
-+
-+  # needs network access
-+  doCheck = false;
-+
-+  postPatch = ''
-+    # make it compatible with systemd's RuntimeDirectory
-+    substituteInPlace client/cmd/root.go \
-+      --replace 'unix:///var/run/netbird.sock' 'unix:///var/run/netbird/sock'
-+    substituteInPlace client/ui/client_ui.go \
-+      --replace 'unix:///var/run/netbird.sock' 'unix:///var/run/netbird/sock'
-+  '';
-+
-+  postInstall = lib.concatStringsSep "\n" (lib.mapAttrsToList
-+    (module: binary: ''
-+      mv $out/bin/${lib.last (lib.splitString "/" module)} $out/bin/${binary}
-+    '' + lib.optionalString (!ui) ''
-+      installShellCompletion --cmd ${binary} \
-+        --bash <($out/bin/${binary} completion bash) \
-+        --fish <($out/bin/${binary} completion fish) \
-+        --zsh <($out/bin/${binary} completion zsh)
-+    '')
-+    modules) + lib.optionalString (stdenv.isLinux && ui) ''
-+      mkdir -p $out/share/pixmaps
-+      cp $src/client/ui/disconnected.png $out/share/pixmaps/netbird.png
-+
-+      mkdir -p $out/share/applications
-+      cp $src/client/ui/netbird.desktop $out/share/applications/netbird.desktop
-+
-+      substituteInPlace $out/share/applications/netbird.desktop \
-+        --replace "Exec=/usr/bin/netbird-ui" "Exec=$out/bin/netbird-ui"
-+    '';
-+
-+  meta = with lib; {
-+    homepage = "https://netbird.io";
-+    description = "Connect your devices into a single secure private WireGuard®-based mesh network with SSO/MFA and simple access controls";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ misuzu ];
++    systemd.services.netbird = {
++      description = "A WireGuard-based mesh network that connects your devices into a single private network";
++      documentation = [ "https://netbird.io/docs/" ];
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        AmbientCapabilities = [ "CAP_NET_ADMIN" ];
++        DynamicUser = true;
++        Environment = [
++          "NB_CONFIG=/var/lib/netbird/config.json"
++          "NB_LOG_FILE=console"
++        ];
++        ExecStart = "${cfg.package}/bin/netbird service run";
++        Restart = "always";
++        RuntimeDirectory = "netbird";
++        StateDirectory = "netbird";
++        WorkingDirectory = "/var/lib/netbird";
++      };
++      unitConfig = {
++        StartLimitInterval = 5;
++        StartLimitBurst = 10;
++      };
++      stopIfChanged = false;
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 341b397f1b45..13cdf5343d71 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5137,6 +5137,14 @@ with pkgs;
-     inherit (xorg) libXaw;
-   };
- 
-+  netbird = callPackage ../tools/networking/netbird {
-+    inherit (darwin.apple_sdk_11_0.frameworks) Cocoa IOKit Kernel UserNotifications WebKit;
-+  };
-+
-+  netbird-ui = netbird.override {
-+    ui = true;
-+  };
-+
-   netevent = callPackage ../tools/inputmethods/netevent { };
- 
-   netplan = callPackage ../tools/admin/netplan { };
