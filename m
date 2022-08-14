@@ -1,30 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire: 0.3.56 -> 0.3.56
-Date: Sun, 14 Aug 2022 14:37:55 +0000
-Message-ID: <186668.patch.813a4ba8a095@nixpkgs.nixlore.dev>
-In-Reply-To: <186668@nixpkgs.nixlore.dev>
-References: <186668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onnxruntime: init at 1.12.1 (resurrected)
+Date: Sun, 14 Aug 2022 14:39:56 +0000
+Message-ID: <186643.r1072091013@nixpkgs.nixlore.dev>
+In-Reply-To: <186643@nixpkgs.nixlore.dev>
+References: <186643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186668/commits/813a4ba8a095ca6dcb6b2b71cb81c3bdd075e82b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186643#pullrequestreview-1072091013
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/desktops/pipewire/daemon/pipewire.conf.json | 1 +
- 1 file changed, 1 insertion(+)
+Changes requested.
 
-diff --git a/nixos/modules/services/desktops/pipewire/daemon/pipewire.conf.json b/nixos/modules/services/desktops/pipewire/daemon/pipewire.conf.json
-index 7c79f0168c02..bf3b2d660827 100644
---- a/nixos/modules/services/desktops/pipewire/daemon/pipewire.conf.json
-+++ b/nixos/modules/services/desktops/pipewire/daemon/pipewire.conf.json
-@@ -10,6 +10,7 @@
-   },
-   "context.spa-libs": {
-     "audio.convert.*": "audioconvert/libspa-audioconvert",
-+    "avb.*": "avb/libspa-avb",
-     "api.alsa.*": "alsa/libspa-alsa",
-     "api.v4l2.*": "v4l2/libspa-v4l2",
-     "api.libcamera.*": "libcamera/libspa-libcamera",
+I also think ordering of attributes looks nicest with something as follows:
+```
+stdenv.mkDerivation {
+  pname
+  version
+
+  src
+
+  patches
+
+  nativeBuildInputs
+
+  buildInputs
+
+  (attributes effecting the build, things like `enableParallelBuilding` and `cmakeDir`)
+
+  (phases in the order they're ran)
+}
+```
+Note that there aren't any hard guidelines on this, its just something that I think would increase readability of this derivation.
