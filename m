@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "n-cc" <n-cc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python310Packages.pip-tools: 6.6.1 -> 6.6.2
-Date: Sun, 14 Aug 2022 21:00:21 +0000
-Message-ID: <186714.patch.be3e39a6ced5@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] Merge #180752: staging-next-22.05 - iteration 4
+Date: Sun, 14 Aug 2022 21:00:22 +0000
+Message-ID: <186714.patch.365e1b3a8592@nixpkgs.nixlore.dev>
 In-Reply-To: <186714@nixpkgs.nixlore.dev>
 References: <186714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186714/commits/be3e39a6ced539858e768ee861cf94d473e2df2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186714/commits/365e1b3a859281cf11b94f87231adeabbdd878a2
 X-GitHub-Login: n-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0cfd23c34ee05322c0ccad06dc4e91365c65ef70)
-It's needed after the pip update:
-https://github.com/jazzband/pip-tools/releases/tag/6.6.2
----
- pkgs/development/python-modules/pip-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pip-tools/default.nix b/pkgs/development/python-modules/pip-tools/default.nix
-index 2b079c8f00e3..ab48eb3e37b6 100644
---- a/pkgs/development/python-modules/pip-tools/default.nix
-+++ b/pkgs/development/python-modules/pip-tools/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "pip-tools";
--  version = "6.6.1";
-+  version = "6.6.2";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Y04+jUcHJXwAQxPRap1sFMHOlNPA+h+Tw40mRAHy5PI=";
-+    sha256 = "sha256-9jhQOp932Y2afXJYSxUI0/gu0Bm4+rJPTlrQeMG4yV4=";
-   };
- 
-   checkInputs = [
+[nixlore: commit 365e1b3a859281cf11b94f87231adeabbdd878a2 is a merge and has no patch of its own.]
