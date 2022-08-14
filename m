@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/37] python310Packages.awscrt: 0.13.14 -> 0.14.0
-Date: Sun, 14 Aug 2022 05:59:33 +0000
-Message-ID: <186572.patch.df8c06b833d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/37] python310Packages.exchangelib: 4.7.3 -> 4.7.6
+Date: Sun, 14 Aug 2022 05:59:34 +0000
+Message-ID: <186572.patch.897858f45dbd@nixpkgs.nixlore.dev>
 In-Reply-To: <186572@nixpkgs.nixlore.dev>
 References: <186572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186572/commits/df8c06b833d16cf9160c672ba040cbeb1e97204e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186572/commits/897858f45dbdadf8c3a6d9c12437049b5dc434cd
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/awscrt/default.nix | 4 ++--
+ pkgs/development/python-modules/exchangelib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
-index ef179d27f0bd..33d3dcf49918 100644
---- a/pkgs/development/python-modules/awscrt/default.nix
-+++ b/pkgs/development/python-modules/awscrt/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/exchangelib/default.nix b/pkgs/development/python-modules/exchangelib/default.nix
+index 137f034d51a0..1ca0c2046568 100644
+--- a/pkgs/development/python-modules/exchangelib/default.nix
++++ b/pkgs/development/python-modules/exchangelib/default.nix
+@@ -26,7 +26,7 @@
  
  buildPythonPackage rec {
-   pname = "awscrt";
--  version = "0.13.14";
-+  version = "0.14.0";
+   pname = "exchangelib";
+-  version = "4.7.3";
++  version = "4.7.6";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-K2x0Up3H6kIWcYeWvVegd1CkTjq8RoM0AOm0SX5u6wQ=";
-+    hash = "sha256-MGLTFcsWVC/gTdgjny6LwyOO6QRc1QcLkVzy677Lqqw=";
+   disabled = pythonOlder "3.7";
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+     owner = "ecederstrand";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-79113cUVl07oeXjlDaqfdfwNZvD7EWJK8JKHsPnBRG8=";
++    hash = "sha256-Oarmdc2PuE4kQ/qUqQhuzdTpIrrMFCK72CrVmoSH1DI=";
    };
  
-   buildInputs = lib.optionals stdenv.isDarwin [
+   propagatedBuildInputs = [
