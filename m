@@ -1,12 +1,12 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/komga: add module
-Date: Sun, 14 Aug 2022 02:35:43 +0000
-Message-ID: <186356.rc945219583@nixpkgs.nixlore.dev>
+Date: Sun, 14 Aug 2022 02:36:02 +0000
+Message-ID: <186356.rc945219599@nixpkgs.nixlore.dev>
 In-Reply-To: <186356.patch.98fd70a4d54d@nixpkgs.nixlore.dev>
 References: <186356@nixpkgs.nixlore.dev> <186356.patch.98fd70a4d54d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186356#discussion_r945219583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186356#discussion_r945219599
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,13 +18,13 @@ Content-Transfer-Encoding: 8bit
 > +        '';
 > +      };
 > +
-> +      user = mkOption {
+> +      group = mkOption {
 > +        type = types.str;
 > +        default = "komga";
 > +        description = ''
-> +          User account under which komga runs.
+> +          Group under which komga runs.
 
 ```suggestion
         description = lib.mdDoc ''
-          User account under which Komga runs.
+          Group under which Komga runs.
 ```
