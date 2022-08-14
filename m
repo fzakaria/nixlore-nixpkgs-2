@@ -1,34 +1,17 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: firmware: stdenv -> stdenvNoCC
-Date: Sun, 14 Aug 2022 10:30:12 +0000
-Message-ID: <186333.c1214331590@nixpkgs.nixlore.dev>
-In-Reply-To: <186333@nixpkgs.nixlore.dev>
-References: <186333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gjs: 1.72.1 -> 1.72.2
+Date: Sun, 14 Aug 2022 10:32:56 +0000
+Message-ID: <186522.c1214332202@nixpkgs.nixlore.dev>
+In-Reply-To: <186522@nixpkgs.nixlore.dev>
+References: <186522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186333#issuecomment-1214331590
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186522#issuecomment-1214332202
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186333` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@ofborg build gjs.tests
 
-  16 packages built:
-
-- alsa-firmware
-- b43Firmware_5_1_138
-- b43Firmware_6_30_163_46
-- crda
-- facetimehd-calibration
-- facetimehd-firmware
-- intel2200BGFirmware
-- libreelec-dvb-firmware
-- raspberrypiWirelessFirmware
-- rt5677-firmware
-- rtl8192su-firmware
-- rtl8723bs-firmware
-- rtl8761b-firmware
-- wireless-regdb
-- xow_dongle-firmware
-- zd1211fw
+I cannot reproduce failure locally :thinking:
