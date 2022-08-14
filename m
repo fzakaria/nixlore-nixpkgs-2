@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: fix screencast
-Date: Sun, 14 Aug 2022 08:07:18 +0000
-Message-ID: <186454.c1214307666@nixpkgs.nixlore.dev>
-In-Reply-To: <186454@nixpkgs.nixlore.dev>
-References: <186454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dagger: 0.2.28 -> 0.2.29
+Date: Sun, 14 Aug 2022 08:08:49 +0000
+Message-ID: <186388.r1072045377@nixpkgs.nixlore.dev>
+In-Reply-To: <186388@nixpkgs.nixlore.dev>
+References: <186388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186454#issuecomment-1214307666
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186388#pullrequestreview-1072045377
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1097
+Reviewed-by: onny <onny@users.noreply.github.com>
