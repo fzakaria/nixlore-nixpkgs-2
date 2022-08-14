@@ -1,39 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] aws-iam-authenticator: 0.5.7 -> 0.5.9
-Date: Sun, 14 Aug 2022 21:00:07 +0000
-Message-ID: <186714.patch.a081c9e90e65@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] fprintd-tod: fix build
+Date: Sun, 14 Aug 2022 21:00:08 +0000
+Message-ID: <186714.patch.f402c6f7b209@nixpkgs.nixlore.dev>
 In-Reply-To: <186714@nixpkgs.nixlore.dev>
 References: <186714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186714/commits/a081c9e90e65523bdaf4894476b0be1ca668074b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186714/commits/f402c6f7b209c6e207efa2998c5ac06716ad1937
 X-GitHub-Login: n-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 47955687cc12ca98b0b1931511eb380a40afbaea)
+(cherry picked from commit f4710680afea5f958d81c6412f43cefcfc47bb26)
 ---
- pkgs/tools/security/aws-iam-authenticator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/fprintd/tod.nix | 44 ++++++++++++++++++++++++-----
+ 1 file changed, 37 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/security/aws-iam-authenticator/default.nix b/pkgs/tools/security/aws-iam-authenticator/default.nix
-index 2d2c2630b9f9..afa1532ab3ed 100644
---- a/pkgs/tools/security/aws-iam-authenticator/default.nix
-+++ b/pkgs/tools/security/aws-iam-authenticator/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/security/fprintd/tod.nix b/pkgs/tools/security/fprintd/tod.nix
+index 4900124f8d19..e1c836e76b25 100644
+--- a/pkgs/tools/security/fprintd/tod.nix
++++ b/pkgs/tools/security/fprintd/tod.nix
+@@ -1,21 +1,51 @@
+-{ fetchFromGitLab
++{ lib
++, fetchFromGitLab
++, fetchpatch
+ , fprintd
+ , libfprint-tod
+ }:
  
- buildGoModule rec {
-   pname = "aws-iam-authenticator";
--  version = "0.5.7";
-+  version = "0.5.9";
+-(fprintd.override { libfprint = libfprint-tod; }).overrideAttrs (oldAttrs:
+-  let
++(fprintd.override { libfprint = libfprint-tod; }).overrideAttrs (oldAttrs: rec {
+     pname = "fprintd-tod";
+     version = "1.90.9";
+-  in
+-  {
+-    inherit pname version;
  
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-nFHshmGZZMzssF2INdEqpvARkFjBpd7qNV9tabySABU=";
-+    sha256 = "sha256-lopOFEWqRWZox/XniQX6OiQPWlmWJpnQ7yFueiTZpss=";
-   };
- 
-   # Upstream has inconsistent vendoring, see https://github.com/kubernetes-sigs/aws-iam-authenticator/issues/377
+     src = fetchFromGitLab {
+       domain = "gitlab.freedesktop.org";
+       owner = "libfprint";
+-      repo = "${oldAttrs.pname}";
++      repo = "fprintd";
+       rev = "v${version}";
+       sha256 = "sha256-rOTVThHOY/Q2IIu2RGiv26UE2V/JFfWWnfKZQfKl5Mg=";
+     };
++
++    patches = oldAttrs.patches or [] ++ [
++      (fetchpatch {
++        name = "use-more-idiomatic-correct-embedded-shell-scripting";
++        url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/f4256533d1ffdc203c3f8c6ee42e8dcde470a93f.patch";
++        sha256 = "sha256-4uPrYEgJyXU4zx2V3gwKKLaD6ty0wylSriHlvKvOhek=";
++      })
++      (fetchpatch {
++        name = "remove-pointless-copying-of-files-into-build-directory";
++        url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/2c34cef5ef2004d8479475db5523c572eb409a6b.patch";
++        sha256 = "sha256-2pZBbMF1xjoDKn/jCAIldbeR2JNEVduXB8bqUrj2Ih4=";
++      })
++      (fetchpatch {
++        name = "build-Do-not-use-positional-arguments-in-i18n.merge_file";
++        url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/50943b1bd4f18d103c35233f0446ce7a31d1817e.patch";
++        sha256 = "sha256-ANkAq6fr0VRjkS0ckvf/ddVB2mH4b2uJRTI4H8vPPes=";
++      })
++    ];
++
++    postPatch = oldAttrs.postPatch or "" + ''
++      # part of "remove-pointless-copying-of-files-into-build-directory" but git-apply doesn't handle renaming
++      mv src/device.xml src/net.reactivated.Fprint.Device.xml
++      mv src/manager.xml src/net.reactivated.Fprint.Manager.xml
++    '';
++
++    meta = {
++      homepage = "https://fprint.freedesktop.org/";
++      description = "fprintd built with libfprint-tod to support Touch OEM Drivers";
++      license = lib.licenses.gpl2Plus;
++      platforms = lib.platforms.linux;
++      maintainers = with lib.maintainers; [ hmenke ];
++    };
+   })
