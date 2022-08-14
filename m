@@ -1,34 +1,21 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/tools/rust/cargo-wasi/default.nix
-Date: Sun, 14 Aug 2022 22:14:49 +0000
-Message-ID: <186725.patch.e96c8dfc6204@nixpkgs.nixlore.dev>
-In-Reply-To: <186725@nixpkgs.nixlore.dev>
-References: <186725@nixpkgs.nixlore.dev>
+Subject: Re: JupyterLab build fail
+Date: Sun, 14 Aug 2022 22:19:44 +0000
+Message-ID: <186694.c1214459554@nixpkgs.nixlore.dev>
+In-Reply-To: <186694@nixpkgs.nixlore.dev>
+References: <186694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186725/commits/e96c8dfc6204b79131a4db72c60d31c6b842a5cd
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186694#issuecomment-1214459554
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-wasi/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Looks like it's broken because of `nbclassic`:
 
-diff --git a/pkgs/development/tools/rust/cargo-wasi/default.nix b/pkgs/development/tools/rust/cargo-wasi/default.nix
-index f92d82c3b893..0acca7837a31 100644
---- a/pkgs/development/tools/rust/cargo-wasi/default.nix
-+++ b/pkgs/development/tools/rust/cargo-wasi/default.nix
-@@ -22,9 +22,8 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs =
--    lib.optionals stdenv.isDarwin [ Security ] ++
--    lib.optionals stdenv.isLinux [ openssl ];
-+  buildInputs = lib.optionals stdenv.isLinux [ openssl ]
-+    ++ lib.optionals stdenv.isDarwin [ Security ];
- 
-   cargoPatches = [
-     ./0001-Add-Cargo.lock.patch
+https://hydra.nixos.org/job/nixpkgs/trunk/python310Packages.jupyterlab.x86_64-linux
+
+https://hydra.nixos.org/job/nixpkgs/trunk/python310Packages.nbclassic.x86_64-linux
+
+Looking at the commit range in the evaluation, it seems that it was broken by https://github.com/NixOS/nixpkgs/pull/181620 in https://github.com/NixOS/nixpkgs/commit/91e79004d17eeb146ec7a66d3ff59ca795735cb6.
