@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/37] prometheus-redis-exporter: 1.37.0 -> 1.43.1
-Date: Sun, 14 Aug 2022 05:59:35 +0000
-Message-ID: <186572.patch.e0e6e843ae84@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/37] flexget: 3.3.22 -> 3.3.24
+Date: Sun, 14 Aug 2022 05:59:36 +0000
+Message-ID: <186572.patch.c7a80a5b7215@nixpkgs.nixlore.dev>
 In-Reply-To: <186572@nixpkgs.nixlore.dev>
 References: <186572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186572/commits/e0e6e843ae8497a1e4afb758e9b417627dd5a2eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186572/commits/c7a80a5b7215ff1817744386fc58e64f7c43fa5c
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/redis-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/flexget/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/redis-exporter.nix b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-index fa654c3a4656..17a09e07b084 100644
---- a/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+index cc62a7f7070e..033a7ba836f0 100644
+--- a/pkgs/applications/networking/flexget/default.nix
++++ b/pkgs/applications/networking/flexget/default.nix
+@@ -5,14 +5,14 @@
  
- buildGoModule rec {
-   pname = "redis_exporter";
--  version = "1.37.0";
-+  version = "1.43.1";
+ python3Packages.buildPythonApplication rec {
+   pname = "flexget";
+-  version = "3.3.22";
++  version = "3.3.24";
  
+   # Fetch from GitHub in order to use `requirements.in`
    src = fetchFromGitHub {
-     owner = "oliver006";
-     repo = "redis_exporter";
-     rev = "v${version}";
--    sha256 = "sha256-S60/SwbMp6INf98MGc26zMZH8q7gBynyaT/ivN7o0rA=";
-+    sha256 = "sha256-5S9c2lx7EQthY0bTPCSwVcGCD5G+IJEMV5zpCkjTw0s=";
+     owner = "flexget";
+     repo = "flexget";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-VDMcOiuEOTzyogkdpVogikrme2Q6drpb40PqDgDtr7Q=";
++    hash = "sha256-AjYX9f7v6lxMO6vTjAanDMluvGDAvTwcvcq/fwMzSfk=";
    };
  
--  vendorSha256 = "sha256-u9FfKOD6kiCFTjwQ7LHE9WC4j2vPm0ZCluL8pC4aQIc=";
-+  vendorSha256 = "sha256-E4+eUjkrOUnVg2CfCo1rc+Zs5HAm4+i8Ax0G8WnsL64=";
- 
-   ldflags = [
-     "-X main.BuildVersion=${version}"
+   postPatch = ''
