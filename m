@@ -1,19 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: Add option to influence override strategies in systemd units
-Date: Sun, 14 Aug 2022 02:48:05 +0000
-Message-ID: <186314.c1214272940@nixpkgs.nixlore.dev>
-In-Reply-To: <186314@nixpkgs.nixlore.dev>
-References: <186314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/komga: add module
+Date: Sun, 14 Aug 2022 02:57:24 +0000
+Message-ID: <186356.rc945221070@nixpkgs.nixlore.dev>
+In-Reply-To: <186356.patch.98fd70a4d54d@nixpkgs.nixlore.dev>
+References: <186356@nixpkgs.nixlore.dev> <186356.patch.98fd70a4d54d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186314#issuecomment-1214272940
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186356#discussion_r945221070
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool idea. After a quick look the implementation looks fine to me. Maybe a nitpick but can we change the option name? `systemdRepresentation` is a bit of a mouthful and the `systemd` part seems redundant.
+> diff --git a/nixos/modules/services/web-apps/komga.nix b/nixos/modules/services/web-apps/komga.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +in {
+> +  options = {
+> +    services.komga = {
+> +      enable = mkEnableOption "Komga, a free and open source comics/mangas media server";
+> +
+> +      port = mkOption {
+> +        type = types.port;
+> +        default = "8080";
 
-My suggestion for a better name?
-
-🤷‍♂️
+```suggestion
+        default = 8080;
+```
