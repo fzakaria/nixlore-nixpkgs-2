@@ -1,17 +1,15 @@
-From: "PanAeon" <PanAeon@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Udev keyboard remapping: ExtraHwdb does not work anymore?
-Date: Sat, 13 Aug 2022 20:50:35 +0000
-Message-ID: <182966.c1214220792@nixpkgs.nixlore.dev>
-In-Reply-To: <182966@nixpkgs.nixlore.dev>
-References: <182966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musikcube: fix rpath for musikcube
+Date: Sun, 14 Aug 2022 02:59:39 +0000
+Message-ID: <182867.merged.1660445979@nixpkgs.nixlore.dev>
+In-Reply-To: <182867@nixpkgs.nixlore.dev>
+References: <182867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182966#issuecomment-1214220792
-X-GitHub-Login: PanAeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182867
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tobiasBora, well apparently you either need to reboot the machine or re-plug the device, or find which input event corresponds to your keyboard (using `udevadm info`) and trigger configuration change with `sudo udevadm trigger /dev/input/eventXXX`
-
-My guess why the test failed is that keyboard name doesn't match `evdev:name:AT Translated Set 2 keyboard:*`.
+Merged into master as dc98fc6bb6671b51f67af41b60ffa335c5d3b0e7.
