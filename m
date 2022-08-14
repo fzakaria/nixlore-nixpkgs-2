@@ -1,27 +1,27 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] feather-wallet: init at 2.1.0
-Date: Sun, 14 Aug 2022 12:05:47 +0000
-Message-ID: <186382.rc945279209@nixpkgs.nixlore.dev>
+Date: Sun, 14 Aug 2022 12:06:46 +0000
+Message-ID: <186382.rc945279310@nixpkgs.nixlore.dev>
 In-Reply-To: <186382.patch.8bce1f8890a4@nixpkgs.nixlore.dev>
 References: <186382@nixpkgs.nixlore.dev> <186382.patch.8bce1f8890a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186382#discussion_r945279209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186382#discussion_r945279310
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/feather-wallet/default.nix b/pkgs/applications/blockchains/feather-wallet/default.nix
-> @@ -0,0 +1,84 @@
+> diff --git a/pkgs/applications/blockchains/feather-wallet/config_fix.patch b/pkgs/applications/blockchains/feather-wallet/config_fix.patch
+> @@ -0,0 +1,12 @@
 > [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "feather-wallet";
-> +  version = "2.1.0";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/feather-wallet/feather.git";
-> +    rev    = "${version}";
+> +index ce8c9fb..93b85a4 100644
+> +--- a/CMakeLists.txt
+> ++++ b/CMakeLists.txt
+> +@@ -152,6 +152,7 @@ if(TOR_DIR)
+> +     message(STATUS "Embedding Tor binaries at ${TOR_DIR}")
+> + else()
+> +     message(STATUS "Skipping Tor inclusion because -DTOR_DIR=Off")
+> ++    configure_file("cmake/config-feather.h.cmake" "${CMAKE_CURRENT_SOURCE_DIR}/src/config-feather.h")
 
-You can do `rev = version;`
+Is this an issue we could also report upstream?
