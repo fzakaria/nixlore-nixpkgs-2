@@ -1,19 +1,49 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] backblaze-b2: 3.2.0 -> 3.5.0
-Date: Sun, 14 Aug 2022 20:49:45 +0000
-Message-ID: <186684.c1214446335@nixpkgs.nixlore.dev>
-In-Reply-To: <186684@nixpkgs.nixlore.dev>
-References: <186684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] PyQt6: init at 6.4.0
+Date: Sun, 14 Aug 2022 20:49:59 +0000
+Message-ID: <186689.c1214446364@nixpkgs.nixlore.dev>
+In-Reply-To: <186689@nixpkgs.nixlore.dev>
+References: <186689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186684#issuecomment-1214446335
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186689#issuecomment-1214446364
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186684` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```
+python3.10-PyQt6>   Checking to see if the QtQuick bindings can be built...
+python3.10-PyQt6>   /nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/bin/qmake QtQuick.pro
+python3.10-PyQt6>   Info: creating stash file /build/tmpt3o3odyc/cfgtest_QtQuick/.qmake.stash
+python3.10-PyQt6>   make
+python3.10-PyQt6>   g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DQT_NO_DEBUG -DQT_QUICK_LIB -DQT_OPENGL_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_QMLINTEGRATION_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -I../../PyQt6-6.3.1/qpy/QtQuick -I/nix/store/yxvkrganirn6r76irclbrwq5k5w3y8hf-qtdeclarative-6.3.1-dev/include/QtQuick -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/include/QtOpenGL -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/include/QtGui -I/nix/store/yxvkrganirn6r76irclbrwq5k5w3y8hf-qtdeclarative-6.3.1-dev/include/QtQmlModels -I/nix/store/yxvkrganirn6r76irclbrwq5k5w3y8hf-qtdeclarative-6.3.1-dev/include/QtQml -I/nix/store/yxvkrganirn6r76irclbrwq5k5w3y8hf-qtdeclarative-6.3.1-dev/include/QtQmlIntegration -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/include/QtNetwork -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/include/QtCore -I. -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/mkspecs/linux-g++ -o cfgtest_QtQuick.o cfgtest_QtQuick.cpp
+python3.10-PyQt6>   g++ -Wl,-O1 -Wl,-rpath,/nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib -Wl,-rpath-link,/nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib -o QtQuick  cfgtest_QtQuick.o   /nix/store/hw8jih0w968jv18pqa1vl6zsmwrbinsq-qtdeclarative-6.3.1/lib/libQt6Quick.so /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6QmlModels.so -lQt6OpenGL -lQt6Gui /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6OpenGL.so /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Gui.so /nix/store/hw8jih0w968jv18pqa1vl6zsmwrbinsq-qtdeclarative-6.3.1/lib/libQt6QmlModels.so /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Qml.so /nix/store/hw8jih0w968jv18pqa1vl6zsmwrbinsq-qtdeclarative-6.3.1/lib/libQt6Qml.so -lQt6Network -lQt6Core /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Network.so /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Core.so -lpthread -lGLX -lOpenGL
+python3.10-PyQt6>   /nix/store/dpxy5cr7cm0nch0qvq2qygs9jwnmhiy5-binutils-2.38/bin/ld: cannot find /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6QmlModels.so: No such file or directory
+python3.10-PyQt6>   /nix/store/dpxy5cr7cm0nch0qvq2qygs9jwnmhiy5-binutils-2.38/bin/ld: cannot find /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Qml.so: No such file or directory
+python3.10-PyQt6>   collect2: error: ld returned 1 exit status
+python3.10-PyQt6>   make: *** [Makefile:217: QtQuick] Error 1
+python3.10-PyQt6>   Checking to see if the QtQuick3D bindings can be built...
+python3.10-PyQt6>   /nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/bin/qmake QtQuick3D.pro
+python3.10-PyQt6>   Info: creating stash file /build/tmpt3o3odyc/cfgtest_QtQuick3D/.qmake.stash
+python3.10-PyQt6>   make
+python3.10-PyQt6>   g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DQT_NO_DEBUG -DQT_QUICK3D_LIB -DQT_QUICK3DRUNTIMERENDER_LIB -DQT_QUICK_LIB -DQT_OPENGL_LIB -DQT_QUICK3DUTILS_LIB -DQT_SHADERTOOLS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_QMLINTEGRATION_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -I/nix/store/lhl4f2qqq9lbx2mp04s2dws0gp5cw0wf-qtquick3d-6.3.1-dev/include/QtQuick3D -I/nix/store/lhl4f2qqq9lbx2mp04s2dws0gp5cw0wf-qtquick3d-6.3.1-dev/include/QtQuick3DRuntimeRender -I/nix/store/yxvkrganirn6r76irclbrwq5k5w3y8hf-qtdeclarative-6.3.1-dev/include/QtQuick -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/include/QtOpenGL -I/nix/store/lhl4f2qqq9lbx2mp04s2dws0gp5cw0wf-qtquick3d-6.3.1-dev/include/QtQuick3DUtils -I/nix/store/bwv8517bfy82546k9xskxgj37l16477l-qtshadertools-6.3.1-dev/include/QtShaderTools -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/include/QtGui -I/nix/store/yxvkrganirn6r76irclbrwq5k5w3y8hf-qtdeclarative-6.3.1-dev/include/QtQmlModels -I/nix/store/yxvkrganirn6r76irclbrwq5k5w3y8hf-qtdeclarative-6.3.1-dev/include/QtQml -I/nix/store/yxvkrganirn6r76irclbrwq5k5w3y8hf-qtdeclarative-6.3.1-dev/include/QtQmlIntegration -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/include/QtNetwork -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/include/QtCore -I. -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/mkspecs/linux-g++ -o cfgtest_QtQuick3D.o cfgtest_QtQuick3D.cpp
+python3.10-PyQt6>   g++ -Wl,-O1 -Wl,-rpath,/nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib -Wl,-rpath-link,/nix/store/hw8jih0w968jv18pqa1vl6zsmwrbinsq-qtdeclarative-6.3.1/lib -Wl,-rpath-link,/nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib -o QtQuick3D  cfgtest_QtQuick3D.o   /nix/store/1xk139b4i19falhrp96jh3dk1ccvdyx6-qtquick3d-6.3.1/lib/libQt6Quick3D.so /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Quick3DRuntimeRender.so /nix/store/1xk139b4i19falhrp96jh3dk1ccvdyx6-qtquick3d-6.3.1/lib/libQt6Quick3DRuntimeRender.so -lQt6Quick -lQt6QmlModels -lQt6Qml /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Quick3DUtils.so -lQt6ShaderTools /nix/store/hw8jih0w968jv18pqa1vl6zsmwrbinsq-qtdeclarative-6.3.1/lib/libQt6Quick.so /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6QmlModels.so -lQt6OpenGL /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6OpenGL.so /nix/store/1xk139b4i19falhrp96jh3dk1ccvdyx6-qtquick3d-6.3.1/lib/libQt6Quick3DUtils.so /nix/store/xzxrw0higfbbzyl5b8blly0d97y4317w-qtshadertools-6.3.1/lib/libQt6ShaderTools.so -lQt6Gui /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Gui.so /nix/store/hw8jih0w968jv18pqa1vl6zsmwrbinsq-qtdeclarative-6.3.1/lib/libQt6QmlModels.so /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Qml.so /nix/store/hw8jih0w968jv18pqa1vl6zsmwrbinsq-qtdeclarative-6.3.1/lib/libQt6Qml.so -lQt6Network -lQt6Core /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Network.so /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Core.so -lpthread -lGLX -lOpenGL
+python3.10-PyQt6>   /nix/store/dpxy5cr7cm0nch0qvq2qygs9jwnmhiy5-binutils-2.38/bin/ld: cannot find /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Quick3DRuntimeRender.so: No such file or directory
+python3.10-PyQt6>   /nix/store/dpxy5cr7cm0nch0qvq2qygs9jwnmhiy5-binutils-2.38/bin/ld: cannot find /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Quick3DUtils.so: No such file or directory
+python3.10-PyQt6>   /nix/store/dpxy5cr7cm0nch0qvq2qygs9jwnmhiy5-binutils-2.38/bin/ld: cannot find /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6QmlModels.so: No such file or directory
+python3.10-PyQt6>   /nix/store/dpxy5cr7cm0nch0qvq2qygs9jwnmhiy5-binutils-2.38/bin/ld: cannot find /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Qml.so: No such file or directory
+python3.10-PyQt6>   collect2: error: ld returned 1 exit status
+python3.10-PyQt6>   make: *** [Makefile:217: QtQuick3D] Error 1
+python3.10-PyQt6>   Checking to see if the QtQuickWidgets bindings can be built...
+python3.10-PyQt6>   /nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/bin/qmake QtQuickWidgets.pro
+python3.10-PyQt6>   Info: creating stash file /build/tmpt3o3odyc/cfgtest_QtQuickWidgets/.qmake.stash
+python3.10-PyQt6>   make
+python3.10-PyQt6>   g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DQT_NO_DEBUG -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_OPENGL_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_QMLINTEGRATION_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -I/nix/store/yxvkrganirn6r76irclbrwq5k5w3y8hf-qtdeclarative-6.3.1-dev/include/QtQuickWidgets -I/nix/store/yxvkrganirn6r76irclbrwq5k5w3y8hf-qtdeclarative-6.3.1-dev/include/QtQuick -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/include/QtOpenGL -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/include/QtWidgets -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/include/QtGui -I/nix/store/yxvkrganirn6r76irclbrwq5k5w3y8hf-qtdeclarative-6.3.1-dev/include/QtQmlModels -I/nix/store/yxvkrganirn6r76irclbrwq5k5w3y8hf-qtdeclarative-6.3.1-dev/include/QtQml -I/nix/store/yxvkrganirn6r76irclbrwq5k5w3y8hf-qtdeclarative-6.3.1-dev/include/QtQmlIntegration -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/include/QtNetwork -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/include/QtCore -I. -I/nix/store/i7san4l4akqjnx7pkh2z8dnwhai7brk8-qtbase-6.3.1-dev/mkspecs/linux-g++ -o cfgtest_QtQuickWidgets.o cfgtest_QtQuickWidgets.cpp
+python3.10-PyQt6>   g++ -Wl,-O1 -Wl,-rpath,/nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib -Wl,-rpath-link,/nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib -o QtQuickWidgets  cfgtest_QtQuickWidgets.o   /nix/store/hw8jih0w968jv18pqa1vl6zsmwrbinsq-qtdeclarative-6.3.1/lib/libQt6QuickWidgets.so /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Quick.so -lQt6Widgets /nix/store/hw8jih0w968jv18pqa1vl6zsmwrbinsq-qtdeclarative-6.3.1/lib/libQt6Quick.so /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6QmlModels.so -lQt6OpenGL -lQt6Gui /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6OpenGL.so /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Widgets.so /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Gui.so /nix/store/hw8jih0w968jv18pqa1vl6zsmwrbinsq-qtdeclarative-6.3.1/lib/libQt6QmlModels.so /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Qml.so /nix/store/hw8jih0w968jv18pqa1vl6zsmwrbinsq-qtdeclarative-6.3.1/lib/libQt6Qml.so -lQt6Network -lQt6Core /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Network.so /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Core.so -lpthread -lGLX -lOpenGL
+python3.10-PyQt6>   /nix/store/dpxy5cr7cm0nch0qvq2qygs9jwnmhiy5-binutils-2.38/bin/ld: cannot find /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Quick.so: No such file or directory
+python3.10-PyQt6>   /nix/store/dpxy5cr7cm0nch0qvq2qygs9jwnmhiy5-binutils-2.38/bin/ld: cannot find /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6QmlModels.so: No such file or directory
+python3.10-PyQt6>   /nix/store/dpxy5cr7cm0nch0qvq2qygs9jwnmhiy5-binutils-2.38/bin/ld: cannot find /nix/store/a15d7a9j7hmq2y8yidpn42803ixlhsff-qtbase-6.3.1/lib/libQt6Qml.so: No such file or directory
+```
 
-  1 package built:
-
-- backblaze-b2
+Need to fix finding the .so files for things outside of QtBase so QtQuick builds, as cura depends on `PyQt6.QtQuick`.
