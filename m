@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enchant2: 2.3.2 -> 2.3.3
-Date: Sun, 14 Aug 2022 09:14:37 +0000
-Message-ID: <186601.patch.ffc40a3dbbbd@nixpkgs.nixlore.dev>
-In-Reply-To: <186601@nixpkgs.nixlore.dev>
-References: <186601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waydroid: 1.2.1 -> 1.3.0
+Date: Sun, 14 Aug 2022 09:16:41 +0000
+Message-ID: <186565.c1214318188@nixpkgs.nixlore.dev>
+In-Reply-To: <186565@nixpkgs.nixlore.dev>
+References: <186565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186601/commits/ffc40a3dbbbd15507620a299774b3c1502f60cbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186565#issuecomment-1214318188
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/enchant/2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 186565` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/enchant/2.x.nix b/pkgs/development/libraries/enchant/2.x.nix
-index e70a8210df87..eaa80586f475 100644
---- a/pkgs/development/libraries/enchant/2.x.nix
-+++ b/pkgs/development/libraries/enchant/2.x.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "enchant";
--  version = "2.3.2";
-+  version = "2.3.3";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "https://github.com/AbiWord/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-zpukf9TTQDG9aURVmKaYpmEWArKw6R1wXpGm9QmerW4=";
-+    sha256 = "sha256-PaEhA/Ec9Jw88v0s4wF1dcUyGkieW5v6gd2R7EE/OJE=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- waydroid
