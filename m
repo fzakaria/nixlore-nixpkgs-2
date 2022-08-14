@@ -1,17 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.psycopg: package pool and c variants
-Date: Sun, 14 Aug 2022 16:11:28 +0000
-Message-ID: <186632.c1214407979@nixpkgs.nixlore.dev>
-In-Reply-To: <186632@nixpkgs.nixlore.dev>
-References: <186632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zim: 0.74.2 -> 0.74.3
+Date: Sun, 14 Aug 2022 16:15:18 +0000
+Message-ID: <186657.c1214408680@nixpkgs.nixlore.dev>
+In-Reply-To: <186657@nixpkgs.nixlore.dev>
+References: <186657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186632#issuecomment-1214407979
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186657#issuecomment-1214408680
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Result of `nixpkgs-review pr 186657` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Unhappy with the metadata?
+  1 package built:
+
+- zim
