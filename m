@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iosevka{,-bin}: 15.5.2 -> 15.6.3
-Date: Sun, 14 Aug 2022 16:01:53 +0000
-Message-ID: <185824.c1214406269@nixpkgs.nixlore.dev>
-In-Reply-To: <185824@nixpkgs.nixlore.dev>
-References: <185824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "qt5, libsForQt5: 5.12 -> 5.14 on darwin"
+Date: Sun, 14 Aug 2022 16:40:34 +0000
+Message-ID: <185616.c1214412475@nixpkgs.nixlore.dev>
+In-Reply-To: <185616@nixpkgs.nixlore.dev>
+References: <185616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185824#issuecomment-1214406269
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185616#issuecomment-1214412475
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds for me: x86_64 NixOS
+@tanshihaj So you are saying that `qt5` was broken on aarch64-darwin all this time? I have not seen any issue filed for that...
