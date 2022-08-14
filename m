@@ -1,95 +1,56 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/https-dns-proxy: add OpenDNS support
-Date: Sun, 14 Aug 2022 12:42:32 +0000
-Message-ID: <186652.patch.28116cfd9b41@nixpkgs.nixlore.dev>
-In-Reply-To: <186652@nixpkgs.nixlore.dev>
-References: <186652@nixpkgs.nixlore.dev>
+Subject: wrapQtAppsHook wraps dylibs in macOS app bundles
+Date: Sun, 14 Aug 2022 12:45:55 +0000
+Message-ID: <186653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186652/commits/28116cfd9b4101867790e245f16b193e4167aea4
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186653
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/networking/https-dns-proxy.nix   | 36 ++++++++++++-------
- 1 file changed, 23 insertions(+), 13 deletions(-)
+### Describe the bug
+Noticed during #186425.
 
-diff --git a/nixos/modules/services/networking/https-dns-proxy.nix b/nixos/modules/services/networking/https-dns-proxy.nix
-index 4b6e302e445f..18b07a5ca3ea 100644
---- a/nixos/modules/services/networking/https-dns-proxy.nix
-+++ b/nixos/modules/services/networking/https-dns-proxy.nix
-@@ -20,19 +20,23 @@ let
-       ips = [ "9.9.9.9" "149.112.112.112" ];
-       url = "https://dns.quad9.net/dns-query";
-     };
-+    opendns = {
-+      ips = [ "208.67.222.222" "208.67.220.220" ];
-+      url = "https://doh.opendns.com/dns-query";
-+    };
-+    custom = {
-+      inherit (cfg.provider) ips url;
-+    };
-   };
- 
-   defaultProvider = "quad9";
- 
-   providerCfg =
--    let
--      isCustom = cfg.provider.kind == "custom";
--    in
--    lib.concatStringsSep " " [
-+    concatStringsSep " " [
-       "-b"
--      (concatStringsSep "," (if isCustom then cfg.provider.ips else providers."${cfg.provider.kind}".ips))
-+      (concatStringsSep "," providers."${cfg.provider.kind}".ips)
-       "-r"
--      (if isCustom then cfg.provider.url else providers."${cfg.provider.kind}".url)
-+      providers."${cfg.provider.kind}".url
-     ];
- 
- in
-@@ -62,14 +66,16 @@ in
-           The upstream provider to use or custom in case you do not trust any of
-           the predefined providers or just want to use your own.
- 
--          The default is ${defaultProvider} and there are privacy and security trade-offs
--          when using any upstream provider. Please consider that before using any
--          of them.
-+          The default is ${defaultProvider} and there are privacy and security
-+          trade-offs when using any upstream provider. Please consider that
-+          before using any of them.
-+
-+          Supported providers: ${concatStringsSep ", " (builtins.attrNames providers)}
- 
--          If you pick a custom provider, you will need to provide the bootstrap
--          IP addresses as well as the resolver https URL.
-+          If you pick the custom provider, you will need to provide the
-+          bootstrap IP addresses as well as the resolver https URL.
-         '';
--        type = types.enum ((builtins.attrNames providers) ++ [ "custom" ]);
-+        type = types.enum (builtins.attrNames providers);
-         default = defaultProvider;
-       };
- 
-@@ -105,14 +111,18 @@ in
-   config = lib.mkIf cfg.enable {
-     systemd.services.https-dns-proxy = {
-       description = "DNS to DNS over HTTPS (DoH) proxy";
-+      requires = [ "network.target" ];
-       after = [ "network.target" ];
-+      wants = [ "nss-lookup.target" ];
-+      before = [ "nss-lookup.target" ];
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = rec {
-         Type = "exec";
-         DynamicUser = true;
-+        ProtectHome = "tmpfs";
-         ExecStart = lib.concatStringsSep " " (
-           [
--            "${pkgs.https-dns-proxy}/bin/https_dns_proxy"
-+            (lib.getExe pkgs.https-dns-proxy)
-             "-a ${toString cfg.address}"
-             "-p ${toString cfg.port}"
-             "-l -"
+`wrapQtAppsHook` looks for ELF/Mach-O files in a list of directories where it only expects to find executables, which includes `$out/Applications` and `$out/*.app`.
+
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh#L79
+
+While this will help it find executables in paths like `$out/Applications/Example.app/Contents/MacOS/Example`, it unfortunately does not take into consideration the existence of dylibs in paths like `$out/Applications/Example.app/Contents/Frameworks/libExample.dylib`.
+
+In #186425, `communi` installs `libCommuni.dylib` into `$out/Applications/Communi.app/Contents/Frameworks/`. Without disabling the automatic hook execution, `wrapQtAppsHook` will find the Mach-O dylib in that Frameworks path and wrap it, leading to a broken `Communi` executable.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `sed -e '/wrapQtApp $out/d' pkgs/applications/networking/irc/communi/default.nix` to remove manual wrapping
+2. `nix-build -E 'with import ./. {}; communi.overrideAttrs (oa: {dontWrapQtApps = false;})'` on a Darwin machine to reenable automatic wrapping
+3. `file ./result/Applications/Communi.app/Contents/Frameworks/libCommuni.1.dylib` returns that it's a script, `cat` it to see Qt wrapping
+4. `./result/Applications/Communi.app/Contents/MacOS/Communi` will fail due to `./result/Applications/Communi.app/Contents/Frameworks/libCommuni.1.dylib` being "too short", because it's not a dylib anymore
+
+### Expected behavior
+`wrapQtAppsHook` shouldn't wrap dylibs in macOS app bundles, only in their `Contents/MacOS` subdir.
+
+### Screenshots
+Can take one later.
+
+### Additional context
+The workaround is to not wrap automatically on Darwin and manually call `wrapQtApp` on just the binary.
+
+### Notify maintainers
+Hook doesn't have a maintainer so:
+@veprbl, who added Darwin support to it
+@milahu, I imagine Qt6 version of the hook is likely affected as well
+
+### Metadata
+Not on a Darwin machine rn.
+
+<!--
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+-->
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/186653
