@@ -1,34 +1,44 @@
-From: "Zaripov Kamil" <zaripov-kamil@yandex-team.ru>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt: bump qt5 to qt515 on darwin
-Date: Sun, 14 Aug 2022 09:21:09 +0000
-Message-ID: <186602.patch.ed57a985be54@nixpkgs.nixlore.dev>
-In-Reply-To: <186602@nixpkgs.nixlore.dev>
-References: <186602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.inkbird-ble: 0.5.2 -> 0.5.4
+Date: Sun, 14 Aug 2022 09:30:27 +0000
+Message-ID: <186600.c1214320339@nixpkgs.nixlore.dev>
+In-Reply-To: <186600@nixpkgs.nixlore.dev>
+References: <186600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186602/commits/ed57a985be54a204eeb9aeb7b78bd6453cd3fb85
-X-GitHub-Login: tanshihaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186600#issuecomment-1214320339
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 186600` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee1953c6d666..1c382c6f34fe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20858,9 +20858,8 @@ with pkgs;
-     qt5 = qt515;
-   });
- 
--  # TODO bump to 5.15 on darwin once it's not broken; see #125548
--  qt5 =        if stdenv.hostPlatform.isDarwin then qt514 else qt515;
--  libsForQt5 = if stdenv.hostPlatform.isDarwin then libsForQt514 else libsForQt515;
-+  qt5 =        qt515;
-+  libsForQt5 = libsForQt515;
- 
-   # plasma5Packages maps to the Qt5 packages set that is used to build the plasma5 desktop
-   plasma5Packages = libsForQt515;
+  1 package failed to build:
+
+- home-assistant-component-tests.inkbird
+
+  22 packages built:
+
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.xiaomi_ble
+- python310Packages.bluetooth-data-tools
+- python310Packages.bluetooth-sensor-state-data
+- python310Packages.govee-ble
+- python310Packages.inkbird-ble
+- python310Packages.moat-ble
+- python310Packages.qingping-ble
+- python310Packages.sensor-state-data
+- python310Packages.sensorpush-ble
+- python310Packages.xiaomi-ble
+- python39Packages.bluetooth-data-tools
+- python39Packages.bluetooth-sensor-state-data
+- python39Packages.govee-ble
+- python39Packages.inkbird-ble
+- python39Packages.moat-ble
+- python39Packages.qingping-ble
+- python39Packages.sensor-state-data
+- python39Packages.sensorpush-ble
+- python39Packages.xiaomi-ble
