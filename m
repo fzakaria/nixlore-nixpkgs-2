@@ -1,50 +1,43 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pulseview: 0.4.1 -> 0.4.2
-Date: Sun, 14 Aug 2022 09:45:37 +0000
-Message-ID: <186604.patch.d8f986d90268@nixpkgs.nixlore.dev>
-In-Reply-To: <186604@nixpkgs.nixlore.dev>
-References: <186604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] kde-frameworks: 5.96 -> 5.97
+Date: Sun, 14 Aug 2022 09:48:44 +0000
+Message-ID: <186605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186604/commits/d8f986d90268bc641df910f1c916dbf6cb8fb31c
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186605
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/pulseview/default.nix             | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/science/electronics/pulseview/default.nix b/pkgs/applications/science/electronics/pulseview/default.nix
-index e9496ce60c22..af8daf71309a 100644
---- a/pkgs/applications/science/electronics/pulseview/default.nix
-+++ b/pkgs/applications/science/electronics/pulseview/default.nix
-@@ -1,15 +1,15 @@
- { mkDerivation, lib, fetchurl, fetchpatch, pkg-config, cmake, glib, boost, libsigrok
- , libsigrokdecode, libserialport, libzip, udev, libusb1, libftdi1, glibmm
--, pcre, librevisa, python3, qtbase, qtsvg
-+, pcre, librevisa, python3, qtbase, qtsvg, qttools
- }:
- 
- mkDerivation rec {
-   pname = "pulseview";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   src = fetchurl {
-     url = "https://sigrok.org/download/source/pulseview/${pname}-${version}.tar.gz";
--    sha256 = "0bvgmkgz37n2bi9niskpl05hf7rsj1lj972fbrgnlz25s4ywxrwy";
-+    sha256 = "1jxbpz1h3m1mgrxw74rnihj8vawgqdpf6c33cqqbyd8v7rxgfhph";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
-@@ -17,7 +17,7 @@ mkDerivation rec {
-   buildInputs = [
-     glib boost libsigrok libsigrokdecode libserialport libzip udev libusb1 libftdi1 glibmm
-     pcre librevisa python3
--    qtbase qtsvg
-+    qtbase qtsvg qttools
-   ];
- 
-   patches = [
+https://kde.org/announcements/frameworks/5/5.97.0/
+
+Finally, org.freedesktop.secrets in KWallet! :tada:
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186605
+base-commit: f374d2e577e07da89577e2ac097322bebd6b73f9
