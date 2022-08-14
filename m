@@ -1,39 +1,73 @@
-From: "tomhoule" <tomhoule@users.noreply.github.com>
+From: =?utf-8?q?Tom_Houl=C3=A9?= <tom@tomhoule.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] backblaze-b2: 3.2.0 -> 3.5.0
-Date: Sun, 14 Aug 2022 16:52:42 +0000
-Message-ID: <186684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] backblaze-b2: 3.2.0 -> 3.5.0
+Date: Sun, 14 Aug 2022 16:52:43 +0000
+Message-ID: <186684.patch.7aeffe56b0eb@nixpkgs.nixlore.dev>
+In-Reply-To: <186684@nixpkgs.nixlore.dev>
+References: <186684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186684/commits/7aeffe56b0ebb903dfd2711dc47f4f581238d9c4
 X-GitHub-Login: tomhoule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186684
-base-commit: 29136a94b92f2c0959abcb099d40cc87869b8a1f
+ .../tools/backblaze-b2/default.nix            | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/backblaze-b2/default.nix b/pkgs/development/tools/backblaze-b2/default.nix
+index 6df8edd02c96..d6b94391e6cb 100644
+--- a/pkgs/development/tools/backblaze-b2/default.nix
++++ b/pkgs/development/tools/backblaze-b2/default.nix
+@@ -2,17 +2,17 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "backblaze-b2";
+-  version = "3.2.0";
++  version = "3.5.0";
+ 
+   src = python3Packages.fetchPypi {
+     inherit version;
+     pname = "b2";
+-    sha256 = "sha256-dE4eLTNU6O0DscwN8+m1UaG46dbI0DiWzeJK49GUvKA=";
++    sha256 = "sha256-vyqExulsV0wDijLotPO3RAOk9o4ne0Vq74KJKhSBrvo=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace requirements.txt \
+-      --replace 'docutils==0.16' 'docutils'
++      --replace 'tabulate==0.8.10' 'tabulate'
+     substituteInPlace setup.py \
+       --replace 'setuptools_scm<6.0' 'setuptools_scm'
+   '';
+@@ -27,18 +27,27 @@ python3Packages.buildPythonApplication rec {
+     setuptools
+     docutils
+     rst2ansi
++    tabulate
+   ];
+ 
+   checkInputs = with python3Packages; [
++    backoff
+     pytestCheckHook
+   ];
+ 
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
+   disabledTests = [
+     # require network
+     "test_files_headers"
+-    "test_copy_file_by_id"
+     "test_integration"
+-    "test_get_account_info"
++  ];
++
++  disabledTestPaths = [
++    # requires network
++    "test/integration/test_b2_command_line.py"
+   ];
+ 
+   postInstall = ''
