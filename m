@@ -1,40 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mdurl: 0.1.1 -> 0.1.2
-Date: Sun, 14 Aug 2022 20:44:47 +0000
-Message-ID: <186709.patch.30372ffac633@nixpkgs.nixlore.dev>
-In-Reply-To: <186709@nixpkgs.nixlore.dev>
-References: <186709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.2.11 -> 6.2.12
+Date: Sun, 14 Aug 2022 20:45:04 +0000
+Message-ID: <186702.c1214445783@nixpkgs.nixlore.dev>
+In-Reply-To: <186702@nixpkgs.nixlore.dev>
+References: <186702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186709/commits/30372ffac6337fc48871fcabe434f7d8f6cd771b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186702#issuecomment-1214445783
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mdurl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 186702` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/mdurl/default.nix b/pkgs/development/python-modules/mdurl/default.nix
-index da44a1dbbc3d..fb846dffd158 100644
---- a/pkgs/development/python-modules/mdurl/default.nix
-+++ b/pkgs/development/python-modules/mdurl/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "mdurl";
--  version = "0.1.1";
-+  version = "0.1.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "hukkin";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-SBJSs+i+I0jF90i3o6BUgLCDR6Et34fXEmQ7fbDoAbA=";
-+    sha256 = "sha256-wxV8DKeTwKpFTUBuGTQXaVHc0eW1//Y+2V8Kgs85TDM=";
-   };
- 
-   nativeBuildInputs = [
+  3 packages built:
+
+- metasploit
+- msfpc
+- social-engineer-toolkit
