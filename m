@@ -1,41 +1,30 @@
-From: "ppom" <ppom@ppom.me>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Reduce clickhouse verbosity
-Date: Sun, 14 Aug 2022 14:29:27 +0000
-Message-ID: <186667.patch.14c95872e157@nixpkgs.nixlore.dev>
-In-Reply-To: <186667@nixpkgs.nixlore.dev>
-References: <186667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onnxruntime: init at 1.12.1 (resurrected)
+Date: Sun, 14 Aug 2022 14:29:33 +0000
+Message-ID: <186643.rc945298785@nixpkgs.nixlore.dev>
+In-Reply-To: <186643.patch.9a01999289ca@nixpkgs.nixlore.dev>
+References: <186643@nixpkgs.nixlore.dev> <186643.patch.9a01999289ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186667/commits/14c95872e157c1b2d36eb6cc9946dac617dd5e15
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186643#discussion_r945298785
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clickhouse default configuration has a very verbose level.
+> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +      extensible architecture to continually address the latest developments
+> +      in AI and Deep Learning. ONNX Runtime stays up to date with the ONNX
+> +      standard with complete implementation of all ONNX operators, and
+> +      supports all ONNX releases (1.2+) with both future and backwards
+> +      compatibility.
+> +    '';
+> +    homepage = "https://github.com/microsoft/onnxruntime";
+> +    changelog = "https://github.com/microsoft/onnxruntime/releases";
 
-Reduce verbosity level from 8 to 5
----
- nixos/modules/services/databases/clickhouse.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/nixos/modules/services/databases/clickhouse.nix b/nixos/modules/services/databases/clickhouse.nix
-index 01290f2b2cbb..50cbf588e1ef 100644
---- a/nixos/modules/services/databases/clickhouse.nix
-+++ b/nixos/modules/services/databases/clickhouse.nix
-@@ -66,6 +66,15 @@ with lib;
-       "clickhouse-server/users.xml" = {
-         source = "${cfg.package}/etc/clickhouse-server/users.xml";
-       };
-+      "clickhouse-server/config.d/logging.xml" = {
-+        text = ''
-+          <clickhouse>
-+            <logger>
-+              <level>notice</level>
-+            <logger>
-+          </clickhouse>
-+        '';
-+      };
-     };
- 
-     environment.systemPackages = [ cfg.package ];
+Pinning this to the version packaged makes it a bit easier for the end user to get the changelog relevant to them.
+```suggestion
+    changelog = "https://github.com/microsoft/onnxruntime/releases/tag/v${version}"
+```
