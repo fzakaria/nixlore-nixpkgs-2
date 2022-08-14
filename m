@@ -1,38 +1,30 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_22/37]_gpxsee:_11.1_=E2=86=92_11.3?=
-Date: Sun, 14 Aug 2022 05:59:50 +0000
-Message-ID: <186572.patch.5b184b48042d@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/37] spot: add platforms.linux to meta.platforms
+Date: Sun, 14 Aug 2022 05:59:51 +0000
+Message-ID: <186572.patch.f9447c77bc01@nixpkgs.nixlore.dev>
 In-Reply-To: <186572@nixpkgs.nixlore.dev>
 References: <186572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186572/commits/5b184b48042db380d13d13efab323261b536ee92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186572/commits/f9447c77bc0110df6f0c88f3676c0783455188cf
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Motivation: Ensure Hydra builds this on aarch64-linux.
 ---
- pkgs/applications/misc/gpxsee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/spot/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index 7ce85dc6f767..0fbfbcba3139 100644
---- a/pkgs/applications/misc/gpxsee/default.nix
-+++ b/pkgs/applications/misc/gpxsee/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gpxsee";
--  version = "11.1";
-+  version = "11.3";
- 
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     rev = version;
--    sha256 = "sha256-0n1XPrJ+gssIP/7k9CI8AWXs9ddKOg3Lo3DfrXGUl84=";
-+    sha256 = "sha256-n8busir6IYyWyGOv9AzYjm8erR0fjMAduIzITH+EvVI=";
+diff --git a/pkgs/applications/audio/spot/default.nix b/pkgs/applications/audio/spot/default.nix
+index 7dab868b941a..e995f8cfa1b9 100644
+--- a/pkgs/applications/audio/spot/default.nix
++++ b/pkgs/applications/audio/spot/default.nix
+@@ -80,5 +80,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/xou816/spot";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jtojnar tomfitzhenry ];
++    platforms = platforms.linux;
    };
- 
-   patches = (substituteAll {
+ }
