@@ -1,15 +1,15 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 17.1.4-51567 -> 18.0.0-53049
-Date: Sun, 14 Aug 2022 21:23:00 +0000
-Message-ID: <186121.c1214451345@nixpkgs.nixlore.dev>
-In-Reply-To: <186121@nixpkgs.nixlore.dev>
-References: <186121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.loguru: fix failing tests
+Date: Sun, 14 Aug 2022 21:45:03 +0000
+Message-ID: <186555.c1214454567@nixpkgs.nixlore.dev>
+In-Reply-To: <186555@nixpkgs.nixlore.dev>
+References: <186555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186121#issuecomment-1214451345
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186555#issuecomment-1214454567
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 it's done
+Related to #185426.
