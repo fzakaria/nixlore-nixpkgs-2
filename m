@@ -1,27 +1,41 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbird: init at 0.8.9
-Date: Sun, 14 Aug 2022 20:32:49 +0000
-Message-ID: <186669.rc945339155@nixpkgs.nixlore.dev>
-In-Reply-To: <186669.rc945335881@nixpkgs.nixlore.dev>
-References: <186669@nixpkgs.nixlore.dev> <186669.rc945335881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] moltenvk: 1.1.10 -> 1.1.11
+Date: Sun, 14 Aug 2022 20:34:04 +0000
+Message-ID: <186705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186669#discussion_r945339155
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186705
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    sha256 = "sha256-POf/IEP1WRLJ5AMsvH76j97wJcQ2/dT91TyP0x/qnsg=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-KtRQwrCBsOX7Jk9mKdDNOD7zfssADfBXCO1RPZbp5Aw=";
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  subPackages = [ "client" ];
+###### Description of changes
 
-Done.
+MoltenVK 1.1.11 changelog: https://github.com/KhronosGroup/MoltenVK/releases/tag/v1.1.11
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186705
+base-commit: efe461ecb4991746f7eb43b3a5b0911872170748
