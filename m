@@ -1,39 +1,68 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "Mihai-Drosi Caju" <cajum.bugs@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waydroid: 1.2.1 -> 1.3.0
-Date: Sun, 14 Aug 2022 03:52:29 +0000
-Message-ID: <186565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waydroid: 1.2.1 -> 1.3.0
+Date: Sun, 14 Aug 2022 03:52:30 +0000
+Message-ID: <186565.patch.328448a15306@nixpkgs.nixlore.dev>
+In-Reply-To: <186565@nixpkgs.nixlore.dev>
+References: <186565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186565/commits/328448a15306ef65319af532364d33cbe7bdf8cb
 X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186565
-base-commit: fae0b890bca98d5fc0c24d912c398b19261aa890
+ pkgs/os-specific/linux/waydroid/default.nix | 25 +++++----------------
+ 1 file changed, 6 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/waydroid/default.nix b/pkgs/os-specific/linux/waydroid/default.nix
+index 0a0a4019e983..c9298ecec4e2 100644
+--- a/pkgs/os-specific/linux/waydroid/default.nix
++++ b/pkgs/os-specific/linux/waydroid/default.nix
+@@ -16,13 +16,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "waydroid";
+-  version = "1.2.1";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-Sf1rl8GCSTuneuYroGqsm9Aq2rBurpyswOrfCq2mWOs=";
++    sha256 = "sha256-6osDGYyFuyPDeK1QFowh414j3laD8i4bqPgCeJmsszE=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
+@@ -37,25 +37,12 @@ python3Packages.buildPythonApplication rec {
+   dontWrapPythonPrograms = true;
+ 
+   installPhase = ''
+-    mkdir -p $out/${python3Packages.python.sitePackages}
++    make install DESTDIR=$out PREFIX= USE_SYSTEMD=0 USE_NFTABLES=1
+ 
+-    cp -ra tools $out/${python3Packages.python.sitePackages}/tools
++    wrapProgram $out/lib/waydroid/data/scripts/waydroid-net.sh \
++       --prefix PATH ":" ${lib.makeBinPath [ dnsmasq getent iproute2 nftables ]}
+ 
+-    cp -ra data $out/${python3Packages.python.sitePackages}/data
+-    wrapProgram $out/${python3Packages.python.sitePackages}/data/scripts/waydroid-net.sh \
+-       --prefix PATH ":" ${lib.makeBinPath [ dnsmasq getent iproute2 iptables nftables ]}
+-
+-    mkdir -p $out/share/waydroid/gbinder.d
+-    cp gbinder/anbox.conf $out/share/waydroid/gbinder.d/anbox.conf
+-
+-    mkdir -p $out/share/applications
+-    ln -s $out/${python3Packages.python.sitePackages}/data/Waydroid.desktop $out/share/applications/Waydroid.desktop
+-
+-    mkdir $out/bin
+-    cp -a waydroid.py $out/${python3Packages.python.sitePackages}/waydroid.py
+-    ln -s $out/${python3Packages.python.sitePackages}/waydroid.py $out/bin/waydroid
+-
+-    wrapPythonProgramsIn $out/${python3Packages.python.sitePackages} "${lib.concatStringsSep " " [
++    wrapPythonProgramsIn $out/lib/waydroid/ "${lib.concatStringsSep " " [
+       "$out"
+       python3Packages.gbinder-python
+       python3Packages.pygobject3
