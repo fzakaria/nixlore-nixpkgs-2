@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyfetch: 1.3.0 -> 1.4.0
-Date: Sun, 14 Aug 2022 00:03:34 +0000
-Message-ID: <186542.r1072016094@nixpkgs.nixlore.dev>
-In-Reply-To: <186542@nixpkgs.nixlore.dev>
-References: <186542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] abseil-cpp: lock in provided vocabulary types
+Date: Sun, 14 Aug 2022 00:04:10 +0000
+Message-ID: <186490.c1214249209@nixpkgs.nixlore.dev>
+In-Reply-To: <186490@nixpkgs.nixlore.dev>
+References: <186490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186542#pullrequestreview-1072016094
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186490#issuecomment-1214249209
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+There is at least another reference at ``pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix:72:19``.
