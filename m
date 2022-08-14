@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovide: 0.9.0 -> 0.10.0
-Date: Sun, 14 Aug 2022 22:55:38 +0000
-Message-ID: <186696.merged.1660517738@nixpkgs.nixlore.dev>
-In-Reply-To: <186696@nixpkgs.nixlore.dev>
-References: <186696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2022.8.8 -> 2022.8.14
+Date: Sun, 14 Aug 2022 22:55:49 +0000
+Message-ID: <186727.merged.1660517749@nixpkgs.nixlore.dev>
+In-Reply-To: <186727@nixpkgs.nixlore.dev>
+References: <186727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186696
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186727
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19f152c2b0318e9cb2232d43d25d44b9eb3f5110.
+Merged into master as cf162319578b6919a340e2f46a15d4da4be7e86c.
