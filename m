@@ -1,29 +1,48 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "dio-rz" <dio-rz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onnxruntime: init at 1.12.1 (resurrected)
-Date: Sun, 14 Aug 2022 18:54:55 +0000
-Message-ID: <186643.rc945329470@nixpkgs.nixlore.dev>
-In-Reply-To: <186643.patch.9a01999289ca@nixpkgs.nixlore.dev>
-References: <186643@nixpkgs.nixlore.dev> <186643.patch.9a01999289ca@nixpkgs.nixlore.dev>
+Subject: JupyterLab build fail
+Date: Sun, 14 Aug 2022 18:55:16 +0000
+Message-ID: <186694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186643#discussion_r945329470
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186694
+X-GitHub-Login: dio-rz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +, nlohmann_json
-> +, boost
-> +, oneDNN
-> +, gtest
-> +}:
-> +
-> +let
-> +  abseil = fetchurl {
+### Steps To Reproduce
+Steps to reproduce the behavior:
 
-Could you add a comment explaining this is kept in sync with an upstream CMake file, and patched in `postPatch`?
+I have this in my home-manager config packages, and the build only fails if jupyterlab is uncommented.
+```
+    (python3.withPackages (packages: with packages; 
+      [
+        jupyterlab
+        pandas
+        numpy
+        pycryptodome
+      ])
+    )
+```
+### Build log
 
-Just so it's a bit more clear we might need to check the version of this when updating the package in the future, since it's `url` attribute is directly referenced in the source code.
+[Logs](https://gist.github.com/Wisehh/52bc2c5320b4b69a573bec1c8c4275cc)
+
+### Notify maintainers
+
+@zimbatm
+@costrouc
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.56, NixOS, 22.11 (Raccoon), 22.11.20220729.2a93ea1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/186694
