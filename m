@@ -1,48 +1,46 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] sigrok: multiple updates and minor refactoring
-Date: Sun, 14 Aug 2022 09:45:33 +0000
-Message-ID: <186604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] collectd: unpin libsigrok
+Date: Sun, 14 Aug 2022 09:45:34 +0000
+Message-ID: <186604.patch.fcc47aec15d3@nixpkgs.nixlore.dev>
+In-Reply-To: <186604@nixpkgs.nixlore.dev>
+References: <186604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186604/commits/fcc47aec15d3eea8fc1fe685bb5efa1b4af37467
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* libsigrok: 0.5.1 -> 0.5.2, enable hidapi support for certain devices, for example digital multimeters
-* install libsigrok's udev rules
-* cross-compile fx2lafw firmware instead of downloading the pre-built binaries from upstream
-* unpin an old version of libsigrok from collectd
-  Note: I have not run collectd, but it compiles.
-* pulseview: 0.4.1 -> 0.4.2
-
-It would be nice, if the changes could also be backported to 22.05.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The pinning of `libsigrok` was introduced in 300e49510124 for
+`collectd-5.5.1`. It is now at 5.12.0 and the pinning seems outdated.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186604
-base-commit: 077f502a1dd3535b90b3c7bc04b8eb107b49e44c
+ pkgs/top-level/all-packages.nix | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9ff8d0d543c9..c4d018cdf1ae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5004,7 +5004,6 @@ with pkgs;
+   convertlit = callPackage ../tools/text/convertlit { };
+ 
+   collectd = callPackage ../tools/system/collectd {
+-    libsigrok = libsigrok_0_3; # not compatible with >= 0.4.0 yet
+     jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+     inherit (darwin.apple_sdk.frameworks) IOKit;
+   };
+@@ -15856,13 +15855,6 @@ with pkgs;
+   libsigrok = callPackage ../development/tools/libsigrok {
+     python = python3;
+   };
+-  # old version:
+-  libsigrok_0_3 = libsigrok.override {
+-    python = python3;
+-    version = "0.3.0";
+-    sha256 = "0l3h7zvn3w4c1b9dgvl3hirc4aj1csfkgbk87jkpl7bgl03nk4j3";
+-    doInstallCheck = false;
+-  };
+ 
+   libsigrokdecode = callPackage ../development/tools/libsigrokdecode {
+     python3 = python38;
