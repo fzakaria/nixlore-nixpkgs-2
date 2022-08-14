@@ -1,21 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyfetch: 1.3.0 -> 1.4.0
-Date: Sun, 14 Aug 2022 14:45:16 +0000
-Message-ID: <186542.r1072092982@nixpkgs.nixlore.dev>
-In-Reply-To: <186542@nixpkgs.nixlore.dev>
-References: <186542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.eog: 42.2 -> 42.3
+Date: Sun, 14 Aug 2022 14:46:50 +0000
+Message-ID: <186524.c1214393529@nixpkgs.nixlore.dev>
+In-Reply-To: <186524@nixpkgs.nixlore.dev>
+References: <186524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186542#pullrequestreview-1072092982
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186524#issuecomment-1214393529
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This update builds and works correctly with my stuff, so this looks good to me now!
-
-I'm not sure if @YisuiDenghua has other comments though since she is the actual maintainer for this package (I just really didn't want to forget to remove the `TODO` lines I added for 1.3.0 🙂)
-
-Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
+Successfully created backport PR #186670 for `release-22.05`.
