@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dex-oidc: 2.32.0 -> 2.33.0
-Date: Sun, 14 Aug 2022 08:14:58 +0000
-Message-ID: <186589.patch.a7016c688196@nixpkgs.nixlore.dev>
-In-Reply-To: <186589@nixpkgs.nixlore.dev>
-References: <186589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sourcetrail: remove
+Date: Sun, 14 Aug 2022 08:15:21 +0000
+Message-ID: <186590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186589/commits/a7016c688196c9ef02eea6f6d5f7cfd2e86b98c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186590
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/dex/default.nix b/pkgs/servers/dex/default.nix
-index ed5a0be8913c..71c9bafbf7cb 100644
---- a/pkgs/servers/dex/default.nix
-+++ b/pkgs/servers/dex/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dex";
--  version = "2.32.0";
-+  version = "2.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "dexidp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-7nuolUA4U99o+bM/pwwd2Q4GPpyxu8TpYRKkCK+b1aI=";
-+    sha256 = "sha256-sl/OdwSkN4uEtuIyYtR5xjxy1z7B6rmG2Cf7xWz0Kp0=";
-   };
- 
--  vendorSha256 = "sha256-LXZ/QL2+Ty9oq4BXXWceO3+uyY1EOeU5jqVcakSaE94=";
-+  vendorSha256 = "sha256-9zjQBgAuphtvpbs9kzFmrgto6KvNh1N4GdRDk3wIBGY=";
- 
-   subPackages = [
-     "cmd/dex"
+Sourcetrail has been [abandoned by upstream](https://web.archive.org/web/20211115131149/https://www.sourcetrail.com/blog/discontinue_sourcetrail/) and there are currently [no actively maintained forks](https://github.com/CoatiSoftware/Sourcetrail/network).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186590
+base-commit: b02538b16f6c5e1dbfce1033b27946e25c019b3b
