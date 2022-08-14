@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Imlib2: Add JPEGXL and Postscript support, make webp support optional
-Date: Sun, 14 Aug 2022 11:42:21 +0000
-Message-ID: <186492.c1214349259@nixpkgs.nixlore.dev>
+Date: Sun, 14 Aug 2022 11:46:20 +0000
+Message-ID: <186492.c1214350305@nixpkgs.nixlore.dev>
 In-Reply-To: <186492@nixpkgs.nixlore.dev>
 References: <186492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186492#issuecomment-1214349259
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186492#issuecomment-1214350305
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra has a hard time building its current set of packages as it is - see the process involved in merging a staging branch to master. And "all possible combinations" of options quickly balloons out of control: we have 5 boolean "enable" flags here, that's already 32 variants of this package (and therefore all its >500 reverse dependencies) it would make.
+Maybe all permutations is a bit overkill, but I am sure it can find a lot of problems with "all flags disabled" and "all flags enabled". 
+
+Anyway, I am fine with any outcome of this.
