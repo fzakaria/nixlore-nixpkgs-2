@@ -1,27 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.psycopg: package pool and c variants
-Date: Sun, 14 Aug 2022 16:35:51 +0000
-Message-ID: <186632.rc945314174@nixpkgs.nixlore.dev>
-In-Reply-To: <186632@nixpkgs.nixlore.dev>
-References: <186632@nixpkgs.nixlore.dev>
+Subject: Re: wrapQtAppsHook wraps dylibs in macOS app bundles
+Date: Sun, 14 Aug 2022 16:35:56 +0000
+Message-ID: <186653.c1214411830@nixpkgs.nixlore.dev>
+In-Reply-To: <186653@nixpkgs.nixlore.dev>
+References: <186653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186632#discussion_r945314174
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186653#issuecomment-1214411830
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/psycopg/pool.nix b/pkgs/development/python-modules/psycopg/pool.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  sourceRoot = "source/psycopg_pool";
-> +
-> +  propagatedBuildInputs = lib.optionals (pythonOlder "3.10") [
-> +    typing-extensions
-> +  ];
-> +
-> +  doCheck = false;
-
-Because this is tested by `psycopg`'s tests?
+@OPNA2608 So you are saying that basically every bundle that you've checked had libraries with exec bit? Then we probably could add `! -name "*.dylib"` to https://github.com/NixOS/nixpkgs/blob/c4a0efdd5a728e20791b8d8d2f26f90ac228ee8d/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh#L86 with an appropriate comment for why this is a common case.
