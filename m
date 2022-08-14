@@ -1,27 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/qemu-vm: Use disposable EROFS for store when writableStore = false
-Date: Sun, 14 Aug 2022 10:50:23 +0000
-Message-ID: <181746.rc945268226@nixpkgs.nixlore.dev>
-In-Reply-To: <181746.rc945255409@nixpkgs.nixlore.dev>
-References: <181746@nixpkgs.nixlore.dev> <181746.rc945255409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifiedpush-common-proxies: 1.1.1 -> 1.3.0
+Date: Sun, 14 Aug 2022 13:12:01 +0000
+Message-ID: <181916.c1214373920@nixpkgs.nixlore.dev>
+In-Reply-To: <181916@nixpkgs.nixlore.dev>
+References: <181916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181746#discussion_r945268226
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181916#issuecomment-1214373920
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -746,6 +769,26 @@ in
-> [...]
-> +          without setting ${opt.writableStore} = false.
-> +
-> +          This causes a store image to be written to the store, which is
-> +          costly, especially for the binary cache, and because of the need
-> +          for more frequent garbage collection.
-> +
-> +          If you really need this combination, you can set ${opt.writableStore}
-> +          explicitly to false, incur the cost and make this warning go away.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Good catch! https://github.com/NixOS/nixpkgs/pull/186626
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1098
