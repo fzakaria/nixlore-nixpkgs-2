@@ -1,17 +1,27 @@
-From: "ChrisPattison" <ChrisPattison@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stim: init at 1.9.0
-Date: Sun, 14 Aug 2022 20:30:48 +0000
-Message-ID: <186671.c1214443943@nixpkgs.nixlore.dev>
-In-Reply-To: <186671@nixpkgs.nixlore.dev>
-References: <186671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbird: init at 0.8.9
+Date: Sun, 14 Aug 2022 20:32:49 +0000
+Message-ID: <186669.rc945339155@nixpkgs.nixlore.dev>
+In-Reply-To: <186669.rc945335881@nixpkgs.nixlore.dev>
+References: <186669@nixpkgs.nixlore.dev> <186669.rc945335881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186671#issuecomment-1214443943
-X-GitHub-Login: ChrisPattison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186669#discussion_r945339155
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The disabled failing test is in an "extra" orchestration utility and uses multiprocess communication, tempfiles, etc. I'm not sure if that is supposed to work in the sandbox, and at any rate all the remaining tests of the main features pass.
+> diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    sha256 = "sha256-POf/IEP1WRLJ5AMsvH76j97wJcQ2/dT91TyP0x/qnsg=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-KtRQwrCBsOX7Jk9mKdDNOD7zfssADfBXCO1RPZbp5Aw=";
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  subPackages = [ "client" ];
 
-As for the pymatching test dependency, it proved to be fairly troublesome to package on several fronts. I am hoping to package it next month and then enable the disabled tests here
+Done.
