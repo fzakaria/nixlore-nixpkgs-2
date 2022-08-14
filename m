@@ -1,36 +1,40 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qt6.qtbase: Could not find qmake spec 'linux-g++'
-Date: Sun, 14 Aug 2022 09:08:48 +0000
-Message-ID: <186599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python310Packages.inkbird-ble: 0.5.2 -> 0.5.4
+Date: Sun, 14 Aug 2022 09:13:18 +0000
+Message-ID: <186600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186599
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186600
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-running `qmake` throws `Could not find qmake spec 'linux-g++'`
+###### Description of changes
+https://github.com/Bluetooth-Devices/inkbird-ble/releases/tag/v0.5.4
 
-not a fix
-fix: install mkspecs files from qtbase source tree
-```diff
---- a/pkgs/development/libraries/qt-6/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-@@ -206,6 +206,7 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     mkdir -p $dev
-     mv $out/mkspecs $out/bin $out/libexec $dev/
-+    cp -r ../mkspecs/* $dev/mkspecs/
-   '';
- 
-   dontStrip = debugSymbols;
-```
-### Notify maintainers
-@NickCao
+###### Things done
 
-### Related
-#186570
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/186599
+GitHub: https://github.com/NixOS/nixpkgs/pull/186600
+base-commit: b89ca7c648bffd603edc46416a645227470254d8
