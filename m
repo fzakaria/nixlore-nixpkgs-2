@@ -1,10 +1,12 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-team: fix build on aarch64-darwin
-Date: Sun, 14 Aug 2022 19:44:28 +0000
-Message-ID: <186701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-team: fix build on aarch64-darwin
+Date: Sun, 14 Aug 2022 19:44:29 +0000
+Message-ID: <186701.patch.e698e3b57e4a@nixpkgs.nixlore.dev>
+In-Reply-To: <186701@nixpkgs.nixlore.dev>
+References: <186701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186701/commits/e698e3b57e4a91eece259d328a19c1b61d53604f
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,54 @@ Content-Transfer-Encoding: 8bit
 Upstream has dependency updates that fix this build with Go 1.18 on
 aarch64-darwin but is not close to cutting a new release, so we can
 instead pull in a minimal set of patches to fix this.
-
-Fixes [this Hydra failure](https://hydra.nixos.org/build/186634322/nixlog/3).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186701
-base-commit: a61c5d394c9aa22e2075e8da9111b3aafbd2c6c1
+ .../git-and-tools/git-team/default.nix        | 30 +++++++++++++++++--
+ 1 file changed, 27 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-team/default.nix b/pkgs/applications/version-management/git-and-tools/git-team/default.nix
+index 3fac0dc9791b..6ec4589f570e 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-team/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-team/default.nix
+@@ -1,4 +1,10 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, fetchpatch
++, installShellFiles
++}:
++
+ buildGoModule rec {
+   pname = "git-team";
+   version = "1.7.0";
+@@ -7,10 +13,28 @@ buildGoModule rec {
+     owner = "hekmekk";
+     repo = "git-team";
+     rev = "v${version}";
+-    sha256 = "0nl5j64b61jw4bkf29y51svjbndmqqrqx96yaip4vjzj2dx9ywm4";
++    hash = "sha256-pHKfehPyy01uVN6kjjPGtdkltw7FJ+HmIlwGs4iRhVo=";
+   };
+ 
+-  vendorSha256 = "sha256-xJMWPDuqoNtCCUnKuUvwlYztyrej1uZttC0NsDvYnXI=";
++  patches = [
++    (fetchpatch {
++      name = "1-update-dependencies-for-go-1.18.patch";
++      url = "https://github.com/hekmekk/git-team/commit/d8632d9938379293521f9b3f2a93df680dd13a31.patch";
++      hash = "sha256-hlmjPf3qp8WPNSH+GgkqATDiKIRzo+t81Npkptw8vgI=";
++    })
++    (fetchpatch {
++      name = "2-update-dependencies-for-go-1.18.patch";
++      url = "https://github.com/hekmekk/git-team/commit/f6acc96c2ffe76c527f2f2897b368cbb631d738c.patch";
++      hash = "sha256-Pe+UAK9N1NpXhFGYv9l1iZ1/fCCqnT8OSgKdt/vUqO4=";
++    })
++    (fetchpatch {
++      name = "3-update-dependencies-for-go-1.18.patch";
++      url = "https://github.com/hekmekk/git-team/commit/2f38137298e4749a8dfe37e085015360949e73ad.patch";
++      hash = "sha256-+6C8jp/qwYVmbL+SpV9FJIVyBRvX4tXBcoHMB//nNTk=";
++    })
++  ];
++
++  vendorSha256 = "sha256-GdwksPmYEGTq/FkG/rvn3o0zMKU1cSkpgZ+GrfVgLWM=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
