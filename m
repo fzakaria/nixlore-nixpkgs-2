@@ -1,17 +1,17 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pymanopt: fix build
-Date: Sun, 14 Aug 2022 17:59:26 +0000
-Message-ID: <184208.r1072112615@nixpkgs.nixlore.dev>
-In-Reply-To: <184208@nixpkgs.nixlore.dev>
-References: <184208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jruby: mark as `sourceProvenance` `binaryBytecode`
+Date: Sun, 14 Aug 2022 19:43:24 +0000
+Message-ID: <184336.r1072120647@nixpkgs.nixlore.dev>
+In-Reply-To: <184336@nixpkgs.nixlore.dev>
+References: <184336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184208#pullrequestreview-1072112615
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184336#pullrequestreview-1072120647
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: yl3dy <yl3dy@users.noreply.github.com>
+Reviewed-by: smancill <smancill@users.noreply.github.com>
