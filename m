@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.4.3 -> 2.5.0
-Date: Sun, 14 Aug 2022 09:40:43 +0000
-Message-ID: <186249.merged.1660470043@nixpkgs.nixlore.dev>
-In-Reply-To: <186249@nixpkgs.nixlore.dev>
-References: <186249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.mutter: Fix stride calculation when using dmabufs
+Date: Sun, 14 Aug 2022 09:41:42 +0000
+Message-ID: <186435.c1214322003@nixpkgs.nixlore.dev>
+In-Reply-To: <186435@nixpkgs.nixlore.dev>
+References: <186435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186249
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186435#issuecomment-1214322003
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ad0cd6e56a9a469edfbc77242b0bac8783e8e9b4.
+Should be part of https://github.com/NixOS/nixpkgs/pull/186537.
