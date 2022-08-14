@@ -1,24 +1,44 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "ppom" <ppom@ppom.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Clickhouse reduce verbosity
-Date: Sun, 14 Aug 2022 14:29:25 +0000
-Message-ID: <186667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Change clickhouse's module conf directory to permit overrides
+Date: Sun, 14 Aug 2022 14:29:26 +0000
+Message-ID: <186667.patch.26dbf446cf3b@nixpkgs.nixlore.dev>
+In-Reply-To: <186667@nixpkgs.nixlore.dev>
+References: <186667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186667/commits/26dbf446cf3bd2da334d7384512a9b97839545cb
 X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clickhouse default configuration has a very verbose level.
-For instance, on my home server, with a small load from plausible, it generated ~1 GB of logs per day.
+The module already creates the file `/etc/clickhouse-server/config.xml`.
 
-I don't know if introducing this kind of breaking change needs some attention or modifications in the releases notes.
+If the service uses this file for config, it permits to override the conf like this:
 
-Reduce verbosity level from 8 (trace) to 5 (notice).
-
-Needs PR #186660 (first commit od this PR)
-
+```nix
+environment.etc."clickhouse-server/config.d/logging.xml".text = ''
+  <clickhouse>
+    <logger>
+      <level>notice</level>
+    <logger>
+  </clickhouse>
+'';
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186667
-base-commit: f6711af3a89fb9caf716506fbcb880d8fd1dc6c3
+ nixos/modules/services/databases/clickhouse.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/databases/clickhouse.nix b/nixos/modules/services/databases/clickhouse.nix
+index 53637f4171c2..01290f2b2cbb 100644
+--- a/nixos/modules/services/databases/clickhouse.nix
++++ b/nixos/modules/services/databases/clickhouse.nix
+@@ -54,7 +54,7 @@ with lib;
+         AmbientCapabilities = "CAP_SYS_NICE";
+         StateDirectory = "clickhouse";
+         LogsDirectory = "clickhouse";
+-        ExecStart = "${cfg.package}/bin/clickhouse-server --config-file=${cfg.package}/etc/clickhouse-server/config.xml";
++        ExecStart = "${cfg.package}/bin/clickhouse-server --config-file=/etc/clickhouse-server/config.xml";
+       };
+     };
+ 
