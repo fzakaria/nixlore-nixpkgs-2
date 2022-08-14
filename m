@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "miuirussia" <miuirussia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mautrix: 0.17.3 -> 0.17.4
-Date: Sun, 14 Aug 2022 08:48:50 +0000
-Message-ID: <185497.closed.1660466930@nixpkgs.nixlore.dev>
-In-Reply-To: <185497@nixpkgs.nixlore.dev>
-References: <185497@nixpkgs.nixlore.dev>
+Subject: Re: neovim plugin infrastructure
+Date: Sun, 14 Aug 2022 09:20:48 +0000
+Message-ID: <185397.c1214318961@nixpkgs.nixlore.dev>
+In-Reply-To: <185397@nixpkgs.nixlore.dev>
+References: <185397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185497
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185397#issuecomment-1214318961
+X-GitHub-Login: miuirussia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+How to build custom plugin with lua, which not included in nixpkgs? I used `buildVimPluginFrom2Nix`, but now it won't load lua package
