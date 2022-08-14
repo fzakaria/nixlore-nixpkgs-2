@@ -1,44 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.inkbird-ble: 0.5.2 -> 0.5.4
-Date: Sun, 14 Aug 2022 09:30:27 +0000
-Message-ID: <186600.c1214320339@nixpkgs.nixlore.dev>
-In-Reply-To: <186600@nixpkgs.nixlore.dev>
-References: <186600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: remove nss from LD_LIBRARY_PATH
+Date: Sun, 14 Aug 2022 09:36:49 +0000
+Message-ID: <186603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186600#issuecomment-1214320339
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186603
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186600` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Avoids contaminating Firefox launched from Discord with the wrong version of nss, fixes https://github.com/NixOS/nixpkgs/issues/78961
 
-  1 package failed to build:
+`libnss3.so` is already in the binary's DT_NEEDED, and removing it from LD_LIBRARY_PATH doesn't seem to make Discord complain.
 
-- home-assistant-component-tests.inkbird
+Note that **I have no idea what I am doing** and have many questions:
 
-  22 packages built:
+1. how are we even supposed to know what runtime libraries Discord requires? I can't find this information anywhere.
+2. why are some of those libraries in DT_NEEDED and some aren't? Does this has to do with some of them being `dlopen`ed and some not?
+3. why do we need to put all those libraries in LD_LIBRARY_PATH? From the original PR https://github.com/NixOS/nixpkgs/pull/33666 (cc @dtzWill) it seems like this is because DT_RUNPATH is scoped and thus not inherited by plugins, so I tried playing around with `patchelf --force-rpath --set-rpath ${libPath}` instead to put everything in DT_RPATH, but then Discord complains about a corrupt installation (but still seems to work fine).
 
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.moat
-- home-assistant-component-tests.sensorpush
-- home-assistant-component-tests.xiaomi_ble
-- python310Packages.bluetooth-data-tools
-- python310Packages.bluetooth-sensor-state-data
-- python310Packages.govee-ble
-- python310Packages.inkbird-ble
-- python310Packages.moat-ble
-- python310Packages.qingping-ble
-- python310Packages.sensor-state-data
-- python310Packages.sensorpush-ble
-- python310Packages.xiaomi-ble
-- python39Packages.bluetooth-data-tools
-- python39Packages.bluetooth-sensor-state-data
-- python39Packages.govee-ble
-- python39Packages.inkbird-ble
-- python39Packages.moat-ble
-- python39Packages.qingping-ble
-- python39Packages.sensor-state-data
-- python39Packages.sensorpush-ble
-- python39Packages.xiaomi-ble
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186603
+base-commit: afddc087d9d24eac691bb9875659d3bb4dc02cdd
