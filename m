@@ -1,39 +1,38 @@
-From: "squalus" <squalus@squalus.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/37] librewolf: 103.0-1 -> 103.0.2-1
-Date: Sun, 14 Aug 2022 05:59:54 +0000
-Message-ID: <186572.patch.66f99c210624@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/37] libzim: 7.2.2 -> 8.0.0
+Date: Sun, 14 Aug 2022 05:59:55 +0000
+Message-ID: <186572.patch.cf61ce91e2b1@nixpkgs.nixlore.dev>
 In-Reply-To: <186572@nixpkgs.nixlore.dev>
 References: <186572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186572/commits/66f99c210624430cef9a8a46b7643392abef454f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186572/commits/cf61ce91e2b1f1c58679d570ee171650becb73d7
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/libzim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 44f09e3d2cb9..1b149daa8ba2 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "103.0-3",
-+  "packageVersion": "103.0.2-1",
-   "source": {
--    "rev": "103.0-3",
--    "sha256": "1d8qh0s5zjh10cyyawpvr7ywygg1ibh1r0rx0vnqv1qakj3y4jcq"
-+    "rev": "103.0.2-1",
-+    "sha256": "0cfhrxnvxlidipg0cpz0gapya8pvfqcmjkyqns4xz1jq5lkm1xg3"
-   },
-   "firefox": {
--    "version": "103.0",
--    "sha512": "016c2f276fb94e5174626f7d8b1a821b2de0f5a07f8a10f00a7ea4d4285591b0c23dd3ef45306579de79b3dfa99ccc527224c33f3319f61cf088b1f4bd097f9e"
-+    "version": "103.0.2",
-+    "sha512": "f13984bb551039c80ef731931f08a284f070142ecb479b31a4caad026a6b535e3fc7ae506b629e933ba5f5a1676f14b6b36d031d22584170492676f8727c822a"
-   }
- }
+diff --git a/pkgs/development/libraries/libzim/default.nix b/pkgs/development/libraries/libzim/default.nix
+index 3f290d4ffa3c..abb570730f66 100644
+--- a/pkgs/development/libraries/libzim/default.nix
++++ b/pkgs/development/libraries/libzim/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libzim";
+-  version = "7.2.2";
++  version = "8.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "openzim";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-AEhhjinnnMA4NbYL7NVHYeRZX/zfNiidbY/VeFjZuQs=";
++    sha256 = "sha256-FSotc2hkWvkYEdZ3HI3JLzjtKFaWOc1Bx6r0WyeS/Kg=";
+   };
+ 
+   nativeBuildInputs = [
