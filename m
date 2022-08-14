@@ -1,39 +1,40 @@
-From: "n-cc" <n-cc@github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv: add libXpresent dependency
-Date: Sun, 14 Aug 2022 21:05:59 +0000
-Message-ID: <186715.patch.e8453ebbac98@nixpkgs.nixlore.dev>
-In-Reply-To: <186715@nixpkgs.nixlore.dev>
-References: <186715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.twilio: 7.12.0 -> 7.12.1
+Date: Sun, 14 Aug 2022 21:06:17 +0000
+Message-ID: <186716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186715/commits/e8453ebbac980ac95d9ec5ab3bd6d7c69cb4eabc
-X-GitHub-Login: n-cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186716
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Description of changes
+https://github.com/twilio/twilio-python/releases/tag/7.12.1
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 3ceda57fb899..cf81c0e0446c 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -32,6 +32,7 @@
-   , libXext
-   , libXxf86vm
-   , libXrandr
-+  , libXpresent
- 
- , cddaSupport ? false
-   , libcdio
-@@ -160,7 +161,7 @@ in stdenv.mkDerivation rec {
-     ++ lib.optionals vdpauSupport       [ libvdpau ]
-     ++ lib.optionals vulkanSupport      [ libplacebo shaderc vulkan-headers vulkan-loader ]
-     ++ lib.optionals waylandSupport     [ wayland wayland-protocols libxkbcommon ]
--    ++ lib.optionals x11Support         [ libX11 libXext libGLU libGL libXxf86vm libXrandr ]
-+    ++ lib.optionals x11Support         [ libX11 libXext libGLU libGL libXxf86vm libXrandr libXpresent ]
-     ++ lib.optionals xineramaSupport    [ libXinerama ]
-     ++ lib.optionals xvSupport          [ libXv ]
-     ++ lib.optionals zimgSupport        [ zimg ]
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186716
+base-commit: 38858263dae5850f39a4de7b3ece4a82ef549283
