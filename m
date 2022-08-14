@@ -1,72 +1,15 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "n-cc" <n-cc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] kodi.packages.invidious: init at 0.1.0+matrix.1
-Date: Sun, 14 Aug 2022 21:00:04 +0000
-Message-ID: <186714.patch.13e224687cc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] Merge pull request #181172 from NixOS/backport-180014-to-release-22.05
+Date: Sun, 14 Aug 2022 21:00:05 +0000
+Message-ID: <186714.patch.60e774ff2ca1@nixpkgs.nixlore.dev>
 In-Reply-To: <186714@nixpkgs.nixlore.dev>
 References: <186714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186714/commits/13e224687cc2bbdb36043bd7a79d673b9afd8496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186714/commits/60e774ff2ca18570a93a2992fd18b8f5bf3ba57b
 X-GitHub-Login: n-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 01bbab739bbb50366d103da5c755831eda1cd9c1)
----
- .../video/kodi/addons/invidious/default.nix   | 32 +++++++++++++++++++
- pkgs/top-level/kodi-packages.nix              |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/video/kodi/addons/invidious/default.nix
-
-diff --git a/pkgs/applications/video/kodi/addons/invidious/default.nix b/pkgs/applications/video/kodi/addons/invidious/default.nix
-new file mode 100644
-index 000000000000..c2885ba03a0a
---- /dev/null
-+++ b/pkgs/applications/video/kodi/addons/invidious/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, buildKodiAddon, fetchpatch, fetchzip, addonUpdateScript, requests, inputstream-adaptive, inputstreamhelper }:
-+
-+buildKodiAddon rec {
-+  pname = "invidious";
-+  namespace = "plugin.video.invidious";
-+  version = "0.1.0+matrix.1";
-+
-+  src = fetchzip {
-+    url = "https://mirrors.kodi.tv/addons/matrix/${namespace}/${namespace}-${version}.zip";
-+    sha256 = "sha256-4z2/YTso5KV6JHS/DOXll2lKOoVnW1i5MnpmV6ESXbM=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    requests
-+    inputstream-adaptive
-+    inputstreamhelper
-+  ];
-+
-+  passthru = {
-+    pythonPath = "resources/lib";
-+    updateScript = addonUpdateScript {
-+      attrPath = "kodi.packages.invidious";
-+    };
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/TheAssassin/kodi-invidious-plugin";
-+    description = "A privacy-friendly way of watching YouTube content";
-+    license = licenses.mit;
-+    maintainers = teams.kodi.members;
-+  };
-+}
-diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
-index 88d3aea46cbe..11dd5270e63d 100644
---- a/pkgs/top-level/kodi-packages.nix
-+++ b/pkgs/top-level/kodi-packages.nix
-@@ -58,6 +58,8 @@ let self = rec {
- 
-   iagl = callPackage ../applications/video/kodi/addons/iagl { };
- 
-+  invidious = callPackage ../applications/video/kodi/addons/invidious { };
-+
-   libretro = callPackage ../applications/video/kodi/addons/libretro { };
- 
-   libretro-genplus = callPackage ../applications/video/kodi/addons/libretro-genplus { inherit genesis-plus-gx; };
+[nixlore: commit 60e774ff2ca18570a93a2992fd18b8f5bf3ba57b is a merge and has no patch of its own.]
