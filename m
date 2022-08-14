@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.psycopg: package pool and c variants
-Date: Sun, 14 Aug 2022 17:16:30 +0000
-Message-ID: <186632.c1214417762@nixpkgs.nixlore.dev>
-In-Reply-To: <186632@nixpkgs.nixlore.dev>
-References: <186632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnats-c: 3.2.0 -> 3.3.0
+Date: Sun, 14 Aug 2022 17:25:52 +0000
+Message-ID: <186654.r1072110133@nixpkgs.nixlore.dev>
+In-Reply-To: <186654@nixpkgs.nixlore.dev>
+References: <186654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186632#issuecomment-1214417762
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186654#pullrequestreview-1072110133
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dropped the extra files and moved everything into the `default.nix`. Patching now affects all packages.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64. `pkgsMusl` and `pkgsCross.aarch64-multiplatform` variants build.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
