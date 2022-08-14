@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "FPtje" <FPtje@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security: add size option to /run/wrappers
-Date: Sun, 14 Aug 2022 08:17:33 +0000
-Message-ID: <184368.c1214309158@nixpkgs.nixlore.dev>
-In-Reply-To: <184368@nixpkgs.nixlore.dev>
-References: <184368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma5: default runUsingSystemd to on
+Date: Sun, 14 Aug 2022 10:16:17 +0000
+Message-ID: <184163.c1214328043@nixpkgs.nixlore.dev>
+In-Reply-To: <184163@nixpkgs.nixlore.dev>
+References: <184163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184368#issuecomment-1214309158
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184163#issuecomment-1214328043
+X-GitHub-Login: FPtje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM if you prefix the second commit's message.
+Thank you for leaving this option in. I run KDE with i3 as window manager, and this seems to no longer be supported when this option is turned on.
+
+The specifics of this features is that you can `export KDEWM=${pkgs.i3}/bin/i3` in a script for `/share/xsessions/my-session.desktop`. This gives the beautiful combination of having KDE as desktop manager, but i3 as window manager.
