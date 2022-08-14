@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/37] python310Packages.azure-keyvault-administration: 4.1.0 -> 4.1.1
-Date: Sun, 14 Aug 2022 05:59:57 +0000
-Message-ID: <186572.patch.ee1499e3ae57@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/37] firecracker: 1.0.0 -> 1.1.1
+Date: Sun, 14 Aug 2022 05:59:58 +0000
+Message-ID: <186572.patch.e625526c55bb@nixpkgs.nixlore.dev>
 In-Reply-To: <186572@nixpkgs.nixlore.dev>
 References: <186572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186572/commits/ee1499e3ae57afe37e146a73d8ee05566ee0b837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186572/commits/e625526c55bb226bdc726a72462e23bd4847b0e1
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-keyvault-administration/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/firecracker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-keyvault-administration/default.nix b/pkgs/development/python-modules/azure-keyvault-administration/default.nix
-index 838572d064ee..1f5b2d9cbb48 100644
---- a/pkgs/development/python-modules/azure-keyvault-administration/default.nix
-+++ b/pkgs/development/python-modules/azure-keyvault-administration/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/applications/virtualization/firecracker/default.nix b/pkgs/applications/virtualization/firecracker/default.nix
+index 9d35e87f1614..877bcc2f8b04 100644
+--- a/pkgs/applications/virtualization/firecracker/default.nix
++++ b/pkgs/applications/virtualization/firecracker/default.nix
+@@ -1,7 +1,7 @@
+ { fetchurl, lib, stdenv }:
  
- buildPythonPackage rec {
-   pname = "azure-keyvault-administration";
--  version = "4.1.0";
-+  version = "4.1.1";
-   disabled = isPy27;
+ let
+-  version = "1.0.0";
++  version = "1.1.1";
  
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "sha256-V8tppRExyvSt41nN+j2QoxGSund6RKvE4g5p6AWZ3qI=";
-+    sha256 = "sha256-m5dkKUZoPkpUzSW1K39+wpIfWHc2oRyxMetOf/Ybzuc=";
+   suffix = {
+     x86_64-linux = "x86_64";
+@@ -22,8 +22,8 @@ stdenv.mkDerivation {
+ 
+   sourceRoot = ".";
+   src = dlbin {
+-    x86_64-linux = "sha256-yeWVsrvH3yYlS2uH/TkSleHjXvIDnHWcZSvLgV+CGF0=";
+-    aarch64-linux = "sha256-9ggRmijwXE9adVFv5XommgvdpeeWnWUFES+Ep2GrBVo=";
++    x86_64-linux = "sha256-KRlOE4iDWMYzKZUZnuKIwIGooj5o8ARpROS7f2VIr1c=";
++    aarch64-linux = "sha256-AqVFqUbMtjPmOsSgAaJ2AFNc0McC708fAD36qLz0VAc=";
    };
  
-   propagatedBuildInputs = [
+   dontConfigure = true;
