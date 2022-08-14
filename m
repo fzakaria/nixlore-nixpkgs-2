@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgewars: use qt514's overridden glibc++
-Date: Sat, 13 Aug 2022 18:54:12 +0000
-Message-ID: <181747.c1214206272@nixpkgs.nixlore.dev>
-In-Reply-To: <181747@nixpkgs.nixlore.dev>
-References: <181747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/qemu-vm: Use disposable EROFS for store when writableStore = false
+Date: Sun, 14 Aug 2022 06:46:21 +0000
+Message-ID: <181746.merged.1660459581@nixpkgs.nixlore.dev>
+In-Reply-To: <181746@nixpkgs.nixlore.dev>
+References: <181746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181747#issuecomment-1214206272
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181746
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rardiol Nice, if that's the only thing that's needed that would indeed be the preferred solution. :+1: Do you want open a PR?
+Merged into master as bd3fb4069d097e08f0cb1513a180aa5ed49fd671.
