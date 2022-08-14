@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] radicle-cli: init at 0.6.1
-Date: Sat, 13 Aug 2022 22:51:03 +0000
-Message-ID: <172385.merged.1660431063@nixpkgs.nixlore.dev>
-In-Reply-To: <172385@nixpkgs.nixlore.dev>
-References: <172385@nixpkgs.nixlore.dev>
+Date: Sun, 14 Aug 2022 05:07:56 +0000
+Message-ID: <172385.rc945229663@nixpkgs.nixlore.dev>
+In-Reply-To: <172385.patch.342bb0e86c68@nixpkgs.nixlore.dev>
+References: <172385@nixpkgs.nixlore.dev> <172385.patch.342bb0e86c68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172385
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172385#discussion_r945229663
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a38c54754c82cc1dc3d359e073d584b2efeafcbb.
+> diff --git a/pkgs/applications/version-management/git-and-tools/radicle-cli/default.nix b/pkgs/applications/version-management/git-and-tools/radicle-cli/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  preCheck = ''
+> +    eval $(ssh-agent)
+> +  '';
+> +
+> +  meta = {
+> +    description = "Command-line tooling for Radicle, a decentralized code collaboration network";
+> +    homepage = "https://radicle.xyz";
+> +    license = lib.licenses.gpl3;
+
+gpl3Only or gpl3Plus?
