@@ -1,17 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Environment files: changes in files are not saved after system reboot
-Date: Sun, 14 Aug 2022 05:50:53 +0000
-Message-ID: <186420.c1214290723@nixpkgs.nixlore.dev>
-In-Reply-To: <186420@nixpkgs.nixlore.dev>
-References: <186420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp: add SDL and headless
+Date: Sun, 14 Aug 2022 05:51:20 +0000
+Message-ID: <186441.r1072030982@nixpkgs.nixlore.dev>
+In-Reply-To: <186441@nixpkgs.nixlore.dev>
+References: <186441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186420#issuecomment-1214290723
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186441#pullrequestreview-1072030982
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure you're booting into the right generation?
+Changes requested.
 
-Might be running into one of the bugs where /boot fills up and adding new boot entries fails without being very obvious in the log. If that's it you can use `nix-collect-garbage` then switch again to free up space.
+The relations between newly added parameters (`enableVulkan`, `enableHeadless` and `forceWayland`) are a bit confusing, could you try to:
+- remove uneeded ones, e.g. removing `enableHeadless` and enabling it if possible
+- and add `assert` to make sure these arguments are valid?
