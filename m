@@ -1,32 +1,34 @@
 From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] libui: fix typo when installing libs on darwin
-Date: Sun, 14 Aug 2022 20:59:49 +0000
-Message-ID: <186714.patch.636862dd5c5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] untrunc-anthwlock: mark as unbroken on darwin
+Date: Sun, 14 Aug 2022 20:59:50 +0000
+Message-ID: <186714.patch.a132219e1899@nixpkgs.nixlore.dev>
 In-Reply-To: <186714@nixpkgs.nixlore.dev>
 References: <186714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186714/commits/636862dd5c5e7a39845228ab326f94bd0994307b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186714/commits/a132219e189953ec0396e7ad090ee39edabde62f
 X-GitHub-Login: n-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c39770ecc5468a54aeaafb941ca0a055788fc6aa)
----
- pkgs/development/libraries/libui/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fixed by c39770ecc54 (libui: fix typo when installing libs on darwin,
+2022-07-09).
 
-diff --git a/pkgs/development/libraries/libui/default.nix b/pkgs/development/libraries/libui/default.nix
-index 14fb004187d8..a798977b1f41 100644
---- a/pkgs/development/libraries/libui/default.nix
-+++ b/pkgs/development/libraries/libui/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     ln -s $out/lib/libui.so.0 $out/lib/libui.so
-   '' + lib.optionalString stdenv.isDarwin ''
-     mv ./out/libui.A.dylib $out/lib/
--    ln -s $out/lib/lubui.A.dylib $out/lib/libui.dylib
-+    ln -s $out/lib/libui.A.dylib $out/lib/libui.dylib
-   '' + ''
-     cp $src/ui.h $out/include
-     cp $src/ui_${backend}.h $out/include
+(cherry picked from commit cf88ead89d554904e2b29aef73df98d9bd336523)
+---
+ pkgs/tools/video/untrunc-anthwlock/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/tools/video/untrunc-anthwlock/default.nix b/pkgs/tools/video/untrunc-anthwlock/default.nix
+index 83b56e2f056a..4b950fd0f220 100644
+--- a/pkgs/tools/video/untrunc-anthwlock/default.nix
++++ b/pkgs/tools/video/untrunc-anthwlock/default.nix
+@@ -27,7 +27,6 @@ stdenv.mkDerivation {
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "Restore a truncated mp4/mov (improved version of ponchio/untrunc)";
+     homepage = "https://github.com/anthwlock/untrunc";
+     license = licenses.gpl2;
