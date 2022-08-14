@@ -1,19 +1,15 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovide: 0.9.0 -> 0.10.0
-Date: Sun, 14 Aug 2022 20:34:14 +0000
-Message-ID: <186696.c1214444413@nixpkgs.nixlore.dev>
-In-Reply-To: <186696@nixpkgs.nixlore.dev>
-References: <186696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-unwrapped: 1.7.3 -> 1.7.4
+Date: Sun, 14 Aug 2022 20:34:59 +0000
+Message-ID: <186693.merged.1660509299@nixpkgs.nixlore.dev>
+In-Reply-To: <186693@nixpkgs.nixlore.dev>
+References: <186693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186696#issuecomment-1214444413
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186693
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186696` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- neovide
+Merged into master as f86f19780fdcc759a157f8d429b3035d5d993c63.
