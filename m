@@ -1,21 +1,31 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt6.qtbase: Could not find qmake spec 'linux-g++'
-Date: Sun, 14 Aug 2022 17:36:05 +0000
-Message-ID: <186599.c1214420304@nixpkgs.nixlore.dev>
-In-Reply-To: <186599@nixpkgs.nixlore.dev>
-References: <186599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onnxruntime: init at 1.12.1 (resurrected)
+Date: Sun, 14 Aug 2022 17:40:04 +0000
+Message-ID: <186643.rc945321852@nixpkgs.nixlore.dev>
+In-Reply-To: <186643.patch.9a01999289ca@nixpkgs.nixlore.dev>
+References: <186643@nixpkgs.nixlore.dev> <186643.patch.9a01999289ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186599#issuecomment-1214420304
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186643#discussion_r945321852
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#186689 - ported most of the hooks, got PyQT6 sort of working without needing a hacky merged qtbase. Failing at the end of the build looking for libexec/moc in the wrong place, it's trying the non-dev output of qtbase.
+> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +    repo = "onnxruntime";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-wwllEemiHTp9aJcCd1gsTS4WUVMp5wW+4i/+6DzmAeM=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  patches = [
+> +    # use system dnnl
 
+This is a bit more descriptive:
+```suggestion
+    # Use dnnl from nixpkgs instead of submodules
 ```
- make[1]: *** No rule to make target '/nix/store/aqs2sib5wir0d3qdrivvq76zr9xm7vjm-qtbase-6.3.1/libexec/moc', needed by 'moc_qpycore_event_handlers.cpp'.  Stop.
- ```
- 
-update: Probably fixed, needed to add `QT_HOST_LIBEXECS` to `fix-qt-builtin-paths.sh`
+(Im assuming its used from submodules otherwise, haven't actually checked)
