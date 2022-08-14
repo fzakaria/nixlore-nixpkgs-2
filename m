@@ -1,32 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidjson: fix cross compilation, cleanup checkPhase
-Date: Sun, 14 Aug 2022 16:18:51 +0000
-Message-ID: <186559.rc945312275@nixpkgs.nixlore.dev>
-In-Reply-To: <186559.patch.3c9db360007a@nixpkgs.nixlore.dev>
-References: <186559@nixpkgs.nixlore.dev> <186559.patch.3c9db360007a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.psycopg: package pool and c variants
+Date: Sun, 14 Aug 2022 16:23:41 +0000
+Message-ID: <186632.rc945312791@nixpkgs.nixlore.dev>
+In-Reply-To: <186632@nixpkgs.nixlore.dev>
+References: <186632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186559#discussion_r945312275
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186632#discussion_r945312791
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rapidjson/default.nix b/pkgs/development/libraries/rapidjson/default.nix
-> @@ -35,26 +36,16 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/psycopg/c.nix b/pkgs/development/python-modules/psycopg/c.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> -
-> -    ctest -E '.*valgrind.*'
-> -
-> -    runHook postCheck
-> -  '';
-> -
->    doCheck = !stdenv.hostPlatform.isStatic;
-> +  checkInputs = [ valgrind ];
+> +}:
+> +
+> +buildPythonPackage {
+> +  pname = "psycopg-c";
+> +  inherit (psycopg) version;
+> +  format = "pyproject";
+> +
+> +  inherit (psycopg) src;
 
-```suggestion
-
-  checkInputs = [
-    valgrind
-  ];
-```
+Worth also inheriting any `patches` psycopg has? Best to avoid using a mismatch of source and would be good to get any security patches we hurriedly add, forgetting about the existence of these leaf packages.
