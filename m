@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rofi-unwrapped: 1.7.3 -> 1.7.4
-Date: Sun, 14 Aug 2022 18:47:38 +0000
-Message-ID: <186693.patch.0f16ca6e7947@nixpkgs.nixlore.dev>
-In-Reply-To: <186693@nixpkgs.nixlore.dev>
-References: <186693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onnxruntime: init at 1.12.1 (resurrected)
+Date: Sun, 14 Aug 2022 18:50:50 +0000
+Message-ID: <186643.rc945329037@nixpkgs.nixlore.dev>
+In-Reply-To: <186643.patch.9a01999289ca@nixpkgs.nixlore.dev>
+References: <186643@nixpkgs.nixlore.dev> <186643.patch.9a01999289ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186693/commits/0f16ca6e7947a71dc0db53e95102e1bf124ad0f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186643#discussion_r945329037
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/rofi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +    libpng
+> +    zlib
+> +    protobuf
+> +    howard-hinnant-date
+> +    nlohmann_json
+> +    boost
+> +    oneDNN
+> +    gtest
 
-diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
-index 03df09319a6f..13a1f15d63c6 100644
---- a/pkgs/applications/misc/rofi/default.nix
-+++ b/pkgs/applications/misc/rofi/default.nix
-@@ -25,14 +25,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rofi-unwrapped";
--  version = "1.7.3";
-+  version = "1.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "davatorium";
-     repo = "rofi";
-     rev = version;
-     fetchSubmodules = true;
--    sha256 = "sha256-bUedRRmrfdmzNW+2PzJvLbCTIWta2rbQ3CTLRSdJqbs=";
-+    sha256 = "sha256-xAGhwzm+L8/aBJ65zfbnHyZFlg5x0b2s1x1aTC2I5po=";
-   };
- 
-   preConfigure = ''
+I wonder if this should be in `nativeBuildInputs` instead, the binaries generated with it should only get executed on the host compiling the package. It might break cross compilation otherwise, although I'm not entirely sure it's the case here.
+
+You could test if cross compiling works with the following:
+```shell
+~/nixpkgs $ nix build -Lf . pkgsCross.aarch64-multiplatform.onnxruntime
+```
