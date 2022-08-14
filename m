@@ -1,35 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "ChrisPattison" <ChrisPattison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.nbclassic: fix build failure due to nodejs deps
-Date: Sun, 14 Aug 2022 23:15:57 +0000
-Message-ID: <186703.c1214469930@nixpkgs.nixlore.dev>
-In-Reply-To: <186703@nixpkgs.nixlore.dev>
-References: <186703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stim: init at 1.9.0
+Date: Sun, 14 Aug 2022 23:19:04 +0000
+Message-ID: <186671.rc945355650@nixpkgs.nixlore.dev>
+In-Reply-To: <186671.rc945346383@nixpkgs.nixlore.dev>
+References: <186671@nixpkgs.nixlore.dev> <186671.rc945346383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186703#issuecomment-1214469930
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186671#discussion_r945355650
+X-GitHub-Login: ChrisPattison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186703` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/stim/default.nix b/pkgs/development/python-modules/stim/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  meta = {
+> +    description = "A tool for high performance simulation and analysis of quantum stabilizer circuits, especially quantum error correction (QEC) circuits.";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ chrispattison ];
+> +    homepage = "https://github.com/quantumlib/stim";
+> +  };
+> +
+> +  checkImport = [ "stim" ];
 
-  1 package marked as broken and skipped:
-
-- manim
-
-  3 packages failed to build:
-
-- python39Packages.jupyterlab
-- python39Packages.jupyterlab-lsp
-- python39Packages.jupytext
-
-  7 packages built:
-
-- python310Packages.jupyterlab
-- python310Packages.jupyterlab-lsp
-- python310Packages.jupytext
-- python310Packages.nbclassic
-- python310Packages.notebook_shim
-- python39Packages.nbclassic
-- python39Packages.notebook_shim
+Thanks for the catch!
