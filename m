@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS install iso: allow to boot system from grub menu
-Date: Mon, 18 Jul 2022 17:26:53 +0000
-Message-ID: <151372.c1187855531@nixpkgs.nixlore.dev>
-In-Reply-To: <151372@nixpkgs.nixlore.dev>
-References: <151372@nixpkgs.nixlore.dev>
+Subject: Re: Why does the sdImage builder compress the ext4 image regardless of `sdImage.compressImage`?
+Date: Sun, 14 Aug 2022 16:29:35 +0000
+Message-ID: <151359.c1214410981@nixpkgs.nixlore.dev>
+In-Reply-To: <151359@nixpkgs.nixlore.dev>
+References: <151359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151372#issuecomment-1187855531
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151359#issuecomment-1214410981
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would a BIOS-only solution be enough to close this issue? I do not know if the EFI bootloader has the ability to do this.
+Looks like this was resolved in #151633, @wucke13 that was your PR as well, can you confirm?
