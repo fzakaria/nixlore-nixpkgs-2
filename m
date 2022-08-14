@@ -1,27 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/github-runner: add support for ephemeral and PAT registrations
-Date: Sun, 14 Aug 2022 09:22:21 +0000
-Message-ID: <182189.rc945257412@nixpkgs.nixlore.dev>
-In-Reply-To: <182189.rc945176026@nixpkgs.nixlore.dev>
-References: <182189@nixpkgs.nixlore.dev> <182189.rc945176026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-unwrapped: add nss to LD_LIBRARY_PATH
+Date: Sun, 14 Aug 2022 09:37:03 +0000
+Message-ID: <182069.c1214321389@nixpkgs.nixlore.dev>
+In-Reply-To: <182069@nixpkgs.nixlore.dev>
+References: <182069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182189#discussion_r945257412
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182069#issuecomment-1214321389
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/github-runner.nix b/nixos/modules/services/continuous-integration/github-runner.nix
-> @@ -118,6 +122,26 @@ in
-> [...]
-> +          <listitem><para>Restarts the service after its successful exit</para></listitem>
-> +          <listitem><para>On start, wipes the state directory and configures a new runner</para></listitem>
-> +        </itemizedlist>
-> +
-> +        You should only enable this option if <literal>tokenFile</literal> points to a file which contains a
-> +        personal access token (PAT). If you're using the option with a registration token, restarting the
-> +        service will fail as soon as the registration token expired.
-> +      '';
-
-Done!
+Opened https://github.com/NixOS/nixpkgs/pull/186603
