@@ -1,37 +1,51 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [22.05] monero-{cli,gui}: 0.17.3.2 -> 0.18.1.0
-Date: Mon, 15 Aug 2022 12:07:30 +0000
-Message-ID: <186792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] apple_sdk_11_0: expose 11.0 sdk stdenv as an attribute
+Date: Mon, 15 Aug 2022 12:07:31 +0000
+Message-ID: <186792.patch.ecf787f6922a@nixpkgs.nixlore.dev>
+In-Reply-To: <186792@nixpkgs.nixlore.dev>
+References: <186792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186792/commits/ecf787f6922a0c1443d9e280ea3a930c64997a1a
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Backport monero updates
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change (in progress...)
-- [ ] Tested basic functionality of all binary files 
-  - [x] Tested monero-cli, monero-gui
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 4741402d547773cc7d7f53814e65a3b81f23666c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186792
-base-commit: 5cc1c4438ae75888aa5f80ba125273f07ec07b76
+ .../darwin/apple-sdk-11.0/default.nix           | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
+index 44b119e1a23e..96ef3831c95d 100644
+--- a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
+@@ -1,4 +1,5 @@
+ { stdenvNoCC, fetchurl, newScope, pkgs
++, stdenv, overrideCC
+ , xar, cpio, python3, pbzx }:
+ 
+ let
+@@ -54,5 +55,21 @@ let
+     # questionable aliases
+     configd = pkgs.darwin.apple_sdk.frameworks.SystemConfiguration;
+     IOKit = pkgs.darwin.apple_sdk.frameworks.IOKit;
++
++    stdenv =
++      let
++        clang = stdenv.cc.override {
++          bintools = stdenv.cc.bintools.override { libc = packages.Libsystem; };
++          libc = packages.Libsystem;
++        };
++      in
++      if stdenv.isAarch64 then stdenv
++      else
++        (overrideCC stdenv clang).override {
++          targetPlatform = stdenv.targetPlatform // {
++            darwinMinVersion = "10.12";
++            darwinSdkVersion = "11.0";
++          };
++        };
+   };
+ in packages
