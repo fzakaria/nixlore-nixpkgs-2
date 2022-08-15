@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.limnoria: 2022.6.23 -> 2022.8.7
-Date: Mon, 15 Aug 2022 03:18:20 +0000
-Message-ID: <186744.patch.dd05ebc58a26@nixpkgs.nixlore.dev>
-In-Reply-To: <186744@nixpkgs.nixlore.dev>
-References: <186744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] PyQt6: init at 6.4.0
+Date: Mon, 15 Aug 2022 03:19:55 +0000
+Message-ID: <186689.rc945401974@nixpkgs.nixlore.dev>
+In-Reply-To: <186689.rc945368236@nixpkgs.nixlore.dev>
+References: <186689@nixpkgs.nixlore.dev> <186689.rc945368236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186744/commits/dd05ebc58a2611b76e65552cd959a949b8ae4290
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186689#discussion_r945401974
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/limnoria/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +  '';
+> +
+> +  postUnpack = ''
+> +  echo QMAKEPATH=$QMAKEPATH
+> +
+> +  # paralellize compilation of , which happens within ./configure
+> +  export MAKEFLAGS+=" -j$NIX_BUILD_CORES"
+> +  '';
 
-diff --git a/pkgs/development/python-modules/limnoria/default.nix b/pkgs/development/python-modules/limnoria/default.nix
-index 2291a4ffcc7d..7f95f4ae138c 100644
---- a/pkgs/development/python-modules/limnoria/default.nix
-+++ b/pkgs/development/python-modules/limnoria/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "limnoria";
--  version = "2022.6.23";
-+  version = "2022.8.7";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-f5xrLeIl1KbHBx8csUNKPWLX1tMiMitPULnoW4+vCtI=";
-+    hash = "sha256-TRTqhWQSVhjJkd9FLJk1lDwdzyzkeih9zHPSOvTf2oQ=";
-   };
- 
-   propagatedBuildInputs = [
+I'll add a note that this is hacky/shouldn't be needed
