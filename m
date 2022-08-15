@@ -1,39 +1,40 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] zsh-fzf-tab: unstable-2022-04-15 -> unstable-2022-08-11
-Date: Mon, 15 Aug 2022 09:47:42 +0000
-Message-ID: <186774.patch.d262264480ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python310Packages.deezer-python: 5.4.0 -> 5.5.0
+Date: Mon, 15 Aug 2022 09:47:43 +0000
+Message-ID: <186774.patch.18a98dcd567f@nixpkgs.nixlore.dev>
 In-Reply-To: <186774@nixpkgs.nixlore.dev>
 References: <186774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186774/commits/d262264480ce3501bf401a07ff8de0327dfaa6ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186774/commits/18a98dcd567f05d484cbf5a86215bf031b03a78b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/zsh/zsh-fzf-tab/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/deezer-python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/zsh/zsh-fzf-tab/default.nix b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-index 5ce66fd81331..5e1fdd6e8fc3 100644
---- a/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-+++ b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-@@ -4,13 +4,13 @@ let
-   INSTALL_PATH="${placeholder "out"}/share/fzf-tab";
- in stdenv.mkDerivation rec {
-   pname = "zsh-fzf-tab";
--  version = "unstable-2022-04-15";
-+  version = "unstable-2022-08-11";
+diff --git a/pkgs/development/python-modules/deezer-python/default.nix b/pkgs/development/python-modules/deezer-python/default.nix
+index 62e92e8dde8d..65ff9a4c8c85 100644
+--- a/pkgs/development/python-modules/deezer-python/default.nix
++++ b/pkgs/development/python-modules/deezer-python/default.nix
+@@ -13,7 +13,7 @@
  
-   src = fetchFromGitHub {
-     owner = "Aloxaf";
-     repo = "fzf-tab";
--    rev = "7e0eee64df6c7c81a57792674646b5feaf89f263";
--    sha256 = "sha256-ixUnuNtxxmiigeVjzuV5uG6rIBPY/1vdBZF2/Qv0Trs=";
-+    rev = "1efe7e3960caeba27e24dd7b546ee5c3545f68bc";
-+    sha256 = "sha256-GI1+uEpxiMGYiXxfWr1+XtJroFRyX0LhpD7q3zft1E4=";
+ buildPythonPackage rec {
+   pname = "deezer-python";
+-  version = "5.4.0";
++  version = "5.5.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "browniebroke";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Lp5uIt6Zd8xQBcCWQcwL/YIHixXDpQ6ZTPSinLxr+PY=";
++    hash = "sha256-VwN/EkJ2LtbCqSelPVl33dD1MFSlypUXmyw4FnH0ee4=";
    };
  
-   strictDeps = true;
+   nativeBuildInputs = [
