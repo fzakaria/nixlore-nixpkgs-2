@@ -1,17 +1,17 @@
-From: "aherrmann" <aherrmann@users.noreply.github.com>
+From: "catap" <catap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verible: init at 0.0-2172-g238b6df6
-Date: Mon, 15 Aug 2022 08:01:33 +0000
-Message-ID: <186224.r1072338177@nixpkgs.nixlore.dev>
-In-Reply-To: <186224@nixpkgs.nixlore.dev>
-References: <186224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: 17.1.4-51567 -> 18.0.0-53049
+Date: Mon, 15 Aug 2022 08:11:47 +0000
+Message-ID: <186121.c1214736943@nixpkgs.nixlore.dev>
+In-Reply-To: <186121@nixpkgs.nixlore.dev>
+References: <186121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186224#pullrequestreview-1072338177
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186121#issuecomment-1214736943
+X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> can we delay this PR until we can see no more issue? Probably after another kernel/paralell update
 
-Reviewed-by: aherrmann <aherrmann@users.noreply.github.com>
+@sandangel I suggest to merge ASAP and address an issue when we have it ;)
