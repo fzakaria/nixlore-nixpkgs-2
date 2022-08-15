@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm2pgsql:_1.6.0_=E2=86=92_1.7.0?=
-Date: Mon, 15 Aug 2022 23:34:30 +0000
-Message-ID: <186762.rc946221139@nixpkgs.nixlore.dev>
-In-Reply-To: <186762.patch.38f9a57c3b3f@nixpkgs.nixlore.dev>
-References: <186762@nixpkgs.nixlore.dev> <186762.patch.38f9a57c3b3f@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 23:36:22 +0000
+Message-ID: <186762.rc946221858@nixpkgs.nixlore.dev>
+In-Reply-To: <186762.rc946221139@nixpkgs.nixlore.dev>
+References: <186762@nixpkgs.nixlore.dev> <186762.rc946221139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186762#discussion_r946221139
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186762#discussion_r946221858
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    rm -r contrib
 
-Why is this needed?
+It removes bundled libraries (libosmium, protozero, fmt, rapidjson), just to make sure external ones are used.
