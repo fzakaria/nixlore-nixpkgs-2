@@ -1,23 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] randomx: 1.1.9 -> 1.1.10
-Date: Mon, 15 Aug 2022 02:37:21 +0000
-Message-ID: <186623.rc945390996@nixpkgs.nixlore.dev>
-In-Reply-To: <186623.rc945267661@nixpkgs.nixlore.dev>
-References: <186623@nixpkgs.nixlore.dev> <186623.rc945267661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hysteria: 1.1.0 -> 1.2.0
+Date: Mon, 15 Aug 2022 02:38:11 +0000
+Message-ID: <186673.c1214551462@nixpkgs.nixlore.dev>
+In-Reply-To: <186673@nixpkgs.nixlore.dev>
+References: <186673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186623#discussion_r945390996
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186673#issuecomment-1214551462
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20994,7 +20994,7 @@ with pkgs;
->  
->    qgnomeplatform = libsForQt5.callPackage ../development/libraries/qgnomeplatform { };
->  
-> -  randomx = callPackage ../development/libraries/randomx { };
-> +  randomx = darwin.apple_sdk_11_0.callPackage ../development/libraries/randomx { };
-
-By the way, your comment should be a comment in the source code.
+@ofborg build hysteria
