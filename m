@@ -1,27 +1,19 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minetest, irrlichtmt: cleanup
-Date: Mon, 15 Aug 2022 19:04:02 +0000
-Message-ID: <186771.r1073076015@nixpkgs.nixlore.dev>
-In-Reply-To: <186771@nixpkgs.nixlore.dev>
-References: <186771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jira-cli-go: 1.0.0 -> 1.1.0
+Date: Mon, 15 Aug 2022 19:09:34 +0000
+Message-ID: <186821.c1215624537@nixpkgs.nixlore.dev>
+In-Reply-To: <186821@nixpkgs.nixlore.dev>
+References: <186821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186771#pullrequestreview-1073076015
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186821#issuecomment-1215624537
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 186821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff looks good, builds, runs
+  1 package built:
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- irrlichtmt
-- minetest
-- minetestserver
-
-Reviewed-by: DeeUnderscore <DeeUnderscore@users.noreply.github.com>
+- jira-cli-go
