@@ -1,27 +1,15 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox: add application actions to .desktop file
-Date: Mon, 15 Aug 2022 16:48:17 +0000
-Message-ID: <186498.rc945940586@nixpkgs.nixlore.dev>
-In-Reply-To: <186498.rc945617520@nixpkgs.nixlore.dev>
-References: <186498@nixpkgs.nixlore.dev> <186498.rc945617520@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 17:03:54 +0000
+Message-ID: <186498.merged.1660583034@nixpkgs.nixlore.dev>
+In-Reply-To: <186498@nixpkgs.nixlore.dev>
+References: <186498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186498#discussion_r945940586
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186498
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -182,6 +184,16 @@ let
-> [...]
-> +          new-window = {
-> +            name = "New Window";
-> +            exec = "${launcherName} --new-window %U";
-> +          };
-> +          new-private-window = {
-> +            name = "New Private Window";
-> +            exec = "${launcherName} --private-window %U";
-> +          };
-
-Added, thanks!
+Merged into master as eeb2bb2fef95ea58e724e5f4af1239bdc9c55abc.
