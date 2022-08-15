@@ -1,33 +1,41 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yabai: 3.3.10 -> 4.0.1
-Date: Mon, 15 Aug 2022 19:31:14 +0000
-Message-ID: <186108.rc946060299@nixpkgs.nixlore.dev>
-In-Reply-To: <186108.rc945443030@nixpkgs.nixlore.dev>
-References: <186108@nixpkgs.nixlore.dev> <186108.rc945443030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cataclysm-dda: update locale path patch
+Date: Mon, 15 Aug 2022 20:48:22 +0000
+Message-ID: <186521.c1215776453@nixpkgs.nixlore.dev>
+In-Reply-To: <186521@nixpkgs.nixlore.dev>
+References: <186521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186108#discussion_r946060299
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186521#issuecomment-1215776453
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-> @@ -20,6 +24,20 @@ stdenv.mkDerivation rec {
-> [...]
-> +           head -n 1 | awk -F"*" '{print$2}' |
-> +           sed -e 's/^ *//' |
-> +           sed 's/Label: //g' |
-> +           tr -d '\n')
-> +    softwareupdate -i "$PROD" --verbose
-> +    /usr/bin/make install
-> +  '';
-> +
+There are several issues with building the current CDDA master via the Nixpkgs cataclysm-dda-git derivation:
 
-It requires the macOS 12 SDK:
+* Upstream makefile currently does not install locale files, at least on Linux. I [a PR](https://github.com/CleverRaven/Cataclysm-DDA/pull/60130) to fix this upstream.
+* cataclysm-dda-git was [failing to build](https://hydra.nixos.org/job/nixpkgs/trunk/cataclysm-dda-git.x86_64-darwin) on x86_64-darwin some time ago, so it was marked as broken. I don't know if it builds with current Nixpkgs master.
+* I don't know if upstream makefile currently installs CDDA properly on Darwin when built via Nixpkgs. There have been some changes.
+* If all of the above are fixed, *and* the output tree on Darwin still looks the same, then we might need a patch like this:
 
-https://developer.apple.com/documentation/appkit/nsscreen/3882821-safeareainsets.
-
-It won't build on current nixpkgs, where only these SDKs are available:
-
-https://github.com/NixOS/nixpkgs/blob/af9e00071d0971eb292fd5abef334e66eda3cb69/pkgs/top-level/darwin-packages.nix#L35-L42
+    patch```patch
+    diff --git a/src/translations.cpp b/src/translations.cpp
+    index 875338921e..a70d19b6bb 100644
+    --- a/src/translations.cpp
+    +++ b/src/translations.cpp
+    @@ -59,13 +59,11 @@ std::string locale_dir()
+    {
+     std::string loc_dir = PATH_INFO::langdir();
+    #if defined(LOCALIZE)
+    -#if !defined(__ANDROID__) && ((defined(__linux__) || defined(BSD) || (defined(MACOSX) && !defined(TILES))))
+     if( !PATH_INFO::base_path().empty() ) {
+         loc_dir = PATH_INFO::base_path() + "share/locale";
+     } else {
+         loc_dir = PATH_INFO::langdir();
+     }
+    -#endif
+    #endif // LOCALIZE
+     return loc_dir;
+    }
+    ```
