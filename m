@@ -1,44 +1,48 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.nix_2_7: reinit at 2.7.0
-Date: Mon, 15 Aug 2022 13:31:51 +0000
-Message-ID: <186798.patch.89be4ff85ea4@nixpkgs.nixlore.dev>
-In-Reply-To: <186798@nixpkgs.nixlore.dev>
-References: <186798@nixpkgs.nixlore.dev>
+Subject: Crawl fails to run
+Date: Mon, 15 Aug 2022 13:32:09 +0000
+Message-ID: <186799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186798/commits/89be4ff85ea4794271fd57813c499e0d02418ab1
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186799
+X-GitHub-Login: adamlwgriffiths
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+### Describe the bug
+Dungeon Crawl no longer runs. It opens a window and immediately closes itself.
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 945ca1aaf77e..171793396315 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -53,7 +53,20 @@ in lib.makeExtensible (self: {
- 
-   nix_2_6 = throw "nixVersions.nix_2_6 has been removed";
- 
--  nix_2_7 = throw "nixVersions.nix_2_7 has been removed";
-+  nix_2_7 = common {
-+    version = "2.7.0";
-+    sha256 = "sha256-m8tqCS6uHveDon5GSro5yZor9H+sHeh+v/veF1IGw24=";
-+    patches = [
-+      # remove when there's a 2.7.1 release
-+      # https://github.com/NixOS/nix/pull/6297
-+      # https://github.com/NixOS/nix/issues/6243
-+      # https://github.com/NixOS/nixpkgs/issues/163374
-+      (fetchpatch {
-+        url = "https://github.com/NixOS/nix/commit/c9afca59e87afe7d716101e6a75565b4f4b631f7.patch";
-+        sha256 = "sha256-xz7QnWVCI12lX1+K/Zr9UpB93b10t1HS9y/5n5FYf8Q=";
-+      })
-+    ];
-+  };
- 
-   nix_2_8 = common {
-     version = "2.8.1";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. run crawl
+2. a window with an image of a warrior briefly appears, then closes
+
+### Additional context
+```
+$ crawl-tiles 
+/nix/store/0hrz3mrfh36b4p4j30mr4bg7b9fmkgsc-crawl-tiles-0.28.0/dat/des/altar/ecumenical.des:32: Map named 'chequers_ecumenical_altar_simple' already loaded at /nix/store/26pvp85wj77yzp3ic903af0i1nypfd76-crawl-0.24.0-tiles/dat/des/altar/altar.des:405
+
+$
+```
+
+### Notify maintainers
+@abbradar 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.55, NixOS, 22.05 (Quokka), 22.05.1806.e732e1fdbf7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05, nixos-hardware"`
+ - channels(adam): `"home-manager-22.05.tar.gz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/186799
