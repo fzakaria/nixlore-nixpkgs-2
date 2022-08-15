@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebp: 1.2.3 -> 1.2.4
-Date: Mon, 15 Aug 2022 12:15:48 +0000
-Message-ID: <185731.c1214946011@nixpkgs.nixlore.dev>
-In-Reply-To: <185731@nixpkgs.nixlore.dev>
-References: <185731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.nix-prefetch-github: 5.1.2 -> 5.2.1
+Date: Mon, 15 Aug 2022 13:11:38 +0000
+Message-ID: <185704.merged.1660569098@nixpkgs.nixlore.dev>
+In-Reply-To: <185704@nixpkgs.nixlore.dev>
+References: <185704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185731#issuecomment-1214946011
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185704
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #186794 for `staging-22.05`.
+Merged into master as 0486c5f9390e5365a0cb61d06a5a376afdedc613.
