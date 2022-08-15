@@ -1,22 +1,23 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "JoshVanL" <JoshVanL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabref: add GSettings schemas path
-Date: Mon, 15 Aug 2022 08:34:58 +0000
-Message-ID: <185019.rc945525985@nixpkgs.nixlore.dev>
-In-Reply-To: <185019.rc945460352@nixpkgs.nixlore.dev>
-References: <185019@nixpkgs.nixlore.dev> <185019.rc945460352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmctl: fix version encoded inside binary
+Date: Mon, 15 Aug 2022 11:00:35 +0000
+Message-ID: <184978.rc945618243@nixpkgs.nixlore.dev>
+In-Reply-To: <184978.rc936609013@nixpkgs.nixlore.dev>
+References: <184978@nixpkgs.nixlore.dev> <184978.rc936609013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185019#discussion_r945525985
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184978#discussion_r945618243
+X-GitHub-Login: JoshVanL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/jabref/default.nix b/pkgs/applications/office/jabref/default.nix
-> @@ -121,6 +124,7 @@ stdenv.mkDerivation rec {
->      wrapProgram $out/bin/JabRef \
->        --prefix PATH : ${lib.makeBinPath [ xdg-utils ]} \
->        --set JAVA_HOME "${jdk}" \
-> +      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
+> diff --git a/pkgs/applications/networking/cluster/cmctl/default.nix b/pkgs/applications/networking/cluster/cmctl/default.nix
+> @@ -19,6 +24,8 @@ buildGoModule rec {
+>      "-s" "-w"
+>      "-X github.com/cert-manager/cert-manager/cmd/ctl/pkg/build.name=cmctl"
+>      "-X github.com/cert-manager/cert-manager/cmd/ctl/pkg/build/commands.registerCompletion=true"
+> +    "-X github.com/cert-manager/cert-manager/pkg/util.AppVersion=v${version}"
+> +    "-X github.com/cert-manager/cert-manager/pkg/util.AppGitCommit=${src.rev}"
 
-Ok, it's fine then, sorry for insisting.
+I disagree, I'd like to have the nixpkgs version to be consistent with upstream (as well as other Linux distributions).
