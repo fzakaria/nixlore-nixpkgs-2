@@ -1,39 +1,31 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] sticky: 1.11 -> 1.12
-Date: Mon, 15 Aug 2022 03:01:01 +0000
-Message-ID: <186742.patch.ffd1c042421e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/cinnamon: install gnome-screenshot
+Date: Mon, 15 Aug 2022 03:01:02 +0000
+Message-ID: <186742.patch.9c69f307ce6e@nixpkgs.nixlore.dev>
 In-Reply-To: <186742@nixpkgs.nixlore.dev>
 References: <186742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186742/commits/ffd1c042421ec9e546cca5b314c1df65ac43930a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186742/commits/9c69f307ce6e869b5ff43c242b7cf6d5f5fd9013
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Closes #169178
 ---
- pkgs/applications/misc/sticky/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/x11/desktop-managers/cinnamon.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/misc/sticky/default.nix b/pkgs/applications/misc/sticky/default.nix
-index a66fecd83b76..98c844c696ce 100644
---- a/pkgs/applications/misc/sticky/default.nix
-+++ b/pkgs/applications/misc/sticky/default.nix
-@@ -11,14 +11,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "sticky";
--  version = "1.11";
-+  version = "1.12";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    hash = "sha256-PXJpNKzF9goQvfh3lUUfOaZFessFNrWtg8nMDxPxRMo=";
-+    hash = "sha256-kAO8Qz4bTn3+YeIXAvPZ1SpKgn+g+rBgi9+TaqL1vOY=";
-   };
- 
-   postPatch = ''
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index 5a7d9e28b5c7..26a5191761d6 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -212,6 +212,7 @@ in
+         # external apps shipped with linux-mint
+         hexchat
+         gnome-calculator
++        gnome-screenshot
+       ] config.environment.cinnamon.excludePackages;
+     })
+   ];
