@@ -1,16 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.perfplot: Unbreak package
-Date: Mon, 15 Aug 2022 23:34:12 +0000
-Message-ID: <186765.c1215984268@nixpkgs.nixlore.dev>
-In-Reply-To: <186765@nixpkgs.nixlore.dev>
-References: <186765@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm2pgsql:_1.6.0_=E2=86=92_1.7.0?=
+Date: Mon, 15 Aug 2022 23:34:30 +0000
+Message-ID: <186762.rc946221139@nixpkgs.nixlore.dev>
+In-Reply-To: <186762.patch.38f9a57c3b3f@nixpkgs.nixlore.dev>
+References: <186762@nixpkgs.nixlore.dev> <186762.patch.38f9a57c3b3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186765#issuecomment-1215984268
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186762#discussion_r946221139
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle I could consider patching out the two proprietary modules. The other module additions would be good to enable more tests and might be useful for future contributions too.
-I would like to ubreak perfplot since it is still an active maintained and popular project. It just needs an additional dependency :)
+> diff --git a/pkgs/tools/misc/osm2pgsql/default.nix b/pkgs/tools/misc/osm2pgsql/default.nix
+> @@ -12,33 +13,42 @@
+> [...]
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "sha256-6FVMv+DowMYdRdsQFL2iwG/V9D2cLWkHUVkmR3/TuUI=";
+> +    hash = "sha256-MWJzCZdqvy/nH1Doj0fmGuzTubaHDnPOED7qgzvJ3ZU=";
+>    };
+>  
+> +  postPatch = ''
+> +    rm -r contrib
+
+Why is this needed?
