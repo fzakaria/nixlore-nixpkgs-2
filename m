@@ -1,44 +1,74 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] linux_zen: 5.18.16 -> 5.19.1; linux_lqx: 5.18.16-lqx2 -> 5.18.17-lqx1
-Date: Mon, 15 Aug 2022 09:48:23 +0000
-Message-ID: <186774.patch.28d23a540ecb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_095/100]_editorconfig-core-c:_0.12.1_=E2=86=92_0.12.5?=
+Date: Mon, 15 Aug 2022 09:48:24 +0000
+Message-ID: <186774.patch.224fc9d138b7@nixpkgs.nixlore.dev>
 In-Reply-To: <186774@nixpkgs.nixlore.dev>
 References: <186774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186774/commits/28d23a540ecb7913869496952cff755929bdd863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186774/commits/224fc9d138b7eccf31da551ee035367740299adb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Ported to PCRE2.
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index c4716e9b1961..58a71edf6fa9 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -4,16 +4,16 @@ let
-   # comments with variant added for update script
-   # ./update-zen.py zen
-   zenVariant = {
--    version = "5.18.16"; #zen
-+    version = "5.19.1"; #zen
-     suffix = "zen1"; #zen
--    sha256 = "016pkwjg6la2xkqrqyw6ragmpk4z6x4rqw8dbykx2l4fzb57w56g"; #zen
-+    sha256 = "1b906fa4hk56y5g1hx50kp395fakrphna4nnvy98vs8cxpcfyqi7"; #zen
-     isLqx = false;
+https://github.com/editorconfig/editorconfig-core-c/releases/tag/v0.12.2
+https://github.com/editorconfig/editorconfig-core-c/releases/tag/v0.12.3
+https://github.com/editorconfig/editorconfig-core-c/releases/tag/v0.12.4
+https://github.com/editorconfig/editorconfig-core-c/releases/tag/v0.12.5
+---
+ .../misc/editorconfig-core-c/default.nix      | 29 +++++++++++++++----
+ 1 file changed, 23 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/editorconfig-core-c/default.nix b/pkgs/development/tools/misc/editorconfig-core-c/default.nix
+index 893a1925dd71..f46e840276ff 100644
+--- a/pkgs/development/tools/misc/editorconfig-core-c/default.nix
++++ b/pkgs/development/tools/misc/editorconfig-core-c/default.nix
+@@ -1,22 +1,39 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pcre, doxygen }:
++{ lib, stdenv, fetchpatch, fetchFromGitHub, cmake, pcre2, doxygen }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "editorconfig-core-c";
+-  version = "0.12.1";
++  version = "0.12.5";
++
++  outputs = [ "out" "dev" ];
+ 
+   src = fetchFromGitHub {
+     owner = "editorconfig";
+     repo = "editorconfig-core-c";
+     rev = "v${version}";
+-    sha256 = "sha256-pFsbyqIt7okfaiOwlYN8EXm1SFlCUnsHVbOgyIZZlys=";
++    sha256 = "sha256-4p8bomeXtA+zJ3IvWW0UZixdMnjYWYu7yeA6JUwwRb8=";
+     fetchSubmodules = true;
    };
-   # ./update-zen.py lqx
-   lqxVariant = {
--    version = "5.18.16"; #lqx
--    suffix = "lqx2"; #lqx
--    sha256 = "1mmqsv6qbm6ndbcwnk50z6z2iffgkcrndf81s2ycqngb076hq969"; #lqx
-+    version = "5.18.17"; #lqx
-+    suffix = "lqx1"; #lqx
-+    sha256 = "1cf4ix9xx1yi781xsrkaxn673mzi98dxlccsfvky78gjchmc8d6p"; #lqx
-     isLqx = true;
-   };
-   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
+ 
+-  buildInputs = [ pcre ];
+-  nativeBuildInputs = [ cmake doxygen ];
++  patches = [
++    # Fox broken paths in pkg-config.
++    # https://github.com/editorconfig/editorconfig-core-c/pull/81
++    (fetchpatch {
++      url = "https://github.com/editorconfig/editorconfig-core-c/commit/e0ead79d3bb4179fe9bccd3e5598ed47cc0863a3.patch";
++      sha256 = "t/DiPVyyYoMwFpNG6sD+rLWHheFCbMaILXyey6inGdc=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    doxygen
++  ];
++
++  buildInputs = [
++    pcre2
++  ];
+ 
+   # Multiple doxygen can not generate man pages in the same base directory in
+-  # parallel: https://bugzilla.gnome.org/show_bug.cgi?id=791153
++  # parallel: https://github.com/doxygen/doxygen/issues/6293
+   enableParallelBuilding = false;
+ 
+   meta = with lib; {
