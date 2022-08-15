@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "cmoog" <cmoog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gjs: 1.72.1 -> 1.72.2
-Date: Mon, 15 Aug 2022 13:55:32 +0000
-Message-ID: <186522.c1215042164@nixpkgs.nixlore.dev>
-In-Reply-To: <186522@nixpkgs.nixlore.dev>
-References: <186522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: fix package layout and script patches
+Date: Mon, 15 Aug 2022 14:32:02 +0000
+Message-ID: <186325.rc945807779@nixpkgs.nixlore.dev>
+In-Reply-To: <186325.rc945643224@nixpkgs.nixlore.dev>
+References: <186325@nixpkgs.nixlore.dev> <186325.rc945643224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186522#issuecomment-1215042164
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186325#discussion_r945807779
+X-GitHub-Login: cmoog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-22.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+> @@ -224,21 +224,35 @@ stdenv.mkDerivation rec {
+> [...]
+> +    sed -i '2 i cd $RUNNER_ROOT' $out/lib/env.sh
+> +    sed -i '2 i cd '$out/ $out/lib/config.sh
+> +
+> +    # Set default value for RUNNER_ROOT
+> +    sed -i '2 i export RUNNER_ROOT="$\{RUNNER_ROOT:-$HOME/.github-runner}"' $out/lib/config.sh
+> +    sed -i '3 i mkdir -p $RUNNER_ROOT' $out/lib/config.sh
+> +    sed -i '2 i export RUNNER_ROOT="$\{RUNNER_ROOT:-$HOME/.github-runner}"' $out/lib/run.sh
+> +
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin staging-22.05
-git worktree add -d .worktree/backport-186522-to-staging-22.05 origin/staging-22.05
-cd .worktree/backport-186522-to-staging-22.05
-git checkout -b backport-186522-to-staging-22.05
-ancref=$(git merge-base 69f3e761d69f25d097f24e4a573a0b8aaf85c58c a1987d189bf91d1b192e76b9c7465adc1d484475)
-git cherry-pick -x $ancref..a1987d189bf91d1b192e76b9c7465adc1d484475
-```
+I agree that could be cleaner. What should we do about the root dir in `env.sh` then? It's called in `config.sh` before the dotnet package in invoked at all. We'd need to hardcode the runner root default in both places, which actually feels worse. For reference: https://github.com/actions/runner/blob/main/src/Misc/layoutroot/env.sh
