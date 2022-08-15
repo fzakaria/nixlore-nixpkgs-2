@@ -1,52 +1,32 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_meson:_0.63.0_=E2=86=92_0.63.1?=
-Date: Mon, 15 Aug 2022 12:40:15 +0000
-Message-ID: <186797.patch.9ff276a4be79@nixpkgs.nixlore.dev>
-In-Reply-To: <186797@nixpkgs.nixlore.dev>
-References: <186797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-wasi: init at 0.1.26
+Date: Mon, 15 Aug 2022 12:41:41 +0000
+Message-ID: <186725.c1214966803@nixpkgs.nixlore.dev>
+In-Reply-To: <186725@nixpkgs.nixlore.dev>
+References: <186725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186797/commits/9ff276a4be79cc3b123e3deafe6bef3957285fe6
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186725#issuecomment-1214966803
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mesonbuild/meson/compare/0.63.0...0.63.1
----
- .../tools/build-managers/meson/default.nix           | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+```
+  run pkg_config fail: "`\"pkg-config\" \"--libs\" \"--cflags\" \"openssl\"` did not exit successfully: exit status: 1\nerror: could not find system library 'openssl' required by the 'openssl-sys' crate\n\n--- stderr\nPackage openssl was not found in the pkg-config search path.\nPerhaps you should add the directory containing `openssl.pc'\nto the PKG_CONFIG_PATH environment variable\nNo package 'openssl' found\n"
 
-diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-index b28c3a64cc28..866fa303148a 100644
---- a/pkgs/development/tools/build-managers/meson/default.nix
-+++ b/pkgs/development/tools/build-managers/meson/default.nix
-@@ -10,11 +10,11 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "meson";
--  version = "0.63.0";
-+  version = "0.63.1";
- 
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-O1HUUXRMK8cYOFJOyNls1PjEeT1bjV0NCpyKT3yUzW8=";
-+    sha256 = "Bv4TKXIT1v8BIcXVqrJaVu+Tj/7FdBTtYIb9onLLZek=";
-   };
- 
-   patches = [
-@@ -23,14 +23,6 @@ python3.pkgs.buildPythonApplication rec {
-     # https://github.com/mesonbuild/meson/pull/6827
-     ./more-env-vars.patch
- 
--    # Use more binutils variables, so we don't have to define them in stdenv.
--    # pr has been merged
--    # https://github.com/mesonbuild/meson/pull/10640
--    (fetchpatch {
--      url = "https://github.com/mesonbuild/meson/commit/8a8ab9a8e0c2cefb6faa0734e52803c74790576c.patch";
--      sha256 = "sha256-BdBf1NB4SZLFyFRDzD0p//XUgUeAHpo6XXUtsHdCgKE=";
--    })
--
-     # Unlike libtool, vanilla Meson does not pass any information
-     # about the path library will be installed to to g-ir-scanner,
-     # breaking the GIR when path other than ${!outputLib}/lib is used.
+  --- stderr
+  thread 'main' panicked at '
+
+  Could not find directory of OpenSSL installation, and this `-sys` crate cannot
+  proceed without this knowledge. If OpenSSL is installed and this crate had
+  trouble finding it,  you can set the `OPENSSL_DIR` environment variable for the
+  compilation process.
+
+  Make sure you also have the development packages of openssl installed.
+  For example, `libssl-dev` on Ubuntu or `openssl-devel` on Fedora.
+
+  If you're in a situation where you think the directory *should* be found
+  automatically, please open a bug at https://github.com/sfackler/rust-openssl
+  and include information about your system as well as this message.
+  ```
