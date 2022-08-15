@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_zynaddsubfx:_3.0.5_=E2=86=92_3.0.6?=
-Date: Mon, 15 Aug 2022 16:04:07 +0000
-Message-ID: <185159.merged.1660579447@nixpkgs.nixlore.dev>
-In-Reply-To: <185159@nixpkgs.nixlore.dev>
-References: <185159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] silice: init at unstable-2022-08-05
+Date: Mon, 15 Aug 2022 16:22:02 +0000
+Message-ID: <185308.c1215288214@nixpkgs.nixlore.dev>
+In-Reply-To: <185308@nixpkgs.nixlore.dev>
+References: <185308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185159
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185308#issuecomment-1215288214
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 334ffa5d9780b91181160027bb19a9c907e182b2.
+LGTM but ofborg fails to build silice. @astro can you take a look at that?
