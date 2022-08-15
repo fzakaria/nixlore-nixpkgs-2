@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mozjpeg: 4.0.3 -> 4.1.1
-Date: Mon, 15 Aug 2022 11:57:35 +0000
-Message-ID: <186791.patch.1e00dcc8f03d@nixpkgs.nixlore.dev>
-In-Reply-To: <186791@nixpkgs.nixlore.dev>
-References: <186791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-team: fix build on aarch64-darwin
+Date: Mon, 15 Aug 2022 11:58:35 +0000
+Message-ID: <186701.c1214931786@nixpkgs.nixlore.dev>
+In-Reply-To: <186701@nixpkgs.nixlore.dev>
+References: <186701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186791/commits/1e00dcc8f03d18ceb5abda3380befa7efca74dad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186701#issuecomment-1214931786
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/mozjpeg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/mozjpeg/default.nix b/pkgs/applications/graphics/mozjpeg/default.nix
-index 0c1933ad6129..1a2e9a4449c8 100644
---- a/pkgs/applications/graphics/mozjpeg/default.nix
-+++ b/pkgs/applications/graphics/mozjpeg/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, cmake, pkg-config, libpng, zlib, nasm }:
+> I wonder if there's no way to pin the used go version? (it would build with go_1_17)
  
- stdenv.mkDerivation rec {
--  version = "4.0.3";
-+  version = "4.1.1";
-   pname = "mozjpeg";
- 
-   src = fetchFromGitHub {
-     owner = "mozilla";
-     repo = "mozjpeg";
-     rev = "v${version}";
--    sha256 = "1wb2ys0yjy6hgpb9qvzjxs7sb2zzs44p6xf7n026mx5nx85hjbyv";
-+    sha256 = "sha256-tHiuQeBWjyXxy5F8jadYz5qfF2S3snagnlCPjI1Cj18=";
-   };
- 
-   cmakeFlags = [ "-DENABLE_STATIC=NO" "-DPNG_SUPPORTED=TRUE" ]; # See https://github.com/mozilla/mozjpeg/issues/351
+go 1.17 is EOL and we'll be removing it as soon as is practical so this will need to be patched anyway or it will end up being marked as broken.
