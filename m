@@ -1,13 +1,13 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jabref: add GSettings schemas path
-Date: Mon, 15 Aug 2022 06:42:57 +0000
-Message-ID: <185019.rc945460352@nixpkgs.nixlore.dev>
-In-Reply-To: <185019.patch.b52596ca68a1@nixpkgs.nixlore.dev>
-References: <185019@nixpkgs.nixlore.dev> <185019.patch.b52596ca68a1@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 07:49:28 +0000
+Message-ID: <185019.rc945496527@nixpkgs.nixlore.dev>
+In-Reply-To: <185019.rc945460352@nixpkgs.nixlore.dev>
+References: <185019@nixpkgs.nixlore.dev> <185019.rc945460352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185019#discussion_r945460352
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185019#discussion_r945496527
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >        --set JAVA_HOME "${jdk}" \
 > +      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
 
-I am sorry, I am confused by this. Isn't the value of the variable `GSETTINGS_SCHEMAS_PATH` evaluated by bash at this point? Where is this value coming from?
+It's set by glib hook.
+
+https://github.com/NixOS/nixpkgs/blob/eb642f80f9aecc19312909e08601a3c2020b5ce2/pkgs/development/libraries/glib/setup-hook.sh#L24
