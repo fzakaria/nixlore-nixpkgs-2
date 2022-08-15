@@ -1,15 +1,20 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mautrix: 0.17.3 -> 0.17.8
-Date: Mon, 15 Aug 2022 09:24:06 +0000
-Message-ID: <186746.c1214810539@nixpkgs.nixlore.dev>
-In-Reply-To: <186746@nixpkgs.nixlore.dev>
-References: <186746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] minetest: 5.5.1 -> 5.6.0
+Date: Mon, 15 Aug 2022 09:24:48 +0000
+Message-ID: <186770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186746#issuecomment-1214810539
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186770
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.17.5 has been released: https://github.com/mautrix/python/releases/tag/v0.17.5
+Bot-based backport to `release-22.05`, triggered by a label in #186160.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186770
+base-commit: 5cc1c4438ae75888aa5f80ba125273f07ec07b76
