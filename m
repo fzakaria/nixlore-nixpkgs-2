@@ -1,27 +1,19 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onnxruntime: init at 1.12.1 (resurrected)
-Date: Mon, 15 Aug 2022 08:14:21 +0000
-Message-ID: <186643.rc945512088@nixpkgs.nixlore.dev>
-In-Reply-To: <186643.rc945329470@nixpkgs.nixlore.dev>
-References: <186643@nixpkgs.nixlore.dev> <186643.rc945329470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remove Nix language syntax summary
+Date: Mon, 15 Aug 2022 08:27:03 +0000
+Message-ID: <186764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186643#discussion_r945512088
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186764
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +, nlohmann_json
-> +, boost
-> +, oneDNN
-> +, gtest
-> +}:
-> +
-> +let
-> +  abseil = fetchurl {
+this belongs to the Nix package manager manual.
 
-Done
+depends on https://github.com/NixOS/nix/pull/6906
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186764
+base-commit: 441dc5d512153039f19ef198e662e4f3dbb9fd65
