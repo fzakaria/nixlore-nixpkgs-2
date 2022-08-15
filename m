@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fnott: 1.2.1 -> 1.3.0
-Date: Mon, 15 Aug 2022 00:01:12 +0000
-Message-ID: <185925.merged.1660521672@nixpkgs.nixlore.dev>
-In-Reply-To: <185925@nixpkgs.nixlore.dev>
-References: <185925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcr: fix build on darwin
+Date: Mon, 15 Aug 2022 00:10:53 +0000
+Message-ID: <185707.c1214480851@nixpkgs.nixlore.dev>
+In-Reply-To: <185707@nixpkgs.nixlore.dev>
+References: <185707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185925
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185707#issuecomment-1214480851
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86c285a35362f5d5191618bce53a4dcbb53dcf5a.
+@smancill Fixed. The .so extension was hardcoded in `meson_post_install.py`, which will be removed anyway in GCR 4.
