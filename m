@@ -1,39 +1,22 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "mofrim" <mofrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] safeeyes: add xprop runtime dependency
-Date: Mon, 15 Aug 2022 16:24:50 +0000
-Message-ID: <186811.patch.60a198228e5e@nixpkgs.nixlore.dev>
-In-Reply-To: <186811@nixpkgs.nixlore.dev>
-References: <186811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.nbclassic: fix build failure due to nodejs deps
+Date: Mon, 15 Aug 2022 16:28:53 +0000
+Message-ID: <186703.rc945925737@nixpkgs.nixlore.dev>
+In-Reply-To: <186703.rc945564756@nixpkgs.nixlore.dev>
+References: <186703@nixpkgs.nixlore.dev> <186703.rc945564756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186811/commits/60a198228e5e859bf07c1fb4da6beee36c110e8c
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186703#discussion_r945925737
+X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/safeeyes/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/nbclassic/default.nix b/pkgs/development/python-modules/nbclassic/default.nix
+> @@ -14,23 +14,13 @@ buildPythonPackage rec {
+>    version = "0.4.3";
+>    disabled = pythonOlder "3.6";
+>  
+> -  # tests only on github
 
-diff --git a/pkgs/applications/misc/safeeyes/default.nix b/pkgs/applications/misc/safeeyes/default.nix
-index 3740946db85d..d3d875a5b401 100644
---- a/pkgs/applications/misc/safeeyes/default.nix
-+++ b/pkgs/applications/misc/safeeyes/default.nix
-@@ -8,6 +8,7 @@
- , wlrctl
- , gtk3
- , xprintidle
-+, xprop
- , wrapGAppsHook
- , babel
- , psutil
-@@ -58,7 +59,7 @@ buildPythonApplication rec {
-   preFixup = ''
-     makeWrapperArgs+=(
-       "''${gappsWrapperArgs[@]}"
--      --prefix PATH : ${lib.makeBinPath [ alsa-utils wlrctl xprintidle ]}
-+      --prefix PATH : ${lib.makeBinPath [ alsa-utils wlrctl xprintidle xprop ]}
-     )
-   '';
- 
+yes there are now tests on pypi
