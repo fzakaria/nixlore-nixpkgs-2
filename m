@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binbloom: init at 2.0
-Date: Mon, 15 Aug 2022 02:35:50 +0000
-Message-ID: <176521.merged.1660530950@nixpkgs.nixlore.dev>
-In-Reply-To: <176521@nixpkgs.nixlore.dev>
-References: <176521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pinentry-mac: 0.9.4 -> 1.1.1.1
+Date: Mon, 15 Aug 2022 12:45:59 +0000
+Message-ID: <176203.c1214970117@nixpkgs.nixlore.dev>
+In-Reply-To: <176203@nixpkgs.nixlore.dev>
+References: <176203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176521
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176203#issuecomment-1214970117
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebf9bc0d5820ef999342d148176e89bf1351fdf2.
+@ofborg build pinentry_mac
