@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioccheck: fix build
-Date: Mon, 15 Aug 2022 17:17:55 +0000
-Message-ID: <186776.c1215421802@nixpkgs.nixlore.dev>
-In-Reply-To: <186776@nixpkgs.nixlore.dev>
-References: <186776@nixpkgs.nixlore.dev>
+Subject: Re: yarn2nix creates derivations with broken symlinks among their contents
+Date: Mon, 15 Aug 2022 17:17:59 +0000
+Message-ID: <186812.c1215421958@nixpkgs.nixlore.dev>
+In-Reply-To: <186812@nixpkgs.nixlore.dev>
+References: <186812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186776#issuecomment-1215421802
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186812#issuecomment-1215421958
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186776` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+BTW, in one case where this was causing build breakage, I worked around it with:
 
-  1 package built:
-
-- ioccheck
+```nix
+{ # added for correct github syntax highlighting context
+postConfigure = ''
+  find . -xtype l -delete
+  if [[ $pname = */* ]]; then
+    extraTraverse=../
+  fi
+  ln -sfT ''${extraTraverse:-}../deps/$pname node_modules/$pname
+'';
+}
+```
