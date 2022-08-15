@@ -1,15 +1,29 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipectl: 0.3.0 -> 0.4.1
-Date: Mon, 15 Aug 2022 04:44:08 +0000
-Message-ID: <185772.merged.1660538648@nixpkgs.nixlore.dev>
-In-Reply-To: <185772@nixpkgs.nixlore.dev>
-References: <185772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcr: fix build on darwin
+Date: Mon, 15 Aug 2022 04:50:33 +0000
+Message-ID: <185707.c1214616980@nixpkgs.nixlore.dev>
+In-Reply-To: <185707@nixpkgs.nixlore.dev>
+References: <185707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185772
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185707#issuecomment-1214616980
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6737d2cfc8987d3b01c2fde5189d3313ef2248e9.
+Result of `nixpkgs-review pr 185707` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages marked as broken and skipped:
+
+- almanah
+- gnome-recipes
+- gnome.nautilus-python
+- mojave-gtk-theme
+- surf
+- vimix-gtk-themes
+- whitesur-gtk-theme
+
+  1 package built:
+
+- gcr
