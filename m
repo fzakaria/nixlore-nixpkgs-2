@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.iminuit: 2.13.0 -> 2.15.2
-Date: Mon, 15 Aug 2022 02:47:22 +0000
-Message-ID: <186740.patch.2ce3a593cfce@nixpkgs.nixlore.dev>
-In-Reply-To: <186740@nixpkgs.nixlore.dev>
-References: <186740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hysteria: 1.1.0 -> 1.2.0
+Date: Mon, 15 Aug 2022 02:47:48 +0000
+Message-ID: <186673.c1214555907@nixpkgs.nixlore.dev>
+In-Reply-To: <186673@nixpkgs.nixlore.dev>
+References: <186673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186740/commits/2ce3a593cfce8c16dc3ced284f2e70773041f3c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186673#issuecomment-1214555907
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/iminuit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/iminuit/default.nix b/pkgs/development/python-modules/iminuit/default.nix
-index f0b744bfbcaf..386bd1961208 100644
---- a/pkgs/development/python-modules/iminuit/default.nix
-+++ b/pkgs/development/python-modules/iminuit/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "iminuit";
--  version = "2.13.0";
-+  version = "2.15.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-40eFwqLArqb/hmcv6BuAoErJ1Cp57YJJYw8lKaj2oPo=";
-+    hash = "sha256-YKx9L+lAXJIGZ1IpJz9AFhHT9d+iKUJUFkbEYltZ8eo=";
-   };
- 
-   nativeBuildInputs = [
+How do you use this package if there is no attribute `hysteria` to build?
