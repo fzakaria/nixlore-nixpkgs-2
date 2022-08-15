@@ -1,15 +1,15 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] quarto: init at 1.1.189
-Date: Mon, 15 Aug 2022 05:42:38 +0000
-Message-ID: <186697.r1072244618@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 05:43:19 +0000
+Message-ID: <186697.c1214640310@nixpkgs.nixlore.dev>
 In-Reply-To: <186697@nixpkgs.nixlore.dev>
 References: <186697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#pullrequestreview-1072244618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#issuecomment-1214640310
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Do we really need to download precompiled binaries instead of building from source? What's the problem?
