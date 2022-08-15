@@ -1,15 +1,15 @@
-From: "toraritte" <toraritte@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: links from manuals to source code
-Date: Mon, 15 Aug 2022 13:27:53 +0000
-Message-ID: <184982.c1215015079@nixpkgs.nixlore.dev>
-In-Reply-To: <184982@nixpkgs.nixlore.dev>
-References: <184982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: statically link spdlog
+Date: Mon, 15 Aug 2022 16:54:06 +0000
+Message-ID: <185016.c1215365153@nixpkgs.nixlore.dev>
+In-Reply-To: <185016@nixpkgs.nixlore.dev>
+References: <185016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184982#issuecomment-1215015079
-X-GitHub-Login: toraritte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185016#issuecomment-1215365153
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for correcting my assumptions regarding haddock and for linking nixdoc because I missed it so far!
+I'm going to go ahead and merge this to fix the regression when using MangoHud in proton games.
