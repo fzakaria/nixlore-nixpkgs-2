@@ -1,17 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] armcord: init at 3.0.7
-Date: Mon, 15 Aug 2022 20:17:51 +0000
-Message-ID: <185749.r1073154868@nixpkgs.nixlore.dev>
-In-Reply-To: <185749@nixpkgs.nixlore.dev>
-References: <185749@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 20:42:36 +0000
+Message-ID: <185749.rc946108492@nixpkgs.nixlore.dev>
+In-Reply-To: <185749.rc946089472@nixpkgs.nixlore.dev>
+References: <185749@nixpkgs.nixlore.dev> <185749.rc946089472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185749#pullrequestreview-1073154868
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185749#discussion_r946108492
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/instant-messengers/armcord/default.nix b/pkgs/applications/networking/instant-messengers/armcord/default.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +, nss
+> +, pango
+> +, systemd
+> +, xdg-utils
+> +, xorg
+> +}:
+> +
+> +with lib;
 
-Mostly looks good, some small comments still
+Done.
