@@ -1,19 +1,20 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compiler-rt: build builtins on darwin
-Date: Mon, 15 Aug 2022 18:54:22 +0000
-Message-ID: <186575.r1073063246@nixpkgs.nixlore.dev>
-In-Reply-To: <186575@nixpkgs.nixlore.dev>
-References: <186575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.limnoria: 2022.6.23 -> 2022.8.7
+Date: Mon, 15 Aug 2022 18:55:45 +0000
+Message-ID: <186744.c1215611524@nixpkgs.nixlore.dev>
+In-Reply-To: <186744@nixpkgs.nixlore.dev>
+References: <186744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186575#pullrequestreview-1073063246
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186744#issuecomment-1215611524
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 186744` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-should be good to go to staging ; make sure to follow status of staging since sometimes these kind of stdenv changes can cause unforeseen consequences
+  2 packages built:
 
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+- python310Packages.limnoria
+- python39Packages.limnoria
