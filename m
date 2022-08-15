@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] pantheon.elementary-terminal: 6.0.2 -> 6.1.0
-Date: Mon, 15 Aug 2022 01:05:16 +0000
-Message-ID: <186374.merged.1660525516@nixpkgs.nixlore.dev>
-In-Reply-To: <186374@nixpkgs.nixlore.dev>
-References: <186374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgloader: 3.6.6 -> 3.6.7
+Date: Mon, 15 Aug 2022 01:50:44 +0000
+Message-ID: <186487.merged.1660528244@nixpkgs.nixlore.dev>
+In-Reply-To: <186487@nixpkgs.nixlore.dev>
+References: <186487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186374
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186487
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as cfabaa15e98b54dc0e9bacbecb19ee850fdba240.
+Merged into master as 333e4f324903e2e5ca460609a5136b8d3463bf85.
