@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Fixes for cross-compilation
-Date: Mon, 15 Aug 2022 12:57:43 +0000
-Message-ID: <186564.rc945698164@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 12:57:49 +0000
+Message-ID: <186564.rc945698403@nixpkgs.nixlore.dev>
 In-Reply-To: <186564.patch.c6568adb0051@nixpkgs.nixlore.dev>
 References: <186564@nixpkgs.nixlore.dev> <186564.patch.c6568adb0051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186564#discussion_r945698164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186564#discussion_r945698403
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +20,9 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ makeWrapper ];
 >    buildInputs =
 >    [boost] ++
+> -  (with perlPackages; [ perl makeWrapper which
+> +  (with perlPackages; [ perl which
 
 ```suggestion
-  buildInputs = [ 
-    boost
-  ] ++
+  (with perlPackages; [ perl
 ```
