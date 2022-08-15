@@ -1,30 +1,28 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
-Date: Sun, 14 Aug 2022 15:38:41 +0000
-Message-ID: <176025.rc945307642@nixpkgs.nixlore.dev>
-In-Reply-To: <176025.patch.aa82e13c8f27@nixpkgs.nixlore.dev>
-References: <176025@nixpkgs.nixlore.dev> <176025.patch.aa82e13c8f27@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] stdenv: support opt-in __structuredAttrs
+Date: Mon, 15 Aug 2022 12:49:45 +0000
+Message-ID: <175649.rc945689966@nixpkgs.nixlore.dev>
+In-Reply-To: <175649.patch.734d7df2351a@nixpkgs.nixlore.dev>
+References: <175649@nixpkgs.nixlore.dev> <175649.patch.734d7df2351a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176025#discussion_r945307642
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#discussion_r945689966
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mautrix-whatsapp.nix b/nixos/modules/services/misc/mautrix-whatsapp.nix
-> @@ -0,0 +1,137 @@
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -154,8 +154,15 @@ let
 > [...]
-> +        Look <link xlink:href="https://github.com/tulir/mautrix-whatsapp/wiki/Bridge-setup">here</link> for documentation.
-> +      '';
-> +      default = {
-> +        homeserver = {
-> +          domain = config.services.matrix-synapse.settings.server_name;
-> +        };
-> +        appservice = rec {
-> +          address = http://localhost:29318;
+> +# but for anything complex, be prepared to debug if enabling.
+> +, __structuredAttrs ? false
+> +
+> +, env ? { }
+> +
+>  , ... } @ attrs:
+>  
+> +
 
 ```suggestion
-          address = "http://localhost:29318";
 ```
-I'm pretty sure URLs should be quoted now.
