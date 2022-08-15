@@ -1,27 +1,27 @@
-From: "neverupdate" <neverupdate@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feather-wallet: init at 2.1.0
-Date: Sun, 14 Aug 2022 23:54:28 +0000
-Message-ID: <186382.rc945359906@nixpkgs.nixlore.dev>
-In-Reply-To: <186382.rc945278762@nixpkgs.nixlore.dev>
-References: <186382@nixpkgs.nixlore.dev> <186382.rc945278762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp: add SDL and headless
+Date: Mon, 15 Aug 2022 00:24:47 +0000
+Message-ID: <186441.rc945363871@nixpkgs.nixlore.dev>
+In-Reply-To: <186441.patch.a3cdf49dbf54@nixpkgs.nixlore.dev>
+References: <186441@nixpkgs.nixlore.dev> <186441.patch.a3cdf49dbf54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186382#discussion_r945359906
-X-GitHub-Login: neverupdate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186441#discussion_r945363871
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/feather-wallet/default.nix b/pkgs/applications/blockchains/feather-wallet/default.nix
-> @@ -0,0 +1,84 @@
+> diff --git a/pkgs/applications/emulators/ppsspp/default.nix b/pkgs/applications/emulators/ppsspp/default.nix
+> @@ -3,76 +3,119 @@
 > [...]
-> +    randomx libgcrypt libgpg-error
-> +    boost libunwind libsodium pcsclite
-> +    zeromq hidapi rapidjson qrencode zbar expat
-> +    libusb1 protobuf libzip git
-> +  ];
+> +    })];
 > +
-> +  patches = [
-> +    ./config_fix.patch
+> +    installPhase = ''
+> +      runHook preInstall
+> +      mkdir -p $out/share/{applications,ppsspp}
+> +    '' + (if enableQt then ''
+> +      install -Dm555 PPSSPPQt $out/bin/ppsspp
+> +      wrapProgram $out/bin/ppsspp \
 
-Comments added.
+What are the parameters of this wrapping?
