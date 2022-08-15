@@ -1,15 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/spice-webdavd: init
-Date: Mon, 15 Aug 2022 10:28:30 +0000
-Message-ID: <186536.c1214865571@nixpkgs.nixlore.dev>
-In-Reply-To: <186536@nixpkgs.nixlore.dev>
-References: <186536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: add application actions to .desktop file
+Date: Mon, 15 Aug 2022 10:50:39 +0000
+Message-ID: <186498.c1214880881@nixpkgs.nixlore.dev>
+In-Reply-To: <186498@nixpkgs.nixlore.dev>
+References: <186498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186536#issuecomment-1214865571
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186498#issuecomment-1214880881
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Code looks good now but I want to test it and I'm not sure how. Write a NixOS test preferably or instructions?
+Diff looks good to me. However, it got me wondering, the Arch package and Chromium (even on NixOS) have a lot of translations in the desktop file, whereas our Firefox doesn't. Is this something that could be easily added?
