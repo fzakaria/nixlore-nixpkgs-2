@@ -1,15 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Cinnamon updates 2022-08-15
-Date: Mon, 15 Aug 2022 13:22:51 +0000
-Message-ID: <186742.merged.1660569771@nixpkgs.nixlore.dev>
-In-Reply-To: <186742@nixpkgs.nixlore.dev>
-References: <186742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.nbclassic: fix build failure due to nodejs deps
+Date: Mon, 15 Aug 2022 13:30:33 +0000
+Message-ID: <186703.rc945738360@nixpkgs.nixlore.dev>
+In-Reply-To: <186703.rc945564877@nixpkgs.nixlore.dev>
+References: <186703@nixpkgs.nixlore.dev> <186703.rc945564877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186742
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186703#discussion_r945738360
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50c0564bc85778611e797e7d6b10cbf18a5aaacf.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6053,6 +6053,8 @@ in {
+>  
+>    notebook = callPackage ../development/python-modules/notebook { };
+>  
+> +  notebook_shim = callPackage ../development/python-modules/notebook_shim { };
+
+I am curious about the rule to name the attribute. I was under the impression that the same name used by `pip install` should be used as attribute (in this case `notebook_shim`).
