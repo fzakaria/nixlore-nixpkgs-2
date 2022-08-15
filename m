@@ -1,15 +1,31 @@
-From: "lorenz" <lorenz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_upower:_0.99.17_=E2=86=92_0.99.19?=
-Date: Sun, 14 Aug 2022 20:13:24 +0000
-Message-ID: <177033.c1214441573@nixpkgs.nixlore.dev>
-In-Reply-To: <177033@nixpkgs.nixlore.dev>
-References: <177033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darkplaces: init at unstable-2022-05-10
+Date: Mon, 15 Aug 2022 12:04:08 +0000
+Message-ID: <176955.rc945660029@nixpkgs.nixlore.dev>
+In-Reply-To: <176955.patch.7b25ce4f793a@nixpkgs.nixlore.dev>
+References: <176955@nixpkgs.nixlore.dev> <176955.patch.7b25ce4f793a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177033#issuecomment-1214441573
-X-GitHub-Login: lorenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176955#discussion_r945660029
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we backport this to 22.05? In 0.99.18 there is an important change regarding upower's polling behavior which fixes an up to 120 second delay displaying the correct battery state. Risk should be low as the API hasn't changed and we don't need to pull in the big refactor in 1.90.
+> diff --git a/pkgs/games/darkplaces/default.nix b/pkgs/games/darkplaces/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +, libjpeg
+> +, SDL2
+> +, libvorbis
+> +}:
+> +stdenv.mkDerivation rec {
+> +  name = "darkplaces";
+> +  version = "unstable-2022-05-10";
+> +  src = fetchFromGitHub {
+
+```suggestion
+  version = "unstable-2022-05-10";
+
+  src = fetchFromGitHub {
+```
