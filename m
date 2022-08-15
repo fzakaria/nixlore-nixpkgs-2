@@ -1,40 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "k-u-bux" <k-u-bux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aiohomekit: 1.2.10 -> 1.2.11
-Date: Mon, 15 Aug 2022 17:31:54 +0000
-Message-ID: <186822.patch.d80390762875@nixpkgs.nixlore.dev>
-In-Reply-To: <186822@nixpkgs.nixlore.dev>
-References: <186822@nixpkgs.nixlore.dev>
+Subject: Macaulay2
+Date: Mon, 15 Aug 2022 17:32:05 +0000
+Message-ID: <186823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186822/commits/d8039076287525f47d8b4ec4105d2fd363badfc7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186823
+X-GitHub-Login: k-u-bux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiohomekit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
-index 473e87e0cf79..bd223d437dd9 100644
---- a/pkgs/development/python-modules/aiohomekit/default.nix
-+++ b/pkgs/development/python-modules/aiohomekit/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiohomekit";
--  version = "1.2.10";
-+  version = "1.2.11";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "Jc2k";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-JJaBspM1s8n+eZfRQQfX8EY2uBWdy23403AmCXbZ1Uw=";
-+    hash = "sha256-A/exf2XTlogowdeFLmxO/P7JeGIE8CDsOX9tR0HOXws=";
-   };
- 
-   nativeBuildInputs = [
+From Wikipedia: Macaulay2 is a free computer algebra system created by Daniel Grayson (from the University of Illinois at Urbana–Champaign) and Michael Stillman (from Cornell University) for computation in commutative algebra and algebraic geometry. 
+
+
+**Metadata**
+
+* homepage URL: https://faculty.math.illinois.edu/Macaulay2/
+* source URL: https://github.com/Macaulay2/M2
+* license: gpl2+ (source) or gpl3 (binary distributions)
+* platforms: FreeBSD, Linux, MacOSX (according to their website)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/186823
