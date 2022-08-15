@@ -1,15 +1,27 @@
-From: "sandangel" <sandangel@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 17.1.4-51567 -> 18.0.0-53049
-Date: Mon, 15 Aug 2022 05:56:32 +0000
-Message-ID: <186121.c1214645695@nixpkgs.nixlore.dev>
-In-Reply-To: <186121@nixpkgs.nixlore.dev>
-References: <186121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yabai: 3.3.10 -> 4.0.1
+Date: Mon, 15 Aug 2022 05:59:23 +0000
+Message-ID: <186108.rc945443030@nixpkgs.nixlore.dev>
+In-Reply-To: <186108.patch.4132b7e11874@nixpkgs.nixlore.dev>
+References: <186108@nixpkgs.nixlore.dev> <186108.patch.4132b7e11874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186121#issuecomment-1214645695
-X-GitHub-Login: sandangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186108#discussion_r945443030
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-let me investigate on my side a bit
+> diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
+> @@ -20,6 +24,20 @@ stdenv.mkDerivation rec {
+> [...]
+> +           head -n 1 | awk -F"*" '{print$2}' |
+> +           sed -e 's/^ *//' |
+> +           sed 's/Label: //g' |
+> +           tr -d '\n')
+> +    softwareupdate -i "$PROD" --verbose
+> +    /usr/bin/make install
+> +  '';
+> +
+
+You cannot force a software update in the user's macOS system. It's completely unreasonable that `nix-build` modifies system files.
