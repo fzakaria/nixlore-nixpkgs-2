@@ -1,80 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python310Packages.aqipy-atmotech: init at 0.1.5
-Date: Mon, 15 Aug 2022 09:48:17 +0000
-Message-ID: <186774.patch.0167b05d6386@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] tflint: 0.39.2 -> 0.39.3
+Date: Mon, 15 Aug 2022 09:48:18 +0000
+Message-ID: <186774.patch.e8529ae84a18@nixpkgs.nixlore.dev>
 In-Reply-To: <186774@nixpkgs.nixlore.dev>
 References: <186774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186774/commits/0167b05d6386747b3d9a8de7308e42934928eec1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186774/commits/e8529ae84a1825a0679bd785429e60bd5932c43f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aqipy-atmotech/default.nix | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/aqipy-atmotech/default.nix
+ pkgs/development/tools/analysis/tflint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aqipy-atmotech/default.nix b/pkgs/development/python-modules/aqipy-atmotech/default.nix
-new file mode 100644
-index 000000000000..fdecad826c12
---- /dev/null
-+++ b/pkgs/development/python-modules/aqipy-atmotech/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aqipy-atmotech";
-+  version = "0.1.5";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "atmotube";
-+    repo = "aqipy";
-+    rev = version;
-+    hash = "sha256-tqHhfJmtVFUSO57Cid9y3LK4pOoG7ROtwDT2hY5IE1Y=";
-+  };
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "'pytest-runner'" ""
-+  '';
-+
-+  pythonImportsCheck = [
-+    "aqipy"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library for AQI calculation";
-+    homepage = "https://github.com/atmotube/aqipy";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 53898c7420d6..bc7d2d2bfe1d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -633,6 +633,8 @@ in {
+diff --git a/pkgs/development/tools/analysis/tflint/default.nix b/pkgs/development/tools/analysis/tflint/default.nix
+index 00cc3c1234da..3dae56b4cdeb 100644
+--- a/pkgs/development/tools/analysis/tflint/default.nix
++++ b/pkgs/development/tools/analysis/tflint/default.nix
+@@ -2,13 +2,13 @@
  
-   apycula = callPackage ../development/python-modules/apycula { };
+ buildGoModule rec {
+   pname = "tflint";
+-  version = "0.39.2";
++  version = "0.39.3";
  
-+  aqipy-atmotech = callPackage ../development/python-modules/aqipy-atmotech { };
-+
-   aqualogic = callPackage ../development/python-modules/aqualogic { };
+   src = fetchFromGitHub {
+     owner = "terraform-linters";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-TOI3rkh6v0Ewo+gPo8N7at1orbSTjQkEZKA6sYDv0u8=";
++    sha256 = "sha256-AjNWVo81oYvlrfKERJhIXsv/WPpusuqVd1nvvsAgbbE=";
+   };
  
-   arabic-reshaper = callPackage ../development/python-modules/arabic-reshaper { };
+   vendorSha256 = "sha256-6sk1bFuSCrKt9uMrrwOpX/SBZrjFvtqVPFylbRNHpz4=";
