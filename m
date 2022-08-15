@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django_3: use sha256 instead of hash
-Date: Mon, 15 Aug 2022 19:30:27 +0000
-Message-ID: <186814.closed.1660591827@nixpkgs.nixlore.dev>
-In-Reply-To: <186814@nixpkgs.nixlore.dev>
-References: <186814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozjpeg: 4.0.3 -> 4.1.1
+Date: Mon, 15 Aug 2022 19:30:35 +0000
+Message-ID: <186791.merged.1660591835@nixpkgs.nixlore.dev>
+In-Reply-To: <186791@nixpkgs.nixlore.dev>
+References: <186791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186814
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186791
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7ef71b9096780cce9354148aa03e91893784cb19.
