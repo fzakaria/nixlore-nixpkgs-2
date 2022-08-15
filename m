@@ -1,27 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] didyoumean: 1.1.0 -> 1.1.3
-Date: Mon, 15 Aug 2022 21:49:57 +0000
-Message-ID: <186557.rc946157768@nixpkgs.nixlore.dev>
-In-Reply-To: <186557.rc946081553@nixpkgs.nixlore.dev>
-References: <186557@nixpkgs.nixlore.dev> <186557.rc946081553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stim: init at 1.9.0
+Date: Mon, 15 Aug 2022 21:51:48 +0000
+Message-ID: <186671.r1073261146@nixpkgs.nixlore.dev>
+In-Reply-To: <186671@nixpkgs.nixlore.dev>
+References: <186671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186557#discussion_r946157768
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186671#pullrequestreview-1073261146
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/didyoumean/default.nix b/pkgs/tools/misc/didyoumean/default.nix
-> @@ -2,32 +2,54 @@
-> [...]
-> +  postInstall = ''
-> +    installManPage man/dym.1
-> +    installShellCompletion completions/dym.{bash,fish}
-> +    installShellCompletion --zsh completions/_dym
-> +  '';
-> +
-> +  # Clipboard doesn't exist in test environment
-> +  doCheck = false;
+Approved.
 
-There is only _one_ test in the project.
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
