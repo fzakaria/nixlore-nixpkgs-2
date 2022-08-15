@@ -1,12 +1,12 @@
 From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jabref: add GSettings schemas path
-Date: Mon, 15 Aug 2022 07:54:42 +0000
-Message-ID: <185019.rc945499966@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 08:02:57 +0000
+Message-ID: <185019.rc945505166@nixpkgs.nixlore.dev>
 In-Reply-To: <185019.rc945460352@nixpkgs.nixlore.dev>
 References: <185019@nixpkgs.nixlore.dev> <185019.rc945460352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185019#discussion_r945499966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185019#discussion_r945505166
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        --set JAVA_HOME "${jdk}" \
 > +      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
 
-Good point. I'll have a test.
+Glib is not enough. GTK3 is required.
