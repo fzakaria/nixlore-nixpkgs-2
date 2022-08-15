@@ -1,27 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] default-crate-overrides.nix: add libevdev for evdev-rs
-Date: Mon, 15 Aug 2022 04:22:29 +0000
-Message-ID: <186748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] default-crate-overrides.nix: add libevdev for evdev-rs
+Date: Mon, 15 Aug 2022 04:22:30 +0000
+Message-ID: <186748.patch.58e5bd56d67b@nixpkgs.nixlore.dev>
+In-Reply-To: <186748@nixpkgs.nixlore.dev>
+References: <186748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186748/commits/58e5bd56d67b46208a6eef2539bb000b7a146580
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This commit teaches `pkgs/build-support/rust/default-crate-overrides.nix` that `evdev-rs` needs `libevdev`.
-
-With this PR applied I was able to use `crate2nix` to build a project that had a dependency on `evdev-rs`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186748
-base-commit: 38dd05d2ec8f35bb1961d54444850d1de7a6b772
+ pkgs/build-support/rust/default-crate-overrides.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
+index 9f88e8a067bc..f6383af44e82 100644
+--- a/pkgs/build-support/rust/default-crate-overrides.nix
++++ b/pkgs/build-support/rust/default-crate-overrides.nix
+@@ -27,6 +27,7 @@
+ , freetype
+ , rdkafka
+ , udev
++, libevdev
+ , ...
+ }:
+ 
+@@ -65,6 +66,12 @@ in
+     buildInputs = [ dbus ];
+   };
+ 
++  evdev-sys = attrs: {
++    LIBGIT2_SYS_USE_PKG_CONFIG = true;
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = [ libevdev ];
++  };
++
+   expat-sys = attrs: {
+     nativeBuildInputs = [ cmake ];
+   };
