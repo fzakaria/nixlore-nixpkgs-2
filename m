@@ -1,45 +1,66 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bossa-arduino: init at 1.9.1-arduino2
-Date: Mon, 15 Aug 2022 07:36:39 +0000
-Message-ID: <186759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bossa: 1.8 -> 1.9.1
+Date: Mon, 15 Aug 2022 07:36:40 +0000
+Message-ID: <186759.patch.cfe77e5de2c4@nixpkgs.nixlore.dev>
+In-Reply-To: <186759@nixpkgs.nixlore.dev>
+References: <186759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186759/commits/cfe77e5de2c4ef23ff18116d99172c72f77988a5
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Introducing Arduino's fork of the BOSSA flashing utility for flashing Arduino chips. It's what Arduino uses in its IDE and CLI utility.
-
-I've tested in in practice in the following repository: https://github.com/ners/hello-arduino
-
-I've also updated the vanilla BOSSA package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186759
-base-commit: cb3285613f40126b3ba9b8ba92333f98e9fc46de
+ .../embedded/bossa/bossa-no-applet-build.patch   | 16 ----------------
+ pkgs/development/embedded/bossa/default.nix      |  6 ++----
+ 2 files changed, 2 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/development/embedded/bossa/bossa-no-applet-build.patch
+
+diff --git a/pkgs/development/embedded/bossa/bossa-no-applet-build.patch b/pkgs/development/embedded/bossa/bossa-no-applet-build.patch
+deleted file mode 100644
+index 4284245f485d..000000000000
+--- a/pkgs/development/embedded/bossa/bossa-no-applet-build.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/Makefile b/Makefile
+-index cc8882e..97b11ee 100644
+---- a/Makefile
+-+++ b/Makefile
+-@@ -184,11 +184,6 @@ $(foreach src,$(COMMON_SRCS),$(eval $(call common_obj,$(src))))
+- # Applet rules
+- #
+- define applet_obj
+--$(SRCDIR)/$(1:%.asm=%.cpp): $(SRCDIR)/$(1)
+--	@echo APPLET $(1:%.asm=%)
+--	$$(Q)$$(ARMAS) -o $$(@:%.o=%.obj) $$<
+--	$$(Q)$$(ARMOBJCOPY) -O binary $$(@:%.o=%.obj) $$(@:%.o=%.bin)
+--	$$(Q)appletgen $(1:%.asm=%) $(SRCDIR) $(OBJDIR)
+- $(OBJDIR)/$(1:%.asm=%.o): $(SRCDIR)/$(1:%.asm=%.cpp)
+- 	@echo CPP APPLET $$<
+- 	$$(Q)$$(CXX) $$(COMMON_CXXFLAGS) -c -o $$(@) $$(<:%.asm=%.cpp)
+diff --git a/pkgs/development/embedded/bossa/default.nix b/pkgs/development/embedded/bossa/default.nix
+index fbb1b4c1fd40..f3d6cd6a6d89 100644
+--- a/pkgs/development/embedded/bossa/default.nix
++++ b/pkgs/development/embedded/bossa/default.nix
+@@ -15,17 +15,15 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "bossa";
+-  version = "1.8";
++  version = "1.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "shumatech";
+     repo = "BOSSA";
+     rev = version;
+-    sha256 = "sha256-dZeBy63OzIaLUfAg6awnk83FtLKVxPoYAYs5t7BBM6Y=";
++    sha256 = "sha256-8M3MU/+Y1L6SaQ1yoC9Z27A/gGruZdopLnL1z7h7YJw=";
+   };
+ 
+-  patches = [ ./bossa-no-applet-build.patch ];
+-
+   nativeBuildInputs = [ bin2c ];
+   buildInputs = [ wxGTK libX11 readline ];
+ 
