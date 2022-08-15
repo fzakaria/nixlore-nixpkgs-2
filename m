@@ -1,36 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.netmiko: 4.1.1 -> 4.1.2
-Date: Mon, 15 Aug 2022 18:08:41 +0000
-Message-ID: <186827.patch.cbf423d75411@nixpkgs.nixlore.dev>
-In-Reply-To: <186827@nixpkgs.nixlore.dev>
-References: <186827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartmontools: fix missing sed
+Date: Mon, 15 Aug 2022 18:20:40 +0000
+Message-ID: <186809.r1073029277@nixpkgs.nixlore.dev>
+In-Reply-To: <186809@nixpkgs.nixlore.dev>
+References: <186809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186827/commits/cbf423d754116227bf1e1eb3bef47728ac0c5272
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186809#pullrequestreview-1073029277
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/netmiko/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/netmiko/default.nix b/pkgs/development/python-modules/netmiko/default.nix
-index 9686ae0f0881..97a6b7fac0d7 100644
---- a/pkgs/development/python-modules/netmiko/default.nix
-+++ b/pkgs/development/python-modules/netmiko/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "netmiko";
--  version = "4.1.1";
-+  version = "4.1.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-ZSmxHaFm0wCarBEzp+7bL7r2EQxRm7tLT0j4ZdjarJo=";
-+    sha256 = "sha256-9e3iooZw09/TRwBhRoZl+A+bSQbtIOaw+02eHJvmevw=";
-   };
- 
-   buildInputs = [ setuptools ];
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
