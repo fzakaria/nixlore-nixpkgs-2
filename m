@@ -1,15 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] codeql: 2.8.5 -> 2.10.2
-Date: Mon, 15 Aug 2022 19:39:39 +0000
-Message-ID: <174468.c1215682248@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 19:39:40 +0000
+Message-ID: <174468.closed.1660592380@nixpkgs.nixlore.dev>
 In-Reply-To: <174468@nixpkgs.nixlore.dev>
 References: <174468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174468#issuecomment-1215682248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174468
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing in favor of version 2.10.3
+Closed without merging.
