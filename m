@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlantis: 0.19.6 -> 0.19.7
-Date: Mon, 15 Aug 2022 12:16:01 +0000
-Message-ID: <183130.merged.1660565761@nixpkgs.nixlore.dev>
-In-Reply-To: <183130@nixpkgs.nixlore.dev>
-References: <183130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] pynitrokey: 0.4.9 -> 0.4.26
+Date: Mon, 15 Aug 2022 16:18:00 +0000
+Message-ID: <183099.r1072899115@nixpkgs.nixlore.dev>
+In-Reply-To: <183099@nixpkgs.nixlore.dev>
+References: <183099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183130
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099#pullrequestreview-1072899115
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6713d0fc10bd1fe4c8e2c560a8ee4ff52948a3a1.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
