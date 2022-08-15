@@ -1,20 +1,37 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliyun-cli: 3.0.123 -> 3.0.124
-Date: Mon, 15 Aug 2022 10:44:43 +0000
-Message-ID: <186758.c1214876886@nixpkgs.nixlore.dev>
-In-Reply-To: <186758@nixpkgs.nixlore.dev>
-References: <186758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.sensorpush-ble: 1.5.1 -> 1.5.2
+Date: Mon, 15 Aug 2022 10:46:40 +0000
+Message-ID: <186775.c1214878229@nixpkgs.nixlore.dev>
+In-Reply-To: <186775@nixpkgs.nixlore.dev>
+References: <186775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186758#issuecomment-1214876886
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186775#issuecomment-1214878229
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm behind on those, because they're scheduled to build in batches. Maybe I can automate it at some point.
-For this one:
-```
-go: github.com/alibabacloud-go/tea@v1.1.19: Get "https://proxy.golang.org/github.com/alibabacloud-go/tea/@v/v1.1.19.mod": x509: OSStatus -26276
-```
-Which is weird, because the browser can reach it just fine. Something's weird with the download system...
+Result of `nixpkgs-review pr 186775` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  19 packages built:
+
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.xiaomi_ble
+- python310Packages.bluetooth-sensor-state-data
+- python310Packages.govee-ble
+- python310Packages.inkbird-ble
+- python310Packages.moat-ble
+- python310Packages.qingping-ble
+- python310Packages.sensorpush-ble
+- python310Packages.xiaomi-ble
+- python39Packages.bluetooth-sensor-state-data
+- python39Packages.govee-ble
+- python39Packages.inkbird-ble
+- python39Packages.moat-ble
+- python39Packages.qingping-ble
+- python39Packages.sensorpush-ble
+- python39Packages.xiaomi-ble
