@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?fn_=E2=8C=83_=E2=8C=A5?= <70830482+FnControlOption@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] crow-translate: 2.9.8 -> 2.9.10
-Date: Mon, 15 Aug 2022 09:47:53 +0000
-Message-ID: <186774.patch.26dbb2ea4a14@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] micro: install icon
+Date: Mon, 15 Aug 2022 09:47:54 +0000
+Message-ID: <186774.patch.b81820713f91@nixpkgs.nixlore.dev>
 In-Reply-To: <186774@nixpkgs.nixlore.dev>
 References: <186774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186774/commits/26dbb2ea4a14f077d0e050c6953b62fd5a9c7f4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186774/commits/b81820713f911dfea4ae10356629d1d69c2043f5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/crow-translate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/micro/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/misc/crow-translate/default.nix b/pkgs/applications/misc/crow-translate/default.nix
-index dfd072fa5d92..cafa83f06ed8 100644
---- a/pkgs/applications/misc/crow-translate/default.nix
-+++ b/pkgs/applications/misc/crow-translate/default.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/applications/editors/micro/default.nix b/pkgs/applications/editors/micro/default.nix
+index bace622004a8..9fc80181533c 100644
+--- a/pkgs/applications/editors/micro/default.nix
++++ b/pkgs/applications/editors/micro/default.nix
+@@ -27,6 +27,7 @@ buildGoModule rec {
+   postInstall = ''
+     installManPage assets/packaging/micro.1
+     install -Dt $out/share/applications assets/packaging/micro.desktop
++    install -Dm644 assets/micro-logo-mark.svg $out/share/icons/hicolor/scalable/apps/micro.svg
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "crow-translate";
--  version = "2.9.8";
-+  version = "2.9.10";
- 
-   src = fetchzip {
-     url = "https://github.com/${pname}/${pname}/releases/download/${version}/${pname}-${version}-source.tar.gz";
--    hash = "sha256-ZqiQVpKwGpglSc05Y1r6uScZyG4qnklPXqTGKxpS3f8=";
-+    hash = "sha256-FIQuvayhk2XrkpbVxwfXRMyFnOxKv8bs1ayeboQHliY=";
-   };
- 
-   patches = [
+   passthru.tests.expect = callPackage ./test-with-expect.nix {};
