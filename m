@@ -1,27 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] armcord: init at 3.0.7
-Date: Mon, 15 Aug 2022 20:14:46 +0000
-Message-ID: <185749.rc946089472@nixpkgs.nixlore.dev>
-In-Reply-To: <185749.patch.7768df2d2ad7@nixpkgs.nixlore.dev>
-References: <185749@nixpkgs.nixlore.dev> <185749.patch.7768df2d2ad7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-22.05] electron: use wrapper instead of symlink for bin on darwin
+Date: Mon, 15 Aug 2022 20:15:46 +0000
+Message-ID: <186040.merged.1660594546@nixpkgs.nixlore.dev>
+In-Reply-To: <186040@nixpkgs.nixlore.dev>
+References: <186040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185749#discussion_r946089472
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186040
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/armcord/default.nix b/pkgs/applications/networking/instant-messengers/armcord/default.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +, nss
-> +, pango
-> +, systemd
-> +, xdg-utils
-> +, xorg
-> +}:
-> +
-> +with lib;
-
-This should be gotten rid of.
+Merged into release-22.05 as 77de5e52556b17680eb0ae7e7a64b016a3f107b8.
