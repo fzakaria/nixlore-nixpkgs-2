@@ -1,26 +1,33 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.nettigo-air-monitor: 1.3.0 -> 1.4.2
-Date: Mon, 15 Aug 2022 18:58:18 +0000
-Message-ID: <186313.c1215613637@nixpkgs.nixlore.dev>
-In-Reply-To: <186313@nixpkgs.nixlore.dev>
-References: <186313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yabai: 3.3.10 -> 4.0.1
+Date: Mon, 15 Aug 2022 19:31:14 +0000
+Message-ID: <186108.rc946060299@nixpkgs.nixlore.dev>
+In-Reply-To: <186108.rc945443030@nixpkgs.nixlore.dev>
+References: <186108@nixpkgs.nixlore.dev> <186108.rc945443030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186313#issuecomment-1215613637
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186108#discussion_r946060299
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186313` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
+> @@ -20,6 +24,20 @@ stdenv.mkDerivation rec {
+> [...]
+> +           head -n 1 | awk -F"*" '{print$2}' |
+> +           sed -e 's/^ *//' |
+> +           sed 's/Label: //g' |
+> +           tr -d '\n')
+> +    softwareupdate -i "$PROD" --verbose
+> +    /usr/bin/make install
+> +  '';
+> +
 
-  1 package failed to build:
+It requires the macOS 12 SDK:
 
-- home-assistant-component-tests.nam: logs at https://termbin.com/2g8w
+https://developer.apple.com/documentation/appkit/nsscreen/3882821-safeareainsets.
 
-  4 packages built:
+It won't build on current nixpkgs, where only these SDKs are available:
 
-- python310Packages.aqipy-atmotech
-- python310Packages.nettigo-air-monitor
-- python39Packages.aqipy-atmotech
-- python39Packages.nettigo-air-monitor
+https://github.com/NixOS/nixpkgs/blob/af9e00071d0971eb292fd5abef334e66eda3cb69/pkgs/top-level/darwin-packages.nix#L35-L42
