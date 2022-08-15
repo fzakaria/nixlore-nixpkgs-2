@@ -1,48 +1,29 @@
-From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Crawl fails to run
-Date: Mon, 15 Aug 2022 13:32:09 +0000
-Message-ID: <186799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.nbclassic: fix build failure due to nodejs deps
+Date: Mon, 15 Aug 2022 13:36:25 +0000
+Message-ID: <186703.rc945744802@nixpkgs.nixlore.dev>
+In-Reply-To: <186703.rc945565449@nixpkgs.nixlore.dev>
+References: <186703@nixpkgs.nixlore.dev> <186703.rc945565449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186799
-X-GitHub-Login: adamlwgriffiths
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186703#discussion_r945744802
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Dungeon Crawl no longer runs. It opens a window and immediately closes itself.
+> diff --git a/pkgs/development/python-modules/notebook_shim/default.nix b/pkgs/development/python-modules/notebook_shim/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "notebook_shim";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jupyter";
+> +    repo = pname;
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. run crawl
-2. a window with an image of a warrior briefly appears, then closes
+Why is it wrong to reuse `pname`? It is a fairly common occurrence.
 
-### Additional context
-```
-$ crawl-tiles 
-/nix/store/0hrz3mrfh36b4p4j30mr4bg7b9fmkgsc-crawl-tiles-0.28.0/dat/des/altar/ecumenical.des:32: Map named 'chequers_ecumenical_altar_simple' already loaded at /nix/store/26pvp85wj77yzp3ic903af0i1nypfd76-crawl-0.24.0-tiles/dat/des/altar/altar.des:405
-
-$
-```
-
-### Notify maintainers
-@abbradar 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.55, NixOS, 22.05 (Quokka), 22.05.1806.e732e1fdbf7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05, nixos-hardware"`
- - channels(adam): `"home-manager-22.05.tar.gz"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/186799
+Or are you suggesting that `pname` should be `notebook-shim`? (which in case is similar to my question about what name to use for the attribute)
