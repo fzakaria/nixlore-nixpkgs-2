@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] check-meta.nix: Add package warnings
-Date: Mon, 15 Aug 2022 13:38:32 +0000
-Message-ID: <177272.rc945747750@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 13:52:00 +0000
+Message-ID: <177272.rc945762277@nixpkgs.nixlore.dev>
 In-Reply-To: <177272.rc895115121@nixpkgs.nixlore.dev>
 References: <177272@nixpkgs.nixlore.dev> <177272.rc895115121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177272#discussion_r945747750
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177272#discussion_r945762277
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,20 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +  ignoreWarningsDefaultPredicate = x: builtins.elem (getName x) (config.ignoreWarningsPackages or []);
 > +  ignoreWarningsPredicate = x: (config.ignoreWarningsPredicate or ignoreWarningsDefaultPredicate) x;
 
-> `(config.ignoreWarningsPredicate or ignoreWarningsDefaultPredicate)`
+> Turns out getName already exists. getNameAndVersion would be more appropriate anyway.
 
-On second reading, `ignoreWarningsPredicate` will always be `config.ignoreWarningsPredicate`, because having an option for it means that it always exists.
-
-Your logic (including "Note that `ignoreWarningsPackages` is only checked if `ignoreWarningsPredicate` is not specified.) can be specified entirely in the option:
-
-```nix
-mkOption {
-  default = ignoreWarningsDefaultPredicate;
-}
-```
-
-> the getName helper function from check-meta.nix. Of course I could duplicate/inline it there, but
-
-Would be good to have this in lib. That way users can also try it in the repl for troubleshooting.
-
-Turns out `getName` already exists. `getNameAndVersion` would be more appropriate anyway.
+I'm tending more towards not matching on the version, as this is not a sensible default in all contexts (see https://github.com/NixOS/nixpkgs/pull/177272#discussion_r895011652 above). But if I match on the `pname` only, this would require handling of packages that don't have that attribute set. Currently I just ignore them, but I'd like to have `pname` as a requirement for setting a warning to some package.
