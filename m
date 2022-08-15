@@ -1,25 +1,27 @@
-From: "JHonaker" <JHonaker@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing vim plugins results in vim not reading the default configuration file
-Date: Tue, 09 Aug 2022 13:49:54 +0000
-Message-ID: <177375.c1209409069@nixpkgs.nixlore.dev>
-In-Reply-To: <177375@nixpkgs.nixlore.dev>
-References: <177375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-meta.nix: Add package warnings
+Date: Mon, 15 Aug 2022 13:16:54 +0000
+Message-ID: <177272.rc945720227@nixpkgs.nixlore.dev>
+In-Reply-To: <177272.rc904284324@nixpkgs.nixlore.dev>
+References: <177272@nixpkgs.nixlore.dev> <177272.rc904284324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177375#issuecomment-1209409069
-X-GitHub-Login: JHonaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177272#discussion_r945720227
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In the meantime, I've figured out an alternative way to install plugins in which `wrapRc` _is not_ tampered as a side-effect:
-> ...
-> There is no need to override the configuration file at all.
+> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+> @@ -123,6 +123,32 @@ let
+> [...]
+> +      '';
+> +    };
+> +
+> +    ignoreWarningsPredicate = mkOption {
+> +      type = types.functionTo types.bool;
+> +      default = null;
+> +      # getEnv part is in check-meta.nix
+> +      defaultText = literalExpression ''_: false || builtins.getEnv "NIXPKGS_IGNORE_WARNINGS" == "1"'';
 
-Thanks for this. I've been using a slightly tweaked version of this as a local flake pull together Neovim, the nightly overlay, and the dependency heavy plugins (treesitter and LSPs). Packer manages everything else. It works excellently.
-
-After doing some debugging on the root issue: I noticed there is a clause in a comment that says we can't use `NVIM_SYSTEM_RPLUGIN_MANIFEST` if `configure != {}`. I'm not quite sure I follow the logic of that statement.
-
-Why can't we just have Nix managed plugins be installed into the site library which are a pulled in just fine (evidenced by Hugo's flake example)?
-
-Anyway, this line: https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/pkgs/applications/editors/neovim/wrapper.nix#L48 is the culprit. It sets the wrapper to load from the store path of the written wrapRC. One _very hacky_ way to solve this would be to just source the `init.vim` or `init.lua` at the end of that vimrc.
+Hm, the part with `builtins.getEnv` does not make me happy (independently of the usual purity concerns). Because I want to document that this is part of the function, but if I actually make it part of the function, one could accidentally override this behavior away, which is not desirable.
