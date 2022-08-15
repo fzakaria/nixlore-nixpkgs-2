@@ -1,28 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.time-machine: 2.7.1 -> 2.8.0
-Date: Mon, 15 Aug 2022 19:48:28 +0000
-Message-ID: <186840.c1215701885@nixpkgs.nixlore.dev>
-In-Reply-To: <186840@nixpkgs.nixlore.dev>
-References: <186840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "mullvad-vpn: 2022.2 -> 2022.3"
+Date: Mon, 15 Aug 2022 19:51:16 +0000
+Message-ID: <186743.r1073129047@nixpkgs.nixlore.dev>
+In-Reply-To: <186743@nixpkgs.nixlore.dev>
+References: <186743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186840#issuecomment-1215701885
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186743#pullrequestreview-1073129047
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  10 packages built:
+Alright, let's revert this. It seems to be an upstream issue:
+https://github.com/mullvad/mullvadvpn-app/issues/3841
 
-- home-assistant-component-tests.bmw_connected_drive
-- home-assistant-component-tests.switcher_kis
-- python310Packages.aioswitcher
-- python310Packages.bimmer-connected
-- python310Packages.pyatmo
-- python310Packages.time-machine
-- python39Packages.aioswitcher
-- python39Packages.bimmer-connected
-- python39Packages.pyatmo
-- python39Packages.time-machine
+Reviewed-by: felschr <felschr@users.noreply.github.com>
