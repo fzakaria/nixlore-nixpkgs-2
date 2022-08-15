@@ -1,25 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Fixes for cross-compilation
-Date: Mon, 15 Aug 2022 12:57:16 +0000
-Message-ID: <186564.rc945697487@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 12:57:43 +0000
+Message-ID: <186564.rc945698164@nixpkgs.nixlore.dev>
 In-Reply-To: <186564.patch.c6568adb0051@nixpkgs.nixlore.dev>
 References: <186564@nixpkgs.nixlore.dev> <186564.patch.c6568adb0051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186564#discussion_r945697487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186564#discussion_r945698164
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/notify-osd-customizable/default.nix b/pkgs/applications/misc/notify-osd-customizable/default.nix
-> @@ -24,9 +24,9 @@ in stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/misc/slic3r/default.nix b/pkgs/applications/misc/slic3r/default.nix
+> @@ -13,9 +13,10 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-cf0QTOzhLyTcbJryCQoTVzU8kfrPV6SLpqi4s36X5N0=";
+>    };
 >  
->    preConfigure = "./autogen.sh --libexecdir=$(out)/bin";
->  
-> -  nativeBuildInputs = [ pkg-config ];
-> +  nativeBuildInputs = [ pkg-config makeWrapper ];
+> +  nativeBuildInputs = [ makeWrapper ];
+>    buildInputs =
+>    [boost] ++
 
 ```suggestion
-  nativeBuildInputs = [ pkg-config makeWrapper libtool ];
+  buildInputs = [ 
+    boost
+  ] ++
 ```
