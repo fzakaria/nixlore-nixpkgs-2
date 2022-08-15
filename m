@@ -1,29 +1,22 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbird: init at 0.8.9
-Date: Mon, 15 Aug 2022 16:20:57 +0000
-Message-ID: <186669.rc945919540@nixpkgs.nixlore.dev>
-In-Reply-To: <186669.rc945913551@nixpkgs.nixlore.dev>
-References: <186669@nixpkgs.nixlore.dev> <186669.rc945913551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.nbclassic: fix build failure due to nodejs deps
+Date: Mon, 15 Aug 2022 16:22:58 +0000
+Message-ID: <186703.rc945921039@nixpkgs.nixlore.dev>
+In-Reply-To: <186703.rc945564877@nixpkgs.nixlore.dev>
+References: <186703@nixpkgs.nixlore.dev> <186703.rc945564877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186669#discussion_r945919540
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186703#discussion_r945921039
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +    "-X github.com/netbirdio/netbird/client/system.version=${version}"
-> +    "-X main.builtBy=nix"
-> +  ];
-> +
-> +  # needs network access
-> +  doCheck = false;
-> +
-> +  CGO_ENABLED = if ui then 1 else 0;
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6053,6 +6053,8 @@ in {
+>  
+>    notebook = callPackage ../development/python-modules/notebook { };
+>  
+> +  notebook_shim = callPackage ../development/python-modules/notebook_shim { };
 
-`CGO_ENABLED` must be either 1 or 0, true or false would be a wrong value.
-https://pkg.go.dev/cmd/cgo
- > The cgo tool is enabled by default for native builds on systems where it is expected to work. It is disabled by default when cross-compiling. You can control this by setting the CGO_ENABLED environment variable when running the go tool: set it to 1 to enable the use of cgo, and to 0 to disable it.
+No, they are normalized https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md?plain=1#L1718-L1723
