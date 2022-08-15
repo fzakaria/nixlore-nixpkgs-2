@@ -1,22 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.nbclassic: fix build failure due to nodejs deps
-Date: Mon, 15 Aug 2022 09:31:05 +0000
-Message-ID: <186703.rc945564756@nixpkgs.nixlore.dev>
-In-Reply-To: <186703.patch.e66376b18a9e@nixpkgs.nixlore.dev>
-References: <186703@nixpkgs.nixlore.dev> <186703.patch.e66376b18a9e@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 09:31:14 +0000
+Message-ID: <186703.rc945564877@nixpkgs.nixlore.dev>
+In-Reply-To: <186703.patch.7557be5546c8@nixpkgs.nixlore.dev>
+References: <186703@nixpkgs.nixlore.dev> <186703.patch.7557be5546c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186703#discussion_r945564756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186703#discussion_r945564877
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nbclassic/default.nix b/pkgs/development/python-modules/nbclassic/default.nix
-> @@ -14,23 +14,13 @@ buildPythonPackage rec {
->    version = "0.4.3";
->    disabled = pythonOlder "3.6";
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6053,6 +6053,8 @@ in {
 >  
-> -  # tests only on github
+>    notebook = callPackage ../development/python-modules/notebook { };
+>  
+> +  notebook_shim = callPackage ../development/python-modules/notebook_shim { };
 
-Are the tests now on pypi?
+```suggestion
+  notebook-shim = callPackage ../development/python-modules/notebook-shim { };
+```
