@@ -1,12 +1,12 @@
 From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] raylib: Add `waylandSupport` option
-Date: Mon, 15 Aug 2022 10:00:52 +0000
-Message-ID: <180287.rc945583866@nixpkgs.nixlore.dev>
-In-Reply-To: <180287.patch.e294c98f0f67@nixpkgs.nixlore.dev>
-References: <180287@nixpkgs.nixlore.dev> <180287.patch.e294c98f0f67@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 10:07:36 +0000
+Message-ID: <180287.rc945587996@nixpkgs.nixlore.dev>
+In-Reply-To: <180287.rc945583866@nixpkgs.nixlore.dev>
+References: <180287@nixpkgs.nixlore.dev> <180287.rc945583866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180287#discussion_r945583866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180287#discussion_r945587996
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    if waylandSupport
 > +    then [ ]
 
-I have a question about this one. This way it seems, that if I enable `waylandSupport`, that I loose X11 support. Is this really the case with raylib? Can't I not have a build that supports both? Because if yes, then the only thing that should change for the buildinputs would be glfw.
+Also, if this means that I can build raylib without X11 support, then it would be great if we eventually make the X11 support optional too. But this can also be done in another PR.
