@@ -1,31 +1,31 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Attempt to source .profile if .xprofile not found
-Date: Mon, 15 Aug 2022 13:51:04 +0000
-Message-ID: <185987.c1215037441@nixpkgs.nixlore.dev>
-In-Reply-To: <185987@nixpkgs.nixlore.dev>
-References: <185987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crosvm: 103.3 -> 104.0
+Date: Mon, 15 Aug 2022 15:17:37 +0000
+Message-ID: <185981.rc945862680@nixpkgs.nixlore.dev>
+In-Reply-To: <185981.patch.b7731c3997d1@nixpkgs.nixlore.dev>
+References: <185981@nixpkgs.nixlore.dev> <185981.patch.b7731c3997d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185987#issuecomment-1215037441
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185981#discussion_r945862680
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @kira-bruneau This behavior is to mirror the behavior on:
-> 
->     * Ubuntu: https://help.ubuntu.com/community/EnvironmentVariables#A.2BAH4-.2F.profile
-> 
->     * SDDM: https://github.com/sddm/sddm/blob/develop/data/scripts/Xsession
-> 
->     * Gentoo: https://github.com/gentoo/gentoo-portage-rsync-mirror/blob/master/x11-misc/slim/files/Xsession-r3#L14
-> 
->     * GDM: https://gitlab.gnome.org/GNOME/gdm/-/blob/main/data/Xsession.in#L38
-> 
-> 
-> nixOS xsession wrapper doesn't and is the odd one out here.
+> diff --git a/pkgs/applications/virtualization/crosvm/default.nix b/pkgs/applications/virtualization/crosvm/default.nix
+> @@ -43,14 +52,17 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>  
+>    postInstall = ''
+> -    mkdir -p $out/share/policy/
+> -    cp -v seccomp/$arch/*.bpf $out/share/policy/
+> -  '';
+> +      mkdir -p $out/share/policy/
+> +      cp -v seccomp/$arch/*.{policy,bpf} $out/share/policy/
+> +    '';
 
-Oh yep, I definitely think we should mirror the _behaviour_ (this PR is a great idea :heart:), but I think we can do better than other OSs. It looks like adding this to `/etc/profile` would be a more general solution:
-- `~/.profile` is sh-specific & bash is the only sh-compatible shell in NixOS (zsh uses `~/.zprofile`, fish uses `~/.config/fish`)
-- `xsessionWrapper` uses bash & sources `/etc/profile`, so if we source `~/.profile` in `/etc/profile` instead, it will be indirectly sourced in `xsessionWrapper`
-- Adding it to `/etc/profile` will also fix loading `~/.profile` in a TTY session, where just adding it to `xsessionWrapper` wouldn't
+```suggestion
+    mkdir -p $out/share/policy/
+    cp -v seccomp/$arch/*.{policy,bpf} $out/share/policy/
+  '';
+```
