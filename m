@@ -1,28 +1,15 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwuzla: unstable-2021-07-01 -> unstable-2022-08-07
-Date: Mon, 15 Aug 2022 09:32:59 +0000
-Message-ID: <186735.c1214818769@nixpkgs.nixlore.dev>
-In-Reply-To: <186735@nixpkgs.nixlore.dev>
-References: <186735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiohue: 4.4.2 -> 4.5.0
+Date: Mon, 15 Aug 2022 09:33:35 +0000
+Message-ID: <186707.merged.1660556015@nixpkgs.nixlore.dev>
+In-Reply-To: <186707@nixpkgs.nixlore.dev>
+References: <186707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186735#issuecomment-1214818769
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186707
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186735` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- echidna
-- haskellPackages.hevm
-
-  5 packages built:
-
-- bitwuzla
-- haskellPackages.crackNum
-- haskellPackages.linearEqSolver
-- haskellPackages.sbv
-- haskellPackages.verifiable-expressions
+Merged into master as c3b5e5344d08274212621f8931c7404d4745d3fc.
