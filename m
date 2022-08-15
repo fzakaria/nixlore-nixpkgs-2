@@ -1,17 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] moq: init at 0.2.7
-Date: Mon, 15 Aug 2022 18:51:13 +0000
-Message-ID: <185647.r1073059965@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 18:51:51 +0000
+Message-ID: <185647.c1215608110@nixpkgs.nixlore.dev>
 In-Reply-To: <185647@nixpkgs.nixlore.dev>
 References: <185647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185647#pullrequestreview-1073059965
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185647#issuecomment-1215608110
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/578
