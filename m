@@ -1,15 +1,23 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix weasyprint on darwin (x86_64 and aarch64)
-Date: Mon, 15 Aug 2022 02:58:46 +0000
-Message-ID: <160349.c1214559995@nixpkgs.nixlore.dev>
-In-Reply-To: <160349@nixpkgs.nixlore.dev>
-References: <160349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard: Add peers.*.publicKeyFile as an alternative to publicKey
+Date: Mon, 15 Aug 2022 13:16:48 +0000
+Message-ID: <160086.rc945720146@nixpkgs.nixlore.dev>
+In-Reply-To: <160086.patch.4373c2da2632@nixpkgs.nixlore.dev>
+References: <160086@nixpkgs.nixlore.dev> <160086.patch.4373c2da2632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160349#issuecomment-1214559995
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160086#discussion_r945720146
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@janvogt please rebase master so I can run nixpkgs-review in Darwin.
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -45,7 +45,7 @@ let
+>  
+>        privateKeyFile = mkOption {
+>          example = "/private/wireguard_key";
+> -        type = with types; nullOr str;
+> +        type = with types; nullOr path;
+
+This should be a string or path
