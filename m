@@ -1,15 +1,15 @@
-From: "sandangel" <sandangel@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 17.1.4-51567 -> 18.0.0-53049
-Date: Mon, 15 Aug 2022 03:48:53 +0000
-Message-ID: <186121.c1214584861@nixpkgs.nixlore.dev>
-In-Reply-To: <186121@nixpkgs.nixlore.dev>
-References: <186121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaynotificationcenter: 0.6.1 -> 0.6.3
+Date: Mon, 15 Aug 2022 04:33:36 +0000
+Message-ID: <186550.merged.1660538016@nixpkgs.nixlore.dev>
+In-Reply-To: <186550@nixpkgs.nixlore.dev>
+References: <186550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186121#issuecomment-1214584861
-X-GitHub-Login: sandangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186550
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can we delay this PR until we can see no more issue? Probably after another kernel/paralell update
+Merged into master as 8a36e1472b53f7adfaa9267a13967094636401d2.
