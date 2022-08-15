@@ -1,17 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 387.0.0 -> 397.0.0
-Date: Mon, 15 Aug 2022 13:41:16 +0000
-Message-ID: <178624.r1072702246@nixpkgs.nixlore.dev>
-In-Reply-To: <178624@nixpkgs.nixlore.dev>
-References: <178624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duo-unix: 1.12.0 -> 1.12.1
+Date: Mon, 15 Aug 2022 15:00:23 +0000
+Message-ID: <179030.merged.1660575623@nixpkgs.nixlore.dev>
+In-Reply-To: <179030@nixpkgs.nixlore.dev>
+References: <179030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178624#pullrequestreview-1072702246
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179030
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+Merged into master as f5e888a7bde6f6206797c099f6bf03e14e61262c.
