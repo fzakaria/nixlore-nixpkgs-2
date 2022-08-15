@@ -1,15 +1,16 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [22.05] monero-{cli,gui}: 0.17.3.2 -> 0.18.1.0
-Date: Mon, 15 Aug 2022 12:18:35 +0000
-Message-ID: <186792.c1214948341@nixpkgs.nixlore.dev>
-In-Reply-To: <186792@nixpkgs.nixlore.dev>
-References: <186792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-team: fix build on aarch64-darwin
+Date: Mon, 15 Aug 2022 12:19:44 +0000
+Message-ID: <186701.c1214949234@nixpkgs.nixlore.dev>
+In-Reply-To: <186701@nixpkgs.nixlore.dev>
+References: <186701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186792#issuecomment-1214948341
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186701#issuecomment-1214949234
+X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we need to backport randomx too? I don't like that it requires further changes to apple_sdk
+The build was successful on my x86_64-darwin machine. I also informed upstream about EOL of 1.17.
+Might result in a version bump soon. Anyway, going to approve for merging now.
