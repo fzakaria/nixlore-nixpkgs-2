@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeql: 2.8.5 -> 2.10.5
-Date: Mon, 15 Aug 2022 20:40:26 +0000
-Message-ID: <186845.patch.a287889c3b6d@nixpkgs.nixlore.dev>
-In-Reply-To: <186845@nixpkgs.nixlore.dev>
-References: <186845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archivebox: use hash instead of sha256
+Date: Mon, 15 Aug 2022 20:47:37 +0000
+Message-ID: <186842.c1215775755@nixpkgs.nixlore.dev>
+In-Reply-To: <186842@nixpkgs.nixlore.dev>
+References: <186842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186845/commits/a287889c3b6d7750446f5e1154f5098a5cd96b62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186842#issuecomment-1215775755
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/codeql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-index 22bfbcae9181..db9b3d973d32 100644
---- a/pkgs/development/tools/analysis/codeql/default.nix
-+++ b/pkgs/development/tools/analysis/codeql/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.8.5";
-+  version = "2.10.5";
- 
-   dontConfigure = true;
-   dontBuild = true;
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    sha256 = "sha256-HZJBqm196RgWR/14mfrLYQlU+4W3t0b4TXme04XkfKw=";
-+    sha256 = "sha256-7LtGRCB4BNulJ8fgq3IiDrcVMbbE4gjylzVKJ+3Q9Ac=";
-   };
- 
-   nativeBuildInputs = [
+> ```
+> error: builder for '/nix/store/jrp96x8mpjphn4wrhidv2d98zy2ln4jq-python3.10-django-extensions-3.2.0.drv' failed with exit code 1;
+>        last 10 log lines:
+>        > removing build/bdist.linux-x86_64/wheel
+>        > Finished executing setuptoolsBuildPhase
+>        > installing
+>        > Executing pipInstallPhase
+>        > /build/source/dist /build/source
+>        > Processing ./django_extensions-3.2.0-py3-none-any.whl
+>        > ERROR: Could not find a version that satisfies the requirement Django>=3.2 (from django-extensions) (from versions: none)
+>        > ERROR: No matching distribution found for Django>=3.2
+>        >
+>        > builder for '/nix/store/jrp96x8mpjphn4wrhidv2d98zy2ln4jq-python3.10-django-extensions-3.2.0.drv' failed with exit code 1
+>        For full logs, run 'nix log /nix/store/jrp96x8mpjphn4wrhidv2d98zy2ln4jq-python3.10-django-extensions-3.2.0.drv'.
+> error: 1 dependencies of derivation '/nix/store/k5f62hs8fgy2c4sb44a60pxa43d285ar-archivebox-0.6.2.drv' failed to build
+> ```
+This seems like another issue, but we don't have it on 22.05. So I would merge this first and  backport and maybe investigate later into this new issue
