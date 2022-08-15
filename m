@@ -1,25 +1,17 @@
-From: "khaled" <khaled@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: localtunnel
-Date: Mon, 15 Aug 2022 19:51:45 +0000
-Message-ID: <186841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "mullvad-vpn: 2022.2 -> 2022.3"
+Date: Mon, 15 Aug 2022 19:52:18 +0000
+Message-ID: <186743.c1215710427@nixpkgs.nixlore.dev>
+In-Reply-To: <186743@nixpkgs.nixlore.dev>
+References: <186743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186841
-X-GitHub-Login: khaled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186743#issuecomment-1215710427
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Localtunnel allows you to easily share a web service on your local development machine without messing with DNS and firewall settings.
-
-**Metadata**
-
-* homepage URL: https://localtunnel.github.io/www/
-* source URL:  https://github.com/localtunnel/localtunnel
-* license: mit
-* platforms: unix, linux, darwin, nodejs
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/186841
+https://discourse.nixos.org/t/prs-already-reviewed/2617/579
