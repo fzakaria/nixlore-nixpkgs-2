@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nginx: allow per-vhost SSL config
-Date: Mon, 15 Aug 2022 08:25:44 +0000
-Message-ID: <181478.c1214748708@nixpkgs.nixlore.dev>
-In-Reply-To: <181478@nixpkgs.nixlore.dev>
-References: <181478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixVersions.nix_2_10: init at 2.10.0
+Date: Mon, 15 Aug 2022 13:13:58 +0000
+Message-ID: <181180.c1214998812@nixpkgs.nixlore.dev>
+In-Reply-To: <181180@nixpkgs.nixlore.dev>
+References: <181180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181478#issuecomment-1214748708
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181180#issuecomment-1214998812
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi needed rebase PR.
+@NickCao can you please revert b2eea05b06baa2886039d61485d37c338ad3d578
