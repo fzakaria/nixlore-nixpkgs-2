@@ -1,34 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] writefreely: refactor, nixos/writefreely: init
-Date: Mon, 15 Aug 2022 16:17:13 +0000
-Message-ID: <185738.rc945916637@nixpkgs.nixlore.dev>
-In-Reply-To: <185738.patch.d5fe6a062cb8@nixpkgs.nixlore.dev>
-References: <185738@nixpkgs.nixlore.dev> <185738.patch.d5fe6a062cb8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octoprint: 1.8.1 -> 1.8.2
+Date: Mon, 15 Aug 2022 16:20:47 +0000
+Message-ID: <185826.c1215285081@nixpkgs.nixlore.dev>
+In-Reply-To: <185826@nixpkgs.nixlore.dev>
+References: <185826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185738#discussion_r945916637
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185826#issuecomment-1215285081
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/writefreely/default.nix b/pkgs/applications/misc/writefreely/default.nix
-> @@ -13,12 +13,37 @@ buildGoModule rec {
-> [...]
-> +
-> +    buildPhase = ''
-> +      export NODE_PATH=${nodePackages.less-plugin-clean-css}/lib/node_modules
-> +      (
-> +        cd less
-> +        make all
-> +      )
-> +    '';
+Result of `nixpkgs-review pr 185826` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    preBuild = ''
-      export NODE_PATH=${nodePackages.less-plugin-clean-css}/lib/node_modules
-      cd less
-    '';
+  1 package built:
 
-    buildTarget = "all";
-```
+- octoprint
