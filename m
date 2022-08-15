@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/portals: point $XDG_DESKTOP_PORTAL_DIR at the current system
-Date: Mon, 15 Aug 2022 22:55:46 +0000
-Message-ID: <186857.rc946203321@nixpkgs.nixlore.dev>
-In-Reply-To: <186857@nixpkgs.nixlore.dev>
-References: <186857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clusterctl: 1.2.0 -> 1.2.1
+Date: Mon, 15 Aug 2022 22:57:11 +0000
+Message-ID: <186860.merged.1660604231@nixpkgs.nixlore.dev>
+In-Reply-To: <186860@nixpkgs.nixlore.dev>
+References: <186860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186857#discussion_r946203321
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186860
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-> @@ -163,6 +163,7 @@ in
->          "/share/kxmlgui5"
->          "/share/systemd"
->          "/share/thumbnailers"
-> +        "/share/xdg-desktop-portal"
-
-This should probably go to the portal module.
+Merged into master as 8138a92a2af2b5071e8d2b8e5e066dd4f7c10dbf.
