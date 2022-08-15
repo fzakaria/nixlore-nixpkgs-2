@@ -1,30 +1,27 @@
-From: "MrTarantoga" <MrTarantoga@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quarto: init at 1.1.189
-Date: Mon, 15 Aug 2022 08:46:41 +0000
-Message-ID: <186697.rc945534795@nixpkgs.nixlore.dev>
-In-Reply-To: <186697.rc945336252@nixpkgs.nixlore.dev>
-References: <186697@nixpkgs.nixlore.dev> <186697.rc945336252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-wasi: init at 0.1.26
+Date: Mon, 15 Aug 2022 08:47:18 +0000
+Message-ID: <186725.c1214764112@nixpkgs.nixlore.dev>
+In-Reply-To: <186725@nixpkgs.nixlore.dev>
+References: <186725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#discussion_r945534795
-X-GitHub-Login: MrTarantoga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186725#issuecomment-1214764112
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +      rm src/quarto-${finalAttrs.version}/bin/tools/esbuild
-> +
-> +      mv src/quarto-${finalAttrs.version}/bin/* $out/bin
-> +      mv src/quarto-${finalAttrs.version}/share/* $out/share
-> +
-> +      ln -s ${deno.outPath}/bin/deno $out/bin/tools/deno
-> +      ln -s ${pandoc.outPath}/bin/pandoc $out/bin/tools/pandoc
-> +      ln -s ${esbuild.outPath}/bin/esbuild $out/bin/tools/esbuild
-
-Solved in https://github.com/NixOS/nixpkgs/pull/186697/commits/75b5e47c24b42f5bdef512abcdde0709476aa33a
-
-Yes I can create a patch.
-Solved in https://github.com/NixOS/nixpkgs/pull/186697/commits/fb7d200e5a9ddad2219e7ff48882ffdcd87114d1
+```
+error: builder for '/nix/store/k2p9vcny5bm98rmkya07pikki86d5r0l-cargo-wasi-0.1.26.drv' failed with exit code 101;
+last 10 log lines:
+>
+>
+>   It looks like you're compiling on Linux and also targeting Linux. Currently this
+>   requires the `pkg-config` utility to find OpenSSL but unfortunately `pkg-config`
+>   could not be found. If you have OpenSSL installed you can likely fix this by
+>   installing `pkg-config`.
+>
+>   ', /build/cargo-wasi-0.1.26-vendor.tar.gz/openssl-sys/build/find_normal.rs:191:5
+>   note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```
