@@ -1,19 +1,25 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "TheOddler" <TheOddler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxysql: 2.3.2 -> 2.4.3
-Date: Mon, 15 Aug 2022 17:54:58 +0000
-Message-ID: <186825.c1215509580@nixpkgs.nixlore.dev>
-In-Reply-To: <186825@nixpkgs.nixlore.dev>
-References: <186825@nixpkgs.nixlore.dev>
+Subject: Steam Tinker Launch
+Date: Mon, 15 Aug 2022 18:03:03 +0000
+Message-ID: <186826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186825#issuecomment-1215509580
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186826
+X-GitHub-Login: TheOddler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186825` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  1 package built:
+Steam Tinker Launch is a Linux wrapper tool for use with the Steam client which allows customizing and start tools and options for games quickly on the fly (see [Features](https://github.com/frostworx/steamtinkerlaunch#Features))
 
-- proxysql
+**Metadata**
+
+* homepage URL: https://github.com/frostworx/steamtinkerlaunch
+* source URL: https://github.com/frostworx/steamtinkerlaunch
+* license: GPL-3.0 
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/186826
