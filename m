@@ -1,69 +1,31 @@
 From: "Luis-Hebendanz" <luis.nixos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] fluffychat: 1.2.0 -> 1.6.1
-Date: Mon, 15 Aug 2022 19:30:00 +0000
-Message-ID: <186839.patch.83a02f4c30ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] firmware-updater: recalculated vendorHash
+Date: Mon, 15 Aug 2022 19:30:01 +0000
+Message-ID: <186839.patch.32fcef053e1c@nixpkgs.nixlore.dev>
 In-Reply-To: <186839@nixpkgs.nixlore.dev>
 References: <186839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186839/commits/83a02f4c30ffd48c670bd6b5a440ed60a445658b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186839/commits/32fcef053e1cf265329e86e349e5c086d0bb110c
 X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/fluffychat/default.nix | 20 ++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/firmware/firmware-updater/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-index d50e7118cc18..6125b6c07289 100644
---- a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-@@ -3,20 +3,26 @@
- , flutter
- , olm
- , imagemagick
-+, jack2
-+, alsa-lib
-+, libpulseaudio
-+, fribidi
-+, libgcrypt
-+, libgpg-error
- , makeDesktopItem
- }:
+diff --git a/pkgs/os-specific/linux/firmware/firmware-updater/default.nix b/pkgs/os-specific/linux/firmware/firmware-updater/default.nix
+index fb9d3a9a36c4..2b0470d43fbb 100644
+--- a/pkgs/os-specific/linux/firmware/firmware-updater/default.nix
++++ b/pkgs/os-specific/linux/firmware/firmware-updater/default.nix
+@@ -7,7 +7,7 @@ flutter.mkFlutterApp {
+   pname = "firmware-updater";
+   version = "unstable";
  
- flutter.mkFlutterApp rec {
-   pname = "fluffychat";
--  version = "1.2.0";
-+  version = "1.6.1";
+-  vendorHash = "sha256-3wVA9BLCnMijC0gOmskz+Hv7NQIGu/jhBDbWjmoq1Tc=";
++  vendorHash = "sha256-lZ+o4EwaY8K0bfGYpiECwhtGudbRG5z/UfHWjb35XLE=";
  
--  vendorHash = "sha256-co+bnsVIyg42JpM9FimfGEjrd6A99GlBeow1Dgv7NBI=";
-+  vendorHash = "sha256-SelMRETFYZgTStV90gRoKhazu1NPbcSMO9mYebSQskQ=";
- 
-   src = fetchFromGitLab {
-     owner = "famedly";
-     repo = "fluffychat";
-     rev = "v${version}";
--    hash = "sha256-PJH3jMQc6u9R6Snn+9rNN8t+8kt6l3Xt7zKPbpqj13E=";
-+    hash = "sha256-aBhhGyzNgwCWQ+zLanFJpQ2ibR+qI+ETRTWL0TzNHT4=";
-   };
- 
-   desktopItem = makeDesktopItem {
-@@ -30,8 +36,16 @@ flutter.mkFlutterApp rec {
- 
-   buildInputs = [
-     olm
-+    jack2
-+    alsa-lib
-+    libpulseaudio
-+    fribidi
-+    libgcrypt
-+    libgpg-error
-   ];
- 
-+  NIX_CFLAGS_COMPILE = "-I${fribidi}/include/fribidi";
-+
-   nativeBuildInputs = [
-     imagemagick
-   ];
+   src = fetchFromGitHub {
+     owner = "canonical";
