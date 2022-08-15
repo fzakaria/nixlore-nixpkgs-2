@@ -1,17 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_zynaddsubfx:_3.0.5_=E2=86=92_3.0.6?=
-Date: Mon, 15 Aug 2022 15:12:15 +0000
-Message-ID: <185159.r1072820568@nixpkgs.nixlore.dev>
-In-Reply-To: <185159@nixpkgs.nixlore.dev>
-References: <185159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] listmonk: init at 2.2.0
+Date: Mon, 15 Aug 2022 15:13:48 +0000
+Message-ID: <185320.rc945857902@nixpkgs.nixlore.dev>
+In-Reply-To: <185320.patch.b6fcfe826ce8@nixpkgs.nixlore.dev>
+References: <185320@nixpkgs.nixlore.dev> <185320.patch.b6fcfe826ce8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185159#pullrequestreview-1072820568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185320#discussion_r945857902
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/mail/listmonk/default.nix b/pkgs/servers/mail/listmonk/default.nix
+> @@ -0,0 +1,54 @@
+> +{ lib, buildGoModule, fetchFromGitHub, callPackage, stuffbin }:
+> +buildGoModule rec {
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+{ lib, buildGoModule, fetchFromGitHub, callPackage, stuffbin }:
+
+buildGoModule rec {
+```
