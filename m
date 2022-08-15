@@ -1,74 +1,71 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python310Packages.meshzoo: init at 0.9.11
-Date: Mon, 15 Aug 2022 08:31:31 +0000
-Message-ID: <186765.patch.db2edbc81fe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python310Packages.x21: init at 0.3.3
+Date: Mon, 15 Aug 2022 08:31:32 +0000
+Message-ID: <186765.patch.fec5e33991ba@nixpkgs.nixlore.dev>
 In-Reply-To: <186765@nixpkgs.nixlore.dev>
 References: <186765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186765/commits/db2edbc81fe9f8e0cffe207096d8281aa530c30a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186765/commits/fec5e33991baca7572a3cdd87797e48574fbecb0
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/meshzoo/default.nix        | 35 +++++++++++++++++++
+ .../python-modules/x21/default.nix            | 32 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/meshzoo/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/x21/default.nix
 
-diff --git a/pkgs/development/python-modules/meshzoo/default.nix b/pkgs/development/python-modules/meshzoo/default.nix
+diff --git a/pkgs/development/python-modules/x21/default.nix b/pkgs/development/python-modules/x21/default.nix
 new file mode 100644
-index 000000000000..44932098e893
+index 000000000000..1ce7edc604f7
 --- /dev/null
-+++ b/pkgs/development/python-modules/meshzoo/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/x21/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
 +, fetchurl
 +, buildPythonPackage
-+, x21
-+, kgt
-+, numpy
++, glib
++, autoPatchelfHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "meshzoo";
-+  version = "0.9.11";
++  pname = "x21";
++  version = "0.3.3";
 +  format = "wheel";
 +
 +  src = fetchurl {
-+    url = "https://files.pythonhosted.org/packages/67/b8/7b9754f15b8a26665787e8ee276e721dbe5bb1991f2c8ac02443004c5460/meshzoo-0.9.11-py3-none-any.whl";
-+    sha256 = "sha256-3FM+lqNzwnTxEQKFQADSd26CY3TcxKIXURO5K4z/Gdo=";
++    url = "https://files.pythonhosted.org/packages/ad/b1/56beb31fdc87ef8599522173c65b37629e01fb9a93a5eb6060d83c00933d/x21-0.3.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl";
++    sha256 = "sha256-j0C6R+/FVqrgQAveu8MigatLWGyTmdpPMH/9+AsDpPg=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    kgt
-+    numpy
-+    x21
-+  ];
++  nativeBuildInputs = [ autoPatchelfHook ];
 +
-+  pythonImportsCheck = [ "meshzoo" ];
++  propagatedBuildInputs = [ glib ];
++
++  pythonImportsCheck = [ "x21" ];
 +
 +  meta = with lib; {
-+    description = "Collection of explicitly constructed meshes";
-+    homepage = "https://github.com/meshpro/meshzoo";
++    description = "Meshzoo dependency";
++    homepage = "https://pypi.org/project/x21";
 +    # Unspecified license therefore unfree
-+    # https://github.com/meshpro/meshzoo/issues/94
 +    license = licenses.unfree;
 +    maintainers = with maintainers; [ onny ];
++    platforms = [ "x86_64-linux" ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 688648580d31..ecb686aba5c0 100644
+index ecb686aba5c0..608acae9ce55 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5509,6 +5509,8 @@ in {
+@@ -11593,6 +11593,8 @@ in {
  
-   meshtastic = callPackage ../development/python-modules/meshtastic { };
+   x11_hash = callPackage ../development/python-modules/x11_hash { };
  
-+  meshzoo = callPackage ../development/python-modules/meshzoo { };
++  x21 = callPackage ../development/python-modules/x21 { };
 +
-   meson = toPythonModule ((pkgs.meson.override { python3 = python; }).overrideAttrs
-     (oldAttrs: { # We do not want the setup hook in Python packages because the build is performed differently.
-       setupHook = null;
+   x256 = callPackage ../development/python-modules/x256 { };
+ 
+   xapian = callPackage ../development/python-modules/xapian {
