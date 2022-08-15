@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] listmonk: init at 2.2.0
-Date: Mon, 15 Aug 2022 16:28:06 +0000
-Message-ID: <185320.c1215303344@nixpkgs.nixlore.dev>
-In-Reply-To: <185320@nixpkgs.nixlore.dev>
-References: <185320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glitter: 1.5.15 -> 1.6.1
+Date: Mon, 15 Aug 2022 17:17:13 +0000
+Message-ID: <185133.c1215420209@nixpkgs.nixlore.dev>
+In-Reply-To: <185133@nixpkgs.nixlore.dev>
+References: <185133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185320#issuecomment-1215303344
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185133#issuecomment-1215420209
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you squash the commits together according to the contributing guide? Then I think we can merge.
-
-Done.
+1.6.1 released: https://github.com/Milo123459/glitter/releases/tag/v1.6.1
