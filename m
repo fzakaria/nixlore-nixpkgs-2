@@ -1,27 +1,27 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.strawberry-graphql: init at 0.125.0
-Date: Mon, 15 Aug 2022 11:25:25 +0000
-Message-ID: <185838.rc945632279@nixpkgs.nixlore.dev>
-In-Reply-To: <185838.rc945566486@nixpkgs.nixlore.dev>
-References: <185838@nixpkgs.nixlore.dev> <185838.rc945566486@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 11:29:54 +0000
+Message-ID: <185838.rc945636112@nixpkgs.nixlore.dev>
+In-Reply-To: <185838@nixpkgs.nixlore.dev>
+References: <185838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185838#discussion_r945632279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185838#discussion_r945636112
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/development/python-modules/backports_cached-property/default.nix b/pkgs/development/python-modules/backports_cached-property/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +    owner = "strawberry-graphql";
-> +    repo = "strawberry";
-> +    rev = version;
-> +    sha256 = "sha256-NBQ7/h27WnyAX5KnonBzL4ExipRP5OhT5UyDNjb8wPQ=";
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-kwb57tbsVf0Vas5rwQlOLIb65fsr8HtqnAB0XGVudd0=";
 > +  };
 > +
-> +  patches = [
-> +    ./fix_cached_property.patch
+> +  nativeBuildInputs = [
+> +    setuptools setuptools-scm wheel
+> +  ];
 
-Added package backports.cached-property.
+Don't need move to `propagatedBuildInputs` section?
