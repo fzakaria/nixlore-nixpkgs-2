@@ -1,43 +1,488 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "Luis-Hebendanz" <luis.nixos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Fix mk flutter app
-Date: Mon, 15 Aug 2022 19:29:58 +0000
-Message-ID: <186839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Fixed mkFlutterApp to work with flutter apps without plugins
+Date: Mon, 15 Aug 2022 19:29:59 +0000
+Message-ID: <186839.patch.dd45be64a265@nixpkgs.nixlore.dev>
+In-Reply-To: <186839@nixpkgs.nixlore.dev>
+References: <186839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186839/commits/dd45be64a26511c29dd30b965c8ff37a4f25a6cb
 X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-After upgrading flutter to version 3 in https://github.com/NixOS/nixpkgs/pull/173200 I found a bug in the mkFlutterApp
-which only successfully build the app if it used flutter plugins. I removed that necessity and cleaned up the code a bit.
-Alongside these changes I had to recalculate the vendorHash of the packages: fluffychat and firmware-updater while also simultaneously upgrading fluffychat to the newest version and fix the build issues.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186839
-base-commit: 6a4213ff8cff1b23455d47e8390482397d2988e6
+ pkgs/build-support/flutter/default.nix | 447 ++++++++++++-------------
+ 1 file changed, 220 insertions(+), 227 deletions(-)
+
+diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
+index 691b2c5c6e60..4fce922128da 100644
+--- a/pkgs/build-support/flutter/default.nix
++++ b/pkgs/build-support/flutter/default.nix
+@@ -27,6 +27,8 @@
+ , dart
+ , nukeReferences
+ , targetPlatform
++, fetchgit
++, clang
+ , bash
+ , curl
+ , unzip
+@@ -44,7 +46,6 @@ let
+   fetchAttrs = [ "src" "sourceRoot" "setSourceRoot" "unpackPhase" "patches" ];
+   getAttrsOrNull = names: attrs: lib.genAttrs names (name: if attrs ? ${name} then attrs.${name} else null);
+   flutterDeps = [
+-    # flutter deps
+     flutter.unwrapped
+     bash
+     curl
+@@ -55,230 +56,222 @@ let
+     xz
+   ];
+   self =
+-(self: llvmPackages_13.stdenv.mkDerivation (args // {
+-  deps = stdenvNoCC.mkDerivation (lib.recursiveUpdate (getAttrsOrNull fetchAttrs args) {
+-    name = "${self.name}-deps-flutter-v${flutter.unwrapped.version}-${targetPlatform.system}.tar.gz";
+-
+-    nativeBuildInputs = flutterDeps ++ [
+-      nukeReferences
+-    ];
+-
+-    # avoid pub phase
+-    dontBuild = true;
+-
+-    installPhase = ''
+-      . ${../fetchgit/deterministic-git}
+-
+-      TMP=$(mktemp -d)
+-
+-      export HOME="$TMP"
+-      export PUB_CACHE=''${PUB_CACHE:-"$HOME/.pub-cache"}
+-      export ANDROID_EMULATOR_USE_SYSTEM_LIBS=1
+-
+-      flutter config --no-analytics &>/dev/null # mute first-run
+-      flutter config --enable-linux-desktop
+-      flutter packages get
+-      flutter build linux || true # so it downloads tools
+-      ${lib.optionalString (args ? flutterExtraFetchCommands) args.flutterExtraFetchCommands}
+-
+-      RES="$TMP"
+-
+-      mkdir -p "$RES/f"
+-
+-      # so we can use lock, diff yaml
+-      cp "pubspec.yaml" "$RES"
+-      cp "pubspec.lock" "$RES"
+-      mv .dart_tool .flutter-plugins .flutter-plugins-dependencies .packages "$RES/f"
+-
+-      # replace paths with placeholders
+-      find "$RES" -type f -exec sed -i \
+-        -e s,$TMP,${placeholder_deps},g \
+-        -e s,${flutter.unwrapped},${placeholder_flutter},g \
+-        {} +
+-
+-      remove_line_matching() {
+-        replace_line_matching "$1" "$2" ""
+-      }
+-
+-      replace_line_matching() {
+-        sed "s|.*$2.*|$3|g" -r -i "$1"
+-      }
+-
+-      # nuke nondeterminism
+-
+-      # clientId is random
+-      remove_line_matching "$RES/.flutter" clientId
+-
+-      # deterministic git repos
+-      find "$RES" -iname .git -type d | while read -r repoGit; do
+-        make_deterministic_repo "$(dirname "$repoGit")"
+-      done
+-
+-      # dart _fetchedAt, etc
+-      DART_DATE=$(date --date="@$SOURCE_DATE_EPOCH" -In | sed "s|,|.|g" | sed "s|+.*||g")
+-      find "$RES/.pub-cache" -iname "*.json" -exec sed -r 's|.*_fetchedAt.*|    "_fetchedAt": "'"$DART_DATE"'",|g' -i {} +
+-      replace_line_matching "$RES/f/.dart_tool/package_config.json" '"generated"' '"generated": "'"$DART_DATE"'",'
+-      replace_line_matching "$RES/f/.flutter-plugins-dependencies" '"date_created"' '"date_created": "'"$DART_DATE"'",'
+-      remove_line_matching "$RES/f/.packages" "Generated by pub"
+-
+-      # nuke refs
+-      find "$RES" -type f -exec nuke-refs {} +
+-
+-      # Build a reproducible tar, per instructions at https://reproducible-builds.org/docs/archives/
+-      tar --owner=0 --group=0 --numeric-owner --format=gnu \
+-          --sort=name --mtime="@$SOURCE_DATE_EPOCH" \
+-          -czf "$out" -C "$RES" .
+-    '';
+-
+-    GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-
+-    impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
+-      "GIT_PROXY_COMMAND" "NIX_GIT_SSL_CAINFO" "SOCKS_SERVER"
+-    ];
+-
+-    # unnecesarry
+-    dontFixup = true;
+-
+-    outputHashAlgo = if self ? vendorHash then null else "sha256";
+-    # outputHashMode = "recursive";
+-    outputHash = if self ? vendorHash then
+-      self.vendorHash
+-    else if self ? vendorSha256 then
+-      self.vendorSha256
+-    else
+-      lib.fakeSha256;
+-
+-  });
+-
+-  nativeBuildInputs = flutterDeps ++ [
+-    # flutter dev tools
+-    cmake
+-    ninja
+-    pkg-config
+-    wrapGAppsHook
+-    # flutter likes dynamic linking
+-    autoPatchelfHook
+-  ] ++ lib.optionals (args ? nativeBuildInputs) args.nativeBuildInputs;
+-
+-  buildInputs = [
+-    # cmake deps
+-    gtk3
+-    glib
+-    pcre
+-    util-linux
+-    # also required by cmake, not sure if really needed or dep of all packages
+-    libselinux
+-    libsepol
+-    libthai
+-    libdatrie
+-    xorg.libXdmcp
+-    xorg.libXtst
+-    libxkbcommon
+-    dbus
+-    at-spi2-core
+-    libsecret
+-    jsoncpp
+-    # build deps
+-    xorg.libX11
+-    # directly required by build
+-    libepoxy
+-  ] ++ lib.optionals (args ? buildInputs) args.buildInputs;
+-
+-  # TODO: do we need this?
+-  NIX_LDFLAGS = "-rpath ${lib.makeLibraryPath self.buildInputs}";
+-  NIX_CFLAGS_COMPILE = "-I${xorg.libX11}/include";
+-  LD_LIBRARY_PATH = lib.makeLibraryPath self.buildInputs;
+-
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    # for some reason fluffychat build breaks without this - seems file gets overriden by some tool
+-    cp pubspec.yaml pubspec-backup
+-
+-    # we get this from $depsFolder so disabled for now, but we might need it again once deps are fetched properly
+-    # flutter config --no-analytics >/dev/null 2>/dev/null # mute first-run
+-    # flutter config --enable-linux-desktop
+-
+-    # extract deps
+-    depsFolder=$(mktemp -d)
+-    tar xzf "$deps" -C "$depsFolder"
+-
+-    # after extracting update paths to point to real paths
+-    find "$depsFolder" -type f -exec sed -i \
+-      -e s,${placeholder_deps},$depsFolder,g \
+-      -e s,${placeholder_flutter},${flutter.unwrapped},g \
+-      {} +
+-
+-    # ensure we're using a lockfile for the right package version
+-    if [ -e pubspec.lock ]; then
+-      # FIXME: currently this is broken. in theory this should not break, but flutter has it's own way of doing things.
+-      # diff -u pubspec.lock $depsFolder/pubspec.lock
+-      true
+-    else
+-      cp -v "$depsFolder/pubspec.lock" .
+-    fi
+-    diff -u pubspec.yaml $depsFolder/pubspec.yaml
+-
+-    mv -v $(find $depsFolder/f -type f) .
+-
+-    # prepare
+-    export HOME=$depsFolder
+-    export PUB_CACHE=''${PUB_CACHE:-"$HOME/.pub-cache"}
+-    export ANDROID_EMULATOR_USE_SYSTEM_LIBS=1
+-
+-    # binaries need to be patched
+-    autoPatchelf -- "$depsFolder"
+-
+-    runHook postConfigure
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    # for some reason fluffychat build breaks without this - seems file gets overriden by some tool
+-    mv pubspec-backup pubspec.yaml
+-    mkdir -p build/flutter_assets/fonts
+-
+-    flutter packages get --offline -v
+-    flutter build linux --release -v
+-
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    built=build/linux/*/release/bundle
+-
+-    mkdir -p $out/bin
+-    mv $built $out/app
+-
+-    for f in $(find $out/app -iname "*.desktop" -type f); do
+-      install -D $f $out/share/applications/$(basename $f)
+-    done
+-
+-    for f in $(find $out/app -maxdepth 1 -type f); do
+-      ln -s $f $out/bin/$(basename $f)
+-    done
+-
+-    # this confuses autopatchelf hook otherwise
+-    rm -rf "$depsFolder"
+-
+-    # make *.so executable
+-    find $out/app -iname "*.so" -type f -exec chmod +x {} +
+-
+-    # remove stuff like /build/source/packages/ubuntu_desktop_installer/linux/flutter/ephemeral
+-    for f in $(find $out/app -executable -type f); do
+-      if patchelf --print-rpath "$f" | grep /build; then # this ignores static libs (e,g. libapp.so) also
+-        echo "strip RPath of $f"
+-        newrp=$(patchelf --print-rpath $f | sed -r "s|/build.*ephemeral:||g" | sed -r "s|/build.*profile:||g")
+-        patchelf --set-rpath "$newrp" "$f"
+-      fi
+-    done
+-
+-    runHook postInstall
+-  '';
+-})) self;
++    (self: llvmPackages_13.stdenv.mkDerivation (args // rec {
++      deps = stdenvNoCC.mkDerivation (lib.recursiveUpdate (getAttrsOrNull fetchAttrs args) {
++        name = "${self.name}-deps-flutter-v${flutter.unwrapped.version}-${targetPlatform.system}.tar.gz";
++
++        nativeBuildInputs = flutterDeps ++ [
++          nukeReferences
++        ];
++
++        dontBuild = true;
++
++        installPhase = ''
++          . ${../fetchgit/deterministic-git}
++
++          TMP=$(mktemp -d)
++
++          export HOME="$TMP"
++          export PUB_CACHE=''${PUB_CACHE:-"$HOME/.pub-cache"}
++          export ANDROID_EMULATOR_USE_SYSTEM_LIBS=1
++
++          flutter config --no-analytics &>/dev/null # mute first-run
++          flutter config --enable-linux-desktop
++          flutter packages get
++
++          # Make flutter build fail but let it download the flutter tools needed
++          flutter build linux 2>/dev/null || true # so it downloads tools
++          ${lib.optionalString (args ? flutterExtraFetchCommands) args.flutterExtraFetchCommands}
++
++          RES="$TMP"
++
++          mkdir -p "$RES/f"
++
++          # so we can use lock, diff yaml
++          cp "pubspec.yaml" "$RES"
++          cp "pubspec.lock" "$RES"
++          mv .dart_tool .flutter-plugins .flutter-plugins-dependencies .packages "$RES/f" || true
++
++          # replace paths with placeholders
++          find "$RES" -type f -exec sed -i \
++            -e s,$TMP,${placeholder_deps},g \
++            -e s,${flutter.unwrapped},${placeholder_flutter},g \
++            {} +
++
++          remove_line_matching() {
++            replace_line_matching "$1" "$2" ""
++          }
++
++          replace_line_matching() {
++            sed "s|.*$2.*|$3|g" -r -i "$1"
++          }
++
++          # nuke nondeterminism
++          nuke-refs
++
++          # clientId is random
++          remove_line_matching "$RES/.flutter" clientId
++
++          # deterministic git repos
++          find "$RES" -iname .git -type d | while read -r repoGit; do
++            make_deterministic_repo "$(dirname "$repoGit")"
++          done
++
++          # dart _fetchedAt, etc
++          DART_DATE=$(date --date="@$SOURCE_DATE_EPOCH" -In | sed "s|,|.|g" | sed "s|+.*||g")
++          find "$RES/.pub-cache" -iname "*.json" -exec sed -r 's|.*_fetchedAt.*|    "_fetchedAt": "'"$DART_DATE"'",|g' -i {} +
++          replace_line_matching "$RES/f/.dart_tool/package_config.json" '"generated"' '"generated": "'"$DART_DATE"'",'
++          replace_line_matching "$RES/f/.flutter-plugins-dependencies" '"date_created"' '"date_created": "'"$DART_DATE"'",' || true
++          remove_line_matching "$RES/f/.packages" "Generated by pub"
++
++          # nuke refs
++          find "$RES" -type f -exec nuke-refs {} +
++
++          # Build a reproducible tar, per instructions at https://reproducible-builds.org/docs/archives/
++          tar --owner=0 --group=0 --numeric-owner --format=gnu \
++              --sort=name --mtime="@$SOURCE_DATE_EPOCH" \
++              -czf "$out" -C "$RES" .
++        '';
++
++        # Disable NixOS Sandbox to fetch flutter required build tools through the flutter command
++        # We do not build the application here but just predownload the tools and checksum them with
++        # 'vendorHash'
++        GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++        SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++        impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
++          "GIT_PROXY_COMMAND"
++          "NIX_GIT_SSL_CAINFO"
++          "SOCKS_SERVER"
++        ];
++
++        outputHashAlgo = if self ? vendorHash then null else "sha256";
++
++        outputHash =
++          if self ? vendorHash then
++            self.vendorHash
++          else if self ? vendorSha256 then
++            self.vendorSha256
++          else
++            lib.fakeSha256;
++      });
++
++      nativeBuildInputs = flutterDeps ++ [
++        cmake
++        ninja
++        pkg-config
++        wrapGAppsHook
++        autoPatchelfHook
++      ] ++ lib.optionals (args ? nativeBuildInputs) args.nativeBuildInputs;
++
++      buildInputs = [
++        gtk3
++        glib
++        pcre
++        util-linux
++        libselinux
++        libsepol
++        libthai
++        libdatrie
++        xorg.libXdmcp
++        xorg.libXtst
++        libxkbcommon
++        dbus
++        at-spi2-core
++        libsecret
++        jsoncpp
++        xorg.libX11
++        libepoxy
++      ] ++ lib.optionals (args ? buildInputs) args.buildInputs;
++
++      configurePhase = ''
++        runHook preConfigure
++
++        # for some reason fluffychat build breaks without this - seems file gets overriden by some tool
++        cp pubspec.yaml pubspec-backup
++
++        # we get this from $depsFolder so disabled for now, but we might need it again once deps are fetched properly
++        # flutter config --no-analytics >/dev/null 2>/dev/null # mute first-run
++        # flutter config --enable-linux-desktop
++
++        # extract deps
++        depsFolder=$(mktemp -d)
++        tar xzf "$deps" -C "$depsFolder"
++
++        # after extracting update paths to point to real paths
++        find "$depsFolder" -type f -exec sed -i \
++          -e s,${placeholder_deps},$depsFolder,g \
++          -e s,${placeholder_flutter},${flutter.unwrapped},g \
++          {} +
++
++        # ensure we're using a lockfile for the right package version
++        if [ -e pubspec.lock ]; then
++          # FIXME: currently this is broken. in theory this should not break, but flutter has it's own way of doing things.
++          # diff -u pubspec.lock $depsFolder/pubspec.lock
++          true
++        else
++          cp -v "$depsFolder/pubspec.lock" .
++        fi
++        diff -u pubspec.yaml $depsFolder/pubspec.yaml
++
++        mv -v $(find $depsFolder/f -type f) .
++
++        # prepare
++        export HOME=$depsFolder
++        export PUB_CACHE=''${PUB_CACHE:-"$HOME/.pub-cache"}
++        export ANDROID_EMULATOR_USE_SYSTEM_LIBS=1
++
++        # binaries need to be patched
++        autoPatchelf -- "$depsFolder"
++
++        runHook postConfigure
++      '';
++
++      buildPhase = ''
++        runHook preBuild
++
++        # for some reason fluffychat build breaks without this - seems file gets overriden by some tool
++        mv pubspec-backup pubspec.yaml
++        mkdir -p build/flutter_assets/fonts
++
++        flutter packages get --offline -v
++        flutter build linux --release -v
++
++        runHook postBuild
++      '';
++
++      installPhase = ''
++        runHook preInstall
++
++        built=build/linux/*/release/bundle
++
++        mkdir -p $out/bin
++        mv $built $out/app
++
++        for f in $(find $out/app -iname "*.desktop" -type f); do
++          install -D $f $out/share/applications/$(basename $f)
++        done
++
++        for f in $(find $out/app -maxdepth 1 -type f); do
++          ln -s $f $out/bin/$(basename $f)
++        done
++
++        # this confuses autopatchelf hook otherwise
++        rm -rf "$depsFolder"
++
++        # make *.so executable
++        find $out/app -iname "*.so" -type f -exec chmod +x {} +
++
++        # remove stuff like /build/source/packages/ubuntu_desktop_installer/linux/flutter/ephemeral
++        for f in $(find $out/app -executable -type f); do
++          if patchelf --print-rpath "$f" | grep /build; then # this ignores static libs (e,g. libapp.so) also
++            echo "strip RPath of $f"
++            newrp=$(patchelf --print-rpath $f | sed -r "s|/build.*ephemeral:||g" | sed -r "s|/build.*profile:||g")
++            patchelf --set-rpath "$newrp" "$f"
++          fi
++        done
++
++        runHook postInstall
++      '';
++    })) self;
+ in
+-  self
++self
