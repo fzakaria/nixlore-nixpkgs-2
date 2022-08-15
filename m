@@ -1,33 +1,39 @@
-From: "Winter" <winter@winter.cafe>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: actually add fetchgit tests to passthru.tests
-Date: Mon, 15 Aug 2022 02:49:08 +0000
-Message-ID: <186741.patch.2bc453a25af3@nixpkgs.nixlore.dev>
-In-Reply-To: <186741@nixpkgs.nixlore.dev>
-References: <186741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] PyQt6: init at 6.4.0
+Date: Mon, 15 Aug 2022 02:50:22 +0000
+Message-ID: <186689.rc945394219@nixpkgs.nixlore.dev>
+In-Reply-To: <186689.rc945368397@nixpkgs.nixlore.dev>
+References: <186689@nixpkgs.nixlore.dev> <186689.rc945368397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186741/commits/2bc453a25af34f4ecf8a4f798b146d6450786e1a
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186689#discussion_r945394219
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nested attrsets don't get built when running `nix-build -A git.tests`, so we use the update operator to add the attributes from `tests.fetchgit` to `passthru.tests`.
----
- .../version-management/git-and-tools/git/default.nix           | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +    qtquicktimeline
+> +  ]
+> +    ++ lib.optional withConnectivity qtconnectivity
+> +    ++ lib.optional withMultimedia qtmultimedia
+> +    ++ lib.optional withWebKit qtwebkit
+> +    ++ lib.optional withWebSockets qtwebsockets
+> +    ++ lib.optional withLocation qtlocation
+> +  ;
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 9cab44840d4a..3fd055e7148c 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -375,8 +375,7 @@ stdenv.mkDerivation (finalAttrs: {
-         doInstallCheck = true;
-       });
-       buildbot-integration = nixosTests.buildbot;
--      inherit (tests) fetchgit;
--    };
-+    } // tests.fetchgit;
-   };
- 
-   meta = {
+I think it's correct the way it is.
+
+The Qt module deps for PyQt6 have things needed both on the native platform and on the destination platform, as at build time it needs to look through the specs in the dev output to generate code.
+
+The 5.x version of this package does the same thing.
+
+Example output when not using `nativeBuildInputs`:
+
+```
+python3.10-PyQt6>   /nix/store/f5hlylpngpc59nnh6knxn70g20p0vhza-qtbase-6.3.1-dev/bin/qmake QtQml.pro
+python3.10-PyQt6>   Info: creating stash file /build/tmpemfmvvwj/cfgtest_QtQml/.qmake.stash
+python3.10-PyQt6>   Project ERROR: Unknown module(s) in QT: qml
+```
