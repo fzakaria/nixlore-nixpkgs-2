@@ -1,27 +1,27 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] quarto: init at 1.1.189
-Date: Mon, 15 Aug 2022 05:38:21 +0000
-Message-ID: <186697.rc945436156@nixpkgs.nixlore.dev>
-In-Reply-To: <186697.patch.e7a66a4a2200@nixpkgs.nixlore.dev>
-References: <186697@nixpkgs.nixlore.dev> <186697.patch.e7a66a4a2200@nixpkgs.nixlore.dev>
+Date: Mon, 15 Aug 2022 05:40:18 +0000
+Message-ID: <186697.rc945436816@nixpkgs.nixlore.dev>
+In-Reply-To: <186697.rc945336252@nixpkgs.nixlore.dev>
+References: <186697@nixpkgs.nixlore.dev> <186697.rc945336252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#discussion_r945436156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#discussion_r945436816
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
-> @@ -0,0 +1,55 @@
+> @@ -0,0 +1,56 @@
 > [...]
-> +    description = "Open-source scientific and technical publishing system built on Pandoc. ";
-> +    longDescription = ''
-> +        Quarto is an open-source scientific and technical publishing system built on Pandoc.
-> +        Quarto documents are authored using markdown, an easy to write plain text format.
-> +    '';
-> +    homepage = "https://quarto.org/";
-> +    changelog = "https://github.com/quarto-dev/quarto-cli/releases/tag/v${finalAttrs.version}";
-> +    license = licenses.gpl2;
+> +      rm src/quarto-${finalAttrs.version}/bin/tools/esbuild
+> +
+> +      mv src/quarto-${finalAttrs.version}/bin/* $out/bin
+> +      mv src/quarto-${finalAttrs.version}/share/* $out/share
+> +
+> +      ln -s ${deno.outPath}/bin/deno $out/bin/tools/deno
+> +      ln -s ${pandoc.outPath}/bin/pandoc $out/bin/tools/pandoc
+> +      ln -s ${esbuild.outPath}/bin/esbuild $out/bin/tools/esbuild
 
-The license is GPLv2 or later, `gpl2Plus`.
+Do we really need to add these symlinks to `$out/bin/tools` (a really ugly directory to have) instead of wrapping the binaries and adding the dependencies to PATH?
