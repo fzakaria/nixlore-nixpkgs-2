@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.flask-jwt-extended: 4.4.2 -> 4.4.4
-Date: Mon, 15 Aug 2022 16:50:21 +0000
-Message-ID: <186816.patch.50500713c37b@nixpkgs.nixlore.dev>
-In-Reply-To: <186816@nixpkgs.nixlore.dev>
-References: <186816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.16.1 -> 0.16.2
+Date: Mon, 15 Aug 2022 16:51:32 +0000
+Message-ID: <186756.merged.1660582292@nixpkgs.nixlore.dev>
+In-Reply-To: <186756@nixpkgs.nixlore.dev>
+References: <186756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186816/commits/50500713c37b40c570cd6a8cefcda713d5e43688
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186756
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/flask-jwt-extended/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/flask-jwt-extended/default.nix b/pkgs/development/python-modules/flask-jwt-extended/default.nix
-index 4beac84ccefc..3764cc36cb0f 100644
---- a/pkgs/development/python-modules/flask-jwt-extended/default.nix
-+++ b/pkgs/development/python-modules/flask-jwt-extended/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "flask-jwt-extended";
--  version = "4.4.2";
-+  version = "4.4.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "Flask-JWT-Extended";
-     inherit version;
--    hash = "sha256-9YK7qYD89yirclDbtvvcqNTgdOJOspFbARhDdv//mMc=";
-+    hash = "sha256-YrUh11SUwpCmRq6KzHcSNyHkNkeQ8eZK8AONgjlh+/A=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as e2f2ee2b47e9741b2a7756cea08de91be61bac59.
