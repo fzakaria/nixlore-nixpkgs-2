@@ -1,44 +1,22 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 106.0.5216.6 -> 106.0.5231.2
-Date: Mon, 15 Aug 2022 21:09:00 +0000
-Message-ID: <186850.patch.0e03ad366a4a@nixpkgs.nixlore.dev>
-In-Reply-To: <186850@nixpkgs.nixlore.dev>
-References: <186850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "mullvad-vpn: 2022.2 -> 2022.3"
+Date: Mon, 15 Aug 2022 21:14:50 +0000
+Message-ID: <186743.c1215828516@nixpkgs.nixlore.dev>
+In-Reply-To: <186743@nixpkgs.nixlore.dev>
+References: <186743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186850/commits/0e03ad366a4a07354a7a09866fd0b2d8a524a1f0
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186743#issuecomment-1215828516
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> perhaps it's better to revert first and then investigate the issue
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 4e3caaf5a42d..7bf5385b13c4 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,15 +32,15 @@
-     }
-   },
-   "dev": {
--    "version": "106.0.5216.6",
--    "sha256": "1mgdzm5iw0ml9w68wszcscw0d3l2rlsanhznyz2ll2qv412wxgci",
--    "sha256bin64": "02kj2swqfvcvn27x22i98g7r0fj4p20bqcabagigxs1bhxw56akc",
-+    "version": "106.0.5231.2",
-+    "sha256": "0cygann80jmc2vk83kpc7kprhw75yf7qqfi1208ksyp6m94cxnp6",
-+    "sha256bin64": "1p7hq5vsmwgkyjam7blm1gxa246dg5plhk2f0vbvlnycwj54cvjm",
-     "deps": {
-       "gn": {
--        "version": "2022-07-11",
-+        "version": "2022-08-08",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "9ef321772ecc161937db69acb346397e0ccc484d",
--        "sha256": "0j85kgf8c1psys6kfsq5mph8n80hcbzhr7d2blqiiysmjj0wc6ng"
-+        "rev": "3d773bba0927e67eae8fdaee5e28b0f6203d3bee",
-+        "sha256": "1pfv6iq04r5lbg5b6xa6d5vn6mzyqksmspris7cgq5lihwq825ld"
-       }
-     }
-   },
+Not really. We should first understand what and how something is broken and then try to understand it instead of blindly reverting an update. If we fail to understand why something is broken then it is fine to revert an update.
+
+> Alright, let's revert this. It seems to be an upstream issue:
+> [mullvad/mullvadvpn-app#3841](https://github.com/mullvad/mullvadvpn-app/issues/3841)
+
+If there is an upstream issue that is generally affecting the software then this is a good reason to revert an update. Even better would be if we added a comment so that we know a certain version if broken and we shouldn't update to it again.
