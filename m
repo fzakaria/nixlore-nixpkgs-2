@@ -1,15 +1,19 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xp-pen-deco-01-v2-driver: init at 3.2.3.220323-1
-Date: Sun, 14 Aug 2022 14:00:12 +0000
-Message-ID: <182218.merged.1660485612@nixpkgs.nixlore.dev>
-In-Reply-To: <182218@nixpkgs.nixlore.dev>
-References: <182218@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_restool:_20.12_=E2=86=92_2.4?=
+Date: Mon, 15 Aug 2022 00:09:31 +0000
+Message-ID: <182203.c1214480474@nixpkgs.nixlore.dev>
+In-Reply-To: <182203@nixpkgs.nixlore.dev>
+References: <182203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182218
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182203#issuecomment-1214480474
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6512b21eabb4d52e87ea2edcf31a288e67b2e4f8.
+Result of `nixpkgs-review pr 182203` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- restool
