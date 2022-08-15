@@ -1,20 +1,38 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.limnoria: 2022.6.23 -> 2022.8.7
-Date: Mon, 15 Aug 2022 18:55:45 +0000
-Message-ID: <186744.c1215611524@nixpkgs.nixlore.dev>
-In-Reply-To: <186744@nixpkgs.nixlore.dev>
-References: <186744@nixpkgs.nixlore.dev>
+Subject: find-tarballs.nix not including patches
+Date: Mon, 15 Aug 2022 18:56:20 +0000
+Message-ID: <186831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186744#issuecomment-1215611524
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186831
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186744` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  2 packages built:
+The script https://github.com/NixOS/nixpkgs/blob/master/maintainers/scripts/find-tarballs.nix should report all sources used to build a package. It currently lacks support for patches?
 
-- python310Packages.limnoria
-- python39Packages.limnoria
+If we run find-tarballs on nethack, we should find the patch defined in nethack https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/nethack/default.nix#L27-L34 named `81d73ce417dda6a98e2e918e06922e68b67c53f7.patch`
+
+### Steps To Reproduce
+```
+nix-instantiate --json --eval --strict "<nixpkgs/maintainers/scripts/find-tarballs.nix>" --arg expr "(import <nixpkgs>{}).nethack" | nix-shell -p jq --run jq | grep "81d73ce417dda6a98e2e918e06922e68b67c53f7.patch"```
+### Expected behavior
+
+we should get the url to download `81d73ce417dda6a98e2e918e06922e68b67c53f7.patch` in the output, along with its name, hash and type.
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.11-xanmod1, NixOS, 22.11 (Raccoon), 22.11.20220808.39d7f92`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/8dvbcv90f940fg9biwz42xbh5d3xpjav-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/186831
