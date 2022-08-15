@@ -1,142 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nbconvert: use mistune 2.x
-Date: Mon, 15 Aug 2022 19:41:29 +0000
-Message-ID: <186804.c1215686382@nixpkgs.nixlore.dev>
-In-Reply-To: <186804@nixpkgs.nixlore.dev>
-References: <186804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django_3, archivebox: use hash instead of sha256
+Date: Mon, 15 Aug 2022 19:47:02 +0000
+Message-ID: <186837.closed.1660592822@nixpkgs.nixlore.dev>
+In-Reply-To: <186837@nixpkgs.nixlore.dev>
+References: <186837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186804#issuecomment-1215686382
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186837
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186804` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  45 packages failed to build:
-
-- manim
-- python310Packages.arviz
-- python310Packages.dalle-mini
-- python310Packages.elegy
-- python310Packages.folium
-- python310Packages.jupyterlab
-- python310Packages.jupyterlab-git
-- python310Packages.jupyterlab-lsp
-- python310Packages.jupytext
-- python310Packages.nbclassic
-- python310Packages.osmnx
-- python310Packages.pymc
-- python310Packages.qiskit
-- python310Packages.qiskit-aer
-- python310Packages.qiskit-finance
-- python310Packages.qiskit-ibmq-provider
-- python310Packages.qiskit-ignis
-- python310Packages.qiskit-nature
-- python310Packages.qiskit-optimization
-- spyder (python310Packages.spyder)
-- python310Packages.treex
-- python39Packages.arviz
-- python39Packages.dalle-mini
-- python39Packages.elegy
-- python39Packages.folium
-- python39Packages.jupyterlab
-- python39Packages.jupyterlab-git
-- python39Packages.jupyterlab-lsp
-- python39Packages.jupyterlab_server
-- python39Packages.jupytext
-- python39Packages.modeled
-- python39Packages.nbclassic
-- python39Packages.osmnx
-- python39Packages.pymc
-- python39Packages.qiskit
-- python39Packages.qiskit-aer
-- python39Packages.qiskit-finance
-- python39Packages.qiskit-ibmq-provider
-- python39Packages.qiskit-ignis
-- python39Packages.qiskit-nature
-- python39Packages.qiskit-optimization
-- python39Packages.robotframework-tools
-- python39Packages.spyder
-- python39Packages.treex
-- wolfram-notebook
-
-  76 packages built:
-
-- ihaskell
-- jupyter
-- opsdroid
-- python310Packages.Nikola
-- python310Packages.Pweave
-- python310Packages.ansible-kernel
-- python310Packages.augmax
-- python310Packages.batchspawner
-- python310Packages.datashader
-- python310Packages.dockerspawner
-- python310Packages.einops
-- python310Packages.jupyter
-- python310Packages.jupyter-lsp
-- python310Packages.jupyter-server-mathjax
-- python310Packages.jupyter-sphinx
-- python310Packages.jupyter_server
-- python310Packages.jupyterhub
-- python310Packages.jupyterhub-ldapauthenticator
-- python310Packages.jupyterhub-systemdspawner
-- python310Packages.jupyterhub-tmpauthenticator
-- python310Packages.jupyterlab_launcher
-- python310Packages.jupyterlab_server
-- python310Packages.livelossplot
-- python310Packages.nbconflux
-- python310Packages.nbconvert
-- python310Packages.nbdime
-- python310Packages.nbsmoke
-- python310Packages.nbsphinx
-- python310Packages.nix-kernel
-- python310Packages.notebook
-- python310Packages.notedown
-- python310Packages.oauthenticator
-- python310Packages.papermill
-- python310Packages.phik
-- python310Packages.qiskit-machine-learning
-- python310Packages.qiskit-terra
-- python310Packages.vega
-- python310Packages.xarray-einstats
-- python39Packages.Nikola
-- python39Packages.Pweave
-- python39Packages.ansible-kernel
-- python39Packages.augmax
-- python39Packages.batchspawner
-- python39Packages.datashader
-- python39Packages.dockerspawner
-- python39Packages.einops
-- python39Packages.jupyter
-- python39Packages.jupyter-lsp
-- python39Packages.jupyter-server-mathjax
-- python39Packages.jupyter-sphinx
-- python39Packages.jupyter_server
-- python39Packages.jupyterhub
-- python39Packages.jupyterhub-ldapauthenticator
-- python39Packages.jupyterhub-systemdspawner
-- python39Packages.jupyterhub-tmpauthenticator
-- python39Packages.jupyterlab_launcher
-- python39Packages.livelossplot
-- python39Packages.moretools
-- python39Packages.nbconflux
-- python39Packages.nbconvert
-- python39Packages.nbdime
-- python39Packages.nbsmoke
-- python39Packages.nbsphinx
-- python39Packages.nix-kernel
-- python39Packages.notebook
-- python39Packages.notedown
-- python39Packages.oauthenticator
-- python39Packages.papermill
-- python39Packages.phik
-- python39Packages.qiskit-machine-learning
-- python39Packages.qiskit-terra
-- python39Packages.vega
-- python39Packages.xarray-einstats
-- python39Packages.zetup
-- sage
-- sageWithDoc
+Closed without merging.
