@@ -1,20 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mautrix: 0.17.3 -> 0.17.8
-Date: Mon, 15 Aug 2022 10:25:46 +0000
-Message-ID: <186746.c1214863381@nixpkgs.nixlore.dev>
-In-Reply-To: <186746@nixpkgs.nixlore.dev>
-References: <186746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: remove nss from LD_LIBRARY_PATH
+Date: Mon, 15 Aug 2022 10:28:08 +0000
+Message-ID: <186603.c1214865302@nixpkgs.nixlore.dev>
+In-Reply-To: <186603@nixpkgs.nixlore.dev>
+References: <186603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186746#issuecomment-1214863381
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186603#issuecomment-1214865302
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186746` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.mautrix (python310Packages.mautrix-appservice)
-- python39Packages.mautrix (python39Packages.mautrix-appservice)
+Ok, adding `--add-needed libXss.so` to the patchelf invocation makes it find it. Do we want to do that for those libs or keep them in LD_LIBRARY_PATH?
