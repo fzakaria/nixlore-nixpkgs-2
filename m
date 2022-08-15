@@ -1,40 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python310Packages.deezer-python: 5.4.0 -> 5.5.0
-Date: Mon, 15 Aug 2022 09:47:43 +0000
-Message-ID: <186774.patch.18a98dcd567f@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] fluxcd: 0.31.5 -> 0.32.0
+Date: Mon, 15 Aug 2022 09:47:44 +0000
+Message-ID: <186774.patch.f6dc229d10d9@nixpkgs.nixlore.dev>
 In-Reply-To: <186774@nixpkgs.nixlore.dev>
 References: <186774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186774/commits/18a98dcd567f05d484cbf5a86215bf031b03a78b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186774/commits/f6dc229d10d96bcbb353621597bbf1835f9b5130
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/deezer-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/fluxcd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deezer-python/default.nix b/pkgs/development/python-modules/deezer-python/default.nix
-index 62e92e8dde8d..65ff9a4c8c85 100644
---- a/pkgs/development/python-modules/deezer-python/default.nix
-+++ b/pkgs/development/python-modules/deezer-python/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
+index d458e7ce40aa..d98601f5aa0a 100644
+--- a/pkgs/applications/networking/cluster/fluxcd/default.nix
++++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
+@@ -1,9 +1,9 @@
+ { lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles }:
  
- buildPythonPackage rec {
-   pname = "deezer-python";
--  version = "5.4.0";
-+  version = "5.5.0";
-   format = "pyproject";
+ let
+-  version = "0.31.5";
+-  sha256 = "0dv34y79229n63i5as0qxf3lmlsfyk8p277i09hrq1vn86wnjdm7";
+-  manifestsSha256 = "1p5f05lgbv2hhl5dbank2mmhmhlkxn1rfnh09x02j22ldrvk3zzl";
++  version = "0.32.0";
++  sha256 = "1gxfnf47i26kzgsaxbl2pf02hn5dwb290qs894hz196jc2021a7n";
++  manifestsSha256 = "19jdmdipbshqv06xzkx5p4ym0x2jgrvnvsq38dg6b4y0iwzd9nmm";
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "browniebroke";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Lp5uIt6Zd8xQBcCWQcwL/YIHixXDpQ6ZTPSinLxr+PY=";
-+    hash = "sha256-VwN/EkJ2LtbCqSelPVl33dD1MFSlypUXmyw4FnH0ee4=";
+   manifests = fetchzip {
+     url =
+@@ -23,7 +23,7 @@ in buildGoModule rec {
+     inherit sha256;
    };
  
-   nativeBuildInputs = [
+-  vendorSha256 = "sha256-bTvVf6fsrWLayOwwxBo2iOz5Di4dHEiV45uGkAyWrMU=";
++  vendorSha256 = "sha256-pVK+VFfAk0jFp6u5mVB2p8CamPkD3/KRhYNy3zHUVCE=";
+ 
+   postUnpack = ''
+     cp -r ${manifests} source/cmd/flux/manifests
