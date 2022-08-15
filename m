@@ -1,32 +1,20 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ioccheck: fix build
-Date: Mon, 15 Aug 2022 09:59:30 +0000
-Message-ID: <186776.patch.7001e052e99e@nixpkgs.nixlore.dev>
-In-Reply-To: <186776@nixpkgs.nixlore.dev>
-References: <186776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dinghy: init at 0.13.2
+Date: Mon, 15 Aug 2022 10:09:21 +0000
+Message-ID: <186763.c1214849698@nixpkgs.nixlore.dev>
+In-Reply-To: <186763@nixpkgs.nixlore.dev>
+References: <186763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186776/commits/7001e052e99e35e8d77272a361d3045402f167ce
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186763#issuecomment-1214849698
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ioccheck/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 186763` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/ioccheck/default.nix b/pkgs/tools/security/ioccheck/default.nix
-index 8dd833f9d28f..439567ecb038 100644
---- a/pkgs/tools/security/ioccheck/default.nix
-+++ b/pkgs/tools/security/ioccheck/default.nix
-@@ -74,7 +74,8 @@ buildPythonApplication rec {
-     # Can be removed with the next release
-     substituteInPlace pyproject.toml \
-       --replace '"hurry.filesize" = "^0.9"' "" \
--      --replace 'vt-py = ">=0.6.1,<0.8.0"' 'vt-py = ">=0.6.1"'
-+      --replace 'vt-py = ">=0.6.1,<0.8.0"' 'vt-py = ">=0.6.1"' \
-+      --replace 'backoff = "^1.10.0"' 'backoff = ">=1.10.0"'
-   '';
- 
-   pythonImportsCheck = [
+  2 packages built:
+
+- python310Packages.dinghy
+- python39Packages.dinghy
