@@ -1,973 +1,1231 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] nixos/*: use properly indented strings for option docs
-Date: Mon, 15 Aug 2022 05:52:10 +0000
-Message-ID: <186754.patch.06c2d7ac88ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] nixos/*: mark pre-existing markdown descriptions as mdDoc
+Date: Mon, 15 Aug 2022 05:52:11 +0000
+Message-ID: <186754.patch.915b711187cc@nixpkgs.nixlore.dev>
 In-Reply-To: <186754@nixpkgs.nixlore.dev>
 References: <186754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186754/commits/06c2d7ac88ac639f30645cbdc4ad719c11c4fb10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186754/commits/915b711187ccd9deee3401cc6fee62416201584f
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-using regular strings works well for docbook because docbook is not as
-whitespace-sensitive as markdown. markdown would render all of these as
-code blocks when given the chance.
 ---
- nixos/modules/security/pam.nix                | 24 +++----
- .../buildbot/worker.nix                       |  4 +-
- nixos/modules/services/databases/mongodb.nix  |  4 +-
- nixos/modules/services/databases/mysql.nix    |  4 +-
- .../services/development/jupyter/default.nix  | 13 ++--
- nixos/modules/services/mail/postfix.nix       | 72 +++++++++----------
- nixos/modules/services/misc/exhibitor.nix     |  4 +-
- nixos/modules/services/monitoring/nagios.nix  | 20 +++---
- .../network-filesystems/yandex-disk.nix       |  4 +-
- nixos/modules/services/networking/bind.nix    | 40 +++++------
- .../networking/ircd-hybrid/default.nix        | 32 ++++-----
- nixos/modules/services/networking/kresd.nix   |  4 +-
- nixos/modules/services/security/haka.nix      |  4 +-
- .../services/web-apps/pgpkeyserver-lite.nix   | 16 ++---
- .../services/web-servers/nginx/default.nix    | 52 +++++++-------
- nixos/modules/services/web-servers/tomcat.nix |  4 +-
- .../services/web-servers/varnish/default.nix  | 20 +++---
- 17 files changed, 161 insertions(+), 160 deletions(-)
+ nixos/modules/hardware/corectrl.nix                  |  2 +-
+ nixos/modules/misc/wordlist.nix                      |  2 +-
+ nixos/modules/programs/mosh.nix                      |  2 +-
+ nixos/modules/programs/msmtp.nix                     |  2 +-
+ nixos/modules/programs/thefuck.nix                   |  2 +-
+ nixos/modules/programs/yabar.nix                     |  2 +-
+ nixos/modules/programs/zsh/oh-my-zsh.nix             |  8 ++++----
+ nixos/modules/programs/zsh/zsh-autoenv.nix           |  2 +-
+ nixos/modules/programs/zsh/zsh-autosuggestions.nix   |  2 +-
+ nixos/modules/security/acme/default.nix              |  2 +-
+ nixos/modules/security/sudo.nix                      |  2 +-
+ .../continuous-integration/buildkite-agents.nix      |  2 +-
+ .../continuous-integration/hydra/default.nix         |  2 +-
+ nixos/modules/services/development/lorri.nix         |  2 +-
+ nixos/modules/services/editors/infinoted.nix         |  2 +-
+ nixos/modules/services/games/crossfire-server.nix    |  4 ++--
+ nixos/modules/services/games/deliantra-server.nix    |  2 +-
+ nixos/modules/services/games/minetest-server.nix     |  6 +++---
+ nixos/modules/services/logging/logrotate.nix         |  4 ++--
+ nixos/modules/services/matrix/synapse.nix            |  2 +-
+ nixos/modules/services/misc/gitea.nix                |  2 +-
+ nixos/modules/services/misc/klipper.nix              |  2 +-
+ nixos/modules/services/misc/nix-daemon.nix           |  2 +-
+ nixos/modules/services/misc/rmfakecloud.nix          |  2 +-
+ nixos/modules/services/misc/zoneminder.nix           |  2 +-
+ nixos/modules/services/monitoring/collectd.nix       |  2 +-
+ nixos/modules/services/monitoring/datadog-agent.nix  |  4 ++--
+ .../services/monitoring/prometheus/default.nix       |  6 +++---
+ .../monitoring/prometheus/exporters/nginxlog.nix     |  2 +-
+ nixos/modules/services/monitoring/riemann-tools.nix  |  2 +-
+ .../services/network-filesystems/xtreemfs.nix        |  6 +++---
+ nixos/modules/services/networking/bind.nix           |  2 +-
+ .../services/networking/cloudflare-dyndns.nix        |  2 +-
+ nixos/modules/services/networking/dhcpcd.nix         |  2 +-
+ nixos/modules/services/networking/ferm.nix           |  2 +-
+ nixos/modules/services/networking/fireqos.nix        |  2 +-
+ nixos/modules/services/networking/gnunet.nix         |  2 +-
+ nixos/modules/services/networking/headscale.nix      |  2 +-
+ .../services/networking/iscsi/root-initiator.nix     |  2 +-
+ nixos/modules/services/networking/lokinet.nix        |  2 +-
+ nixos/modules/services/networking/monero.nix         |  2 +-
+ nixos/modules/services/networking/murmur.nix         |  2 +-
+ nixos/modules/services/networking/nar-serve.nix      |  2 +-
+ nixos/modules/services/networking/nixops-dns.nix     |  2 +-
+ nixos/modules/services/networking/ocserv.nix         |  2 +-
+ nixos/modules/services/networking/redsocks.nix       |  4 ++--
+ nixos/modules/services/networking/rpcbind.nix        |  2 +-
+ nixos/modules/services/networking/x2goserver.nix     |  2 +-
+ nixos/modules/services/networking/znc/options.nix    |  6 +++---
+ nixos/modules/services/search/meilisearch.nix        |  2 +-
+ nixos/modules/services/security/fail2ban.nix         |  2 +-
+ nixos/modules/services/security/infnoise.nix         |  2 +-
+ nixos/modules/services/security/oauth2_proxy.nix     |  2 +-
+ nixos/modules/services/system/cloud-init.nix         |  4 ++--
+ nixos/modules/services/system/self-deploy.nix        | 12 ++++++------
+ nixos/modules/services/web-apps/hedgedoc.nix         |  4 ++--
+ nixos/modules/services/web-apps/nexus.nix            |  2 +-
+ .../web-servers/apache-httpd/location-options.nix    |  2 +-
+ nixos/modules/services/web-servers/darkhttpd.nix     |  2 +-
+ .../services/web-servers/nginx/location-options.nix  |  2 +-
+ nixos/modules/services/web-servers/tomcat.nix        |  4 ++--
+ .../modules/services/x11/desktop-managers/phosh.nix  |  2 +-
+ nixos/modules/system/boot/kernel_config.nix          |  2 +-
+ nixos/modules/tasks/filesystems/zfs.nix              |  2 +-
+ nixos/modules/tasks/network-interfaces.nix           |  8 ++++----
+ nixos/modules/virtualisation/amazon-options.nix      |  2 +-
+ .../modules/virtualisation/google-compute-image.nix  |  2 +-
+ nixos/modules/virtualisation/libvirtd.nix            |  2 +-
+ nixos/modules/virtualisation/openstack-options.nix   |  2 +-
+ nixos/modules/virtualisation/parallels-guest.nix     |  2 +-
+ 70 files changed, 96 insertions(+), 96 deletions(-)
 
-diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index 8aa1bd09fa17..0113a6eb42ec 100644
---- a/nixos/modules/security/pam.nix
-+++ b/nixos/modules/security/pam.nix
-@@ -748,18 +748,18 @@ in
+diff --git a/nixos/modules/hardware/corectrl.nix b/nixos/modules/hardware/corectrl.nix
+index 3185f6486c71..345ec479e736 100644
+--- a/nixos/modules/hardware/corectrl.nix
++++ b/nixos/modules/hardware/corectrl.nix
+@@ -20,7 +20,7 @@ in
+         type = types.str;
+         default = "0xfffd7fff";
+         example = "0xffffffff";
+-        description = ''
++        description = lib.mdDoc ''
+           Sets the `amdgpu.ppfeaturemask` kernel option.
+           In particular, it is used here to set the overdrive bit.
+           Default is `0xfffd7fff` as it is less likely to cause flicker issues.
+diff --git a/nixos/modules/misc/wordlist.nix b/nixos/modules/misc/wordlist.nix
+index 988b522d7431..72ef226ca651 100644
+--- a/nixos/modules/misc/wordlist.nix
++++ b/nixos/modules/misc/wordlist.nix
+@@ -23,7 +23,7 @@ in
            }
-        ];
+         '';
  
--     description =
--       '' Define resource limits that should apply to users or groups.
--          Each item in the list should be an attribute set with a
--          <varname>domain</varname>, <varname>type</varname>,
--          <varname>item</varname>, and <varname>value</varname>
--          attribute.  The syntax and semantics of these attributes
--          must be that described in <citerefentry><refentrytitle>limits.conf</refentrytitle><manvolnum>5</manvolnum></citerefentry>.
--
--          Note that these limits do not apply to systemd services,
--          whose limits can be changed via <option>systemd.extraConfig</option>
--          instead.
--       '';
-+     description = ''
-+       Define resource limits that should apply to users or groups.
-+       Each item in the list should be an attribute set with a
-+       <varname>domain</varname>, <varname>type</varname>,
-+       <varname>item</varname>, and <varname>value</varname>
-+       attribute.  The syntax and semantics of these attributes
-+       must be that described in <citerefentry><refentrytitle>limits.conf</refentrytitle><manvolnum>5</manvolnum></citerefentry>.
-+
-+       Note that these limits do not apply to systemd services,
-+       whose limits can be changed via <option>systemd.extraConfig</option>
-+       instead.
-+     '';
+-        description = ''
++        description = lib.mdDoc ''
+           A set with the key names being the environment variable you'd like to
+           set and the values being a list of paths to text documents containing
+           lists of words. The various files will be merged, sorted, duplicates
+diff --git a/nixos/modules/programs/mosh.nix b/nixos/modules/programs/mosh.nix
+index 31aadb6aba61..9e56e1731d7c 100644
+--- a/nixos/modules/programs/mosh.nix
++++ b/nixos/modules/programs/mosh.nix
+@@ -17,7 +17,7 @@ in
+       type = lib.types.bool;
      };
- 
-     security.pam.services = mkOption {
-diff --git a/nixos/modules/services/continuous-integration/buildbot/worker.nix b/nixos/modules/services/continuous-integration/buildbot/worker.nix
-index 245f685764dc..513be78d485b 100644
---- a/nixos/modules/services/continuous-integration/buildbot/worker.nix
-+++ b/nixos/modules/services/continuous-integration/buildbot/worker.nix
-@@ -121,10 +121,10 @@ in {
-       keepalive = mkOption {
-         default = 600;
-         type = types.int;
--        description = "
-+        description = ''
-           This is a number that indicates how frequently keepalive messages should be sent
-           from the worker to the buildmaster, expressed in seconds.
--        ";
-+        '';
-       };
- 
-       package = mkOption {
-diff --git a/nixos/modules/services/databases/mongodb.nix b/nixos/modules/services/databases/mongodb.nix
-index 981185cc534c..97713b5d6e1b 100644
---- a/nixos/modules/services/databases/mongodb.nix
-+++ b/nixos/modules/services/databases/mongodb.nix
-@@ -35,9 +35,9 @@ in
-         default = pkgs.mongodb;
-         defaultText = literalExpression "pkgs.mongodb";
-         type = types.package;
--        description = "
-+        description = ''
-           Which MongoDB derivation to use.
--        ";
-+        '';
-       };
- 
-       user = mkOption {
-diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index 1a096d2a88a4..a42926a542f2 100644
---- a/nixos/modules/services/databases/mysql.nix
-+++ b/nixos/modules/services/databases/mysql.nix
-@@ -36,9 +36,9 @@ in
-       package = mkOption {
-         type = types.package;
-         example = literalExpression "pkgs.mariadb";
--        description = "
-+        description = ''
-           Which MySQL derivation to use. MariaDB packages are supported too.
--        ";
-+        '';
-       };
- 
-       user = mkOption {
-diff --git a/nixos/modules/services/development/jupyter/default.nix b/nixos/modules/services/development/jupyter/default.nix
-index b77f5adbd5e9..edcc6b7c6c0c 100644
---- a/nixos/modules/services/development/jupyter/default.nix
-+++ b/nixos/modules/services/development/jupyter/default.nix
-@@ -149,13 +149,14 @@ in {
+     withUtempter = mkOption {
+-      description = ''
++      description = lib.mdDoc ''
+         Whether to enable libutempter for mosh.
+         This is required so that mosh can write to /var/run/utmp (which can be queried with `who` to display currently connected user sessions).
+         Note, this will add a guid wrapper for the group utmp!
+diff --git a/nixos/modules/programs/msmtp.nix b/nixos/modules/programs/msmtp.nix
+index fbdab2cac559..023ffdd444b8 100644
+--- a/nixos/modules/programs/msmtp.nix
++++ b/nixos/modules/programs/msmtp.nix
+@@ -45,7 +45,7 @@ in {
+             passwordeval = "cat /secrets/password.txt";
            };
-         }
-       '';
--      description = "Declarative kernel config
-+      description = ''
-+        Declarative kernel config.
+         };
+-        description = ''
++        description = lib.mdDoc ''
+           Named accounts and their respective configurations.
+           The special name "default" allows a default account to be defined.
+           See msmtp(1) for the available options.
+diff --git a/nixos/modules/programs/thefuck.nix b/nixos/modules/programs/thefuck.nix
+index 18d09e26866c..6b939cce4195 100644
+--- a/nixos/modules/programs/thefuck.nix
++++ b/nixos/modules/programs/thefuck.nix
+@@ -22,7 +22,7 @@ in
+           default = "fuck";
+           type = types.str;
  
--      Kernels can be declared in any language that supports and has the required
--      dependencies to communicate with a jupyter server.
--      In python's case, it means that ipykernel package must always be included in
--      the list of packages of the targeted environment.
--      ";
-+        Kernels can be declared in any language that supports and has the required
-+        dependencies to communicate with a jupyter server.
-+        In python's case, it means that ipykernel package must always be included in
-+        the list of packages of the targeted environment.
-+      '';
+-          description = ''
++          description = lib.mdDoc ''
+             `thefuck` needs an alias to be configured.
+             The default value is `fuck`, but you can use anything else as well.
+           '';
+diff --git a/nixos/modules/programs/yabar.nix b/nixos/modules/programs/yabar.nix
+index 0ec668ada8eb..c6eb0eb10c34 100644
+--- a/nixos/modules/programs/yabar.nix
++++ b/nixos/modules/programs/yabar.nix
+@@ -62,7 +62,7 @@ in
+           to use `yabar-unstable'.
+         '';
+ 
+-        description = ''
++        description = lib.mdDoc ''
+           The package which contains the `yabar` binary.
+ 
+           Nixpkgs provides the `yabar` and `yabar-unstable`
+diff --git a/nixos/modules/programs/zsh/oh-my-zsh.nix b/nixos/modules/programs/zsh/oh-my-zsh.nix
+index b253b803edcc..41ea31b0f122 100644
+--- a/nixos/modules/programs/zsh/oh-my-zsh.nix
++++ b/nixos/modules/programs/zsh/oh-my-zsh.nix
+@@ -49,7 +49,7 @@ in
+         package = mkOption {
+           default = pkgs.oh-my-zsh;
+           defaultText = literalExpression "pkgs.oh-my-zsh";
+-          description = ''
++          description = lib.mdDoc ''
+             Package to install for `oh-my-zsh` usage.
+           '';
+ 
+@@ -67,7 +67,7 @@ in
+         custom = mkOption {
+           default = null;
+           type = with types; nullOr str;
+-          description = ''
++          description = lib.mdDoc ''
+             Path to a custom oh-my-zsh package to override config of oh-my-zsh.
+             (Can't be used along with `customPkgs`).
+           '';
+@@ -76,7 +76,7 @@ in
+         customPkgs = mkOption {
+           default = [];
+           type = types.listOf types.package;
+-          description = ''
++          description = lib.mdDoc ''
+             List of custom packages that should be loaded into `oh-my-zsh`.
+           '';
+         };
+@@ -92,7 +92,7 @@ in
+         cacheDir = mkOption {
+           default = "$HOME/.cache/oh-my-zsh";
+           type = types.str;
+-          description = ''
++          description = lib.mdDoc ''
+             Cache directory to be used by `oh-my-zsh`.
+             Without this option it would default to the read-only nix store.
+           '';
+diff --git a/nixos/modules/programs/zsh/zsh-autoenv.nix b/nixos/modules/programs/zsh/zsh-autoenv.nix
+index 62f497a45dd0..46fc4d49c597 100644
+--- a/nixos/modules/programs/zsh/zsh-autoenv.nix
++++ b/nixos/modules/programs/zsh/zsh-autoenv.nix
+@@ -11,7 +11,7 @@ in {
+       package = mkOption {
+         default = pkgs.zsh-autoenv;
+         defaultText = literalExpression "pkgs.zsh-autoenv";
+-        description = ''
++        description = lib.mdDoc ''
+           Package to install for `zsh-autoenv` usage.
+         '';
+ 
+diff --git a/nixos/modules/programs/zsh/zsh-autosuggestions.nix b/nixos/modules/programs/zsh/zsh-autosuggestions.nix
+index b6c36a082e77..92a3fc081370 100644
+--- a/nixos/modules/programs/zsh/zsh-autosuggestions.nix
++++ b/nixos/modules/programs/zsh/zsh-autosuggestions.nix
+@@ -24,7 +24,7 @@ in
+     strategy = mkOption {
+       type = types.listOf (types.enum [ "history" "completion" "match_prev_cmd" ]);
+       default = [ "history" ];
+-      description = ''
++      description = lib.mdDoc ''
+         `ZSH_AUTOSUGGEST_STRATEGY` is an array that specifies how suggestions should be generated.
+         The strategies in the array are tried successively until a suggestion is found.
+         There are currently three built-in strategies to choose from:
+diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+index 1df6d9eba953..f85cf2fc1211 100644
+--- a/nixos/modules/security/acme/default.nix
++++ b/nixos/modules/security/acme/default.nix
+@@ -676,7 +676,7 @@ let
+       inheritDefaults = mkOption {
+         default = true;
+         example = true;
+-        description = "Whether to inherit values set in `security.acme.defaults` or not.";
++        description = lib.mdDoc "Whether to inherit values set in `security.acme.defaults` or not.";
+         type = lib.types.bool;
+       };
      };
-   };
- 
-diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-index 75ef09dbc6ee..42344041842f 100644
---- a/nixos/modules/services/mail/postfix.nix
-+++ b/nixos/modules/services/mail/postfix.nix
-@@ -355,125 +355,125 @@ in
-       setgidGroup = mkOption {
+diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
+index faa99a31a6d6..68ceb6c230eb 100644
+--- a/nixos/modules/security/sudo.nix
++++ b/nixos/modules/security/sudo.nix
+@@ -46,7 +46,7 @@ in
+       type = types.package;
+       default = pkgs.sudo;
+       defaultText = literalExpression "pkgs.sudo";
+-      description = ''
++      description = lib.mdDoc ''
+         Which package to use for `sudo`.
+       '';
+     };
+diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+index cafa40dc6e5f..8e8a65b56b78 100644
+--- a/nixos/modules/services/continuous-integration/buildkite-agents.nix
++++ b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+@@ -193,7 +193,7 @@ in
+   options.services.buildkite-agents = mkOption {
+     type = types.attrsOf (types.submodule buildkiteOptions);
+     default = {};
+-    description = ''
++    description = lib.mdDoc ''
+       Attribute set of buildkite agents.
+       The attribute key is combined with the hostname and a unique integer to
+       create the final agent name. This can be overridden by setting the `name`
+diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
+index 7159ec287fc8..af6d86cd96b0 100644
+--- a/nixos/modules/services/continuous-integration/hydra/default.nix
++++ b/nixos/modules/services/continuous-integration/hydra/default.nix
+@@ -87,7 +87,7 @@ in
          type = types.str;
-         default = "postdrop";
--        description = "
-+        description = ''
-           How to call postfix setgid group (for postdrop). Should
-           be uniquely used group.
--        ";
-+        '';
-       };
+         default = localDB;
+         example = "dbi:Pg:dbname=hydra;host=postgres.example.org;user=foo;";
+-        description = ''
++        description = lib.mdDoc ''
+           The DBI string for Hydra database connection.
  
-       networks = mkOption {
-         type = types.nullOr (types.listOf types.str);
-         default = null;
-         example = ["192.168.0.1/24"];
--        description = "
-+        description = ''
-           Net masks for trusted - allowed to relay mail to third parties -
-           hosts. Leave empty to use mynetworks_style configuration or use
-           default (localhost-only).
--        ";
-+        '';
-       };
+           NOTE: Attempts to set `application_name` will be overridden by
+diff --git a/nixos/modules/services/development/lorri.nix b/nixos/modules/services/development/lorri.nix
+index a82b3f57f8e8..8c64e3d9a560 100644
+--- a/nixos/modules/services/development/lorri.nix
++++ b/nixos/modules/services/development/lorri.nix
+@@ -9,7 +9,7 @@ in {
+       enable = lib.mkOption {
+         default = false;
+         type = lib.types.bool;
+-        description = ''
++        description = lib.mdDoc ''
+           Enables the daemon for `lorri`, a nix-shell replacement for project
+           development. The socket-activated daemon starts on the first request
+           issued by the `lorri` command.
+diff --git a/nixos/modules/services/editors/infinoted.nix b/nixos/modules/services/editors/infinoted.nix
+index d2eb4946f2fb..c91197ea57b1 100644
+--- a/nixos/modules/services/editors/infinoted.nix
++++ b/nixos/modules/services/editors/infinoted.nix
+@@ -36,7 +36,7 @@ in {
+     certificateChain = mkOption {
+       type = types.nullOr types.path;
+       default = null;
+-      description = ''
++      description = lib.mdDoc ''
+         Chain of CA-certificates to which our `certificateFile` is relative.
+         Optional for TLS.
+       '';
+diff --git a/nixos/modules/services/games/crossfire-server.nix b/nixos/modules/services/games/crossfire-server.nix
+index a0dc1e6c564c..7820a08be40b 100644
+--- a/nixos/modules/services/games/crossfire-server.nix
++++ b/nixos/modules/services/games/crossfire-server.nix
+@@ -41,7 +41,7 @@ in {
+     stateDir = mkOption {
+       type = types.str;
+       default = "/var/lib/crossfire";
+-      description = ''
++      description = lib.mdDoc ''
+         Where to store runtime data (save files, persistent items, etc).
  
-       networksStyle = mkOption {
-         type = types.str;
-         default = "";
--        description = "
-+        description = ''
-           Name of standard way of trusted network specification to use,
-           leave blank if you specify it explicitly or if you want to use
-           default (localhost-only).
--        ";
-+        '';
-       };
+         If left at the default, this will be automatically created on server
+@@ -61,7 +61,7 @@ in {
  
-       hostname = mkOption {
-         type = types.str;
-         default = "";
--        description ="
-+        description = ''
-           Hostname to use. Leave blank to use just the hostname of machine.
-           It should be FQDN.
--        ";
-+        '';
-       };
+     configFiles = mkOption {
+       type = types.attrsOf types.str;
+-      description = ''
++      description = lib.mdDoc ''
+         Text to append to the corresponding configuration files. Note that the
+         files given in the example are *not* the complete set of files available
+         to customize; look in /etc/crossfire after enabling the server to see
+diff --git a/nixos/modules/services/games/deliantra-server.nix b/nixos/modules/services/games/deliantra-server.nix
+index 17bdf2aef776..f39044eda7c7 100644
+--- a/nixos/modules/services/games/deliantra-server.nix
++++ b/nixos/modules/services/games/deliantra-server.nix
+@@ -41,7 +41,7 @@ in {
+     stateDir = mkOption {
+       type = types.str;
+       default = "/var/lib/deliantra";
+-      description = ''
++      description = lib.mdDoc ''
+         Where to store runtime data (save files, persistent items, etc).
  
-       domain = mkOption {
-         type = types.str;
-         default = "";
--        description ="
-+        description = ''
-           Domain to use. Leave blank to use hostname minus first component.
--        ";
-+        '';
-       };
+         If left at the default, this will be automatically created on server
+diff --git a/nixos/modules/services/games/minetest-server.nix b/nixos/modules/services/games/minetest-server.nix
+index bc6ab7462d6b..34e0ba8c8e5c 100644
+--- a/nixos/modules/services/games/minetest-server.nix
++++ b/nixos/modules/services/games/minetest-server.nix
+@@ -25,7 +25,7 @@ in
+       gameId = mkOption {
+         type        = types.nullOr types.str;
+         default     = null;
+-        description = ''
++        description = lib.mdDoc ''
+           Id of the game to use. To list available games run
+           `minetestserver --gameid list`.
  
-       origin = mkOption {
-         type = types.str;
-         default = "";
--        description ="
-+        description = ''
-           Origin to use in outgoing e-mail. Leave blank to use hostname.
--        ";
-+        '';
-       };
+@@ -36,7 +36,7 @@ in
+       world = mkOption {
+         type        = types.nullOr types.path;
+         default     = null;
+-        description = ''
++        description = lib.mdDoc ''
+           Name of the world to use. To list available worlds run
+           `minetestserver --world list`.
  
-       destination = mkOption {
-         type = types.nullOr (types.listOf types.str);
-         default = null;
-         example = ["localhost"];
--        description = "
-+        description = ''
-           Full (!) list of domains we deliver locally. Leave blank for
-           acceptable Postfix default.
--        ";
-+        '';
-       };
+@@ -47,7 +47,7 @@ in
+       configPath = mkOption {
+         type        = types.nullOr types.path;
+         default     = null;
+-        description = ''
++        description = lib.mdDoc ''
+           Path to the config to use.
  
-       relayDomains = mkOption {
-         type = types.nullOr (types.listOf types.str);
-         default = null;
-         example = ["localdomain"];
--        description = "
-+        description = ''
-           List of domains we agree to relay to. Default is empty.
--        ";
-+        '';
-       };
- 
-       relayHost = mkOption {
-         type = types.str;
-         default = "";
--        description = "
-+        description = ''
-           Mail relay for outbound mail.
--        ";
-+        '';
-       };
- 
-       relayPort = mkOption {
+           If set to null, the config of the running user will be used:
+diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
+index 53230cc51e59..3ea130a891d4 100644
+--- a/nixos/modules/services/logging/logrotate.nix
++++ b/nixos/modules/services/logging/logrotate.nix
+@@ -79,7 +79,7 @@ let
+       priority = mkOption {
          type = types.int;
-         default = 25;
--        description = "
-+        description = ''
-           SMTP port for relay mail relay.
--        ";
-+        '';
+         default = 1000;
+-        description = ''
++        description = lib.mdDoc ''
+           Order of this logrotate block in relation to the others. The semantics are
+           the same as with `lib.mkOrder`. Smaller values have a greater priority.
+         '';
+@@ -260,7 +260,7 @@ in
+             priority = mkOption {
+               type = types.int;
+               default = 1000;
+-              description = ''
++              description = lib.mdDoc ''
+                 Order of this logrotate block in relation to the others. The semantics are
+                 the same as with `lib.mkOrder`. Smaller values are inserted first.
+               '';
+diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+index 0dbfcc17638d..a40ed93b4a6d 100644
+--- a/nixos/modules/services/matrix/synapse.nix
++++ b/nixos/modules/services/matrix/synapse.nix
+@@ -516,7 +516,7 @@ in {
+               type = types.bool;
+               default = true;
+               example = false;
+-              description = ''
++              description = lib.mdDoc ''
+                 Is the preview URL API enabled?  If enabled, you *must* specify an
+                 explicit url_preview_ip_range_blacklist of IPs that the spider is
+                 denied from accessing.
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 048ff3211654..5bcc0fbc7e19 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -183,7 +183,7 @@ in
+         file = mkOption {
+           type = types.nullOr types.str;
+           default = null;
+-          description = "Filename to be used for the dump. If `null` a default name is choosen by gitea.";
++          description = lib.mdDoc "Filename to be used for the dump. If `null` a default name is choosen by gitea.";
+           example = "gitea-dump";
+         };
        };
+diff --git a/nixos/modules/services/misc/klipper.nix b/nixos/modules/services/misc/klipper.nix
+index 34e9acc71929..0dadc0c74705 100644
+--- a/nixos/modules/services/misc/klipper.nix
++++ b/nixos/modules/services/misc/klipper.nix
+@@ -82,7 +82,7 @@ in
+               '';
+               configFile = mkOption {
+                 type = path;
+-                description = "Path to firmware config which is generated using `klipper-genconf`";
++                description = lib.mdDoc "Path to firmware config which is generated using `klipper-genconf`";
+               };
+             };
+           });
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index a218b0048977..4022c7ebbc2f 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -264,7 +264,7 @@ in
+               type = types.nullOr types.str;
+               default = null;
+               example = "/root/.ssh/id_buildhost_builduser";
+-              description = ''
++              description = lib.mdDoc ''
+                 The path to the SSH private key with which to authenticate on
+                 the build machine. The private key must not have a passphrase.
+                 If null, the building user (root on NixOS machines) must have an
+diff --git a/nixos/modules/services/misc/rmfakecloud.nix b/nixos/modules/services/misc/rmfakecloud.nix
+index 2feb663f7cb6..c1b5291ce200 100644
+--- a/nixos/modules/services/misc/rmfakecloud.nix
++++ b/nixos/modules/services/misc/rmfakecloud.nix
+@@ -50,7 +50,7 @@ in {
+         type = with types; attrsOf str;
+         default = { };
+         example = { DATADIR = "/custom/path/for/rmfakecloud/data"; };
+-        description = ''
++        description = lib.mdDoc ''
+           Extra settings in the form of a set of key-value pairs.
+           For tokens and secrets, use `environmentFile` instead.
  
-       lookupMX = mkOption {
-         type = types.bool;
-         default = false;
--        description = "
-+        description = ''
-           Whether relay specified is just domain whose MX must be used.
--        ";
-+        '';
-       };
+diff --git a/nixos/modules/services/misc/zoneminder.nix b/nixos/modules/services/misc/zoneminder.nix
+index ef3f6c1a0fd9..fa0e06a01480 100644
+--- a/nixos/modules/services/misc/zoneminder.nix
++++ b/nixos/modules/services/misc/zoneminder.nix
+@@ -80,7 +80,7 @@ in {
+       webserver = mkOption {
+         type = types.enum [ "nginx" "none" ];
+         default = "nginx";
+-        description = ''
++        description = lib.mdDoc ''
+           The webserver to configure for the PHP frontend.
  
-       postmasterAlias = mkOption {
-         type = types.str;
-         default = "root";
--        description = "
-+        description = ''
-           Who should receive postmaster e-mail. Multiple values can be added by
-           separating values with comma.
--        ";
-+        '';
-       };
+           Set it to `none` if you want to configure it yourself. PRs are welcome
+diff --git a/nixos/modules/services/monitoring/collectd.nix b/nixos/modules/services/monitoring/collectd.nix
+index 5c62d509511d..3d518ebc67a4 100644
+--- a/nixos/modules/services/monitoring/collectd.nix
++++ b/nixos/modules/services/monitoring/collectd.nix
+@@ -52,7 +52,7 @@ in {
  
-       rootAlias = mkOption {
-         type = types.str;
-         default = "";
--        description = "
-+        description = ''
-           Who should receive root e-mail. Blank for no redirection.
-           Multiple values can be added by separating values with comma.
--        ";
-+        '';
-       };
+     buildMinimalPackage = mkOption {
+       default = false;
+-      description = ''
++      description = lib.mdDoc ''
+         Build a minimal collectd package with only the configured `services.collectd.plugins`
+       '';
+       type = bool;
+diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
+index 9b984fafc12b..a7f6fa23aa65 100644
+--- a/nixos/modules/services/monitoring/datadog-agent.nix
++++ b/nixos/modules/services/monitoring/datadog-agent.nix
+@@ -60,7 +60,7 @@ in {
+     package = mkOption {
+       default = pkgs.datadog-agent;
+       defaultText = literalExpression "pkgs.datadog-agent";
+-      description = ''
++      description = lib.mdDoc ''
+         Which DataDog v7 agent package to use. Note that the provided
+         package is expected to have an overridable `pythonPackages`-attribute
+         which configures the Python environment with the Datadog
+@@ -168,7 +168,7 @@ in {
+     };
  
-       extraAliases = mkOption {
-         type = types.lines;
-         default = "";
--        description = "
-+        description = ''
-           Additional entries to put verbatim into aliases file, cf. man-page aliases(8).
--        ";
-+        '';
-       };
- 
-       aliasMapType = mkOption {
-@@ -497,9 +497,9 @@ in
-       extraConfig = mkOption {
-         type = types.lines;
-         default = "";
--        description = "
-+        description = ''
-           Extra lines to be added verbatim to the main.cf configuration file.
--        ";
-+        '';
-       };
- 
-       tlsTrustedAuthorities = mkOption {
-@@ -527,9 +527,9 @@ in
-         type = types.str;
-         default = "";
-         example = "+";
--        description = "
-+        description = ''
-           Delimiter for address extension: so mail to user+test can be handled by ~user/.forward+test
--        ";
-+        '';
-       };
- 
-       canonical = mkOption {
-@@ -543,9 +543,9 @@ in
-       virtual = mkOption {
-         type = types.lines;
-         default = "";
--        description = "
-+        description = ''
-           Entries for the virtual alias map, cf. man-page virtual(5).
--        ";
-+        '';
-       };
- 
-       virtualMapType = mkOption {
-@@ -572,9 +572,9 @@ in
-       transport = mkOption {
-         default = "";
-         type = types.lines;
--        description = "
-+        description = ''
-           Entries for the transport map, cf. man-page transport(8).
--        ";
-+        '';
-       };
- 
-       dnsBlacklists = mkOption {
-diff --git a/nixos/modules/services/misc/exhibitor.nix b/nixos/modules/services/misc/exhibitor.nix
-index 3db42b8e4a43..4e9e1077f528 100644
---- a/nixos/modules/services/misc/exhibitor.nix
-+++ b/nixos/modules/services/misc/exhibitor.nix
-@@ -71,9 +71,9 @@ in
-       enable = mkOption {
-         type = types.bool;
-         default = false;
--        description = "
-+        description = ''
-           Whether to enable the exhibitor server.
--        ";
-+        '';
-       };
-       # See https://github.com/soabase/exhibitor/wiki/Running-Exhibitor for what these mean
-       # General options for any type of config
-diff --git a/nixos/modules/services/monitoring/nagios.nix b/nixos/modules/services/monitoring/nagios.nix
-index a45d0c0e070b..fe217be915aa 100644
---- a/nixos/modules/services/monitoring/nagios.nix
-+++ b/nixos/modules/services/monitoring/nagios.nix
-@@ -91,11 +91,11 @@ in
-       enable = mkEnableOption ''<link xlink:href="http://www.nagios.org/">Nagios</link> to monitor your system or network.'';
- 
-       objectDefs = mkOption {
--        description = "
-+        description = ''
-           A list of Nagios object configuration files that must define
-           the hosts, host groups, services and contacts for the
-           network that you want Nagios to monitor.
--        ";
-+        '';
-         type = types.listOf types.path;
-         example = literalExpression "[ ./objects.cfg ]";
-       };
-@@ -104,18 +104,18 @@ in
-         type = types.listOf types.package;
-         default = with pkgs; [ monitoring-plugins msmtp mailutils ];
-         defaultText = literalExpression "[pkgs.monitoring-plugins pkgs.msmtp pkgs.mailutils]";
--        description = "
-+        description = ''
-           Packages to be added to the Nagios <envar>PATH</envar>.
-           Typically used to add plugins, but can be anything.
--        ";
-+        '';
-       };
- 
-       mainConfigFile = mkOption {
-         type = types.nullOr types.package;
+     checks = mkOption {
+-      description = ''
++      description = lib.mdDoc ''
+         Configuration for all Datadog checks. Keys of this attribute
+         set will be used as the name of the check to create the
+         appropriate configuration in `conf.d/$check.d/conf.yaml`.
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index ce7455425a63..bb79a8feb97d 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -251,7 +251,7 @@ let
+       authorization = mkOption {
+         type = types.nullOr types.attrs;
          default = null;
--        description = "
-+        description = ''
-           If non-null, overrides the main configuration file of Nagios.
--        ";
-+        '';
+-        description = ''
++        description = lib.mdDoc ''
+           Sets the `Authorization` header on every scrape request with the configured credentials.
+         '';
        };
+@@ -664,7 +664,7 @@ let
+   promTypes.dockerswarm_sd_config = mkDockerSdConfigModule {
+     role = mkOption {
+       type = types.enum [ "services" "tasks" "nodes" ];
+-      description = ''
++      description = lib.mdDoc ''
+         Role of the targets to retrieve. Must be `services`, `tasks`, or `nodes`.
+       '';
+     };
+@@ -1222,7 +1222,7 @@ let
  
-       extraConfig = mkOption {
-@@ -139,19 +139,19 @@ in
-         type = types.package;
-         default = nagiosCGICfgFile;
-         defaultText = literalExpression "nagiosCGICfgFile";
--        description = "
-+        description = ''
-           Derivation for the configuration file of Nagios CGI scripts
-           that can be used in web servers for running the Nagios web interface.
--        ";
-+        '';
+       role = mkOption {
+         type = types.enum [ "instance" "baremetal" ];
+-        description = ''
++        description = lib.mdDoc ''
+           Role of the targets to retrieve. Must be `instance` or `baremetal`.
+         '';
        };
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nginxlog.nix b/nixos/modules/services/monitoring/prometheus/exporters/nginxlog.nix
+index 9967d3647e00..9e507423c7d6 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/nginxlog.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/nginxlog.nix
+@@ -10,7 +10,7 @@ in {
+     settings = mkOption {
+       type = types.attrs;
+       default = {};
+-      description = ''
++      description = lib.mdDoc ''
+         All settings of nginxlog expressed as an Nix attrset.
  
-       enableWebInterface = mkOption {
-         type = types.bool;
-         default = false;
--        description = "
-+        description = ''
-           Whether to enable the Nagios web interface.  You should also
-           enable Apache (<option>services.httpd.enable</option>).
--        ";
-+        '';
-       };
- 
-       virtualHost = mkOption {
-diff --git a/nixos/modules/services/network-filesystems/yandex-disk.nix b/nixos/modules/services/network-filesystems/yandex-disk.nix
-index 94f806a61789..d66e481a9690 100644
---- a/nixos/modules/services/network-filesystems/yandex-disk.nix
-+++ b/nixos/modules/services/network-filesystems/yandex-disk.nix
-@@ -23,9 +23,9 @@ in
-       enable = mkOption {
-         type = types.bool;
-         default = false;
--        description = "
-+        description = ''
-           Whether to enable Yandex-disk client. See https://disk.yandex.ru/
--        ";
-+        '';
-       };
- 
-       username = mkOption {
+         Check the official documentation for the corresponding YAML
+diff --git a/nixos/modules/services/monitoring/riemann-tools.nix b/nixos/modules/services/monitoring/riemann-tools.nix
+index b5cd79c74301..28821267b4f3 100644
+--- a/nixos/modules/services/monitoring/riemann-tools.nix
++++ b/nixos/modules/services/monitoring/riemann-tools.nix
+@@ -37,7 +37,7 @@ in {
+       extraArgs = mkOption {
+         type = types.listOf types.str;
+         default = [];
+-        description = ''
++        description = lib.mdDoc ''
+           A list of commandline-switches forwarded to a riemann-tool.
+           See for example `riemann-health --help` for available options.
+         '';
+diff --git a/nixos/modules/services/network-filesystems/xtreemfs.nix b/nixos/modules/services/network-filesystems/xtreemfs.nix
+index 7b476fc7ac93..09d517740a0a 100644
+--- a/nixos/modules/services/network-filesystems/xtreemfs.nix
++++ b/nixos/modules/services/network-filesystems/xtreemfs.nix
+@@ -111,7 +111,7 @@ in
+         uuid = mkOption {
+           example = "eacb6bab-f444-4ebf-a06a-3f72d7465e40";
+           type = types.str;
+-          description = ''
++          description = lib.mdDoc ''
+             Must be set to a unique identifier, preferably a UUID according to
+             RFC 4122. UUIDs can be generated with `uuidgen` command, found in
+             the `util-linux` package.
+@@ -236,7 +236,7 @@ in
+         uuid = mkOption {
+           example = "eacb6bab-f444-4ebf-a06a-3f72d7465e41";
+           type = types.str;
+-          description = ''
++          description = lib.mdDoc ''
+             Must be set to a unique identifier, preferably a UUID according to
+             RFC 4122. UUIDs can be generated with `uuidgen` command, found in
+             the `util-linux` package.
+@@ -379,7 +379,7 @@ in
+         uuid = mkOption {
+           example = "eacb6bab-f444-4ebf-a06a-3f72d7465e42";
+           type = types.str;
+-          description = ''
++          description = lib.mdDoc ''
+             Must be set to a unique identifier, preferably a UUID according to
+             RFC 4122. UUIDs can be generated with `uuidgen` command, found in
+             the `util-linux` package.
 diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
-index 0966332f7d0d..f2948a8cc199 100644
+index f2948a8cc199..aaa1cc2f1000 100644
 --- a/nixos/modules/services/networking/bind.nix
 +++ b/nixos/modules/services/networking/bind.nix
-@@ -117,62 +117,62 @@ in
+@@ -117,7 +117,7 @@ in
        cacheNetworks = mkOption {
          default = [ "127.0.0.0/24" ];
          type = types.listOf types.str;
--        description = "
-+        description = ''
+-        description = ''
++        description = lib.mdDoc ''
            What networks are allowed to use us as a resolver.  Note
            that this is for recursive queries -- all networks are
            allowed to query zones configured with the `zones` option.
-           It is recommended that you limit cacheNetworks to avoid your
-           server being used for DNS amplification attacks.
--        ";
-+        '';
-       };
+diff --git a/nixos/modules/services/networking/cloudflare-dyndns.nix b/nixos/modules/services/networking/cloudflare-dyndns.nix
+index 5dd90cfe35ba..92d7f97b0bc4 100644
+--- a/nixos/modules/services/networking/cloudflare-dyndns.nix
++++ b/nixos/modules/services/networking/cloudflare-dyndns.nix
+@@ -13,7 +13,7 @@ in
+       apiTokenFile = mkOption {
+         type = types.nullOr types.str;
+         default = null;
+-        description = ''
++        description = lib.mdDoc ''
+           The path to a file containing the CloudFlare API token.
  
-       blockedNetworks = mkOption {
-         default = [ ];
-         type = types.listOf types.str;
--        description = "
-+        description = ''
-           What networks are just blocked.
--        ";
-+        '';
-       };
- 
-       ipv4Only = mkOption {
+           The file must have the form `CLOUDFLARE_API_TOKEN=...`
+diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+index 6b7ce828919c..ac5d45a65e3b 100644
+--- a/nixos/modules/services/networking/dhcpcd.nix
++++ b/nixos/modules/services/networking/dhcpcd.nix
+@@ -155,7 +155,7 @@ in
+       type = types.lines;
+       default = "";
+       example = "if [[ $reason =~ BOUND ]]; then echo $interface: Routers are $new_routers - were $old_routers; fi";
+-      description = ''
++      description = lib.mdDoc ''
+          Shell code that will be run after all other hooks. See
+          `man dhcpcd-run-hooks` for details on what is possible.
+       '';
+diff --git a/nixos/modules/services/networking/ferm.nix b/nixos/modules/services/networking/ferm.nix
+index 7faebcef6300..ea96a736fecf 100644
+--- a/nixos/modules/services/networking/ferm.nix
++++ b/nixos/modules/services/networking/ferm.nix
+@@ -20,7 +20,7 @@ in {
+       enable = mkOption {
          default = false;
          type = types.bool;
--        description = "
-+        description = ''
-           Only use ipv4, even if the host supports ipv6.
--        ";
-+        '';
-       };
- 
-       forwarders = mkOption {
-         default = config.networking.nameservers;
-         defaultText = literalExpression "config.networking.nameservers";
-         type = types.listOf types.str;
--        description = "
-+        description = ''
-           List of servers we should forward requests to.
--        ";
-+        '';
-       };
- 
-       forward = mkOption {
-         default = "first";
-         type = types.enum ["first" "only"];
--        description = "
-+        description = ''
-           Whether to forward 'first' (try forwarding but lookup directly if forwarding fails) or 'only'.
--        ";
-+        '';
-       };
- 
-       listenOn = mkOption {
-         default = [ "any" ];
-         type = types.listOf types.str;
--        description = "
-+        description = ''
-           Interfaces to listen on.
--        ";
-+        '';
-       };
- 
-       listenOnIpv6 = mkOption {
-         default = [ "any" ];
-         type = types.listOf types.str;
--        description = "
-+        description = ''
-           Ipv6 interfaces to listen on.
--        ";
-+        '';
-       };
- 
-       directory = mkOption {
-@@ -184,9 +184,9 @@ in
-       zones = mkOption {
-         default = [ ];
-         type = with types; coercedTo (listOf attrs) bindZoneCoerce (attrsOf (types.submodule bindZoneOptions));
--        description = "
-+        description = ''
-           List of zones we claim authority over.
--        ";
-+        '';
-         example = {
-           "example.com" = {
-             master = false;
-@@ -201,9 +201,9 @@ in
-       extraConfig = mkOption {
-         type = types.lines;
-         default = "";
--        description = "
-+        description = ''
-           Extra lines to be added verbatim to the generated named configuration file.
--        ";
-+        '';
-       };
- 
+-        description = ''
++        description = lib.mdDoc ''
+           Whether to enable Ferm Firewall.
+           *Warning*: Enabling this service WILL disable the existing NixOS
+           firewall! Default firewall rules provided by packages are not
+diff --git a/nixos/modules/services/networking/fireqos.nix b/nixos/modules/services/networking/fireqos.nix
+index 5469bce58c60..b7f51a89c0e1 100644
+--- a/nixos/modules/services/networking/fireqos.nix
++++ b/nixos/modules/services/networking/fireqos.nix
+@@ -10,7 +10,7 @@ in {
+     enable = mkOption {
+       type = types.bool;
+       default = false;
+-      description = ''
++      description = lib.mdDoc ''
+         If enabled, FireQOS will be launched with the specified
+         configuration given in `config`.
+       '';
+diff --git a/nixos/modules/services/networking/gnunet.nix b/nixos/modules/services/networking/gnunet.nix
+index 2ab9097e7f7d..9d1c9746f728 100644
+--- a/nixos/modules/services/networking/gnunet.nix
++++ b/nixos/modules/services/networking/gnunet.nix
+@@ -123,7 +123,7 @@ in
        extraOptions = mkOption {
-@@ -219,10 +219,10 @@ in
-         type = types.path;
-         default = confFile;
-         defaultText = literalExpression "confFile";
--        description = "
-+        description = ''
-           Overridable config file to use for named. By default, that
-           generated by nixos.
--        ";
-+        '';
-       };
- 
-     };
-diff --git a/nixos/modules/services/networking/ircd-hybrid/default.nix b/nixos/modules/services/networking/ircd-hybrid/default.nix
-index f659f3f3e8c1..53357abce949 100644
---- a/nixos/modules/services/networking/ircd-hybrid/default.nix
-+++ b/nixos/modules/services/networking/ircd-hybrid/default.nix
-@@ -41,69 +41,69 @@ in
-       serverName = mkOption {
-         default = "hades.arpa";
-         type = types.str;
--        description = "
-+        description = ''
-           IRCD server name.
--        ";
-+        '';
-       };
- 
-       sid = mkOption {
-         default = "0NL";
-         type = types.str;
--        description = "
-+        description = ''
-           IRCD server unique ID in a net of servers.
--        ";
-+        '';
-       };
- 
-       description = mkOption {
-         default = "Hybrid-7 IRC server.";
-         type = types.str;
--        description = "
-+        description = ''
-           IRCD server description.
--        ";
-+        '';
-       };
- 
-       rsaKey = mkOption {
-         default = null;
-         example = literalExpression "/root/certificates/irc.key";
-         type = types.nullOr types.path;
--        description = "
-+        description = ''
-           IRCD server RSA key.
--        ";
-+        '';
-       };
- 
-       certificate = mkOption {
-         default = null;
-         example = literalExpression "/root/certificates/irc.pem";
-         type = types.nullOr types.path;
--        description = "
-+        description = ''
-           IRCD server SSL certificate. There are some limitations - read manual.
--        ";
-+        '';
-       };
- 
-       adminEmail = mkOption {
-         default = "<bit-bucket@example.com>";
-         type = types.str;
-         example = "<name@domain.tld>";
--        description = "
-+        description = ''
-           IRCD server administrator e-mail.
--        ";
-+        '';
-       };
- 
-       extraIPs = mkOption {
-         default = [];
-         example = ["127.0.0.1"];
-         type = types.listOf types.str;
--        description = "
-+        description = ''
-           Extra IP's to bind.
--        ";
-+        '';
-       };
- 
-       extraPort = mkOption {
-         default = "7117";
-         type = types.str;
--        description = "
-+        description = ''
-           Extra port to avoid filtering.
--        ";
-+        '';
-       };
- 
-     };
-diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
-index 623e477ca7a8..601a88176ec2 100644
---- a/nixos/modules/services/networking/kresd.nix
-+++ b/nixos/modules/services/networking/kresd.nix
-@@ -59,9 +59,9 @@ in {
-     };
-     package = mkOption {
-       type = types.package;
--      description = "
-+      description = ''
-         knot-resolver package to use.
--      ";
-+      '';
-       default = pkgs.knot-resolver;
-       defaultText = literalExpression "pkgs.knot-resolver";
-       example = literalExpression "pkgs.knot-resolver.override { extraFeatures = true; }";
-diff --git a/nixos/modules/services/security/haka.nix b/nixos/modules/services/security/haka.nix
-index 10b7cef54d33..cbc2ce24ac6a 100644
---- a/nixos/modules/services/security/haka.nix
-+++ b/nixos/modules/services/security/haka.nix
-@@ -61,9 +61,9 @@ in
-         default = pkgs.haka;
-         defaultText = literalExpression "pkgs.haka";
-         type = types.package;
--        description = "
-+        description = ''
-           Which Haka derivation to use.
--        ";
-+        '';
-       };
- 
-       configFile = mkOption {
-diff --git a/nixos/modules/services/web-apps/pgpkeyserver-lite.nix b/nixos/modules/services/web-apps/pgpkeyserver-lite.nix
-index faf0ce13238e..bce9a1b231c3 100644
---- a/nixos/modules/services/web-apps/pgpkeyserver-lite.nix
-+++ b/nixos/modules/services/web-apps/pgpkeyserver-lite.nix
-@@ -24,34 +24,34 @@ in
-         default = pkgs.pgpkeyserver-lite;
-         defaultText = literalExpression "pkgs.pgpkeyserver-lite";
-         type = types.package;
--        description = "
-+        description = ''
-           Which webgui derivation to use.
--        ";
-+        '';
-       };
- 
-       hostname = mkOption {
-         type = types.str;
--        description = "
-+        description = ''
-           Which hostname to set the vHost to that is proxying to sks.
--        ";
-+        '';
-       };
- 
-       hkpAddress = mkOption {
-         default = builtins.head sksCfg.hkpAddress;
-         defaultText = literalExpression "head config.${sksOpt.hkpAddress}";
-         type = types.str;
--        description = "
-+        description = ''
-           Wich ip address the sks-keyserver is listening on.
--        ";
-+        '';
-       };
- 
-       hkpPort = mkOption {
-         default = sksCfg.hkpPort;
-         defaultText = literalExpression "config.${sksOpt.hkpPort}";
-         type = types.int;
--        description = "
-+        description = ''
-           Which port the sks-keyserver is listening on.
--        ";
-+        '';
-       };
-     };
-   };
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 72b91c37f8a7..c29c9ca4f1c2 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -390,50 +390,50 @@ in
-       statusPage = mkOption {
-         default = false;
-         type = types.bool;
--        description = "
-+        description = ''
-           Enable status page reachable from localhost on http://127.0.0.1/nginx_status.
--        ";
-+        '';
-       };
- 
-       recommendedTlsSettings = mkOption {
-         default = false;
-         type = types.bool;
--        description = "
-+        description = ''
-           Enable recommended TLS settings.
--        ";
-+        '';
-       };
- 
-       recommendedOptimisation = mkOption {
-         default = false;
-         type = types.bool;
--        description = "
-+        description = ''
-           Enable recommended optimisation settings.
--        ";
-+        '';
-       };
- 
-       recommendedGzipSettings = mkOption {
-         default = false;
-         type = types.bool;
--        description = "
-+        description = ''
-           Enable recommended gzip settings.
--        ";
-+        '';
-       };
- 
-       recommendedProxySettings = mkOption {
-         default = false;
-         type = types.bool;
--        description = "
-+        description = ''
-           Whether to enable recommended proxy settings if a vhost does not specify the option manually.
--        ";
-+        '';
-       };
- 
-       proxyTimeout = mkOption {
-         type = types.str;
-         default = "60s";
-         example = "20s";
--        description = "
-+        description = ''
-           Change the proxy related timeouts in recommendedProxySettings.
--        ";
-+        '';
-       };
- 
-       defaultListenAddresses = mkOption {
-@@ -441,9 +441,9 @@ in
-         default = [ "0.0.0.0" ] ++ optional enableIPv6 "[::0]";
-         defaultText = literalExpression ''[ "0.0.0.0" ] ++ lib.optional config.networking.enableIPv6 "[::0]"'';
-         example = literalExpression ''[ "10.0.0.12" "[2002:a00:1::]" ]'';
--        description = "
-+        description = ''
-           If vhosts do not specify listenAddresses, use these addresses by default.
--        ";
-+        '';
-       };
- 
-       package = mkOption {
-@@ -453,11 +453,11 @@ in
-         apply = p: p.override {
-           modules = p.modules ++ cfg.additionalModules;
-         };
--        description = "
-+        description = ''
-           Nginx package to use. This defaults to the stable version. Note
-           that the nginx team recommends to use the mainline version which
-           available in nixpkgs as <literal>nginxMainline</literal>.
--        ";
-+        '';
-       };
- 
-       additionalModules = mkOption {
-@@ -474,7 +474,7 @@ in
-       logError = mkOption {
-         default = "stderr";
-         type = types.str;
--        description = "
-+        description = ''
-           Configures logging.
-           The first parameter defines a file that will store the log. The
-           special value stderr selects the standard error file. Logging to
-@@ -485,15 +485,15 @@ in
-           increasing severity. Setting a certain log level will cause all
-           messages of the specified and more severe log levels to be logged.
-           If this parameter is omitted then error is used.
--        ";
-+        '';
-       };
- 
-       preStart =  mkOption {
          type = types.lines;
          default = "";
--        description = "
-+        description = ''
-           Shell commands executed before the service's nginx is started.
--        ";
-+        '';
-       };
- 
-       config = mkOption {
-@@ -551,12 +551,12 @@ in
-       httpConfig = mkOption {
-         type = types.lines;
-         default = "";
--        description = "
-+        description = ''
-           Configuration lines to be set inside the http block.
-           This is mutually exclusive with the structured configuration
-           via virtualHosts and the recommendedXyzSettings configuration
-           options. See appendHttpConfig for appending to the generated http block.
--        ";
-+        '';
-       };
- 
-       streamConfig = mkOption {
-@@ -569,9 +569,9 @@ in
-             proxy_pass 192.168.0.1:53535;
-           }
+-        description = ''
++        description = lib.mdDoc ''
+           Additional options that will be copied verbatim in `gnunet.conf'.
+           See `gnunet.conf(5)' for details.
          '';
--        description = "
-+        description = ''
-           Configuration lines to be set inside the stream block.
--        ";
-+        '';
-       };
+diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
+index f7141de97b5e..847515127402 100644
+--- a/nixos/modules/services/networking/headscale.nix
++++ b/nixos/modules/services/networking/headscale.nix
+@@ -216,7 +216,7 @@ in
+         magicDns = mkOption {
+           type = types.bool;
+           default = true;
+-          description = ''
++          description = lib.mdDoc ''
+             Whether to use [MagicDNS](https://tailscale.com/kb/1081/magicdns/).
+             Only works if there is at least a nameserver defined.
+           '';
+diff --git a/nixos/modules/services/networking/iscsi/root-initiator.nix b/nixos/modules/services/networking/iscsi/root-initiator.nix
+index b55fda672521..4434fedce1eb 100644
+--- a/nixos/modules/services/networking/iscsi/root-initiator.nix
++++ b/nixos/modules/services/networking/iscsi/root-initiator.nix
+@@ -77,7 +77,7 @@ in
+     };
  
-       eventsConfig = mkOption {
-@@ -585,11 +585,11 @@ in
-       appendHttpConfig = mkOption {
-         type = types.lines;
+     extraConfigFile = mkOption {
+-      description = ''
++      description = lib.mdDoc ''
+         Append an additional file's contents to `/etc/iscsid.conf`. Use a non-store path
+         and store passwords in this file. Note: the file specified here must be available
+         in the initrd, see: `boot.initrd.secrets`.
+diff --git a/nixos/modules/services/networking/lokinet.nix b/nixos/modules/services/networking/lokinet.nix
+index 6dc33faa82b4..59622d173a35 100644
+--- a/nixos/modules/services/networking/lokinet.nix
++++ b/nixos/modules/services/networking/lokinet.nix
+@@ -95,7 +95,7 @@ in with lib; {
+           network.exit-node = [ "example.loki" "example2.loki" ];
+         }
+       '';
+-      description = ''
++      description = lib.mdDoc ''
+         Configuration for Lokinet.
+         Currently, the best way to view the available settings is by
+         generating a config file using `lokinet -g`.
+diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+index 032f6df4e79e..bac705843eb0 100644
+--- a/nixos/modules/services/networking/monero.nix
++++ b/nixos/modules/services/networking/monero.nix
+@@ -181,7 +181,7 @@ in
+       exclusiveNodes = mkOption {
+         type = types.listOf types.str;
+         default = [ ];
+-        description = ''
++        description = lib.mdDoc ''
+           List of peer IP addresses to connect to *only*.
+           If given the other peer options will be ignored.
+         '';
+diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+index 807caceb5bfe..73787f433b45 100644
+--- a/nixos/modules/services/networking/murmur.nix
++++ b/nixos/modules/services/networking/murmur.nix
+@@ -219,7 +219,7 @@ in
+       registerHostname = mkOption {
+         type = types.str;
          default = "";
--        description = "
-+        description = ''
-           Configuration lines to be appended to the generated http block.
-           This is mutually exclusive with using config and httpConfig for
-           specifying the whole http block verbatim.
--        ";
-+        '';
-       };
+-        description = ''
++        description = lib.mdDoc ''
+           DNS hostname where your server can be reached. This is only
+           needed if you want your server to be accessed by its
+           hostname and not IP - but the name *must* resolve on the
+diff --git a/nixos/modules/services/networking/nar-serve.nix b/nixos/modules/services/networking/nar-serve.nix
+index 09f019d41bb7..a725f4453ca2 100644
+--- a/nixos/modules/services/networking/nar-serve.nix
++++ b/nixos/modules/services/networking/nar-serve.nix
+@@ -23,7 +23,7 @@ in
+       cacheURL = mkOption {
+         type = types.str;
+         default = "https://cache.nixos.org/";
+-        description = ''
++        description = lib.mdDoc ''
+           Binary cache URL to connect to.
  
-       enableReload = mkOption {
+           The URL format is compatible with the nix remote url style, such as:
+diff --git a/nixos/modules/services/networking/nixops-dns.nix b/nixos/modules/services/networking/nixops-dns.nix
+index 4abdb50d6942..378c2ee6d05f 100644
+--- a/nixos/modules/services/networking/nixops-dns.nix
++++ b/nixos/modules/services/networking/nixops-dns.nix
+@@ -40,7 +40,7 @@ in
+       dnsmasq = mkOption {
+         type = types.bool;
+         default = true;
+-        description = ''
++        description = lib.mdDoc ''
+           Enable dnsmasq forwarding to nixops-dns. This allows to use
+           nixops-dns for `services.nixops-dns.domain` resolution
+           while forwarding the rest of the queries to original resolvers.
+diff --git a/nixos/modules/services/networking/ocserv.nix b/nixos/modules/services/networking/ocserv.nix
+index dc26ffeafeef..efe1d240a9a7 100644
+--- a/nixos/modules/services/networking/ocserv.nix
++++ b/nixos/modules/services/networking/ocserv.nix
+@@ -15,7 +15,7 @@ in
+     config = mkOption {
+       type = types.lines;
+ 
+-      description = ''
++      description = lib.mdDoc ''
+         Configuration content to start an OCServ server.
+ 
+         For a full configuration reference,please refer to the online documentation
+diff --git a/nixos/modules/services/networking/redsocks.nix b/nixos/modules/services/networking/redsocks.nix
+index 5aa9f003bad5..85ae3125ded8 100644
+--- a/nixos/modules/services/networking/redsocks.nix
++++ b/nixos/modules/services/networking/redsocks.nix
+@@ -30,7 +30,7 @@ in
+         type = types.str;
+         default = "stderr";
+         description =
+-          ''
++          lib.mdDoc ''
+             Where to send logs.
+ 
+             Possible values are:
+@@ -122,7 +122,7 @@ in
+                                 "Forwarded_ipport" ];
+             default = "false";
+             description =
+-              ''
++              lib.mdDoc ''
+                 Way to disclose client IP to the proxy.
+                   - "false": do not disclose
+                 http-connect supports the following ways:
+diff --git a/nixos/modules/services/networking/rpcbind.nix b/nixos/modules/services/networking/rpcbind.nix
+index 0a5df6987092..aa04214debb0 100644
+--- a/nixos/modules/services/networking/rpcbind.nix
++++ b/nixos/modules/services/networking/rpcbind.nix
+@@ -13,7 +13,7 @@ with lib;
+       enable = mkOption {
+         type = types.bool;
+         default = false;
+-        description = ''
++        description = lib.mdDoc ''
+           Whether to enable `rpcbind', an ONC RPC directory service
+           notably used by NFS and NIS, and which can be queried
+           using the rpcinfo(1) command. `rpcbind` is a replacement for
+diff --git a/nixos/modules/services/networking/x2goserver.nix b/nixos/modules/services/networking/x2goserver.nix
+index 3c2424b6f4f9..a1e096c19a2a 100644
+--- a/nixos/modules/services/networking/x2goserver.nix
++++ b/nixos/modules/services/networking/x2goserver.nix
+@@ -50,7 +50,7 @@ in {
+     settings = mkOption {
+       type = types.attrsOf types.attrs;
+       default = {};
+-      description = ''
++      description = lib.mdDoc ''
+         x2goserver.conf ini configuration as nix attributes. See
+         `x2goserver.conf(5)` for details
+       '';
+diff --git a/nixos/modules/services/networking/znc/options.nix b/nixos/modules/services/networking/znc/options.nix
+index 0b86c34678d1..9d472abdf484 100644
+--- a/nixos/modules/services/networking/znc/options.nix
++++ b/nixos/modules/services/networking/znc/options.nix
+@@ -118,7 +118,7 @@ in
+           type = types.listOf types.str;
+           default = [ "webadmin" "adminlog" ];
+           example = [ "partyline" "webadmin" "adminlog" "log" ];
+-          description = ''
++          description = lib.mdDoc ''
+             A list of modules to include in the `znc.conf` file.
+           '';
+         };
+@@ -127,7 +127,7 @@ in
+           type = types.listOf types.str;
+           default = [ "chansaver" "controlpanel" ];
+           example = [ "chansaver" "controlpanel" "fish" "push" ];
+-          description = ''
++          description = lib.mdDoc ''
+             A list of user modules to include in the `znc.conf` file.
+           '';
+         };
+@@ -216,7 +216,7 @@ in
+         extraZncConf = mkOption {
+           default = "";
+           type = types.lines;
+-          description = ''
++          description = lib.mdDoc ''
+             Extra config to `znc.conf` file.
+           '';
+         };
+diff --git a/nixos/modules/services/search/meilisearch.nix b/nixos/modules/services/search/meilisearch.nix
+index 9a03fc1f715b..496200b80813 100644
+--- a/nixos/modules/services/search/meilisearch.nix
++++ b/nixos/modules/services/search/meilisearch.nix
+@@ -68,7 +68,7 @@ in
+     };
+ 
+     logLevel = mkOption {
+-      description = ''
++      description = lib.mdDoc ''
+         Defines how much detail should be present in MeiliSearch's logs.
+         MeiliSearch currently supports four log levels, listed in order of increasing verbosity:
+         - 'ERROR': only log unexpected events indicating MeiliSearch is not functioning as expected
+diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+index 24c84151bc78..29aa49c8aada 100644
+--- a/nixos/modules/services/security/fail2ban.nix
++++ b/nixos/modules/services/security/fail2ban.nix
+@@ -73,7 +73,7 @@ in
+         default = [];
+         type = types.listOf types.package;
+         example = lib.literalExpression "[ pkgs.ipset ]";
+-        description = ''
++        description = lib.mdDoc ''
+           Extra packages to be made available to the fail2ban service. The example contains
+           the packages needed by the `iptables-ipset-proto6` action.
+         '';
+diff --git a/nixos/modules/services/security/infnoise.nix b/nixos/modules/services/security/infnoise.nix
+index 4fb8adaf33f8..883185fab171 100644
+--- a/nixos/modules/services/security/infnoise.nix
++++ b/nixos/modules/services/security/infnoise.nix
+@@ -10,7 +10,7 @@ in {
+       enable = mkEnableOption "the Infinite Noise TRNG driver";
+ 
+       fillDevRandom = mkOption {
+-        description = ''
++        description = lib.mdDoc ''
+           Whether to run the infnoise driver as a daemon to refill /dev/random.
+ 
+           If disabled, you can use the `infnoise` command-line tool to
+diff --git a/nixos/modules/services/security/oauth2_proxy.nix b/nixos/modules/services/security/oauth2_proxy.nix
+index 8b2c7fa21402..e22c3a52f8db 100644
+--- a/nixos/modules/services/security/oauth2_proxy.nix
++++ b/nixos/modules/services/security/oauth2_proxy.nix
+@@ -347,7 +347,7 @@ in
+       domain = mkOption {
+         type = types.nullOr types.str;
+         default = null;
+-        description = ''
++        description = lib.mdDoc ''
+           Optional cookie domains to force cookies to (ie: `.yourcompany.com`).
+           The longest domain matching the request's host will be used (or the shortest
+           cookie domain if there is no match).
+diff --git a/nixos/modules/services/system/cloud-init.nix b/nixos/modules/services/system/cloud-init.nix
+index 111cfa83c222..95ca5fb48dba 100644
+--- a/nixos/modules/services/system/cloud-init.nix
++++ b/nixos/modules/services/system/cloud-init.nix
+@@ -39,7 +39,7 @@ in
+       btrfs.enable = mkOption {
+         type = types.bool;
+         default = false;
+-        description = ''
++        description = lib.mdDoc ''
+           Allow the cloud-init service to operate `btrfs` filesystem.
+         '';
+       };
+@@ -47,7 +47,7 @@ in
+       ext4.enable = mkOption {
+         type = types.bool;
+         default = true;
+-        description = ''
++        description = lib.mdDoc ''
+           Allow the cloud-init service to operate `ext4` filesystem.
+         '';
+       };
+diff --git a/nixos/modules/services/system/self-deploy.nix b/nixos/modules/services/system/self-deploy.nix
+index ff56206573c1..ecba2e43dc20 100644
+--- a/nixos/modules/services/system/self-deploy.nix
++++ b/nixos/modules/services/system/self-deploy.nix
+@@ -41,7 +41,7 @@ in
+ 
+       default = null;
+ 
+-      description = ''
++      description = lib.mdDoc ''
+         Attribute of `nixFile` that builds the current system.
+       '';
+     };
+@@ -51,7 +51,7 @@ in
+ 
+       default = { };
+ 
+-      description = ''
++      description = lib.mdDoc ''
+         Arguments to `nix-build` passed as `--argstr` or `--arg` depending on
+         the type.
+       '';
+@@ -62,7 +62,7 @@ in
+ 
+       default = "switch";
+ 
+-      description = ''
++      description = lib.mdDoc ''
+         The `switch-to-configuration` subcommand used.
+       '';
+     };
+@@ -70,7 +70,7 @@ in
+     repository = lib.mkOption {
+       type = with lib.types; oneOf [ path str ];
+ 
+-      description = ''
++      description = lib.mdDoc ''
+         The repository to fetch from. Must be properly formatted for git.
+ 
+         If this value is set to a path (must begin with `/`) then it's
+@@ -99,7 +99,7 @@ in
+ 
+       default = "master";
+ 
+-      description = ''
++      description = lib.mdDoc ''
+         Branch to track
+ 
+         Technically speaking any ref can be specified here, as this is
+@@ -113,7 +113,7 @@ in
+ 
+       default = "hourly";
+ 
+-      description = ''
++      description = lib.mdDoc ''
+         The schedule on which to run the `self-deploy` service. Format
+         specified by `systemd.time 7`.
+ 
+diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
+index 691e0dec3bc2..97ed4c90c780 100644
+--- a/nixos/modules/services/web-apps/hedgedoc.nix
++++ b/nixos/modules/services/web-apps/hedgedoc.nix
+@@ -937,7 +937,7 @@ in
+               id = mkOption {
+                 type = types.str;
+                 default = "";
+-                description = ''
++                description = lib.mdDoc ''
+                   Attribute map for `id'.
+                   Defaults to `NameID' of SAML response.
+                 '';
+@@ -945,7 +945,7 @@ in
+               username = mkOption {
+                 type = types.str;
+                 default = "";
+-                description = ''
++                description = lib.mdDoc ''
+                   Attribute map for `username'.
+                   Defaults to `NameID' of SAML response.
+                 '';
+diff --git a/nixos/modules/services/web-apps/nexus.nix b/nixos/modules/services/web-apps/nexus.nix
+index cfa137e77d25..64dc0b625dba 100644
+--- a/nixos/modules/services/web-apps/nexus.nix
++++ b/nixos/modules/services/web-apps/nexus.nix
+@@ -93,7 +93,7 @@ in
+           '''
+         '';
+ 
+-        description = ''
++        description = lib.mdDoc ''
+           Options for the JVM written to `nexus.jvmopts`.
+           Please refer to the docs (https://help.sonatype.com/repomanager3/installation/configuring-the-runtime-environment)
+           for further information.
+diff --git a/nixos/modules/services/web-servers/apache-httpd/location-options.nix b/nixos/modules/services/web-servers/apache-httpd/location-options.nix
+index 726ad2683d28..f2d4f8357047 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/location-options.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/location-options.nix
+@@ -43,7 +43,7 @@ in
+     priority = mkOption {
+       type = types.int;
+       default = 1000;
+-      description = ''
++      description = lib.mdDoc ''
+         Order of this location block in relation to the others in the vhost.
+         The semantics are the same as with `lib.mkOrder`. Smaller values have
+         a greater priority.
+diff --git a/nixos/modules/services/web-servers/darkhttpd.nix b/nixos/modules/services/web-servers/darkhttpd.nix
+index 5663e9ca9df6..ca079ea00517 100644
+--- a/nixos/modules/services/web-servers/darkhttpd.nix
++++ b/nixos/modules/services/web-servers/darkhttpd.nix
+@@ -29,7 +29,7 @@ in {
+     address = mkOption {
+       default = "127.0.0.1";
+       type = str;
+-      description = ''
++      description = lib.mdDoc ''
+         Address to listen on.
+         Pass `all` to listen on all interfaces.
+       '';
+diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
+index dc68194f752b..2728852058ea 100644
+--- a/nixos/modules/services/web-servers/nginx/location-options.nix
++++ b/nixos/modules/services/web-servers/nginx/location-options.nix
+@@ -122,7 +122,7 @@ with lib;
+     priority = mkOption {
+       type = types.int;
+       default = 1000;
+-      description = ''
++      description = lib.mdDoc ''
+         Order of this location block in relation to the others in the vhost.
+         The semantics are the same as with `lib.mkOrder`. Smaller values have
+         a greater priority.
 diff --git a/nixos/modules/services/web-servers/tomcat.nix b/nixos/modules/services/web-servers/tomcat.nix
-index ec7f46e25e95..57a6aa8cf4e3 100644
+index 57a6aa8cf4e3..a032094bf22e 100644
 --- a/nixos/modules/services/web-servers/tomcat.nix
 +++ b/nixos/modules/services/web-servers/tomcat.nix
-@@ -112,10 +112,10 @@ in
-       serverXml = mkOption {
-         type = types.lines;
-         default = "";
--        description = "
-+        description = ''
-           Verbatim server.xml configuration.
-           This is mutually exclusive with the virtualHosts options.
--        ";
-+        '';
-       };
+@@ -34,7 +34,7 @@ in
+       purifyOnStart = mkOption {
+         type = types.bool;
+         default = false;
+-        description = ''
++        description = lib.mdDoc ''
+           On startup, the `baseDir` directory is populated with various files,
+           subdirectories and symlinks. If this option is enabled, these items
+           (except for the `logs` and `work` subdirectories) are first removed.
+@@ -46,7 +46,7 @@ in
+       baseDir = mkOption {
+         type = lib.types.path;
+         default = "/var/tomcat";
+-        description = ''
++        description = lib.mdDoc ''
+           Location where Tomcat stores configuration files, web applications
+           and logfiles. Note that it is partially cleared on each service startup
+           if `purifyOnStart` is enabled.
+diff --git a/nixos/modules/services/x11/desktop-managers/phosh.nix b/nixos/modules/services/x11/desktop-managers/phosh.nix
+index 0ff5d6fd1b11..2f670d3492e9 100644
+--- a/nixos/modules/services/x11/desktop-managers/phosh.nix
++++ b/nixos/modules/services/x11/desktop-managers/phosh.nix
+@@ -24,7 +24,7 @@ let
+   phocConfigType = types.submodule {
+     options = {
+       xwayland = mkOption {
+-        description = ''
++        description = lib.mdDoc ''
+           Whether to enable XWayland support.
  
-       commonLibs = mkOption {
-diff --git a/nixos/modules/services/web-servers/varnish/default.nix b/nixos/modules/services/web-servers/varnish/default.nix
-index 39ebe6338728..56722bb99d3e 100644
---- a/nixos/modules/services/web-servers/varnish/default.nix
-+++ b/nixos/modules/services/web-servers/varnish/default.nix
-@@ -27,43 +27,43 @@ in
-       http_address = mkOption {
-         type = types.str;
-         default = "*:6081";
--        description = "
-+        description = ''
-           HTTP listen address and port.
--        ";
-+        '';
-       };
+           To start XWayland immediately, use `immediate`.
+diff --git a/nixos/modules/system/boot/kernel_config.nix b/nixos/modules/system/boot/kernel_config.nix
+index 448835c3e625..997c404be168 100644
+--- a/nixos/modules/system/boot/kernel_config.nix
++++ b/nixos/modules/system/boot/kernel_config.nix
+@@ -91,7 +91,7 @@ in
+         USB? y
+         DEBUG n
+       '';
+-      description = ''
++      description = lib.mdDoc ''
+         The result of converting the structured kernel configuration in settings
+         to an intermediate string that can be parsed by generate-config.pl to
+         answer the kernel `make defconfig`.
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 2ff6c1067c76..0975ed0aab9b 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -426,7 +426,7 @@ in
+       type = types.either (types.enum [ "disabled" "all" ]) (types.listOf types.str);
+       default = "disabled";
+       example = [ "tank" "dozer" ];
+-      description = ''
++      description = lib.mdDoc ''
+         After importing, expand each device in the specified pools.
  
-       config = mkOption {
-         type = types.lines;
--        description = "
-+        description = ''
-           Verbatim default.vcl configuration.
--        ";
-+        '';
-       };
+         Set the value to the plain string "all" to expand all pools on boot:
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index fabddece376b..eb4818756bb1 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -785,7 +785,7 @@ in
+               default = null;
+               example = "fast";
+               type = types.nullOr types.str;
+-              description = ''
++              description = lib.mdDoc ''
+                 DEPRECATED, use `driverOptions`.
+                 Option specifying the rate in which we'll ask our link partner
+                 to transmit LACPDU packets in 802.3ad mode.
+@@ -796,7 +796,7 @@ in
+               default = null;
+               example = 100;
+               type = types.nullOr types.int;
+-              description = ''
++              description = lib.mdDoc ''
+                 DEPRECATED, use `driverOptions`.
+                 Miimon is the number of millisecond in between each round of polling
+                 by the device driver for failed links. By default polling is not
+@@ -809,7 +809,7 @@ in
+               default = null;
+               example = "active-backup";
+               type = types.nullOr types.str;
+-              description = ''
++              description = lib.mdDoc ''
+                 DEPRECATED, use `driverOptions`.
+                 The mode which the bond will be running. The default mode for
+                 the bonding driver is balance-rr, optimizing for throughput.
+@@ -822,7 +822,7 @@ in
+               default = null;
+               example = "layer2+3";
+               type = types.nullOr types.str;
+-              description = ''
++              description = lib.mdDoc ''
+                 DEPRECATED, use `driverOptions`.
+                 Selects the transmit hash policy to use for slave selection in
+                 balance-xor, 802.3ad, and tlb modes.
+diff --git a/nixos/modules/virtualisation/amazon-options.nix b/nixos/modules/virtualisation/amazon-options.nix
+index 52c960d453d3..ef0ad52b905b 100644
+--- a/nixos/modules/virtualisation/amazon-options.nix
++++ b/nixos/modules/virtualisation/amazon-options.nix
+@@ -14,7 +14,7 @@ in {
+         };
  
-       stateDir = mkOption {
-         type = types.path;
-         default = "/var/spool/varnish/${config.networking.hostName}";
-         defaultText = literalExpression ''"/var/spool/varnish/''${config.networking.hostName}"'';
--        description = "
-+        description = ''
-           Directory holding all state for Varnish to run.
--        ";
-+        '';
-       };
+         datasets = lib.mkOption {
+-          description = ''
++          description = lib.mdDoc ''
+             Datasets to create under the `tank` and `boot` zpools.
  
-       extraModules = mkOption {
-         type = types.listOf types.package;
-         default = [];
-         example = literalExpression "[ pkgs.varnishPackages.geoip ]";
--        description = "
-+        description = ''
-           Varnish modules (except 'std').
--        ";
-+        '';
-       };
+             **NOTE:** This option is used only at image creation time, and
+diff --git a/nixos/modules/virtualisation/google-compute-image.nix b/nixos/modules/virtualisation/google-compute-image.nix
+index 0c72696f802b..133b6e9c8901 100644
+--- a/nixos/modules/virtualisation/google-compute-image.nix
++++ b/nixos/modules/virtualisation/google-compute-image.nix
+@@ -29,7 +29,7 @@ in
+     virtualisation.googleComputeImage.configFile = mkOption {
+       type = with types; nullOr str;
+       default = null;
+-      description = ''
++      description = lib.mdDoc ''
+         A path to a configuration file which will be placed at `/etc/nixos/configuration.nix`
+         and be used when switching to a new configuration.
+         If set to `null`, a default configuration is used, where the only import is
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index f7d0ef39c5af..8839662b1eb1 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -81,7 +81,7 @@ let
+         type = types.package;
+         default = pkgs.qemu;
+         defaultText = literalExpression "pkgs.qemu";
+-        description = ''
++        description = lib.mdDoc ''
+           Qemu package to use with libvirt.
+           `pkgs.qemu` can emulate alien architectures (e.g. aarch64 on x86)
+           `pkgs.qemu_kvm` saves disk space allowing to emulate only host architectures.
+diff --git a/nixos/modules/virtualisation/openstack-options.nix b/nixos/modules/virtualisation/openstack-options.nix
+index eded418c9c91..e1985a20732c 100644
+--- a/nixos/modules/virtualisation/openstack-options.nix
++++ b/nixos/modules/virtualisation/openstack-options.nix
+@@ -15,7 +15,7 @@ in
+         };
  
-       extraCommandLine = mkOption {
-         type = types.str;
-         default = "";
-         example = "-s malloc,256M";
--        description = "
-+        description = ''
-           Command line switches for varnishd (run 'varnishd -?' to get list of options)
--        ";
-+        '';
-       };
-     };
+         datasets = lib.mkOption {
+-          description = ''
++          description = lib.mdDoc ''
+             Datasets to create under the `tank` and `boot` zpools.
  
+             **NOTE:** This option is used only at image creation time, and
+diff --git a/nixos/modules/virtualisation/parallels-guest.nix b/nixos/modules/virtualisation/parallels-guest.nix
+index d3affe2b8f2c..07a61bf208db 100644
+--- a/nixos/modules/virtualisation/parallels-guest.nix
++++ b/nixos/modules/virtualisation/parallels-guest.nix
+@@ -23,7 +23,7 @@ in
+       autoMountShares = mkOption {
+         type = types.bool;
+         default = true;
+-        description = ''
++        description = lib.mdDoc ''
+           Control prlfsmountd service. When this service is running, shares can not be manually
+           mounted through `mount -t prl_fs ...` as this service will remount and trample any set options.
+           Recommended to enable for simple file sharing, but extended share use such as for code should
