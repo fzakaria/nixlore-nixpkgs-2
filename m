@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thecalcc" <thecalcc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mavproxy: 1.8.52 -> 1.8.54
-Date: Tue, 16 Aug 2022 16:21:23 +0000
-Message-ID: <186992.patch.ef426d7be045@nixpkgs.nixlore.dev>
-In-Reply-To: <186992@nixpkgs.nixlore.dev>
-References: <186992@nixpkgs.nixlore.dev>
+Subject: Re: bcrypt-3.2.0 not supported for interpreter python2.7
+Date: Tue, 16 Aug 2022 16:23:44 +0000
+Message-ID: <186645.c1216865303@nixpkgs.nixlore.dev>
+In-Reply-To: <186645@nixpkgs.nixlore.dev>
+References: <186645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186992/commits/ef426d7be045dabf5c2747b37744995bbc49dab6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186645#issuecomment-1216865303
+X-GitHub-Login: thecalcc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/robotics/mavproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I am afraid there is no hope to get syncthing-gtk fixed. It was completely removed from nixpkgs in [100b75a](https://github.com/NixOS/nixpkgs/commit/100b75a44b2c30e1bfe9d034cf72c256b11a8a1c)
 
-diff --git a/pkgs/applications/science/robotics/mavproxy/default.nix b/pkgs/applications/science/robotics/mavproxy/default.nix
-index f02e45280a81..e5e223128960 100644
---- a/pkgs/applications/science/robotics/mavproxy/default.nix
-+++ b/pkgs/applications/science/robotics/mavproxy/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonApplication rec {
-   pname = "MAVProxy";
--  version = "1.8.52";
-+  version = "1.8.54";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-H30QZbUj6SXuwhhQUvHoPDM1D4ynm/vt1Mi4rkCB1oo=";
-+    sha256 = "sha256-XfGjQvBAeo7/sH2hFYO1U7qN411D01om/Q/jjHx1O8Y=";
-   };
- 
-   postPatch = ''
+Thank you, didn't notice that in the repo
