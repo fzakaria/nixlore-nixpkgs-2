@@ -1,15 +1,21 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: streamline HA setup
-Date: Tue, 16 Aug 2022 22:14:51 +0000
-Message-ID: <185231.c1217224445@nixpkgs.nixlore.dev>
-In-Reply-To: <185231@nixpkgs.nixlore.dev>
-References: <185231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: 2.38 -> 2.39
+Date: Tue, 16 Aug 2022 22:16:59 +0000
+Message-ID: <185297.c1217225919@nixpkgs.nixlore.dev>
+In-Reply-To: <185297@nixpkgs.nixlore.dev>
+References: <185297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185231#issuecomment-1217224445
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185297#issuecomment-1217225919
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yajo Please update the PR. And report status.
+Hrm, `pkgs/top-level/linux-kernels.nix` still has `linux_default = packages.linux_5_15;`, so packages like `cargo-flamegraph` which depend on `perf` don't build after this.
+
+I don't know what the right solution is.  It's unfortunate that `libopcode` changed the API when they added pretty-printing instead of exposing a new function and having the old one invoke it with a sensible default.
+
+In the meantime maybe we should `throw`, since if the patch is neither applied nor included (kernel>=5.20) there is no hope of compilation succeeding?  i.e.:
+
+https://github.com/NixOS/nixpkgs/pull/186318/files#r947293455
