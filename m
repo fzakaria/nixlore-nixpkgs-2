@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Kernel updates for 2022-08-11
-Date: Tue, 16 Aug 2022 21:08:51 +0000
-Message-ID: <186129.c1217167676@nixpkgs.nixlore.dev>
-In-Reply-To: <186129@nixpkgs.nixlore.dev>
-References: <186129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3-credentials: 0.12.1 -> 0.13
+Date: Tue, 16 Aug 2022 21:09:38 +0000
+Message-ID: <186515.r1074780679@nixpkgs.nixlore.dev>
+In-Reply-To: <186515@nixpkgs.nixlore.dev>
+References: <186515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186129#issuecomment-1217167676
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186515#pullrequestreview-1074780679
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#187022
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
