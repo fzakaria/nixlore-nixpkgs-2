@@ -1,15 +1,19 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtbase: remove mkspecs/features/mac/sdk.mk
-Date: Tue, 16 Aug 2022 22:28:50 +0000
-Message-ID: <186598.c1217234412@nixpkgs.nixlore.dev>
-In-Reply-To: <186598@nixpkgs.nixlore.dev>
-References: <186598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaynotificationcenter: compile schema
+Date: Tue, 16 Aug 2022 22:30:57 +0000
+Message-ID: <186965.c1217235845@nixpkgs.nixlore.dev>
+In-Reply-To: <186965@nixpkgs.nixlore.dev>
+References: <186965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186598#issuecomment-1217234412
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186965#issuecomment-1217235845
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Result of `nixpkgs-review pr 186965` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- swaynotificationcenter
