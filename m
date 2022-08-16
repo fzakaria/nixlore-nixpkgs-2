@@ -1,48 +1,64 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Mostly Void" <7rat13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pocketbase: init at 0.4.2
-Date: Tue, 16 Aug 2022 21:23:25 +0000
-Message-ID: <187024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pocketbase: init at 0.4.2
+Date: Tue, 16 Aug 2022 21:23:26 +0000
+Message-ID: <187024.patch.1dfa76fa30aa@nixpkgs.nixlore.dev>
+In-Reply-To: <187024@nixpkgs.nixlore.dev>
+References: <187024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187024/commits/1dfa76fa30aacc20ef5b7e6f8a1bc6352808b349
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-PocketBase is an open source Go backend, consisting of:
-
-    embedded database (SQLite) with realtime subscriptions
-    built-in files and users management
-    convenient Admin dashboard UI
-    and simple REST-ish API
-
-https://github.com/pocketbase/pocketbase
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187024
-base-commit: 6085a7ceee06a99dfb1f3afe30ed73d790fb823e
+ pkgs/development/web/pocketbase/default.nix | 39 +++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/development/web/pocketbase/default.nix
+
+diff --git a/pkgs/development/web/pocketbase/default.nix b/pkgs/development/web/pocketbase/default.nix
+new file mode 100644
+index 000000000000..7e8ecb737055
+--- /dev/null
++++ b/pkgs/development/web/pocketbase/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++buildGoModule rec {
++  pname = "pocketbase";
++  version = "0.4.2";
++
++  src = fetchFromGitHub {
++    owner = "pocketbase";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-uDseJmuK6SI3e2ICqr8SJ0iKOVCXONueZUJ6J8MKwYE=";
++  };
++
++  vendorSha256 = "sha256-8IiY/gjK8m2ntOXyG84HMiyT4GK3CgDTRG1DB+v0jAs=";
++
++  # This is the released subpackage from upstream repo
++  subPackages = [ "examples/base" ];
++
++  CGO_ENABLED = 0;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/pocketbase/pocketbase.Version=${version}"
++  ];
++
++  postInstall = ''
++    mv $out/bin/base $out/bin/pocketbase
++  '';
++
++  meta = with lib; {
++    description = "Open Source realtime backend in 1 file";
++    homepage = "https://github.com/pocketbase/pocketbase";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dit7ya ];
++  };
++}
