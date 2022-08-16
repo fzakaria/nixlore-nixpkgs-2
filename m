@@ -1,31 +1,30 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] llvmPackages_latest: 13 -> 14
-Date: Tue, 16 Aug 2022 11:20:04 +0000
-Message-ID: <186941.patch.af21e11d3f26@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] darwin.Libsystem: add missing modulemaps
+Date: Tue, 16 Aug 2022 11:20:05 +0000
+Message-ID: <186941.patch.a7eb0a180b05@nixpkgs.nixlore.dev>
 In-Reply-To: <186941@nixpkgs.nixlore.dev>
 References: <186941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186941/commits/af21e11d3f2618b848969c4f888a392f24580c19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186941/commits/a7eb0a180b054e57b597528d92826f578b17bd36
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/darwin/apple-sdk-11.0/libSystem.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1209a3b63ab3..cea3700e5b83 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13954,7 +13954,7 @@ with pkgs;
-     stdenv = gcc7Stdenv;
-   }));
+diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/libSystem.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/libSystem.nix
+index f04b964f755f..0297f8897f12 100644
+--- a/pkgs/os-specific/darwin/apple-sdk-11.0/libSystem.nix
++++ b/pkgs/os-specific/darwin/apple-sdk-11.0/libSystem.nix
+@@ -39,6 +39,7 @@ stdenvNoCC.mkDerivation {
  
--  llvmPackages_latest = llvmPackages_13;
-+  llvmPackages_latest = llvmPackages_14;
+     cp -d \
+       ${MacOSX-SDK}/usr/include/*.h \
++      ${MacOSX-SDK}/usr/include/*.modulemap \
+       $out/include
  
-   llvmPackages_rocm = recurseIntoAttrs (callPackage ../development/compilers/llvm/rocm { });
- 
+     rm $out/include/tk*.h $out/include/tcl*.h
