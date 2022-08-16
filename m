@@ -1,15 +1,27 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] merge master & re-run generate.sh
-Date: Tue, 16 Aug 2022 09:45:23 +0000
-Message-ID: <186921.patch.f46c9675a40e@nixpkgs.nixlore.dev>
-In-Reply-To: <186921@nixpkgs.nixlore.dev>
-References: <186921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.psd-tools: Unbreak package
+Date: Tue, 16 Aug 2022 09:46:02 +0000
+Message-ID: <186588.rc946559490@nixpkgs.nixlore.dev>
+In-Reply-To: <186588.rc946545089@nixpkgs.nixlore.dev>
+References: <186588@nixpkgs.nixlore.dev> <186588.rc946545089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186921/commits/f46c9675a40e2d75bfbdee458a73f38f855d8c3d
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186588#discussion_r946559490
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f46c9675a40e2d75bfbdee458a73f38f855d8c3d is a merge and has no patch of its own.]
+> diff --git a/pkgs/development/python-modules/aggdraw/default.nix b/pkgs/development/python-modules/aggdraw/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "sha256-w3HlnsHYB0R+HZOXtzygC2RST3gllPI7SYtwSCVXhTU=";
+> +  };
+> +
+> +  checkInputs = [
+> +    numpy
+> +    pillow
+> +    pytestCheckHook
+
+But since we are using a custom checkPhase we are not using it.
