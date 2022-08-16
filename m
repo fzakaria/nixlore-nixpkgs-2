@@ -1,31 +1,41 @@
-From: "Grace Dinh" <git@contact.dinh.ai>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ipopt: build with AMPL by default on darwin
-Date: Tue, 16 Aug 2022 01:32:58 +0000
-Message-ID: <186878.patch.a4f0975a2cb2@nixpkgs.nixlore.dev>
-In-Reply-To: <186878@nixpkgs.nixlore.dev>
-References: <186878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.switchboard-plug-pantheon-shell: 6.2.0 -> 6.3.0
+Date: Tue, 16 Aug 2022 01:34:24 +0000
+Message-ID: <186879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186878/commits/a4f0975a2cb2b46384204fd17f658046c66ac115
-X-GitHub-Login: gdinh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186879
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/ipopt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/science/math/ipopt/default.nix b/pkgs/development/libraries/science/math/ipopt/default.nix
-index 325a6b82a6f9..f7d4714701bc 100644
---- a/pkgs/development/libraries/science/math/ipopt/default.nix
-+++ b/pkgs/development/libraries/science/math/ipopt/default.nix
-@@ -5,7 +5,7 @@
- , blas
- , lapack
- , gfortran
--, enableAMPL ? stdenv.isLinux, libamplsolver
-+, enableAMPL ? true, libamplsolver
- }:
- 
- assert (!blas.isILP64) && (!lapack.isILP64);
+#170361
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186879
+base-commit: a093c35beee0a64ad68312d747a4c49eaa5b1105
