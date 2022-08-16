@@ -1,37 +1,17 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-resolver: 5.5.1 -> 5.5.2
-Date: Tue, 16 Aug 2022 13:13:07 +0000
-Message-ID: <186955.patch.55a29891d4db@nixpkgs.nixlore.dev>
-In-Reply-To: <186955@nixpkgs.nixlore.dev>
-References: <186955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/podman: allow changing the default network
+Date: Tue, 16 Aug 2022 13:13:28 +0000
+Message-ID: <186919.c1216621520@nixpkgs.nixlore.dev>
+In-Reply-To: <186919@nixpkgs.nixlore.dev>
+References: <186919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186955/commits/55a29891d4db257138d7eeefb16c450474b8f2be
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186919#issuecomment-1216621520
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-resolver/-/tags/v5.5.2
----
- pkgs/servers/dns/knot-resolver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The formatting is just `nixpkgs-fmt` doing its thing on save, but I absolutely understand where you're coming from.
 
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index 3b2faf7eaa45..61f105a62bd4 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -17,11 +17,11 @@ lua = luajitPackages;
- 
- unwrapped = stdenv.mkDerivation rec {
-   pname = "knot-resolver";
--  version = "5.5.1";
-+  version = "5.5.2";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-resolver/${pname}-${version}.tar.xz";
--    sha256 = "9bad1edfd6631446da2d2331bd869887d7fe502f6eeaf62b2e43e2c113f02b6d";
-+    sha256 = "3f78aa69c3f28edc42b5900b9788fba39498d8bffda7fb9c772bb470865780cb";
-   };
- 
-   outputs = [ "out" "dev" ];
+I've carried this PR locally for over a year I think, so if you want to hold off on changes, that's not a problem. Your call.
