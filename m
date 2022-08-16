@@ -1,61 +1,41 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsForQt5.messagelib: add patch for compatibility with cmake 3.24
-Date: Tue, 16 Aug 2022 14:41:58 +0000
-Message-ID: <186967.c1216734097@nixpkgs.nixlore.dev>
-In-Reply-To: <186967@nixpkgs.nixlore.dev>
-References: <186967@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.debugpy:_1.6.2_=E2=86=92_1.6.3?=
+Date: Tue, 16 Aug 2022 14:44:27 +0000
+Message-ID: <186973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186967#issuecomment-1216734097
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186973
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186967` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  28 packages marked as broken and skipped:
+Update to the latest version: https://github.com/microsoft/debugpy/releases/tag/v1.6.3
 
-- akregator
-- kaddressbook
-- kmail
-- kontact
-- libsForQt512.akonadi-import-wizard
-- libsForQt512.akonadiconsole
-- libsForQt512.akregator
-- libsForQt512.kaddressbook
-- libsForQt512.kalarm
-- libsForQt512.kdepim-addons
-- libsForQt512.kmail
-- libsForQt512.kontact
-- libsForQt512.mailcommon
-- libsForQt512.mbox-importer
-- libsForQt512.messagelib
-- libsForQt512.pim-data-exporter
-- libsForQt514.akonadi-import-wizard
-- libsForQt514.akonadiconsole
-- libsForQt514.akregator
-- libsForQt514.kaddressbook
-- libsForQt514.kalarm
-- libsForQt514.kdepim-addons
-- libsForQt514.kmail
-- libsForQt514.kontact
-- libsForQt514.mailcommon
-- libsForQt514.mbox-importer
-- libsForQt514.messagelib
-- libsForQt514.pim-data-exporter
+###### Things done
 
-  12 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- libsForQt5.akonadi-import-wizard
-- libsForQt5.akonadiconsole
-- libsForQt5.akregator
-- libsForQt5.kaddressbook
-- libsForQt5.kalarm
-- libsForQt5.kdepim-addons
-- libsForQt5.kmail
-- libsForQt5.kontact
-- libsForQt5.mailcommon
-- libsForQt5.mbox-importer
-- libsForQt5.messagelib
-- libsForQt5.pim-data-exporter
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186973
+base-commit: a07dae92cbc280080ac17ece325e2a56bb91b654
