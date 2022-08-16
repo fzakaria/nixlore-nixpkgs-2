@@ -1,70 +1,57 @@
-From: "Robert Scott" <github@humanleg.org.uk>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] Revert "zlib: add patch for CVE-2022-37434"
-Date: Tue, 16 Aug 2022 11:18:58 +0000
-Message-ID: <186941.patch.d5aaf15094e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] gnu-efi: 3.0.14 -> 3.0.15
+Date: Tue, 16 Aug 2022 11:18:59 +0000
+Message-ID: <186941.patch.597b9502cbb8@nixpkgs.nixlore.dev>
 In-Reply-To: <186941@nixpkgs.nixlore.dev>
 References: <186941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186941/commits/d5aaf15094e607fa87d04486d41db4e771c200fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186941/commits/597b9502cbb8bdacb3bfc8d401ed310871685dfc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/zlib/CVE-2022-37434.patch       | 32 -------------------
- pkgs/development/libraries/zlib/default.nix   |  1 -
- 2 files changed, 33 deletions(-)
- delete mode 100644 pkgs/development/libraries/zlib/CVE-2022-37434.patch
+Small release. Most interesting chage is support for binutils-2.39
+(non-executable GNU stack marking).
 
-diff --git a/pkgs/development/libraries/zlib/CVE-2022-37434.patch b/pkgs/development/libraries/zlib/CVE-2022-37434.patch
-deleted file mode 100644
-index dc84d3a1d385..000000000000
---- a/pkgs/development/libraries/zlib/CVE-2022-37434.patch
-+++ /dev/null
-@@ -1,32 +0,0 @@
--From eff308af425b67093bab25f80f1ae950166bece1 Mon Sep 17 00:00:00 2001
--From: Mark Adler <fork@madler.net>
--Date: Sat, 30 Jul 2022 15:51:11 -0700
--Subject: [PATCH] Fix a bug when getting a gzip header extra field with
-- inflate().
--
--If the extra field was larger than the space the user provided with
--inflateGetHeader(), and if multiple calls of inflate() delivered
--the extra header data, then there could be a buffer overflow of the
--provided space. This commit assures that provided space is not
--exceeded.
-----
-- inflate.c | 5 +++--
-- 1 file changed, 3 insertions(+), 2 deletions(-)
--
--diff --git a/inflate.c b/inflate.c
--index 7be8c6366..7a7289749 100644
----- a/inflate.c
--+++ b/inflate.c
--@@ -763,9 +763,10 @@ int flush;
--                 copy = state->length;
--                 if (copy > have) copy = have;
--                 if (copy) {
--+                    len = state->head->extra_len - state->length;
--                     if (state->head != Z_NULL &&
---                        state->head->extra != Z_NULL) {
---                        len = state->head->extra_len - state->length;
--+                        state->head->extra != Z_NULL &&
--+                        len < state->head->extra_max) {
--                         zmemcpy(state->head->extra + len, next,
--                                 len + copy > state->head->extra_max ?
--                                 state->head->extra_max - len : copy);
-diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-index a51fec31c14a..1527be44f7a7 100644
---- a/pkgs/development/libraries/zlib/default.nix
-+++ b/pkgs/development/libraries/zlib/default.nix
-@@ -48,7 +48,6 @@ stdenv.mkDerivation (rec {
-     # TODO: remove the patch if upstream releases https://github.com/madler/zlib/commit/ec3df00224d4b396e2ac6586ab5d25f673caa4c2
-     # see https://github.com/NixOS/nixpkgs/issues/170539 for history.
-     ./comprehensive-crc-validation-for-wrong-implementations.patch
--    ./CVE-2022-37434.patch
-   ];
+4 changes in this release:
+
+      Handle __mips64
+      Bump revision to VERSION = 3.0.15
+      lib/Makefile: add .o file dependency on libsubdirs targets
+      */*.S: add non-executable GNU stack marking on ELF-linux
+---
+ pkgs/development/libraries/gnu-efi/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
+index a49e0fad215c..d0e1399b6aa6 100644
+--- a/pkgs/development/libraries/gnu-efi/default.nix
++++ b/pkgs/development/libraries/gnu-efi/default.nix
+@@ -5,23 +5,13 @@ with lib;
  
-   strictDeps = true;
+ stdenv.mkDerivation rec {
+   pname = "gnu-efi";
+-  version = "3.0.14";
++  version = "3.0.15";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/gnu-efi/${pname}-${version}.tar.bz2";
+-    sha256 = "tztkOg1Wl9HzltdDFEjoht2AVmh4lXjj4aKCd8lShDU=";
++    sha256 = "sha256-kxole5xcG6Zf9Rnxg3PEOKJoJfLbeGaxY+ltGxaPIOo=";
+   };
+ 
+-  patches = [
+-    # Pull fix pending upstream inclusion for parallel builds
+-    #  https://sourceforge.net/p/gnu-efi/patches/84/
+-    (fetchurl {
+-      name = "parallel-build.patch";
+-      url = "https://sourceforge.net/p/gnu-efi/patches/84/attachment/0001-lib-Makefile-add-.o-file-dependency-on-libsubdirs-ta.patch";
+-      sha256 = "sha256-+2UwV2lopdB/tazib1BLzO1E3GgB1L8dZsSQKWVoLwA=";
+-    })
+-  ];
+-
+   buildInputs = [ pciutils ];
+ 
+   hardeningDisable = [ "stackprotector" ];
