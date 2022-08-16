@@ -1,15 +1,15 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlc: 1.14.0 -> 1.15.0
-Date: Tue, 16 Aug 2022 17:50:05 +0000
-Message-ID: <185753.c1216960333@nixpkgs.nixlore.dev>
-In-Reply-To: <185753@nixpkgs.nixlore.dev>
-References: <185753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "qt5, libsForQt5: 5.12 -> 5.14 on darwin"
+Date: Tue, 16 Aug 2022 21:04:11 +0000
+Message-ID: <185616.closed.1660683851@nixpkgs.nixlore.dev>
+In-Reply-To: <185616@nixpkgs.nixlore.dev>
+References: <185616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185753#issuecomment-1216960333
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185616
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds the expected output for some of my projects that use sqlc!
+Closed without merging.
