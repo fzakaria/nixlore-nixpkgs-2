@@ -1,27 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pip-build-hook.sh: support enableParallelBuilding
-Date: Tue, 16 Aug 2022 15:42:17 +0000
-Message-ID: <186874.rc946948255@nixpkgs.nixlore.dev>
-In-Reply-To: <186874.rc946433979@nixpkgs.nixlore.dev>
-References: <186874@nixpkgs.nixlore.dev> <186874.rc946433979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaynotificationcenter: compile schema
+Date: Tue, 16 Aug 2022 15:44:26 +0000
+Message-ID: <186965.r1074362291@nixpkgs.nixlore.dev>
+In-Reply-To: <186965@nixpkgs.nixlore.dev>
+References: <186965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186874#discussion_r946948255
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186965#pullrequestreview-1074362291
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/pip-build-hook.sh b/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
-> @@ -23,8 +23,12 @@ pipShellHook() {
-> [...]
->        export PATH="$tmp_path/bin:$PATH"
->        export PYTHONPATH="$tmp_path/@pythonSitePackages@:$PYTHONPATH"
-> +      if [ -z "$enableParallelBuilding" ]; then
-> +        export MAKEFLAGS+=" -j$NIX_BUILD_CORES -l$NIX_BUILD_CORES"
-> +      fi
->        mkdir -p "$tmp_path/@pythonSitePackages@"
->        @pythonInterpreter@ -m pip install -e . --prefix "$tmp_path" \
-> +         ${enableParallelBuilding:+--install-option="--parallel=$NIX_BUILD_CORES"} \
+Approved.
 
-Removed it
+LGTM once redundant comments are cleaned up
+
+Reviewed-by: berbiche <berbiche@users.noreply.github.com>
