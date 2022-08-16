@@ -1,19 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] linuxKernel.kernels: updates
-Date: Tue, 16 Aug 2022 22:41:59 +0000
-Message-ID: <186988.c1217243161@nixpkgs.nixlore.dev>
-In-Reply-To: <186988@nixpkgs.nixlore.dev>
-References: <186988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaynotificationcenter: compile schema
+Date: Tue, 16 Aug 2022 22:43:48 +0000
+Message-ID: <186965.c1217244448@nixpkgs.nixlore.dev>
+In-Reply-To: <186965@nixpkgs.nixlore.dev>
+References: <186965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186988#issuecomment-1217243161
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186965#issuecomment-1217244448
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lovesegfault, is there any chance I could get you to upload to `tarballs.nixos.org` for #185182 and #183487?  I think you're the only person able to do that.
+Result of `nixpkgs-review pr 186965` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, let me add it to my calendar so I do not forget.
+  1 package built:
 
-In the future, you can/could email me (`bernardo at meurer dot org`) a 30min calendar invite. It's a guaranteed way I do not forget it.
+- swaynotificationcenter
