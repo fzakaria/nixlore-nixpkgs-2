@@ -1,33 +1,35 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_blackfire:_2.8.1_=E2=86=92_2.10.0?=
-Date: Tue, 16 Aug 2022 15:49:44 +0000
-Message-ID: <186922.rc946956708@nixpkgs.nixlore.dev>
-In-Reply-To: <186922.rc946765604@nixpkgs.nixlore.dev>
-References: <186922@nixpkgs.nixlore.dev> <186922.rc946765604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goxel: 0.10.8 -> 0.11.0, use make install
+Date: Tue, 16 Aug 2022 15:50:55 +0000
+Message-ID: <186930.rc946958727@nixpkgs.nixlore.dev>
+In-Reply-To: <186930.rc946761758@nixpkgs.nixlore.dev>
+References: <186930@nixpkgs.nixlore.dev> <186930.rc946761758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186922#discussion_r946956708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186930#discussion_r946958727
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/blackfire/default.nix b/pkgs/development/tools/misc/blackfire/default.nix
-> @@ -8,37 +8,11 @@
+> diff --git a/pkgs/applications/graphics/goxel/default.nix b/pkgs/applications/graphics/goxel/default.nix
+> @@ -3,28 +3,29 @@
 > [...]
-> -in
->  stdenv.mkDerivation rec {
->    pname = "blackfire";
-> -  inherit version;
-> +  version = "2.10.0";
+>    buildInputs = [ glfw3 gtk3 libpng12 ];
+> -  NIX_LDFLAGS = "-lpthread";
 >  
-> -  src = sources.${stdenv.hostPlatform.system};
-> +  src = passthru.sources.${stdenv.hostPlatform.system};
+>    buildPhase = ''
+> +    runHook preBuild
+>      make release
+> +    runHook postBuild
+>    '';
 
-> It will fail implicitly and suggest a different system:
+> maybe I could add a `dontUseSconsBuild` check to the scons hook too. what do you think?
 
-That is not good enough because eval should not fail on other platforms with a syntax error.
+Yeah, we probably should.
 
-> there is no point in having the package depend on all of the
 
-nix is lazy so only the used src will be fetched.
+
+> ugh, but that would be a mass rebuild
+
+then we could do an extra PR and send that to staging.
