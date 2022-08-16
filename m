@@ -1,17 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsflash: fix adding xdg-open to PATH
-Date: Tue, 16 Aug 2022 15:31:19 +0000
-Message-ID: <186982.c1216800165@nixpkgs.nixlore.dev>
-In-Reply-To: <186982@nixpkgs.nixlore.dev>
-References: <186982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libsForQt5.messagelib: add patch for compatibility with cmake 3.24
+Date: Tue, 16 Aug 2022 15:32:43 +0000
+Message-ID: <186967.c1216802355@nixpkgs.nixlore.dev>
+In-Reply-To: <186967@nixpkgs.nixlore.dev>
+References: <186967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186982#issuecomment-1216800165
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186967#issuecomment-1216802355
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Surprised you ran into this, many apps don't add this to the path/wrap it, and instead rely on `environment.systemPackages` having it from having a desktop environment enabled.
+That broken list seems rather suspicious to me.
 
-Adding it to the path from the package input like this makes it harder to swap out your implementation of `xdg-utils`/`xdg-open` at runtime as this package won't respect the version on the system path.
+EDIT details: some of the first ones aren't marked as broken for me (x86_64-linux) and build locally (and built in the last Hydra eval).  I haven't looked at the whole list.
