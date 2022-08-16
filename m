@@ -1,15 +1,24 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "IceDBorn" <IceDBorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mssql_jdbc: 7.2.2 -> 11.2.2
-Date: Tue, 16 Aug 2022 13:28:00 +0000
-Message-ID: <186672.c1216639282@nixpkgs.nixlore.dev>
-In-Reply-To: <186672@nixpkgs.nixlore.dev>
-References: <186672@nixpkgs.nixlore.dev>
+Subject: [Packaging Request] extramaus
+Date: Tue, 16 Aug 2022 13:28:02 +0000
+Message-ID: <186959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186672#issuecomment-1216639282
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186959
+X-GitHub-Login: IceDBorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is quite a big version bump. One package which depends on this seems to be squirrel-sql. @khumba does this version bump affect squirrel-sql in any way?
+**Project description**
+It spawns an extra red mouse pointer that moves only over Xwayland windows. Useful to determine if an app is running on Xwayland or not.
+
+**Metadata**
+
+* homepage URL: http://dodger-tools.sourceforge.net/cms/index.php?id=100000201
+* source URL: https://gist.github.com/dvdantunes/b86e9165f2a4d5bdae5e3e73363753b4
+* license: Not sure
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/186959
