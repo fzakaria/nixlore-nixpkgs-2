@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-pantheon-shell: 6.2.0 -> 6.3.0
-Date: Tue, 16 Aug 2022 01:38:45 +0000
-Message-ID: <186879.c1216047819@nixpkgs.nixlore.dev>
-In-Reply-To: <186879@nixpkgs.nixlore.dev>
-References: <186879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slang: 2.3.2 -> 2.3.3
+Date: Tue, 16 Aug 2022 01:40:00 +0000
+Message-ID: <186634.merged.1660614000@nixpkgs.nixlore.dev>
+In-Reply-To: <186634@nixpkgs.nixlore.dev>
+References: <186634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186879#issuecomment-1216047819
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186634
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pantheon
+Merged into staging as 2e57a13950c5beaa8dfc7f11e5e8a992d480976d.
