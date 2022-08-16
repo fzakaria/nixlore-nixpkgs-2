@@ -1,12 +1,12 @@
 From: "Alexo" <darkonion0@clapot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] dockerTools: update doc
-Date: Tue, 16 Aug 2022 14:49:15 +0000
-Message-ID: <186975.patch.f301a74c435d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] dockerTools: remove macos restriction
+Date: Tue, 16 Aug 2022 14:49:16 +0000
+Message-ID: <186975.patch.7ce6293547ec@nixpkgs.nixlore.dev>
 In-Reply-To: <186975@nixpkgs.nixlore.dev>
 References: <186975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186975/commits/f301a74c435dae796061aa8605990a08c565e53b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186975/commits/7ce6293547ec5b7fff7df7f15880edfb0784bf18
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
 ---
- doc/builders/images/dockertools.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/docker/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/doc/builders/images/dockertools.section.md b/doc/builders/images/dockertools.section.md
-index feb117dc4c3e..7637dc9e7d25 100644
---- a/doc/builders/images/dockertools.section.md
-+++ b/doc/builders/images/dockertools.section.md
-@@ -258,7 +258,7 @@ pullImage {
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index bcff8740c451..c3b6df3a9b0f 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -35,8 +35,6 @@
+ , writePython3
+ }:
  
- - `sha256` is the checksum of the whole fetched image. This argument is required.
+-# Prevent infinite recursion error to happen with pkgs.pkgsCross.[ARCH]-darwin
+-assert go.GOOS == "darwin" -> throw "can't build container image for `darwin` with `dockerTools`";
  
--The host information (arch and cpu variant if available) will be used to fetch the correct image. The target os is set to `linux` by default and can't be changed to another os.
-+The host information (arch and cpu variant if available) will be used to fetch the correct image. You can fetch images for a different platform by using the Nixpkgs cross compilation functionality.
- 
- `nix-prefetch-docker` command can be used to get required image parameters:
- 
+ let
+   inherit (lib)
