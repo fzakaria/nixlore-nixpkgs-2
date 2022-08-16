@@ -1,25 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: Add option to influence override strategies in systemd units
-Date: Tue, 16 Aug 2022 20:12:47 +0000
-Message-ID: <186314.c1217112165@nixpkgs.nixlore.dev>
-In-Reply-To: <186314@nixpkgs.nixlore.dev>
-References: <186314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Kernel updates for 2022-08-11
+Date: Tue, 16 Aug 2022 21:04:55 +0000
+Message-ID: <186129.c1217163875@nixpkgs.nixlore.dev>
+In-Reply-To: <186129@nixpkgs.nixlore.dev>
+References: <186129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186314#issuecomment-1217112165
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186129#issuecomment-1217163875
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > My suggestion for a better name?
-> 
-> Here are some alternative, shorter suggestions:
-> 
->     * `nix2systemd`
-> 
->     * `unitMapping`
-> 
->     * `creationMode`
-
-`creationMode` has a certain ring to it... but let's here what others have to say too :smile:
+Closing in favor of #186988 because it contains 6.0-rc1 and moving the update script change to another PR.
