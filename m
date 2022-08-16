@@ -1,39 +1,56 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libsForQt5.messagelib: add patch for compatibility with cmake 3.24
-Date: Tue, 16 Aug 2022 14:00:22 +0000
-Message-ID: <186967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libsForQt5.messagelib: add patch for compatibility with cmake 3.24
+Date: Tue, 16 Aug 2022 14:00:23 +0000
+Message-ID: <186967.patch.d5330dddc692@nixpkgs.nixlore.dev>
+In-Reply-To: <186967@nixpkgs.nixlore.dev>
+References: <186967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186967/commits/d5330dddc692b5313acaa8bbe676b86fd60117fc
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186967
-base-commit: 077f502a1dd3535b90b3c7bc04b8eb107b49e44c
+ pkgs/applications/kde/messagelib.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/kde/messagelib.nix b/pkgs/applications/kde/messagelib.nix
+index 3273716ca673..193b9cadf53c 100644
+--- a/pkgs/applications/kde/messagelib.nix
++++ b/pkgs/applications/kde/messagelib.nix
+@@ -1,12 +1,11 @@
+ {
+   mkDerivation, lib, kdepimTeam,
+-  cmake_3_23,
+   extra-cmake-modules, kdoctools,
+   akonadi, akonadi-mime, akonadi-notes, akonadi-search, gpgme, grantlee,
+   grantleetheme, karchive, kcodecs, kconfig, kconfigwidgets, kcontacts,
+   kiconthemes, kidentitymanagement, kio, kjobwidgets, kldap,
+   kmailtransport, kmbox, kmime, kwindowsystem, libgravatar, libkdepim, libkleo,
+-  pimcommon, qca-qt5, qtwebengine, syntax-highlighting
++  pimcommon, qca-qt5, qtwebengine, syntax-highlighting, fetchpatch
+ }:
+ 
+ mkDerivation {
+@@ -15,7 +14,18 @@ mkDerivation {
+     license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
+     maintainers = kdepimTeam;
+   };
+-  nativeBuildInputs = [ (extra-cmake-modules.override { cmake = cmake_3_23; }) kdoctools ];
++  patches = [
++    # fix compatibility with cmake 3.24
++    (fetchpatch {
++      url = "https://invent.kde.org/pim/messagelib/-/commit/6eaef36d42bdb05f3.patch";
++      hash = "sha256-H0ayU81HxX5moHOQ3hDW7tg824oqK1p9atrBhuvZ8K8=";
++    })
++    (fetchpatch {
++      url = "https://invent.kde.org/pim/messagelib/-/commit/3edc93673f94604c2.patch";
++      hash = "sha256-tBFWCfttjDjyQyWnKdhVfLY6QsixzqqYuvD77GVH080=";
++    })
++  ];
++  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+     akonadi-notes akonadi-search gpgme grantlee grantleetheme karchive kcodecs
+     kconfig kconfigwidgets kiconthemes kio kjobwidgets kldap
