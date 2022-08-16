@@ -1,15 +1,27 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sigrok: multiple updates and minor refactoring
-Date: Tue, 16 Aug 2022 10:29:21 +0000
-Message-ID: <186604.c1216455253@nixpkgs.nixlore.dev>
-In-Reply-To: <186604@nixpkgs.nixlore.dev>
-References: <186604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fixes for cross-compilation
+Date: Tue, 16 Aug 2022 10:30:26 +0000
+Message-ID: <186564.rc946604808@nixpkgs.nixlore.dev>
+In-Reply-To: <186564.rc945694400@nixpkgs.nixlore.dev>
+References: <186564@nixpkgs.nixlore.dev> <186564.rc945694400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186604#issuecomment-1216455253
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186564#discussion_r946604808
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made `sourceProvenance` a list, because the [manual](https://nixos.org/manual/nixpkgs/unstable/#sec-meta-sourceProvenance) says it should be a list.
+> diff --git a/pkgs/applications/emulators/cdemu/base.nix b/pkgs/applications/emulators/cdemu/base.nix
+> @@ -1,12 +1,12 @@
+> [...]
+>  stdenv.mkDerivation ( rec {
+>    inherit pname version buildInputs;
+>    src = fetchurl {
+>      url = "mirror://sourceforge/cdemu/${pname}-${version}.tar.xz";
+>      sha256 = pkgSha256;
+>    };
+> -  nativeBuildInputs = [ pkg-config cmake ];
+> +  nativeBuildInputs = (attrs.nativeBuildInputs or [ ]) ++ [ pkg-config cmake ];
+
+@bendlas
