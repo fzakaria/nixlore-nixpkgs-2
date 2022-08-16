@@ -1,198 +1,160 @@
 From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] vosk.models: init
-Date: Tue, 16 Aug 2022 09:10:06 +0000
-Message-ID: <186917.patch.aaefc98afe23@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/vosk: init
+Date: Tue, 16 Aug 2022 09:10:07 +0000
+Message-ID: <186917.patch.5c301475fca3@nixpkgs.nixlore.dev>
 In-Reply-To: <186917@nixpkgs.nixlore.dev>
 References: <186917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186917/commits/aaefc98afe23c3e7749dcc65954b1a2ceb89ec2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186917/commits/5c301475fca3cdd239bf159a2ad6565fbe3cc0b7
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/vosk/default.nix |   6 +-
- pkgs/tools/audio/vosk/models.nix  | 155 ++++++++++++++++++++++++++++++
- 2 files changed, 160 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/audio/vosk/models.nix
+ .../from_md/release-notes/rl-2211.section.xml |  7 ++
+ .../manual/release-notes/rl-2211.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/audio/vosk.nix         | 89 +++++++++++++++++++
+ 4 files changed, 99 insertions(+)
+ create mode 100644 nixos/modules/services/audio/vosk.nix
 
-diff --git a/pkgs/tools/audio/vosk/default.nix b/pkgs/tools/audio/vosk/default.nix
-index d4fda7fe2ce6..105c0a8cfc3f 100644
---- a/pkgs/tools/audio/vosk/default.nix
-+++ b/pkgs/tools/audio/vosk/default.nix
-@@ -35,7 +35,11 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 931361984139..ee099751000a 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -256,6 +256,13 @@
+           <link linkend="opt-services.dolibarr.enable">services.dolibarr</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://alphacephei.com/vosk/">vosk</link>,
++          an offline speech recognition service. Available as
++          <link linkend="opt-services.vosk.enable">services.vosk</link>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <link xlink:href="https://www.expressvpn.com">expressvpn</link>,
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index ecebaae0d258..191d8328926a 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -92,6 +92,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
-   installPhase = ''
-     install -D libvosk${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libvosk${stdenv.hostPlatform.extensions.sharedLibrary}
--  '';
-+    '';
+ - [Dolibarr](https://www.dolibarr.org/), an enterprise resource planning and customer relationship manager. Enable using [services.dolibarr](#opt-services.dolibarr.enable).
+ 
++- [vosk](https://alphacephei.com/vosk/), an offline speech recognition service. Available as [services.vosk](#opt-services.vosk.enable).
 +
-+  passthru = {
-+    models = callPackage ./models.nix { };
-+  };
+ - [expressvpn](https://www.expressvpn.com), the CLI client for ExpressVPN. Available as [services.expressvpn](#opt-services.expressvpn.enable).
  
-   meta = with lib; {
-     homepage = "https://alphacephei.com/vosk/";
-diff --git a/pkgs/tools/audio/vosk/models.nix b/pkgs/tools/audio/vosk/models.nix
+ - [go-autoconfig](https://github.com/L11R/go-autoconfig), IMAP/SMTP autodiscover server. Available as [services.go-autoconfig](#opt-services.go-autoconfig.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index d5ab997bda38..d3b880c22aeb 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -296,6 +296,7 @@
+   ./services/audio/snapserver.nix
+   ./services/audio/squeezelite.nix
+   ./services/audio/spotifyd.nix
++  ./services/audio/vosk.nix
+   ./services/audio/ympd.nix
+   ./services/backup/automysqlbackup.nix
+   ./services/backup/bacula.nix
+diff --git a/nixos/modules/services/audio/vosk.nix b/nixos/modules/services/audio/vosk.nix
 new file mode 100644
-index 000000000000..e32b1a297973
+index 000000000000..2d010761aa64
 --- /dev/null
-+++ b/pkgs/tools/audio/vosk/models.nix
-@@ -0,0 +1,155 @@
-+{ lib, fetchzip }:
-+lib.mapAttrs
-+  (model: config: fetchzip rec {
-+    name = "vosk-model-${model}-${config.version}";
-+    url = "https://alphacephei.com/vosk/models/${name}.zip";
-+    inherit (config) sha256;
-+    meta = {
-+      inherit (config) license;
-+    };
-+  })
++++ b/nixos/modules/services/audio/vosk.nix
+@@ -0,0 +1,89 @@
++{ config, lib, pkgs, ... }:
++let
++  cfg = config.services.vosk;
++in
 +{
-+  # Regular models
-+  ar-mgb2 = {
-+    version = "0.4";
-+    sha256 = "sha256-o4DuSLWf0sBj1qUf0wT1AUzT4nqFp4UdVn5a6pgIB0A=";
-+    license = lib.licenses.asl20;
-+  };
-+  small-ca = {
-+    version = "0.4";
-+    sha256 = "sha256-3pN+xE09nUHUSsCIK6iNsvjlNYvsz8XeWxHowmawJgU=";
-+    license = lib.licenses.asl20;
-+  };
-+  cn = {
-+    version = "0.22";
-+    sha256 = "sha256-dmc9MpjAQgCC/IyiBm/sAYwgzzsbGcJPJ0ZoJAbj740=";
-+    license = lib.licenses.asl20;
-+  };
-+  small-cs = {
-+    version = "0.4-rhasspy";
-+    sha256 = "sha256-z58e1gKT4vb0yhkhNVznY9iIn42p7i3rldZd8QVAd7A=";
-+    license = lib.licenses.mit;
-+  };
-+  de = {
-+    version = "0.21";
-+    sha256 = "sha256-Pqf6Eo15aIfI3NYN1kYakUVyA6JD0hR2rW+R/2hDug4=";
-+    license = lib.licenses.asl20;
-+  };
-+  el-gr = {
-+    version = "0.7";
-+    sha256 = "sha256-XKavK46sX6r4GiXiYbs/+XbN+H8fAu/TC7tQE8d8NRQ=";
-+    license = lib.licenses.asl20;
-+  };
-+  en-in = {
-+    version = "0.5";
-+    sha256 = "sha256-sE7NkBHP7sHRyyqPIkLxNuf2aZqNeNZVpSrBVYafWSU=";
-+    license = lib.licenses.asl20;
-+  };
-+  en-us = {
-+    version = "0.22";
-+    sha256 = "sha256-kakOhA7hEtDM6WY3oAnb8xKZil9WTA3xePpLIxr2+yM=";
-+    license = lib.licenses.asl20;
-+  };
-+  small-eo = {
-+    version = "0.42";
-+    sha256 = "sha256-ZRbggC2TM9ynUPqzof/aPTVN3vlbcuZ2+trqBVsXKdQ=";
-+    license = lib.licenses.asl20;
-+  };
-+  small-es = {
-+    version = "0.22";
-+    sha256 = "sha256-JRe3KTikkIq7kBV+YmxW6uc0dMRRclZAhhHOI3g9HBQ=";
-+    license = lib.licenses.asl20;
-+  };
-+  fa = {
-+    version = "0.5";
-+    sha256 = "sha256-yUTpPFtFdfZxm+Xh8KvyyCvjtl256nc8H2zQ0WCIFrc=";
-+    license = lib.licenses.asl20;
-+  };
-+  fr = {
-+    version = "0.22";
-+    sha256 = "sha256-PQYByIbw1pwGJnGODkpvlzy/7cLCQK3v+zAswj53jvA=";
-+    license = lib.licenses.asl20;
-+  };
-+  hi = {
-+    version = "0.22";
-+    sha256 = "sha256-KSH85TYuGBHAR4fU4KDXr44YHdP7lZV11iJ+fEiti6M=";
-+    license = lib.licenses.asl20;
-+  };
-+  it = {
-+    version = "0.22";
-+    sha256 = "sha256-W8rg16lLQeAz6St8n3/kPdO7pbXQ1QSombF1Aq7tgIM=";
-+    license = lib.licenses.asl20;
-+  };
-+  ja = {
-+    version = "0.22";
-+    sha256 = "sha256-CjifemsTm6T2MnPgUOLhd7EsTqAc18N6MfhrhwBk06s=";
-+    license = lib.licenses.asl20;
-+  };
-+  kz = {
-+    version = "0.15";
-+    sha256 = "sha256-AcDUGa/o9709nC12Cv6+aKBDo4b9RU8oFJEwgoEyuzY=";
-+    license = lib.licenses.asl20;
-+  };
-+  small-nl = {
-+    version = "0.22";
-+    sha256 = "sha256-K71Zi75J7r3V6Q/uipWFywMbWIRElCbk5Nu8QN6zilE=";
-+    license = lib.licenses.asl20;
-+  };
-+  nl-spraakherkenning ={
-+    version = "0.6";
-+    sha256 = "sha256-BtyErVwrcUCbsGZmClWqYRytIfal05AjITzOcAIKLok=";
-+    license = lib.licenses.cc-by-nc-sa-40;
-+  };
-+  small-pl = {
-+    version = "0.22";
-+    sha256 = "sha256-ZiZZtbv5kbwqcIDEzaYwtJbRgmIA9Hjx86tBUk+CpPI=";
-+    license = lib.licenses.asl20;
-+  };
-+  small-pt = {
-+    version = "0.3";
-+    sha256 = "sha256-HG7tAQPkfMGGaGaCACIWapGHGsDAPBll5dtl7xi/AJc=";
-+    license = lib.licenses.asl20;
-+  };
-+  pt-fb = {
-+    version = "v0.1.1-20220516_2113";
-+    sha256 = "sha256-35z/Df34SXl/a8LwfG4/sHiDXASCRuHcks3mJ0Zn8Yo=";
-+    license = lib.licenses.gpl3Only;
-+  };
-+  ru = {
-+    version = "0.22";
-+    sha256 = "sha256-vxe1YJpA5hI5L3ZhpGE3vFh1kTbRkcOrletaGWLnL5M=";
-+    license = lib.licenses.asl20;
-+  };
-+  small-sv-rhasspy = {
-+    version = "0.15";
-+    sha256 = "sha256-JVAGCkCOHbcDsfJDJqHaWEq3If9pI1gehWhLcLmdHN4=";
-+    license = lib.licenses.mit;
-+  };
-+  tl-ph-generic = {
-+    version = "0.6";
-+    sha256 = "sha256-c5k/dB+Kq9iAmz6UKY/cTqIwWK6uQ6qEjz7qAvvD4oo=";
-+    license = lib.licenses.cc-by-nc-sa-40;
-+  };
-+  small-tr = {
-+    version = "0.3";
-+    sha256 = "sha256-IOpQTgUbH5sFP9BQg9TbzJpeRrWPNy3UAQkSloVsKig=";
-+    license = lib.licenses.asl20;
-+  };
-+  uk = {
-+    version = "v3";
-+    sha256 = "sha256-uxocuXspb0ec7X6Ig3yUkJ4tDX2ytn10WKS78BYeoUE=";
-+    license = lib.licenses.asl20;
-+  };
-+  small-vn = {
-+    version = "0.3";
-+    sha256 = "sha256-6pX1B+BhhFDQ/hPtuIdKnujSWc0BNXJnEgohe7hpaUE=";
-+    license = lib.licenses.asl20;
++  options.services.vosk = with lib; {
++    enable = mkEnableOption (lib.mdDoc "the Vosk WebSocket speech recognition server");
++    package = mkOption {
++      type = types.package;
++      default = pkgs.vosk-server;
++      defaultText = literalExpression "pkgs.vosk-server";
++      description = lib.mdDoc "The package to use for the Vosk server.";
++    };
++    interface = mkOption {
++      type = types.str;
++      default = "0.0.0.0";
++      description = lib.mdDoc "Interface the Vosk server should bind to.";
++    };
++    port = mkOption {
++      type = types.port;
++      default = 2700;
++      description = lib.mdDoc "Port the Vosk server should listen on.";
++    };
++    model = mkOption {
++      type = types.path;
++      default = pkgs.vosk.models.en-us;
++      defaultText = literalExpression "pkgs.vosk.models.en-us";
++      example = literalExpression "pkgs.vosk.models.de";
++      description = lib.mdDoc "Model the Vosk server should use.";
++    };
++    spkModel = mkOption {
++      type = types.nullOr types.path;
++      default = pkgs.vosk.models.spk;
++      defaultText = literalExpression "pkgs.vosk.models.spk";
++      description = lib.mdDoc "Speaker identification model the Vosk server should use.";
++    };
++    sampleRate = mkOption {
++      type = types.int;
++      default = 8000;
++      description = lib.mdDoc "Sample rate the Vosk server should use.";
++    };
++    maxAlternatives = mkOption {
++      type = types.int;
++      default = 0;
++      description = lib.mdDoc "The number of alternative guesses the Vosk server should return.";
++    };
++    showWords = mkOption {
++      type = types.bool;
++      default = true;
++      description = lib.mdDoc "Whether the Vosk server should return timestamps for recognised words.";
++    };
 +  };
 +
-+  # Speaker identification models
-+  spk = {
-+    version = "0.4";
-+    sha256 = "sha256-wpTfZnEL1sCfpLhp+l62d8GcOinR15XnSHaLVASH4RA=";
-+    license = lib.licenses.asl20;
++  config = lib.mkIf cfg.enable {
++    systemd.services.vosk = {
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++      environment = {
++        HOME = "/var/empty"; # vosk-server fails if it can’t resolve HOME
++
++        VOSK_SERVER_INTERFACE = cfg.interface;
++        VOSK_SERVER_PORT = toString cfg.port;
++        VOSK_MODEL_PATH = cfg.model;
++        VOSK_SAMPLE_RATE = toString cfg.sampleRate;
++        VOSK_ALTERNATIVES = toString cfg.maxAlternatives;
++        VOSK_SHOW_WORDS = toString cfg.showWords;
++      } // (lib.optionalAttrs (!(isNull cfg.spkModel)) {
++        VOSK_SPK_MODEL_PATH = cfg.spkModel;
++      });
++      serviceConfig = {
++        ExecStart = "${cfg.package}/bin/vosk-server";
++
++        # from systemd-analyze --no-pager security vosk.service
++        CapabilityBoundingSet = null;
++        DynamicUser = true;
++        MemoryDenyWriteExecute = true;
++        PrivateDevices = true;
++        PrivateUsers = true;
++        ProtectHome = true;
++        ProtectKernelLogs = true;
++        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = "@system-service";
++      };
++    };
 +  };
 +}
