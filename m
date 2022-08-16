@@ -1,15 +1,24 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "yswtrue" <yswtrue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vassal: 3.6.5 -> 3.6.7
-Date: Tue, 16 Aug 2022 16:47:56 +0000
-Message-ID: <186567.merged.1660668476@nixpkgs.nixlore.dev>
-In-Reply-To: <186567@nixpkgs.nixlore.dev>
-References: <186567@nixpkgs.nixlore.dev>
+Subject: Package request: fvm
+Date: Tue, 16 Aug 2022 16:49:48 +0000
+Message-ID: <186998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186567
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186998
+X-GitHub-Login: yswtrue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aabfe7138eb30ba873b5f65de23faaa80ab198c3.
+**Project description**
+Flutter Version Management
+
+**Metadata**
+
+* homepage URL: https://fvm.app
+* source URL: https://github.com/fluttertools/fvm
+* license: mit,
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/186998
