@@ -1,19 +1,22 @@
-From: "KyleOndy" <KyleOndy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.tmux-fzf: unstable-2021-10-20 -> unstable-2022-08-02
-Date: Tue, 16 Aug 2022 21:29:23 +0000
-Message-ID: <186401.r1074798738@nixpkgs.nixlore.dev>
-In-Reply-To: <186401@nixpkgs.nixlore.dev>
-References: <186401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.perf: apply upstream patch for binutils-2.39
+Date: Tue, 16 Aug 2022 22:15:56 +0000
+Message-ID: <186318.rc947293455@nixpkgs.nixlore.dev>
+In-Reply-To: <186318.patch.ca07cc0c5c1f@nixpkgs.nixlore.dev>
+References: <186318@nixpkgs.nixlore.dev> <186318.patch.ca07cc0c5c1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186401#pullrequestreview-1074798738
-X-GitHub-Login: KyleOndy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186318#discussion_r947293455
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/kernel/perf.nix b/pkgs/os-specific/linux/kernel/perf.nix
+> @@ -15,6 +15,13 @@ stdenv.mkDerivation {
+>  
+>    inherit (kernel) src;
 
-I tested this locally and all seems good to me.
+```suggestion
 
-Reviewed-by: KyleOndy <KyleOndy@users.noreply.github.com>
+assert !(versionAtLeast kernel.version "5.19") -> throw "perf with binutils >= 2.39 requires kernel >= 5.19";
