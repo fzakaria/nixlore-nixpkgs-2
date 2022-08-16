@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libamplsolver: add darwin support
-Date: Tue, 16 Aug 2022 13:02:01 +0000
-Message-ID: <186878.r1074073908@nixpkgs.nixlore.dev>
-In-Reply-To: <186878@nixpkgs.nixlore.dev>
-References: <186878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot: 3.4.4 -> 3.5
+Date: Tue, 16 Aug 2022 13:03:35 +0000
+Message-ID: <186692.c1216609720@nixpkgs.nixlore.dev>
+In-Reply-To: <186692@nixpkgs.nixlore.dev>
+References: <186692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186878#pullrequestreview-1074073908
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186692#issuecomment-1216609720
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> This seems to be a duplicate of #185916
+
+You are right, I didn't see it, but in any case, the patch in that PR  has the mistake of keeping comments that should be removed (related to the `--libs` flag). One of the two can be closed but please some one merge the other one.
