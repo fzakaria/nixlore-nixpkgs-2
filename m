@@ -1,160 +1,86 @@
 From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/vosk: init
-Date: Tue, 16 Aug 2022 09:10:07 +0000
-Message-ID: <186917.patch.5c301475fca3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/tests: add vosk test
+Date: Tue, 16 Aug 2022 09:10:08 +0000
+Message-ID: <186917.patch.121c44f45ee4@nixpkgs.nixlore.dev>
 In-Reply-To: <186917@nixpkgs.nixlore.dev>
 References: <186917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186917/commits/5c301475fca3cdd239bf159a2ad6565fbe3cc0b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186917/commits/121c44f45ee435861b7e7c2f947b6c0dacf121f9
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../from_md/release-notes/rl-2211.section.xml |  7 ++
- .../manual/release-notes/rl-2211.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/services/audio/vosk.nix         | 89 +++++++++++++++++++
- 4 files changed, 99 insertions(+)
- create mode 100644 nixos/modules/services/audio/vosk.nix
+ nixos/tests/all-tests.nix                |  1 +
+ nixos/tests/vosk.nix                     | 26 ++++++++++++++++++++++++
+ pkgs/tools/audio/vosk-server/default.nix |  6 +++++-
+ 3 files changed, 32 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/vosk.nix
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index 931361984139..ee099751000a 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -256,6 +256,13 @@
-           <link linkend="opt-services.dolibarr.enable">services.dolibarr</link>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <link xlink:href="https://alphacephei.com/vosk/">vosk</link>,
-+          an offline speech recognition service. Available as
-+          <link linkend="opt-services.vosk.enable">services.vosk</link>.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <link xlink:href="https://www.expressvpn.com">expressvpn</link>,
-diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index ecebaae0d258..191d8328926a 100644
---- a/nixos/doc/manual/release-notes/rl-2211.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -92,6 +92,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - [Dolibarr](https://www.dolibarr.org/), an enterprise resource planning and customer relationship manager. Enable using [services.dolibarr](#opt-services.dolibarr.enable).
- 
-+- [vosk](https://alphacephei.com/vosk/), an offline speech recognition service. Available as [services.vosk](#opt-services.vosk.enable).
-+
- - [expressvpn](https://www.expressvpn.com), the CLI client for ExpressVPN. Available as [services.expressvpn](#opt-services.expressvpn.enable).
- 
- - [go-autoconfig](https://github.com/L11R/go-autoconfig), IMAP/SMTP autodiscover server. Available as [services.go-autoconfig](#opt-services.go-autoconfig.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index d5ab997bda38..d3b880c22aeb 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -296,6 +296,7 @@
-   ./services/audio/snapserver.nix
-   ./services/audio/squeezelite.nix
-   ./services/audio/spotifyd.nix
-+  ./services/audio/vosk.nix
-   ./services/audio/ympd.nix
-   ./services/backup/automysqlbackup.nix
-   ./services/backup/bacula.nix
-diff --git a/nixos/modules/services/audio/vosk.nix b/nixos/modules/services/audio/vosk.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e0121fe6b6b8..9479c15918f0 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -617,6 +617,7 @@ in {
+   victoriametrics = handleTest ./victoriametrics.nix {};
+   vikunja = handleTest ./vikunja.nix {};
+   virtualbox = handleTestOn ["x86_64-linux"] ./virtualbox.nix {};
++  vosk = handleTest ./vosk.nix { };
+   vscodium = discoverTests (import ./vscodium.nix);
+   vsftpd = handleTest ./vsftpd.nix {};
+   wasabibackend = handleTest ./wasabibackend.nix {};
+diff --git a/nixos/tests/vosk.nix b/nixos/tests/vosk.nix
 new file mode 100644
-index 000000000000..2d010761aa64
+index 000000000000..1ea7b3f9a575
 --- /dev/null
-+++ b/nixos/modules/services/audio/vosk.nix
-@@ -0,0 +1,89 @@
-+{ config, lib, pkgs, ... }:
-+let
-+  cfg = config.services.vosk;
-+in
-+{
-+  options.services.vosk = with lib; {
-+    enable = mkEnableOption (lib.mdDoc "the Vosk WebSocket speech recognition server");
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.vosk-server;
-+      defaultText = literalExpression "pkgs.vosk-server";
-+      description = lib.mdDoc "The package to use for the Vosk server.";
-+    };
-+    interface = mkOption {
-+      type = types.str;
-+      default = "0.0.0.0";
-+      description = lib.mdDoc "Interface the Vosk server should bind to.";
-+    };
-+    port = mkOption {
-+      type = types.port;
-+      default = 2700;
-+      description = lib.mdDoc "Port the Vosk server should listen on.";
-+    };
-+    model = mkOption {
-+      type = types.path;
-+      default = pkgs.vosk.models.en-us;
-+      defaultText = literalExpression "pkgs.vosk.models.en-us";
-+      example = literalExpression "pkgs.vosk.models.de";
-+      description = lib.mdDoc "Model the Vosk server should use.";
-+    };
-+    spkModel = mkOption {
-+      type = types.nullOr types.path;
-+      default = pkgs.vosk.models.spk;
-+      defaultText = literalExpression "pkgs.vosk.models.spk";
-+      description = lib.mdDoc "Speaker identification model the Vosk server should use.";
-+    };
-+    sampleRate = mkOption {
-+      type = types.int;
-+      default = 8000;
-+      description = lib.mdDoc "Sample rate the Vosk server should use.";
-+    };
-+    maxAlternatives = mkOption {
-+      type = types.int;
-+      default = 0;
-+      description = lib.mdDoc "The number of alternative guesses the Vosk server should return.";
-+    };
-+    showWords = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description = lib.mdDoc "Whether the Vosk server should return timestamps for recognised words.";
-+    };
-+  };
++++ b/nixos/tests/vosk.nix
+@@ -0,0 +1,26 @@
++import ./make-test-python.nix ({ lib, pkgs, ... }: {
++  name = "vosk";
 +
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.vosk = {
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      environment = {
-+        HOME = "/var/empty"; # vosk-server fails if it can’t resolve HOME
-+
-+        VOSK_SERVER_INTERFACE = cfg.interface;
-+        VOSK_SERVER_PORT = toString cfg.port;
-+        VOSK_MODEL_PATH = cfg.model;
-+        VOSK_SAMPLE_RATE = toString cfg.sampleRate;
-+        VOSK_ALTERNATIVES = toString cfg.maxAlternatives;
-+        VOSK_SHOW_WORDS = toString cfg.showWords;
-+      } // (lib.optionalAttrs (!(isNull cfg.spkModel)) {
-+        VOSK_SPK_MODEL_PATH = cfg.spkModel;
-+      });
-+      serviceConfig = {
-+        ExecStart = "${cfg.package}/bin/vosk-server";
-+
-+        # from systemd-analyze --no-pager security vosk.service
-+        CapabilityBoundingSet = null;
-+        DynamicUser = true;
-+        MemoryDenyWriteExecute = true;
-+        PrivateDevices = true;
-+        PrivateUsers = true;
-+        ProtectHome = true;
-+        ProtectKernelLogs = true;
-+        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = "@system-service";
++  nodes.machine = {
++    services.vosk = {
++      enable = true;
++      # The test does not use one of the packaged models for two reasons:
++      #  - The large models require 8GiB+ RAM and ideally multiple CPU cores
++      #  - An update to the model could make the test assertion fail
++      model = pkgs.fetchzip {
++        url = "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip";
++        sha256 = "sha256-CIoPZ/krX+UW2w7c84W3oc1n4zc9BBS/fc8rVYUthuY=";
++        meta.license = lib.licenses.asl20;
 +      };
 +    };
 +  };
-+}
++
++  testScript = { nodes, ... }: ''
++    machine.wait_for_open_port(2700)
++
++    machine.succeed("${pkgs.python3.withPackages (ps: [ ps.websockets ])}/bin/python ${pkgs.vosk-server.src}/websocket/test.py ${pkgs.vosk-server.src}/websocket/test16k.wav | ${pkgs.jq}/bin/jq -r 'select(.text).text' > /tmp/result")
++    machine.succeed("grep 'one zero zero zero one' /tmp/result")
++    machine.succeed("grep 'nah no to i know' /tmp/result")
++    machine.succeed("grep 'zero one eight zero three' /tmp/result")
++  '';
++})
+diff --git a/pkgs/tools/audio/vosk-server/default.nix b/pkgs/tools/audio/vosk-server/default.nix
+index 3104239a06e4..275fc4d59a04 100644
+--- a/pkgs/tools/audio/vosk-server/default.nix
++++ b/pkgs/tools/audio/vosk-server/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonApplication, fetchFromGitHub, vosk }:
++{ lib, buildPythonApplication, fetchFromGitHub, vosk, nixosTests }:
+ 
+ buildPythonApplication rec {
+   pname = "vosk-server";
+@@ -23,6 +23,10 @@ buildPythonApplication rec {
+     runHook postInstall
+   '';
+ 
++  passthru.tests = {
++    inherit (nixosTests) vosk;
++  };
++
+   meta = with lib; {
+     homepage = "https://alphacephei.com/vosk/server";
+     description = "Server for highly accurate offline speech recognition using Kaldi and Vosk";
