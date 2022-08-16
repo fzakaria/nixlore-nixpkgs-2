@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-16_x: 16.16.0 -> 16.17.0
-Date: Tue, 16 Aug 2022 13:58:48 +0000
-Message-ID: <186962.merged.1660658328@nixpkgs.nixlore.dev>
-In-Reply-To: <186962@nixpkgs.nixlore.dev>
-References: <186962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaynotificationcenter: compile schema
+Date: Tue, 16 Aug 2022 14:00:20 +0000
+Message-ID: <186965.rc946816472@nixpkgs.nixlore.dev>
+In-Reply-To: <186965.patch.d14d17e0f103@nixpkgs.nixlore.dev>
+References: <186965@nixpkgs.nixlore.dev> <186965.patch.d14d17e0f103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186962
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186965#discussion_r946816472
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 077f502a1dd3535b90b3c7bc04b8eb107b49e44c.
+> diff --git a/pkgs/applications/misc/swaynotificationcenter/default.nix b/pkgs/applications/misc/swaynotificationcenter/default.nix
+> @@ -1,22 +1,25 @@
+>  { lib
+>  , stdenv
+>  , fetchFromGitHub
+> +, wrapGAppsHook
+> +
+
+```suggestion
+```
