@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] go: init 1.17 bootstrap
-Date: Sun, 07 Aug 2022 21:43:03 +0000
-Message-ID: <164813.merged.1659908583@nixpkgs.nixlore.dev>
-In-Reply-To: <164813@nixpkgs.nixlore.dev>
-References: <164813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk-layer-shell: 0.6.0 -> 0.7.0
+Date: Tue, 16 Aug 2022 22:47:36 +0000
+Message-ID: <164975.c1217246820@nixpkgs.nixlore.dev>
+In-Reply-To: <164975@nixpkgs.nixlore.dev>
+References: <164975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164813
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164975#issuecomment-1217246820
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f60e485091bb8d2132025295220565100afa806.
+@eonpatapon Can you review this?
