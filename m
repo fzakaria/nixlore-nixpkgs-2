@@ -1,73 +1,72 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python3Packages.dbus-python-client-gen: init at 0.8
-Date: Tue, 16 Aug 2022 11:12:10 +0000
-Message-ID: <186940.patch.91dee8a4562c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] stratis-cli: init at 3.2.0
+Date: Tue, 16 Aug 2022 11:12:11 +0000
+Message-ID: <186940.patch.bb307c917dde@nixpkgs.nixlore.dev>
 In-Reply-To: <186940@nixpkgs.nixlore.dev>
 References: <186940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186940/commits/91dee8a4562c62e7af4f612c4d1106193a8d01e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186940/commits/bb307c917dde9f6f80114cd5b43b210ed552b884
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dbus-python-client-gen/default.nix        | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/dbus-python-client-gen/default.nix
+ .../tools/filesystems/stratis-cli/default.nix | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/stratis-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/dbus-python-client-gen/default.nix b/pkgs/development/python-modules/dbus-python-client-gen/default.nix
+diff --git a/pkgs/tools/filesystems/stratis-cli/default.nix b/pkgs/tools/filesystems/stratis-cli/default.nix
 new file mode 100644
-index 000000000000..100144c152e4
+index 000000000000..b0e279d0228c
 --- /dev/null
-+++ b/pkgs/development/python-modules/dbus-python-client-gen/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/tools/filesystems/stratis-cli/default.nix
+@@ -0,0 +1,33 @@
 +{ lib
-+, buildPythonPackage
++, python3Packages
 +, fetchFromGitHub
-+, into-dbus-python
-+, dbus-python
-+, pytestCheckHook
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "dbus-python-client-gen";
-+  version = "0.8";
++python3Packages.buildPythonApplication rec {
++  pname = "stratis-cli";
++  version = "3.2.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "stratis-storage";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-nSzxT65WHBVct5pGHmIAHJXftd0tKZeK/argN+V9xcs=";
++    hash = "sha256-JQXTzvm4l/pl2T4djZ3HEdDQJdFE+I9doe8Iv5q34kw=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    into-dbus-python
-+    dbus-python
-+  ];
-+  checkInputs = [
-+    pytestCheckHook
++  propagatedBuildInputs = with python3Packages; [
++    psutil
++    python-dateutil
++    wcwidth
++    justbytes
++    dbus-client-gen
++    dbus-python-client-gen
++    packaging
 +  ];
 +
 +  meta = with lib; {
-+    description = "A Python library for generating dbus-python client code";
-+    homepage = "https://github.com/stratis-storage/dbus-python-client-gen";
-+    license = licenses.mpl20;
++    description = "CLI for the Stratis project";
++    homepage = "https://stratis-storage.github.io";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ nickcao ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e56dd1762cf1..dd5c978f7d07 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2299,6 +2299,8 @@ in {
-     inherit (pkgs) dbus;
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ce4a69104f56..425b32c7ed82 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5918,6 +5918,8 @@ with pkgs;
  
-+  dbus-python-client-gen = callPackage ../development/python-modules/dbus-python-client-gen { };
+   stratisd = callPackage ../tools/filesystems/stratisd { };
+ 
++  stratis-cli = callPackage ../tools/filesystems/stratis-cli { };
 +
-   dbus-signature-pyparsing = callPackage ../development/python-modules/dbus-signature-pyparsing { };
+   strawberry = libsForQt5.callPackage ../applications/audio/strawberry { };
  
-   dbutils = callPackage ../development/python-modules/dbutils { };
+   schildichat-desktop = callPackage ../applications/networking/instant-messengers/schildichat/schildichat-desktop.nix {
