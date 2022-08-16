@@ -1,19 +1,27 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lighthouse: init at 2.5.1
-Date: Tue, 16 Aug 2022 01:32:13 +0000
-Message-ID: <185503.r1073396168@nixpkgs.nixlore.dev>
-In-Reply-To: <185503@nixpkgs.nixlore.dev>
-References: <185503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rsskey: init at 0.2.0
+Date: Tue, 16 Aug 2022 02:55:28 +0000
+Message-ID: <185118.rc946292875@nixpkgs.nixlore.dev>
+In-Reply-To: <185118.rc944974688@nixpkgs.nixlore.dev>
+References: <185118@nixpkgs.nixlore.dev> <185118.rc944974688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185503#pullrequestreview-1073396168
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185118#discussion_r946292875
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/rsskey/default.nix b/pkgs/development/python-modules/rsskey/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  format = "flit";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-QedLuwd0ES2LWhZ72Cjh3+ZZ7HbRyNsyLN9lNFbY5dQ=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ feedparser httpx loca markdownify trio ];
 
-LGTM
-
-Reviewed-by: ocfox <ocfox@users.noreply.github.com>
+Done.
