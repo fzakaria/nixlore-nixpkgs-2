@@ -1,44 +1,87 @@
-From: "GeorgesAlkhouri" <GeorgesAlkhouri@users.noreply.github.com>
+From: "Georges" <georges.alkhouri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] doggo: init at 0.5.4
-Date: Tue, 16 Aug 2022 05:20:41 +0000
-Message-ID: <186894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] doggo: init at 0.5.4
+Date: Tue, 16 Aug 2022 05:20:42 +0000
+Message-ID: <186894.patch.7c7d89b4163b@nixpkgs.nixlore.dev>
+In-Reply-To: <186894@nixpkgs.nixlore.dev>
+References: <186894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186894/commits/7c7d89b4163ba808c8ad9372d06b40284916ddc3
 X-GitHub-Login: GeorgesAlkhouri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added a new package for doggo.
-
-> doggo is a modern command-line DNS client (like dig) written in Golang. It outputs information in a neat concise manner and supports protocols like DoH, DoT, DoQ, and DNSCrypt as well.
-https://github.com/mr-karan/doggo
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186894
-base-commit: 84e853631222e5566dda7273ad816708bae33683
+ pkgs/tools/networking/doggo/default.nix | 48 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/tools/networking/doggo/default.nix
+
+diff --git a/pkgs/tools/networking/doggo/default.nix b/pkgs/tools/networking/doggo/default.nix
+new file mode 100644
+index 000000000000..713cc38edf1e
+--- /dev/null
++++ b/pkgs/tools/networking/doggo/default.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  runCommand,
++  installShellFiles,
++}: let
++  buildDate = "2022-08-15T21:36:49";
++  buildCommit = "2cf9e7b";
++in
++  with lib;
++    buildGoModule rec {
++      pname = "doggo";
++      version = "0.5.4";
++      vendorSha256 = "sha256-pyzu89HDFrMQqYJZC2vdqzOc6PiAbqhaTgYakmN0qj8=";
++      src = fetchFromGitHub {
++        owner = "mr-karan";
++        repo = "doggo";
++        rev = "v0.5.4";
++        sha256 = "sha256-6jNs8vigrwKk47Voe42J9QYMTP7KnNAtJ5vFZTUW680=";
++      };
++
++      nativeBuildInputs = [installShellFiles];
++      subPackages = ["cmd/doggo"];
++
++      ldflags = [
++        "-w -s"
++        "-X main.buildVersion=${buildCommit}"
++        "-X main.buildDate=${buildDate}"
++      ];
++
++      postInstall = ''
++        installShellCompletion --cmd doggo --fish --name doggo.fish completions/doggo.fish
++        installShellCompletion --cmd doggo --zsh --name _doggo completions/doggo.zsh
++      '';
++
++      meta = {
++        homepage = "https://github.com/mr-karan/doggo";
++        description = "Command-line DNS Client for Humans. Written in Golang";
++        longDescription = ''
++          doggo is a modern command-line DNS client (like dig) written in Golang.
++          It outputs information in a neat concise manner and supports protocols like DoH, DoT, DoQ, and DNSCrypt as well
++        '';
++        license = licenses.gpl3Only;
++        platforms = platforms.linux;
++        maintainers = with maintainers; [georgesalkhouri];
++      };
++    }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b7524e08d3ea..7319d220411c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5602,6 +5602,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  doggo = callPackage ../tools/networking/doggo { };
++
+   dosfstools = callPackage ../tools/filesystems/dosfstools { };
+ 
+   dotnetfx35 = callPackage ../development/libraries/dotnetfx35 { };
