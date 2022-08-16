@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jqqqqqqqqqq" <jqqqqqqqqqq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numpy: 1.21.5 -> 1.23.1
-Date: Sat, 16 Jul 2022 10:14:56 +0000
-Message-ID: <156578.c1186142832@nixpkgs.nixlore.dev>
-In-Reply-To: <156578@nixpkgs.nixlore.dev>
-References: <156578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-v2ray-exporter: init at 0.6.0
+Date: Tue, 16 Aug 2022 06:27:31 +0000
+Message-ID: <156813.c1216200145@nixpkgs.nixlore.dev>
+In-Reply-To: <156813@nixpkgs.nixlore.dev>
+References: <156813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156578#issuecomment-1186142832
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156813#issuecomment-1216200145
+X-GitHub-Login: jqqqqqqqqqq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- #181620
+Any update on this?
