@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pymavlink: 2.4.31 -> 2.4.33
-Date: Tue, 16 Aug 2022 22:58:51 +0000
-Message-ID: <187021.closed.1660690731@nixpkgs.nixlore.dev>
-In-Reply-To: <187021@nixpkgs.nixlore.dev>
-References: <187021@nixpkgs.nixlore.dev>
+Subject: Re: nfs-utils is out of date (and not trivial [for me] to upgrade)
+Date: Tue, 16 Aug 2022 22:59:01 +0000
+Message-ID: <186734.c1217253371@nixpkgs.nixlore.dev>
+In-Reply-To: <186734@nixpkgs.nixlore.dev>
+References: <186734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187021
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186734#issuecomment-1217253371
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+seems to work just fine for me, when not touching `sbindir`. so basically your diff, but without `--disable-sbin-override` and leaving `makeFlags` as is.
