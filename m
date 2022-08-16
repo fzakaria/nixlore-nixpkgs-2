@@ -1,20 +1,55 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] pantheon.switchboard-plug-pantheon-shell: 6.2.0 -> 6.3.0
-Date: Tue, 16 Aug 2022 07:12:17 +0000
-Message-ID: <186905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.switchboard-plug-pantheon-shell: 6.2.0 -> 6.3.0
+Date: Tue, 16 Aug 2022 07:12:18 +0000
+Message-ID: <186905.patch.0332fa98b712@nixpkgs.nixlore.dev>
+In-Reply-To: <186905@nixpkgs.nixlore.dev>
+References: <186905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186905/commits/0332fa98b71204a0eb986fb5364a33da4bc8d5d3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #186879.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 2f2c8966d3c8f971950bc849d290a902e5279401)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186905
-base-commit: 1c423bf130966612f122e3a9684f2f650cf18104
+ .../apps/switchboard-plugs/pantheon-shell/default.nix       | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix
+index 8eae189364ef..f5941f20bfa8 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix
+@@ -8,6 +8,7 @@
+ , vala
+ , glib
+ , libgee
++, libhandy
+ , granite
+ , gexiv2
+ , gnome-settings-daemon
+@@ -24,13 +25,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "switchboard-plug-pantheon-shell";
+-  version = "6.2.0";
++  version = "6.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-s7EMs8jeBFkDlLqOLtKuyQmCFNgXYMzKOKW/dVR2eqA=";
++    sha256 = "sha256-xaMoemI87uSlTN6qkxMiC26mdoU7nHTTCRnJgjQFtF4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -53,6 +54,7 @@ stdenv.mkDerivation rec {
+     granite
+     gtk3
+     libgee
++    libhandy
+     switchboard
+     wingpanel
+   ];
