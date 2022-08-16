@@ -1,72 +1,56 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] stratis-cli: init at 3.2.0
-Date: Tue, 16 Aug 2022 11:12:11 +0000
-Message-ID: <186940.patch.bb307c917dde@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] nixos/stratis: init
+Date: Tue, 16 Aug 2022 11:12:12 +0000
+Message-ID: <186940.patch.ca03f2dc0fff@nixpkgs.nixlore.dev>
 In-Reply-To: <186940@nixpkgs.nixlore.dev>
 References: <186940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186940/commits/bb307c917dde9f6f80114cd5b43b210ed552b884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186940/commits/ca03f2dc0fff2d30387714e43886af5e74425820
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/filesystems/stratis-cli/default.nix | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/tools/filesystems/stratis-cli/default.nix
+ nixos/modules/module-list.nix   |  1 +
+ nixos/modules/tasks/stratis.nix | 18 ++++++++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 nixos/modules/tasks/stratis.nix
 
-diff --git a/pkgs/tools/filesystems/stratis-cli/default.nix b/pkgs/tools/filesystems/stratis-cli/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e6f077dd5d08..a7231b066bef 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1266,6 +1266,7 @@
+   ./tasks/network-interfaces-scripted.nix
+   ./tasks/scsi-link-power-management.nix
+   ./tasks/snapraid.nix
++  ./tasks/stratis.nix
+   ./tasks/swraid.nix
+   ./tasks/trackpoint.nix
+   ./tasks/powertop.nix
+diff --git a/nixos/modules/tasks/stratis.nix b/nixos/modules/tasks/stratis.nix
 new file mode 100644
-index 000000000000..b0e279d0228c
+index 000000000000..9a85fe23f248
 --- /dev/null
-+++ b/pkgs/tools/filesystems/stratis-cli/default.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, python3Packages
-+, fetchFromGitHub
-+}:
++++ b/nixos/modules/tasks/stratis.nix
+@@ -0,0 +1,18 @@
++{ config, lib, pkgs, ... }:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "stratis-cli";
-+  version = "3.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "stratis-storage";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-JQXTzvm4l/pl2T4djZ3HEdDQJdFE+I9doe8Iv5q34kw=";
++let
++  cfg = config.services.stratis;
++in
++{
++  options.services.stratis = {
++    enable = lib.mkEnableOption (lib.mdDoc "Stratis Storage - Easy to use local storage management for Linux");
 +  };
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    psutil
-+    python-dateutil
-+    wcwidth
-+    justbytes
-+    dbus-client-gen
-+    dbus-python-client-gen
-+    packaging
-+  ];
-+
-+  meta = with lib; {
-+    description = "CLI for the Stratis project";
-+    homepage = "https://stratis-storage.github.io";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ nickcao ];
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.stratis-cli ];
++    systemd.packages = [ pkgs.stratisd ];
++    services.dbus.packages = [ pkgs.stratisd ];
++    services.udev.packages = [ pkgs.stratisd ];
++    systemd.services.stratisd.wantedBy = [ "sysinit.target" ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ce4a69104f56..425b32c7ed82 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5918,6 +5918,8 @@ with pkgs;
- 
-   stratisd = callPackage ../tools/filesystems/stratisd { };
- 
-+  stratis-cli = callPackage ../tools/filesystems/stratis-cli { };
-+
-   strawberry = libsForQt5.callPackage ../applications/audio/strawberry { };
- 
-   schildichat-desktop = callPackage ../applications/networking/instant-messengers/schildichat/schildichat-desktop.nix {
