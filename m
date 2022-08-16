@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libbluray: fix various java related issues
-Date: Tue, 16 Aug 2022 09:48:27 +0000
-Message-ID: <186474.c1216411453@nixpkgs.nixlore.dev>
-In-Reply-To: <186474@nixpkgs.nixlore.dev>
-References: <186474@nixpkgs.nixlore.dev>
+Subject: Re: ZIM not building on NIXOS unstable 22.11pre398861.36cc29d837e (Raccoon)
+Date: Tue, 16 Aug 2022 10:01:57 +0000
+Message-ID: <186451.closed.1660644117@nixpkgs.nixlore.dev>
+In-Reply-To: <186451@nixpkgs.nixlore.dev>
+References: <186451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186474#issuecomment-1216411453
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186451
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #186923 for `release-22.05`.
+Closed.
