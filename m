@@ -1,17 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifi7: 7.1.68 -> 7.2.92
-Date: Tue, 16 Aug 2022 09:27:55 +0000
-Message-ID: <186885.r1073787213@nixpkgs.nixlore.dev>
-In-Reply-To: <186885@nixpkgs.nixlore.dev>
-References: <186885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopls: 0.9.3 -> 0.9.4
+Date: Tue, 16 Aug 2022 09:29:47 +0000
+Message-ID: <186883.merged.1660642187@nixpkgs.nixlore.dev>
+In-Reply-To: <186883@nixpkgs.nixlore.dev>
+References: <186883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186885#pullrequestreview-1073787213
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186883
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+Merged into master as 21130703deb3637584b484782785a668125178a5.
