@@ -1,15 +1,28 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond-unstable: init at 2.23.11
-Date: Tue, 16 Aug 2022 21:27:22 +0000
-Message-ID: <184327.merged.1660685242@nixpkgs.nixlore.dev>
-In-Reply-To: <184327@nixpkgs.nixlore.dev>
-References: <184327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rsactftool: init at unstable-2022-07-28
+Date: Tue, 16 Aug 2022 22:27:21 +0000
+Message-ID: <184550.c1217233401@nixpkgs.nixlore.dev>
+In-Reply-To: <184550@nixpkgs.nixlore.dev>
+References: <184550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184327
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184550#issuecomment-1217233401
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b73b43a942d4f264036c74d03758194ba0b5855.
+Result of `nixpkgs-review pr 184550 -c commit` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- msieve
+- python310Packages.egcd
+- python39Packages.egcd
+- rsactftool
+- yafu
+- ysieve
+- ytools
+
+It failed when merging into master, due to broken dependencies
+LGTM
