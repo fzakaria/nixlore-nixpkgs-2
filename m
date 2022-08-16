@@ -1,40 +1,67 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] stratis-cli: init at 3.2.0
-Date: Tue, 16 Aug 2022 11:12:06 +0000
-Message-ID: <186940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python3Packages.hs-dbus-signature: init at 0.7
+Date: Tue, 16 Aug 2022 11:12:07 +0000
+Message-ID: <186940.patch.096aba38647c@nixpkgs.nixlore.dev>
+In-Reply-To: <186940@nixpkgs.nixlore.dev>
+References: <186940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186940/commits/096aba38647c5efd82c3751aaddde9b16076c025
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-To be used with https://github.com/NixOS/nixpkgs/pull/184675
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186940
-base-commit: 71bd9f638c10bd9f9c1f207b2475aab04f50e9e6
+ .../hs-dbus-signature/default.nix             | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hs-dbus-signature/default.nix
+
+diff --git a/pkgs/development/python-modules/hs-dbus-signature/default.nix b/pkgs/development/python-modules/hs-dbus-signature/default.nix
+new file mode 100644
+index 000000000000..7d071b75c3b1
+--- /dev/null
++++ b/pkgs/development/python-modules/hs-dbus-signature/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, hypothesis
++}:
++
++buildPythonPackage rec {
++  pname = "hs-dbus-signature";
++  version = "0.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-NNnTcSX+K8zU+sj1QBd13h7aEXN9VqltJMNWCuhgZ6I=";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++    hypothesis
++  ];
++
++  meta = with lib; {
++    description = "A Hypothesis Strategy for Generating Arbitrary DBus Signatures";
++    homepage = "https://github.com/stratis-storage/hs-dbus-signature";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ nickcao ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a1e446976971..18f5d5fe7130 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4232,6 +4232,8 @@ in {
+ 
+   hpccm = callPackage ../development/python-modules/hpccm { };
+ 
++  hs-dbus-signature = callPackage ../development/python-modules/hs-dbus-signature { };
++
+   hsaudiotag3k = callPackage ../development/python-modules/hsaudiotag3k { };
+ 
+   hsluv = callPackage ../development/python-modules/hsluv { };
