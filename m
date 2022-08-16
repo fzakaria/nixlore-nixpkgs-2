@@ -1,56 +1,211 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libsForQt5.messagelib: add patch for compatibility with cmake 3.24
-Date: Tue, 16 Aug 2022 14:00:23 +0000
-Message-ID: <186967.patch.d5330dddc692@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "cmake_3_23: bring this version back (temporarily, I hope)"
+Date: Tue, 16 Aug 2022 14:00:24 +0000
+Message-ID: <186967.patch.ef640cb34644@nixpkgs.nixlore.dev>
 In-Reply-To: <186967@nixpkgs.nixlore.dev>
 References: <186967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186967/commits/d5330dddc692b5313acaa8bbe676b86fd60117fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186967/commits/ef640cb34644f6ccb97bc58ca71c9a4af10fb53e
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 8334328f11ef140f5915cf974e4608649525d8cf.
 ---
- pkgs/applications/kde/messagelib.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ .../tools/build-managers/cmake/3_23.nix       | 168 ------------------
+ pkgs/top-level/all-packages.nix               |   5 -
+ 2 files changed, 173 deletions(-)
+ delete mode 100644 pkgs/development/tools/build-managers/cmake/3_23.nix
 
-diff --git a/pkgs/applications/kde/messagelib.nix b/pkgs/applications/kde/messagelib.nix
-index 3273716ca673..193b9cadf53c 100644
---- a/pkgs/applications/kde/messagelib.nix
-+++ b/pkgs/applications/kde/messagelib.nix
-@@ -1,12 +1,11 @@
- {
-   mkDerivation, lib, kdepimTeam,
--  cmake_3_23,
-   extra-cmake-modules, kdoctools,
-   akonadi, akonadi-mime, akonadi-notes, akonadi-search, gpgme, grantlee,
-   grantleetheme, karchive, kcodecs, kconfig, kconfigwidgets, kcontacts,
-   kiconthemes, kidentitymanagement, kio, kjobwidgets, kldap,
-   kmailtransport, kmbox, kmime, kwindowsystem, libgravatar, libkdepim, libkleo,
--  pimcommon, qca-qt5, qtwebengine, syntax-highlighting
-+  pimcommon, qca-qt5, qtwebengine, syntax-highlighting, fetchpatch
- }:
- 
- mkDerivation {
-@@ -15,7 +14,18 @@ mkDerivation {
-     license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
-     maintainers = kdepimTeam;
+diff --git a/pkgs/development/tools/build-managers/cmake/3_23.nix b/pkgs/development/tools/build-managers/cmake/3_23.nix
+deleted file mode 100644
+index 863d82d8aaed..000000000000
+--- a/pkgs/development/tools/build-managers/cmake/3_23.nix
++++ /dev/null
+@@ -1,168 +0,0 @@
+-{ lib
+-, stdenv
+-, buildPackages
+-, bzip2
+-, curlMinimal
+-, expat
+-, fetchurl
+-, libarchive
+-, libuv
+-, ncurses
+-, openssl
+-, pkg-config
+-, qtbase
+-, rhash
+-, sphinx
+-, texinfo
+-, wrapQtAppsHook
+-, xz
+-, zlib
+-, SystemConfiguration
+-, ps ? null
+-, isBootstrap ? false
+-, useOpenSSL ? !isBootstrap
+-, useSharedLibraries ? (!isBootstrap && !stdenv.isCygwin)
+-, uiToolkits ? [] # can contain "ncurses" and/or "qt5"
+-, buildDocs ? !(isBootstrap || (uiToolkits == []))
+-}:
+-
+-let
+-  cursesUI = lib.elem "ncurses" uiToolkits;
+-  qt5UI = lib.elem "qt5" uiToolkits;
+-in
+-# Accepts only "ncurses" and "qt5" as possible uiToolkits
+-assert lib.subtractLists [ "ncurses" "qt5" ] uiToolkits == [];
+-stdenv.mkDerivation rec {
+-  pname = "cmake"
+-    + lib.optionalString isBootstrap "-boot"
+-    + lib.optionalString cursesUI "-cursesUI"
+-    + lib.optionalString qt5UI "-qt5UI";
+-  version = "3.23.3";
+-
+-  src = fetchurl {
+-    url = "https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
+-    sha256 = "sha256-Bv768K2UmJcktW9zMJPCYj9vhDVuW+uVWVf5zj7iiAk=";
+-  };
+-
+-  patches = [
+-    # Don't search in non-Nix locations such as /usr, but do search in our libc.
+-    ./001-search-path.diff
+-    # Don't depend on frameworks.
+-    ./002-application-services.diff
+-    # Derived from https://github.com/libuv/libuv/commit/1a5d4f08238dd532c3718e210078de1186a5920d
+-    ./003-libuv-application-services.diff
+-  ]
+-  ++ lib.optional stdenv.isCygwin ./004-cygwin.diff
+-  # Derived from https://github.com/curl/curl/commit/31f631a142d855f069242f3e0c643beec25d1b51
+-  ++ lib.optional (stdenv.isDarwin && isBootstrap) ./005-remove-systemconfiguration-dep.diff
+-  # On Darwin, always set CMAKE_SHARED_LIBRARY_RUNTIME_C_FLAG.
+-  ++ lib.optional stdenv.isDarwin ./006-darwin-always-set-runtime-c-flag.diff;
+-
+-  outputs = [ "out" ] ++ lib.optionals buildDocs [ "man" "info" ];
+-  setOutputFlags = false;
+-
+-  setupHook = ./setup-hook.sh;
+-
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    setupHook
+-  ]
+-  ++ lib.optionals buildDocs [ texinfo ]
+-  ++ lib.optionals qt5UI [ wrapQtAppsHook ];
+-
+-  buildInputs = lib.optionals useSharedLibraries [
+-    bzip2
+-    curlMinimal
+-    expat
+-    libarchive
+-    xz
+-    zlib
+-    libuv
+-    rhash
+-  ]
+-  ++ lib.optional useOpenSSL openssl
+-  ++ lib.optional cursesUI ncurses
+-  ++ lib.optional qt5UI qtbase
+-  ++ lib.optional (stdenv.isDarwin && !isBootstrap) SystemConfiguration;
+-
+-  propagatedBuildInputs = lib.optional stdenv.isDarwin ps;
+-
+-  preConfigure = ''
+-    fixCmakeFiles .
+-    substituteInPlace Modules/Platform/UnixPaths.cmake \
+-      --subst-var-by libc_bin ${lib.getBin stdenv.cc.libc} \
+-      --subst-var-by libc_dev ${lib.getDev stdenv.cc.libc} \
+-      --subst-var-by libc_lib ${lib.getLib stdenv.cc.libc}
+-    # CC_FOR_BUILD and CXX_FOR_BUILD are used to bootstrap cmake
+-    configureFlags="--parallel=''${NIX_BUILD_CORES:-1} CC=$CC_FOR_BUILD CXX=$CXX_FOR_BUILD $configureFlags"
+-  '';
+-
+-  configureFlags = [
+-    "CXXFLAGS=-Wno-elaborated-enum-base"
+-    "--docdir=share/doc/${pname}${version}"
+-  ] ++ (if useSharedLibraries
+-        then [ "--no-system-jsoncpp" "--system-libs" ]
+-        else [ "--no-system-libs" ]) # FIXME: cleanup
+-  ++ lib.optional qt5UI "--qt-gui"
+-  ++ lib.optionals buildDocs [
+-    "--sphinx-build=${sphinx}/bin/sphinx-build"
+-    "--sphinx-info"
+-    "--sphinx-man"
+-  ]
+-  # Workaround https://gitlab.kitware.com/cmake/cmake/-/issues/20568
+-  ++ lib.optionals stdenv.hostPlatform.is32bit [
+-    "CFLAGS=-D_FILE_OFFSET_BITS=64"
+-    "CXXFLAGS=-D_FILE_OFFSET_BITS=64"
+-  ]
+-  ++ [
+-    "--"
+-    # We should set the proper `CMAKE_SYSTEM_NAME`.
+-    # http://www.cmake.org/Wiki/CMake_Cross_Compiling
+-    #
+-    # Unfortunately cmake seems to expect absolute paths for ar, ranlib, and
+-    # strip. Otherwise they are taken to be relative to the source root of the
+-    # package being built.
+-    "-DCMAKE_CXX_COMPILER=${stdenv.cc.targetPrefix}c++"
+-    "-DCMAKE_C_COMPILER=${stdenv.cc.targetPrefix}cc"
+-    "-DCMAKE_AR=${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar"
+-    "-DCMAKE_RANLIB=${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ranlib"
+-    "-DCMAKE_STRIP=${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}strip"
+-
+-    "-DCMAKE_USE_OPENSSL=${if useOpenSSL then "ON" else "OFF"}"
+-    # Avoid depending on frameworks.
+-    "-DBUILD_CursesDialog=${if cursesUI then "ON" else "OFF"}"
+-  ];
+-
+-  # make install attempts to use the just-built cmake
+-  preInstall = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+-    sed -i 's|bin/cmake|${buildPackages.cmakeMinimal}/bin/cmake|g' Makefile
+-  '';
+-
+-  dontUseCmakeConfigure = true;
+-  enableParallelBuilding = true;
+-
+-  # This isn't an autoconf configure script; triples are passed via
+-  # CMAKE_SYSTEM_NAME, etc.
+-  configurePlatforms = [ ];
+-
+-  doCheck = false; # fails
+-
+-  meta = with lib; {
+-    homepage = "https://cmake.org/";
+-    description = "Cross-platform, open-source build system generator";
+-    longDescription = ''
+-      CMake is an open-source, cross-platform family of tools designed to build,
+-      test and package software. CMake is used to control the software
+-      compilation process using simple platform and compiler independent
+-      configuration files, and generate native makefiles and workspaces that can
+-      be used in the compiler environment of your choice.
+-    '';
+-    changelog = "https://cmake.org/cmake/help/v${lib.versions.majorMinor version}/release/${lib.versions.majorMinor version}.html";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ ttuegel lnl7 AndersonTorres ];
+-    platforms = platforms.all;
+-    broken = (qt5UI && stdenv.isDarwin);
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 95fdb4978bc2..25fba3867d50 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15783,11 +15783,6 @@ with pkgs;
+     inherit (libsForQt5) qtbase wrapQtAppsHook;
    };
--  nativeBuildInputs = [ (extra-cmake-modules.override { cmake = cmake_3_23; }) kdoctools ];
-+  patches = [
-+    # fix compatibility with cmake 3.24
-+    (fetchpatch {
-+      url = "https://invent.kde.org/pim/messagelib/-/commit/6eaef36d42bdb05f3.patch";
-+      hash = "sha256-H0ayU81HxX5moHOQ3hDW7tg824oqK1p9atrBhuvZ8K8=";
-+    })
-+    (fetchpatch {
-+      url = "https://invent.kde.org/pim/messagelib/-/commit/3edc93673f94604c2.patch";
-+      hash = "sha256-tBFWCfttjDjyQyWnKdhVfLY6QsixzqqYuvD77GVH080=";
-+    })
-+  ];
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
-     akonadi-notes akonadi-search gpgme grantlee grantleetheme karchive kcodecs
-     kconfig kconfigwidgets kiconthemes kio kjobwidgets kldap
+ 
+-  cmake_3_23 = callPackage ../development/tools/build-managers/cmake/3_23.nix {
+-    inherit (darwin.apple_sdk.frameworks) SystemConfiguration;
+-    inherit (libsForQt5) qtbase wrapQtAppsHook;
+-  };
+-
+   cmakeMinimal = callPackage ../development/tools/build-managers/cmake {
+     isBootstrap = true;
+     qtbase = null;
