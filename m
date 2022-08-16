@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-08-06
-Date: Tue, 16 Aug 2022 08:48:30 +0000
-Message-ID: <185426.c1216332351@nixpkgs.nixlore.dev>
-In-Reply-To: <185426@nixpkgs.nixlore.dev>
-References: <185426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] listmonk: init at 2.2.0
+Date: Tue, 16 Aug 2022 09:44:45 +0000
+Message-ID: <185320.merged.1660643085@nixpkgs.nixlore.dev>
+In-Reply-To: <185320@nixpkgs.nixlore.dev>
+References: <185320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185426#issuecomment-1216332351
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185320
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, so I worked around the failure for now.
+Merged into master as 61c49148baec326ea8f6e54f3425da85b3aabe3f.
