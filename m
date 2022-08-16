@@ -1,41 +1,40 @@
-From: "kilianar" <mail@kilianar.de>
+From: "JonaEnz" <JonaEnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdesktop: 4.1.0 -> 4.1.1
-Date: Tue, 16 Aug 2022 15:15:48 +0000
-Message-ID: <186980.patch.16397165db44@nixpkgs.nixlore.dev>
-In-Reply-To: <186980@nixpkgs.nixlore.dev>
-References: <186980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] microsoft-edge: 102.0.1245.44 -> 104.0.1293.54 + hardware acceleration fix
+Date: Tue, 16 Aug 2022 15:15:59 +0000
+Message-ID: <186981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186980/commits/16397165db443ef52ea644551d8027e28d37678b
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186981
+X-GitHub-Login: JonaEnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/telegramdesktop/tdesktop/releases/tag/v4.1.1
----
- .../instant-messengers/telegram/tdesktop/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index 3f1468126fd8..8679fdaffb3b 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -73,7 +73,7 @@ let
- in
- env.mkDerivation rec {
-   pname = "telegram-desktop";
--  version = "4.1.0";
-+  version = "4.1.1";
-   # Note: Update via pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
- 
-   # Telegram-Desktop with submodules
-@@ -82,7 +82,7 @@ env.mkDerivation rec {
-     repo = "tdesktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "06va1b5dac7a2av6vc0xin27y1hfnf4xbafy10myv33am8l5222m";
-+    sha256 = "0b8nwimks6hfnb3bqik8d4s9z689hhj4p9ykqgc36pmpr54nyma8";
-   };
- 
-   postPatch = ''
+- Update to newest versions
+  - stable: 104.0.1293.54
+  - beta:104.0.1293.44
+  - dev: 105.0.1343.4
+- Fix for hardware acceleration
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186981
+base-commit: cd8bbdd4fdb15f7758fd3c8df531e9d42bee239d
