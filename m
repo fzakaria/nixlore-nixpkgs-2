@@ -1,15 +1,17 @@
-From: "MacSlash" <MacSlash@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: broadcom-wl-dkms
-Date: Fri, 12 Aug 2022 22:36:31 +0000
-Message-ID: <155642.c1213568580@nixpkgs.nixlore.dev>
-In-Reply-To: <155642@nixpkgs.nixlore.dev>
-References: <155642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.typescript-language-server: typescript dependecy as fallback
+Date: Tue, 16 Aug 2022 18:48:45 +0000
+Message-ID: <155855.c1217017874@nixpkgs.nixlore.dev>
+In-Reply-To: <155855@nixpkgs.nixlore.dev>
+References: <155855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155642#issuecomment-1213568580
-X-GitHub-Login: MacSlash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155855#issuecomment-1217017874
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally I have had a lot of trouble with broadcom-sta and it doesn't seem to work for BCM4360, if you have a solution please tell me tho
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/should-we-support-encoding-runtime-dependencies-without-requiring-a-specific-implementation/21031/6
