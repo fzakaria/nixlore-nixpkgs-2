@@ -1,92 +1,115 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixosTests.ladybird: init
-Date: Tue, 16 Aug 2022 16:04:31 +0000
-Message-ID: <186990.patch.2c81cda2f68c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ladybird: unstable-2022-08-14 -> unstable-2022-09-29
+Date: Tue, 16 Aug 2022 16:04:32 +0000
+Message-ID: <186990.patch.75ae3f6d569e@nixpkgs.nixlore.dev>
 In-Reply-To: <186990@nixpkgs.nixlore.dev>
 References: <186990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186990/commits/2c81cda2f68c7eace8c42f294a0f7441fec56aac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186990/commits/75ae3f6d569ec8177c5b70fdddb334c76cc19e8e
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/ladybird.nix                      | 30 +++++++++++++++++++
- .../networking/browsers/ladybird/default.nix  |  5 ++++
- 3 files changed, 36 insertions(+)
- create mode 100644 nixos/tests/ladybird.nix
+ .../networking/browsers/ladybird/default.nix  | 51 +++----------------
+ 1 file changed, 7 insertions(+), 44 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 5ea2c94ccb1c..1b7f0daf7434 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -279,6 +279,7 @@ in {
-   ksm = handleTest ./ksm.nix {};
-   kthxbye = handleTest ./kthxbye.nix {};
-   kubernetes = handleTestOn ["x86_64-linux"] ./kubernetes {};
-+  ladybird = handleTest ./ladybird.nix {};
-   languagetool = handleTest ./languagetool.nix {};
-   latestKernel.login = handleTest ./login.nix { latestKernel = true; };
-   leaps = handleTest ./leaps.nix {};
-diff --git a/nixos/tests/ladybird.nix b/nixos/tests/ladybird.nix
-new file mode 100644
-index 000000000000..4e9ab9a36d13
---- /dev/null
-+++ b/nixos/tests/ladybird.nix
-@@ -0,0 +1,30 @@
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "ladybird";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ fgaz ];
-+  };
-+
-+  nodes.machine = { config, pkgs, ... }: {
-+    imports = [
-+      ./common/x11.nix
-+    ];
-+
-+    services.xserver.enable = true;
-+    environment.systemPackages = [
-+      pkgs.ladybird
-+    ];
-+  };
-+
-+  enableOCR = true;
-+
-+  testScript =
-+    ''
-+      machine.wait_for_x()
-+      machine.succeed("echo '<!DOCTYPE html><html><body><h1>Hello world</h1></body></html>' > page.html")
-+      machine.execute("ladybird file://$(pwd)/page.html >&2 &")
-+      machine.wait_for_window("Ladybird")
-+      machine.sleep(5)
-+      machine.wait_for_text("Hello world")
-+      machine.screenshot("screen")
-+    '';
-+})
 diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-index b4c2493c5cb0..5cd7960810ce 100644
+index 5cd7960810ce..e5d7b8524a13 100644
 --- a/pkgs/applications/networking/browsers/ladybird/default.nix
 +++ b/pkgs/applications/networking/browsers/ladybird/default.nix
-@@ -8,6 +8,7 @@
- , makeWrapper
+@@ -5,7 +5,6 @@
+ , ninja
+ , unzip
+ , wrapQtAppsHook
+-, makeWrapper
  , qtbase
  , qttools
-+, nixosTests
- }:
- 
+ , nixosTests
+@@ -14,20 +13,20 @@
  let serenity = fetchFromGitHub {
-@@ -82,6 +83,10 @@ in gcc11Stdenv.mkDerivation {
-   # Stripping results in a symbol lookup error
-   dontStrip = true;
+   owner = "SerenityOS";
+   repo = "serenity";
+-  rev = "ae8f1c7dc88e5bd79fb3e232e540ddc3dd2f1c11";
+-  hash = "sha256-1OcSBwEs/SGocTlOoVEv+2bTg4kqtUT2TUBOWG7BqkE=";
++  rev = "a0f3e2c9a2b82117aa7c1a3444ad0d31baa070d5";
++  hash = "sha256-8Xde59ZfdkTD39mYSv0lfFjBHFDWTUwfozE+Q9Yq6C8=";
+ };
  
-+  passthru.tests = {
-+    nixosTest = nixosTests.ladybird;
-+  };
-+
-   meta = with lib; {
-     description = "A browser using the SerenityOS LibWeb engine with a Qt GUI";
-     homepage = "https://github.com/awesomekling/ladybird";
+ in gcc11Stdenv.mkDerivation {
+   pname = "ladybird";
+-  version = "unstable-2022-08-14";
++  version = "unstable-2022-09-29";
+ 
+   # Remember to update `serenity` too!
+   src = fetchFromGitHub {
+-    owner = "awesomekling";
++    owner = "SerenityOS";
+     repo = "ladybird";
+-    rev = "35a6f69d65fcdb17fb9f84247fe8caf2b49f7c7d";
+-    hash = "sha256-W46GXK2vxDgeUtCR3OwUs00WiAAu0aAERmtxrt2ICYI=";
++    rev = "d69ad7332477de33bfd1963026e057d55c6f222d";
++    hash = "sha256-XQj2Bohk8F6dGCAManOmmDP5b/SqEeZXZbLDYPfvi2E=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -35,7 +34,6 @@ in gcc11Stdenv.mkDerivation {
+     ninja
+     unzip
+     wrapQtAppsHook
+-    makeWrapper
+   ];
+ 
+   buildInputs = [
+@@ -49,40 +47,6 @@ in gcc11Stdenv.mkDerivation {
+     "-DENABLE_UNICODE_DATABASE_DOWNLOAD=false"
+   ];
+ 
+-  NIX_CFLAGS_COMPILE = [ "-Wno-error" ];
+-
+-  # Upstream install rules are missing
+-  # https://github.com/awesomekling/ladybird/issues/36
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm755 ladybird $out/bin/ladybird
+-    mkdir -p $out/lib/ladybird
+-    cp -d _deps/lagom-build/*.so* $out/lib/ladybird/
+-    runHook postInstall
+-  '';
+-
+-  # Patch rpaths
+-  # https://github.com/awesomekling/ladybird/issues/36
+-  preFixup = ''
+-    for f in $out/bin/ladybird $out/lib/ladybird/*.so; do
+-      old_rpath=$(patchelf --print-rpath "$f")
+-      # Remove reference to libraries from build directory
+-      rpath_without_build=$(sed -e 's@[^:]*/_deps/lagom-build:@@g' <<< $old_rpath)
+-      # Add directory where we install those libraries
+-      new_rpath=$out/lib/ladybird:$rpath_without_build
+-      patchelf --set-rpath "$new_rpath" "$f"
+-    done
+-  '';
+-
+-  # According to the readme, the program needs access to the serenity sources
+-  # at runtime
+-  postFixup = ''
+-    wrapProgram $out/bin/ladybird --set SERENITY_SOURCE_DIR "${serenity}"
+-  '';
+-
+-  # Stripping results in a symbol lookup error
+-  dontStrip = true;
+-
+   passthru.tests = {
+     nixosTest = nixosTests.ladybird;
+   };
+@@ -93,7 +57,6 @@ in gcc11Stdenv.mkDerivation {
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ fgaz ];
+     # SerenityOS only works on x86, and can only be built on unix systems.
+-    # We also use patchelf in preFixup, so we restrict that to linux only.
+-    platforms = [ "x86_64-linux" "i686-linux" ];
++    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" ];
+   };
+ }
