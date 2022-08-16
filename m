@@ -1,24 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fixes for cross-compilation
-Date: Tue, 16 Aug 2022 10:20:05 +0000
-Message-ID: <186564.rc946596097@nixpkgs.nixlore.dev>
-In-Reply-To: <186564.rc945699245@nixpkgs.nixlore.dev>
-References: <186564@nixpkgs.nixlore.dev> <186564.rc945699245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.psd-tools: Unbreak package
+Date: Tue, 16 Aug 2022 10:23:01 +0000
+Message-ID: <186588.rc946598577@nixpkgs.nixlore.dev>
+In-Reply-To: <186588.rc946545089@nixpkgs.nixlore.dev>
+References: <186588@nixpkgs.nixlore.dev> <186588.rc946545089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186564#discussion_r946596097
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186588#discussion_r946598577
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/pspp/default.nix b/pkgs/applications/science/math/pspp/default.nix
-> @@ -13,10 +13,10 @@ stdenv.mkDerivation rec {
->      sha256 = "0lqrash677b09zxdlxp89z6k02y4i23mbqg83956dwl69wc53dan";
->    };
->  
-> -  nativeBuildInputs = [ pkg-config texinfo python3 ];
-> +  nativeBuildInputs = [ pkg-config texinfo python3 makeWrapper ];
->    buildInputs = [ libxml2 readline zlib perl cairo gtk3 gsl
+> diff --git a/pkgs/development/python-modules/aggdraw/default.nix b/pkgs/development/python-modules/aggdraw/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "sha256-w3HlnsHYB0R+HZOXtzygC2RST3gllPI7SYtwSCVXhTU=";
+> +  };
+> +
+> +  checkInputs = [
+> +    numpy
+> +    pillow
+> +    pytestCheckHook
 
-no formatting pls, hopefully we will get a treewide format sometime..
+Oh okay, good point
