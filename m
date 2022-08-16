@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "3nprob" <3nprob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Setting xdg.portal.gtkUsePortal=true causes a significant delay when starting a GNOME session
-Date: Fri, 08 Jul 2022 14:57:19 +0000
-Message-ID: <135898.c1179083020@nixpkgs.nixlore.dev>
-In-Reply-To: <135898@nixpkgs.nixlore.dev>
-References: <135898@nixpkgs.nixlore.dev>
+Subject: Re: DNS responses are cached
+Date: Tue, 16 Aug 2022 05:15:45 +0000
+Message-ID: <135888.c1216157001@nixpkgs.nixlore.dev>
+In-Reply-To: <135888@nixpkgs.nixlore.dev>
+References: <135888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135898#issuecomment-1179083020
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135888#issuecomment-1216157001
+X-GitHub-Login: 3nprob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We still have it in 22.05 so unless we backport https://github.com/NixOS/nixpkgs/pull/179204, it might be better to keep it open for visibility.
+@stale not stale
