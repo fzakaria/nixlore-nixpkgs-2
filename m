@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/binfmt: Add support for using statically-linked QEMU
-Date: Tue, 16 Aug 2022 13:36:58 +0000
-Message-ID: <160802.rc946788842@nixpkgs.nixlore.dev>
-In-Reply-To: <160802.patch.472b1d40db0d@nixpkgs.nixlore.dev>
-References: <160802@nixpkgs.nixlore.dev> <160802.patch.472b1d40db0d@nixpkgs.nixlore.dev>
+Subject: Re: Apps launched by xdg-open can misbehave when called from FHS envs or wrapped programs
+Date: Tue, 16 Aug 2022 17:19:45 +0000
+Message-ID: <160923.c1216928385@nixpkgs.nixlore.dev>
+In-Reply-To: <160923@nixpkgs.nixlore.dev>
+References: <160923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160802#discussion_r946788842
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-1216928385
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/user-static.nix b/pkgs/applications/virtualization/qemu/user-static.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    jackSupport = false;
-> +    pulseSupport = false;
-> +    smbdSupport = false;
-> +    seccompSupport = false;
-> +    uringSupport = false;
-> +    systemSupport = false;
-> +    ncursesSupport = false;
-> +    hostCpuTargets = qemuTargets;
-
-Maybe we should combine this into a minimal option or package?
+Been somewhat distracted, hope to make a PR for this tonight. (Yes, this comment is an accountability post for myself so I'll actually do it :))
