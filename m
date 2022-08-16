@@ -1,19 +1,17 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] httm: 0.14.8 -> 0.14.9
-Date: Tue, 16 Aug 2022 23:02:37 +0000
-Message-ID: <186956.c1217255363@nixpkgs.nixlore.dev>
+Date: Tue, 16 Aug 2022 23:03:39 +0000
+Message-ID: <186956.r1074863631@nixpkgs.nixlore.dev>
 In-Reply-To: <186956@nixpkgs.nixlore.dev>
 References: <186956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186956#issuecomment-1217255363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186956#pullrequestreview-1074863631
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186956` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- httm
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
