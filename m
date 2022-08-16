@@ -1,36 +1,41 @@
 From: "Brian Leung" <leungbk@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gsasl: 1.10.0 -> 2.0.1
-Date: Tue, 16 Aug 2022 05:10:01 +0000
-Message-ID: <186893.patch.18cd419becce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vmime: 0.9.2 -> unstable-2022-03-26
+Date: Tue, 16 Aug 2022 05:10:02 +0000
+Message-ID: <186893.patch.00ed8857e201@nixpkgs.nixlore.dev>
 In-Reply-To: <186893@nixpkgs.nixlore.dev>
 References: <186893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186893/commits/18cd419becceb83a49c5bdc039f654cbcf19c4e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186893/commits/00ed8857e20195f161aeea214d2a3f441721b3c9
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is needed to comply with newer versions of gsasl.
 ---
- pkgs/development/libraries/gsasl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/vmime/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gsasl/default.nix b/pkgs/development/libraries/gsasl/default.nix
-index 5dcc24cc8bc2..2f990a3cbe64 100644
---- a/pkgs/development/libraries/gsasl/default.nix
-+++ b/pkgs/development/libraries/gsasl/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/vmime/default.nix b/pkgs/development/libraries/vmime/default.nix
+index 3f33df66339e..c2b585965b05 100644
+--- a/pkgs/development/libraries/vmime/default.nix
++++ b/pkgs/development/libraries/vmime/default.nix
+@@ -6,12 +6,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "gsasl";
--  version = "1.10.0";
-+  version = "2.0.1";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gsasl/${pname}-${version}.tar.gz";
--    sha256 = "sha256-hby9juYJWt54cCY6KOvLiDL1Qepzk5dUlJJgFcB1aNM=";
-+    sha256 = "sha256-Mix1QgCIQbzYukrgkzsiAhHRkKe1anDdYfZVbezAG3o=";
+   pname = "vmime";
+-  version = "0.9.2";
++  # XXX: using unstable rev for now to comply with the removal of
++  # deprecated symbols in the latest release of gsasl
++  version = "unstable-2022-03-26";
+   src = fetchFromGitHub {
+     owner = "kisli";
+     repo = "vmime";
+-    rev = "v${version}";
+-    sha256 = "1304n50ny2av8bagjpgz55ag0nd7m313akm9bb73abjn6h5nzacv";
++    rev = "fc69321d5304c73be685c890f3b30528aadcfeaf";
++    sha256 = "sha256-DUcGQcT7hp5Rs2Z5C8wo+3BYwWqED0KrF3h3vgLiiow=";
    };
  
-   buildInputs = [ libidn libkrb5 ];
+   buildInputs = [ gsasl gnutls zlib libtasn1 libgcrypt gtk3 ];
