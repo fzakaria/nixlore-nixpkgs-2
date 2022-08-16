@@ -1,27 +1,61 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add Vosk offline speech recognition service
-Date: Tue, 16 Aug 2022 14:41:08 +0000
-Message-ID: <186917.rc946867655@nixpkgs.nixlore.dev>
-In-Reply-To: <186917.rc946770872@nixpkgs.nixlore.dev>
-References: <186917@nixpkgs.nixlore.dev> <186917.rc946770872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libsForQt5.messagelib: add patch for compatibility with cmake 3.24
+Date: Tue, 16 Aug 2022 14:41:58 +0000
+Message-ID: <186967.c1216734097@nixpkgs.nixlore.dev>
+In-Reply-To: <186967@nixpkgs.nixlore.dev>
+References: <186967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186917#discussion_r946867655
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186967#issuecomment-1216734097
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/vosk/kaldi.nix b/pkgs/tools/audio/vosk/kaldi.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +  # Only the first three components (major.minor.patch) should be put in here,
-> +  # the last one (short git commit hash) will automatically be appended
-> +  version_base = "5.5.1046";
-> +  rev = "76cd51d44c0a61e3905c35cadb2ec5f54f3e42d1";
-> +in
-> +stdenv.mkDerivation rec {
-> +  pname = "kaldi";
-> +  version = "${version_base}-${lib.substring 0 5 rev}";
+Result of `nixpkgs-review pr 186967` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That separates the version base from the git revision which makes it more likely that an update forgets to update the version base. Also, I think the comment should stay there because it’s not very intuitive to see what exactly `1046` is and how to get that for different (newer) versions.
+  28 packages marked as broken and skipped:
+
+- akregator
+- kaddressbook
+- kmail
+- kontact
+- libsForQt512.akonadi-import-wizard
+- libsForQt512.akonadiconsole
+- libsForQt512.akregator
+- libsForQt512.kaddressbook
+- libsForQt512.kalarm
+- libsForQt512.kdepim-addons
+- libsForQt512.kmail
+- libsForQt512.kontact
+- libsForQt512.mailcommon
+- libsForQt512.mbox-importer
+- libsForQt512.messagelib
+- libsForQt512.pim-data-exporter
+- libsForQt514.akonadi-import-wizard
+- libsForQt514.akonadiconsole
+- libsForQt514.akregator
+- libsForQt514.kaddressbook
+- libsForQt514.kalarm
+- libsForQt514.kdepim-addons
+- libsForQt514.kmail
+- libsForQt514.kontact
+- libsForQt514.mailcommon
+- libsForQt514.mbox-importer
+- libsForQt514.messagelib
+- libsForQt514.pim-data-exporter
+
+  12 packages built:
+
+- libsForQt5.akonadi-import-wizard
+- libsForQt5.akonadiconsole
+- libsForQt5.akregator
+- libsForQt5.kaddressbook
+- libsForQt5.kalarm
+- libsForQt5.kdepim-addons
+- libsForQt5.kmail
+- libsForQt5.kontact
+- libsForQt5.mailcommon
+- libsForQt5.mbox-importer
+- libsForQt5.messagelib
+- libsForQt5.pim-data-exporter
