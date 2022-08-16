@@ -1,35 +1,36 @@
-From: "ajs124" <git@ajs124.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] postgresql_10: 10.21 -> 10.22
-Date: Tue, 16 Aug 2022 11:19:53 +0000
-Message-ID: <186941.patch.6d980c0d8b9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python310Packages.ddt: 1.5.0 -> 1.6.0
+Date: Tue, 16 Aug 2022 11:19:54 +0000
+Message-ID: <186941.patch.619489a2b9ee@nixpkgs.nixlore.dev>
 In-Reply-To: <186941@nixpkgs.nixlore.dev>
 References: <186941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186941/commits/6d980c0d8b9e9de643e5a153ef55d013e8746ecb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186941/commits/619489a2b9eeb18c326c5fee6fc43a91b449a329
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2022-2625
 ---
- pkgs/servers/sql/postgresql/default.nix | 4 ++--
+ pkgs/development/python-modules/ddt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 5d08f5051686..364f574250bd 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -201,9 +201,9 @@ let
- in self: {
+diff --git a/pkgs/development/python-modules/ddt/default.nix b/pkgs/development/python-modules/ddt/default.nix
+index f419a717f083..1cb769d41518 100644
+--- a/pkgs/development/python-modules/ddt/default.nix
++++ b/pkgs/development/python-modules/ddt/default.nix
+@@ -9,11 +9,11 @@
  
-   postgresql_10 = self.callPackage generic {
--    version = "10.21";
-+    version = "10.22";
-     psqlSchema = "10.0"; # should be 10, but changing it is invasive
--    hash = "sha256-0yGYhW1Sqab11QZC74ZoesBYvW78pcntV754CElvRdE=";
-+    hash = "sha256-lVl3VVxp3xpk9EuB1KGYfrdKu9GHBXn1rZ2UYTPdjk0=";
-     this = self.postgresql_10;
-     thisAttr = "postgresql_10";
-     inherit self;
+ buildPythonPackage rec {
+   pname = "ddt";
+-  version = "1.5.0";
++  version = "1.6.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-2q1rxfx2GeWqfu1sOU4Fv4KUYWChPl3y4m3hdsuvNH4=";
++    sha256 = "sha256-9xs0hzG4x4wxAL/72VGnafvUOQiNH9uzhB7uAZr4Cs0=";
+   };
+ 
+   propagatedBuildInputs = lib.optionals (!isPy3k) [
