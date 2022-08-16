@@ -1,39 +1,48 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ladybird: unstable-2022-07-20 -> unstable-2022-08-14, add nixos test
-Date: Tue, 16 Aug 2022 16:04:29 +0000
-Message-ID: <186990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ladybird: unstable-2022-07-20 -> unstable-2022-08-14
+Date: Tue, 16 Aug 2022 16:04:30 +0000
+Message-ID: <186990.patch.fb7bfd497071@nixpkgs.nixlore.dev>
+In-Reply-To: <186990@nixpkgs.nixlore.dev>
+References: <186990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186990/commits/fb7bfd4970711f752fb5cfec7e4ac77434ce7303
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186990
-base-commit: 3c0ae1fb05440851c781f2579fa1dd68117ee9ac
+ .../networking/browsers/ladybird/default.nix           | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
+index 747c3ea272c0..b4c2493c5cb0 100644
+--- a/pkgs/applications/networking/browsers/ladybird/default.nix
++++ b/pkgs/applications/networking/browsers/ladybird/default.nix
+@@ -13,20 +13,20 @@
+ let serenity = fetchFromGitHub {
+   owner = "SerenityOS";
+   repo = "serenity";
+-  rev = "094ba6525f0217f3b8d5e467cef326caeb659e8a";
+-  hash = "sha256-IHXe2Td9iRSL1oQVwL2gZHxEM2ID4SghZwK6ewjFV1Y=";
++  rev = "ae8f1c7dc88e5bd79fb3e232e540ddc3dd2f1c11";
++  hash = "sha256-1OcSBwEs/SGocTlOoVEv+2bTg4kqtUT2TUBOWG7BqkE=";
+ };
+ 
+ in gcc11Stdenv.mkDerivation {
+   pname = "ladybird";
+-  version = "unstable-2022-07-20";
++  version = "unstable-2022-08-14";
+ 
+   # Remember to update `serenity` too!
+   src = fetchFromGitHub {
+     owner = "awesomekling";
+     repo = "ladybird";
+-    rev = "9e3a1f47d484cee6f23c4dae6c51750af155a8fc";
+-    hash = "sha256-1cPWpPvjM/VcVUEf2k+MvGvTgZ3Fc4LFHZCLh1wU78Y=";
++    rev = "35a6f69d65fcdb17fb9f84247fe8caf2b49f7c7d";
++    hash = "sha256-W46GXK2vxDgeUtCR3OwUs00WiAAu0aAERmtxrt2ICYI=";
+   };
+ 
+   nativeBuildInputs = [
