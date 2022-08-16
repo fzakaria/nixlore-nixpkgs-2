@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix pyspnego
-Date: Tue, 16 Aug 2022 13:26:49 +0000
-Message-ID: <186903.rc946776776@nixpkgs.nixlore.dev>
-In-Reply-To: <186903.patch.40ac33d2a4d6@nixpkgs.nixlore.dev>
-References: <186903@nixpkgs.nixlore.dev> <186903.patch.40ac33d2a4d6@nixpkgs.nixlore.dev>
+Date: Tue, 16 Aug 2022 13:27:06 +0000
+Message-ID: <186903.rc946777101@nixpkgs.nixlore.dev>
+In-Reply-To: <186903.patch.305e198d796f@nixpkgs.nixlore.dev>
+References: <186903@nixpkgs.nixlore.dev> <186903.patch.305e198d796f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186903#discussion_r946776776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186903#discussion_r946777101
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pykrb5/default.nix b/pkgs/development/python-modules/pykrb5/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/development/python-modules/k5test/fix-paths.patch b/pkgs/development/python-modules/k5test/fix-paths.patch
+> @@ -26,97 +26,100 @@ index e289fac..e2f486a 100644
 > [...]
-> +    sha256 = "sha256-brDpHgRNN8s0yEuDExD0pIlR8pAtTrtluXy6xf8bImQ=";
-> +  };
-> +
-> +  nativeBuildInputs = [ krb5Full ]; # for krb5-config
-> +
-> +  buildInputs = [ cython ];
-> +  checkInputs = [ pytestCheckHook k5test which ];
-> +  doCheck = true;
+>       def make_ext_test(func):
+> +diff --git a/setup.py b/setup.py
+> +index e5909f6..0132c9a 100755
+> +--- a/setup.py
+> ++++ b/setup.py
+> +@@ -1,4 +1,4 @@
+> +-#!/usr/bin/env python
+> ++#!@krb5FullDev@/bin/env python
 
-```suggestion
-```
-that is the default
+That should be patched with patchShebangs
