@@ -1,24 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.aiohomekit: 1.2.11 -> 1.4.0
-Date: Tue, 16 Aug 2022 13:49:26 +0000
-Message-ID: <186964.c1216665299@nixpkgs.nixlore.dev>
-In-Reply-To: <186964@nixpkgs.nixlore.dev>
-References: <186964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sigrok: multiple updates and minor refactoring
+Date: Tue, 16 Aug 2022 13:49:52 +0000
+Message-ID: <186604.rc946804079@nixpkgs.nixlore.dev>
+In-Reply-To: <186604.rc946764189@nixpkgs.nixlore.dev>
+References: <186604@nixpkgs.nixlore.dev> <186604.rc946764189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186964#issuecomment-1216665299
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186604#discussion_r946804079
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186964` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/sigrok-firmware-fx2lafw/default.nix b/pkgs/development/tools/sigrok-firmware-fx2lafw/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +, fetchurl
+> +, sdcc
+> +}: stdenv.mkDerivation (finalAttrs: {
+> +  pname = "sigrok-firmware-fx2lafw";
+> +  version = "0.1.7";
+> +
+> +  src = fetchurl {
+> +    url = with finalAttrs; "https://sigrok.org/download/source/${pname}/${pname}-${version}.tar.gz";
 
-  1 package failed to build:
-
-- home-assistant-component-tests.homekit_controller
-
-  2 packages built:
-
-- python310Packages.aiohomekit
-- python39Packages.aiohomekit
+Done. Why just `${version}` and not `${pname}`?
