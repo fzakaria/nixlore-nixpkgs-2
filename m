@@ -1,50 +1,54 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python3Packages.dbus-signature-pyparsing: init at 0.04
-Date: Tue, 16 Aug 2022 11:12:08 +0000
-Message-ID: <186940.patch.dc168de323e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python3Packages.into-dbus-python: init at 0.08
+Date: Tue, 16 Aug 2022 11:12:09 +0000
+Message-ID: <186940.patch.de6160d4ff40@nixpkgs.nixlore.dev>
 In-Reply-To: <186940@nixpkgs.nixlore.dev>
 References: <186940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186940/commits/dc168de323e6ea34c49153b0c9b592800206d2af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186940/commits/de6160d4ff407d948f5604607ee4ac2eb1b84f3a
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dbus-signature-pyparsing/default.nix      | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/dbus-signature-pyparsing/default.nix
+ .../into-dbus-python/default.nix              | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/into-dbus-python/default.nix
 
-diff --git a/pkgs/development/python-modules/dbus-signature-pyparsing/default.nix b/pkgs/development/python-modules/dbus-signature-pyparsing/default.nix
+diff --git a/pkgs/development/python-modules/into-dbus-python/default.nix b/pkgs/development/python-modules/into-dbus-python/default.nix
 new file mode 100644
-index 000000000000..659fcc3ed59d
+index 000000000000..1d893cd69692
 --- /dev/null
-+++ b/pkgs/development/python-modules/dbus-signature-pyparsing/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/into-dbus-python/default.nix
+@@ -0,0 +1,38 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pyparsing
++, dbus-signature-pyparsing
++, dbus-python
 +, pytestCheckHook
 +, hypothesis
 +, hs-dbus-signature
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dbus-signature-pyparsing";
-+  version = "0.04";
++  pname = "into-dbus-python";
++  version = "0.08";
 +
 +  src = fetchFromGitHub {
 +    owner = "stratis-storage";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-IXyepfq7pLTRkTolKWsKGrYDoxukVC9JTrxS9xV7s2I=";
++    hash = "sha256-Z8e6oAvRMIisMjG4HcS5jSH1znGVc7pGpMITo5fXYVs=";
 +  };
 +
-+  propagatedBuildInputs = [ pyparsing ];
++  propagatedBuildInputs = [
++    dbus-signature-pyparsing
++    dbus-python
++  ];
 +  checkInputs = [
 +    pytestCheckHook
 +    hypothesis
@@ -52,22 +56,22 @@ index 000000000000..659fcc3ed59d
 +  ];
 +
 +  meta = with lib; {
-+    description = "A Parser for a D-Bus Signature";
-+    homepage = "https://github.com/stratis-storage/dbus-signature-pyparsing";
++    description = "A transformer to dbus-python types";
++    homepage = "https://github.com/stratis-storage/into-dbus-python";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ nickcao ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 18f5d5fe7130..1b7caca0f253 100644
+index 1b7caca0f253..e56dd1762cf1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2299,6 +2299,8 @@ in {
-     inherit (pkgs) dbus;
-   };
+@@ -4524,6 +4524,8 @@ in {
  
-+  dbus-signature-pyparsing = callPackage ../development/python-modules/dbus-signature-pyparsing { };
+   intervaltree = callPackage ../development/python-modules/intervaltree { };
+ 
++  into-dbus-python = callPackage ../development/python-modules/into-dbus-python { };
 +
-   dbutils = callPackage ../development/python-modules/dbutils { };
+   intreehooks = callPackage ../development/python-modules/intreehooks { };
  
-   db-dtypes = callPackage ../development/python-modules/db-dtypes { };
+   invocations = callPackage ../development/python-modules/invocations { };
