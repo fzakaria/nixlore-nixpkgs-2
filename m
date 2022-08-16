@@ -1,50 +1,19 @@
-From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rgp: 1.13 -> 1.13.1
-Date: Tue, 16 Aug 2022 14:26:33 +0000
-Message-ID: <186972.patch.5bc57a502c3c@nixpkgs.nixlore.dev>
-In-Reply-To: <186972@nixpkgs.nixlore.dev>
-References: <186972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glooctl: 1.12.3 -> 1.12.6
+Date: Tue, 16 Aug 2022 14:30:27 +0000
+Message-ID: <186622.c1216718584@nixpkgs.nixlore.dev>
+In-Reply-To: <186622@nixpkgs.nixlore.dev>
+References: <186622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186972/commits/5bc57a502c3c6a29af922147fb32d90259fec7ee
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186622#issuecomment-1216718584
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rgp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 186622` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/rgp/default.nix b/pkgs/development/tools/rgp/default.nix
-index 4df82444ecb8..ab2accb3012e 100644
---- a/pkgs/development/tools/rgp/default.nix
-+++ b/pkgs/development/tools/rgp/default.nix
-@@ -19,15 +19,15 @@
- }:
- 
- let
--  buildNum = "2022-04-20-920";
-+  buildNum = "2022-08-01-115";
- in
- stdenv.mkDerivation rec {
-   pname = "rgp";
--  version = "1.13";
-+  version = "1.13.1";
- 
-   src = fetchurl {
-     url = "https://gpuopen.com/download/radeon-developer-tool-suite/RadeonDeveloperToolSuite-${buildNum}.tgz";
--    hash = "sha256-/Z7mSZVAvaTAY9RU7suK/gA0RJIeeLdN6LWiseVq9Js=";
-+    hash = "sha256-e88vk+ZtDPB/1HrDKXbzkDaMESNE+qIW7ERwrqe+ZN8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
-     chmod +x $out/opt/rgp/scripts/*
-     patchShebangs $out/opt/rgp/scripts
- 
--    for prog in RadeonDeveloperPanel RadeonDeveloperService RadeonDeveloperServiceCLI RadeonGPUAnalyzer RadeonGPUProfiler rga rtda; do
-+    for prog in RadeonDeveloperPanel RadeonDeveloperService RadeonDeveloperServiceCLI RadeonGPUAnalyzer RadeonGPUProfiler RadeonMemoryVisualizer RadeonRaytracingAnalyzer rga rtda; do
-       # makeWrapper is needed so that executables are started from the opt
-       # directory, where qt.conf and other tools are
-       makeWrapper \
+  1 package built:
+
+- glooctl
