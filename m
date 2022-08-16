@@ -1,39 +1,55 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nfs-utils: 2.5.1 -> 2.6.2
-Date: Tue, 16 Aug 2022 23:00:44 +0000
-Message-ID: <187034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nfs-utils: 2.5.1 -> 2.6.2
+Date: Tue, 16 Aug 2022 23:00:45 +0000
+Message-ID: <187034.patch.356ea489afc2@nixpkgs.nixlore.dev>
+In-Reply-To: <187034@nixpkgs.nixlore.dev>
+References: <187034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187034/commits/356ea489afc21e70a3c927dd4684e2dde75fc5e6
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Closes #186734
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187034
-base-commit: 48bb729ba5a6e4bb01c1792c72b68782ca7cec7f
+ pkgs/os-specific/linux/nfs-utils/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
+index 7b5f6e720018..acb325a6e09f 100644
+--- a/pkgs/os-specific/linux/nfs-utils/default.nix
++++ b/pkgs/os-specific/linux/nfs-utils/default.nix
+@@ -10,11 +10,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "nfs-utils";
+-  version = "2.5.1";
++  version = "2.6.2";
+ 
+   src = fetchurl {
+-    url = "https://kernel.org/pub/linux/utils/nfs-utils/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "1i1h3n2m35q9ixs1i2qf1rpjp10cipa3c25zdf1xj1vaw5q8270g";
++    url = "mirror://kernel/linux/utils/nfs-utils/${version}/${pname}-${version}.tar.xz";
++    hash = "sha256-UgCHPoHE1hDiRi/CYv4YE18tvni3l5+VrM0VmuZNUBE=";
+   };
+ 
+   # libnfsidmap is built together with nfs-utils from the same source,
+@@ -46,6 +46,7 @@ stdenv.mkDerivation rec {
+       "--enable-libmount-mount"
+       "--with-pluginpath=${placeholder "lib"}/lib/libnfsidmap" # this installs libnfsidmap
+       "--with-rpcgen=${buildPackages.rpcsvc-proto}/bin/rpcgen"
++      "--with-modprobedir=${placeholder "out"}/etc/modprobe.d"
+     ];
+ 
+   patches = lib.optionals stdenv.hostPlatform.isMusl [
+@@ -71,6 +72,9 @@ stdenv.mkDerivation rec {
+       substituteInPlace systemd/nfs-utils.service \
+         --replace "/bin/true" "${coreutils}/bin/true"
+ 
++      substituteInPlace tools/nfsrahead/Makefile.in \
++        --replace "/usr/lib/udev/rules.d/" "$out/lib/udev/rules.d/"
++
+       substituteInPlace utils/mount/Makefile.in \
+         --replace "chmod 4511" "chmod 0511"
+ 
