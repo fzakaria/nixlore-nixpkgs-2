@@ -1,31 +1,32 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mavproxy: add lxml dependency
-Date: Tue, 16 Aug 2022 08:51:31 +0000
-Message-ID: <186868.c1216335707@nixpkgs.nixlore.dev>
-In-Reply-To: <186868@nixpkgs.nixlore.dev>
-References: <186868@nixpkgs.nixlore.dev>
+Subject: Re: sbt pkg does not use prescribed JDK instance
+Date: Tue, 16 Aug 2022 08:51:52 +0000
+Message-ID: <186913.c1216336069@nixpkgs.nixlore.dev>
+In-Reply-To: <186913@nixpkgs.nixlore.dev>
+References: <186913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186868#issuecomment-1216335707
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186913#issuecomment-1216336069
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still two binaries fail to run:
+Hey @davesmith00000 👋🏽 
+
+I think this is one of the quirks that's classified as "it's a feature, not a bug" :)  Every Nix package is required to declare all its dependencies. In the case of `sbt`, it [needs to declare](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/sbt/default.nix#L19) the `jre / jdk` in order to make a derivation, it doesn't care about global packages or global environment variables.
+
+This can be easily overridden, though. Just need to override a `pkgs.jre = yourJdk`, and `sbt` will pick it up.
+
+For instance, in `tyrian`, I think it will suffice to add a `jre` overlay to point to the desired JDK package, right [here](https://github.com/PurpleKingdomGames/tyrian/blob/main/flake.nix#L21).
+
+```nix
+{
+overlays = [
+  (f: p: { jre = p.jdk17_headless; } ) 
+  (f: p: { mill = p.mill.override { jre = p.jdk17_headless; }; })
+ ];
+}
 ```
-[nix-shell:~/.cache/nixpkgs-review/pr-186868]$ ./results/mavproxy/bin/mp_tile.py 
-Traceback (most recent call last):
-  File "/nix/store/zs9s8ncp22dpyvnhn858rpvpsch921g3-MAVProxy-1.8.53/bin/.mp_tile.py-wrapped", line 644, in <module>
-    mt = MPTile(debug=opts.debug, service=opts.service,
-  File "/nix/store/zs9s8ncp22dpyvnhn858rpvpsch921g3-MAVProxy-1.8.53/bin/.mp_tile.py-wrapped", line 208, in __init__
-    raise TileException('unknown tile service %s' % service)
-__main__.TileException: unknown tile service OviHybrid
-```
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-186868]$ ./results/mavproxy/bin/MAVExplorer.py 
-Traceback (most recent call last):
-  File "/nix/store/zs9s8ncp22dpyvnhn858rpvpsch921g3-MAVProxy-1.8.53/bin/.MAVExplorer.py-wrapped", line 32, in <module>
-    from lxml import objectify
-ImportError: cannot import name 'objectify' from 'lxml' (/nix/store/z4rqrzahlz5ljrf4rrw6hljwf7iqclm1-python3.9-lxml-4.9.1/lib/python3.9/site-packages/lxml/__init__.py)
-```Hope it's not too complicated! Thank you for fixing this
+
+Happy to help with any specific shell :)
