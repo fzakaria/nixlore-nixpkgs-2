@@ -1,22 +1,15 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: fix index out of bounds reading RPATH
-Date: Tue, 16 Aug 2022 13:34:33 +0000
-Message-ID: <186889.rc946786130@nixpkgs.nixlore.dev>
-In-Reply-To: <186889.rc946779567@nixpkgs.nixlore.dev>
-References: <186889@nixpkgs.nixlore.dev> <186889.rc946779567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbox: 3.2.7 -> 3.2.8
+Date: Tue, 16 Aug 2022 13:34:48 +0000
+Message-ID: <186677.merged.1660656888@nixpkgs.nixlore.dev>
+In-Reply-To: <186677@nixpkgs.nixlore.dev>
+References: <186677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186889#discussion_r946786130
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186677
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
-> @@ -18,6 +18,9 @@ stdenv.mkDerivation rec {
->      hash = "sha256-x2c4c9RSrNWGqEngio4ArW7dJjW0gg+8nqBwPcR721k=";
->    };
->  
-> +  # Fix index out of bounds reading RPATH (cherry-picked from 0.10-dev)
-
-As discussed above, no, due to conflict.
+Merged into master as 2206b8ae9ea6c6d4ed7a787f534508b12a24c485.
