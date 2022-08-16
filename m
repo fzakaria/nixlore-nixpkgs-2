@@ -1,33 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_blackfire:_2.8.1_=E2=86=92_2.10.0?=
-Date: Tue, 16 Aug 2022 16:12:20 +0000
-Message-ID: <186922.rc946983928@nixpkgs.nixlore.dev>
-In-Reply-To: <186922.rc946765604@nixpkgs.nixlore.dev>
-References: <186922@nixpkgs.nixlore.dev> <186922.rc946765604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-machine: 0.16.1 -> 0.16.2
+Date: Tue, 16 Aug 2022 16:12:41 +0000
+Message-ID: <186592.c1216853155@nixpkgs.nixlore.dev>
+In-Reply-To: <186592@nixpkgs.nixlore.dev>
+References: <186592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186922#discussion_r946983928
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186592#issuecomment-1216853155
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/blackfire/default.nix b/pkgs/development/tools/misc/blackfire/default.nix
-> @@ -8,37 +8,11 @@
-> [...]
-> -in
->  stdenv.mkDerivation rec {
->    pname = "blackfire";
-> -  inherit version;
-> +  version = "2.10.0";
->  
-> -  src = sources.${stdenv.hostPlatform.system};
-> +  src = passthru.sources.${stdenv.hostPlatform.system};
+Result of `nixpkgs-review pr 186592` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> That is not good enough because eval should not fail on other platforms with a syntax error.
+  1 package built:
 
-Would not that be prevented by not evaluating on platforms not listed in `meta.platforms`?
-
-> nix is lazy so only the used src will be fetched.
-
-Not if you pass it to `mkDerivation` – then it will be forced to string in order so that it can be passed as environment variable to the builder.
+- docker-machine
