@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpkgconf: 1.8.0 -> 1.9.2
-Date: Tue, 16 Aug 2022 23:43:06 +0000
-Message-ID: <185531.c1217279652@nixpkgs.nixlore.dev>
-In-Reply-To: <185531@nixpkgs.nixlore.dev>
-References: <185531@nixpkgs.nixlore.dev>
+Subject: Re: Package `inkdrop`
+Date: Tue, 16 Aug 2022 23:50:13 +0000
+Message-ID: <185546.c1217284011@nixpkgs.nixlore.dev>
+In-Reply-To: <185546@nixpkgs.nixlore.dev>
+References: <185546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185531#issuecomment-1217279652
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185546#issuecomment-1217284011
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+I will close this for now i think these details is incorrect
