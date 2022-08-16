@@ -1,23 +1,17 @@
-From: "IceDBorn" <IceDBorn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Packaging Request] discord-screenaudio
-Date: Tue, 16 Aug 2022 13:14:17 +0000
-Message-ID: <186957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt4: add aarch64-darwin to list of bad platforms
+Date: Tue, 16 Aug 2022 13:14:22 +0000
+Message-ID: <186929.r1074094564@nixpkgs.nixlore.dev>
+In-Reply-To: <186929@nixpkgs.nixlore.dev>
+References: <186929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186957
-X-GitHub-Login: IceDBorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186929#pullrequestreview-1074094564
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A custom discord client that supports streaming with audio on Linux
+Approved.
 
-**Metadata**
-
-* homepage/source URL: https://github.com/maltejur/discord-screenaudio
-* license: GPL-3.0
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/186957
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
