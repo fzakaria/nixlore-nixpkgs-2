@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] pywinrm: remove optional insecure dependency (kerberos)
-Date: Tue, 16 Aug 2022 10:45:48 +0000
-Message-ID: <186932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pywinrm: remove optional insecure dependency (kerberos)
+Date: Tue, 16 Aug 2022 10:45:49 +0000
+Message-ID: <186932.patch.02eff92c3ad8@nixpkgs.nixlore.dev>
+In-Reply-To: <186932@nixpkgs.nixlore.dev>
+References: <186932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186932/commits/02eff92c3ad8324505d6dee69a590e01d3be13d4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #180161.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 6bc5810d7c9ed6feba26139be3610398f71f5d56)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/186932
-base-commit: 2ac1913235f29c793835dace3a610fb632ffa4da
+ pkgs/development/python-modules/pywinrm/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pywinrm/default.nix b/pkgs/development/python-modules/pywinrm/default.nix
+index 8830ee67e2d8..0867cfe36f89 100644
+--- a/pkgs/development/python-modules/pywinrm/default.nix
++++ b/pkgs/development/python-modules/pywinrm/default.nix
+@@ -2,7 +2,6 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
+-, kerberos
+ , mock
+ , pytestCheckHook
+ , requests
+@@ -27,7 +26,6 @@ buildPythonPackage rec {
+     requests
+     requests_ntlm
+     six
+-    kerberos
+     xmltodict
+   ];
+ 
