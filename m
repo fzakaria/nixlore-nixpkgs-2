@@ -1,38 +1,20 @@
-From: "Brian Leung" <leungbk@posteo.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] universal-ctags: 5.9.20220710.0 -> 5.9.20220814.0
-Date: Tue, 16 Aug 2022 04:15:44 +0000
-Message-ID: <186891.patch.a948fb27371e@nixpkgs.nixlore.dev>
-In-Reply-To: <186891@nixpkgs.nixlore.dev>
-References: <186891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] syncoid: handle syncing dataset without a parent
+Date: Tue, 16 Aug 2022 04:25:45 +0000
+Message-ID: <186892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186891/commits/a948fb27371e50da1036df679cbebf5b23a66f2a
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186892
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/universal-ctags/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #180111.
 
-diff --git a/pkgs/development/tools/misc/universal-ctags/default.nix b/pkgs/development/tools/misc/universal-ctags/default.nix
-index 08e3e5456209..f91b5e8b967a 100644
---- a/pkgs/development/tools/misc/universal-ctags/default.nix
-+++ b/pkgs/development/tools/misc/universal-ctags/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "universal-ctags";
--  version = "5.9.20220710.0";
-+  version = "5.9.20220814.0";
- 
-   src = fetchFromGitHub {
-     owner = "universal-ctags";
-     repo = "ctags";
-     rev = "p${version}";
--    sha256 = "sha256-/7g1AGLbl49s8hbwy3IGwshKAGKRJrdbECau2acMtjE=";
-+    sha256 = "sha256-U1PjmBb99v7N+Dd7n2r1Xx09yflf0OxRlb4f1Sg0UvI=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/186892
+base-commit: 50b6709b401f0bfa7e8fadd50c14a8c63c319156
