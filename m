@@ -1,27 +1,19 @@
-From: "mofrim" <mofrim@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.nbclassic: fix build failure due to nodejs deps
-Date: Tue, 16 Aug 2022 15:52:52 +0000
-Message-ID: <186703.rc946962086@nixpkgs.nixlore.dev>
-In-Reply-To: <186703.rc946691526@nixpkgs.nixlore.dev>
-References: <186703@nixpkgs.nixlore.dev> <186703.rc946691526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doggo: init at 0.5.4
+Date: Tue, 16 Aug 2022 15:56:15 +0000
+Message-ID: <186894.c1216832858@nixpkgs.nixlore.dev>
+In-Reply-To: <186894@nixpkgs.nixlore.dev>
+References: <186894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186703#discussion_r946962086
-X-GitHub-Login: mofrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186894#issuecomment-1216832858
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/notebook-shim/default.nix b/pkgs/development/python-modules/notebook-shim/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, jupyter_server
-> +, pytestCheckHook
-> +, pytest-tornasync
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "notebook_shim";
+Result of `nixpkgs-review pr 186894` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-oh, somehow i missed that... done.
+  1 package built:
+
+- doggo
