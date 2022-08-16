@@ -1,27 +1,27 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaynotificationcenter: compile schema
-Date: Tue, 16 Aug 2022 14:07:00 +0000
-Message-ID: <186965.rc946824658@nixpkgs.nixlore.dev>
-In-Reply-To: <186965.rc946820498@nixpkgs.nixlore.dev>
-References: <186965@nixpkgs.nixlore.dev> <186965.rc946820498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sigrok: multiple updates and minor refactoring
+Date: Tue, 16 Aug 2022 14:08:46 +0000
+Message-ID: <186604.rc946826719@nixpkgs.nixlore.dev>
+In-Reply-To: <186604.rc946763275@nixpkgs.nixlore.dev>
+References: <186604@nixpkgs.nixlore.dev> <186604.rc946763275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186965#discussion_r946824658
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186604#discussion_r946826719
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/swaynotificationcenter/default.nix b/pkgs/applications/misc/swaynotificationcenter/default.nix
-> @@ -30,15 +32,43 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/tools/libsigrok/default.nix b/pkgs/development/tools/libsigrok/default.nix
+> @@ -1,32 +1,49 @@
 > [...]
-> +    librsvg
-> +    # systemd # ends with broken permission
-> +  ];
->  
-> -  buildInputs = [ dbus dbus-glib gdk-pixbuf glib gtk-layer-shell gtk3 json-glib libhandy librsvg ];
-> +  postInstall = ''
-> +    glib-compile-schemas "$out"/share/glib-2.0/schemas
-> +  '';
+> +, doxygen
+> +, glibmm
+> +, python
+> +, hidapi
+> +, libieee1284
+> +, bluez
+> +, sigrok-firmware-fx2lafw
+>  }:
 
-Great catch
+Done.
