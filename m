@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "booklearner" <booklearner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Flutter: 2.10.1->3.0.4
-Date: Mon, 15 Aug 2022 04:10:47 +0000
-Message-ID: <173200.merged.1660536647@nixpkgs.nixlore.dev>
-In-Reply-To: <173200@nixpkgs.nixlore.dev>
-References: <173200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spin-framework: init at `0.4.0`
+Date: Tue, 16 Aug 2022 02:01:52 +0000
+Message-ID: <173444.c1216058888@nixpkgs.nixlore.dev>
+In-Reply-To: <173444@nixpkgs.nixlore.dev>
+References: <173444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173200
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173444#issuecomment-1216058888
+X-GitHub-Login: booklearner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38dd05d2ec8f35bb1961d54444850d1de7a6b772.
+Seems like the `build.rs` script wants `rustup` at build time, but I'm not sure how to do that. I tried exporting path in `preBuild` but that didn't work. I'll dig into docs later to see how I can do this.
