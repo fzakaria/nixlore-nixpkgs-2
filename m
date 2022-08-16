@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epick: fix build
-Date: Tue, 16 Aug 2022 01:57:06 +0000
-Message-ID: <186560.c1216056653@nixpkgs.nixlore.dev>
-In-Reply-To: <186560@nixpkgs.nixlore.dev>
-References: <186560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libamplsolver: add darwin support
+Date: Tue, 16 Aug 2022 02:00:20 +0000
+Message-ID: <186878.rc946272299@nixpkgs.nixlore.dev>
+In-Reply-To: <186878.patch.e3b315699534@nixpkgs.nixlore.dev>
+References: <186878@nixpkgs.nixlore.dev> <186878.patch.e3b315699534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186560#issuecomment-1216056653
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186878#discussion_r946272299
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the sha256 has to have changed at some point because ofborg build all passed in the original pull request
+> diff --git a/pkgs/development/libraries/science/math/libamplsolver/default.nix b/pkgs/development/libraries/science/math/libamplsolver/default.nix
+> @@ -9,19 +9,23 @@ stdenv.mkDerivation rec {
+> [...]
+>      # Debian provides a patch to build a shared library
+>      (fetchpatch {
+>        url = "https://sources.debian.org/data/main/liba/libamplsolver/0~20190702-2/debian/patches/fix-makefile-shared-lib.patch";
+>        sha256 = "sha256-96qwj3fLugzbsfxguKMce13cUo7XGC4VUE7xKcJs42Y=";
+>      })
+>    ];
+>  
+> +  patchesDarwin = [ ./libamplsolver-darwin.patch ];
+
+Where did this come from?
