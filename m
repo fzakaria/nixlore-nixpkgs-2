@@ -1,61 +1,146 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] gcc: add linkLib32toLib to create lib32->lib links
-Date: Tue, 16 Aug 2022 11:18:36 +0000
-Message-ID: <186941.patch.cbc80ff32b7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] gcc: do not create lib64->lib links on mips64n32
+Date: Tue, 16 Aug 2022 11:18:37 +0000
+Message-ID: <186941.patch.dfba0bf93b71@nixpkgs.nixlore.dev>
 In-Reply-To: <186941@nixpkgs.nixlore.dev>
 References: <186941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186941/commits/cbc80ff32b7c827f6a780688f251a6d592a873d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186941/commits/dfba0bf93b716a72b107fd182e01e5ba859dc013
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our gcc builder creates lib64->lib links to ensure that the "primary"
-libraries for the targetPlatform wind up in $PREFIX/lib.  This is
-required in order for make-bootstrap-files.nix to work correctly.
-
 On mips, gcc follows the somewhat awkward IRIX convention of putting
-mips32 binaries in `lib` and mips64n32 binaries in `lib32`.  So we
-need similar symlinks there.  This may come up on other ILP32
-platforms as well, so a general-purpose variable name is provided.
+mips64 binaries in `lib64` and mips64n32 binaries in `lib32`.  So on
+mips64n32 we do not want the `lib64` symlinks.
 ---
- pkgs/development/compilers/gcc/builder.sh              |  5 +++++
- .../development/compilers/gcc/common/pre-configure.nix | 10 ++++++++++
- 2 files changed, 15 insertions(+)
+ pkgs/development/compilers/gcc/10/default.nix  | 2 +-
+ pkgs/development/compilers/gcc/11/default.nix  | 2 +-
+ pkgs/development/compilers/gcc/12/default.nix  | 2 +-
+ pkgs/development/compilers/gcc/4.8/default.nix | 2 +-
+ pkgs/development/compilers/gcc/4.9/default.nix | 2 +-
+ pkgs/development/compilers/gcc/6/default.nix   | 2 +-
+ pkgs/development/compilers/gcc/7/default.nix   | 2 +-
+ pkgs/development/compilers/gcc/8/default.nix   | 2 +-
+ pkgs/development/compilers/gcc/9/default.nix   | 2 +-
+ 9 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
-index a9b33d9a3e4f..be0e97dac6cb 100644
---- a/pkgs/development/compilers/gcc/builder.sh
-+++ b/pkgs/development/compilers/gcc/builder.sh
-@@ -197,6 +197,11 @@ preInstall() {
-         ln -s lib "$out/${targetConfig}/lib64"
-         ln -s lib "${!outputLib}/${targetConfig}/lib64"
-     fi
-+    # Make ‘lib32’ symlinks to ‘lib’.
-+    if [ -n "$linkLib32toLib" ]; then
-+        ln -s lib "$out/${targetConfig}/lib32"
-+        ln -s lib "${!outputLib}/${targetConfig}/lib32"
-+    fi
- }
+diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
+index 1c223fa82f4a..d4230055313a 100644
+--- a/pkgs/development/compilers/gcc/10/default.nix
++++ b/pkgs/development/compilers/gcc/10/default.nix
+@@ -268,7 +268,7 @@ stdenv.mkDerivation ({
+   enableParallelBuilding = true;
+   inherit enableMultilib enableShared;
  
+-  inherit (stdenv) is64bit;
++  is64bit = stdenv.is64bit && !stdenv.hostPlatform.isMips64n32;
  
-diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
-index 180d5f16e91f..01835b9fc107 100644
---- a/pkgs/development/compilers/gcc/common/pre-configure.nix
-+++ b/pkgs/development/compilers/gcc/common/pre-configure.nix
-@@ -78,3 +78,13 @@ in lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
- + lib.optionalString (targetPlatform != hostPlatform && crossStageStatic) ''
-   export inhibit_libc=true
- ''
-+
-+# On mips platforms, gcc follows the IRIX naming convention:
-+#
-+#  $PREFIX/lib   = mips32
-+#  $PREFIX/lib32 = mips64n32
-+#  $PREFIX/lib64 = mips64
-+#
-++ lib.optionalString (targetPlatform.isMips64n32) ''
-+  export linkLib32toLib=1
-+''
+   meta = {
+     homepage = "https://gcc.gnu.org/";
+diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
+index ca3a89af1806..9dd5ee98850a 100644
+--- a/pkgs/development/compilers/gcc/11/default.nix
++++ b/pkgs/development/compilers/gcc/11/default.nix
+@@ -276,7 +276,7 @@ stdenv.mkDerivation ({
+   enableParallelBuilding = true;
+   inherit enableShared enableMultilib;
+ 
+-  inherit (stdenv) is64bit;
++  is64bit = stdenv.is64bit && !stdenv.hostPlatform.isMips64n32;
+ 
+   meta = {
+     homepage = "https://gcc.gnu.org/";
+diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
+index 6fdc31079a89..0094b8418c7e 100644
+--- a/pkgs/development/compilers/gcc/12/default.nix
++++ b/pkgs/development/compilers/gcc/12/default.nix
+@@ -271,7 +271,7 @@ stdenv.mkDerivation ({
+   enableParallelBuilding = true;
+   inherit enableShared enableMultilib;
+ 
+-  inherit (stdenv) is64bit;
++  is64bit = stdenv.is64bit && !stdenv.hostPlatform.isMips64n32;
+ 
+   meta = {
+     homepage = "https://gcc.gnu.org/";
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index bc93d6e13585..d3bc2a8f827a 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -291,7 +291,7 @@ stdenv.mkDerivation ({
+   enableParallelBuilding = true;
+   inherit enableShared enableMultilib;
+ 
+-  inherit (stdenv) is64bit;
++  is64bit = stdenv.is64bit && !stdenv.hostPlatform.isMips64n32;
+ 
+   meta = {
+     homepage = "https://gcc.gnu.org/";
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+index cc675de22549..0b505177b9b2 100644
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
++++ b/pkgs/development/compilers/gcc/4.9/default.nix
+@@ -310,7 +310,7 @@ stdenv.mkDerivation ({
+   enableParallelBuilding = true;
+   inherit enableShared enableMultilib;
+ 
+-  inherit (stdenv) is64bit;
++  is64bit = stdenv.is64bit && !stdenv.hostPlatform.isMips64n32;
+ 
+   meta = {
+     homepage = "https://gcc.gnu.org/";
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index d108dc11f18c..ad959bad09a2 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
+@@ -322,7 +322,7 @@ stdenv.mkDerivation ({
+   enableParallelBuilding = true;
+   inherit enableShared enableMultilib;
+ 
+-  inherit (stdenv) is64bit;
++  is64bit = stdenv.is64bit && !stdenv.hostPlatform.isMips64n32;
+ 
+   meta = {
+     homepage = "https://gcc.gnu.org/";
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index e4e1f2038de5..25eac397dd14 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -276,7 +276,7 @@ stdenv.mkDerivation ({
+   enableParallelBuilding = true;
+   inherit enableShared enableMultilib;
+ 
+-  inherit (stdenv) is64bit;
++  is64bit = stdenv.is64bit && !stdenv.hostPlatform.isMips64n32;
+ 
+   meta = {
+     homepage = "https://gcc.gnu.org/";
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index 7e94ec61c6b7..177d40ebe7ba 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -255,7 +255,7 @@ stdenv.mkDerivation ({
+   enableParallelBuilding = true;
+   inherit enableShared enableMultilib;
+ 
+-  inherit (stdenv) is64bit;
++  is64bit = stdenv.is64bit && !stdenv.hostPlatform.isMips64n32;
+ 
+   meta = {
+     homepage = "https://gcc.gnu.org/";
+diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+index 707ead542f06..2cac0be1aef2 100644
+--- a/pkgs/development/compilers/gcc/9/default.nix
++++ b/pkgs/development/compilers/gcc/9/default.nix
+@@ -270,7 +270,7 @@ stdenv.mkDerivation ({
+   enableParallelBuilding = true;
+   inherit enableShared enableMultilib;
+ 
+-  inherit (stdenv) is64bit;
++  is64bit = stdenv.is64bit && !stdenv.hostPlatform.isMips64n32;
+ 
+   meta = {
+     homepage = "https://gcc.gnu.org/";
