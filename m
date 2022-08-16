@@ -1,31 +1,58 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python310Packages.python-debianbts: init at 3.2.3
-Date: Tue, 16 Aug 2022 08:45:50 +0000
-Message-ID: <186915.patch.ca15f35aebc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python310Packages.python-debianbts: init at 3.2.3
+Date: Tue, 16 Aug 2022 08:45:51 +0000
+Message-ID: <186915.patch.bd67fed88c9d@nixpkgs.nixlore.dev>
 In-Reply-To: <186915@nixpkgs.nixlore.dev>
 References: <186915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186915/commits/ca15f35aebc12a925cb3980d798e2a3265c70381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186915/commits/bd67fed88c9dade66de1019198dce7a25afc5cbb
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-debianbts/default.nix              | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index babac819e633..93fb5c5b5ce2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8680,6 +8680,8 @@ in {
+diff --git a/pkgs/development/python-modules/python-debianbts/default.nix b/pkgs/development/python-modules/python-debianbts/default.nix
+index 572c8c005ffc..dbe7d868e46d 100644
+--- a/pkgs/development/python-modules/python-debianbts/default.nix
++++ b/pkgs/development/python-modules/python-debianbts/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+-, fetchPypi
++, fetchFromGitHub
+ , buildPythonPackage
+-, pytestCheckHook
+ , pysimplesoap
+ }:
  
-   python-dbusmock = callPackage ../development/python-modules/python-dbusmock { };
+@@ -9,14 +8,22 @@ buildPythonPackage rec {
+   pname = "python-debianbts";
+   version = "3.2.3";
  
-+  python-debianbts = callPackage ../development/python-modules/python-debianbts { };
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-SS2xxiaio25zz9NcrLiRPHNHEiFLBoTV8q3Fy67YYUk=";
++  src = fetchFromGitHub {
++    owner = "venthur";
++    repo = "python-debianbts";
++    rev = version;
++    sha256 = "sha256-GQTxoEjmV6RHdVWDf1+C8u5VNTlAIBqNyGWK+sJh1Jk=";
+   };
+ 
++  postPatch = ''
++    # Disable coverage and linting tests
++    rm setup.cfg
++  '';
 +
-   pythondialog = callPackage ../development/python-modules/pythondialog { };
+   propagatedBuildInputs = [ pysimplesoap ];
  
-   python-didl-lite = callPackage ../development/python-modules/python-didl-lite { };
+-  checkInputs = [ pytestCheckHook ];
++  # Tests require network connection
++  doCheck = false;
+ 
+   pythonImportsCheck = [ "debianbts" ];
+ 
