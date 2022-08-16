@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alejandra: 2.0.0 -> 3.0.0
-Date: Tue, 16 Aug 2022 11:49:40 +0000
-Message-ID: <186935.r1073972869@nixpkgs.nixlore.dev>
-In-Reply-To: <186935@nixpkgs.nixlore.dev>
-References: <186935@nixpkgs.nixlore.dev>
+Subject: Re: octavePackages.image doesn't build
+Date: Tue, 16 Aug 2022 11:50:30 +0000
+Message-ID: <186928.c1216530236@nixpkgs.nixlore.dev>
+In-Reply-To: <186928@nixpkgs.nixlore.dev>
+References: <186928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186935#pullrequestreview-1073972869
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186928#issuecomment-1216530236
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Indeed many packages broke ever since the update to 7.1.0, see: https://github.com/NixOS/nixpkgs/issues/168943 . There isn't much we can do, besides fixing these issues upstream, probably at the package level, and not at octave's level.
