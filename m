@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peroxide: init at 0.5.0
-Date: Mon, 15 Aug 2022 20:19:11 +0000
-Message-ID: <181013.rc946092402@nixpkgs.nixlore.dev>
-In-Reply-To: <181013.rc945221619@nixpkgs.nixlore.dev>
-References: <181013@nixpkgs.nixlore.dev> <181013.rc945221619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] instaloader: init at 4.9.2
+Date: Tue, 16 Aug 2022 12:07:47 +0000
+Message-ID: <180851.merged.1660651667@nixpkgs.nixlore.dev>
+In-Reply-To: <180851@nixpkgs.nixlore.dev>
+References: <180851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181013#discussion_r946092402
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180851
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/peroxide.nix b/nixos/modules/services/networking/peroxide.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +    systemd.services.peroxide = {
-> +      requires = [ "network.target" ];
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        DynamicUser = true;
-
-`users.users.foo.isSystemUser`
+Merged into master as d7c6724010217afa362130992df4365910f79848.
