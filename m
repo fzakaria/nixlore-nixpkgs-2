@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minetest, irrlichtmt: cleanup
-Date: Tue, 16 Aug 2022 09:23:13 +0000
-Message-ID: <186771.c1216383026@nixpkgs.nixlore.dev>
-In-Reply-To: <186771@nixpkgs.nixlore.dev>
-References: <186771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi7: 7.1.68 -> 7.2.92
+Date: Tue, 16 Aug 2022 09:27:55 +0000
+Message-ID: <186885.r1073787213@nixpkgs.nixlore.dev>
+In-Reply-To: <186885@nixpkgs.nixlore.dev>
+References: <186885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186771#issuecomment-1216383026
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186885#pullrequestreview-1073787213
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mindavi looks like it's been broken for a while https://hydra.nixos.org/job/nixpkgs/trunk/minetest.x86_64-darwin
+Approved.
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
