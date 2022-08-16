@@ -1,17 +1,27 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "mofrim" <mofrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsflash: fix adding xdg-open to PATH
-Date: Tue, 16 Aug 2022 15:52:35 +0000
-Message-ID: <186982.c1216827356@nixpkgs.nixlore.dev>
-In-Reply-To: <186982@nixpkgs.nixlore.dev>
-References: <186982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.nbclassic: fix build failure due to nodejs deps
+Date: Tue, 16 Aug 2022 15:52:52 +0000
+Message-ID: <186703.rc946962086@nixpkgs.nixlore.dev>
+In-Reply-To: <186703.rc946691526@nixpkgs.nixlore.dev>
+References: <186703@nixpkgs.nixlore.dev> <186703.rc946691526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186982#issuecomment-1216827356
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186703#discussion_r946962086
+X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I think something on my system was indirectly including `xdg-open` in my `PATH` before, so I didn't notice the problem before now.
+> diff --git a/pkgs/development/python-modules/notebook-shim/default.nix b/pkgs/development/python-modules/notebook-shim/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +, buildPythonPackage
+> +, fetchFromGitHub
+> +, jupyter_server
+> +, pytestCheckHook
+> +, pytest-tornasync
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "notebook_shim";
 
-A bunch of other apps in nixpkgs hard-code it too. Why would you need to swap out `xdg-open` at runtime? I think we should be hard-coding it whenever an application expects it to exist. It's basically just a proxy to whatever you have globally configured, in the same way `dbus.lib` is hard-coded for applications that use dbus.
+oh, somehow i missed that... done.
