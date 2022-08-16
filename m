@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] pynitrokey: 0.4.9 -> 0.4.26
-Date: Mon, 15 Aug 2022 16:18:00 +0000
-Message-ID: <183099.r1072899115@nixpkgs.nixlore.dev>
-In-Reply-To: <183099@nixpkgs.nixlore.dev>
-References: <183099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.mpris: 0.5 -> 0.8.1
+Date: Tue, 16 Aug 2022 10:53:04 +0000
+Message-ID: <183114.merged.1660647184@nixpkgs.nixlore.dev>
+In-Reply-To: <183114@nixpkgs.nixlore.dev>
+References: <183114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183099#pullrequestreview-1072899115
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183114
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 724320b25aa54d10649fcdeac564f769d0eca74e.
