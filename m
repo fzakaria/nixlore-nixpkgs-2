@@ -1,15 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] Merge staging-next into staging
-Date: Tue, 16 Aug 2022 11:19:46 +0000
-Message-ID: <186941.patch.43eb98d68465@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python310Packages.setuptools-rust: 1.4.1 -> 1.5.0
+Date: Tue, 16 Aug 2022 11:19:47 +0000
+Message-ID: <186941.patch.8c63b2f4f3fa@nixpkgs.nixlore.dev>
 In-Reply-To: <186941@nixpkgs.nixlore.dev>
 References: <186941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186941/commits/43eb98d68465e92f77bfc47b8af6b0ef1939c84b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186941/commits/8c63b2f4f3fa67bfe0f87175bf9428ba0c709c26
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 43eb98d68465e92f77bfc47b8af6b0ef1939c84b is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/setuptools-rust/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/setuptools-rust/default.nix b/pkgs/development/python-modules/setuptools-rust/default.nix
+index 04284a703b3c..2f331bace589 100644
+--- a/pkgs/development/python-modules/setuptools-rust/default.nix
++++ b/pkgs/development/python-modules/setuptools-rust/default.nix
+@@ -7,17 +7,16 @@
+ , setuptools
+ , setuptools-scm
+ , typing-extensions
+-, toml
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "setuptools-rust";
+-  version = "1.4.1";
++  version = "1.5.0";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-GP+FCDH1juIdV4OCXJn61jLaIeR2RelCf9fewEgCnnY=";
++    sha256 = "sha256-C4rrgUr+Dp18MVaewJNtH1IBmTUwY5JE+pc+F0IAVnE=";
+   };
+ 
+   nativeBuildInputs = [ setuptools-scm ];
