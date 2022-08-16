@@ -1,15 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] surge-XT: 1.0.1 -> 1.1.0
-Date: Tue, 16 Aug 2022 12:06:37 +0000
-Message-ID: <185400.c1216546887@nixpkgs.nixlore.dev>
-In-Reply-To: <185400@nixpkgs.nixlore.dev>
-References: <185400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glitter: 1.5.15 -> 1.6.1
+Date: Tue, 16 Aug 2022 12:12:59 +0000
+Message-ID: <185133.c1216553112@nixpkgs.nixlore.dev>
+In-Reply-To: <185133@nixpkgs.nixlore.dev>
+References: <185133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185400#issuecomment-1216546887
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185133#issuecomment-1216553112
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes it was with nixpkgs-review. Maybe you can bisect (https://github.com/timokau/nix-bisect is handy to keep this computationally reasonable) to find what other commit broke surge xt
+Result of `nixpkgs-review pr 185133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- glitter
