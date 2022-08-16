@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mmctl: 7.1.2 -> 7.2.0
-Date: Tue, 16 Aug 2022 15:23:58 +0000
-Message-ID: <186983.patch.d79cd22ab163@nixpkgs.nixlore.dev>
-In-Reply-To: <186983@nixpkgs.nixlore.dev>
-References: <186983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hysteria: 1.1.0 -> 1.2.0
+Date: Tue, 16 Aug 2022 15:24:27 +0000
+Message-ID: <186673.merged.1660663467@nixpkgs.nixlore.dev>
+In-Reply-To: <186673@nixpkgs.nixlore.dev>
+References: <186673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186983/commits/d79cd22ab163e929d3a7f408cbfd97d777f65a71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186673
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mmctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/mmctl/default.nix b/pkgs/tools/misc/mmctl/default.nix
-index 4a648e23107f..d479fd71d751 100644
---- a/pkgs/tools/misc/mmctl/default.nix
-+++ b/pkgs/tools/misc/mmctl/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "mmctl";
--  version = "7.1.2";
-+  version = "7.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "mmctl";
-     rev = "v${version}";
--    sha256 = "sha256-wqX6HVcI8PTE0gFYh03oxWRQ1Tzs/Z9V2cG9qu1MsLA=";
-+    sha256 = "sha256-LPhFWZrQdusJKv0pDHWOv1gQ0EyVpT3nzkPYshh6pRw=";
-   };
- 
-   vendorSha256 = null;
+Merged into master as 3c79b71732a1c926c5ff7932594ba35018df4c0e.
