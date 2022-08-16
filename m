@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turbovnc: 3.0 -> 3.0.1
-Date: Tue, 16 Aug 2022 07:35:37 +0000
-Message-ID: <186907.patch.97c85468a0a0@nixpkgs.nixlore.dev>
-In-Reply-To: <186907@nixpkgs.nixlore.dev>
-References: <186907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pip-build-hook.sh: support enableParallelBuilding
+Date: Tue, 16 Aug 2022 07:37:31 +0000
+Message-ID: <186874.rc946433979@nixpkgs.nixlore.dev>
+In-Reply-To: <186874.patch.957d8b167bd8@nixpkgs.nixlore.dev>
+References: <186874@nixpkgs.nixlore.dev> <186874.patch.957d8b167bd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186907/commits/97c85468a0a0b8a008baef4a660e4aad93cceca0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186874#discussion_r946433979
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/turbovnc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/hooks/pip-build-hook.sh b/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
+> @@ -23,8 +23,12 @@ pipShellHook() {
+> [...]
+>        export PATH="$tmp_path/bin:$PATH"
+>        export PYTHONPATH="$tmp_path/@pythonSitePackages@:$PYTHONPATH"
+> +      if [ -z "$enableParallelBuilding" ]; then
+> +        export MAKEFLAGS+=" -j$NIX_BUILD_CORES -l$NIX_BUILD_CORES"
+> +      fi
+>        mkdir -p "$tmp_path/@pythonSitePackages@"
+>        @pythonInterpreter@ -m pip install -e . --prefix "$tmp_path" \
+> +         ${enableParallelBuilding:+--install-option="--parallel=$NIX_BUILD_CORES"} \
 
-diff --git a/pkgs/tools/admin/turbovnc/default.nix b/pkgs/tools/admin/turbovnc/default.nix
-index c1e1bf441e57..af833487c822 100644
---- a/pkgs/tools/admin/turbovnc/default.nix
-+++ b/pkgs/tools/admin/turbovnc/default.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "turbovnc";
--  version = "3.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "TurboVNC";
-     repo = "turbovnc";
-     rev = version;
--    sha256 = "sha256-4/pfKb89ld32LvqTXjVpIJUCCDA+D7CLYMNFYytKVIE=";
-+    sha256 = "sha256-GRY6aW6Kvy5sDQRiOVz2cUgKEG0IMveh80S26/rGWdM=";
-   };
- 
-   # TODO:
+this option is also build-system dependent, in this case, setuptools. It is for `setup.py install` which is not used by this hook, as this hook installs a wheel that was built in the build phase.
