@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cobra-cli: init at 1.3.0
-Date: Tue, 16 Aug 2022 18:52:38 +0000
-Message-ID: <187012.c1217021604@nixpkgs.nixlore.dev>
-In-Reply-To: <187012@nixpkgs.nixlore.dev>
-References: <187012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] mpd: fix 0.23.8 on darwin
+Date: Tue, 16 Aug 2022 18:56:05 +0000
+Message-ID: <187015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187012#issuecomment-1217021604
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187015
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-22.05`, triggered by a label in #182299.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1102
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187015
+base-commit: a82127cea64fd801c5e138ae23dfd444ec1e06d1
