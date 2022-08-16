@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Yestin L. Harrison" <yestin@ylh.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] mpd: fix 0.23.8 on darwin
-Date: Tue, 16 Aug 2022 18:56:05 +0000
-Message-ID: <187015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpd: fix 0.23.8 on darwin
+Date: Tue, 16 Aug 2022 18:56:06 +0000
+Message-ID: <187015.patch.7fed2963d684@nixpkgs.nixlore.dev>
+In-Reply-To: <187015@nixpkgs.nixlore.dev>
+References: <187015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187015/commits/7fed2963d68493a03be3d7d27d11a876967762ae
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #182299.
+- 0.23.8 includes https://github.com/MusicPlayerDaemon/MPD/commit/c975d8b94316c86bf5950ed3abeba394e1263677
+- said change fixes deprecation warnings introduced in the 12.0 sdk, using definitions from the 12.0 sdk
+- nixpkgs uses 10.12 and 11.0, neither of which are the 12.0 sdk
+- this will gracefully degrade into a no-op when that changes
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 19b2875ec62a4215319a280f59a1d10a7e983489)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187015
-base-commit: a82127cea64fd801c5e138ae23dfd444ec1e06d1
+ pkgs/servers/mpd/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
+index 79a84f965bcd..82c5ac5ea5da 100644
+--- a/pkgs/servers/mpd/default.nix
++++ b/pkgs/servers/mpd/default.nix
+@@ -145,6 +145,12 @@ let
+       ]
+         ++ concatAttrVals features_ nativeFeatureDependencies;
+ 
++      postPatch = lib.optionalString (stdenv.isDarwin && lib.versionOlder stdenv.targetPlatform.darwinSdkVersion "12.0") ''
++        substituteInPlace src/output/plugins/OSXOutputPlugin.cxx \
++          --replace kAudioObjectPropertyElement{Main,Master} \
++          --replace kAudioHardwareServiceDeviceProperty_Virtual{Main,Master}Volume
++      '';
++
+       # Otherwise, the meson log says:
+       #
+       #    Program zip found: NO
