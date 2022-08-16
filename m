@@ -1,17 +1,17 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
-Date: Thu, 11 Aug 2022 14:11:04 +0000
-Message-ID: <158605.c1212042858@nixpkgs.nixlore.dev>
-In-Reply-To: <158605@nixpkgs.nixlore.dev>
-References: <158605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] keyd: init at 2.2.5-beta and Keyd module
+Date: Tue, 16 Aug 2022 14:09:01 +0000
+Message-ID: <158793.c1216690187@nixpkgs.nixlore.dev>
+In-Reply-To: <158793@nixpkgs.nixlore.dev>
+References: <158793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#issuecomment-1212042858
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158793#issuecomment-1216690187
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was indeed a known issue https://github.com/NixOS/nixpkgs/pull/158605#discussion_r806133477.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I wish we had a standardized way to do secrethandling templating things in nixpgks since it's so common to need it
+https://discourse.nixos.org/t/how-to-bring-karabiner-elements-to-nixos/21011/7
