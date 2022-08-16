@@ -1,15 +1,15 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dendrite: 0.9.1 -> 0.9.3
-Date: Tue, 16 Aug 2022 16:24:59 +0000
-Message-ID: <186591.merged.1660667099@nixpkgs.nixlore.dev>
-In-Reply-To: <186591@nixpkgs.nixlore.dev>
-References: <186591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytest-quickcheck: Add upstream bug report
+Date: Tue, 16 Aug 2022 16:25:38 +0000
+Message-ID: <186585.merged.1660667138@nixpkgs.nixlore.dev>
+In-Reply-To: <186585@nixpkgs.nixlore.dev>
+References: <186585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186585
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fa236d9b4f62aee4ff6905ec06f6528a922cdc8.
+Merged into master as f6f3787c66e0a1ea4c97ce2647508d5d32f438cd.
