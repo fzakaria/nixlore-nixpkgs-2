@@ -1,17 +1,27 @@
-From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/virtualisation/linode-image: init
-Date: Sun, 14 Aug 2022 22:31:04 +0000
-Message-ID: <155426.c1214461495@nixpkgs.nixlore.dev>
-In-Reply-To: <155426@nixpkgs.nixlore.dev>
-References: <155426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.ripe-atlas-sagan: init at 1.3.1
+Date: Wed, 17 Aug 2022 14:50:32 +0000
+Message-ID: <155267.rc948043137@nixpkgs.nixlore.dev>
+In-Reply-To: <155267.rc791998828@nixpkgs.nixlore.dev>
+References: <155267@nixpkgs.nixlore.dev> <155267.rc791998828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155426#issuecomment-1214461495
-X-GitHub-Login: cyntheticfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155267#discussion_r948043137
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Unverified commits are because somehow GnuPG decided to sign with a subkey when I explicitly specified the master key. Trying to figure out what's going on)
+> diff --git a/pkgs/development/python-modules/ripe-atlas-sagan/default.nix b/pkgs/development/python-modules/ripe-atlas-sagan/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    python-dateutil
+> +    pytz
+> +    cryptography
+> +  ];
+> +
+> +  checkInputs = [
+> +    nose
+> +  ];
 
-EDIT: Subkey wasn't there before. Updated my git config and resigned the commits.
+I disabled the test and marked it as flaky.
