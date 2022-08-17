@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sogo: 5.7.0 -> 5.8.0
-Date: Wed, 17 Aug 2022 22:15:50 +0000
-Message-ID: <187180.patch.2d2bbe40a4ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sope: 5.7.0 -> 5.8.0
+Date: Wed, 17 Aug 2022 22:15:51 +0000
+Message-ID: <187180.patch.c5b108d8b5d6@nixpkgs.nixlore.dev>
 In-Reply-To: <187180@nixpkgs.nixlore.dev>
 References: <187180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187180/commits/2d2bbe40a4ff989014ab1d932eced5c2fa7a2774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187180/commits/c5b108d8b5d6431053d073983e42af6b5cb253aa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/sogo/default.nix | 4 ++--
+ pkgs/development/libraries/sope/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/sogo/default.nix b/pkgs/servers/web-apps/sogo/default.nix
-index d5a422606af1..93cb0e1bbbcb 100644
---- a/pkgs/servers/web-apps/sogo/default.nix
-+++ b/pkgs/servers/web-apps/sogo/default.nix
-@@ -5,13 +5,13 @@
- , libwbxml }:
+diff --git a/pkgs/development/libraries/sope/default.nix b/pkgs/development/libraries/sope/default.nix
+index 62d3184a603d..1a6a9770362e 100644
+--- a/pkgs/development/libraries/sope/default.nix
++++ b/pkgs/development/libraries/sope/default.nix
+@@ -3,13 +3,13 @@
+ 
  gnustep.stdenv.mkDerivation rec {
-   pname = "SOGo";
+   pname = "sope";
 -  version = "5.7.0";
 +  version = "5.8.0";
  
    src = fetchFromGitHub {
      owner = "inverse-inc";
      repo = pname;
-     rev = "SOGo-${version}";
--    hash = "sha256-3Xy0y1sdixy4gXhzhP9mfWeaDmOVJty+X95xCyxayPE=";
-+    hash = "sha256-lHUEV5yYLs3oc8Arl3KX8G/OEAoLmS7pRLCGsRAJAr4=";
+     rev = "SOPE-${version}";
+-    sha256 = "sha256-mS685NOB6IN3a5tE3yr+VUq55Ouc5af9aJ2wTfGsAlo=";
++    hash = "sha256-sXIpKdJ5930+W+FsxQ8DZOq/49XWMM1zV8dIzbQdcbc=";
    };
  
-   nativeBuildInputs = [ gnustep.make makeWrapper python3 pkg-config ];
+   hardeningDisable = [ "format" ];
