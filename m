@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.64.0 -> 1.65.0
-Date: Wed, 17 Aug 2022 07:41:57 +0000
-Message-ID: <187074.patch.f4eec8f9ae4a@nixpkgs.nixlore.dev>
-In-Reply-To: <187074@nixpkgs.nixlore.dev>
-References: <187074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] cosign: apply patch for CVE-2022-35929
+Date: Wed, 17 Aug 2022 08:01:55 +0000
+Message-ID: <187071.c1217644331@nixpkgs.nixlore.dev>
+In-Reply-To: <187071@nixpkgs.nixlore.dev>
+References: <187071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187074/commits/f4eec8f9ae4a6ee223019804175ccbc4d690cb5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187071#issuecomment-1217644331
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for opening this
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 8f5240b42eb1..90f747370f8e 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -11,11 +11,11 @@ in
- with python3.pkgs;
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.64.0";
-+  version = "1.65.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-hybl63hbhuUYnMi03z0Yp7L4n0x01z5uR8r5ZwHzgfI=";
-+    sha256 = "sha256-Kn5o6RKR3mMHvACPiMvIGKmjkAwdjcw6EY6MJXKKeAE=";
-   };
- 
-   buildInputs = [ openssl ];
+> The verify-attestation subcommand is only available when the PKCS11 support is disabled (which is not our default case)
+
+Just grabbing our default cosign it has the subcommand
+
+```
+λ nix shell github:nixos/nixpkgs/release-22.05#cosign
+
+$ cosign --help
+A tool for Container Signing, Verification and Storage in an OCI registry.
+
+Usage:
+  cosign [command]
+
+Available Commands:
+  attach             Provides utilities for attaching artifacts to other artifacts in a registry
+# ...
+  verify-attestation Verify an attestation on the supplied container image
+  verify-blob        Verify a signature on the supplied blob
+# ...
+```
