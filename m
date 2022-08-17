@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dar: 2.7.6 -> 2.7.7
-Date: Wed, 17 Aug 2022 14:49:41 +0000
-Message-ID: <185906.merged.1660747781@nixpkgs.nixlore.dev>
-In-Reply-To: <185906@nixpkgs.nixlore.dev>
-References: <185906@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_alt-ergo:_2.4.1_=E2=86=92_2.4.2?=
+Date: Wed, 17 Aug 2022 15:07:27 +0000
+Message-ID: <186053.merged.1660748847@nixpkgs.nixlore.dev>
+In-Reply-To: <186053@nixpkgs.nixlore.dev>
+References: <186053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185906
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186053
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 291ef418cc3410eb1953f89941f48858fa533325.
+Merged into master as 9bb0d53a4a2a3b38ee17ea84f584772b736f7688.
