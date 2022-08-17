@@ -1,28 +1,29 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11: reorganize latest versions
-Date: Wed, 17 Aug 2022 13:03:47 +0000
-Message-ID: <186834.rc947904357@nixpkgs.nixlore.dev>
-In-Reply-To: <186834@nixpkgs.nixlore.dev>
-References: <186834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: add option failDelay
+Date: Wed, 17 Aug 2022 13:04:26 +0000
+Message-ID: <186628.rc947905047@nixpkgs.nixlore.dev>
+In-Reply-To: <186628.patch.ab0ae8f5e11b@nixpkgs.nixlore.dev>
+References: <186628@nixpkgs.nixlore.dev> <186628.patch.ab0ae8f5e11b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186834#discussion_r947904357
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186628#discussion_r947905047
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -176,7 +176,9 @@ in
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -383,6 +383,24 @@ let
+> [...]
+>        };
 >  
->      hardware.nvidia.package = lib.mkOption {
->        type = types.package;
-> -      default = config.boot.kernelPackages.nvidiaPackages.stable;
-> +      default = with config.boot.kernelPackages.nvidiaPackages; if config.nixpkgs.system != "i686-linux"
-> +        then stable
-> +        else legacy_390;
+> +      failDelay = {
+> +        enable = mkOption {
+> +          type = types.bool;
+> +          default = false;
+> +          description = lib.mdDoc ''
+> +            If enabled, this will Replaces the `FAIL_DELAY' setting from login.defs.
 
 ```suggestion
-      default = config.boot.kernelPackages.nvidiaPackages.stable;
+            If enabled, this will replace the <literal>FAIL_DELAY</literal> setting from <literal>login.defs</literal>.
 ```
-Instead of checking here for "i686-linux" would be better to check where currently has the warning, so the warning can be removed, and proper package suggested instead.
