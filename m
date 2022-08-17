@@ -1,15 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11: reorganize latest versions
-Date: Wed, 17 Aug 2022 17:21:57 +0000
-Message-ID: <186834.c1218296511@nixpkgs.nixlore.dev>
-In-Reply-To: <186834@nixpkgs.nixlore.dev>
-References: <186834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.nbclassic: fix build failure due to nodejs deps
+Date: Wed, 17 Aug 2022 17:23:15 +0000
+Message-ID: <186703.r1076139059@nixpkgs.nixlore.dev>
+In-Reply-To: <186703@nixpkgs.nixlore.dev>
+References: <186703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186834#issuecomment-1218296511
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186703#pullrequestreview-1076139059
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@superherointj It looks like all the failed builds are for linux kernels that just got updated. I checked the builds against the version of master this is forked from and they build just fine. Currently compiling the new kernels to check but it would be a weird coincidence that they all failed at once.
+Approved.
+
+Reviewed-by: smancill <smancill@users.noreply.github.com>
