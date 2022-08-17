@@ -1,20 +1,17 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscodium: 1.70.1 -> 1.70.1.22228
-Date: Wed, 17 Aug 2022 02:16:05 +0000
-Message-ID: <187046.c1217379105@nixpkgs.nixlore.dev>
+Date: Wed, 17 Aug 2022 02:16:27 +0000
+Message-ID: <187046.r1074959823@nixpkgs.nixlore.dev>
 In-Reply-To: <187046@nixpkgs.nixlore.dev>
 References: <187046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187046#issuecomment-1217379105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187046#pullrequestreview-1074959823
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 187046` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- vscodium
-- vscodium-fhs
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
