@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad-vpn: 2022.2 -> 2022.3
-Date: Wed, 17 Aug 2022 17:19:16 +0000
-Message-ID: <187152.patch.14597a0885a8@nixpkgs.nixlore.dev>
-In-Reply-To: <187152@nixpkgs.nixlore.dev>
-References: <187152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpgme: respect the doCheck parameter
+Date: Wed, 17 Aug 2022 17:20:08 +0000
+Message-ID: <187061.rc948229272@nixpkgs.nixlore.dev>
+In-Reply-To: <187061.rc947769133@nixpkgs.nixlore.dev>
+References: <187061@nixpkgs.nixlore.dev> <187061.rc947769133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187152/commits/14597a0885a8a2df71fba966cfbdbe925ed6a22d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187061#discussion_r948229272
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mullvad-vpn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
+> @@ -110,7 +105,16 @@ stdenv.mkDerivation rec {
+> [...]
+> +  # prevent tests from being run during the buildPhase
+> +  makeFlags = [ "tests=" ];
+> +
+> +  # Tests will try to communicate with gpg-agent instance via a UNIX socket
+> +  # which has a path length limit. Nix on darwin is using a build directory
+> +  # that already has quite a long path and the resulting socket path doesn't
+> +  # fit in the limit. https://github.com/NixOS/nix/pull/1085
+> +  doCheck = !stdenv.isDarwin;
 
-diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
-index d1091068c6b4..48189e7bfa56 100644
---- a/pkgs/applications/networking/mullvad-vpn/default.nix
-+++ b/pkgs/applications/networking/mullvad-vpn/default.nix
-@@ -43,11 +43,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "mullvad-vpn";
--  version = "2022.2";
-+  version = "2022.3";
- 
-   src = fetchurl {
-     url = "https://github.com/mullvad/mullvadvpn-app/releases/download/${version}/MullvadVPN-${version}_amd64.deb";
--    sha256 = "sha256-h/c4aPH6E2TzbXGROpLJgF9uHYcjvKiW5upIobpJM9o=";
-+    sha256 = "sha256-AxBVH5dHp1IBgeAMEUm+6xgHNuDChNs1+kOinbsUJu0=";
-   };
- 
-   nativeBuildInputs = [
+That does not seem to disable all of the tests; just some of them:
+
+```
+$ ./configure --help | grep test
+  --cache-file=FILE   cache test results in FILE [disabled]
+  --disable-glibtest      do not try to compile and run a test GLIB program
+  --disable-gpgconf-test  disable GPGCONF regression test
+  --disable-gpg-test      disable GPG regression test
+  --disable-gpgsm-test    disable GPGSM regression test
+  --disable-g13-test      disable G13 regression test
+```
