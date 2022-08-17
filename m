@@ -1,43 +1,43 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "penglei" <penglei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosign: apply patch for CVE-2022-35929
-Date: Wed, 17 Aug 2022 07:20:52 +0000
-Message-ID: <187071.patch.35af078dc82e@nixpkgs.nixlore.dev>
-In-Reply-To: <187071@nixpkgs.nixlore.dev>
-References: <187071@nixpkgs.nixlore.dev>
+Subject: nixos/system/boot: disk partition temporary mounting leaked
+Date: Wed, 17 Aug 2022 07:27:39 +0000
+Message-ID: <187072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187071/commits/35af078dc82e4eb05a4f1341cb98c277aece0208
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187072
+X-GitHub-Login: penglei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cosign/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/security/cosign/default.nix b/pkgs/tools/security/cosign/default.nix
-index b4d33a172916..5cb6feed4c6a 100644
---- a/pkgs/tools/security/cosign/default.nix
-+++ b/pkgs/tools/security/cosign/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, buildGoModule, fetchFromGitHub, pcsclite, pkg-config, installShellFiles, PCSC, pivKeySupport ? true, pkcs11Support ? true }:
-+{ stdenv, lib, buildGoModule, fetchFromGitHub, fetchpatch, pcsclite, pkg-config, installShellFiles, PCSC, pivKeySupport ? true, pkcs11Support ? true }:
- 
- buildGoModule rec {
-   pname = "cosign";
-@@ -11,6 +11,14 @@ buildGoModule rec {
-     sha256 = "sha256-9zA50tnUWR8dglPvMagiGcJDkPHs7yXuqYV2jnRdWqA=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2022-35929.patch";
-+      url = "https://github.com/sigstore/cosign/commit/c5fda01a8ff33ca981f45a9f13e7fb6bd2080b94.patch";
-+      sha256 = "sha256-lTphuJp8j2W/3gNtXvfoQeqgdpMWVi5M04jA1UczxmA=";
-+    })
-+  ];
-+
-   buildInputs = lib.optional (stdenv.isLinux && pivKeySupport) (lib.getDev pcsclite)
-     ++ lib.optionals (stdenv.isDarwin && pivKeySupport) [ PCSC ];
- 
+I want to install nixos to replace an existing debian system (In fact, it's a cloud vm).
+The vm has only one storage device and partition(/dev/vda1) which mounted at `/`.
+I downloaded the nixos iso file and stored it at `/nixos.iso`.
+Then, I modified the existing grub configuration  by using the `findiso=/nixos.iso copytoram` options to boot a in-memory installer so that I could overwrite the /dev/vda1 partition to install nixos.
+
+However, after the installer runs, I found that the /dev/vda1 partition is busy, which prevents me from installing nixos on the /dev/vda1 partition that can't be formatted (interrupted by device is busy).
+```
+menuentry nixos-installer {
+  set isopath="/nixos.iso"
+  set stage2init="/nix/store/***********/init"   #### inspect iso to get stage2Init path
+
+  search --fs-uuid --set=installer_root MY_DISK_UUID
+  loopback loop ($installer_root)$isopath
+  linux (loop)/boot/bzImage findiso=$isopath copytoram init=$stage2init boot.shell_on_fail loglevel=4
+  initrd ($installer_root)/boot/nixos-initrd
+}
+```
+### Expected behavior
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187072
