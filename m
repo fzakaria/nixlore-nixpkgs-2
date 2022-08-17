@@ -1,29 +1,31 @@
 From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] krunvm: add support for darwin
-Date: Wed, 17 Aug 2022 05:32:41 +0000
-Message-ID: <187003.rc947466077@nixpkgs.nixlore.dev>
-In-Reply-To: <187003.rc947458202@nixpkgs.nixlore.dev>
-References: <187003@nixpkgs.nixlore.dev> <187003.rc947458202@nixpkgs.nixlore.dev>
+Date: Wed, 17 Aug 2022 05:34:15 +0000
+Message-ID: <187003.rc947466842@nixpkgs.nixlore.dev>
+In-Reply-To: <187003.rc947456764@nixpkgs.nixlore.dev>
+References: <187003@nixpkgs.nixlore.dev> <187003.rc947456764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187003#discussion_r947466077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187003#discussion_r947466842
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libkrunfw/default.nix b/pkgs/development/libraries/libkrunfw/default.nix
-> @@ -44,6 +51,7 @@ stdenv.mkDerivation rec {
->      homepage = "https://github.com/containers/libkrunfw";
->      license = with licenses; [ lgpl2Only lgpl21Only ];
->      maintainers = with maintainers; [ nickcao ];
-> -    platforms = [ "x86_64-linux" "aarch64-linux" ];
-> +    broken = stdenv.isDarwin && stdenv.isx86_64;
+> diff --git a/pkgs/applications/virtualization/krunvm/default.nix b/pkgs/applications/virtualization/krunvm/default.nix
+> @@ -22,17 +27,35 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    makeFlags = [ "PREFIX=${placeholder "out"}" ];
+>  
+> +  postInstall = ''
+> +    mkdir -p $out/etc
+> +    install -D -m755 ${buildah-unwrapped.src}/docs/samples/registries.conf $out/etc/containers/registries.conf
+> +    install -D -m755 ${buildah-unwrapped.src}/tests/policy.json $out/etc/containers/policy.json
+> +  '';
 
-Yes @ https://github.com/containers/krunvm/blob/main/README.md:
+This is due to the logic of `krunvm` to find configuration:
 
+https://github.com/containers/krunvm/blob/ba9e585085cd02d0912d0aa254617e4299ade2b2/src/utils.rs#L29-L38
 
-Supported platforms:
-Linux/KVM on x86_64.
-Linux/KVM on AArch64.
-macOS/Hypervisor.framework on ARM64.
+Maybe we can patch this code and move that configuration elsewhere.
