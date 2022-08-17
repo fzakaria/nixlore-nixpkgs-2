@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.iminuit: 2.15.2 -> 2.16.0
-Date: Wed, 17 Aug 2022 20:40:59 +0000
-Message-ID: <187166.patch.2e8dc051ebd5@nixpkgs.nixlore.dev>
-In-Reply-To: <187166@nixpkgs.nixlore.dev>
-References: <187166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nextcloud-client: 3.5.3 -> 3.5.4
+Date: Wed, 17 Aug 2022 20:44:14 +0000
+Message-ID: <187167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187166/commits/2e8dc051ebd58ca27c4f3e429bc1eaa4c3e6c347
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187167
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/iminuit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #184877.
 
-diff --git a/pkgs/development/python-modules/iminuit/default.nix b/pkgs/development/python-modules/iminuit/default.nix
-index 386bd1961208..246f04618f2d 100644
---- a/pkgs/development/python-modules/iminuit/default.nix
-+++ b/pkgs/development/python-modules/iminuit/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "iminuit";
--  version = "2.15.2";
-+  version = "2.16.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-YKx9L+lAXJIGZ1IpJz9AFhHT9d+iKUJUFkbEYltZ8eo=";
-+    hash = "sha256-ECSlGdvI/VLV/So3ef1IWwm8J8QFVt74tvkWlUIxmdY=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187167
+base-commit: a55a7db823959cf509d55325201f1864af4574b9
