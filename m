@@ -1,27 +1,15 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotags: reinit at 1.4.1
-Date: Wed, 17 Aug 2022 11:49:18 +0000
-Message-ID: <184562.rc947831217@nixpkgs.nixlore.dev>
-In-Reply-To: <184562.rc939106197@nixpkgs.nixlore.dev>
-References: <184562@nixpkgs.nixlore.dev> <184562.rc939106197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elinks: 0.15.0 -> 0.15.1
+Date: Wed, 17 Aug 2022 21:58:00 +0000
+Message-ID: <184564.c1218527355@nixpkgs.nixlore.dev>
+In-Reply-To: <184564@nixpkgs.nixlore.dev>
+References: <184564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184562#discussion_r947831217
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184564#issuecomment-1218527355
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gotags/default.nix b/pkgs/development/tools/gotags/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    repo = pname;
-> +    rev = "4c0c4330071a994fbdfdff68f412d768fbcca313";
-> +    sha256 = "sha256-cHTgt+zW6S6NDWBE6NxSXNPdn84CLD8WmqBe+uXN8sA=";
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "ctags-compatible tag generator for Go";
-> +    homepage = "https://${goPackagePath}";
-
-sorry, looks like it is just the repo; I am mostly mirroring the old derivation, and linking to pkg.go.dev seems like bad form.
+It builds and runs.
