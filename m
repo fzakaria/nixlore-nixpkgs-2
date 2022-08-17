@@ -1,17 +1,24 @@
-From: "elliottslaughter" <elliottslaughter@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terra: 1.0.4 -> 1.0.5
-Date: Wed, 17 Aug 2022 17:46:18 +0000
-Message-ID: <187065.c1218319821@nixpkgs.nixlore.dev>
-In-Reply-To: <187065@nixpkgs.nixlore.dev>
-References: <187065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] added package: adwaita-dark-amoled gtk theme
+Date: Wed, 17 Aug 2022 17:46:45 +0000
+Message-ID: <187146.rc948251844@nixpkgs.nixlore.dev>
+In-Reply-To: <187146.rc948176551@nixpkgs.nixlore.dev>
+References: <187146@nixpkgs.nixlore.dev> <187146.rc948176551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187065#issuecomment-1218319821
-X-GitHub-Login: elliottslaughter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187146#discussion_r948251844
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bizarre, Darwin really is failing. I guess this is something specific to Nix because I haven't seen any failures locally.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10641,6 +10641,12 @@
+>      githubId = 35086;
+>      name = "Jonathan Wright";
+>    };
+> +  quantenzitrone = {
+> +    email = "quantenzitrone@protonmail.com";
+> +    github = "Quantenzitrone";
 
-Anyway, I'm rolling back the broken marker so that we can make progress on this PR. Should pass for Linux on both architectures.
+But it is stated as optional in the comment at the beginning of maintainers/maintainers-list.nix ... ?
