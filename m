@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] instaloader: init at 4.9.2
-Date: Tue, 16 Aug 2022 12:07:47 +0000
-Message-ID: <180851.merged.1660651667@nixpkgs.nixlore.dev>
-In-Reply-To: <180851@nixpkgs.nixlore.dev>
-References: <180851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] streamlink: 3.2.0 -> 5.0.1; pythonPackages.versioningit: init at 2.0.1
+Date: Wed, 17 Aug 2022 00:24:21 +0000
+Message-ID: <180910.c1217303729@nixpkgs.nixlore.dev>
+In-Reply-To: <180910@nixpkgs.nixlore.dev>
+References: <180910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180851
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180910#issuecomment-1217303729
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7c6724010217afa362130992df4365910f79848.
+Updated to [4.3.0](https://github.com/streamlink/streamlink/releases/tag/4.3.0) with rebase on master.
