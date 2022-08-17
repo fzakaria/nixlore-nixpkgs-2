@@ -1,41 +1,42 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "snpschaaf" <snpschaaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] linux_testing: 5.19-rc -> 6.0-rc1
-Date: Wed, 17 Aug 2022 08:31:56 +0000
-Message-ID: <187079.patch.5090645850a9@nixpkgs.nixlore.dev>
-In-Reply-To: <187079@nixpkgs.nixlore.dev>
-References: <187079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mkdocs-swagger-ui-tag: init at 0.4.0
+Date: Wed, 17 Aug 2022 08:39:06 +0000
+Message-ID: <187080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187079/commits/5090645850a9cab20fc037704ba652f16ddb9fa1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187080
+X-GitHub-Login: snpschaaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 676abbfc9bd8e7b2249555ac4ddc5c441fbc1d5d)
----
- pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index 0ed4c48047ad..a4304e9e9369 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "5.19-rc5";
-+  version = "6.0-rc1";
-   extraMeta.branch = lib.versions.majorMinor version;
- 
-   # modDirVersion needs to be x.y.z, will always add .0
-@@ -11,7 +11,7 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
--    sha256 = "sha256-eqBbQBZaqexgx6m3jAoU/0HWAdHbAuT3slZWMZhrht0=";
-+    sha256 = "sha256-RReHoEYavib86K9XQKwguBYQvyQboRl7537p69P8ca0=";
-   };
- 
-   # Should the testing kernels ever be built on Hydra?
+###### Description of changes
+
+Add the mkdocs plugin mkdocs-swagger-ui-tag.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187080
+base-commit: cd8bbdd4fdb15f7758fd3c8df531e9d42bee239d
