@@ -1,41 +1,66 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plfit: 0.9.3 -> 0.9.4
-Date: Wed, 17 Aug 2022 11:05:30 +0000
-Message-ID: <187097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plfit: 0.9.3 -> 0.9.4
+Date: Wed, 17 Aug 2022 11:05:31 +0000
+Message-ID: <187097.patch.42bffa717140@nixpkgs.nixlore.dev>
+In-Reply-To: <187097@nixpkgs.nixlore.dev>
+References: <187097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187097/commits/42bffa7171408e947aaec609851532a221c870af
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 https://github.com/ntamas/plfit/blob/0.9.4/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187097
-base-commit: c476f232a6f31f446f8987c1e767c8ceee94b60f
+ pkgs/tools/misc/plfit/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/misc/plfit/default.nix b/pkgs/tools/misc/plfit/default.nix
+index d1613af76e90..60d08e69d457 100644
+--- a/pkgs/tools/misc/plfit/default.nix
++++ b/pkgs/tools/misc/plfit/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , python ? null
+ , swig
+@@ -10,24 +9,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "plfit";
+-  version = "0.9.3";
++  version = "0.9.4";
+ 
+   src = fetchFromGitHub {
+     owner = "ntamas";
+     repo = "plfit";
+     rev = version;
+-    hash = "sha256-y4n6AlGtuuUuA+33oF7lGOYuKSqea4GMSJlv9PaSpQ8=";
++    hash = "sha256-hnmP/56P2anR0S8zQyQqN1lbge5GgK+P8Lx8bRkwSxA=";
+   };
+ 
+-  patches = [
+-    # https://github.com/ntamas/plfit/pull/41
+-    (fetchpatch {
+-      name = "use-cmake-install-full-dir.patch";
+-      url = "https://github.com/ntamas/plfit/commit/d0e77c80e6e899298240e6be465cf580603f6ee2.patch";
+-      hash = "sha256-wi3qCp6ZQtrKuM7XDA6xCXunCiqsyhnkxmg2eSmxjYM=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+   ] ++ lib.optionals (!isNull python) [
+@@ -48,6 +38,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Fitting power-law distributions to empirical data";
+     homepage = "https://github.com/ntamas/plfit";
++    changelog = "https://github.com/ntamas/plfit/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ dotlambda ];
+   };
