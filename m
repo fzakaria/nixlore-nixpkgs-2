@@ -1,15 +1,17 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igrep: 0.5.0 -> 0.5.1
-Date: Wed, 17 Aug 2022 18:45:13 +0000
-Message-ID: <186953.merged.1660761913@nixpkgs.nixlore.dev>
-In-Reply-To: <186953@nixpkgs.nixlore.dev>
-References: <186953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] microsoft-edge: 102.0.1245.44 -> 104.0.1293.54 + hardware acceleration fix
+Date: Wed, 17 Aug 2022 18:46:02 +0000
+Message-ID: <186981.c1218371947@nixpkgs.nixlore.dev>
+In-Reply-To: <186981@nixpkgs.nixlore.dev>
+References: <186981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186953
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186981#issuecomment-1218371947
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e58d3d447e9790a573d5d49ad11f699027d6616b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1107
