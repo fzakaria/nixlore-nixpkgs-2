@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] msmtp: 1.8.20 -> 1.8.22
-Date: Wed, 17 Aug 2022 04:31:34 +0000
-Message-ID: <186221.c1217449410@nixpkgs.nixlore.dev>
-In-Reply-To: <186221@nixpkgs.nixlore.dev>
-References: <186221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: firmware: stdenv -> stdenvNoCC
+Date: Wed, 17 Aug 2022 04:47:51 +0000
+Message-ID: <186333.merged.1660711671@nixpkgs.nixlore.dev>
+In-Reply-To: <186333@nixpkgs.nixlore.dev>
+References: <186333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186221#issuecomment-1217449410
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186333
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any concerns @Jayman2000 ?
+Merged into master as 2fd64ee912c08be244e4920d042494a9bdb833ae.
