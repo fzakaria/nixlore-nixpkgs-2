@@ -1,33 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsMusl.colord: enable the daemon
-Date: Wed, 17 Aug 2022 13:44:43 +0000
-Message-ID: <187121.patch.36c03d0f55d3@nixpkgs.nixlore.dev>
-In-Reply-To: <187121@nixpkgs.nixlore.dev>
-References: <187121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreboot-toolchain: partially unbreak by making Ada support optional
+Date: Wed, 17 Aug 2022 13:57:37 +0000
+Message-ID: <187068.c1218047273@nixpkgs.nixlore.dev>
+In-Reply-To: <187068@nixpkgs.nixlore.dev>
+References: <187068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187121/commits/36c03d0f55d3fcc0518f898fa5da9a0b5fba7090
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187068#issuecomment-1218047273
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since f95d9a668ef ("pkgsMusl.polkit: fix build"), pkgsMusl.polkit
-builds, which means the colord daemon can also build in pkgsMusl.
----
- pkgs/tools/misc/colord/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
-index 77d06a6848ac..c2a3cd10803f 100644
---- a/pkgs/tools/misc/colord/default.nix
-+++ b/pkgs/tools/misc/colord/default.nix
-@@ -26,7 +26,7 @@
- , docbook_xml_dtd_412
- , gtk-doc
- , libxslt
--, enableDaemon ? !stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isStatic
-+, enableDaemon ? true
- }:
- 
- stdenv.mkDerivation rec {
+I will look into this.
