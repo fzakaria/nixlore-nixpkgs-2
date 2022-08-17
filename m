@@ -1,20 +1,28 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {sublime4,sublime-merge}: fix updateScript and update dev packages
-Date: Wed, 17 Aug 2022 11:42:46 +0000
-Message-ID: <186925.c1217899177@nixpkgs.nixlore.dev>
-In-Reply-To: <186925@nixpkgs.nixlore.dev>
-References: <186925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: use outputDoc = "devdoc" instead of moveToOutput
+Date: Wed, 17 Aug 2022 11:43:23 +0000
+Message-ID: <187042.c1217899724@nixpkgs.nixlore.dev>
+In-Reply-To: <187042@nixpkgs.nixlore.dev>
+References: <187042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186925#issuecomment-1217899177
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187042#issuecomment-1217899724
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186925` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Please check the latest commit
 
-  2 packages built:
-
-- sublime-merge-dev
-- sublime4-dev
+if we don't want to move the whole dir then we will have to move files ending in these and more
+```
+$ dir | rev | cut -d. -f1 | rev | sort | uniq
+css
+devhelp2
+html
+js
+json
+png
+woff
+woff2
+```
