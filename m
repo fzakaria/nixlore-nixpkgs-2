@@ -1,13 +1,13 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gotags: reinit at 1.4.1
-Date: Wed, 17 Aug 2022 10:57:26 +0000
-Message-ID: <184562.rc947785826@nixpkgs.nixlore.dev>
+Date: Wed, 17 Aug 2022 11:30:35 +0000
+Message-ID: <184562.rc947815150@nixpkgs.nixlore.dev>
 In-Reply-To: <184562.rc939106197@nixpkgs.nixlore.dev>
 References: <184562@nixpkgs.nixlore.dev> <184562.rc939106197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184562#discussion_r947785826
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184562#discussion_r947815150
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "ctags-compatible tag generator for Go";
 > +    homepage = "https://${goPackagePath}";
 
-sorry for the delay, I rebased and everything should be done.
-
-EDIT: still getting a sense for best practice, would it be preferred to do something like `goPackagePath = lib.removePrefix "https://" meta.homepage;`?
+No, please keep it simple. The homepage could also be something else like the docs or website.
