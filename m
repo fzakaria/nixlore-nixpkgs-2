@@ -1,54 +1,48 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "prehonor" <prehonor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.{pytorch,pytorch-bin}: 1.11.0 -> 1.12.1
-Date: Wed, 17 Aug 2022 12:11:50 +0000
-Message-ID: <187110.patch.5165019d24c3@nixpkgs.nixlore.dev>
-In-Reply-To: <187110@nixpkgs.nixlore.dev>
-References: <187110@nixpkgs.nixlore.dev>
+Subject: error: '__config' file not found and __functional_base with <angled> include; use "quotes" instead and no template named 'unary_function'; did you mean 'binary_function'?
+Date: Wed, 17 Aug 2022 12:16:58 +0000
+Message-ID: <187111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187110/commits/5165019d24c3c04a55eb1670c16db9bc0594c13b
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187111
+X-GitHub-Login: prehonor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytorch/bin.nix     | 2 +-
- pkgs/development/python-modules/pytorch/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/development/python-modules/pytorch/bin.nix b/pkgs/development/python-modules/pytorch/bin.nix
-index e2427ac22df3..d914cc3f90c4 100644
---- a/pkgs/development/python-modules/pytorch/bin.nix
-+++ b/pkgs/development/python-modules/pytorch/bin.nix
-@@ -20,7 +20,7 @@ let
-   pyVerNoDot = builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
-   srcs = import ./binary-hashes.nix version;
-   unsupported = throw "Unsupported system";
--  version = "1.11.0";
-+  version = "1.12.1";
- in buildPythonPackage {
-   inherit version;
- 
-diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-index 76a835910392..f1542ff731a2 100644
---- a/pkgs/development/python-modules/pytorch/default.nix
-+++ b/pkgs/development/python-modules/pytorch/default.nix
-@@ -122,7 +122,7 @@ let
- in buildPythonPackage rec {
-   pname = "pytorch";
-   # Don't forget to update pytorch-bin to the same version.
--  version = "1.11.0";
-+  version = "1.12.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7.0";
-@@ -138,7 +138,7 @@ in buildPythonPackage rec {
-     repo   = "pytorch";
-     rev    = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-CEu63tdRBAF8CTchO3Qu8gUNObQylX6U08yDTI4/c/0=";
-+    sha256 = "sha256-8378BVOBFCRYRG1+yIYFSPKmb1rFOLgR+8pNZKt9NfI=";
-   };
- 
-   patches = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. use nix-shell  env.nix :https://pastebin.com/NriZqB6R
+2. build and install smokegen (https://github.com/commonqt/smokegen) it works well.
+3. build smokeqt https://github.com/commonqt/smokeqt . I got errors https://pastebin.com/Xm4kkjEV
+
+### Expected behavior
+build smokeqt successfully with qt and clang provided by nixos.
+
+### Screenshots
+No
+
+### Additional context
+NO
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.58, NixOS, 22.05 (Quokka), 22.05.2134.e43cf174846`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05"`
+ - channels(prehonor): `"home-manager-22.05.tar.gz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187111
