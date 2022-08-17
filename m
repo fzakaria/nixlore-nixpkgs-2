@@ -1,15 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onnxruntime: init at 1.12.1 (resurrected)
-Date: Wed, 17 Aug 2022 16:31:07 +0000
-Message-ID: <187112.c1218248040@nixpkgs.nixlore.dev>
-In-Reply-To: <187112@nixpkgs.nixlore.dev>
-References: <187112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Don't enable packagekit by default
+Date: Wed, 17 Aug 2022 16:33:24 +0000
+Message-ID: <187132.c1218250433@nixpkgs.nixlore.dev>
+In-Reply-To: <187132@nixpkgs.nixlore.dev>
+References: <187132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187112#issuecomment-1218248040
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187132#issuecomment-1218250433
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have added another change to `python-packages.nix` that it should use `python3Packages` as default instead of using python2.
+@jtojnar So you think I should remove it from there as well? I have no knowledge of that functionality so I have no idea if it's already broken or not.
