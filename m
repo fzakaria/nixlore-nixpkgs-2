@@ -1,17 +1,15 @@
-From: "alesya-h" <alesya-h@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtm: 0.7.6 -> 0.8.0
-Date: Wed, 17 Aug 2022 14:44:17 +0000
-Message-ID: <186948.r1075870051@nixpkgs.nixlore.dev>
-In-Reply-To: <186948@nixpkgs.nixlore.dev>
-References: <186948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] mpd: fix 0.23.8 on darwin
+Date: Wed, 17 Aug 2022 14:49:13 +0000
+Message-ID: <187015.merged.1660747753@nixpkgs.nixlore.dev>
+In-Reply-To: <187015@nixpkgs.nixlore.dev>
+References: <187015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186948#pullrequestreview-1075870051
-X-GitHub-Login: alesya-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187015
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alesya-h <alesya-h@users.noreply.github.com>
+Merged into release-22.05 as 8ba39615837fabd9ed65087f96dfa1a75b94f0d5.
