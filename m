@@ -1,12 +1,12 @@
 From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] outline: init at 0.65.2
-Date: Wed, 17 Aug 2022 04:02:14 +0000
-Message-ID: <161805.rc947429751@nixpkgs.nixlore.dev>
-In-Reply-To: <161805.patch.9898e975af5a@nixpkgs.nixlore.dev>
-References: <161805@nixpkgs.nixlore.dev> <161805.patch.9898e975af5a@nixpkgs.nixlore.dev>
+Date: Wed, 17 Aug 2022 04:04:16 +0000
+Message-ID: <161805.rc947430515@nixpkgs.nixlore.dev>
+In-Reply-To: <161805.rc947429751@nixpkgs.nixlore.dev>
+References: <161805@nixpkgs.nixlore.dev> <161805.rc947429751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161805#discussion_r947429751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161805#discussion_r947430515
 X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ${if (cfg.databaseUrl == "local") then ''
 > +          cat <<EOF >> /run/outline/database.json
 
-`/run/outline` doesn’t exist on the first invocation. `mkdir -p /run/outline`?
+Alas `outline` user can’t `mkdir` in `/run`
