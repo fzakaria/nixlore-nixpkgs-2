@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-22.05] linuxPackages.xpadneo: 0.9.1 -> 0.9.4
-Date: Wed, 17 Aug 2022 14:53:49 +0000
-Message-ID: <187130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linuxPackages.xpadneo: 0.9.1 -> 0.9.4
+Date: Wed, 17 Aug 2022 14:53:50 +0000
+Message-ID: <187130.patch.83d33f927973@nixpkgs.nixlore.dev>
+In-Reply-To: <187130@nixpkgs.nixlore.dev>
+References: <187130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187130/commits/83d33f92797386db3a78cf59940d6a5e8b5f7887
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #184781.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit dcbe29d119564582006e1eb500c8d73250b4ae57)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187130
-base-commit: 8ba39615837fabd9ed65087f96dfa1a75b94f0d5
+ pkgs/os-specific/linux/xpadneo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/xpadneo/default.nix b/pkgs/os-specific/linux/xpadneo/default.nix
+index c5aa09a88608..829344eec3ec 100644
+--- a/pkgs/os-specific/linux/xpadneo/default.nix
++++ b/pkgs/os-specific/linux/xpadneo/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xpadneo";
+-  version = "0.9.1";
++  version = "0.9.4";
+ 
+   src = fetchFromGitHub {
+     owner = "atar-axis";
+     repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-VUcS4OzvPj0o627ZWIOBqEAQJ4JuMCMjgaZoMkL/IHc=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-4zd+x9uYl0lJgePM9LEgLYFqvcw6VPF/CbR1XiYSwGE=";
+   };
+ 
+   setSourceRoot = ''
