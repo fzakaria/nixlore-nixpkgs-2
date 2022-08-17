@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing binutils dependency
-Date: Wed, 17 Aug 2022 12:02:13 +0000
-Message-ID: <176917.closed.1660737733@nixpkgs.nixlore.dev>
-In-Reply-To: <176917@nixpkgs.nixlore.dev>
-References: <176917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: enable native-comp
+Date: Wed, 17 Aug 2022 13:13:20 +0000
+Message-ID: <176780.rc947914416@nixpkgs.nixlore.dev>
+In-Reply-To: <176780@nixpkgs.nixlore.dev>
+References: <176780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176917
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176780#discussion_r947914416
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/editors/emacs/site-start.el b/pkgs/applications/editors/emacs/site-start.el
+> @@ -53,6 +53,9 @@ least specific (the system profile)"
+>                          (nix--profile-paths))
+>                  native-comp-eln-load-path)))
+>  
+> +;;; Disable asynchronously deferred native-comp by default
+> +(setq native-comp-deferred-compilation nil)
+
+Why do we want this? Wouldn't it have performance benefits to leave this enabled?
