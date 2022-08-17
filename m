@@ -1,41 +1,41 @@
-From: "andreisergiu98" <andreisergiu98@users.noreply.github.com>
+From: "Andrei Pampu" <pampu.s.andrei@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prowlarr: 0.2.0.1448 -> 0.4.4.1947
-Date: Wed, 17 Aug 2022 10:06:21 +0000
-Message-ID: <187092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prowlarr: 0.2.0.1448 -> 0.4.4.1947
+Date: Wed, 17 Aug 2022 10:06:22 +0000
+Message-ID: <187092.patch.448416c46f8e@nixpkgs.nixlore.dev>
+In-Reply-To: <187092@nixpkgs.nixlore.dev>
+References: <187092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187092/commits/448416c46f8eba9dbda37bc6e144c4dfc75c6a5f
 X-GitHub-Login: andreisergiu98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Should also close https://github.com/NixOS/nixpkgs/pull/168237
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187092
-base-commit: 17469cc30a229a7736cbd39bbefb671707bed934
+ pkgs/servers/prowlarr/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/prowlarr/default.nix b/pkgs/servers/prowlarr/default.nix
+index fec77cfcc36c..e849d6c86add 100644
+--- a/pkgs/servers/prowlarr/default.nix
++++ b/pkgs/servers/prowlarr/default.nix
+@@ -16,14 +16,14 @@ let
+   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   hash = {
+-    x64-linux_hash = "sha256-NTkb6E0GRofd63TozLPxyNZ6GxO4pAc+MWsUDKWLZDY=";
+-    arm64-linux_hash = "sha256-eB1Izvf/E0iOGkWt6fSc4oAt1sJ7XTxn/iwDNYz7WkA=";
+-    x64-osx_hash = "sha256-TAphdcbzbNUZpWYVaHBkhI+RsgxWmI8n8Z6VwYxHXWg=";
++    x64-linux_hash = "sha256-VUJgf0gxOJH6RKUN5pODxoT6MM4fX43CSApRCDvPjjU=";
++    arm64-linux_hash = "sha256-rZM9r9CCcB0Q468w4Q5CuTeQS6hmFPCSv/DJ/SPm4Tw=";
++    x64-osx_hash = "sha256-RjeuINFgtqKcKF6I8K+l9CbYTRKagepZGT3fOLXDtJE=";
+   }."${arch}-${os}_hash";
+ 
+ in stdenv.mkDerivation rec {
+   pname = "prowlarr";
+-  version = "0.2.0.1448";
++  version = "0.4.4.1947";
+ 
+   src = fetchurl {
+     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.develop.${version}.${os}-core-${arch}.tar.gz";
