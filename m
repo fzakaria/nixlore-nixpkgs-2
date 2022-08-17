@@ -1,23 +1,29 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: init 7.0
-Date: Wed, 17 Aug 2022 16:16:17 +0000
-Message-ID: <187133.c1218231759@nixpkgs.nixlore.dev>
-In-Reply-To: <187133@nixpkgs.nixlore.dev>
-References: <187133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] added package: adwaita-dark-amoled gtk theme
+Date: Wed, 17 Aug 2022 16:28:03 +0000
+Message-ID: <187146.rc948174793@nixpkgs.nixlore.dev>
+In-Reply-To: <187146.patch.ce4ef848f0aa@nixpkgs.nixlore.dev>
+References: <187146@nixpkgs.nixlore.dev> <187146.patch.ce4ef848f0aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187133#issuecomment-1218231759
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187146#discussion_r948174793
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, interestingly enough, it seems like there is actually a list with these packages:
-```console
-[nix-shell:/nix/store/m29xlq7b805hql50rh7q7wc3g6ildw0g-dotnet-sdk-7.0.100-preview.7.22377.5]$ grep -RI "Microsoft.AspNetCore.App.Runtime.linux-x64" .
-./shared/Microsoft.AspNetCore.App/7.0.0-preview.7.22376.6/Microsoft.AspNetCore.App.deps.json:      "Microsoft.AspNetCore.App.Runtime.linux-x64/7.0.0-preview.7.22376.6": {
-./shared/Microsoft.AspNetCore.App/7.0.0-preview.7.22376.6/Microsoft.AspNetCore.App.deps.json:    "Microsoft.AspNetCore.App.Runtime.linux-x64/7.0.0-preview.7.22376.6": {
-```
-will look further into it
+> diff --git a/pkgs/data/themes/adwaita-dark-amoled/default.nix b/pkgs/data/themes/adwaita-dark-amoled/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  preferLocalBuild = true;
+> +
+> +  meta = with lib; {
+> +    description = "A full black GTK theme, based on Adwaita.";
+> +    homepage = "https://gitlab.com/tearch-linux/artworks/themes-and-icons/adwaita-dark-amoled";
+> +    license = licenses.gpl3;
+> +    platforms = platforms.linux;
+> +    maintainers = [ maintainers.quantenzitrone ];
 
-Update: it is actually not a complete list, I'll just go the manual route instead.
+```suggestion
+    maintainers = with maintainers; [ quantenzitrone ];
+```
