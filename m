@@ -1,19 +1,31 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cbmc: init at 5.63.0
-Date: Wed, 17 Aug 2022 23:56:07 +0000
-Message-ID: <181597.c1218695971@nixpkgs.nixlore.dev>
+Date: Wed, 17 Aug 2022 23:58:20 +0000
+Message-ID: <181597.c1218700283@nixpkgs.nixlore.dev>
 In-Reply-To: <181597@nixpkgs.nixlore.dev>
 References: <181597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181597#issuecomment-1218695971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181597#issuecomment-1218700283
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 181597` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+There is a non-executable `ls_parse.py` file in `$out/bin`:
 
-  1 package built:
-
-- cbmc
+``` bash
+[nix-shell:~/.cache/nixpkgs-review/pr-181597]$  ls -l results/cbmc/bin/
+total 50156
+-r-xr-xr-x 1 smancill admin 12042112 Dec 31  1969 cbmc
+-r-xr-xr-x 1 smancill admin  1539540 Dec 31  1969 crangler
+-r-xr-xr-x 1 smancill admin  7648224 Dec 31  1969 goto-analyzer
+-r-xr-xr-x 1 smancill admin  5338012 Dec 31  1969 goto-cc
+-r-xr-xr-x 1 smancill admin  6368960 Dec 31  1969 goto-diff
+lrwxr-xr-x 1 smancill admin        7 Dec 31  1969 goto-gcc -> goto-cc
+-r-xr-xr-x 1 smancill admin  3129860 Dec 31  1969 goto-harness
+-r-xr-xr-x 1 smancill admin 11280660 Dec 31  1969 goto-instrument
+lrwxr-xr-x 1 smancill admin        7 Dec 31  1969 goto-ld -> goto-cc
+-r--r--r-- 1 smancill admin    20854 Dec 31  1969 ls_parse.py
+-r-xr-xr-x 1 smancill admin  3969628 Dec 31  1969 symtab2gb
+```
