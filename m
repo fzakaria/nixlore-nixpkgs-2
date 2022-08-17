@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2022.6.2 -> 2022.6.3
-Date: Wed, 17 Aug 2022 12:51:32 +0000
-Message-ID: <185716.merged.1660740692@nixpkgs.nixlore.dev>
-In-Reply-To: <185716@nixpkgs.nixlore.dev>
-References: <185716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-town: 7.7.0 -> 7.8.0
+Date: Wed, 17 Aug 2022 13:07:42 +0000
+Message-ID: <185620.c1217987723@nixpkgs.nixlore.dev>
+In-Reply-To: <185620@nixpkgs.nixlore.dev>
+References: <185620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185716
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185620#issuecomment-1217987723
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f54555cecf98c851bb3f71080b33b35c383bf033.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/581
