@@ -1,15 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update email (`booklearner`)
-Date: Wed, 17 Aug 2022 00:41:19 +0000
-Message-ID: <187002.merged.1660696879@nixpkgs.nixlore.dev>
-In-Reply-To: <187002@nixpkgs.nixlore.dev>
-References: <187002@nixpkgs.nixlore.dev>
+Subject: Re: github-actions executable updated itself
+Date: Wed, 17 Aug 2022 00:56:16 +0000
+Message-ID: <187009.c1217327667@nixpkgs.nixlore.dev>
+In-Reply-To: <187009@nixpkgs.nixlore.dev>
+References: <187009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187002
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187009#issuecomment-1217327667
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac4721c5f88db1b7e4f087a1f7c7c261d6fe8ec8.
+> Is this related to this bug or rather a candidate for a separate bug report?
+
+Separate bug.  I saw this occur here: https://github.com/NixOS/nixpkgs/pull/182189#pullrequestreview-1046678010
+
+But I was not able to reproduce it when I dug into it a few days later.  I assumed it was a PBKAC with the way I tested it the first time 😥
+
+Edit: just read the rest of the comments, maybe not a separate bug then?  I'll dig in more later
