@@ -1,15 +1,19 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godot: 3.4.4 -> 3.5
-Date: Wed, 17 Aug 2022 23:05:50 +0000
-Message-ID: <186692.c1218600039@nixpkgs.nixlore.dev>
-In-Reply-To: <186692@nixpkgs.nixlore.dev>
-References: <186692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.recoll: 1.32.5 -> 1.32.7
+Date: Wed, 17 Aug 2022 23:12:25 +0000
+Message-ID: <187027.r1076520009@nixpkgs.nixlore.dev>
+In-Reply-To: <187027@nixpkgs.nixlore.dev>
+References: <187027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186692#issuecomment-1218600039
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187027#pullrequestreview-1076520009
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leiserfg the patch has changed the way it handles alsa. So there are alsa changes in this PR that could have caused this, even if subtle.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
