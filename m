@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdnf: 0.67.0 -> 0.68.0
-Date: Wed, 17 Aug 2022 13:23:43 +0000
-Message-ID: <187119.patch.9184a6819290@nixpkgs.nixlore.dev>
-In-Reply-To: <187119@nixpkgs.nixlore.dev>
-References: <187119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jupyterlab-lsp: remove unused input
+Date: Wed, 17 Aug 2022 13:24:06 +0000
+Message-ID: <187114.merged.1660742646@nixpkgs.nixlore.dev>
+In-Reply-To: <187114@nixpkgs.nixlore.dev>
+References: <187114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187119/commits/9184a6819290cb164cd70d2a87d5e60fe7133c6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187114
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/libdnf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/package-management/libdnf/default.nix b/pkgs/tools/package-management/libdnf/default.nix
-index 6ef5467d9e9d..1cfccdd098f3 100644
---- a/pkgs/tools/package-management/libdnf/default.nix
-+++ b/pkgs/tools/package-management/libdnf/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdnf";
--  version = "0.67.0";
-+  version = "0.68.0";
- 
-   src = fetchFromGitHub {
-     owner = "rpm-software-management";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-ajYrR4MBHjGWaQwFmLSmZkazY93b05Ur4/E+mb/By9E=";
-+    sha256 = "sha256-vXk+ob2lBCXF0+VUSxUpZL60Vn1dJTdyQAgsJkCnml8=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as e3218d845d56a43260b888237c38df0856e0bf40.
