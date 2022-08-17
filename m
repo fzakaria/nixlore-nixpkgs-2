@@ -1,54 +1,38 @@
-From: "kilianar" <mail@kilianar.de>
+From: "kir68k" <kir68k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logseq: 0.8.0 -> 0.8.1
-Date: Wed, 17 Aug 2022 12:57:45 +0000
-Message-ID: <187115.patch.341f68764d93@nixpkgs.nixlore.dev>
-In-Reply-To: <187115@nixpkgs.nixlore.dev>
-References: <187115@nixpkgs.nixlore.dev>
+Subject: sage does not build due to a dependency
+Date: Wed, 17 Aug 2022 12:58:38 +0000
+Message-ID: <187116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187115/commits/341f68764d93ddf9dc69b44c4c812cb7a44261f9
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187116
+X-GitHub-Login: kir68k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/logseq/logseq/releases/tag/0.8.1
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix build nixpkgs#sage`
+2. `ERROR: No matching distribution found for mistune<2,>=0.8.1`
 
-This release updates Electron to version 19, so we do update the version
-of Electron as well.
+### Build log
+```
+https://gist.github.com/rxfrxctxd/40fff6b9192eb84945ea5fbdc2e1ba73
+https://hydra.nixos.org/build/187432703/nixlog/1
+```
+### Notify maintainers
+@timokau @omasanori @7c6f434c @collares
+
+### Metadata
+```console
+[user@system:~]$ nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.15-zen1, NixOS, 22.11 (Raccoon), 22.11.20220815.af9e000`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+```
+
 ---
- pkgs/applications/misc/logseq/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix           | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
-index d314bfed07e1..7eee1fb85af6 100644
---- a/pkgs/applications/misc/logseq/default.nix
-+++ b/pkgs/applications/misc/logseq/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "logseq";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchurl {
-     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
--    sha256 = "sha256-eHSZqWQWPX5gavzUwsI3VMsD2Ov0h/fVPqnA92dzKH4=";
-+    sha256 = "sha256-sJ0zaP3zhmcFKK97Bhist98xDuC/jpoN/5Vp1FIWp5M=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bc770ddbc03d..6af2619acb0c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1832,7 +1832,7 @@ with pkgs;
-   lilo = callPackage ../tools/misc/lilo { };
- 
-   logseq = callPackage ../applications/misc/logseq {
--    electron = electron_15;
-+    electron = electron_19;
-   };
- 
-   natls = callPackage ../tools/misc/natls { };
+GitHub: https://github.com/NixOS/nixpkgs/issues/187116
