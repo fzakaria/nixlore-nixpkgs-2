@@ -1,15 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11: reorganize latest versions
-Date: Wed, 17 Aug 2022 13:20:03 +0000
-Message-ID: <186834.c1218001536@nixpkgs.nixlore.dev>
-In-Reply-To: <186834@nixpkgs.nixlore.dev>
-References: <186834@nixpkgs.nixlore.dev>
+Subject: Re: Biber fails to build with Perl 536
+Date: Wed, 17 Aug 2022 13:20:58 +0000
+Message-ID: <186946.c1218002568@nixpkgs.nixlore.dev>
+In-Reply-To: <186946@nixpkgs.nixlore.dev>
+References: <186946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186834#issuecomment-1218001536
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186946#issuecomment-1218002568
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be set to `stable`, which on `x86_64` aliases to `latest`
+I submitted your proposed change as https://github.com/NixOS/nixpkgs/pull/187039. Thanks!
