@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.hahomematic: 2022.8.9 -> 2022.8.10
-Date: Wed, 17 Aug 2022 21:13:28 +0000
-Message-ID: <187168.c1218495832@nixpkgs.nixlore.dev>
-In-Reply-To: <187168@nixpkgs.nixlore.dev>
-References: <187168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rPackages: CRAN and BioC update
+Date: Wed, 17 Aug 2022 21:15:52 +0000
+Message-ID: <187170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187168#issuecomment-1218495832
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187170
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 187168` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+R package set bump:
 
-  2 packages built:
+https://hydra.nixos.org/jobset/nixpkgs/r-updates
 
-- python310Packages.hahomematic
-- python39Packages.hahomematic
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187170
+base-commit: 0e6fbe1c686a484a129f921438cf6bbd1eb8cc82
