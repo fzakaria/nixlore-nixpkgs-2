@@ -1,29 +1,31 @@
 From: "a-kenji" <aks.kenji@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] fixup! remove newline
-Date: Wed, 17 Aug 2022 22:05:45 +0000
-Message-ID: <187178.patch.2bc0f53824e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] fixup! remove extra space
+Date: Wed, 17 Aug 2022 22:05:46 +0000
+Message-ID: <187178.patch.0e5f2dacc36a@nixpkgs.nixlore.dev>
 In-Reply-To: <187178@nixpkgs.nixlore.dev>
 References: <187178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187178/commits/2bc0f53824e91905a84a836ab0247cc532061958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187178/commits/0e5f2dacc36a34572bebb61b3a01abdfe474437f
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/matrix-hebbot/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/matrix-hebbot/default.nix b/pkgs/servers/matrix-hebbot/default.nix
-index e2b9d3c413f0..e84339e9f330 100644
---- a/pkgs/servers/matrix-hebbot/default.nix
-+++ b/pkgs/servers/matrix-hebbot/default.nix
-@@ -36,6 +36,4 @@ rustPlatform.buildRustPackage rec {
-     license = with licenses; [ agpl3 ];
-     maintainers = with maintainers; [ a-kenji ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6fc839254760..40cd8e857c16 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3987,7 +3987,7 @@ with pkgs;
+   hebcal = callPackage ../tools/misc/hebcal {};
+ 
+   hebbot = callPackage ../servers/matrix-hebbot {
+-     inherit (darwin.apple_sdk.frameworks) Security;
++    inherit (darwin.apple_sdk.frameworks) Security;
    };
--
- }
--
+ 
+   hexio = callPackage ../development/tools/hexio { };
