@@ -1,17 +1,25 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swagger-codegen3: 3.0.34 -> 3.0.35
-Date: Wed, 17 Aug 2022 17:02:24 +0000
-Message-ID: <187033.r1076118042@nixpkgs.nixlore.dev>
-In-Reply-To: <187033@nixpkgs.nixlore.dev>
-References: <187033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyqt5: fix build for aarch64-darwin
+Date: Wed, 17 Aug 2022 17:04:51 +0000
+Message-ID: <186612.rc948212284@nixpkgs.nixlore.dev>
+In-Reply-To: <186612.rc947194134@nixpkgs.nixlore.dev>
+References: <186612@nixpkgs.nixlore.dev> <186612.rc947194134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187033#pullrequestreview-1076118042
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186612#discussion_r948212284
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pyqt/pyqt5-pyproject-darwin-min-sdk.patch b/pkgs/development/python-modules/pyqt/pyqt5-pyproject-darwin-min-sdk.patch
+> @@ -0,0 +1,8 @@
+> +diff --git a/pyproject.toml b/pyproject.toml
+> +--- a/pyproject.toml
+> ++++ b/pyproject.toml
+> +@@ -16,4 +16,5 @@
+> +
+> + [tool.sip.project]
+> + verbose = true
 
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+Yes
