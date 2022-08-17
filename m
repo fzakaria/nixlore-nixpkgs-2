@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-providers.{dome9,ncloud}: remove
-Date: Wed, 17 Aug 2022 04:06:45 +0000
-Message-ID: <187053.merged.1660709205@nixpkgs.nixlore.dev>
-In-Reply-To: <187053@nixpkgs.nixlore.dev>
-References: <187053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-08-16
+Date: Wed, 17 Aug 2022 04:47:55 +0000
+Message-ID: <186941.c1217457535@nixpkgs.nixlore.dev>
+In-Reply-To: <186941@nixpkgs.nixlore.dev>
+References: <186941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187053
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186941#issuecomment-1217457535
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50be8adfef2d6eb9a6996d451a307ac3b9073df9.
+I hope https://github.com/NixOS/nixpkgs/pull/186580 fixes a couple hundred failures due to `orjson`.
