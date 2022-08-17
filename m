@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python310Packages.nbconvert` build failure on x86_64-linux as of `bdf1b57c`
-Date: Wed, 17 Aug 2022 17:12:18 +0000
-Message-ID: <187045.closed.1660756338@nixpkgs.nixlore.dev>
-In-Reply-To: <187045@nixpkgs.nixlore.dev>
-References: <187045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11: reorganize latest versions
+Date: Wed, 17 Aug 2022 17:21:57 +0000
+Message-ID: <186834.c1218296511@nixpkgs.nixlore.dev>
+In-Reply-To: <186834@nixpkgs.nixlore.dev>
+References: <186834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187045
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186834#issuecomment-1218296511
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@superherointj It looks like all the failed builds are for linux kernels that just got updated. I checked the builds against the version of master this is forked from and they build just fine. Currently compiling the new kernels to check but it would be a weird coincidence that they all failed at once.
